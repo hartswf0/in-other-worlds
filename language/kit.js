@@ -23,13 +23,16 @@
   const SETS = { Media: ['text', 'image', 'video', 'film', 'audio', 'archive', 'database'], Operations: ['describe', 'imagine', 'build', 'render', 'compare', 'branch', 'regenerate', 'transform', 'loop'],
     'World / Game': ['world', 'portal', 'path', 'grid', 'map', 'player', 'executable', 'simulation'], Relations: ['translate', 'overlap', 'remix', 'recurse', 'layer', 'network', 'signal', 'variant'],
     Controls: ['play', 'pause', 'rec', 'code', 'game', 'camera', 'explore', 'instrument'] };
+  /* real cut icons, when disassembly/cut/icons.js is loaded: IOW.pic('portal') or IOW.pic('v023-17'); IOW.picBase is the path to disassembly/cut/ */
+  function picOf(n) { const P = root.IOW_PICS || {}; return P[n] || P['v033-' + n] || null; }
+  function pic(n, cls) { const p = picOf(n); if (!p) return icon(n); return `<img class="iow-pic${p.d ? ' dk' : ''}${cls ? ' ' + cls : ''}" src="${(root.IOW.picBase || '') + p.s}" width="${p.w}" height="${p.h}" alt="${p.n}" loading="lazy">`; }
   function icon(n, attrs) { return `<svg class="iow-ic" viewBox="0 0 24 24" role="img" aria-label="${n}"${attrs || ''}><path d="${I[n] || ''}"/></svg>`; }
-  function irow(names) { return '<span class="iow-row">' + names.map(n => `<span class="iow-icl">${icon(n)}<small>${n}</small></span>`).join('<b aria-hidden="true">→</b>') + '</span>'; }
+  function irow(names, real) { return '<span class="iow-row">' + names.map(n => `<span class="iow-icl">${real ? pic(n) : icon(n)}<small>${n}</small></span>`).join('<b aria-hidden="true">→</b>') + '</span>'; }
   let uid = 0;
   /* graph({w,h,nodes:[{id,x,y,label,icon,w}],edges:[{a,b,mark,ret,status,bend}]}, {icons,marks,status}) */
   function graph(g, on) {
-    on = on || {}; const id = 'g' + (++uid), N = {}; g.nodes.forEach(n => N[n.id] = n);
-    let s = `<svg class="iow-g" viewBox="0 0 ${g.w} ${g.h}" role="img" aria-label="${g.title || 'diagram'}"><defs><marker id="${id}k" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" class="kf"/></marker><marker id="${id}a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" class="af"/></marker></defs>`;
+    on = on || {}; const id = 'g' + (++uid), N = {}, real = on.real && on.icons && root.IOW_PICS, up = real && !g.round ? 40 : 0; g.nodes.forEach(n => N[n.id] = n);
+    let s = `<svg class="iow-g" viewBox="0 ${-up} ${g.w} ${g.h + up}" role="img" aria-label="${g.title || 'diagram'}"><defs><marker id="${id}k" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" class="kf"/></marker><marker id="${id}a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" class="af"/></marker></defs>`;
     const mids = [];
     g.edges.forEach(e => {
       const A = N[e.a], B = N[e.b], hw = n => (n.w || 78) / 2, round = g.round;
@@ -46,10 +49,12 @@
     g.nodes.forEach(n => {
       const w = n.w || 78;
       s += g.round ? `<circle class="n" cx="${n.x}" cy="${n.y}" r="${n.r || 15}"/>` : `<rect class="n" x="${n.x - w / 2}" y="${n.y - 13}" width="${w}" height="26" rx="13"/>`;
-      if (!g.round) s += `<text x="${n.x + (on.icons && n.icon ? 8 : 0)}" y="${n.y + 3.5}">${n.label}</text>`;
+      if (!g.round) s += `<text x="${n.x + (on.icons && n.icon && !(real && picOf(n.icon)) ? 8 : 0)}" y="${n.y + 3.5}">${n.label}</text>`;
       else if (!on.icons || !n.icon) s += `<text x="${n.x}" y="${n.y + 3.5}">${n.short || ''}</text>`;
       if (g.round && n.label) s += `<text class="lb" x="${n.x}" y="${n.y + (n.ly || 30)}">${n.label}</text>`;
-      if (on.icons && n.icon) s += icon(n.icon, g.round ? ` x="${n.x - 9}" y="${n.y - 9}" width="18" height="18"` : ` x="${n.x - w / 2 + 6}" y="${n.y - 8}" width="16" height="16"`);
+      const pp = real && n.icon ? picOf(n.icon) : null;
+      if (pp) { const R = g.round ? (n.r || 15) * 1.5 : 40, k = Math.min(R / pp.w, (g.round ? R : 34) / pp.h), iw = pp.w * k, ih = pp.h * k, cy = g.round ? n.y : n.y - 13 - 19; s += (pp.d ? `<rect class="pk" x="${n.x - R / 2 - 3}" y="${cy - (g.round ? R : 36) / 2}" width="${R + 6}" height="${g.round ? R : 36}" rx="${g.round ? R / 2 : 4}"/>` : '') + `<image href="${(root.IOW.picBase || '') + pp.s}" x="${n.x - iw / 2}" y="${cy - ih / 2}" width="${iw}" height="${ih}"/>`; }
+      else if (on.icons && n.icon) s += icon(n.icon, g.round ? ` x="${n.x - 9}" y="${n.y - 9}" width="18" height="18"` : ` x="${n.x - w / 2 + 6}" y="${n.y - 8}" width="16" height="16"`);
     });
     if (on.marks && root.IOW && root.IOW_MARKS) mids.forEach(m => { s += `<circle class="mb" cx="${m[0]}" cy="${m[1]}" r="11"/>` + root.IOW.mark(m[2]).replace('<svg ', `<svg x="${m[0] - 8}" y="${m[1] - 8}" width="16" height="16" `).replace(/class="iow-lego iow-m/, 'class="iow-m'); });
     return s + '</svg>';
@@ -58,7 +63,7 @@
 .iow-icl{display:inline-flex;flex-direction:column;align-items:center;gap:3px;min-width:52px}.iow-icl small{font:600 10.5px ui-monospace,Consolas,monospace;letter-spacing:.05em;text-transform:uppercase}
 .iow-g{display:block;width:100%;height:auto;color:var(--ink,#181815);font:600 9.5px ui-monospace,Consolas,monospace;letter-spacing:.04em}.iow-g .n{fill:var(--ground,#f5f2ea);stroke:currentColor;stroke-width:1.5}
 .iow-g .e{fill:none;stroke:currentColor;stroke-width:1.5}.iow-g .e.r{stroke:var(--signal,#2231da)}.iow-g .e.d{stroke-dasharray:4 4}.iow-g .kf{fill:currentColor}.iow-g .af{fill:var(--signal,#2231da)}
-.iow-g text{fill:currentColor;text-anchor:middle;text-transform:uppercase}.iow-g .mb{fill:var(--ground,#f5f2ea);stroke:currentColor;stroke-width:1}.iow-g .iow-ic{stroke-width:1.9}.iow-g .iow-m{overflow:visible}`;
+.iow-g text{fill:currentColor;text-anchor:middle;text-transform:uppercase}.iow-g .mb{fill:var(--ground,#f5f2ea);stroke:currentColor;stroke-width:1}.iow-g .iow-ic{stroke-width:1.9}.iow-g .iow-m{overflow:visible}.iow-g .pk{fill:#07081a}.iow-pic{display:inline-block;height:var(--psize,54px);width:auto;vertical-align:middle}.iow-pic.dk{background:#07081a;padding:5px;border-radius:5px;box-sizing:content-box}`;
   if (typeof document !== 'undefined' && !document.getElementById('iow-kit-css')) { const st = document.createElement('style'); st.id = 'iow-kit-css'; st.textContent = CSS; document.head.appendChild(st); }
-  root.IOW = Object.assign(root.IOW || {}, { icon, irow, graph, icons: Object.keys(I), iconSets: SETS, kitCss: CSS });
+  root.IOW = Object.assign(root.IOW || {}, { icon, pic, irow, graph, icons: Object.keys(I), iconSets: SETS, kitCss: CSS });
 })(typeof window !== 'undefined' ? window : globalThis);

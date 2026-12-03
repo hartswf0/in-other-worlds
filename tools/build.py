@@ -275,6 +275,10 @@ if __name__ == "__main__":
         import bench; bench.build()
         import language; language.build()
         import table; table.build()
+        import textures; textures.build()
+        import icons; icons.build()
+        import clipmap; clipmap.build()
+        import openings; openings.build()
         import disassemble; disassemble.build()
     except ImportError as err:
         print('skipped marks, continuum and design language (needs Pillow and numpy):', err)
