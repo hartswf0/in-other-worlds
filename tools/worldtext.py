@@ -277,7 +277,7 @@ LADDER_SVG = """<svg viewBox="0 0 340 420" role="img" aria-label="Five levels fr
 def index():
     nav = '<a class="brand" href="#top">IOW</a>' + "".join(
         '<a href="#%s" style="--k:%s"><i></i>%s</a>' % (s, c, n) for n, t, c, tg, s in FAM) + \
-        '<a href="#archive">Archive</a><a href="atlas/index.html">Atlas</a><a href="#everything">Everything</a>'
+        '<a href="#archive">Archive</a><a href="presentation/index.html">Deck</a><a href="atlas/index.html">Atlas</a><a href="#everything">Everything</a>'
     out = [HEAD % {"up": "", "css": CSS, "title": "In Other Worlds — A workshop of potential media",
                    "desc": "A world is a word with time in it. A worldtext in six families, twenty plates read through SCION 000, and an archive of 274 sites."}]
     out.append('<nav class="top" aria-label="Chapters"><div class="wrap">%s</div></nav>' % nav)
@@ -285,7 +285,7 @@ def index():
 <h1 class="display">In other<br>wor<span class="l">l</span>ds</h1>
 <p class="say">A world is a word with <em>time</em> in it.</p>
 <p class="lede">Videos make games. Games make videos. Worlds make worlds. We make worlds to discover what we could not imagine, and we make the means of making otherwise.</p>
-<div class="btns"><a class="btn solid" href="#fiction-fact">Read the worldtext <span>↓</span></a><a class="btn" href="atlas/index.html">Twenty plates, read <span>→</span></a><a class="btn" href="library/crate.html">Dig the archive <span>→</span></a></div></div>
+<div class="btns"><a class="btn solid" href="#fiction-fact">Read the worldtext <span>↓</span></a><a class="btn" href="presentation/index.html">The presentation <span>→</span></a><a class="btn" href="atlas/index.html">Twenty plates, read <span>→</span></a><a class="btn" href="library/crate.html">Dig the archive <span>→</span></a></div></div>
 %s</div></header><main>''' % plate(6, sizes="(max-width:760px) 100vw, 460px", eager=True))
 
     out.append(chapter(0, '''<div class="cols"><div class="prose"><p class="pull">In other words, the same thing. In other worlds, not quite.</p>
@@ -354,7 +354,7 @@ def index():
 
     out.append('''<section class="ch" id="everything"><div class="wrap"><div class="ch-head"><h2 class="display" style="grid-column:1/-1">Everything, in the browser</h2><p class="ch-tag">Nothing to download. Every reader and deck opens as a page.</p></div>
 <div class="lines">
-<a href="atlas/index.html">Plate atlas · twenty images read through SCION 000 <span>New</span></a>
+<a href="presentation/index.html">Presentation · twenty plates, twenty instruments <span>New · 22 slides</span></a><a href="atlas/index.html">Plate atlas · twenty images read through SCION 000 <span>New</span></a>
 <a href="theory/manifesto.html">Manifesto <span>Theory</span></a><a href="theory/argument.html">Argument and outline <span>Theory</span></a><a href="theory/notebook.html">Theory notebook <span>Six notebooks</span></a><a href="theory/SCION_000.html">SCION 000 <span>System instruction</span></a>
 <a href="library/crate.html">Complete research reader · all dossiers and analyses <span>274 sites · searchable</span></a>
 <a href="library/excavations.html">Prime Archaeologist · final excavation <span>Pass 03</span></a>
@@ -422,7 +422,7 @@ ENCOUNTERS = [
 def atlas():
     out = [HEAD % {"up": "../", "css": ATLAS_CSS, "title": "Plate atlas — In Other Worlds",
                    "desc": "Twenty plates for In Other Worlds, each read under the SCION 000 instruction: what is observed, which instruments it calls, what it proposes and where it is in tension."}]
-    out.append('<nav class="top" aria-label="Atlas"><div class="wrap"><a class="brand" href="../index.html">← In Other Worlds</a><a href="#plates">Plates</a><a href="#encounters">Encounters</a><a href="#changes">What changed</a><a href="#gaps">Gaps</a><a href="../theory/SCION_000.html">SCION 000</a></div></nav>')
+    out.append('<nav class="top" aria-label="Atlas"><div class="wrap"><a class="brand" href="../index.html">← In Other Worlds</a><a href="../presentation/index.html">Presentation</a><a href="#plates">Plates</a><a href="#encounters">Encounters</a><a href="#changes">What changed</a><a href="#gaps">Gaps</a><a href="../theory/SCION_000.html">SCION 000</a></div></nav>')
     toc = "".join('<a href="#p%02d" aria-label="Plate %d: %s"><img src="../assets/plates/%s-800.webp" alt="" width="120" height="120" loading="lazy"><span>%02d</span></a>' % (p[0], p[0], e(p[4]), p[1], p[0]) for p in PLATES)
     out.append('''<header class="wrap intro"><p class="kick">Plate atlas · read through SCION 000</p><h1 class="display">Twenty plates</h1>
 <p class="say">Read the instruments, not only their labels.</p>
@@ -465,8 +465,138 @@ def atlas():
     (ROOT / "atlas/index.html").write_text("\n".join(out), encoding="utf-8")
 
 
+# ---------------------------------------------------------------- presentation
+ACTS = [("I", "A word with time in it", "#2550cc"), ("II", "Carry across", "#17705c"),
+        ("III", "In play", "#b9691c"), ("IV", "Worlding", "#333a78")]
+# plate, scion, headline, what this SCION makes of the plate
+DECK = [
+ (6, "S091", "One trunk, six histories.",
+  "Treat the six branches as six divergent histories leaving the same t₀. For each one, write its commitments: what must already have happened by t₁ for the castle to be a ruin, or for the walker to be mid-stride. Branches that share every commitment are merged. Branches that cannot both be true are marked as incompatible, not as variations."),
+ (14, "S225", "Four rooms, one door.",
+  "Take the doorway in the ROOM panel and specify it four times: depicted, staged, projected, and manipulable. For each, list what you can do to the door, what is still true afterwards, and how it fails. Compare the four lists, not the four pictures."),
+ (11, "S219", "Open the line.",
+  "Model the rule on this poster as a surface with one parameter: how far it has been opened. At zero it is a line of text. At one it is a room. Move the parameter and find the value at which the doorway first becomes visible. This is a geometric analogy, not a reading of the quoted author."),
+ (18, "S217", "Write down what could happen, first.",
+  "Before building anything from these eight marks, commit the option space to paper: everything “Different Gravity” and “A Changed Rule” are expected to permit. After building, anything that happened and is not on the list is a candidate discovery. Then try it in a second case before calling it one."),
+ (10, "S197", "A mark is a distinction.",
+  "Read each arch as a crossing that exchanges solid for dashed. Write that as a rewrite rule and check it against the drawing: an odd number of crossings should swap the two lines and an even number should restore them. The plate shows three arches and a swap, so the rule holds for this mark. That is a formal check on a drawing, not a claim about media."),
+ (9, "S229", "Make the cloud and the blocks need each other.",
+  "Build the smallest pair in which the cloud image drives the block pattern and the block pattern changes the cloud. Then remove one. If the other carries on unchanged, it was a layer on top, not a medium taking part in producing another."),
+ (15, "S234", "Five versions of the rain, five pathways.",
+  "Produce each version in the row by an actual pathway: a rewording, a translation, a generated frame, a rule set. Record what was really done for each. Then intervene once: let the rain start again. Only the versions that hold state can answer."),
+ (3, "S260", "Two programs for one film strip.",
+  "Write at least two world { rules, actions, consequences } programs that both reproduce the wet road and footprints in the film strip. Then choose one intervention that separates them, for example walking across before the rain has stopped. Keep every rival that survives."),
+ (4, "S213", "When does a discovery become an instrument?",
+  "For the step from DISCOVERY to APPARATUS, write the stabilisation criterion: what has to be true before a surprising result is promoted into a tool. Freeze the apparatus as it was, repeat the result in a second setup, and log the new questions it raises."),
+ (5, "S198", "Make the two arrows falsifiable.",
+  "Turn “revise the world” and “revise the apparatus” into predictions. If the apparatus really changed, the next unrelated world should be built differently. Say in advance what result would count against that, and do not change the criterion afterwards."),
+ (17, "S096", "One incident, eight turns.",
+  "Take one small incident, someone crossing a wet road, and realise it once under each of the eight marks: ploughed back on itself, as a stanza that is a room, as a refrain under changed conditions. Declare what stays the same across all eight, and flag which versions add a capacity and which only add a style."),
+ (16, "S268", "Eight marks as eight deeds.",
+  "Give each mark an actor, a recipient and a consequence: who presses The Impression into what, and what stays depressed afterwards. Record the pairings that are not admissible, such as a Cast-Off with no mould before it."),
+ (7, "S270", "Take the crossed-out branch.",
+  "Switch on the branch marked ×. Recompute everything downstream of it: do the ripples still spread, and does the long arrow still return to the door? Invalidate whatever no longer follows, and keep the original path reproducible beside the new one."),
+ (8, "S264", "Six forces, six mechanics, or it is one game.",
+  "For each of the six forces write a mechanic contract: the body parameter it touches, the action it permits, the state it changes. Build each as a grey box. Keep a register of the forces that collapse into one another when played."),
+ (19, "S222", "Same die, different game.",
+  "Hold one sign fixed, the die in “Change the Die”, and change only the playable relation around it. Then ask players what the die means now. Their answers are the evidence; the inputs they pressed are not."),
+ (12, "S244", "Find where the grid breaks.",
+  "Treat the image generator that made this poster as the apparatus. Change one setting at a time, such as the length of the quotation or the density of the grid, and map where the grid stops bending and starts being a floor. An error is not a freedom; note which is which."),
+ (13, "S272", "Let the page propose and the land decide.",
+  "Read each handwritten correction in the book as an utterance proposing a change to the landscape above it. Run them as transactions: accepted, or rejected with a reason, each with an exact undo. The red ink becomes the rejection log."),
+ (2, "S098", "Ten marks, ten speech acts.",
+  "Sort the ten marks by the kind of act each performs: reporting, proposing, commanding, supposing. “Subjunctive” must not change anything. “Make the Means” may. Each kind gets a different contract, so that a supposition can never be mistaken for a command."),
+ (20, "S120", "Do not freeze the panel.",
+  "Load the forty-eight marks as movable tiles. Keep the six rows as arrangement one, then build others: by operation, by what persists, by shape alone. Every adjacency must cite the two marks it joins. Compare the arrangements; none is the authoritative one."),
+ (1, "S231", "Three ways to make one world.",
+  "Name the operation each emblem performs: division for the tree and its roots, composition for the overlapping discs, deletion for the band missing from the globe. For each, state what it keeps and what it leaves out. None of the three recovers “the” world."),
+]
+
+DECK_CSS = """*{box-sizing:border-box}html,body{height:100%}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+:root{--paper:#f5f2ea;--ink:#181815;--dim:#5d5d55;--line:#cfcabb;--card:#fbf9f3;--c:#181815;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--serif:Georgia,'Times New Roman',serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;overflow:hidden}
+a{color:inherit;text-underline-offset:.18em}a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+h1,h2,p,dl,dd{margin:0}
+.slide{display:none;position:absolute;inset:0 0 58px;overflow:auto;-webkit-overflow-scrolling:touch}
+.slide.active{display:grid}
+.slide{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 clamp(20px,3.5vw,48px);padding:0 clamp(16px,4vw,48px) 22px;align-content:start}
+.bar{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:3px solid var(--ink);padding:12px 0 9px;margin-bottom:16px;font:700 11.5px/1.3 var(--mono);letter-spacing:.13em;text-transform:uppercase}
+.bar b{color:var(--c)}.bar span:last-child{white-space:nowrap}
+.pic{align-self:start}.pic a{display:block;border:1px solid var(--ink);background:#fff}
+.pic img{display:block;width:100%;height:auto;max-height:calc(100vh - 190px);max-height:calc(100dvh - 190px);object-fit:contain}
+.pic small a{display:inline;border:0;background:none}.pic small{display:block;font:11.5px var(--mono);color:var(--dim);margin-top:6px}
+.txt{min-width:0;padding-bottom:10px}
+.chip{display:inline-flex;flex-direction:column;gap:2px;border:2px solid var(--ink);border-left:10px solid var(--c);padding:8px 12px;text-decoration:none;background:var(--card);margin-bottom:14px;min-height:48px}
+.chip b{font:700 11.5px var(--mono);letter-spacing:.1em}.chip span{font-weight:800;font-size:17px;line-height:1.15;letter-spacing:-.01em}.chip i{font:normal 13px/1.3 system-ui,sans-serif;color:var(--dim)}
+h2{font:900 clamp(27px,5.6vw,50px)/.98 system-ui,sans-serif;letter-spacing:-.04em;margin-bottom:14px}
+dt{font:700 11.5px/1.4 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--dim);margin-top:14px}
+dd{margin-top:4px;max-width:62ch}dd.make{font-size:17.5px}dd.goal{font:italic 18px/1.35 var(--serif)}dd.rule{font-size:15px;color:#3d3d37}
+.cover{grid-template-columns:1fr!important}.cover>div{min-width:0}.cover h1{font:900 clamp(34px,11.4vw,124px)/.88 system-ui,sans-serif;letter-spacing:-.055em;text-transform:uppercase;margin:.1em 0 .2em}
+.cover .say{font:italic clamp(22px,4.6vw,34px)/1.25 var(--serif);max-width:26ch}
+.cover p.body{max-width:60ch;margin-top:16px}
+.acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
+.acts button{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--ink);border-top:8px solid var(--k);background:var(--card);padding:12px;min-height:84px}
+.acts button b{display:block;font:700 11.5px var(--mono);letter-spacing:.12em}.acts button span{font-weight:800;font-size:17px;line-height:1.15}
+.acts button small{display:block;font:12px var(--mono);color:var(--dim);margin-top:4px}
+.note{border-left:5px solid var(--ink);background:#e9e4d6;padding:12px 14px;font-size:15px;margin-top:20px;max-width:70ch}
+nav{position:fixed;left:0;right:0;bottom:0;height:58px;display:flex;align-items:center;gap:7px;padding:8px clamp(10px,3vw,48px);background:var(--ink);z-index:5}
+nav a,nav button,nav select{font:inherit;color:var(--paper);background:#2b2b27;border:1px solid #55554d;border-radius:4px;min-height:42px;padding:6px 12px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+nav a,nav button{min-width:44px;font-size:18px}nav select{flex:1;min-width:0;font-size:16px;max-width:560px}
+nav button:disabled{opacity:.35}#count{color:#c9c6ba;font:12px var(--mono);white-space:nowrap}
+#prog{position:fixed;left:0;bottom:58px;height:3px;background:var(--c);z-index:6;transition:width .2s}
+@media(max-width:820px){.slide{grid-template-columns:1fr;grid-template-rows:auto;gap:0}.pic{margin-bottom:16px}.pic img{max-height:46vh;max-height:46dvh;background:#fff}
+.acts{grid-template-columns:1fr 1fr}.bar{font-size:11px;letter-spacing:.09em}}
+@media(prefers-reduced-motion:reduce){#prog{transition:none}}
+@media print{body{overflow:visible}nav,#prog{display:none}.slide{display:grid!important;position:static;break-after:page;overflow:visible}}
+"""
+
+DECK_JS = """const S=[...document.querySelectorAll('.slide')],sel=document.getElementById('sel'),cnt=document.getElementById('count'),pv=document.getElementById('prev'),nx=document.getElementById('next'),pg=document.getElementById('prog');let i=0;
+function show(n,push){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('active',i===j));S[i].scrollTop=0;sel.value=i;cnt.textContent=(i+1)+' / '+S.length;pv.disabled=i===0;nx.disabled=i===S.length-1;
+const c=S[i].style.getPropertyValue('--c')||'#181815';document.documentElement.style.setProperty('--c',c);pg.style.width=((i+1)/S.length*100)+'%';if(push!==false)history.replaceState(null,'','#'+(i+1))}
+pv.onclick=()=>show(i-1);nx.onclick=()=>show(i+1);sel.onchange=()=>show(+sel.value);
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(+b.dataset.go));
+addEventListener('keydown',e=>{if(e.target.matches('select'))return;if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(i+1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(i-1)}if(e.key==='Home')show(0);if(e.key==='End')show(S.length-1)});
+let x0=null,y0=0;addEventListener('touchstart',e=>{if(e.touches.length!==1||e.target.closest('nav')){x0=null;return}x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+addEventListener('touchend',e=>{if(x0===null)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy))show(i+(dx<0?1:-1))},{passive:true});
+addEventListener('hashchange',()=>show((+location.hash.slice(1)||1)-1,false));show((+location.hash.slice(1)||1)-1,false);"""
+
+
+def deck():
+    assert len({d[1] for d in DECK}) == len(DECK) == 20 and {d[0] for d in DECK} == set(range(1, 21))
+    opts = ['<option value="0">Start · Twenty plates, twenty instruments</option>']
+    acts = "".join('<button type="button" data-go="%d" style="--k:%s"><b>ACT %s</b><span>%s</span><small>Slides %02d–%02d</small></button>' % (
+        1 + 5 * k, c, r, e(t), 1 + 5 * k, 5 + 5 * k) for k, (r, t, c) in enumerate(ACTS))
+    out = [HEAD % {"up": "../", "css": DECK_CSS, "title": "Twenty plates, twenty instruments — In Other Worlds",
+                   "desc": "A presentation in four acts: twenty images, each taken up by a different SCION instrument."}]
+    out.append('''<section class="slide cover"><div class="bar"><span>In Other Worlds · presentation</span><span>00</span></div><div>
+<h1>Twenty plates,<br>twenty instruments</h1><p class="say">Each image is handed to a different SCION. Each SCION does one thing with it.</p>
+<p class="body">Twenty slides in four acts. On every slide: the plate, the instrument that takes it up, that instrument’s own stated goal, what it would make of this image, and the rule it must keep. No instrument is used twice.</p>
+<div class="acts">%s</div>
+<p class="note"><strong>What these are.</strong> Twenty briefs, not twenty results. Each goal and rule is quoted from the SCION register; each “what it makes” is a proposed assignment written for this deck. None has been executed. Swipe, use the arrows, or pick a slide below.</p></div></section>''' % acts)
+    for k, (n, sid, head, make) in enumerate(DECK):
+        _, f, w, h, title, kind, *_ = PBY[n]
+        r, at, col = ACTS[k // 5]
+        s = REG[sid]
+        opts.append('<option value="%d">%02d · %s — %s</option>' % (k + 1, k + 1, e(title), e(s["scion"].title())))
+        out.append('''<section class="slide" style="--c:%s"><div class="bar"><span><b>Act %s</b> · %s</span><span>%02d / 20</span></div>
+<div class="pic"><a href="../assets/plates/%s.webp"><img src="../assets/plates/%s-800.webp" srcset="../assets/plates/%s-800.webp 800w, ../assets/plates/%s.webp %dw" sizes="(max-width:820px) 100vw, 50vw" width="%d" height="%d" alt="%s"%s></a><small>Plate %02d · %s · <a href="../atlas/index.html#p%02d">reading</a></small></div>
+<div class="txt"><a class="chip" href="../library/scion.html#%s"><b>%s · %s</b><span>%s</span><i>after %s</i></a>
+<h2>%s</h2><dl><dt>What it makes of this plate</dt><dd class="make">%s</dd><dt>The instrument’s goal</dt><dd class="goal">%s</dd><dt>The rule it must keep</dt><dd class="rule">%s</dd></dl></div></section>''' % (
+            col, r, e(at), k + 1, f, f, f, f, w, w, h, e(title), "" if k == 0 else ' loading="lazy"', n, e(title), n,
+            sid, sid, e(s["family"].upper()), e(s["scion"].title()), e(s["title"]), e(head), e(make), e(s["goal"]), e(s["proof"])))
+    opts.append('<option value="21">End · What to build first</option>')
+    out.append('''<section class="slide cover"><div class="bar"><span>In Other Worlds · presentation</span><span>End</span></div><div>
+<h1>Pick one.<br>Build it.</h1><p class="say">The aim is not to make all media interchangeable. It is to discover what becomes possible because they are not.</p>
+<p class="body">Three of the twenty briefs are small enough to run in a page and would settle something: slide 07 (five versions of the rain, then let it rain again), slide 13 (switch on the crossed-out branch and recompute), and slide 05 (the crossing rule, which the drawing already passes). Experiment 001 shows the pattern they would follow.</p>
+<div class="acts"><button type="button" data-go="7" style="--k:#17705c"><b>SLIDE 07</b><span>The rain</span><small>Operative Description Lab</small></button><button type="button" data-go="13" style="--k:#b9691c"><b>SLIDE 13</b><span>The crossed-out branch</span><small>Counterfactual Deed Switch</small></button><button type="button" data-go="5" style="--k:#2550cc"><b>SLIDE 05</b><span>The crossing rule</span><small>Distinction Calculus Workshop</small></button><button type="button" data-go="0" style="--k:#181815"><b>START</b><span>Back to the beginning</span><small>00</small></button></div>
+<p class="note"><a href="../index.html">Worldtext</a> · <a href="../atlas/index.html">Plate atlas</a> · <a href="../experiments/operative-equivalence.html">Experiment 001</a> · <a href="../library/scion.html">All 274 SCIONs</a> · <a href="../theory/SCION_000.html">SCION 000</a></p></div></section>''')
+    out.append('<div id="prog"></div><nav aria-label="Slides"><a href="../index.html" aria-label="Back to In Other Worlds">⌂</a><button id="prev" aria-label="Previous slide">←</button><button id="next" aria-label="Next slide">→</button><span id="count"></span><select id="sel" aria-label="Go to slide">%s</select></nav><script>%s</script></body></html>' % ("".join(opts), DECK_JS))
+    (ROOT / "presentation").mkdir(exist_ok=True)
+    (ROOT / "presentation/index.html").write_text("\n".join(out), encoding="utf-8")
+
+
 def build():
-    index(); atlas()
+    index(); atlas(); deck()
 
 
 if __name__ == "__main__":

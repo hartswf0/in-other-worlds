@@ -9,6 +9,7 @@ We make worlds to discover what we could not imagine.
 ## Enter
 
 - [Worldtext](index.html): the landing page, in six chapters after the six mark families (Fiction / Fact, Alternity, Verse / Version, Carry Across, In Play / Situation, World / Worlding)
+- [Presentation](presentation/index.html): the twenty plates ordered into four acts, each slide taken up by a different SCION (twenty briefs, none executed)
 - [Plate atlas](atlas/index.html): twenty images in `assets/plates/`, each read under the SCION 000 instruction, with encounters, changes and gaps
 
 - [Crate Digger](library/crate.html) · [Excavations](library/excavations.html) · [Analyses](library/analyses.html) · [SCION library](library/scion.html)
