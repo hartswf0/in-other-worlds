@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#181815">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><title>Experiment 004 — The crossing rule · In Other Worlds</title><link rel="stylesheet" href="lab.css"><style>:root{--c:#2550cc}
+#expr{font:700 clamp(22px,6vw,34px)/1.2 var(--mono);letter-spacing:.08em;overflow-wrap:anywhere;min-height:1.3em}
+input{font:700 16px var(--mono);min-height:46px;padding:8px 10px;border:2px solid var(--ink);border-radius:0;background:#fff;color:var(--ink);min-width:0;flex:1 1 160px;max-width:100%}
+ol.log li code{font:700 16px var(--mono);letter-spacing:.06em;overflow-wrap:anywhere}ol.log li mark{background:#f3d35b;color:inherit}</style></head><body>
+<a class="home" href="../index.html">&larr; In Other Worlds</a><main class="wrap">
+<p class="kick">Experiment 004 · brief from slide 05 · S197 Distinction Calculus Workshop</p>
+<h1>The crossing rule</h1>
+<p class="say">Three arches swap two lines. How many arches is that, really?</p>
+<p class="lede">Write an arch as <code>()</code>. Two rewrite rules, applied one step at a time, reduce any arrangement of arches to either one arch or nothing. This page is a small interpreter for those two rules and shows every step. It is exact for the calculus; its link to the plate is an analogy and is labelled as one.</p>
+<div class="brief"><a href="../presentation/index.html#6"><img src="../assets/plates/10-mark-passage-800.webp" alt="Plate 10"></a><div><b>The brief</b><p>Teach the crossing through the plate. State the rule. Reduce the arrangement step by step. Say which part is mathematical equivalence and which is media analogy.</p></div></div>
+
+<h2>Build an arrangement</h2>
+<p id="expr" aria-live="polite"></p>
+<div class="ctl" style="margin-top:10px"><button id="wrap" class="solid">Wrap in an arch</button><button id="beside">Add an arch beside</button><button id="peel">Remove last</button><button id="clear">Clear</button></div>
+<div class="ctl" style="margin-top:8px"><button data-p="((()))" class="go">The plate: three nested</button><button data-p="(())">Two nested</button><button data-p="()()">Two side by side</button><button data-p="(()())(())">Mixed</button></div>
+<div class="ctl" style="margin-top:8px"><input id="inp" aria-label="Type parentheses" placeholder="type ( and )" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40"><button id="set">Use</button></div>
+<p class="path" id="err" role="status" style="color:var(--no);min-height:1.4em;margin-top:6px"></p>
+
+<div class="grid">
+<section class="card"><div class="tag">As arches · two lines pass through</div><svg class="scene" id="svg" viewBox="0 0 320 170" role="img" aria-label="Arches"></svg><p class="path" id="svgNote"></p></section>
+<section class="card"><div class="tag">Reduction · every step</div><ol class="log" id="steps"></ol></section>
+</div>
+<p class="verdict" id="verdict" role="status" aria-live="polite"></p>
+
+<h2>Nested arches, counted</h2>
+<div class="scroll"><table><thead><tr><th>Arches</th><th>Expression</th><th>Interpreter result</th><th>Steps</th><th>Parity predicts</th><th>Agree</th></tr></thead><tbody id="tbl"></tbody></table></div>
+
+<p class="note"><strong>Equivalence and analogy.</strong> <em>Exact:</em> under the two rules, every well-formed arrangement reduces to one arch or to nothing, and n nested arches reduce to one arch exactly when n is odd. The table above is computed by the interpreter, not asserted. <em>Analogy:</em> reading an arch as "a passage that swaps two lines", so that the plate's three arches equal one swap. That reading fits nested arches. It does not fit arches side by side, where the calculus says two make one but two swaps in a row would cancel. So the plate illustrates the crossing rule; it is not a proof of it, and the calculus is not a theory of the plate.</p>
+<details><summary>Rules and provenance</summary><pre id="rec"></pre></details>
+<div class="links"><a href="../presentation/index.html#6">Slide 05 →</a><a href="../atlas/index.html#p10">Plate 10 reading →</a><a href="../library/scion.html#S197">S197 instruction →</a><a href="rain.html">Experiment 002 →</a><a href="crossed-out-branch.html">Experiment 003 →</a></div>
+</main><script>
+/* BEGIN MODEL */
+// Two rules of the primary arithmetic (Spencer-Brown, Laws of Form), on strings of parentheses.
+const RULES=[
+  {name:'crossing',from:'(())',to:''},     // an arch around an arch, with nothing else inside, cancels
+  {name:'calling', from:'()()',to:'()'}];  // two empty arches side by side condense to one
+function wellFormed(s){let d=0;for(const ch of s){if(ch==='(')d++;else if(ch===')'){if(--d<0)return false}else return false}return d===0}
+function reduce(s){const steps=[];
+  for(;;){let hit=null;for(const r of RULES){const i=s.indexOf(r.from);if(i>=0&&(hit===null||i<hit.i))hit={i,r}}
+    if(!hit)break;const next=s.slice(0,hit.i)+hit.r.to+s.slice(hit.i+hit.r.from.length);
+    steps.push({before:s,at:hit.i,len:hit.r.from.length,rule:hit.r.name,after:next});s=next}
+  return{steps,result:s}}               // the result is always '()' (marked) or '' (unmarked)
+const nest=n=>'('.repeat(n)+')'.repeat(n);
+/* END MODEL */
+let expr='((()))';const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
+function el(p,n,a,t){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t)e.textContent=t;p.appendChild(e);return e}
+function parse(s){const root=[];const st=[root];for(const ch of s){if(ch==='('){const n=[];st[st.length-1].push(n);st.push(n)}else st.pop()}return root}
+const width=n=>n.length?n.reduce((a,c)=>a+width(c),0)+(n.length-1)*.5+1:1, depth=n=>n.length?1+Math.max(...n.map(depth)):1;
+function draw(){const svg=$('svg');svg.replaceChildren();const tree=parse(expr),marked=reduce(expr).result==='()';
+  const tw=tree.length?tree.reduce((a,c)=>a+width(c),0)+(tree.length-1)*.5:1,u=Math.min(46,200/tw),x0=160-tw*u/2,base=150,
+    md=tree.length?Math.max(...tree.map(depth)):1,hu=Math.min(34,110/md);
+  (function row(list,x,d){for(const n of list){const w=width(n)*u,h=depth(n)*hu;
+    el(svg,'path',{d:`M${x} ${base}v${-(h-w/4)}q0 ${-w/4} ${w/2} ${-w/4}q${w/2} 0 ${w/2} ${w/4}v${h-w/4}`,stroke:'#181815','stroke-width':2.5,fill:'#2550cc','fill-opacity':.07});
+    row(n,x+u/2,d+1);x+=w+u/2}})(tree,x0,0);
+  el(svg,'path',{d:'M0 150h320',stroke:'#181815','stroke-width':2});
+  const a=x0-6,b=x0+tw*u+6,yA=118,yB=136;
+  el(svg,'path',{d:`M0 ${yA}H${a}`+(marked?`C${(a+b)/2} ${yA} ${(a+b)/2} ${yB} ${b} ${yB}`:`H${b}`)+'H320',stroke:'#b8392b','stroke-width':3,fill:'none'});
+  el(svg,'path',{d:`M0 ${yB}H${a}`+(marked?`C${(a+b)/2} ${yB} ${(a+b)/2} ${yA} ${b} ${yA}`:`H${b}`)+'H320',stroke:'#17705c','stroke-width':3,fill:'none','stroke-dasharray':'7 5'});
+  $('svgNote').textContent=(marked?'The lines leave swapped.':'The lines leave as they entered.')+' The lines are drawn from the interpreter\'s result; reading an arch as a swap is the analogy.'}
+function render(){$('expr').textContent=expr||'(nothing)';$('inp').value=expr;draw();const r=reduce(expr);
+  $('steps').replaceChildren(...(r.steps.length?r.steps:[null]).map((s,i)=>{const li=document.createElement('li');
+    if(!s){li.textContent='No rule applies. Already in simplest form.';return li}
+    const c=document.createElement('code');c.append(s.before.slice(0,s.at));const m=document.createElement('mark');m.textContent=s.before.substr(s.at,s.len);c.append(m,s.before.slice(s.at+s.len),' → ',s.after||'(nothing)');li.appendChild(c);
+    const sm=document.createElement('small');sm.textContent='step '+(i+1)+' · '+s.rule;li.appendChild(sm);return li}));
+  const marked=r.result==='()';
+  $('verdict').textContent=(expr?'':'Nothing drawn. ')+'After '+r.steps.length+' step'+(r.steps.length===1?'':'s')+': '+(marked?'one arch remains. However many you drew, this arrangement is worth exactly one crossing.':'nothing remains. Every arch has cancelled; this arrangement is worth no crossing at all.')+(expr==='((()))'?' This is the plate: three arches, one swap.':'');
+  $('peel').disabled=!expr}
+function set(s){s=s.replace(/\s/g,'');if(!wellFormed(s)){$('err').textContent='Not used: only ( and ) are allowed, and every arch must close.';return}$('err').textContent='';expr=s;render()}
+$('wrap').onclick=()=>{if(expr.length<=38)set('('+expr+')')};$('beside').onclick=()=>{if(expr.length<=38)set(expr+'()')};
+$('peel').onclick=()=>{const t=parse(expr);if(!t.length)return;const ser=n=>'('+n.map(ser).join('')+')';const last=t.pop();set(t.map(ser).join('')+last.map(ser).join(''))};
+$('clear').onclick=()=>set('');document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>set(b.dataset.p));
+$('set').onclick=()=>set($('inp').value);$('inp').onkeydown=e=>{if(e.key==='Enter')set($('inp').value)};
+$('tbl').replaceChildren(...[0,1,2,3,4,5,6].map(n=>{const r=reduce(nest(n)),got=r.result==='()'?'one arch':'nothing',pred=n%2?'one arch':'nothing',tr=document.createElement('tr');
+  [n,nest(n)||'(nothing)',got,r.steps.length,pred,got===pred?'✓':'✗'].forEach((c,i)=>{const td=document.createElement(i?'td':'th');td.textContent=c;if(n===3)td.style.fontWeight='700';tr.appendChild(td)});return tr}));
+const src=document.currentScript.textContent;
+$('rec').textContent='RULES AND MODEL (the code this page runs)\n'+src.slice(src.indexOf('/* BEGIN MODEL */')+17,src.indexOf('/* END MODEL */')).trim()+'\n\nPROVENANCE\nThe two rules are the initials of the primary arithmetic in G. Spencer-Brown, Laws of Form (1969): the law of crossing and the law of calling. They are stated here from general knowledge, not quoted from the book.\nThe interpreter applies the leftmost applicable rule until none applies. The arch drawing and the two lines are drawn in code from its result.\n\nLIMITS\nArithmetic only: no variables, so none of the algebra. Input is capped at 40 characters.\nThe swap reading is an analogy that holds for nested arches and fails for adjacent ones; the note above says so.\nNo network requests, no generated imagery, no language model.';
+render();
+</script></body></html>

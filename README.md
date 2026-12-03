@@ -14,6 +14,7 @@ We make worlds to discover what we could not imagine.
 
 - [Crate Digger](library/crate.html) · [Excavations](library/excavations.html) · [Analyses](library/analyses.html) · [SCION library](library/scion.html)
 - [SCION 000](theory/SCION_000.html) · [Argument](theory/argument.html) · [Manifesto](theory/manifesto.html) (Markdown sources alongside)
+- Experiments 002–004, hand-written deterministic toys built from deck slides 07, 13 and 05 (not model results): [the rain has stopped](experiments/rain.html) · [the crossed-out branch](experiments/crossed-out-branch.html) · [the crossing rule](experiments/crossing-rule.html)
 - [Experiment 001: operative equivalence](experiments/operative-equivalence.html) · [Contaminant conference deck](works/contaminant-presentation.html)
 - [Theory notebook](theory/notebook.html) · everything opens in the browser as a page; the original PDFs, ZIPs and PPTX stay in `readers/`, `archives/` and `works/` but nothing on the site requires downloading them
 

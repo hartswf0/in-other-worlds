@@ -117,7 +117,7 @@ PLATES = [
   ["S234", "S272", "S260", "S062", "S073"],
   "The operative version is the only one in the row that says what persists and what someone can now do. That is the difference being claimed.",
   "This plate is a specification for two of the argument’s proofs, the rain and the memory house. Both are proposed constructions, not completed demonstrations. It is the plate most worth building.",
-  "Specification · not yet built"),
+  "Specification · rain built as a toy (Experiment 002) · memory house not built"),
  (16, "16-vol02-fiction-fact", 1440, 790, "Vol. 02 / 01 · Fiction / Fact", "Mark sheet · marks 49–56",
   "Eight marks in black and red: The Mold, The Impression, Factum, The Useful Fiction, The Performative, The Cast-Off, Word / Deed, The Consequence. Each has a one-line gloss, for example “The cavity and its cast are different objects.” Heading: “A form is shaped. A deed leaves a world changed.”",
   ["S268", "S092", "S270"],
@@ -324,6 +324,9 @@ def index():
 <p>The spoil-sport who refuses the rules and the guest who brings different ones are part of the situation, not failures of it.</p></div></div>
 <h3 class="sub">Make the theory happen</h3><div class="grid">
 <a class="card" href="experiments/operative-equivalence.html"><span class="tag">Experiment 001 · runs here</span><h3>Same film. Different worlds.</h3><p>Three mechanisms, one appearance. Intervene to tell them apart.</p><span class="go">PLAY →</span></a>
+<a class="card" href="experiments/rain.html"><span class="tag">Experiment 002 · runs here</span><h3>The rain has stopped.</h3><p>Five versions of one sentence. Let it rain again and see which can answer.</p><span class="go">PLAY →</span></a>
+<a class="card" href="experiments/crossed-out-branch.html"><span class="tag">Experiment 003 · runs here</span><h3>The crossed-out branch.</h3><p>Switch one deed. See what is kept, what is invalidated and why.</p><span class="go">PLAY →</span></a>
+<a class="card" href="experiments/crossing-rule.html"><span class="tag">Experiment 004 · runs here</span><h3>The crossing rule.</h3><p>Two rewrite rules. Every arrangement of arches reduces to one or none.</p><span class="go">PLAY →</span></a>
 <a class="card" href="works/contaminant-presentation.html"><span class="tag">Talk · 29 slides</span><h3>Contaminant Jelly</h3><p>86 levels, 70 of them the same game. Swipe through the deck.</p><span class="go">OPEN →</span></a>
 <a class="card" href="https://hartswf0.github.io/contaminant-jelly/"><span class="tag">World</span><h3>Contaminant</h3><p>Cinematic signs become playable encounters.</p><span class="go">OPEN ↗</span></a>
 <a class="card" href="https://hartswf0.github.io/bolas/paeleo/abominable-house/"><span class="tag">World</span><h3>Abominable House</h3><p>Combinatorial film, deeds and situated knowledge.</p><span class="go">OPEN ↗</span></a>
@@ -363,6 +366,9 @@ def index():
 <a href="library/excavations-v2.html">Prime Archaeologist · pass 02 <span>Earlier edition</span></a>
 <a href="library/excavations-v1.html">Prime Archaeologist · pass 01 <span>Earlier edition</span></a>
 <a href="experiments/operative-equivalence.html">Experiment 001 · operative equivalence <span>Runs in the page</span></a>
+<a href="experiments/rain.html">Experiment 002 · the rain has stopped <span>Runs in the page</span></a>
+<a href="experiments/crossed-out-branch.html">Experiment 003 · the crossed-out branch <span>Runs in the page</span></a>
+<a href="experiments/crossing-rule.html">Experiment 004 · the crossing rule <span>Runs in the page</span></a>
 <a href="works/contaminant-presentation.html">Contaminant conference deck <span>29 slides</span></a></div>
 <p class="note"><strong>Evidence boundary.</strong> 273 preliminary source-checked dossiers and one unresolved identity (S252). The analyses are interpretations. The 274 SCIONs and SCION 000 are proposed architectures, not executed or validated swarms. The plates are generated images supplied by the author; quotations on them have not been checked against primary texts here. Word/world is poetic typography, not etymology. Check rights and sources before reuse.</p></div></section></main>
 <footer class="end"><div class="wrap"><p class="say">In other words, the same thing.</p><p class="say">In other worlds, not quite.</p>
@@ -535,9 +541,10 @@ dd{margin-top:4px;max-width:62ch}dd.make{font-size:17.5px}dd.goal{font:italic 18
 .cover .say{font:italic clamp(22px,4.6vw,34px)/1.25 var(--serif);max-width:26ch}
 .cover p.body{max-width:60ch;margin-top:16px}
 .acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
-.acts button{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--ink);border-top:8px solid var(--k);background:var(--card);padding:12px;min-height:84px}
-.acts button b{display:block;font:700 11.5px var(--mono);letter-spacing:.12em}.acts button span{font-weight:800;font-size:17px;line-height:1.15}
-.acts button small{display:block;font:12px var(--mono);color:var(--dim);margin-top:4px}
+.acts a:focus-visible{outline:3px solid var(--k);outline-offset:2px}a.run{display:inline-flex;align-items:center;min-height:46px;margin-top:12px;padding:8px 14px;background:var(--c);color:#fff;font-weight:800;text-decoration:none}
+.acts button,.acts a{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--ink);border-top:8px solid var(--k);background:var(--card);padding:12px;min-height:84px}
+.acts button b,.acts a b{display:block;font:700 11.5px var(--mono);letter-spacing:.12em}.acts button span,.acts a span{display:block;font-weight:800;font-size:17px;line-height:1.15}
+.acts button small,.acts a small{display:block;font:12px var(--mono);color:var(--dim);margin-top:4px}
 .note{border-left:5px solid var(--ink);background:#e9e4d6;padding:12px 14px;font-size:15px;margin-top:20px;max-width:70ch}
 nav{position:fixed;left:0;right:0;bottom:0;height:58px;display:flex;align-items:center;gap:7px;padding:8px clamp(10px,3vw,48px);background:var(--ink);z-index:5}
 nav a,nav button,nav select{font:inherit;color:var(--paper);background:#2b2b27;border:1px solid #55554d;border-radius:4px;min-height:42px;padding:6px 12px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
@@ -561,6 +568,9 @@ addEventListener('touchend',e=>{if(x0===null)return;const t=e.changedTouches[0],
 addEventListener('hashchange',()=>show((+location.hash.slice(1)||1)-1,false));show((+location.hash.slice(1)||1)-1,false);"""
 
 
+BUILT = {"S234": "rain", "S270": "crossed-out-branch", "S197": "crossing-rule"}
+
+
 def deck():
     assert len({d[1] for d in DECK}) == len(DECK) == 20 and {d[0] for d in DECK} == set(range(1, 21))
     opts = ['<option value="0">Start · Twenty plates, twenty instruments</option>']
@@ -572,7 +582,7 @@ def deck():
 <h1>Twenty plates,<br>twenty instruments</h1><p class="say">Each image is handed to a different SCION. Each SCION does one thing with it.</p>
 <p class="body">Twenty slides in four acts. On every slide: the plate, the instrument that takes it up, that instrument’s own stated goal, what it would make of this image, and the rule it must keep. No instrument is used twice.</p>
 <div class="acts">%s</div>
-<p class="note"><strong>What these are.</strong> Twenty briefs, not twenty results. Each goal and rule is quoted from the SCION register; each “what it makes” is a proposed assignment written for this deck. None has been executed. Swipe, use the arrows, or pick a slide below.</p></div></section>''' % acts)
+<p class="note"><strong>What these are.</strong> Twenty briefs, not twenty results. Each goal and rule is quoted from the SCION register; each “what it makes” is a proposed assignment written for this deck. Three have since been built as small deterministic toys (slides 05, 07 and 13, each marked “Run it”); the other seventeen have not been executed. Swipe, use the arrows, or pick a slide below.</p></div></section>''' % acts)
     for k, (n, sid, head, make) in enumerate(DECK):
         _, f, w, h, title, kind, *_ = PBY[n]
         r, at, col = ACTS[k // 5]
@@ -581,14 +591,15 @@ def deck():
         out.append('''<section class="slide" style="--c:%s"><div class="bar"><span><b>Act %s</b> · %s</span><span>%02d / 20</span></div>
 <div class="pic"><a href="../assets/plates/%s.webp"><img src="../assets/plates/%s-800.webp" srcset="../assets/plates/%s-800.webp 800w, ../assets/plates/%s.webp %dw" sizes="(max-width:820px) 100vw, 50vw" width="%d" height="%d" alt="%s"%s></a><small>Plate %02d · %s · <a href="../atlas/index.html#p%02d">reading</a></small></div>
 <div class="txt"><a class="chip" href="../library/scion.html#%s"><b>%s · %s</b><span>%s</span><i>after %s</i></a>
-<h2>%s</h2><dl><dt>What it makes of this plate</dt><dd class="make">%s</dd><dt>The instrument’s goal</dt><dd class="goal">%s</dd><dt>The rule it must keep</dt><dd class="rule">%s</dd></dl></div></section>''' % (
+<h2>%s</h2><dl><dt>What it makes of this plate</dt><dd class="make">%s</dd><dt>The instrument’s goal</dt><dd class="goal">%s</dd><dt>The rule it must keep</dt><dd class="rule">%s</dd></dl>%s</div></section>''' % (
             col, r, e(at), k + 1, f, f, f, f, w, w, h, e(title), "" if k == 0 else ' loading="lazy"', n, e(title), n,
-            sid, sid, e(s["family"].upper()), e(s["scion"].title()), e(s["title"]), e(head), e(make), e(s["goal"]), e(s["proof"])))
-    opts.append('<option value="21">End · What to build first</option>')
+            sid, sid, e(s["family"].upper()), e(s["scion"].title()), e(s["title"]), e(head), e(make), e(s["goal"]), e(s["proof"]),
+            '<a class="run" href="../experiments/%s.html">Built · run it →</a>' % BUILT[sid] if sid in BUILT else ""))
+    opts.append('<option value="21">End · What was built</option>')
     out.append('''<section class="slide cover"><div class="bar"><span>In Other Worlds · presentation</span><span>End</span></div><div>
-<h1>Pick one.<br>Build it.</h1><p class="say">The aim is not to make all media interchangeable. It is to discover what becomes possible because they are not.</p>
-<p class="body">Three of the twenty briefs are small enough to run in a page and would settle something: slide 07 (five versions of the rain, then let it rain again), slide 13 (switch on the crossed-out branch and recompute), and slide 05 (the crossing rule, which the drawing already passes). Experiment 001 shows the pattern they would follow.</p>
-<div class="acts"><button type="button" data-go="7" style="--k:#17705c"><b>SLIDE 07</b><span>The rain</span><small>Operative Description Lab</small></button><button type="button" data-go="13" style="--k:#b9691c"><b>SLIDE 13</b><span>The crossed-out branch</span><small>Counterfactual Deed Switch</small></button><button type="button" data-go="5" style="--k:#2550cc"><b>SLIDE 05</b><span>The crossing rule</span><small>Distinction Calculus Workshop</small></button><button type="button" data-go="0" style="--k:#181815"><b>START</b><span>Back to the beginning</span><small>00</small></button></div>
+<h1>Three built.<br>Seventeen open.</h1><p class="say">The aim is not to make all media interchangeable. It is to discover what becomes possible because they are not.</p>
+<p class="body">Three of the twenty briefs were small enough to run in a page, and now do: the rain (slide 07), the crossed-out branch (slide 13) and the crossing rule (slide 05). Each is a hand-written deterministic toy that states its rules and its limits. None is a model result, and none settles the plate it came from.</p>
+<div class="acts"><a href="../experiments/rain.html" style="--k:#17705c"><b>EXPERIMENT 002</b><span>The rain</span><small>From slide 07 · run it →</small></a><a href="../experiments/crossed-out-branch.html" style="--k:#b9691c"><b>EXPERIMENT 003</b><span>The crossed-out branch</span><small>From slide 13 · run it →</small></a><a href="../experiments/crossing-rule.html" style="--k:#2550cc"><b>EXPERIMENT 004</b><span>The crossing rule</span><small>From slide 05 · run it →</small></a><button type="button" data-go="0" style="--k:#181815"><b>START</b><span>Back to the beginning</span><small>00</small></button></div>
 <p class="note"><a href="../index.html">Worldtext</a> · <a href="../atlas/index.html">Plate atlas</a> · <a href="../experiments/operative-equivalence.html">Experiment 001</a> · <a href="../library/scion.html">All 274 SCIONs</a> · <a href="../theory/SCION_000.html">SCION 000</a></p></div></section>''')
     out.append('<div id="prog"></div><nav aria-label="Slides"><a href="../index.html" aria-label="Back to In Other Worlds">⌂</a><button id="prev" aria-label="Previous slide">←</button><button id="next" aria-label="Next slide">→</button><span id="count"></span><select id="sel" aria-label="Go to slide">%s</select></nav><script>%s</script></body></html>' % ("".join(opts), DECK_JS))
     (ROOT / "presentation").mkdir(exist_ok=True)

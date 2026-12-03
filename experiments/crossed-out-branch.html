@@ -1,0 +1,101 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#181815">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><title>Experiment 003 — The crossed-out branch · In Other Worlds</title><link rel="stylesheet" href="lab.css"><style>:root{--c:#b9691c}
+.slot{border:1px solid var(--ink);background:var(--card);padding:12px;margin-bottom:10px}.slot .tag{display:block;margin-bottom:8px}
+.k{font:700 11.5px var(--mono);letter-spacing:.06em;padding:3px 6px;color:#fff;display:inline-block}.k.kept{background:#17705c}.k.gone{background:var(--no)}.k.new{background:var(--c)}.k.cause{background:#2550cc}
+#rej{font-size:14.5px;color:var(--no);margin-top:8px;min-height:1.4em}</style></head><body>
+<a class="home" href="../index.html">&larr; In Other Worlds</a><main class="wrap">
+<p class="kick">Experiment 003 · brief from slide 13 · S270 Counterfactual Deed Switch</p>
+<h1>The crossed-out branch</h1>
+<p class="say">Take the branch the diagram crossed out. See what still holds.</p>
+<p class="lede">The source run stays on the left, untouched. On the right you change one deed, and the page re-runs the consequences and marks every artifact as kept, invalidated, new, or kept for a different reason. This is a small deterministic toy written for this page, not a model result, and its diagram is a schematic, not the plate.</p>
+<div class="brief"><a href="../presentation/index.html#14"><img src="../assets/plates/07-mark-entry-return-800.webp" alt="Plate 07"></a><div><b>The brief</b><p>Choose one deed. Preserve the canonical entry. Substitute the alternative. Recompute consequences and beliefs. Invalidate stale artifacts. Emit a branch delta. Leave the source history intact.</p></div></div>
+
+<h2>Switch a deed</h2>
+<div class="slot"><span class="tag">Deed 1 · canonical entry</span><div class="ctl"><button class="solid" aria-pressed="true" disabled>Enter</button><button id="rm">Remove this deed</button></div><p id="rej" role="status" aria-live="polite"></p></div>
+<div class="slot"><span class="tag">Deed 2 · at the fork</span><div class="ctl"><button data-fork="stairs">Climb the stairs · source</button><button data-fork="ledge">Walk the ledge · crossed out ×</button></div></div>
+<div class="slot" id="slot3"><span class="tag">Deed 3 · on the ledge</span><div class="ctl"><button data-stone="0">Keep walking</button><button data-stone="1">Drop a stone into the pool</button></div></div>
+
+<div class="grid" style="margin-top:14px">
+<section class="card"><div class="tag">Source history · locked</div><svg class="scene" id="svgS" viewBox="0 0 320 200" role="img" aria-label="Source run"></svg><ol class="log" id="logS"></ol>
+<div class="ctl" style="margin-top:10px"><button id="rerun">Re-run source and compare</button></div><p class="path" id="same" role="status" style="margin-top:8px"></p></section>
+<section class="card" style="border-width:3px;border-color:var(--c)"><div class="tag">Branch · yours</div><svg class="scene" id="svgB" viewBox="0 0 320 200" role="img" aria-label="Branch run"></svg><ol class="log" id="logB"></ol></section>
+</div>
+<p class="verdict" id="verdict" role="status" aria-live="polite"></p>
+
+<h2>Branch delta</h2>
+<div class="scroll"><table><thead><tr><th>Artifact</th><th>Source</th><th>Branch</th><th>Status</th></tr></thead><tbody id="tbl"></tbody></table></div>
+<h2>What the walker believes</h2>
+<div class="scroll"><table><thead><tr><th>Belief</th><th>Source</th><th>Branch</th></tr></thead><tbody id="bel"></tbody></table></div>
+
+<p class="note"><strong>What this shows and does not.</strong> Every consequence here carries its cause, so when a deed is switched the page can say which artifacts lose their cause, which survive, and which survive for a new reason. That is the whole of the brief, done on eight hand-written rules. It does not show what the plate's author meant by the crossed-out branch, and nothing here was learned from the image: the rules are an invented reading of it.</p>
+<details><summary>Rules and provenance</summary><pre id="rec"></pre></details>
+<div class="links"><a href="../presentation/index.html#14">Slide 13 →</a><a href="../atlas/index.html#p07">Plate 07 reading →</a><a href="../library/scion.html#S270">S270 instruction →</a><a href="rain.html">Experiment 002 →</a><a href="crossing-rule.html">Experiment 004 →</a></div>
+</main><script>
+/* BEGIN MODEL */
+// A run is a list of events. Each event may make an artifact and names the event that caused it.
+const SOURCE={enter:true,fork:'stairs',stone:false};
+function run(d){
+  if(!d.enter)throw new Error('canonical entry is preserved: a branch may not remove it');
+  const ev=[],add=(id,text,because,artifact)=>ev.push({id,text,because,artifact});
+  add('enter','The walker enters.','deed 1','entry');                                     // W1 entry is canonical
+  if(d.fork==='stairs'){
+    add('climb','The walker climbs the stairs.','deed 2','stairs climbed');               // W2
+    add('door','The arched door opens.','climb','open door');                             // W3 the door opens only from the top stair
+    add('land','The walker drops to the platform.','door','walker on platform');          // W4 the platform is reached only through the door
+    add('ripples','Ripples spread across the pool.','land','ripples');                    // W5 anything landing in the pool makes ripples
+    add('return','The swell carries the walker back to the door.','ripples','return loop')// W6 the return needs ripples AND a walker in the pool
+  }else{
+    add('ledge','The walker walks the ledge.','deed 2','ledge walked');                   // W7
+    if(d.stone){add('stone','The walker drops a stone.','deed 3','stone in pool');
+      add('ripples','Ripples spread across the pool.','stone','ripples')}                 // W5 again, different cause
+    add('end','The ledge ends at a wall. Nothing returns.',d.stone?'ripples, but no walker in the pool':'ledge','dead end') // W8
+  }
+  return ev}
+function beliefs(ev){const has=id=>ev.some(e=>e.id===id);return{
+  'The door can be opened':has('door'),'The pool answers what falls into it':has('ripples'),
+  'There is a way back':has('return'),'The ledge leads nowhere':has('end')}}
+function delta(src,br){const A=[...new Set([...src,...br].map(e=>e.artifact))];
+  return A.map(a=>{const s=src.find(e=>e.artifact===a),b=br.find(e=>e.artifact===a);
+    return{artifact:a,src:s?'because of '+s.because:'—',br:b?'because of '+b.because:'—',
+      status:s&&b?(s.because===b.because?'kept':'kept, new cause'):s?'invalidated':'new'}})}
+/* END MODEL */
+const SNAP=JSON.stringify(run(SOURCE));
+let deeds={...SOURCE};
+const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
+function el(p,n,a,t){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t)e.textContent=t;p.appendChild(e);return e}
+function draw(svg,ev){svg.replaceChildren();const has=id=>ev.some(e=>e.id===id),ink='#181815',dim='#b9b3a2',c='#b9691c';
+  const st=on=>({stroke:on?ink:dim,'stroke-width':on?3:2,fill:'none','stroke-linejoin':'round','stroke-linecap':'round'});
+  el(svg,'path',{d:'M8 150h52',...st(true)});el(svg,'text',{x:8,y:166,'font-size':11,'font-family':'monospace',fill:ink},'entry');
+  el(svg,'path',{d:'M60 150h18v-16h18v-16h18v-16h18v-16h18',...st(has('climb'))});
+  el(svg,'path',{d:'M150 86v-44a16 16 0 0 1 32 0v44',...st(has('door'))});if(has('door'))el(svg,'rect',{x:153,y:44,width:26,height:42,fill:c,opacity:.35});
+  el(svg,'path',{d:'M60 150h150',...st(has('ledge')),'stroke-dasharray':has('ledge')?'':'6 5'});el(svg,'path',{d:'M210 132v36',...st(has('ledge'))});
+  if(!has('ledge'))el(svg,'path',{d:'M128 142l14 16m0-16l-14 16',stroke:'#b8392b','stroke-width':3});
+  el(svg,'rect',{x:226,y:150,width:86,height:40,fill:'#2550cc',opacity:.18});el(svg,'path',{d:'M226 150v40h86v-40',...st(true)});
+  el(svg,'rect',{x:252,y:144,width:34,height:8,fill:has('land')?ink:dim});
+  if(has('ripples'))for(const r of[14,26,38])el(svg,'ellipse',{cx:269,cy:168,rx:r,ry:r/3.4,stroke:'#2550cc','stroke-width':1.6,fill:'none'});
+  if(has('land'))el(svg,'path',{d:'M182 70c50 0 86 20 87 68',...st(true),'stroke-dasharray':'3 5'});
+  if(has('return')){el(svg,'path',{d:'M290 140c20-70-50-110-104-94',stroke:c,'stroke-width':3,fill:'none'});el(svg,'path',{d:'M186 46l12-8m-12 8l10 9',stroke:c,'stroke-width':3,fill:'none'})}
+  if(has('stone')){el(svg,'path',{d:'M200 150c30-20 55-10 66 14',...st(true),'stroke-dasharray':'3 5'});el(svg,'circle',{cx:268,cy:168,r:4,fill:ink})}
+  const w=has('return')?[166,70]:has('land')?[269,132]:has('end')?[200,136]:[30,136];el(svg,'circle',{cx:w[0],cy:w[1],r:7,fill:c,stroke:ink,'stroke-width':2})}
+function log(ol,ev,other,isSrc){ol.replaceChildren(...ev.map(e=>{const li=document.createElement('li'),o=other.find(x=>x.artifact===e.artifact);
+  if(isSrc&&!o)li.className='stale';if(!isSrc&&(!o||o.because!==e.because))li.className='new';
+  li.textContent=e.text;const sm=document.createElement('small');sm.textContent='because of '+e.because+(isSrc&&!o?' · no longer caused in the branch':'')+(!isSrc&&o&&o.because!==e.because?' · in the source: '+o.because:'');li.appendChild(sm);return li}))}
+function render(){const src=run(SOURCE),br=run(deeds),d=delta(src,br),same=JSON.stringify(deeds)===JSON.stringify(SOURCE);
+  draw($('svgS'),src);draw($('svgB'),br);log($('logS'),src,br,true);log($('logB'),br,src,false);
+  document.querySelectorAll('[data-fork]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.fork===deeds.fork)));
+  document.querySelectorAll('[data-stone]').forEach(b=>{b.setAttribute('aria-pressed',String(deeds.fork==='ledge'&&(b.dataset.stone==='1')===deeds.stone));b.disabled=deeds.fork!=='ledge'});
+  const cls={kept:'kept','kept, new cause':'cause',invalidated:'gone',new:'new'};
+  $('tbl').replaceChildren(...d.map(r=>{const tr=document.createElement('tr');[r.artifact,r.src,r.br].forEach((c,i)=>{const td=document.createElement(i?'td':'th');td.textContent=c;tr.appendChild(td)});
+    const td=document.createElement('td'),s=document.createElement('span');s.className='k '+cls[r.status];s.textContent=r.status.toUpperCase();td.appendChild(s);tr.appendChild(td);return tr}));
+  const bs=beliefs(src),bb=beliefs(br);$('bel').replaceChildren(...Object.keys(bs).map(k=>{const tr=document.createElement('tr');[k,bs[k]?'believes it':'no evidence',bb[k]?'believes it':'no evidence'].forEach((c,i)=>{const td=document.createElement(i?'td':'th');td.textContent=c;if(i===2&&bs[k]!==bb[k])td.style.fontWeight='700';tr.appendChild(td)});return tr}));
+  const n=s=>d.filter(r=>r.status===s).length,rip=br.some(e=>e.id==='ripples');
+  $('verdict').textContent=same?'The branch is the source. Take the crossed-out ledge to see what breaks.':
+    n('invalidated')+' artifacts invalidated, '+n('new')+' new, '+n('kept')+' kept'+(n('kept, new cause')?', '+n('kept, new cause')+' kept for a new cause':'')+'. Do the ripples still spread? '+(rip?'Yes, but now because of the stone, not the landing.':'No: nothing lands in the pool.')+' Does the arrow still return to the door? No'+(rip?': there are ripples but no walker in the pool for them to carry.':'.')}
+document.querySelectorAll('[data-fork]').forEach(b=>b.onclick=()=>{deeds={enter:true,fork:b.dataset.fork,stone:false};$('rej').textContent='';render()});
+document.querySelectorAll('[data-stone]').forEach(b=>b.onclick=()=>{deeds={...deeds,stone:b.dataset.stone==='1'};render()});
+$('rm').onclick=()=>{try{run({...deeds,enter:false})}catch(e){$('rej').textContent='Rejected: '+e.message+'. The branch was not changed.'}};
+$('rerun').onclick=()=>{const ok=JSON.stringify(run(SOURCE))===SNAP;$('same').textContent=ok?'Re-ran the source just now: all '+JSON.parse(SNAP).length+' events are identical to the snapshot taken when the page loaded. The branch did not touch it.':'MISMATCH: the source history changed.'};
+const src=document.currentScript.textContent;
+$('rec').textContent='RULES AND MODEL (the code this page runs)\n'+src.slice(src.indexOf('/* BEGIN MODEL */')+17,src.indexOf('/* END MODEL */')).trim()+'\n\nPROVENANCE\nThe eight rules W1 to W8 were written by hand for this page as one reading of plate 07 (entry, stairs, arched door, drop, ripples, return arrow, crossed-out branch).\nThe diagram is a schematic drawn in code. The plate itself is linked above.\n\nLIMITS\nDeterministic toy: three deeds, at most three runs. "Beliefs" are four predicates over the event list, not a model of mind.\nNo network requests, no generated imagery, no language model.';
+render();
+</script></body></html>

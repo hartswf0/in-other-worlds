@@ -1,0 +1,103 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#181815">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><title>Experiment 002 — The rain has stopped · In Other Worlds</title><link rel="stylesheet" href="lab.css"><style>:root{--c:#17705c}.card.live svg{max-width:560px}</style></head><body>
+<a class="home" href="../index.html">&larr; In Other Worlds</a><main class="wrap">
+<p class="kick">Experiment 002 · brief from slide 07 · S234 Operative Description Lab</p>
+<h1>The rain has stopped</h1>
+<p class="say">Five versions of one sentence. Let it rain again and see which of them can answer.</p>
+<p class="lede">Each version below was produced by a real, stated pathway. All five agree at the end of the film. Then you intervene. This is a small deterministic toy written for this page, not a model result.</p>
+<div class="brief"><a href="../presentation/index.html#8"><img src="../assets/plates/15-operative-translation-800.webp" alt="Plate 15, operative translation"></a><div><b>The brief</b><p>Produce each version in the row by an actual pathway. Record what was really done for each. Then intervene once: let the rain start again. Only the versions that hold state can answer.</p></div></div>
+
+<h2>Intervene</h2>
+<div class="stick"><div class="ctl">
+<button id="step" class="solid">Step ▸</button><button id="play">Play</button><button id="end">Run to end of film</button>
+<button id="rain" class="go" aria-pressed="false">Let it rain again</button><button id="send">Send someone across</button><button id="reset">Reset</button>
+<span class="clock" id="clock" role="status"></span></div></div>
+
+<div class="grid">
+<section class="card live"><div class="tag">05 · Operative ? · a rule set with state</div><svg class="scene" id="live" viewBox="0 0 320 150" role="img" aria-label="The live world"></svg>
+<ul class="state" id="state"></ul><p class="path">Pathway: seven rules written for this page, run on every step. They are listed at the bottom.</p>
+<div class="v"><span class="pill yes" id="liveP">ANSWERS</span><span id="liveV"></span></div></section>
+<section class="card"><div class="tag">04 · Intersemiotic · a film</div><svg class="scene" id="film" viewBox="0 0 320 150" role="img" aria-label="The recorded film"></svg>
+<p class="path">Pathway: thirteen frames recorded from the rule set above while it ran the source script, before any intervention. It can be replayed. It cannot be asked anything.</p>
+<div class="v"><span class="pill" id="filmP"></span><span id="filmV"></span></div></section>
+<section class="card"><div class="tag">01 · Description</div><q>The rain has stopped.</q><p class="path">Pathway: typed by hand. The source.</p><div class="v"><span class="pill" data-s></span><span data-sv></span></div></section>
+<section class="card"><div class="tag">02 · Intralingual · rewording</div><q>The storm is over.</q><p class="path">Pathway: one entry in a hand-written rewording table. It keeps the truth condition and nothing else.</p><div class="v"><span class="pill" data-s></span><span data-sv></span></div></section>
+<section class="card"><div class="tag">03 · Interlingual · translation</div><q lang="es">Ha dejado de llover.</q><p class="path">Pathway: one entry in a hand-written translation table. No translation model was called.</p><div class="v"><span class="pill" data-s></span><span data-sv></span></div></section>
+</div>
+<p class="verdict" id="verdict" role="status" aria-live="polite"></p>
+
+<h2>What each version can answer</h2>
+<div class="scroll"><table><thead><tr><th>Version</th><th>Is it true now?</th><th>Is the ground wet?</th><th>Can someone cross?</th><th>Changes when the world does?</th></tr></thead><tbody id="tbl"></tbody></table></div>
+
+<p class="note"><strong>What this shows and does not.</strong> The sentences can be <em>checked</em> against the world, and that check is done here by the page, not by the sentences. The film is a faithful record of one run and of nothing after it. Only the rule set says what persists and what someone can now do. That is the difference plate 15 claims. It does not show that “operative” is a fourth kind of translation: the film here was made <em>from</em> the rules, so in this toy the operative version came first.</p>
+<details><summary>Rules, source script and provenance</summary><pre id="rec"></pre></details>
+<div class="links"><a href="../presentation/index.html#8">Slide 07 →</a><a href="../atlas/index.html#p15">Plate 15 reading →</a><a href="../library/scion.html#S234">S234 instruction →</a><a href="crossed-out-branch.html">Experiment 003 →</a><a href="crossing-rule.html">Experiment 004 →</a></div>
+</main><script>
+/* BEGIN MODEL */
+const FLOOD_LIMIT=.3, FAR=5;
+const script=t=>({rain:t>=1&&t<=3, send:t===6});           // the source script
+const init=()=>({t:0,raining:false,rained:false,wet:0,flood:0,walker:null,prints:[],crossed:0,refused:false});
+const r2=x=>Math.round(x*100)/100;
+function step(s,a){
+  s={...s,prints:s.prints.map(p=>({...p})),refused:false,t:s.t+1,raining:a.rain};
+  if(s.raining){s.rained=true;s.wet=r2(Math.min(1,s.wet+.34));s.flood=r2(Math.min(1,s.flood+.25));      // R1 rain wets and floods
+    s.prints=s.prints.map(p=>({x:p.x,o:r2(p.o-.5)})).filter(p=>p.o>0)}                                   // R2 rain washes footprints out
+  else{s.wet=r2(Math.max(0,s.wet-.04));s.flood=r2(Math.max(0,s.flood-.2))}                               // R3 ground dries slowly, flood drains faster
+  const open=!s.raining&&s.flood<=FLOOD_LIMIT;                                                           // R4 the road can be crossed only when open
+  if(s.walker===null){if(a.send){if(open)s.walker=0;else s.refused=true}}                                // R5 a crossing starts only if open
+  else if(open){s.walker++;if(s.wet>.15)s.prints.push({x:s.walker,o:1});                                 // R6 walking on wet ground leaves footprints that persist
+    if(s.walker>=FAR){s.crossed++;s.walker=null}}                                                        // R7 a walker caught by rain or flood waits
+  return s}
+const canCross=s=>!s.raining&&s.flood<=FLOOD_LIMIT;
+const stopped=s=>s.rained&&!s.raining;                    // truth condition shared by versions 01-03
+/* END MODEL */
+const FILM=[init()];for(let t=0;t<12;t++)FILM.push(step(FILM[t],script(t+1)));
+const sig=s=>JSON.stringify([s.raining,s.wet,s.flood,s.walker,s.prints,s.crossed]);
+let hist,rainOv,sendQ,first,timer;
+function reset(){hist=[init()];rainOv=null;sendQ=false;first=null;stop();render()}
+function advance(){const s=hist[hist.length-1];if(s.t>=40){stop();return}const b=script(s.t+1);
+  hist.push(step(s,{rain:rainOv===null?b.rain:rainOv,send:sendQ||(first===null&&b.send)}));sendQ=false;render()}
+function stop(){clearInterval(timer);timer=null;document.getElementById('play').textContent='Play'}
+const NS='http://www.w3.org/2000/svg';
+function el(p,n,a){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e}
+function draw(svg,s){svg.replaceChildren();
+  el(svg,'rect',{width:320,height:150,fill:s.raining?'#c9cfd1':'#eef0ea'});
+  el(svg,'rect',{y:96,width:320,height:54,fill:'#b9b3a2'});
+  el(svg,'rect',{y:96,width:320,height:54,fill:'#2b3a44',opacity:(s.wet*.55).toFixed(2)});
+  if(s.flood>0)el(svg,'rect',{y:(124-s.flood*30).toFixed(1),width:320,height:(s.flood*30+26).toFixed(1),fill:'#2550cc',opacity:.42});
+  el(svg,'rect',{x:4,y:86,width:26,height:12,fill:'#181815'});el(svg,'rect',{x:290,y:86,width:26,height:12,fill:'#181815'});
+  for(const p of s.prints)el(svg,'ellipse',{cx:40+p.x*46,cy:118+(p.x%2?5:-3),rx:6,ry:3.2,fill:'#181815',opacity:p.o});
+  if(s.raining)for(let i=0;i<34;i++){const x=(i*37+s.t*13)%320,y=(i*23+s.t*31)%92;el(svg,'path',{d:`M${x} ${y}l-4 12`,stroke:'#2550cc','stroke-width':1.6})}
+  if(s.walker!==null){const x=40+s.walker*46;el(svg,'circle',{cx:x,cy:84,r:6,fill:'#181815'});el(svg,'path',{d:`M${x} 90v18m0 0l-6 12m6-12l6 12m-13-22h14`,stroke:'#181815','stroke-width':3,fill:'none','stroke-linecap':'round'})}
+  for(let i=0;i<s.crossed;i++)el(svg,'circle',{cx:303-i*9,cy:78,r:4,fill:'#17705c'})}
+function render(){const s=hist[hist.length-1],f=FILM[Math.min(s.t,12)],$=id=>document.getElementById(id);
+  draw($('live'),s);draw($('film'),f);
+  let div=null;for(let t=0;t<hist.length;t++){if(sig(hist[t])!==sig(FILM[Math.min(t,12)])){div=t;break}}
+  $('clock').textContent='t = '+s.t+(first===null?' · following the source script':' · you intervened at t = '+first);
+  $('state').replaceChildren(...[['rain',s.raining?'falling':'not falling'],['ground',s.wet>.15?'wet '+s.wet:'dry'],['flood',s.flood],['footprints',s.prints.length],['walker',s.walker===null?(s.refused?'refused: road closed':'none'):'at '+s.walker+' of '+FAR],['crossed',s.crossed],['road',canCross(s)?'open':'closed']].map(([k,v])=>{const li=document.createElement('li');li.textContent=k+': '+v;return li}));
+  $('liveV').textContent=(s.raining?'It is raining. ':s.rained?'The rain has stopped. ':'It has not rained yet. ')+(s.wet>.15?'The ground is wet. ':'The ground is dry. ')+(s.prints.length?s.prints.length+' footprint'+(s.prints.length>1?'s persist. ':' persists. '):'')+(canCross(s)?'Someone can cross.':'No one can cross.');
+  const tr=stopped(s);document.querySelectorAll('[data-s]').forEach(p=>{p.textContent=tr?'TRUE NOW':'FALSE NOW';p.className='pill '+(tr?'yes':'no')});
+  document.querySelectorAll('[data-sv]').forEach(p=>p.textContent=tr?'Checked against the live world by this page. The string itself has not changed since t = 0.':(s.rained?'It is raining again. The string still says what it said at t = 0.':'It has not rained yet. The string already says it has stopped.'));
+  $('filmP').textContent=div===null?'MATCHES THE WORLD':'DIVERGED AT t = '+div;$('filmP').className='pill '+(div===null?'yes':'no');
+  $('filmV').textContent=(s.t>12?'The film has ended and holds its last frame. ':'Frame '+s.t+' of 12. ')+(div===null?'So far it shows what the live world shows.':'It still shows the run that was recorded.');
+  const y='yes',n='no',cant='cannot say';
+  const rows=[['01 Description',tr?y:n,cant,cant,n],['02 Rewording',tr?y:n,cant,cant,n],['03 Translation',tr?y:n,cant,cant,n],
+    ['04 Film',div===null?'shows it':'shows the old run',f.wet>.15?'shows wet':'shows dry',f.walker!==null||f.crossed?'shows a crossing':'shows none',n],
+    ['05 Rule set',stopped(s)?y:n,s.wet>.15?y:n,canCross(s)?y:n,y]];
+  $('tbl').replaceChildren(...rows.map(r=>{const tr=document.createElement('tr');r.forEach((c,i)=>{const td=document.createElement(i?'td':'th');td.textContent=c;tr.appendChild(td)});return tr}));
+  $('verdict').textContent=s.t===0?'Nothing has happened yet. Press Step, or run to the end of the film, then intervene.':
+    div===null&&!tr?(s.rained?'The world still matches the film, and it is raining: the three sentences are false at this moment and cannot say so.':'It has not rained yet. The three sentences already say it has stopped.'):div===null?(s.t>=12?'All five versions agree: the rain has stopped, the ground is wet, footprints persist, someone crossed. Now let it rain again.':'All five versions agree so far.'):
+    'After your intervention at t = '+first+': '+(tr?'the three sentences happen to be true again, though none of them changed. ':'the three sentences are now false and cannot say so. ')+'The film still shows the recorded run. Only the rule set changed: '+$('liveV').textContent;
+  $('rain').textContent=s.raining?'Stop the rain':(s.rained?'Let it rain again':'Make it rain');$('rain').setAttribute('aria-pressed',String(rainOv===true));
+  $('send').disabled=s.walker!==null}
+const $=id=>document.getElementById(id);
+$('step').onclick=()=>{stop();advance()};
+$('play').onclick=()=>{if(timer){stop();return}$('play').textContent='Pause';timer=setInterval(advance,650)};
+$('end').onclick=()=>{stop();while(hist[hist.length-1].t<12)advance()};
+$('rain').onclick=()=>{const s=hist[hist.length-1];if(first===null)first=s.t+1;rainOv=!s.raining;advance()};
+$('send').onclick=()=>{const s=hist[hist.length-1];if(first===null)first=s.t+1;if(rainOv===null)rainOv=s.raining;sendQ=true;advance()};
+$('reset').onclick=reset;
+const src=document.currentScript.textContent;
+$('rec').textContent='RULES AND MODEL (the code this page runs)\n'+src.slice(src.indexOf('/* BEGIN MODEL */')+17,src.indexOf('/* END MODEL */')).trim()+'\n\nSOURCE SCRIPT\nRain falls on steps 1 to 3. Someone is sent across on step 6. The film is steps 0 to 12 of that run.\n\nPATHWAYS\n01 typed by hand. 02 and 03 are single entries in hand-written tables; no language model was called.\n04 was recorded from 05. 05 is the rule set above.\n\nLIMITS\nDeterministic toy. The numbers (how fast the road floods and dries) are chosen for legibility, not measured.\nThe truth check on the sentences is one predicate written by hand: it has rained, and it is not raining now.\nNo network requests, no generated imagery.';
+reset();
+</script></body></html>
