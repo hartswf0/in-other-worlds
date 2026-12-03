@@ -267,6 +267,7 @@ def manifest():
 
 if __name__ == "__main__":
     import worldtext; worldtext.build()
+    import guide; guide.build()
     theory()
     for path, (css, js, home) in PAGES.items():
         inject(path, css, js, home)

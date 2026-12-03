@@ -12,6 +12,7 @@ We make worlds to discover what we could not imagine.
 - [Presentation](presentation/index.html): the twenty plates ordered into four acts, each slide taken up by a different SCION (twenty briefs; twelve built as toys, eight not executed)
 - [Plate atlas](atlas/index.html): twenty images in `assets/plates/`, each read under the SCION 000 instruction, with encounters, changes and gaps
 
+- [Field guide](guide/index.html): all 274 SCIONs at a glance. One plain line each, one of the six mark families, one of twelve operations, and an icon drawn by rule from those two. Lines and sorting live in `research/scion/so-what.txt` (written in one pass from the register; not checked against the full instructions); `tools/guide.py` draws the icons and the page
 - [Crate Digger](library/crate.html) · [Excavations](library/excavations.html) · [Analyses](library/analyses.html) · [SCION library](library/scion.html)
 - [SCION 000](theory/SCION_000.html) · [Argument](theory/argument.html) · [Manifesto](theory/manifesto.html) (Markdown sources alongside)
 - Experiments 002–004, hand-written deterministic toys built from deck slides 07, 13 and 05 (not model results): [the rain has stopped](experiments/rain.html) · [the crossed-out branch](experiments/crossed-out-branch.html) · [the crossing rule](experiments/crossing-rule.html)
