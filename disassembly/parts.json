@@ -1,0 +1,773 @@
+{
+ "note": "Regions are hand-set boxes in source pixels of field-atlas/media/<id>.webp. One reader. 'live' names a part in disassembly/parts.js.",
+ "sheets": [
+  {
+   "id": "V039",
+   "title": "Experimental media lab",
+   "world": "night",
+   "made": "A lab's front page. Nineteen panels, and under the styling they are eleven kinds of piece: a masthead, three definitions, one pipeline, three working panes, two relation diagrams, a statement, and the specs (logo, colour, type, texture, icons) that dress them.",
+   "parts": [
+    {
+     "n": 1,
+     "name": "Masthead",
+     "box": [
+      0,
+      0,
+      290,
+      290
+     ],
+     "component": "masthead",
+     "reads": "In Other Worlds™ / EXPERIMENTAL MEDIA LAB / Things could be otherwise. / FILM / GAME / SYSTEM / ARCHIVE / GENERATE / PLAY / COMPARE / REVISE",
+     "becomes": "Site header: name, one line, four nouns, four verbs. The verbs are the lab's navigation.",
+     "live": "masthead"
+    },
+    {
+     "n": 2,
+     "name": "Compound-eye hero",
+     "box": [
+      290,
+      0,
+      955,
+      320
+     ],
+     "component": "hero",
+     "reads": "No text. A sphere of hexagonal lenses, each holding a different scene.",
+     "becomes": "Kept as an image. In code it is the shape hex+repeat; the missing mark for the hexagon would be drawn from this.",
+     "live": null
+    },
+    {
+     "n": 3,
+     "name": "Three terms",
+     "box": [
+      975,
+      0,
+      1536,
+      215
+     ],
+     "component": "term",
+     "reads": "soft cinema: generative, intuitive, malleable / database cinema: indexed, searchable, recombinable / cineosis: a state of cinematic becoming",
+     "becomes": "Three definition cards. Each should carry one Volume 02 mark and one link to its SCION.",
+     "live": "terms"
+    },
+    {
+     "n": 4,
+     "name": "Pipeline",
+     "box": [
+      975,
+      220,
+      1536,
+      315
+     ],
+     "component": "graph",
+     "reads": "TEXT → VIDEO → GAME → RENDER → ARCHIVE, with two return arcs",
+     "becomes": "The sheet's one sentence. A five-node graph with two returns; takes all three layers.",
+     "live": "g:pipeline"
+    },
+    {
+     "n": 5,
+     "name": "Logo system",
+     "box": [
+      0,
+      295,
+      272,
+      590
+     ],
+     "component": "type",
+     "reads": "Logo lockups in several sizes and grounds. Small captions not legible at this size.",
+     "becomes": "Not rebuilt. The masthead uses hex+repeat+open as a stand-in logo.",
+     "live": null
+    },
+    {
+     "n": 6,
+     "name": "Colour",
+     "box": [
+      0,
+      590,
+      272,
+      680
+     ],
+     "component": "palette",
+     "reads": "A strip of swatches. Hex values not legible at this size.",
+     "becomes": "Swatches read by eye, not from printed values. Compare the labelled palette on V034.",
+     "live": "palette:lab"
+    },
+    {
+     "n": 7,
+     "name": "Type system",
+     "box": [
+      0,
+      685,
+      272,
+      890
+     ],
+     "component": "type",
+     "reads": "IOW Grotesk Variable / IOW Serif Display. Specimen lines.",
+     "becomes": "Two invented faces. The site uses system sans and Georgia in the same two roles.",
+     "live": null
+    },
+    {
+     "n": 8,
+     "name": "REC viewport",
+     "box": [
+      275,
+      322,
+      652,
+      522
+     ],
+     "component": "pane",
+     "reads": "REC ● 00:03:17:12",
+     "becomes": "A pane with a recording state and a running timecode: the film side of the lab.",
+     "live": "rec"
+    },
+    {
+     "n": 9,
+     "name": "World console",
+     "box": [
+      655,
+      322,
+      1030,
+      522
+     ],
+     "component": "pane",
+     "reads": "world_03 > move > interact > record > branch",
+     "becomes": "A pane that takes four commands: the game side. Rebuilt as a toy with one counter.",
+     "live": "console"
+    },
+    {
+     "n": 10,
+     "name": "Code window",
+     "box": [
+      1048,
+      325,
+      1320,
+      520
+     ],
+     "component": "code",
+     "reads": "def branch(world, action): alt = world.copy() / alt.apply(action) / return multiverse.add(alt) … for w in multiverse: render(w, style=\"soft\") / compare(w, ref=\"cineosis\")",
+     "becomes": "A code pane. The code is a picture of code: nothing defines multiverse, render or compare.",
+     "live": "code:branch"
+    },
+    {
+     "n": 11,
+     "name": "Lens study",
+     "box": [
+      1328,
+      322,
+      1536,
+      522
+     ],
+     "component": "hero",
+     "reads": "No text. One lens seen close.",
+     "becomes": "Kept as an image.",
+     "live": null
+    },
+    {
+     "n": 12,
+     "name": "Text / video / code overlap",
+     "box": [
+      275,
+      527,
+      570,
+      737
+     ],
+     "component": "venn",
+     "reads": "TEXT / VIDEO / CODE in three overlapping circles",
+     "becomes": "The overlap diagram already in the design language, with three fixed labels.",
+     "live": "venn"
+    },
+    {
+     "n": 13,
+     "name": "Branch tree",
+     "box": [
+      572,
+      527,
+      1085,
+      737
+     ],
+     "component": "branch",
+     "reads": "A tree of worlds splitting left to right. Node labels not legible.",
+     "becomes": "The branch diagram: one path solid (taken), the others dashed (not taken).",
+     "live": "branch"
+    },
+    {
+     "n": 14,
+     "name": "Globe with callouts",
+     "box": [
+      1088,
+      527,
+      1536,
+      737
+     ],
+     "component": "hero",
+     "reads": "A globe with callout lines. Callout text not legible.",
+     "becomes": "Not rebuilt. It is a labelled image: a hero plus pins.",
+     "live": null
+    },
+    {
+     "n": 15,
+     "name": "Statement",
+     "box": [
+      275,
+      740,
+      530,
+      985
+     ],
+     "component": "statement",
+     "reads": "A medium for moving between possible, executable, experienced and represented worlds. Not a single world, but a method for making others.",
+     "becomes": "The one paragraph that says what the lab is. Belongs directly under the masthead.",
+     "live": "statement"
+    },
+    {
+     "n": 16,
+     "name": "Contact sheet 001–004",
+     "box": [
+      537,
+      755,
+      742,
+      975
+     ],
+     "component": "strip",
+     "reads": "Four numbered stills: a sack at a door.",
+     "becomes": "A strip of numbered stills. This is the unmade film 'the sack at the door' (V082).",
+     "live": null
+    },
+    {
+     "n": 17,
+     "name": "World builder",
+     "box": [
+      760,
+      755,
+      1108,
+      975
+     ],
+     "component": "graph",
+     "reads": "Describe / Imagine / Construct → Compare / Revise → Render / Play / Archive. Timeline 00:00 to 00:09.",
+     "becomes": "The pipeline again as three columns, with a timeline. Same graph component, plus a scrubber.",
+     "live": "g:builder"
+    },
+    {
+     "n": 18,
+     "name": "Material / texture",
+     "box": [
+      1135,
+      745,
+      1536,
+      880
+     ],
+     "component": "texture",
+     "reads": "Texture swatches. Captions not legible.",
+     "becomes": "Not rebuilt. Would become background tokens per world.",
+     "live": null
+    },
+    {
+     "n": 19,
+     "name": "Iconography",
+     "box": [
+      1135,
+      890,
+      1536,
+      975
+     ],
+     "component": "icons",
+     "reads": "A row of small interface icons.",
+     "becomes": "The same icon family as V033 and V034. Rebuilt once, in the kit.",
+     "live": "grammar"
+    }
+   ]
+  },
+  {
+   "id": "V040",
+   "title": "Cineosis poster",
+   "world": "screen",
+   "made": "A poster that is really a procedure. Take away the sphere and the torn paper and what is left is seven numbered steps, one five-part axis, a loop of code, six database fields and three terms.",
+   "parts": [
+    {
+     "n": 1,
+     "name": "Title",
+     "box": [
+      20,
+      10,
+      335,
+      215
+     ],
+     "component": "masthead",
+     "reads": "IN OTHER WORLDS",
+     "becomes": "Masthead, poster weight.",
+     "live": null
+    },
+    {
+     "n": 2,
+     "name": "Tagline",
+     "box": [
+      350,
+      10,
+      860,
+      90
+     ],
+     "component": "statement",
+     "reads": "One line of display type. Not transcribed at this size.",
+     "becomes": "Statement slot.",
+     "live": null
+    },
+    {
+     "n": 3,
+     "name": "Claim",
+     "box": [
+      880,
+      10,
+      1190,
+      95
+     ],
+     "component": "statement",
+     "reads": "A translation apparatus for moving between cinema / games / code / data / software",
+     "becomes": "The poster's definition. The five nouns are the five nodes of the axis below.",
+     "live": null
+    },
+    {
+     "n": 4,
+     "name": "Seven steps",
+     "box": [
+      20,
+      225,
+      150,
+      360
+     ],
+     "component": "stepper",
+     "reads": "01 DESCRIBE 02 IMAGINE 03 CONSTRUCT 04 PLAY 05 RENDER 06 COMPARE 07 REGENERATE",
+     "becomes": "A stepper. Seven verbs in order, and the seventh returns to the first.",
+     "live": "stepper"
+    },
+    {
+     "n": 5,
+     "name": "Cinema strip",
+     "box": [
+      420,
+      120,
+      720,
+      245
+     ],
+     "component": "strip",
+     "reads": "A strip of film frames.",
+     "becomes": "Still strip.",
+     "live": null
+    },
+    {
+     "n": 6,
+     "name": "Game view",
+     "box": [
+      850,
+      300,
+      1190,
+      430
+     ],
+     "component": "pane",
+     "reads": "A game viewport with a figure on a path.",
+     "becomes": "Pane: the game side. The console toy on V039 stands in.",
+     "live": null
+    },
+    {
+     "n": 7,
+     "name": "Code",
+     "box": [
+      1010,
+      495,
+      1180,
+      690
+     ],
+     "component": "code",
+     "reads": "def world(): while True: observe() simulate() render() yield world",
+     "becomes": "Code window. This one is honest about being a loop.",
+     "live": "code:loop"
+    },
+    {
+     "n": 8,
+     "name": "Database fields",
+     "box": [
+      830,
+      775,
+      1190,
+      935
+     ],
+     "component": "icons",
+     "reads": "[scene] [action] [render] [state] [version] [world]",
+     "becomes": "Six field names. These are the columns a real archive of runs would need.",
+     "live": "fields"
+    },
+    {
+     "n": 9,
+     "name": "Software operations loop",
+     "box": [
+      840,
+      950,
+      1190,
+      1065
+     ],
+     "component": "graph",
+     "reads": "A small loop of operations. Labels not legible.",
+     "becomes": "Graph, not rebuilt: labels unread.",
+     "live": null
+    },
+    {
+     "n": 10,
+     "name": "Compound sphere",
+     "box": [
+      215,
+      235,
+      830,
+      1010
+     ],
+     "component": "hero",
+     "reads": "No text. The lens sphere, larger, with torn-paper labels over it.",
+     "becomes": "Kept as an image.",
+     "live": null
+    },
+    {
+     "n": 11,
+     "name": "Three torn labels",
+     "box": [
+      10,
+      420,
+      330,
+      560
+     ],
+     "component": "term",
+     "reads": "soft cinema (also: database cinema, cineosis, on two more torn labels lower down)",
+     "becomes": "The same three term cards as V039.",
+     "live": "terms"
+    },
+    {
+     "n": 12,
+     "name": "Axis",
+     "box": [
+      130,
+      1140,
+      1010,
+      1180
+     ],
+     "component": "graph",
+     "reads": "CINEMA ↔ GAME ↔ CODE ↔ DATA ↔ OPERATIONS",
+     "becomes": "A five-node graph where every edge runs both ways. Takes all three layers.",
+     "live": "g:axis"
+    },
+    {
+     "n": 13,
+     "name": "Worlds as iterations",
+     "box": [
+      20,
+      1195,
+      860,
+      1300
+     ],
+     "component": "strip",
+     "reads": "A row of small world thumbnails, each a variant of the last.",
+     "becomes": "Still strip of versions. Would be filled from real runs.",
+     "live": null
+    },
+    {
+     "n": 14,
+     "name": "Footer",
+     "box": [
+      880,
+      1195,
+      1190,
+      1300
+     ],
+     "component": "statement",
+     "reads": "A recursive media ecology for other worlds.",
+     "becomes": "Statement, closing.",
+     "live": null
+    }
+   ]
+  },
+  {
+   "id": "V033",
+   "title": "Icon language sheet",
+   "world": "paper",
+   "made": "A second icon language, separate from the 79 marks. Thirty-two labelled icons in four rows say what kind of thing something is (a medium, an operation, a world part, a relation); four example lines show them used as sentences.",
+   "parts": [
+    {
+     "n": 1,
+     "name": "Title",
+     "box": [
+      20,
+      10,
+      300,
+      290
+     ],
+     "component": "masthead",
+     "reads": "IN OTHER WORLDS / icon language",
+     "becomes": "Masthead.",
+     "live": null
+    },
+    {
+     "n": 2,
+     "name": "Four hero concepts",
+     "box": [
+      310,
+      20,
+      1260,
+      290
+     ],
+     "component": "hero",
+     "reads": "Multimedia as world / Generative world / Branching realities / Archive ↔ Simulation",
+     "becomes": "Four large glossy emblems. Kept as images; each restates a diagram the site has (overlap, loop, branch, pair).",
+     "live": null
+    },
+    {
+     "n": 3,
+     "name": "Slogan",
+     "box": [
+      1270,
+      40,
+      1448,
+      250
+     ],
+     "component": "statement",
+     "reads": "A short slogan block. Not transcribed.",
+     "becomes": "Statement slot.",
+     "live": null
+    },
+    {
+     "n": 4,
+     "name": "Media",
+     "box": [
+      22,
+      343,
+      1425,
+      478
+     ],
+     "component": "icons",
+     "reads": "text, image, video, film, audio, archive, database",
+     "becomes": "Seven medium icons: what kind of thing sits at a node.",
+     "live": null
+    },
+    {
+     "n": 5,
+     "name": "Operations",
+     "box": [
+      22,
+      488,
+      1425,
+      622
+     ],
+     "component": "icons",
+     "reads": "describe, imagine, build, render, compare, branch, regenerate, transform, loop",
+     "becomes": "Nine operation icons. They overlap the Volume 02 marks: an icon names the operation, a mark says what it does to a world.",
+     "live": null
+    },
+    {
+     "n": 6,
+     "name": "World / Game",
+     "box": [
+      22,
+      632,
+      1425,
+      778
+     ],
+     "component": "icons",
+     "reads": "world, portal, path, grid, map, player, executable, simulation",
+     "becomes": "Eight world-part icons. 'portal' is the door the mark set lacks.",
+     "live": null
+    },
+    {
+     "n": 7,
+     "name": "Relations",
+     "box": [
+      22,
+      786,
+      1425,
+      922
+     ],
+     "component": "icons",
+     "reads": "translate, overlap, remix, recurse, layer, network, signal, variant",
+     "becomes": "Eight relation icons: what kind of edge joins two nodes.",
+     "live": null
+    },
+    {
+     "n": 8,
+     "name": "Usage examples",
+     "box": [
+      20,
+      945,
+      1448,
+      1070
+     ],
+     "component": "graph",
+     "reads": "text → video → game → code / archive → instrument → world / imagine → build → render → variant / branch → simulate → loop",
+     "becomes": "Four icon sentences. These are graphs with no branches: the same component as the pipeline.",
+     "live": "usage"
+    }
+   ]
+  },
+  {
+   "id": "V034",
+   "title": "Spectral brand guide",
+   "world": "night",
+   "made": "A world, specified. Eight named colours, six named materials, ten named motifs and twelve control icons: enough to define a sixth world token set, and a list that maps almost one-to-one onto the thirteen shapes.",
+   "parts": [
+    {
+     "n": 1,
+     "name": "Title",
+     "box": [
+      20,
+      20,
+      420,
+      450
+     ],
+     "component": "masthead",
+     "reads": "IN OTHER WORLDS, spectral lockup",
+     "becomes": "Masthead.",
+     "live": null
+    },
+    {
+     "n": 2,
+     "name": "Hero spheres",
+     "box": [
+      420,
+      20,
+      1230,
+      470
+     ],
+     "component": "hero",
+     "reads": "No text. Lens spheres in spectral colour.",
+     "becomes": "Kept as an image.",
+     "live": null
+    },
+    {
+     "n": 3,
+     "name": "Slogans",
+     "box": [
+      1240,
+      40,
+      1448,
+      430
+     ],
+     "component": "statement",
+     "reads": "Stacked slogans. Not transcribed.",
+     "becomes": "Statement slot.",
+     "live": null
+    },
+    {
+     "n": 4,
+     "name": "Secondary marks",
+     "box": [
+      20,
+      490,
+      320,
+      810
+     ],
+     "component": "type",
+     "reads": "Alternate lockups and monograms.",
+     "becomes": "Not rebuilt.",
+     "live": null
+    },
+    {
+     "n": 5,
+     "name": "Core motifs",
+     "box": [
+      335,
+      490,
+      1060,
+      810
+     ],
+     "component": "icons",
+     "reads": "compound facets, portals, film strips, branching paths, world layers, waveforms, grids, orbital circles, global flows, spectral contours",
+     "becomes": "Ten motifs. Eight are shapes the language already has; 'world layers' has no shape of its own and is built here as frame+repeat.",
+     "live": "motifs"
+    },
+    {
+     "n": 6,
+     "name": "Palette and materials",
+     "box": [
+      1085,
+      490,
+      1448,
+      810
+     ],
+     "component": "palette",
+     "reads": "Deep Space #06070C, Electric Blue #0B4BFF, Spectral Cyan #00F0FF, Magenta Field #FF2ED6, Acid Lime #C8FF2E, Infrared Red #FF4B2B, Mantle Orange #FF8A3C (?), Light Sand #F2ECE1. Materials: risograph / halftone, print / paper, interference, thermal / lava, atmospheric, archival / grain",
+     "becomes": "World tokens. One value (Mantle Orange) is uncertain between #FF8A3C and #FFBA3C and is marked with a question mark.",
+     "live": "palette:spectral"
+    },
+    {
+     "n": 7,
+     "name": "Icon grammar",
+     "box": [
+      20,
+      825,
+      735,
+      935
+     ],
+     "component": "icons",
+     "reads": "play, pause, rec, loop, mix, layers, archive, code, game, world, remix, explore",
+     "becomes": "Twelve control icons. Rebuilt in the kit; 'mix' is drawn with the remix icon.",
+     "live": "grammar"
+    },
+    {
+     "n": 8,
+     "name": "Brand language",
+     "box": [
+      750,
+      825,
+      1448,
+      1000
+     ],
+     "component": "statement",
+     "reads": "A paragraph of brand voice. Not transcribed.",
+     "becomes": "Statement slot.",
+     "live": null
+    }
+   ]
+  },
+  {
+   "id": "V038",
+   "title": "Media wheel",
+   "world": "bench",
+   "made": "One diagram. Eight media sit on a ring around a tunnel, and each hands on to the next. Remove the photographs in the lenses and it is an eight-node cycle: the pipeline of V039 bent into a circle with three more stations.",
+   "parts": [
+    {
+     "n": 1,
+     "name": "Centre tunnel",
+     "box": [
+      545,
+      330,
+      985,
+      690
+     ],
+     "component": "hero",
+     "reads": "No text. A tunnel of frames receding.",
+     "becomes": "Kept as an image. In code: door+nest+repeat.",
+     "live": null
+    },
+    {
+     "n": 2,
+     "name": "Ring of eight lenses",
+     "box": [
+      235,
+      125,
+      1300,
+      890
+     ],
+     "component": "graph",
+     "reads": "Eight circular lenses, each with a scene and an interface icon: text, play, game, code, film, loop, layers, camera. Arrows run clockwise.",
+     "becomes": "A round graph. Takes all three layers; the icons were on the sheet already, which is why this one reads fastest.",
+     "live": "g:wheel"
+    },
+    {
+     "n": 3,
+     "name": "Corner registration marks",
+     "box": [
+      0,
+      0,
+      235,
+      125
+     ],
+     "component": "texture",
+     "reads": "Print registration marks at the corners.",
+     "becomes": "The .iow-reg component.",
+     "live": null
+    }
+   ]
+  }
+ ]
+}
