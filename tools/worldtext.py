@@ -359,6 +359,7 @@ def index():
 <a class="card" href="guide/index.html"><span class="tag">Start here · 274 at a glance</span><h3>Field guide</h3><p>What each SCION does, in one line, with an icon, a family and an operation.</p><span class="go">OPEN →</span></a>
 <a class="card" href="library/scion.html"><span class="tag">274 instruments</span><h3>SCION library</h3><p>Every site as a standalone system instruction.</p><span class="go">OPEN →</span></a>
 <a class="card" href="theory/SCION_000.html"><span class="tag">000 · meta-apparatus</span><h3>SCION 000</h3><p>Compose local theories, test encounters, revise the apparatus.</p><span class="go">READ →</span></a>
+<a class="card" href="language/index.html"><span class="tag">79 marks · read blind · buildable</span><h3>Mark language</h3><p>The marks as a language: thirteen shapes, eight operators, what two blind readers made of each mark, and a bench for building new ones in code.</p><span class="go">OPEN →</span></a>
 <a class="card" href="design/index.html"><span class="tag">Five worlds · 53 marks · 8 diagrams</span><h3>Design language</h3><p>The hundred images turned into rules and code: colours for five worlds, marks cut out to be repainted, diagrams that change world.</p><span class="go">OPEN →</span></a>
 <a class="card" href="continuum/index.html"><span class="tag">100 images · one page</span><h3>Continuum</h3><p>Every image in one unframed scroll through five worlds, each rated and given one job.</p><span class="go">OPEN →</span></a>
 <a class="card" href="atlas/index.html"><span class="tag">20 plates</span><h3>Plate atlas</h3><p>Every image, read through SCION 000: observed, proposed, in tension.</p><span class="go">OPEN →</span></a></div>
@@ -374,7 +375,7 @@ def index():
 <a href="library/crate.html">Complete research reader · all dossiers and analyses <span>274 sites · searchable</span></a>
 <a href="library/excavations.html">Prime Archaeologist · final excavation <span>Pass 03</span></a>
 <a href="library/analyses.html">Master Analyst · complete analysis <span>274 analyses</span></a>
-<a href="design/index.html">Design language · five worlds, cut-out marks, diagrams in code <span>Draft 1</span></a><a href="continuum/index.html">Continuum · all 100 images, rated, in one scroll <span>One page</span></a>
+<a href="language/index.html">Mark language · shapes, marks read blind, a bench to build with <span>Four pages</span></a><a href="design/index.html">Design language · five worlds, cut-out marks, diagrams in code <span>Draft 1</span></a><a href="continuum/index.html">Continuum · all 100 images, rated, in one scroll <span>One page</span></a>
 <a href="guide/index.html">Field guide · what each of the 274 does <span>One line each</span></a>
 <a href="library/scion.html">SCION · all 274 system instructions <span>Full text</span></a>
 <a href="library/excavations-v2.html">Prime Archaeologist · pass 02 <span>Earlier edition</span></a>

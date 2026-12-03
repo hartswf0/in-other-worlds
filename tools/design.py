@@ -181,7 +181,7 @@ document.querySelectorAll('.iow-choice button').forEach(b=>b.onclick=()=>{b.pare
 def mark(m, size=None):
     one = "acc" not in m["layers"]
     return '<span class="iow-mark%s" role="img" aria-label="%s" style="--m:url(marks/%s-ink.png);%s--fc:var(--f%d)%s"></span>' % (
-        " one" if one else "", e(m["name"]), m["id"], "" if one else "--a:url(marks/%s-acc.png);" % m["id"], m["family"], ";--size:%dpx" % size if size else "")
+        " one" if one else "", e(m["name"]), m["id"], "" if one else "--a:url(marks/%s-acc.png);" % m["id"], m["family"] or 2, ";--size:%dpx" % size if size else "")
 
 
 def build():
@@ -201,7 +201,7 @@ def build():
         ms = [m for m in marks if m["family"] == i and m["number"]]
         fams += '<div class="fam" style="--fc:var(--f%d)"><div><h3>%02d %s</h3><p>%s</p></div><div class="mks">%s</div></div>' % (
             i, i, name, verb, "".join('<div class="mk">%s%s<small>%d</small></div>' % (mark(m), e(m["name"]), m["number"]) for m in ms))
-    embl = "".join('<div class="mk">%s%s<small>%s</small></div>' % (mark(m), e(m["name"]), m["source"]) for m in marks if not m["number"])
+    embl = "".join('<div class="mk">%s%s<small>%s</small></div>' % (mark(m), e(m["name"]), m["source"]) for m in marks if m.get("set", "Emblems") == "Emblems")
     sizes = "".join("<div>%s</div>" % "".join(mark(mby[i], s) for s in (20, 32, 64)) for i in ("m50", "m63", "m76", "m81", "m94", "e032", "e009"))
     sent = "".join((mark(mby[i], 56) + ('<span class="ar">→</span>' if k < 2 else "")) for k, i in enumerate(("m50", "m76", "m94")))
     dgs = "".join('<div class="dg" id="d-%s"><h3>%s</h3><p>%s</p>%s<p class="in">Drawn from %s</p></div>' % (
@@ -221,7 +221,7 @@ def build():
 <link rel="icon" href="../favicon.svg" type="image/svg+xml"><title>Design language — five worlds, one set of marks · In Other Worlds</title>
 <meta name="description" content="How the hundred images of In Other Worlds become a design language: five worlds as tokens, fifty-three cut-out marks, eight diagrams that change world, four components.">
 <link rel="stylesheet" href="worlds.css"><style>%s</style></head><body data-world="paper">
-<nav class="top"><a href="../index.html">&larr; In Other Worlds</a><a href="#worlds">Worlds</a><a href="#colour">Colour</a><a href="#marks">Marks</a><a href="#diagrams">Diagrams</a><a href="#components">Components</a><a href="#all">All 100</a><a href="../continuum/index.html">Continuum</a></nav>
+<nav class="top"><a href="../index.html">&larr; In Other Worlds</a><a href="#worlds">Worlds</a><a href="#colour">Colour</a><a href="#marks">Marks</a><a href="#diagrams">Diagrams</a><a href="#components">Components</a><a href="#all">All 100</a><a href="../language/index.html">Mark language</a><a href="../continuum/index.html">Continuum</a></nav>
 <div class="sw" role="group" aria-label="Choose a world">%s</div>
 <header class="wrap"><p class="kick" style="margin-top:28px">Design language · draft 1</p><h1>Five worlds, one set of marks</h1>
 <p class="say">A mark keeps its shape when it changes world. Only its ground and its light change.</p>
@@ -243,7 +243,7 @@ def build():
 <p>Thin-line marks (the route, the arches, the six forces on V012) fall apart first. They are emblems for covers, not icons for buttons.</p>
 <h3>Marks in a row</h3><p>The night-world icon sheet (V033) writes sequences: text, then video, then game, then code. The same can be done with the paper marks. This row is a proposal, not something found in the images.</p>
 <div class="sent">%s<p>Leave a trace. Carry it into action. Revise the tool.</p></div>
-<p class="rule">Not cut out: the ten glyphs of V001, the forty symbols of V023, the tiles of V042, V057 and V059, and the glossy icons of V033. They are filed under Glyph below and wait for the same treatment. The field guide’s 274 rule-drawn icons are a separate set and have not been replaced by these.</p></section>
+<p class="rule">All 79 traced marks, as moving vector drawings with a blind reading of each, are in the <a href="../language/index.html">mark language</a>. The field guide’s 274 rule-drawn icons are a separate set and have not been replaced by these.</p></section>
 <section id="diagrams"><h2>Diagrams across worlds</h2><p>Eight figures keep returning: in a chat capture, on a poster, in handwriting, on a black board. Each is drawn here once, in code, with no colour of its own. Change the world in the bar above and every figure changes with it. Under each are the images it was drawn from and the world each of those lives in.</p>
 <div class="dgs">%s</div>
 <p class="rule">A diagram owns its shape and its words. The world owns its colour. One accent per diagram, on the edge that matters.</p></section>
