@@ -322,11 +322,20 @@ def index():
 <p>Play is a temporary order inside the ordinary one. Its test is intervention: three door mechanisms can produce exactly the same film, and only acting on them shows they are different worlds.</p>
 <p>What passes between a film and a game is a relation, not an object: attraction and repulsion, concealment and revelation, anticipation and interruption, pursuit and escape, repetition and deviation, knowledge and ignorance. Six forces are only worth naming if they yield six games a player can tell apart. That has not been shown.</p>
 <p>The spoil-sport who refuses the rules and the guest who brings different ones are part of the situation, not failures of it.</p></div></div>
-<h3 class="sub">Make the theory happen</h3><div class="grid">
+<h3 class="sub" id="experiments">Make the theory happen</h3><div class="grid">
 <a class="card" href="experiments/operative-equivalence.html"><span class="tag">Experiment 001 · runs here</span><h3>Same film. Different worlds.</h3><p>Three mechanisms, one appearance. Intervene to tell them apart.</p><span class="go">PLAY →</span></a>
 <a class="card" href="experiments/rain.html"><span class="tag">Experiment 002 · runs here</span><h3>The rain has stopped.</h3><p>Five versions of one sentence. Let it rain again and see which can answer.</p><span class="go">PLAY →</span></a>
 <a class="card" href="experiments/crossed-out-branch.html"><span class="tag">Experiment 003 · runs here</span><h3>The crossed-out branch.</h3><p>Switch one deed. See what is kept, what is invalidated and why.</p><span class="go">PLAY →</span></a>
 <a class="card" href="experiments/crossing-rule.html"><span class="tag">Experiment 004 · runs here</span><h3>The crossing rule.</h3><p>Two rewrite rules. Every arrangement of arches reduces to one or none.</p><span class="go">PLAY →</span></a>
+<a class="card" href="experiments/forking-histories.html"><span class="tag">Experiment 005 · runs here</span><h3>Six histories.</h3><p>Six branches with written commitments. Which can both be true?</p><span class="go">PLAY →</span></a>
+<a class="card" href="experiments/open-the-line.html"><span class="tag">Experiment 006 · runs here</span><h3>Open the line.</h3><p>One parameter opens a line into a room. Find the door.</p><span class="go">PLAY →</span></a>
+<a class="card" href="experiments/cloud-and-blocks.html"><span class="tag">Experiment 007 · runs here</span><h3>Cloud and blocks.</h3><p>Two coupled media. Remove one and see if the other notices.</p><span class="go">PLAY →</span></a>
+<a class="card" href="experiments/two-arrows.html"><span class="tag">Experiment 008 · runs here</span><h3>Two arrows.</h3><p>Lock what would count against the claim, then run the sealed cases.</p><span class="go">PLAY →</span></a>
+<a class="card" href="experiments/eight-deeds.html"><span class="tag">Experiment 009 · runs here</span><h3>Eight deeds.</h3><p>Eight marks as deeds with conditions. Inadmissible ones are refused.</p><span class="go">PLAY →</span></a>
+<a class="card" href="experiments/six-forces.html"><span class="tag">Experiment 010 · runs here</span><h3>Six forces.</h3><p>Six named forces as grey boxes. Which collapse when played?</p><span class="go">PLAY →</span></a>
+<a class="card" href="experiments/land-decides.html"><span class="tag">Experiment 011 · runs here</span><h3>The land decides.</h3><p>Sentences propose changes. The land accepts or refuses, with exact undo.</p><span class="go">PLAY →</span></a>
+<a class="card" href="experiments/speech-acts.html"><span class="tag">Experiment 012 · runs here</span><h3>Four ways to say it.</h3><p>Report, propose, command, suppose: four contracts over one room.</p><span class="go">PLAY →</span></a>
+<a class="card" href="experiments/three-versions.html"><span class="tag">Experiment 013 · runs here</span><h3>Three versions.</h3><p>Division, composition, deletion. What each version keeps and is good for.</p><span class="go">PLAY →</span></a>
 <a class="card" href="works/contaminant-presentation.html"><span class="tag">Talk · 29 slides</span><h3>Contaminant Jelly</h3><p>86 levels, 70 of them the same game. Swipe through the deck.</p><span class="go">OPEN →</span></a>
 <a class="card" href="https://hartswf0.github.io/contaminant-jelly/"><span class="tag">World</span><h3>Contaminant</h3><p>Cinematic signs become playable encounters.</p><span class="go">OPEN ↗</span></a>
 <a class="card" href="https://hartswf0.github.io/bolas/paeleo/abominable-house/"><span class="tag">World</span><h3>Abominable House</h3><p>Combinatorial film, deeds and situated knowledge.</p><span class="go">OPEN ↗</span></a>
@@ -369,6 +378,15 @@ def index():
 <a href="experiments/rain.html">Experiment 002 · the rain has stopped <span>Runs in the page</span></a>
 <a href="experiments/crossed-out-branch.html">Experiment 003 · the crossed-out branch <span>Runs in the page</span></a>
 <a href="experiments/crossing-rule.html">Experiment 004 · the crossing rule <span>Runs in the page</span></a>
+<a href="experiments/forking-histories.html">Experiment 005 · six histories <span>Runs in the page</span></a>
+<a href="experiments/open-the-line.html">Experiment 006 · open the line <span>Runs in the page</span></a>
+<a href="experiments/cloud-and-blocks.html">Experiment 007 · cloud and blocks <span>Runs in the page</span></a>
+<a href="experiments/two-arrows.html">Experiment 008 · two arrows <span>Runs in the page</span></a>
+<a href="experiments/eight-deeds.html">Experiment 009 · eight deeds <span>Runs in the page</span></a>
+<a href="experiments/six-forces.html">Experiment 010 · six forces <span>Runs in the page</span></a>
+<a href="experiments/land-decides.html">Experiment 011 · the land decides <span>Runs in the page</span></a>
+<a href="experiments/speech-acts.html">Experiment 012 · four ways to say it <span>Runs in the page</span></a>
+<a href="experiments/three-versions.html">Experiment 013 · three versions <span>Runs in the page</span></a>
 <a href="works/contaminant-presentation.html">Contaminant conference deck <span>29 slides</span></a></div>
 <p class="note"><strong>Evidence boundary.</strong> 273 preliminary source-checked dossiers and one unresolved identity (S252). The analyses are interpretations. The 274 SCIONs and SCION 000 are proposed architectures, not executed or validated swarms. The plates are generated images supplied by the author; quotations on them have not been checked against primary texts here. Word/world is poetic typography, not etymology. Check rights and sources before reuse.</p></div></section></main>
 <footer class="end"><div class="wrap"><p class="say">In other words, the same thing.</p><p class="say">In other worlds, not quite.</p>
@@ -568,7 +586,8 @@ addEventListener('touchend',e=>{if(x0===null)return;const t=e.changedTouches[0],
 addEventListener('hashchange',()=>show((+location.hash.slice(1)||1)-1,false));show((+location.hash.slice(1)||1)-1,false);"""
 
 
-BUILT = {"S234": "rain", "S270": "crossed-out-branch", "S197": "crossing-rule"}
+BUILT = {"S234": "rain", "S270": "crossed-out-branch", "S197": "crossing-rule",
+         "S091": "forking-histories", "S219": "open-the-line", "S229": "cloud-and-blocks", "S198": "two-arrows", "S268": "eight-deeds", "S264": "six-forces", "S272": "land-decides", "S098": "speech-acts", "S231": "three-versions"}
 
 
 def deck():
@@ -582,7 +601,7 @@ def deck():
 <h1>Twenty plates,<br>twenty instruments</h1><p class="say">Each image is handed to a different SCION. Each SCION does one thing with it.</p>
 <p class="body">Twenty slides in four acts. On every slide: the plate, the instrument that takes it up, that instrument’s own stated goal, what it would make of this image, and the rule it must keep. No instrument is used twice.</p>
 <div class="acts">%s</div>
-<p class="note"><strong>What these are.</strong> Twenty briefs, not twenty results. Each goal and rule is quoted from the SCION register; each “what it makes” is a proposed assignment written for this deck. Three have since been built as small deterministic toys (slides 05, 07 and 13, each marked “Run it”); the other seventeen have not been executed. Swipe, use the arrows, or pick a slide below.</p></div></section>''' % acts)
+<p class="note"><strong>What these are.</strong> Twenty briefs, not twenty results. Each goal and rule is quoted from the SCION register; each “what it makes” is a proposed assignment written for this deck. Twelve have since been built as small deterministic toys, each marked “Built · run it” on its slide; the other eight have not been executed. Swipe, use the arrows, or pick a slide below.</p></div></section>''' % acts)
     for k, (n, sid, head, make) in enumerate(DECK):
         _, f, w, h, title, kind, *_ = PBY[n]
         r, at, col = ACTS[k // 5]
@@ -597,10 +616,10 @@ def deck():
             '<a class="run" href="../experiments/%s.html">Built · run it →</a>' % BUILT[sid] if sid in BUILT else ""))
     opts.append('<option value="21">End · What was built</option>')
     out.append('''<section class="slide cover"><div class="bar"><span>In Other Worlds · presentation</span><span>End</span></div><div>
-<h1>Three built.<br>Seventeen open.</h1><p class="say">The aim is not to make all media interchangeable. It is to discover what becomes possible because they are not.</p>
-<p class="body">Three of the twenty briefs were small enough to run in a page, and now do: the rain (slide 07), the crossed-out branch (slide 13) and the crossing rule (slide 05). Each is a hand-written deterministic toy that states its rules and its limits. None is a model result, and none settles the plate it came from.</p>
+<h1>Twelve built.<br>Eight open.</h1><p class="say">The aim is not to make all media interchangeable. It is to discover what becomes possible because they are not.</p>
+<p class="body">Twelve of the twenty briefs now run in a page, each as a hand-written deterministic toy that states its rules and its limits. None is a model result, and none settles the plate it came from. The eight still open need what a page of fixed rules cannot supply: players (slides 09, 11, 15), a real image generator (slide 16), the forty-eight marks transcribed (slide 19), or a design that would not simply repeat Experiment 001 (slides 02, 04, 08).</p>
 <div class="acts"><a href="../experiments/rain.html" style="--k:#17705c"><b>EXPERIMENT 002</b><span>The rain</span><small>From slide 07 · run it →</small></a><a href="../experiments/crossed-out-branch.html" style="--k:#b9691c"><b>EXPERIMENT 003</b><span>The crossed-out branch</span><small>From slide 13 · run it →</small></a><a href="../experiments/crossing-rule.html" style="--k:#2550cc"><b>EXPERIMENT 004</b><span>The crossing rule</span><small>From slide 05 · run it →</small></a><button type="button" data-go="0" style="--k:#181815"><b>START</b><span>Back to the beginning</span><small>00</small></button></div>
-<p class="note"><a href="../index.html">Worldtext</a> · <a href="../atlas/index.html">Plate atlas</a> · <a href="../experiments/operative-equivalence.html">Experiment 001</a> · <a href="../library/scion.html">All 274 SCIONs</a> · <a href="../theory/SCION_000.html">SCION 000</a></p></div></section>''')
+<p class="note"><a href="../index.html">Worldtext</a> · <a href="../atlas/index.html">Plate atlas</a> · <a href="../index.html#experiments">All twelve built experiments</a> · <a href="../experiments/operative-equivalence.html">Experiment 001</a> · <a href="../library/scion.html">All 274 SCIONs</a> · <a href="../theory/SCION_000.html">SCION 000</a></p></div></section>''')
     out.append('<div id="prog"></div><nav aria-label="Slides"><a href="../index.html" aria-label="Back to In Other Worlds">⌂</a><button id="prev" aria-label="Previous slide">←</button><button id="next" aria-label="Next slide">→</button><span id="count"></span><select id="sel" aria-label="Go to slide">%s</select></nav><script>%s</script></body></html>' % ("".join(opts), DECK_JS))
     (ROOT / "presentation").mkdir(exist_ok=True)
     (ROOT / "presentation/index.html").write_text("\n".join(out), encoding="utf-8")

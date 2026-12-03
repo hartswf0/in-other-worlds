@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#181815">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><title>Experiment 010 — Six forces · In Other Worlds</title><link rel="stylesheet" href="lab.css"><style>:root{--c:#b9691c}</style></head><body>
+<a class="home" href="../index.html">&larr; In Other Worlds</a><main class="wrap">
+<p class="kick">Experiment 010 · brief from slide 14 · S264 Sign Mechanic Differentiator</p>
+<h1>Six forces</h1>
+<p class="say">Six names. How many of them are different to play?</p>
+<p class="lede">Each force is built as a grey box with a written contract: what it touches, what the player may do, what changes. The page then plays every box through the same four input scripts and compares what happened. Boxes that behave identically are registered as one mechanic with two names. This is a small deterministic toy written for this page, not a model result.</p>
+<div class="brief"><a href="../presentation/index.html#15"><img src="../assets/plates/08-six-relational-forces-800.webp" alt="Plate 08"></a><div><b>The brief</b><p>For each of the six forces write a mechanic contract: the body parameter it touches, the action it permits, the state it changes. Build each as a grey box. Keep a register of the forces that collapse into one another when played.</p></div></div>
+<h2>Play a box</h2><div class="ctl" id="pick"></div>
+<svg class="scene" id="svg" viewBox="0 0 330 70" role="img" aria-label="Grey box"></svg><ul class="state" id="state"></ul>
+<div class="ctl" style="margin-top:10px"><button id="L">← Step left</button><button id="W">Wait</button><button id="R">Step right →</button><button id="reset">Reset</button></div>
+<h2>Change a contract</h2><div class="ctl"><button id="oc" aria-pressed="false">Pursuit can catch</button><button id="ok" aria-pressed="true">Knowledge persists</button><button id="od" aria-pressed="true">Repetition deviates near you</button></div>
+<p class="verdict" id="verdict" role="status" aria-live="polite"></p>
+<h2>Contracts and register</h2><div class="scroll"><table><thead><tr><th>Force</th><th>Touches</th><th>You may</th><th>Changes</th><th>Responds to the player</th><th>Collapses with</th></tr></thead><tbody id="tbl"></tbody></table></div>
+<p class="note"><strong>What this shows and does not.</strong> A name is not a mechanic. As first written, pursuit and attraction are the same box, and the register says so; give pursuit a catch and they separate. Switch off deviation and repetition stops answering the player at all, which makes it a tint. The six contracts are one hand-written reading of six line figures. “Identical under four scripts” is evidence of collapse, not proof, and nothing here says how any of it feels to play.</p>
+<details><summary>Rules and provenance</summary><pre id="rec"></pre></details>
+<div class="links"><a href="../presentation/index.html#15">Slide 14 →</a><a href="../atlas/index.html#p08">Plate 08 reading →</a><a href="../library/scion.html#S264">S264 instruction →</a><a href="../index.html#experiments">All experiments →</a></div>
+</main><script src="lab.js"></script><script>
+/* BEGIN MODEL */
+// One line, eleven places. You are A. The other body is B. Each force is a rule for one step; act is -1, 0 or +1.
+const init=()=>({a:2,b:7,vis:true,knows:false,timer:4,events:0,phase:0,caught:false});
+const sgn=x=>x>0?1:x<0?-1:0, clamp=x=>Math.max(0,Math.min(10,x)), LOOP=[7,8,9,8];
+const FORCES={
+ attraction:{name:'Attraction / repulsion',touches:'distance',may:'move',changes:'where B is',fields:['b'],
+   step:(s,o)=>{if(Math.abs(s.a-s.b)>1)s.b+=sgn(s.a-s.b)}},
+ pursuit:{name:'Pursuit / escape',touches:'distance',may:'move',changes:'where B is; with a catch, whether you are caught',fields:['b','caught'],
+   step:(s,o)=>{if(Math.abs(s.a-s.b)>1)s.b+=sgn(s.a-s.b);if(o.catch&&Math.abs(s.a-s.b)<=1)s.caught=true}},
+ concealment:{name:'Concealment / revelation',touches:'line of sight',may:'move',changes:'whether B can be seen',fields:['vis'],
+   step:(s,o)=>{s.vis=Math.abs(s.a-s.b)<=3}},
+ knowledge:{name:'Knowledge / ignorance',touches:'line of sight',may:'move',changes:'whether B can be seen; what you know',fields:['vis','knows'],
+   step:(s,o)=>{s.vis=Math.abs(s.a-s.b)<=3;s.knows=o.persist?(s.knows||s.vis):s.vis}},
+ anticipation:{name:'Anticipation / interruption',touches:'time',may:'move, which interrupts',changes:'a countdown; how many times it has fired',fields:['timer','events'],
+   step:(s,o,act)=>{if(act)s.timer=4;else if(--s.timer===0){s.events++;s.timer=4}}},
+ repetition:{name:'Repetition / deviation',touches:'pattern',may:'move',changes:'where B is in its loop',fields:['b'],
+   step:(s,o)=>{s.phase=(s.phase+1+(o.deviate&&Math.abs(s.a-s.b)<=2?1:0))%4;s.b=LOOP[s.phase]}}};
+function step(k,s,act,o){s={...s};if(s.caught)return s;s.a=clamp(s.a+act);FORCES[k].step(s,o,act);return s}
+const SCRIPTS=[Array(12).fill(0),Array(12).fill(1),Array(12).fill(-1),[1,1,1,1,-1,-1,-1,-1,-1,0,0,0]];
+function traces(k,o){return SCRIPTS.map(sc=>{let s=init();const tr=FORCES[k].fields.map(()=>[]);for(const act of sc){s=step(k,s,act,o);FORCES[k].fields.forEach((f,i)=>tr[i].push(s[f]))}
+  return [...new Set(tr.map(t=>t.join(',')))].filter(t=>new Set(t.split(',')).size>1).sort().join('|')})}
+const signature=(k,o)=>traces(k,o).join(' / ');                         // what changed over time, whatever the field is called; fields that never moved are dropped
+const responds=(k,o)=>new Set(traces(k,o)).size>1;                      // do different inputs give different outcomes?
+function register(o){const K=Object.keys(FORCES),out={};K.forEach(k=>out[k]=K.filter(j=>j!==k&&signature(j,o)===signature(k,o)));return out}
+/* END MODEL */
+let cur='attraction',s=init(),o={catch:false,persist:true,deviate:true};const K=Object.keys(FORCES);
+function render(){$('pick').replaceChildren(...K.map(k=>H('button',{'aria-pressed':cur===k,text:FORCES[k].name,onclick:()=>{cur=k;s=init();render()}})));
+  const svg=$('svg');svg.replaceChildren();S(svg,'rect',{width:330,height:70,fill:'#d9d6cc'});for(let i=0;i<=10;i++)S(svg,'rect',{x:5+i*29.5,y:22,width:26,height:26,fill:'#c4c0b3',stroke:'#8d897c'});
+  const seen=!(cur==='concealment'||cur==='knowledge')||s.vis;S(svg,'rect',{x:9+s.b*29.5,y:26,width:18,height:18,fill:seen?'#6b6b63':'none',stroke:'#6b6b63','stroke-dasharray':seen?'':'3 3','stroke-width':2});
+  S(svg,'circle',{cx:18+s.a*29.5,cy:35,r:9,fill:'#181815'});S(svg,'text',{x:18+s.a*29.5,y:14,'font-size':11,'font-family':'monospace','text-anchor':'middle'},'A');S(svg,'text',{x:18+s.b*29.5,y:62,'font-size':11,'font-family':'monospace','text-anchor':'middle'},'B');
+  $('state').replaceChildren(...['a',...FORCES[cur].fields].filter((f,i,a)=>a.indexOf(f)===i).map(f=>H('li',{text:({a:'you',b:'B',vis:'B visible',knows:'you know where B is',timer:'countdown',events:'fired',caught:'caught'})[f]+': '+s[f]})));
+  ['L','W','R'].forEach(id=>$(id).disabled=s.caught);$('oc').setAttribute('aria-pressed',o.catch);$('ok').setAttribute('aria-pressed',o.persist);$('od').setAttribute('aria-pressed',o.deviate);
+  const reg=register(o),groups=[];K.forEach(k=>{if(!groups.some(g=>g.includes(k)))groups.push([k,...reg[k]])});const tints=K.filter(k=>!responds(k,o));
+  $('verdict').textContent='Six names, '+groups.length+' distinct mechanic'+(groups.length===1?'':'s')+' under these contracts.'+groups.filter(g=>g.length>1).map(g=>' '+g.map(k=>FORCES[k].name).join(' and ')+' behave identically: one mechanic, '+g.length+' labels.').join('')+tints.map(k=>' '+FORCES[k].name+' does not respond to anything you do: a tint, not a mechanic.').join('');
+  rows($('tbl'),K.map(k=>[FORCES[k].name,FORCES[k].touches,FORCES[k].may,FORCES[k].changes,responds(k,o)?pill('YES','ok'):pill('NO','bad'),reg[k].length?pill(reg[k].map(j=>FORCES[j].name).join(', '),'bad'):'none found']))}
+const act=a=>()=>{s=step(cur,s,a,o);render()};$('L').onclick=act(-1);$('W').onclick=act(0);$('R').onclick=act(1);$('reset').onclick=()=>{s=init();render()};
+$('oc').onclick=()=>{o.catch=!o.catch;s=init();render()};$('ok').onclick=()=>{o.persist=!o.persist;s=init();render()};$('od').onclick=()=>{o.deviate=!o.deviate;s=init();render()};
+rec(document.currentScript,'PROVENANCE\nThe six names are the labels on plate 08. The six step rules and the four input scripts were written by hand for this page.\n\nLIMITS\nEach force is built on its first term only (attraction, not repulsion). Collapse is judged on four twelve-step scripts from one starting position; two boxes could agree on these and differ elsewhere. No players were involved.');
+render();
+</script></body></html>

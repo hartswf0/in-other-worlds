@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#181815">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><title>Experiment 008 — Two arrows · In Other Worlds</title><link rel="stylesheet" href="lab.css"><style>:root{--c:#17705c}</style></head><body>
+<a class="home" href="../index.html">&larr; In Other Worlds</a><main class="wrap">
+<p class="kick">Experiment 008 · brief from slide 10 · S198 Discriminating Experiment Engine</p>
+<h1>Two arrows</h1>
+<p class="say">Say what would count against you. Then you may look.</p>
+<p class="lede">The claim under test is “the apparatus changed”, as opposed to “only that one world was patched”. Three sealed cases wait below. You must choose, and lock, the observation that would count against the claim before any case can be run. This is a small deterministic toy written for this page, not a model result.</p>
+<div class="brief"><a href="../presentation/index.html#11"><img src="../assets/plates/05-levels-of-intervention-800.webp" alt="Plate 05"></a><div><b>The brief</b><p>Turn “revise the world” and “revise the apparatus” into predictions. If the apparatus really changed, the next unrelated world should be built differently. Say in advance what result would count against that, and do not change the criterion afterwards.</p></div></div>
+<h2>1 · Preregister</h2><p class="path" id="regn"></p><div class="ctl" id="crit" style="margin-top:8px"></div>
+<div class="ctl" style="margin-top:8px"><button id="lock" class="go">Lock this registration</button><button id="newreg">Start a new preregistration</button></div>
+<h2>2 · Run the sealed cases</h2><div class="ctl" id="cases"></div>
+<div class="scroll" style="margin-top:12px"><table><thead><tr><th>Case</th><th>What was observed</th><th>Under your criterion</th><th>What was sealed</th></tr></thead><tbody id="tbl"></tbody></table></div>
+<p class="verdict" id="verdict" role="status" aria-live="polite"></p>
+<h2>Log</h2><ol class="log" id="log"></ol>
+<p class="note"><strong>What this shows and does not.</strong> The same three cases give a real test, a partly inconclusive test or no test at all, depending only on what was written down beforehand. A case that does not count against the claim is reported as “survived”, never as confirmed. The cases are three hand-built toys; this says nothing about whether the project’s own apparatus has ever changed.</p>
+<details><summary>Rules and provenance</summary><pre id="rec"></pre></details>
+<div class="links"><a href="../presentation/index.html#11">Slide 10 →</a><a href="../atlas/index.html#p05">Plate 05 reading →</a><a href="../library/scion.html#S198">S198 instruction →</a><a href="../index.html#experiments">All experiments →</a></div>
+</main><script src="lab.js"></script><script>
+/* BEGIN MODEL */
+// An apparatus builds worlds from its defaults. A world floods if it rains there and it has no drainage.
+const CASES=[{mode:'apparatus',w2rain:true},{mode:'world',w2rain:true},{mode:'world',w2rain:false}];   // sealed until all three are run
+function trial(c){const defaults={drain:false};
+  const w1={drain:defaults.drain,rain:true};const discovery=w1.rain&&!w1.drain;      // world 1 floods: the discovery
+  if(c.mode==='world')w1.drain=true;else{defaults.drain=true;w1.drain=true}         // revise the world, or revise the apparatus
+  const w2={drain:defaults.drain,rain:c.w2rain};                                     // an unrelated world, built afterwards
+  return{discovery,w1floods:w1.rain&&!w1.drain,w2drain:w2.drain,w2rain:w2.rain,w2floods:w2.rain&&!w2.drain}}
+// A criterion names the observation that counts AGAINST "the apparatus changed", and when it can be read at all.
+const CRITERIA={
+ drain:{text:'World 2 is built without drainage',applies:o=>true,against:o=>!o.w2drain},
+ flood:{text:'World 2 floods',applies:o=>o.w2rain,against:o=>o.w2floods},
+ w1:{text:'World 1 still floods after the revision',applies:o=>true,against:o=>o.w1floods}};
+function judge(k,o){const c=CRITERIA[k];return !c.applies(o)?'inconclusive':c.against(o)?'against':'survived'}
+/* END MODEL */
+let reg,log=[];const say=(t,c)=>{log.unshift([t,c]);};
+function fresh(n){reg={n,crit:null,locked:false,res:{}}}
+function render(){$('regn').textContent='Registration '+reg.n+(reg.locked?' · locked: “'+CRITERIA[reg.crit].text+'” counts against the claim.':' · open. Choose what would count against “the apparatus changed”.');
+  $('crit').replaceChildren(...Object.keys(CRITERIA).map(k=>H('button',{'aria-pressed':reg.crit===k,text:CRITERIA[k].text,onclick:()=>{if(reg.locked){say('Refused: registration '+reg.n+' is locked. The criterion cannot be changed to “'+CRITERIA[k].text+'” without a new preregistration.','stale-no');render();return}reg.crit=k;render()}})));
+  $('lock').disabled=reg.locked||!reg.crit;
+  $('cases').replaceChildren(...CASES.map((c,i)=>H('button',{class:'solid',disabled:!reg.locked||i in reg.res,text:'Run case '+'ABC'[i],onclick:()=>{const o=trial(c);reg.res[i]=o;say('Registration '+reg.n+', case '+'ABC'[i]+': '+judge(reg.crit,o)+'.');render()}})));
+  const done=Object.keys(reg.res).length===3,J={against:['COUNTS AGAINST','bad'],survived:['SURVIVED · NOT A CONFIRMATION','ok'],inconclusive:['INCONCLUSIVE','']};
+  rows($('tbl'),CASES.map((c,i)=>{const o=reg.res[i];if(!o)return['ABC'[i],'not run','—','sealed'];const j=judge(reg.crit,o);
+    return['ABC'[i],'World 1 flooded, was revised, '+(o.w1floods?'still floods':'no longer floods')+'. World 2: '+(o.w2drain?'drainage':'no drainage')+', '+(o.w2rain?'rain':'no rain')+', '+(o.w2floods?'floods':'does not flood')+'.',pill(...J[j]),done?(c.mode==='apparatus'?'The apparatus was revised':'Only world 1 was patched'):'sealed until all three are run']}));
+  let v='';if(!reg.locked)v='Nothing can be run until a criterion is locked.';else if(!done)v='Run all three cases to unseal them.';else{const r=CASES.map((c,i)=>judge(reg.crit,reg.res[i])),wrong=CASES.filter((c,i)=>c.mode==='world'&&r[i]==='survived').length,inc=r.filter(x=>x==='inconclusive').length;
+    v=wrong?'This criterion could not count against the claim: it “survived” in '+wrong+' case'+(wrong>1?'s':'')+' where the apparatus had not changed. Nothing was tested. That cannot be repaired now; it needs a new preregistration.':inc?'A real test where it could be read, and inconclusive in '+inc+' case: no rain fell on world 2, so the criterion had no chance to fail. Inconclusive is not confirmation.':'A discriminating test: it counted against the claim in both cases where only the world was patched, and the one survivor is the case where the apparatus was revised.'}
+  $('verdict').textContent=v;$('log').replaceChildren(...(log.length?log:[['Nothing logged yet.']]).map(([t,c])=>H('li',{class:c==='stale-no'?'new':'',style:c==='stale-no'?'border-color:var(--no)':'',text:t})))}
+$('lock').onclick=()=>{reg.locked=true;say('Registration '+reg.n+' locked: “'+CRITERIA[reg.crit].text+'” counts against the claim.');render()};
+$('newreg').onclick=()=>{const k=Object.keys(reg.res).length;say('Registration '+reg.n+' closed'+(k?'; its '+k+' result'+(k>1?'s':'')+' stay on the log under the old criterion and are not carried over.':'.'));fresh(reg.n+1);render()};
+rec(document.currentScript,'PROVENANCE\nThe apparatus, the three cases and the three candidate criteria were written by hand for this page. The cases are fixed, not random.\n\nLIMITS\nThree cases and one binary default. A new preregistration here re-runs the same three cases, which a real one should not do: once unsealed, they are no longer held out.');
+fresh(1);render();
+</script></body></html>

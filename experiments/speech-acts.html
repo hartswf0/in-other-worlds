@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#181815">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><title>Experiment 012 — Four ways to say it · In Other Worlds</title><link rel="stylesheet" href="lab.css"><style>:root{--c:#333a78}</style></head><body>
+<a class="home" href="../index.html">&larr; In Other Worlds</a><main class="wrap">
+<p class="kick">Experiment 012 · brief from slide 18 · S098 Language Use Atlas</p>
+<h1>Four ways to say it</h1>
+<p class="say">The same words, said four ways. Only one of them may change the room.</p>
+<p class="lede">Pick a sentence, then pick the act: report it, propose it, command it, or suppose it. Each act has its own contract. After every act the page checks whether the authoritative state changed and whether that act was allowed to change it. This is a small deterministic toy written for this page, not a model result.</p>
+<div class="brief"><a href="../presentation/index.html#19"><img src="../assets/plates/02-ten-marks-800.webp" alt="Plate 02"></a><div><b>The brief</b><p>Sort the marks by the kind of act each performs: reporting, proposing, commanding, supposing. “Subjunctive” must not change anything. “Make the Means” may. Each kind gets a different contract, so that a supposition can never be mistaken for a command.</p></div></div>
+<h2>1 · The sentence</h2><div class="ctl" id="what"></div>
+<h2>2 · The act</h2><div class="ctl" id="acts"></div><div class="ctl" style="margin-top:8px"><button id="auth" aria-pressed="false">Speaker may command</button><button id="reset">Reset</button></div>
+<div class="grid" style="margin-top:14px"><section class="card live"><div class="tag">Authoritative state · the room</div><ul class="state" id="world"></ul></section>
+<section class="card"><div class="tag">Pending proposals · need the keeper’s answer</div><ol class="log" id="pend"></ol></section>
+<section class="card"><div class="tag">Supposition · a separate branch</div><div id="hyp"></div></section></div>
+<p class="verdict" id="verdict" role="status" aria-live="polite"></p>
+<h2>Log, with the contract check</h2><div class="scroll"><table><thead><tr><th>#</th><th>Act</th><th>Sentence</th><th>Result</th><th>Room changed</th><th>Contract</th></tr></thead><tbody id="tbl"></tbody></table></div>
+<h2>The marks, sorted as far as the names allow</h2><div class="scroll"><table><thead><tr><th>Kind of act</th><th>May change the room</th><th>Marks</th></tr></thead><tbody id="marks"></tbody></table></div>
+<p class="note"><strong>What this shows and does not.</strong> Four acts over one state, each with a contract the page enforces and then checks: a report or a supposition that changed the room would show as a violation in the log. Only four of the ten marks are sorted, the ones whose names or the brief settle it; sorting the other six from their names would be guessing. That sorting is a proposal, not a finding about the sheet.</p>
+<details><summary>Rules and provenance</summary><pre id="rec"></pre></details>
+<div class="links"><a href="../presentation/index.html#19">Slide 18 →</a><a href="../atlas/index.html#p02">Plate 02 reading →</a><a href="../library/scion.html#S098">S098 instruction →</a><a href="../index.html#experiments">All experiments →</a></div>
+</main><script src="lab.js"></script><script>
+/* BEGIN MODEL */
+const init=()=>({door:'closed',lamp:'off'});
+const SENTENCES=[{say:'The door is open.',k:'door',v:'open'},{say:'The door is closed.',k:'door',v:'closed'},{say:'The lamp is on.',k:'lamp',v:'on'},{say:'The lamp is off.',k:'lamp',v:'off'}];
+const seen=s=>s.door==='open'&&s.lamp==='on'?'light falls onto the road':'no light reaches the road';      // one consequence, to give suppositions something to show
+// Each act: may it change the authoritative state, and what it does. ctx = {world, pending, hyp, auth}
+const ACTS={
+ report:{name:'Report',mayChange:false,run:(c,x)=>({result:c.world[x.k]===x.v?'true':'false'})},
+ propose:{name:'Propose',mayChange:false,run:(c,x)=>{c.pending.push(x);return{result:'held for the keeper'}}},
+ command:{name:'Command',mayChange:true,run:(c,x)=>{if(!c.auth)return{result:'refused: this speaker may not command'};if(c.world[x.k]===x.v)return{result:'nothing to do: already so'};c.world={...c.world,[x.k]:x.v};return{result:'done'}}},
+ suppose:{name:'Suppose',mayChange:false,run:(c,x)=>{c.hyp={...(c.hyp||c.world),[x.k]:x.v};return{result:'branch made: '+seen(c.hyp)}}}};
+function perform(c,act,x){const before=JSON.stringify(c.world),r=ACTS[act].run(c,x),changed=JSON.stringify(c.world)!==before;
+  return{...r,changed,violation:changed&&!ACTS[act].mayChange}}
+function answer(c,i,yes){const x=c.pending.splice(i,1)[0];if(yes)c.world={...c.world,[x.k]:x.v};return x}   // only the keeper turns a proposal into a change
+/* END MODEL */
+let c,sel,log;
+function render(){$('what').replaceChildren(...SENTENCES.map((x,i)=>H('button',{'aria-pressed':sel===i,text:x.say,onclick:()=>{sel=i;render()}})));
+  $('acts').replaceChildren(...Object.keys(ACTS).map(a=>H('button',{class:'solid',text:ACTS[a].name,onclick:()=>{const x=SENTENCES[sel],r=perform(c,a,x);log.unshift([ACTS[a].name,x.say,r]);render()}})));
+  $('auth').setAttribute('aria-pressed',c.auth);
+  $('world').replaceChildren(H('li',{text:'door: '+c.world.door}),H('li',{text:'lamp: '+c.world.lamp}),H('li',{text:seen(c.world)}));
+  $('pend').replaceChildren(...(c.pending.length?c.pending.map((x,i)=>H('li',{},x.say,H('div',{class:'ctl',style:'margin-top:6px'},H('button',{text:'Keeper accepts',onclick:()=>{const before=JSON.stringify(c.world);answer(c,i,true);log.unshift(['Keeper accepts',x.say,{result:'done',changed:JSON.stringify(c.world)!==before,violation:false,keeper:true}]);render()}}),H('button',{text:'Keeper declines',onclick:()=>{answer(c,i,false);log.unshift(['Keeper declines',x.say,{result:'dropped',changed:false,violation:false,keeper:true}]);render()}})))):[H('li',{text:'None.'})]));
+  $('hyp').replaceChildren(...(c.hyp?[H('ul',{class:'state'},H('li',{text:'door: '+c.hyp.door}),H('li',{text:'lamp: '+c.hyp.lamp}),H('li',{text:seen(c.hyp)})),H('div',{class:'ctl',style:'margin-top:8px'},H('button',{text:'Drop the supposition',onclick:()=>{c.hyp=null;render()}}))]:[H('p',{class:'path',text:'None. Suppose something to open a branch.'})]));
+  const v=log.filter(l=>l[2].violation).length;
+  $('verdict').textContent=log.length?log.length+' act'+(log.length===1?'':'s')+' performed. Contract violations: '+v+'. '+(c.hyp&&JSON.stringify(c.hyp)!==JSON.stringify(c.world)?'The supposition differs from the room, and the room has not moved because of it.':''):'Nothing said yet. Try supposing the door open, then reporting it.';
+  rows($('tbl'),log.map((l,i)=>[log.length-i,l[0],l[1],l[2].result,l[2].changed?'yes':'no',l[2].violation?pill('VIOLATED','bad'):pill(l[2].changed?'ALLOWED TO':'KEPT','ok')]))}
+$('auth').onclick=()=>{c.auth=!c.auth;render()};$('reset').onclick=()=>{c={world:init(),pending:[],hyp:null,auth:false};sel=0;log=[];render()};
+rows($('marks'),[['Report','no','Not Quite'],['Propose','no, until accepted','Potential Workshops'],['Command','yes, if authorised','Make the Means'],['Suppose','no','Subjunctive'],['Not sorted','—','One Letter, Film Kept Off, Two Lists, Stanza, Negative Mirror, Worlds Make Worlds']]);
+rec(document.currentScript,'PROVENANCE\nThe room, the four sentences and the four contracts were written by hand for this page. The ten mark names are those on plate 02; their glosses were not used.\n\nLIMITS\nTwo switches and one derived consequence. One speaker, one keeper, one permission. The contract check compares the room before and after each act; it cannot see intentions.');
+$('reset').onclick();
+</script></body></html>

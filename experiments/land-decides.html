@@ -1,0 +1,70 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#181815">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><title>Experiment 011 — The land decides · In Other Worlds</title><link rel="stylesheet" href="lab.css"><style>:root{--c:#333a78}</style></head><body>
+<a class="home" href="../index.html">&larr; In Other Worlds</a><main class="wrap">
+<p class="kick">Experiment 011 · brief from slide 17 · S272 Consequential Language World</p>
+<h1>The land decides</h1>
+<p class="say">The page proposes. The land accepts, or refuses and says why.</p>
+<p class="lede">Each sentence below is a proposal to change a small persistent landscape. It is checked against who is allowed to change what, and against what the ground will hold. Accepted changes can be undone exactly. Refusals are kept, in red. This is a small deterministic toy written for this page, not a model result.</p>
+<div class="brief"><a href="../presentation/index.html#18"><img src="../assets/plates/13-world-writes-back-800.webp" alt="Plate 13"></a><div><b>The brief</b><p>Read each handwritten correction in the book as an utterance proposing a change to the landscape above it. Run them as transactions: accepted, or rejected with a reason, each with an exact undo. The red ink becomes the rejection log.</p></div></div>
+<h2>The land</h2><svg class="scene" id="svg" viewBox="0 0 308 176" role="img" aria-label="The landscape"></svg>
+<div class="ctl"><button id="auth" aria-pressed="false">Author may alter terrain</button><button id="undo">Undo last accepted change</button><button id="reset">Reset</button></div>
+<p class="path" id="chk" role="status" style="margin-top:8px;min-height:1.4em"></p>
+<h2>Propose</h2><div class="three" id="say"></div>
+<p class="verdict" id="verdict" role="status" aria-live="polite"></p>
+<div class="grid"><section class="card"><div class="tag">Accepted · in order</div><ol class="log" id="acc"></ol></section><section class="card"><div class="tag" style="color:var(--no)">Rejected · the red ink</div><ol class="log" id="rej"></ol></section></div>
+<p class="note"><strong>What this shows and does not.</strong> Saying is separated from changing: every sentence passes an authorisation check and a constraint check before the land moves, and each undo is verified against a snapshot rather than assumed. The sentences are fixed buttons, so no language is being understood here. The grid has no scale and stands for no real place; nothing about real geography should be read from it.</p>
+<details><summary>Rules and provenance</summary><pre id="rec"></pre></details>
+<div class="links"><a href="../presentation/index.html#18">Slide 17 →</a><a href="../atlas/index.html#p13">Plate 13 reading →</a><a href="../library/scion.html#S272">S272 instruction →</a><a href="../index.html#experiments">All experiments →</a></div>
+</main><script src="lab.js"></script><script>
+/* BEGIN MODEL */
+// A 7 x 4 grid. Column 4 is river. Things sit on cells. A proposal is a typed operation; the land decides.
+const init=()=>({water:[4],things:{'1,1':'tree','2,2':'shelter','0,3':'path','1,3':'path','2,3':'path','3,3':'path'}});
+const PROPOSALS=[
+ {say:'Plant a tree beside the river.',op:{t:'put',kind:'tree',x:3,y:1}},
+ {say:'Plant a tree on the path.',op:{t:'put',kind:'tree',x:1,y:3}},
+ {say:'Move the shelter onto the river.',op:{t:'move',kind:'shelter',from:[2,2],x:4,y:2}},
+ {say:'Carry the path across the river.',op:{t:'put',kind:'path',x:4,y:3}},
+ {say:'Build a bridge where the path meets the river.',op:{t:'put',kind:'bridge',x:4,y:3}},
+ {say:'Carry the path onto the far bank.',op:{t:'put',kind:'path',x:5,y:3}},
+ {say:'Pitch a shelter on the far bank.',op:{t:'put',kind:'shelter',x:5,y:2}},
+ {say:'Remove the river.',op:{t:'terrain'}}];
+const reach=s=>s.water.length===0||s.things['4,3']==='path on bridge';
+function check(s,op,auth){                                   // returns a reason for refusal, or null
+  if(op.t==='terrain')return !auth.terrain?'not authorised: this author may not alter terrain':s.water.length===0?'there is no river to remove':null;
+  const k=op.x+','+op.y,wet=s.water.includes(op.x),there=s.things[k];
+  if(op.t==='move'&&s.things[op.from.join(',')]!==op.kind)return 'there is no '+op.kind+' there to move';
+  if(wet){if(op.kind==='bridge')return there?'a '+there+' is already there':s.things[(op.x-1)+','+op.y]!=='path'?'a bridge needs the path to reach the bank first':null;
+    if(op.kind==='path')return there==='bridge'?null:there==='path on bridge'?'the path already crosses here':'water will not hold a path: there is no bridge';
+    return 'water will not hold a '+op.kind}
+  if(there)return 'that ground is taken by a '+there;
+  if(op.x>4&&!reach(s))return 'no one can get to the far bank yet';
+  if(op.kind==='path'&&![[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>/path/.test(s.things[(op.x+dx)+','+(op.y+dy)]||'')))return 'a path must continue from a path';
+  return null}
+function apply(s,op){const n={water:s.water.slice(),things:{...s.things}},undo=[];                // returns the new state and an exact inverse
+  const set=(k,v)=>{undo.unshift([k,n.things[k]]);if(v===undefined)delete n.things[k];else n.things[k]=v};
+  if(op.t==='terrain'){const w=n.water;n.water=[];return{state:n,inverse:st=>({water:w.slice(),things:{...st.things}})}}
+  if(op.t==='move')set(op.from.join(','),undefined);
+  const k=op.x+','+op.y;set(k,op.kind==='path'&&n.things[k]==='bridge'?'path on bridge':op.kind);
+  return{state:n,inverse:st=>{const r={water:st.water.slice(),things:{...st.things}};for(const [k,v] of undo){if(v===undefined)delete r.things[k];else r.things[k]=v}return r}}}
+const key=s=>JSON.stringify([s.water,Object.keys(s.things).sort().map(k=>[k,s.things[k]])]);
+/* END MODEL */
+let s,stack,rej,auth,chk;
+function render(){const svg=$('svg');svg.replaceChildren();
+  for(let y=0;y<4;y++)for(let x=0;x<7;x++){S(svg,'rect',{x:x*44,y:y*44,width:44,height:44,fill:s.water.includes(x)?'#9db4e8':'#e3dfcf',stroke:'#cfcabb'});
+    const t=s.things[x+','+y],cx=x*44+22,cy=y*44+22;if(!t)continue;
+    if(/bridge/.test(t))S(svg,'rect',{x:x*44,y:cy-11,width:44,height:22,fill:'#8a6a3b'});
+    if(/path/.test(t))S(svg,'path',{d:`M${x*44} ${cy}h44`,stroke:'#181815','stroke-width':4,'stroke-dasharray':'7 5'});
+    if(t==='tree'){S(svg,'path',{d:`M${cx} ${cy+14}v-12`,stroke:'#181815','stroke-width':3});S(svg,'circle',{cx,cy:cy-5,r:10,fill:'#17705c'})}
+    if(t==='shelter')S(svg,'path',{d:`M${cx-13} ${cy+11}L${cx} ${cy-12}L${cx+13} ${cy+11}Z`,fill:'#b8392b',stroke:'#181815','stroke-width':2})}
+  $('auth').setAttribute('aria-pressed',auth.terrain);$('undo').disabled=!stack.length;$('chk').textContent=chk;
+  $('say').replaceChildren(...PROPOSALS.map(p=>H('button',{style:'text-align:left;font-family:Georgia,serif;font-style:italic;font-weight:400;font-size:17px',text:'“'+p.say+'”',onclick:()=>{const why=check(s,p.op,auth);chk='';
+    if(why)rej.unshift({say:p.say,why,at:stack.length});else{const r=apply(s,p.op);stack.push({say:p.say,before:key(s),inverse:r.inverse});s=r.state}render()}})));
+  $('acc').replaceChildren(...(stack.length?stack.map((t,i)=>H('li',{class:'new',text:(i+1)+'. '+t.say})):[H('li',{text:'Nothing accepted yet.'})]));
+  $('rej').replaceChildren(...(rej.length?rej.map(r=>H('li',{style:'border-color:var(--no)'},r.say,H('small',{text:'after change '+r.at+' · '+r.why}))):[H('li',{text:'Nothing rejected yet. Try moving the shelter onto the river.'})]));
+  $('verdict').textContent=stack.length+' accepted, '+rej.length+' rejected. '+(reach(s)?'The far bank can be reached.':'The far bank cannot be reached yet.')}
+$('auth').onclick=()=>{auth.terrain=!auth.terrain;chk='';render()};
+$('undo').onclick=()=>{const t=stack.pop(),back=t.inverse(s),ok=key(back)===t.before;s=back;chk=ok?'Undone by applying the inverse of “'+t.say+'”. Checked against the snapshot taken before it: identical.':'UNDO MISMATCH: the inverse did not restore the earlier state.';render()};
+$('reset').onclick=()=>{s=init();stack=[];rej=[];auth={terrain:false};chk='';render()};
+rec(document.currentScript,'PROVENANCE\nThe landscape, the eight sentences, their typed operations and the constraints were written by hand for this page. Tree, path, shelters and river are what plate 13 shows; their positions here are invented.\n\nLIMITS\nSentences are fixed buttons mapped to operations by hand: no parsing. Undo is last-in, first-out only. One author, one permission.');
+$('reset').onclick();
+</script></body></html>

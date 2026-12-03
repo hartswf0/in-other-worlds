@@ -9,12 +9,13 @@ We make worlds to discover what we could not imagine.
 ## Enter
 
 - [Worldtext](index.html): the landing page, in six chapters after the six mark families (Fiction / Fact, Alternity, Verse / Version, Carry Across, In Play / Situation, World / Worlding)
-- [Presentation](presentation/index.html): the twenty plates ordered into four acts, each slide taken up by a different SCION (twenty briefs, none executed)
+- [Presentation](presentation/index.html): the twenty plates ordered into four acts, each slide taken up by a different SCION (twenty briefs; twelve built as toys, eight not executed)
 - [Plate atlas](atlas/index.html): twenty images in `assets/plates/`, each read under the SCION 000 instruction, with encounters, changes and gaps
 
 - [Crate Digger](library/crate.html) · [Excavations](library/excavations.html) · [Analyses](library/analyses.html) · [SCION library](library/scion.html)
 - [SCION 000](theory/SCION_000.html) · [Argument](theory/argument.html) · [Manifesto](theory/manifesto.html) (Markdown sources alongside)
 - Experiments 002–004, hand-written deterministic toys built from deck slides 07, 13 and 05 (not model results): [the rain has stopped](experiments/rain.html) · [the crossed-out branch](experiments/crossed-out-branch.html) · [the crossing rule](experiments/crossing-rule.html)
+- Experiments 005–013, nine more deck briefs built the same way (shared `experiments/lab.css` and `lab.js`): [six histories](experiments/forking-histories.html) · [open the line](experiments/open-the-line.html) · [cloud and blocks](experiments/cloud-and-blocks.html) · [two arrows](experiments/two-arrows.html) · [eight deeds](experiments/eight-deeds.html) · [six forces](experiments/six-forces.html) · [the land decides](experiments/land-decides.html) · [four ways to say it](experiments/speech-acts.html) · [three versions](experiments/three-versions.html)
 - [Experiment 001: operative equivalence](experiments/operative-equivalence.html) · [Contaminant conference deck](works/contaminant-presentation.html)
 - [Theory notebook](theory/notebook.html) · everything opens in the browser as a page; the original PDFs, ZIPs and PPTX stay in `readers/`, `archives/` and `works/` but nothing on the site requires downloading them
 

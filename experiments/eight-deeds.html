@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#181815">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><title>Experiment 009 — Eight deeds · In Other Worlds</title><link rel="stylesheet" href="lab.css"><style>:root{--c:#b9691c}#mx td,#mx thead th{text-align:center;padding:8px 5px}#mx td:last-child,#mx thead th:last-child,#mx thead th:first-child{text-align:left}#mx td:last-child{font-size:13px;color:var(--dim);min-width:200px}#mx tbody th{white-space:nowrap}</style></head><body>
+<a class="home" href="../index.html">&larr; In Other Worlds</a><main class="wrap">
+<p class="kick">Experiment 009 · brief from slide 12 · S268 Deed Performance Foundry</p>
+<h1>Eight deeds</h1>
+<p class="say">Who presses what into what, and what stays pressed?</p>
+<p class="lede">Each of the eight marks is given an actor, something acted on, a condition and something it leaves behind. Perform them in any order. Admissible deeds enter the history. The others are rejected, with the reason, and never enter it. This is a small deterministic toy written for this page, not a model result.</p>
+<div class="brief"><a href="../presentation/index.html#13"><img src="../assets/plates/16-vol02-fiction-fact-800.webp" alt="Plate 16"></a><div><b>The brief</b><p>Give each mark an actor, a recipient and a consequence: who presses The Impression into what, and what stays depressed afterwards. Record the pairings that are not admissible, such as a Cast-Off with no mould before it.</p></div></div>
+<h2>Perform</h2><div class="three" id="deeds"></div><div class="ctl" style="margin-top:10px"><button id="undo">Undo last deed</button><button id="reset">Reset</button></div>
+<ul class="state" id="state" style="margin-top:12px"></ul>
+<div class="grid" style="margin-top:12px"><section class="card"><div class="tag">Canonical history</div><ol class="log" id="hist"></ol></section><section class="card"><div class="tag" style="color:var(--no)">Rejected · never entered the history</div><ol class="log" id="rej"></ol></section></div>
+<p class="verdict" id="verdict" role="status" aria-live="polite"></p>
+<h2>Every ordered pair, tested</h2><p class="path">Row, then column straight after it. The row deed is first reached by its shortest admissible route, shown on the right.</p>
+<div class="scroll"><table id="mx"><thead id="mh"></thead><tbody id="tbl"></tbody></table></div>
+<p class="note"><strong>What this shows and does not.</strong> With contracts written down, “a Cast-Off with no mould” is not a matter of opinion: the page refuses it and says why, and all sixty-four orderings are tested rather than listed from memory. The contracts themselves are one hand-written reading of eight mark names and their one-line glosses. Other readings would give a different table.</p>
+<details><summary>Rules and provenance</summary><pre id="rec"></pre></details>
+<div class="links"><a href="../presentation/index.html#13">Slide 12 →</a><a href="../atlas/index.html#p16">Plate 16 reading →</a><a href="../library/scion.html#S268">S268 instruction →</a><a href="../index.html#experiments">All experiments →</a></div>
+</main><script src="lab.js"></script><script>
+/* BEGIN MODEL */
+// Each deed: who acts, on what, what must already be the case (a reason string if not), and what stays changed.
+const DEEDS={
+ mold:{name:'The Mold',actor:'hand',on:'clay',needs:s=>s.mold?'there is already a mould':null,does:s=>{s.mold=true},leaves:'a cavity'},
+ impression:{name:'The Impression',actor:'mould',on:'soft material',needs:s=>!s.mold?'nothing to press with: no mould':s.filled?'the mould is already filled':null,does:s=>{s.filled=true},leaves:'material pressed into the cavity'},
+ castoff:{name:'The Cast-Off',actor:'hand',on:'filled mould',needs:s=>!s.mold?'no mould to cast off from':!s.filled?'the mould is empty: nothing to release':null,does:s=>{s.filled=false;s.casts++},leaves:'a cast, separate from its mould'},
+ factum:{name:'Factum',actor:'witness',on:'a cast',needs:s=>s.casts<=s.facts?'no unrecorded made thing to point at':null,does:s=>{s.facts++},leaves:'a made thing on the record'},
+ fiction:{name:'The Useful Fiction',actor:'speaker',on:'nothing yet',needs:s=>null,does:s=>{s.fictions++},leaves:'a supposition, marked as one'},
+ performative:{name:'The Performative',actor:'speaker',on:'a supposition',needs:s=>s.fictions<1?'nothing has been supposed that could be declared':null,does:s=>{s.fictions--;s.declared++},leaves:'a supposition made binding'},
+ worddeed:{name:'Word / Deed',actor:'speaker',on:'the world',needs:s=>s.declared<1?'a word with nothing declared behind it does nothing':null,does:s=>{s.declared--;s.deeds++},leaves:'the world changed by what was said'},
+ consequence:{name:'The Consequence',actor:'the world',on:'everyone after',needs:s=>s.casts+s.deeds<=s.consequences?'nothing has changed that has not already had its consequence':null,does:s=>{s.consequences++},leaves:'something that stays the case'}};
+const K=Object.keys(DEEDS), init=()=>({mold:false,filled:false,casts:0,facts:0,fictions:0,declared:0,deeds:0,consequences:0});
+function perform(s,k){const why=DEEDS[k].needs(s);if(why)return{ok:false,why,state:s};const n={...s};DEEDS[k].does(n);return{ok:true,state:n}}
+function route(k){let q=[{s:init(),p:[]}];for(let d=0;d<6;d++){const nx=[];for(const {s,p} of q)for(const j of K){const r=perform(s,j);if(!r.ok)continue;if(j===k)return{state:r.state,path:[...p,j]};nx.push({s:r.state,p:[...p,j]})}q=nx}return null}
+const matrix=()=>K.map(a=>{const r=route(a);return{a,path:r.path,then:K.map(b=>perform(r.state,b))}});
+/* END MODEL */
+let hist,rej;
+function state(){return hist.length?hist[hist.length-1].state:init()}
+function render(){const s=state();
+  $('deeds').replaceChildren(...K.map(k=>{const d=DEEDS[k];return H('button',{style:'text-align:left',onclick:()=>{const r=perform(state(),k);if(r.ok)hist.push({k,state:r.state});else rej.unshift({k,why:r.why,at:hist.length});render()}},d.name,H('small',{style:'display:block;font:12px var(--mono);font-weight:400',text:d.actor+' → '+d.on}))}));
+  $('state').replaceChildren(...[['mould',s.mold?(s.filled?'filled':'empty'):'none'],['casts',s.casts],['on record',s.facts],['suppositions',s.fictions],['declared',s.declared],['deeds done by words',s.deeds],['consequences',s.consequences]].map(([a,b])=>H('li',{text:a+': '+b})));
+  $('hist').replaceChildren(...(hist.length?hist.map((h,i)=>H('li',{class:'new'},(i+1)+'. '+DEEDS[h.k].name,H('small',{text:DEEDS[h.k].actor+' acts on '+DEEDS[h.k].on+' · leaves '+DEEDS[h.k].leaves}))):[H('li',{text:'Empty. Nothing has been done.'})]));
+  $('rej').replaceChildren(...(rej.length?rej.map(r=>H('li',{style:'border-color:var(--no)'},DEEDS[r.k].name,H('small',{text:'after deed '+r.at+' · '+r.why}))):[H('li',{text:'Nothing rejected yet. Try The Cast-Off first.'})]));
+  $('verdict').textContent=hist.length+' deed'+(hist.length===1?'':'s')+' in the history, '+rej.length+' rejected. '+(s.consequences?'What stays the case: '+s.casts+' cast'+(s.casts===1?'':'s')+' and '+s.deeds+' change'+(s.deeds===1?'':'s')+' made by saying so.':'No consequence has been recorded yet.');$('undo').disabled=!hist.length}
+$('undo').onclick=()=>{hist.pop();render()};$('reset').onclick=()=>{hist=[];rej=[];render()};
+const M=matrix();$('mh').replaceChildren(H('tr',{},H('th',{text:'First ↓ then →'}),K.map((k,i)=>H('th',{title:DEEDS[k].name,text:i+1})),H('th',{text:'Shortest route to the row deed'})));
+rows($('tbl'),M.map((r,i)=>[(i+1)+' '+DEEDS[r.a].name,...r.then.map(t=>H('span',{title:t.ok?'admissible':t.why,style:'font-weight:700;color:'+(t.ok?'#17705c':'#b8392b'),text:t.ok?'✓':'✗'})),r.path.map(k=>DEEDS[k].name.replace('The ','')).join(' → ')]));
+const legal=M.flatMap(r=>r.then).filter(t=>t.ok).length;$('mx').after(H('p',{class:'path',style:'margin-top:8px',text:legal+' of 64 ordered pairs are admissible; '+(64-legal)+' are rejected. Columns are numbered in the same order as the rows.'}));
+rec(document.currentScript,'PROVENANCE\nThe eight names are the marks on plate 16. Actors, recipients, conditions and what each leaves were written by hand for this page.\n\nLIMITS\nOne actor and one recipient per deed; no named characters, so “ordered character assignments” are reduced to roles. The pair test uses the shortest route to the first deed, and other routes can give other answers.');
+hist=[];rej=[];render();
+</script></body></html>

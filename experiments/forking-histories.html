@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#181815">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><title>Experiment 005 — Six histories · In Other Worlds</title><link rel="stylesheet" href="lab.css"><style>:root{--c:#2550cc}</style></head><body>
+<a class="home" href="../index.html">&larr; In Other Worlds</a><main class="wrap">
+<p class="kick">Experiment 005 · brief from slide 01 · S091 Forking History Machine</p>
+<h1>Six histories</h1>
+<p class="say">One trunk, six branches. Which of them can both be true?</p>
+<p class="lede">Each branch below carries explicit commitments about what must have happened between t₀ and t₁. Tap a commitment to change it. The page then merges branches that commit to exactly the same things, and marks the pairs that cannot both be true. This is a small deterministic toy written for this page, not a model result.</p>
+<div class="brief"><a href="../presentation/index.html#2"><img src="../assets/plates/06-word-with-time-800.webp" alt="Plate 06"></a><div><b>The brief</b><p>Treat the six branches as six divergent histories leaving the same t₀. Write each one’s commitments. Merge branches that share every commitment. Mark branches that cannot both be true as incompatible, not as variations.</p></div></div>
+<h2>Commitments</h2><div class="ctl"><button id="reset">Reset to the starting reading</button></div>
+<div class="three" id="cards" style="margin-top:12px"></div>
+<h2>Result</h2><svg class="scene" id="svg" viewBox="0 0 320 150" role="img" aria-label="Trunk and branches"></svg>
+<p class="verdict" id="verdict" role="status" aria-live="polite"></p>
+<div class="scroll"><table><thead><tr><th>Pair</th><th>Relation</th><th>Why</th></tr></thead><tbody id="tbl"></tbody></table></div>
+<p class="note"><strong>What this shows and does not.</strong> Once commitments are written down, “variation” and “incompatible” stop being matters of taste: the page computes them. The starting table is one hand-written reading of six pictures, and the five commitments are invented for this page. Nothing here is a claim about the plate’s sources or about history.</p>
+<details><summary>Rules and provenance</summary><pre id="rec"></pre></details>
+<div class="links"><a href="../presentation/index.html#2">Slide 01 →</a><a href="../atlas/index.html#p06">Plate 06 reading →</a><a href="../library/scion.html#S091">S091 instruction →</a><a href="../index.html#experiments">All experiments →</a></div>
+</main><script src="lab.js"></script><script>
+/* BEGIN MODEL */
+const BRANCHES=['Ruined castle','Film frame of an eye','Platform game','Wireframe cube','Forest path','Walker mid-stride'];
+const COMMIT=['A building stood here at t₀','Centuries pass between t₀ and t₁','Someone is present at t₁','A camera is recording','The same run can be started again'];
+// 1 = must be so, 0 = must not be so, null = the branch is silent
+const START=[[1,1,0,null,0],[null,0,1,1,0],[null,0,1,0,1],[0,null,0,0,1],[0,null,null,null,0],[null,0,1,1,0]];
+function relate(a,b){const clash=[];let same=true;
+  for(let i=0;i<a.length;i++){if(a[i]!==b[i])same=false;if(a[i]!==null&&b[i]!==null&&a[i]!==b[i])clash.push(i)}
+  return same?{kind:'merged',clash}:clash.length?{kind:'incompatible',clash}:{kind:'compatible',clash}}
+function merge(T){const g=[];T.forEach((r,i)=>{const h=g.find(h=>relate(T[h[0]],r).kind==='merged');h?h.push(i):g.push([i])});return g}
+const empty=r=>r.every(x=>x===null);
+/* END MODEL */
+let T;const COL=['#2550cc','#b8392b','#17705c','#b9691c','#7a54a6','#333a78'],LAB={1:'must be so',0:'must not',null:'silent'};
+function render(){
+  $('cards').replaceChildren(...BRANCHES.map((b,i)=>H('section',{class:'card'},H('h3',{text:(i+1)+' · '+b}),
+    COMMIT.map((c,j)=>H('div',{class:'row'},H('span',{text:c}),H('button',{'aria-label':c+': '+LAB[T[i][j]],class:T[i][j]===1?'solid':'',style:T[i][j]===0?'border-color:var(--no);color:var(--no)':'',text:LAB[T[i][j]],onclick:()=>{T[i][j]=T[i][j]===1?0:T[i][j]===0?null:1;render()}})))
+  )));
+  const g=merge(T),gi=i=>g.findIndex(h=>h.includes(i)),pairs=[];
+  for(let i=0;i<6;i++)for(let j=i+1;j<6;j++)pairs.push([i,j,relate(T[i],T[j])]);
+  const svg=$('svg');svg.replaceChildren();S(svg,'path',{d:'M20 130V60',stroke:'#17705c','stroke-width':8});S(svg,'path',{d:'M20 130H310',stroke:'#181815','stroke-width':2});
+  ['t₀','t₁','t₂','t₃'].forEach((t,i)=>S(svg,'text',{x:20+i*92,y:146,'font-size':11,'font-family':'monospace'},t));
+  g.forEach((h,k)=>{const y=18+k*(100/Math.max(1,g.length-1||1))*(g.length>1?1:0)+(g.length===1?50:0);S(svg,'path',{d:`M20 ${60+k*6}C70 ${60+k*6} 80 ${y} 150 ${y}H${200+h.length*14}`,stroke:COL[k],'stroke-width':3,fill:'none'});
+    h.forEach((i,m)=>{S(svg,'circle',{cx:206+m*26,cy:y,r:10,fill:COL[k]});S(svg,'text',{x:206+m*26,y:y+4,'font-size':12,'font-weight':700,fill:'#fff','text-anchor':'middle'},i+1)})});
+  const inc=pairs.filter(p=>p[2].kind==='incompatible').length,mg=pairs.filter(p=>p[2].kind==='merged').length,em=T.map((r,i)=>empty(r)?BRANCHES[i]:null).filter(Boolean);
+  $('verdict').textContent='Six branches, '+g.length+' distinct histor'+(g.length===1?'y':'ies')+'. '+mg+' pair'+(mg===1?'':'s')+' merged, '+inc+' of 15 pairs cannot both be true.'+(em.length?' No commitments at all: '+em.join(', ')+'. A branch that commits to nothing is not yet a history.':'');
+  const ord={incompatible:0,merged:1,compatible:2};
+  rows($('tbl'),pairs.sort((a,b)=>ord[a[2].kind]-ord[b[2].kind]).map(([i,j,r])=>[(i+1)+' '+BRANCHES[i]+' / '+(j+1)+' '+BRANCHES[j],pill(r.kind==='merged'?'MERGED':r.kind==='incompatible'?'INCOMPATIBLE':'CAN BOTH HOLD',r.kind==='merged'?'info':r.kind==='incompatible'?'bad':'ok'),
+    r.kind==='merged'?'Every commitment is the same.':r.kind==='incompatible'?r.clash.map(c=>'“'+COMMIT[c]+'”: one says it must be so, the other that it must not.').join(' '):'They never contradict; they differ only where one is silent.']))}
+function reset(){T=START.map(r=>r.slice());render()}$('reset').onclick=reset;
+rec(document.currentScript,'PROVENANCE\nThe six branch names describe what plate 06 shows. The five commitments and the starting table were written by hand for this page.\n\nLIMITS\nCommitments are three-valued and independent; real histories have commitments that imply one another, and this toy does not model that.');
+reset();
+</script></body></html>

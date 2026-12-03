@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#181815">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><title>Experiment 007 — Cloud and blocks · In Other Worlds</title><link rel="stylesheet" href="lab.css"><style>:root{--c:#17705c}</style></head><body>
+<a class="home" href="../index.html">&larr; In Other Worlds</a><main class="wrap">
+<p class="kick">Experiment 007 · brief from slide 06 · S229 Operative Intermedia Studio</p>
+<h1>Cloud and blocks</h1>
+<p class="say">Take one away. Does the other notice?</p>
+<p class="lede">Two media with different structures: a cloud of continuous values that drifts and fades, and a row of blocks that are only ever on or off. Couple them, then remove one and re-run. If the other carries on exactly as before, it was a layer on top. This is a small deterministic toy written for this page, not a model result.</p>
+<div class="brief"><a href="../presentation/index.html#7"><img src="../assets/plates/09-equivalence-in-difference-800.webp" alt="Plate 09"></a><div><b>The brief</b><p>Build the smallest pair in which the cloud drives the blocks and the blocks change the cloud. Then remove one. If the other carries on unchanged, it was a layer on top, not a medium taking part in producing another.</p></div></div>
+<h2>Couple them</h2><div class="ctl"><button id="c2b" aria-pressed="true">Cloud drives blocks</button><button id="b2c" aria-pressed="true">Blocks feed cloud</button></div>
+<h2>Remove one</h2><div class="ctl"><button data-rm="">Both present</button><button data-rm="cloud">Remove the cloud</button><button data-rm="blocks">Remove the blocks</button></div>
+<div class="grid" style="margin-top:14px"><section class="card"><div class="tag">Cloud · continuous · time runs down</div><svg class="scene" id="sc" viewBox="0 0 240 290" role="img" aria-label="Cloud over time"></svg><p class="path" id="nc"></p></section>
+<section class="card"><div class="tag">Blocks · on or off · time runs down</div><svg class="scene" id="sb" viewBox="0 0 240 290" role="img" aria-label="Blocks over time"></svg><p class="path" id="nb"></p></section></div>
+<p class="verdict" id="verdict" role="status" aria-live="polite"></p>
+<h2>All four couplings, tested</h2><div class="scroll"><table><thead><tr><th>Coupling</th><th>Blocks change if cloud is removed</th><th>Cloud changes if blocks are removed</th><th>Verdict</th></tr></thead><tbody id="tbl"></tbody></table></div>
+<p class="note"><strong>What this shows and does not.</strong> “Taking part” is given a test: remove one medium, re-run, compare every value. The two keep their own structures throughout; the cloud never becomes blocks. It does not show that removal is the only test of participation, and these twelve cells are not the plate’s cloud texture or its block pattern.</p>
+<details><summary>Rules and provenance</summary><pre id="rec"></pre></details>
+<div class="links"><a href="../presentation/index.html#7">Slide 06 →</a><a href="../atlas/index.html#p09">Plate 09 reading →</a><a href="../library/scion.html#S229">S229 instruction →</a><a href="../index.html#experiments">All experiments →</a></div>
+</main><script src="lab.js"></script><script>
+/* BEGIN MODEL */
+const N=12,T=28;
+// The cloud is continuous: it diffuses and fades. The blocks are on/off under an elementary rule. Neither is converted into the other.
+const cloud0=()=>Array.from({length:N},(_,i)=>i===2?1:0), blocks0=()=>Array.from({length:N},(_,i)=>i===8?1:0);
+function stepCloud(c,b,cfg){return c.map((x,i)=>{let y=.5*x+.24*(c[(i+N-1)%N]+c[(i+1)%N]);   // diffuse and fade
+  if(i===2)y+=.25;                                                                           // a steady source
+  if(cfg.b2c&&b)y+=.45*b[i];                                                                 // a lit block feeds the cloud above it
+  return Math.round(Math.min(1,y)*1000)/1000})}
+function stepBlocks(b,c,cfg){return b.map((x,i)=>{let y=b[(i+N-1)%N]^b[(i+1)%N];             // rule 90
+  if(cfg.c2b&&c&&c[i]>.5)y^=1;                                                               // thick cloud flips the block under it
+  return y})}
+function run(cfg,remove){let c=remove==='cloud'?null:cloud0(),b=remove==='blocks'?null:blocks0();const C=[c],B=[b];
+  for(let t=0;t<T;t++){const c2=c&&stepCloud(c,b,cfg),b2=b&&stepBlocks(b,c,cfg);c=c2;b=b2;C.push(c);B.push(b)}return{C,B}}
+const same=(X,Y)=>JSON.stringify(X)===JSON.stringify(Y);
+function test(cfg){const full=run(cfg);return{blocks:!same(full.B,run(cfg,'cloud').B),cloud:!same(full.C,run(cfg,'blocks').C)}}
+/* END MODEL */
+let cfg={c2b:true,b2c:true},rm='';
+function grid(svg,M,full,cont){svg.replaceChildren();if(!M[0]){S(svg,'text',{x:120,y:140,'text-anchor':'middle','font-size':14,'font-family':'monospace'},'removed');return}
+  M.forEach((r,t)=>r.forEach((x,i)=>{S(svg,'rect',{x:i*20,y:t*10,width:20,height:10,fill:cont?'#333a78':'#181815','fill-opacity':x,stroke:full&&full[t][i]!==x?'#b8392b':'none','stroke-width':full&&full[t][i]!==x?1.5:0})}))}
+function verdictOf(t){return t.blocks&&t.cloud?'Each takes part in producing the other.':t.blocks?'One way: the blocks need the cloud. For the cloud, the blocks are a layer.':t.cloud?'One way: the cloud needs the blocks. For the blocks, the cloud is a layer.':'Two layers. Neither notices the other.'}
+function render(){const full=run(cfg),r=run(cfg,rm||undefined),t=test(cfg);grid($('sc'),r.C,rm?full.C:null,true);grid($('sb'),r.B,rm?full.B:null,false);
+  $('c2b').setAttribute('aria-pressed',cfg.c2b);$('b2c').setAttribute('aria-pressed',cfg.b2c);document.querySelectorAll('[data-rm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.rm===rm));
+  const diff=(A,B)=>A.flat().filter((x,i)=>x!==B.flat()[i]).length;
+  $('nc').textContent=rm==='cloud'?'Removed.':rm?diff(r.C,full.C)+' of '+N*(T+1)+' values differ from the run with the blocks present (outlined in red).':'Twelve values between 0 and 1, twenty-eight steps.';
+  $('nb').textContent=rm==='blocks'?'Removed.':rm?diff(r.B,full.B)+' of '+N*(T+1)+' cells differ from the run with the cloud present (outlined in red).':'Twelve cells, on or off, twenty-eight steps.';
+  $('verdict').textContent=verdictOf(t)+(rm?' With the '+rm+' removed, the '+(rm==='cloud'?'blocks':'cloud')+' '+((rm==='cloud'?t.blocks:t.cloud)?'run differently.':'carry on exactly as before.'):'')}
+$('c2b').onclick=()=>{cfg.c2b=!cfg.c2b;render()};$('b2c').onclick=()=>{cfg.b2c=!cfg.b2c;render()};document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{rm=b.dataset.rm;render()});
+rows($('tbl'),[[true,true,'Both ways'],[true,false,'Cloud drives blocks only'],[false,true,'Blocks feed cloud only'],[false,false,'No coupling']].map(([a,b,n])=>{const t=test({c2b:a,b2c:b});return[n,t.blocks?'yes':'no',t.cloud?'yes':'no',verdictOf(t)]}));
+rec(document.currentScript,'PROVENANCE\nBoth update rules and both coupling terms were written by hand for this page. Rule 90 is a standard elementary cellular automaton.\n\nLIMITS\nTwelve cells on a ring, twenty-eight steps, one starting state. Coupling strengths are chosen for legibility.');
+render();
+</script></body></html>

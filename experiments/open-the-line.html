@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#181815">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><title>Experiment 006 — Open the line · In Other Worlds</title><link rel="stylesheet" href="lab.css"><style>:root{--c:#2550cc}</style></head><body>
+<a class="home" href="../index.html">&larr; In Other Worlds</a><main class="wrap">
+<p class="kick">Experiment 006 · brief from slide 03 · S219 Fold Transformation Lab</p>
+<h1>Open the line</h1>
+<p class="say">A rule on a page opens into a room. At what point is there a door?</p>
+<p class="lede">One parameter says how far the line has been opened. A second moves the viewer. The page computes where the doorway first becomes visible and checks numerically that nothing jumps on the way there. This is a small deterministic toy written for this page, not a model result.</p>
+<div class="brief"><a href="../presentation/index.html#4"><img src="../assets/plates/11-between-the-lines-800.webp" alt="Plate 11"></a><div><b>The brief</b><p>Model the rule on the poster as a surface with one parameter: how far it has been opened. At zero it is a line. At one it is a room. Find the value at which the doorway first becomes visible. This is a geometric analogy, not a reading of the quoted author.</p></div></div>
+<h2>Open it</h2><svg class="scene" id="svg" viewBox="0 0 320 180" role="img" aria-label="The line opening"></svg>
+<label class="rng" for="a">Opening · <span id="av"></span></label><input type="range" id="a" min="0" max="1" step="0.005" value="0">
+<label class="rng" for="v">Viewpoint height · <span id="vv"></span></label><input type="range" id="v" min="0" max="1" step="0.01" value="0">
+<div class="ctl" style="margin-top:8px"><button id="first" class="go">Jump to first sight of the door</button><button id="full">Jump to the whole door</button><button id="zero">Close</button></div>
+<p class="verdict" id="verdict" role="status" aria-live="polite"></p>
+<h2>Checked, not asserted</h2><div class="scroll"><table><thead><tr><th>Viewpoint</th><th>Door first visible at</th><th>Whole door at</th><th>Largest change in one step of 1/1000</th><th>Ever goes backwards</th></tr></thead><tbody id="tbl"></tbody></table></div>
+<p class="note"><strong>Model and analogy.</strong> <em>Tested:</em> the opening is continuous and never reverses, and the threshold moves when the viewpoint does; the table is computed by sampling a thousand steps. <em>Analogy:</em> that this has anything to do with new worlds being born between lines. The curve, the door’s position and the effect of the viewpoint are choices made for this page. The plate’s quotation is not verified here and is not being interpreted.</p>
+<details><summary>Rules and provenance</summary><pre id="rec"></pre></details>
+<div class="links"><a href="../presentation/index.html#4">Slide 03 →</a><a href="../atlas/index.html#p11">Plate 11 reading →</a><a href="../library/scion.html#S219">S219 instruction →</a><a href="../index.html#experiments">All experiments →</a></div>
+</main><script src="lab.js"></script><script>
+/* BEGIN MODEL */
+const HALF=a=>46*a*a*(3-2*a);              // half-height of the opening: continuous, zero when closed
+const DOOR={bottom:6,top:30};              // the doorway's span above the line, same units, measured on the centre line
+const sill=v=>DOOR.bottom+14*v;            // a higher viewpoint hides the lower part of the room
+const visible=(a,v)=>Math.max(0,Math.min(1,(HALF(a)-sill(v))/(DOOR.top-sill(v))));
+function threshold(v,whole){let lo=0,hi=1;for(let i=0;i<40;i++){const m=(lo+hi)/2;(whole?visible(m,v)>=1:visible(m,v)>0)?hi=m:lo=m}return hi}
+function continuity(v,n=1000){let max=0,back=false;for(let i=1;i<=n;i++){const d=visible(i/n,v)-visible((i-1)/n,v);if(d<0)back=true;max=Math.max(max,Math.abs(d))}return{max,back}}
+/* END MODEL */
+function render(){const a=+$('a').value,v=+$('v').value,h=HALF(a),svg=$('svg'),vis=visible(a,v),ink='#181815';svg.replaceChildren();
+  const lens=`M100 90Q160 ${90-2*h} 220 90Q160 ${90+2*h} 100 90Z`,cp=S(S(svg,'defs',{}),'clipPath',{id:'lens'});S(cp,'path',{d:lens});
+  const g=S(svg,'g',{'clip-path':'url(#lens)'});S(g,'rect',{x:100,y:30,width:120,height:120,fill:'#2b2b27'});S(g,'path',{d:'M100 150L130 96H190L220 150Z',fill:'#55554c'});
+  S(g,'rect',{x:153,y:90-DOOR.top,width:14,height:DOOR.top-DOOR.bottom,fill:'#f3d35b'});S(g,'rect',{x:100,y:90-sill(v),width:120,height:80,fill:'#3a3a34',opacity:v?1:0});
+  S(svg,'path',{d:'M0 90H100M220 90H320',stroke:ink,'stroke-width':3});if(h>.3)S(svg,'path',{d:lens,stroke:ink,'stroke-width':3,fill:'none'});else S(svg,'path',{d:'M100 90H220',stroke:ink,'stroke-width':3});
+  $('av').textContent=a.toFixed(3);$('vv').textContent=v.toFixed(2);const t0=threshold(v,false),t1=threshold(v,true);
+  $('verdict').textContent=a===0?'Closed. It is a line.':vis===0?'Open, but no door yet. First sight comes at '+t0.toFixed(3)+'.':vis<1?Math.round(vis*100)+'% of the doorway is visible. The whole door arrives at '+t1.toFixed(3)+'.':'The whole doorway is visible. It is a room.';
+  $('first').onclick=()=>{$('a').value=Math.min(1,t0+.005);render()};$('full').onclick=()=>{$('a').value=Math.min(1,t1+.005);render()}}
+$('a').oninput=$('v').oninput=render;$('zero').onclick=()=>{$('a').value=0;render()};
+rows($('tbl'),[0,.25,.5,.75,1].map(v=>{const c=continuity(v);return[v.toFixed(2),threshold(v,false).toFixed(3),threshold(v,true).toFixed(3),c.max.toFixed(4),c.back?'yes':'no']}));
+rec(document.currentScript,'PROVENANCE\nThe opening curve is a smoothstep chosen for this page. The doorway’s span and the viewpoint rule are invented. Thresholds are found by bisection, continuity by sampling.\n\nLIMITS\nOne parameter, one centre line. Sampling a thousand steps is a numerical check, not a proof of continuity.');
+render();
+</script></body></html>

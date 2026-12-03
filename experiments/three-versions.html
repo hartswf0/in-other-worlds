@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#181815">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><title>Experiment 013 — Three versions · In Other Worlds</title><link rel="stylesheet" href="lab.css"><style>:root{--c:#333a78}</style></head><body>
+<a class="home" href="../index.html">&larr; In Other Worlds</a><main class="wrap">
+<p class="kick">Experiment 013 · brief from slide 20 · S231 World Version Foundry</p>
+<h1>Three versions</h1>
+<p class="say">Divide it, overlap it, cut a band out. What is each one good for?</p>
+<p class="lede">One small source world of nine things, their colours, their layer and what touches what. Three operations each make a version of it. The page counts what each version keeps, leaves out and adds, then asks three different questions of each to see which it can still answer correctly. This is a small deterministic toy written for this page, not a model result.</p>
+<div class="brief"><a href="../presentation/index.html#21"><img src="../assets/plates/01-emblems-800.webp" alt="Plate 01"></a><div><b>The brief</b><p>Name the operation each emblem performs: division for the tree and its roots, composition for the overlapping discs, deletion for the band missing from the globe. For each, state what it keeps and what it leaves out. None of the three recovers “the” world.</p></div></div>
+<h2>Deletion: which band?</h2><div class="ctl" id="bands"></div>
+<div class="three" style="margin-top:14px"><section class="card"><div class="tag">Division · by layer</div><svg class="scene" id="s1" viewBox="0 0 200 150" role="img" aria-label="Division"></svg><p class="path" id="t1"></p></section>
+<section class="card"><div class="tag">Composition · by colour</div><svg class="scene" id="s2" viewBox="0 0 200 150" role="img" aria-label="Composition"></svg><p class="path" id="t2"></p></section>
+<section class="card"><div class="tag">Deletion · one band</div><svg class="scene" id="s3" viewBox="0 0 200 150" role="img" aria-label="Deletion"></svg><p class="path" id="t3"></p></section></div>
+<p class="verdict" id="verdict" role="status" aria-live="polite"></p>
+<h2>Kept, left out, added</h2><div class="scroll"><table><thead><tr><th>Version</th><th>Things kept</th><th>Contacts kept</th><th>Left out</th><th>Added</th></tr></thead><tbody id="tbl"></tbody></table></div>
+<h2>Adequate for what?</h2><div class="scroll"><table><thead><tr><th>Question</th><th>Division</th><th>Composition</th><th>Deletion</th></tr></thead><tbody id="adq"></tbody></table></div>
+<h2>The source world</h2><div class="scroll"><table><thead><tr><th>Thing</th><th>Layer</th><th>Colours</th><th>Band</th><th>Touches</th></tr></thead><tbody id="src"></tbody></table></div>
+<p class="note"><strong>What this shows and does not.</strong> Each operation is explicit, so what it keeps and drops can be counted, and “adequate” is always adequate for a stated question. Whether any version recovers the whole source is computed, not assumed; in this toy none does. The source world is invented so that the three operations have something to act on. It is not what the emblems depict, and the names of the three operations are a reading of a low-resolution image.</p>
+<details><summary>Rules and provenance</summary><pre id="rec"></pre></details>
+<div class="links"><a href="../presentation/index.html#21">Slide 20 →</a><a href="../atlas/index.html#p01">Plate 01 reading →</a><a href="../library/scion.html#S231">S231 instruction →</a><a href="../index.html#experiments">All experiments →</a></div>
+</main><script src="lab.js"></script><script>
+/* BEGIN MODEL */
+const SOURCE={things:[
+ {id:1,name:'leaf',layer:'crown',colours:['blue'],band:1},{id:2,name:'bird',layer:'crown',colours:['blue','pink'],band:1},
+ {id:3,name:'branch',layer:'crown',colours:['pink'],band:2},{id:4,name:'fruit',layer:'crown',colours:['pink','yellow'],band:2},
+ {id:5,name:'trunk',layer:'crown',colours:[],band:3},{id:6,name:'soil',layer:'root',colours:['yellow'],band:3},
+ {id:7,name:'root',layer:'root',colours:['yellow','blue'],band:4},{id:8,name:'worm',layer:'root',colours:[],band:4},
+ {id:9,name:'stone',layer:'root',colours:['blue','pink','yellow'],band:5}],
+ links:[[1,3],[2,3],[3,5],[4,3],[4,6],[5,7],[6,7],[7,8],[7,9]]};
+const by=id=>SOURCE.things.find(t=>t.id===id);
+// A version is what survives: things (with whichever attributes it still carries), contacts, and anything the operation adds.
+function divide(){return{things:SOURCE.things.map(t=>({...t})),links:SOURCE.links.filter(([a,b])=>by(a).layer===by(b).layer),added:['a cut between crown and root'],
+  out:SOURCE.links.filter(([a,b])=>by(a).layer!==by(b).layer).map(([a,b])=>by(a).name+'–'+by(b).name+' contact')}}
+function compose(){const inDisc=SOURCE.things.filter(t=>t.colours.length),regions={};inDisc.forEach(t=>{const k=t.colours.slice().sort().join('+');(regions[k]=regions[k]||[]).push(t.name)});
+  return{things:inDisc.map(t=>({id:t.id,name:t.name,colours:t.colours})),links:[],regions,added:Object.keys(regions).filter(k=>k.includes('+')).map(k=>'an overlap region '+k),
+  out:[...SOURCE.things.filter(t=>!t.colours.length).map(t=>t.name),'every layer','every band','every contact']}}
+function remove(band){const keep=SOURCE.things.filter(t=>t.band!==band),ids=keep.map(t=>t.id);return{things:keep.map(t=>({...t})),links:SOURCE.links.filter(([a,b])=>ids.includes(a)&&ids.includes(b)),added:['a gap where band '+band+' was'],
+  out:[...SOURCE.things.filter(t=>t.band===band).map(t=>t.name),...SOURCE.links.filter(([a,b])=>!(ids.includes(a)&&ids.includes(b))).map(([a,b])=>by(a).name+'–'+by(b).name+' contact')]}}
+// Three purposes. Each is a question answered from whatever a version still holds, and compared with the source's answer.
+const QUESTIONS={
+ 'What touches what?':v=>v.links.map(l=>l.join('-')).sort().join(' '),
+ 'What is above ground and what below?':v=>v.things.map(t=>t.id+':'+(t.layer||'?')).sort().join(' '),
+ 'Which things share a colour?':v=>{const o=[];v.things.forEach(a=>v.things.forEach(b=>{if(a.id<b.id&&a.colours&&b.colours&&a.colours.some(c=>b.colours.includes(c)))o.push(a.id+'-'+b.id)}));return o.sort().join(' ')}};
+const adequate=(q,v)=>QUESTIONS[q](v)===QUESTIONS[q](SOURCE);
+const recovers=v=>Object.keys(QUESTIONS).every(q=>adequate(q,v))&&v.things.length===SOURCE.things.length;
+/* END MODEL */
+let band=3;const C={blue:'#2550cc',pink:'#d6558f',yellow:'#e0b21c'};
+function render(){$('bands').replaceChildren(...[1,2,3,4,5].map(b=>H('button',{'aria-pressed':band===b,text:'Band '+b,onclick:()=>{band=b;render()}})));
+  const V={Division:divide(),Composition:compose(),Deletion:remove(band)};
+  let g=$('s1');g.replaceChildren();SOURCE.things.forEach((t,i)=>{const x=22+(i%5)*39,y=t.layer==='crown'?38:112;S(g,'circle',{cx:x,cy:y+(i%2)*14-7,r:7,fill:'#181815'})});
+  V.Division.links.forEach(([a,b])=>{const p=i=>{const t=by(i),k=SOURCE.things.indexOf(t);return[22+(k%5)*39,(t.layer==='crown'?38:112)+(k%2)*14-7]},[x1,y1]=p(a),[x2,y2]=p(b);S(g,'path',{d:`M${x1} ${y1}L${x2} ${y2}`,stroke:'#181815','stroke-width':1.5})});
+  S(g,'rect',{x:0,y:66,width:200,height:18,fill:'#181815'});S(g,'text',{x:100,y:79,'font-size':10,'font-family':'monospace',fill:'#fff','text-anchor':'middle'},'CROWN / ROOT');
+  g=$('s2');g.replaceChildren();[['blue',78,58],['pink',122,58],['yellow',100,96]].forEach(([c,x,y])=>S(g,'circle',{cx:x,cy:y,r:42,fill:C[c],'fill-opacity':.45,stroke:'#181815'}));
+  const pos={blue:[56,46],pink:[144,46],yellow:[100,122],'blue+pink':[100,42],'pink+yellow':[127,90],'blue+yellow':[73,90],'blue+pink+yellow':[100,72]};
+  Object.entries(V.Composition.regions).forEach(([k,n])=>S(g,'text',{x:pos[k][0],y:pos[k][1],'font-size':10,'font-family':'monospace','text-anchor':'middle','font-weight':700},n.join(',')));
+  g=$('s3');g.replaceChildren();S(g,'circle',{cx:100,cy:75,r:64,fill:'#e3dfcf',stroke:'#181815','stroke-width':2});
+  [1,2,3,4,5].forEach(b=>{const y=11+(b-1)*25.6;if(b===band)S(g,'rect',{x:30,y,width:140,height:25.6,fill:'#fbf9f3'});else{S(g,'path',{d:`M36 ${y}H164`,stroke:'#8d897c'});S(g,'text',{x:100,y:y+17,'font-size':10,'font-family':'monospace','text-anchor':'middle'},SOURCE.things.filter(t=>t.band===b).map(t=>t.name).join(' · '))}});
+  $('t1').textContent='Both halves are whole; what joined them is gone.';$('t2').textContent='Things are placed by colour alone. The overlaps are new objects.';$('t3').textContent='Everything in band '+band+' is gone, and so is whatever touched it.';
+  rows($('tbl'),Object.entries(V).map(([n,v])=>[n,v.things.length+' of 9',v.links.length+' of 9',v.out.join(', '),v.added.join(', ')||'nothing']));
+  rows($('adq'),Object.keys(QUESTIONS).map(q=>[q,...Object.values(V).map(v=>adequate(q,v)?pill('ANSWERS IT','ok'):pill('GETS IT WRONG','bad'))]));
+  const rec=Object.entries(V).filter(([n,v])=>recovers(v)).map(([n])=>n),score=Object.entries(V).map(([n,v])=>n+' answers '+Object.keys(QUESTIONS).filter(q=>adequate(q,v)).length+' of 3');
+  $('verdict').textContent=(rec.length?rec.join(' and ')+' happens to keep everything in this toy.':'No version recovers the source world.')+' '+score.join('; ')+'. Which is “best” depends on the question being asked.'}
+rows($('src'),SOURCE.things.map(t=>[t.name,t.layer,t.colours.join(', ')||'none',t.band,SOURCE.links.filter(l=>l.includes(t.id)).map(l=>by(l[0]===t.id?l[1]:l[0]).name).join(', ')]));
+rec(document.currentScript,'PROVENANCE\nThe nine things, their attributes and contacts were invented for this page. Division, composition and deletion are the three operations the deck brief names for the three emblems on plate 01.\n\nLIMITS\nThree questions out of many possible ones. “Adequate” means the version gives exactly the source’s answer to that question; partial credit is shown only as counts.');
+render();
+</script></body></html>
