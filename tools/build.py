@@ -269,9 +269,11 @@ if __name__ == "__main__":
     import worldtext; worldtext.build()
     import guide; guide.build()
     try:
+        import marks; marks.build()
         import visual; visual.build()
+        import design; design.build()
     except ImportError as err:
-        print('skipped visual genome and continuum (needs Pillow and numpy):', err)
+        print('skipped marks, continuum and design language (needs Pillow and numpy):', err)
     theory()
     for path, (css, js, home) in PAGES.items():
         inject(path, css, js, home)
