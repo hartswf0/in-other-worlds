@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f2e9">
+<title>Visual Field Atlas · In Other Worlds</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="atlas.css">
+<script defer src="atlas.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="mast">
+  <a class="wordmark" href="../index.html" data-site="index.html">In Other Worlds</a>
+  <span class="mast-title">Visual Field Atlas</span>
+  <nav aria-label="Atlas sections"><a id="deckTab" href="#sequence">Presentation</a><a id="indexTab" href="#index">Image index <b>100</b></a></nav>
+</header>
+<main id="content" tabindex="-1">
+  <section id="sequence" aria-label="Presentation" hidden>
+    <div id="stage"></div>
+    <nav class="controls" aria-label="Presentation controls">
+      <button id="prev" aria-label="Previous slide">← <span>Back</span></button>
+      <div class="deckposition"><label for="slideSelect">Slide</label><select id="slideSelect" aria-label="Go to slide"></select></div>
+      <button id="next">Next <span aria-hidden="true">→</span></button>
+    </nav>
+  </section>
+  <section id="index" aria-labelledby="indexTitle" hidden>
+    <header class="indexhead"><p class="eyebrow">Visual field atlas / catalogue</p><h1 id="indexTitle">Image index<span>.</span></h1>
+    <p>Follow the material from an emblem to a working note, or follow one operation across media. Open an image for its source wording, visual reading and design use.</p></header>
+    <form class="filters" id="filters" role="search"><label>Search<input id="query" type="search" placeholder="Title, phrase or V number"></label><label>Material<select id="kind"></select></label><label>Operation family<select id="family"></select></label><button type="reset">Clear</button></form>
+    <p id="resultCount" class="result" aria-live="polite"></p><div id="results"></div>
+    <details class="method"><summary>How to read the catalogue</summary><p id="methodText"></p><p>V001–V100 identify supplied files. The numbers 49–96 on Volume 02 identify marks. P01–P20 belong to the project’s earlier plate atlas. A slide can quote an image more than once. The catalogue counts each file once.</p><p><a id="jsonLink" href="catalogue.json" download="In_Other_Worlds_catalogue.json">Download catalogue data</a> · <a id="tokenLink" href="tokens.css" download="In_Other_Worlds_tokens.css">Download the six family colors (CSS)</a></p></details>
+  </section>
+  <div id="notice" role="status">Loading the visual field atlas…</div>
+</main>
+<dialog id="recordDialog" aria-labelledby="detailTitle"><div class="detailnav"><button id="closeDetail">← Back</button><span id="detailCounter"></span><div><button id="previousRecord" aria-label="Previous image">←</button><button id="nextRecord" aria-label="Next image">→</button></div></div><div id="recordBody"></div></dialog>
+<div id="printEdition" aria-hidden="true"></div>
+<noscript>The interactive catalogue uses JavaScript. The field guide PDF and the catalogue data include the same source identifiers.</noscript>
+</body>
+</html>

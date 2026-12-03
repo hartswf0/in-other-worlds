@@ -10,6 +10,7 @@ We make worlds to discover what we could not imagine.
 
 - [Worldtext](index.html): the landing page, in six chapters after the six mark families (Fiction / Fact, Alternity, Verse / Version, Carry Across, In Play / Situation, World / Worlding)
 - [Presentation](presentation/index.html): the twenty plates ordered into four acts, each slide taken up by a different SCION (twenty briefs; twelve built as toys, eight not executed)
+- [Visual field atlas](field-atlas/index.html) presents 100 source images in a twelve-part visual essay. Its [searchable index](field-atlas/index.html#index) and [catalogue data](field-atlas/catalogue.json) connect nine materials with six operative families. Each record includes a source transcription, visual reading, design use and original fingerprint.
 - [Plate atlas](atlas/index.html): twenty images in `assets/plates/`, each read under the SCION 000 instruction, with encounters, changes and gaps
 
 - [Field guide](guide/index.html): all 274 SCIONs at a glance. One plain line each, one of the six mark families, one of twelve operations, and an icon drawn by rule from those two. Lines and sorting live in `research/scion/so-what.txt` (written in one pass from the register; not checked against the full instructions); `tools/guide.py` draws the icons and the page

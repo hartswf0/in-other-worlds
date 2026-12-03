@@ -122,7 +122,7 @@ PLATES = [
   "Eight marks in black and red: The Mold, The Impression, Factum, The Useful Fiction, The Performative, The Cast-Off, Word / Deed, The Consequence. Each has a one-line gloss, for example “The cavity and its cast are different objects.” Heading: “A form is shaped. A deed leaves a world changed.”",
   ["S268", "S092", "S270"],
   "Fiction and fact share a root in making. A fiction is a mould; a fact is what the mould leaves behind.",
-  "The glosses here are operational: each says what changes. This family is the most consistent of the four detailed sheets.",
+  "The glosses here are operational: each says what changes. This family pairs each form with a verb and an observable change.",
   "Mark family"),
  (17, "17-vol02-verse-version", 1440, 790, "Vol. 02 / 03 · Verse / Version", "Mark sheet · marks 65–72",
   "Eight marks in black and violet: The Plough, The Stanza, Version, The New Verse, Boustrophedon, The Room Within, Refrain, The Pivot. Heading: “Turning a line is a way of making a world.”",
@@ -146,7 +146,7 @@ PLATES = [
   "Forty-eight marks numbered 49 to 96 in six rows of eight, each row a family with its own colour: 01 Fiction / Fact, 02 Alternity, 03 Verse / Version, 04 Carry Across, 05 In Play / Situation, 06 World / Worlding. Footer: “A sign that changes its world.”",
   ["S274", "S231", "S120"],
   "Six families are six things one can do with a description: make it, vary it, turn it, carry it, play it, world it.",
-  "Gaps: detailed sheets for families 04 and 06 are not in this set, and neither are marks 1 to 48 (Vol. 01). The six families organise the worldtext; they are an editorial structure, not a finding.",
+  "The expanded visual field atlas supplies the detailed sheets for families 04 and 06. Marks 1 to 48 (Vol. 01) remain unlocated. The six families organise the worldtext; they are an editorial structure, not a finding.",
   "Structure · adopted for the worldtext"),
 ]
 PBY = {p[0]: p for p in PLATES}
@@ -277,7 +277,7 @@ LADDER_SVG = """<svg viewBox="0 0 340 420" role="img" aria-label="Five levels fr
 def index():
     nav = '<a class="brand" href="#top">IOW</a>' + "".join(
         '<a href="#%s" style="--k:%s"><i></i>%s</a>' % (s, c, n) for n, t, c, tg, s in FAM) + \
-        '<a href="#archive">Archive</a><a href="presentation/index.html">Deck</a><a href="atlas/index.html">Atlas</a><a href="#everything">Everything</a>'
+        '<a href="#archive">Archive</a><a href="presentation/index.html">Deck</a><a href="atlas/index.html">Plates</a><a href="field-atlas/index.html">Visual field atlas</a><a href="#everything">Everything</a>'
     out = [HEAD % {"up": "", "css": CSS, "title": "In Other Worlds — A workshop of potential media",
                    "desc": "A world is a word with time in it. A worldtext in six families, twenty plates read through SCION 000, and an archive of 274 sites."}]
     out.append('<nav class="top" aria-label="Chapters"><div class="wrap">%s</div></nav>' % nav)
@@ -285,7 +285,7 @@ def index():
 <h1 class="display">In other<br>wor<span class="l">l</span>ds</h1>
 <p class="say">A world is a word with <em>time</em> in it.</p>
 <p class="lede">Videos make games. Games make videos. Worlds make worlds. We make worlds to discover what we could not imagine, and we make the means of making otherwise.</p>
-<div class="btns"><a class="btn solid" href="#fiction-fact">Read the worldtext <span>↓</span></a><a class="btn" href="presentation/index.html">The presentation <span>→</span></a><a class="btn" href="atlas/index.html">Twenty plates, read <span>→</span></a><a class="btn" href="library/crate.html">Dig the archive <span>→</span></a></div></div>
+<div class="btns"><a class="btn solid" href="#fiction-fact">Read the worldtext <span>↓</span></a><a class="btn" href="presentation/index.html">The presentation <span>→</span></a><a class="btn" href="atlas/index.html">Twenty plates, read <span>→</span></a><a class="btn" href="field-atlas/index.html">Visual field atlas · 100 images <span>→</span></a><a class="btn" href="library/crate.html">Dig the archive <span>→</span></a></div></div>
 %s</div></header><main>''' % plate(6, sizes="(max-width:760px) 100vw, 460px", eager=True))
 
     out.append(chapter(0, '''<div class="cols"><div class="prose"><p class="pull">In other words, the same thing. In other worlds, not quite.</p>
@@ -367,7 +367,7 @@ def index():
 
     out.append('''<section class="ch" id="everything"><div class="wrap"><div class="ch-head"><h2 class="display" style="grid-column:1/-1">Everything, in the browser</h2><p class="ch-tag">Nothing to download. Every reader and deck opens as a page.</p></div>
 <div class="lines">
-<a href="presentation/index.html">Presentation · twenty plates, twenty instruments <span>New · 22 slides</span></a><a href="atlas/index.html">Plate atlas · twenty images read through SCION 000 <span>New</span></a>
+<a href="field-atlas/index.html">Visual field atlas · 100 source images <span>Presentation and index</span></a><a href="presentation/index.html">Presentation · twenty plates, twenty instruments <span>New · 22 slides</span></a><a href="atlas/index.html">Plate atlas · twenty images read through SCION 000 <span>New</span></a>
 <a href="theory/manifesto.html">Manifesto <span>Theory</span></a><a href="theory/argument.html">Argument and outline <span>Theory</span></a><a href="theory/notebook.html">Theory notebook <span>Six notebooks</span></a><a href="theory/SCION_000.html">SCION 000 <span>System instruction</span></a>
 <a href="library/crate.html">Complete research reader · all dossiers and analyses <span>274 sites · searchable</span></a>
 <a href="library/excavations.html">Prime Archaeologist · final excavation <span>Pass 03</span></a>
@@ -448,7 +448,7 @@ ENCOUNTERS = [
 def atlas():
     out = [HEAD % {"up": "../", "css": ATLAS_CSS, "title": "Plate atlas — In Other Worlds",
                    "desc": "Twenty plates for In Other Worlds, each read under the SCION 000 instruction: what is observed, which instruments it calls, what it proposes and where it is in tension."}]
-    out.append('<nav class="top" aria-label="Atlas"><div class="wrap"><a class="brand" href="../index.html">← In Other Worlds</a><a href="../presentation/index.html">Presentation</a><a href="#plates">Plates</a><a href="#encounters">Encounters</a><a href="#changes">What changed</a><a href="#gaps">Gaps</a><a href="../theory/SCION_000.html">SCION 000</a></div></nav>')
+    out.append('<nav class="top" aria-label="Atlas"><div class="wrap"><a class="brand" href="../index.html">← In Other Worlds</a><a href="../presentation/index.html">Presentation</a><a href="../field-atlas/index.html">Visual field atlas</a><a href="#plates">Plates</a><a href="#encounters">Encounters</a><a href="#changes">What changed</a><a href="#gaps">Gaps</a><a href="../theory/SCION_000.html">SCION 000</a></div></nav>')
     toc = "".join('<a href="#p%02d" aria-label="Plate %d: %s"><img src="../assets/plates/%s-800.webp" alt="" width="120" height="120" loading="lazy"><span>%02d</span></a>' % (p[0], p[0], e(p[4]), p[1], p[0]) for p in PLATES)
     out.append('''<header class="wrap intro"><p class="kick">Plate atlas · read through SCION 000</p><h1 class="display">Twenty plates</h1>
 <p class="say">Read the instruments, not only their labels.</p>
@@ -474,12 +474,12 @@ def atlas():
 <li><strong>The loop is drawn with two returns</strong>, after plate 5, and the diagrams are redrawn as live vector figures so they are readable on a phone.</li>
 <li><strong>“Operative” keeps its question mark</strong> everywhere it appears.</li>
 <li><strong>The rain sequence from plate 15 is set as text</strong>, so the central example can be read and searched without opening an image.</li>
-<li><strong>All 48 mark names of Vol. 02 are set as text</strong> under their chapters, including families 04 and 06, for which no detailed sheet was supplied.</li></ul>
+<li><strong>All 48 mark names of Vol. 02 are set as text</strong> under their chapters. The field atlas also transcribes the glosses on all six detailed sheets.</li></ul>
 <div class="enc"><h3>Candidate instrument: a mark bench</h3><span class="tag">Unvalidated · not added to the registry</span>
 <p>The plates introduce more than a hundred marks and none of the 274 SCIONs is built to test one. SCION 000 allows a new instrument to be commissioned when the existing ones cannot express a relationship. A mark bench would take a mark and its gloss, withhold the gloss, and record whether readers recover the operation and whether the operation can be enacted in a small world. Its proof would be a mark that fails. Until that proof exists this is a proposal.</p></div></div></section>
 <section class="ch" id="gaps"><div class="wrap"><div class="ch-head"><h2 class="display" style="grid-column:1/-1">Gaps and limits</h2></div>
 <ul class="plain"><li>Marks 1 to 48 (Vol. 01) are not in this set. Plate 2 may be an earlier, separate series of ten.</li>
-<li>Detailed sheets for Vol. 02 families 04 (Carry Across) and 06 (World / Worlding) are missing; only the overview shows them.</li>
+<li>The expanded archive supplies the detailed sheets for <a href="../field-atlas/index.html#V019">04 · Carry Across (V019)</a> and <a href="../field-atlas/index.html#V016">06 · World / Worlding (V016)</a>. Both can now be read alongside the overview.</li>
 <li>Plate 1 is a low-resolution crop of a larger emblem sheet.</li>
 <li>Plates 4 and 5 are crops from phone captures of a chat conversation. The diagrams and the sentences quoted from around them are reproduced as found.</li>
 <li>The plates are generated images. Some lettering is malformed (plate 8), and some mark names do not match their glyphs (plate 2). These are recorded, not repaired.</li>
@@ -621,7 +621,7 @@ def deck():
 <h1>Twelve built.<br>Eight open.</h1><p class="say">The aim is not to make all media interchangeable. It is to discover what becomes possible because they are not.</p>
 <p class="body">Twelve of the twenty briefs now run in a page, each as a hand-written deterministic toy that states its rules and its limits. None is a model result, and none settles the plate it came from. The eight still open need what a page of fixed rules cannot supply: players (slides 09, 11, 15), a real image generator (slide 16), the forty-eight marks transcribed (slide 19), or a design that would not simply repeat Experiment 001 (slides 02, 04, 08).</p>
 <div class="acts"><a href="../experiments/rain.html" style="--k:#17705c"><b>EXPERIMENT 002</b><span>The rain</span><small>From slide 07 · run it →</small></a><a href="../experiments/crossed-out-branch.html" style="--k:#b9691c"><b>EXPERIMENT 003</b><span>The crossed-out branch</span><small>From slide 13 · run it →</small></a><a href="../experiments/crossing-rule.html" style="--k:#2550cc"><b>EXPERIMENT 004</b><span>The crossing rule</span><small>From slide 05 · run it →</small></a><button type="button" data-go="0" style="--k:#181815"><b>START</b><span>Back to the beginning</span><small>00</small></button></div>
-<p class="note"><a href="../index.html">Worldtext</a> · <a href="../atlas/index.html">Plate atlas</a> · <a href="../index.html#experiments">All twelve built experiments</a> · <a href="../experiments/operative-equivalence.html">Experiment 001</a> · <a href="../library/scion.html">All 274 SCIONs</a> · <a href="../theory/SCION_000.html">SCION 000</a></p></div></section>''')
+<p class="note"><a href="../index.html">Worldtext</a> · <a href="../field-atlas/index.html">Visual field atlas · 100 images</a> · <a href="../atlas/index.html">Plate atlas</a> · <a href="../index.html#experiments">All twelve built experiments</a> · <a href="../experiments/operative-equivalence.html">Experiment 001</a> · <a href="../library/scion.html">All 274 SCIONs</a> · <a href="../theory/SCION_000.html">SCION 000</a></p></div></section>''')
     out.append('<div id="prog"></div><nav aria-label="Slides"><a href="../index.html" aria-label="Back to In Other Worlds">⌂</a><button id="prev" aria-label="Previous slide">←</button><button id="next" aria-label="Next slide">→</button><span id="count"></span><select id="sel" aria-label="Go to slide">%s</select></nav><script>%s</script></body></html>' % ("".join(opts), DECK_JS))
     (ROOT / "presentation").mkdir(exist_ok=True)
     (ROOT / "presentation/index.html").write_text("\n".join(out), encoding="utf-8")
