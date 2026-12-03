@@ -159,6 +159,35 @@ addEventListener('scroll',live,{passive:true});addEventListener('resize',()=>{li
 document.querySelectorAll('.sw button').forEach(b=>b.onclick=()=>{const h=b.dataset.h,done=()=>{const s=b.querySelector('em');s.textContent='copied';setTimeout(()=>s.textContent=h,1200)};(navigator.clipboard?navigator.clipboard.writeText(h):Promise.reject()).then(done,done)});"""
 
 
+def field():
+    """Palettes for the 100 files of the visual field atlas. Classes, titles and transcriptions are the catalogue's own; only the colours are computed here."""
+    cat = json.loads((ROOT / "field-atlas/catalogue.json").read_text(encoding="utf-8"))
+    recs = []
+    for r in cat["records"]:
+        recs.append({"id": r["id"], "image": "field-atlas/" + r["image"], "material": r["material"], "family": r["family"], "title": r["title"],
+                     "original_sha256": r["sha256"], "palette": palette(ROOT / "field-atlas" / r["image"])})
+    (ROOT / "research/visual/field-palettes.json").write_text(json.dumps({
+        "note": "Five CIELAB clusters per image of field-atlas/media (V001-V100), sampled from the web copies, not the originals. Material class, family and title are copied from field-atlas/catalogue.json.",
+        "count": len(recs), "records": recs}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    return cat, recs
+
+
+def field_html(cat, recs):
+    out = []
+    for c in cat["classes"]:
+        rs = [r for r in recs if r["material"] == c["id"]]
+        rs.sort(key=lambda r: r["palette"][0]["lab"][0], reverse=True)
+        tiles = "".join('<a class="ft" href="../field-atlas/index.html#%s"><img src="../%s" alt="" loading="lazy" width="200" height="150"><span class="bar">%s</span><b>%s</b><em>%s</em></a>' % (
+            r["id"], r["image"], "".join('<i style="background:%s;flex:%d"></i>' % (s["hex"], max(round(s["area"] * 100), 4)) for s in r["palette"]), r["id"], e(r["title"])) for r in rs)
+        out.append('<h3 class="fh">%s <span>%d</span></h3><p class="fd">%s</p><div class="fg">%s</div>' % (e(c["name"]), len(rs), e(c["definition"]), tiles))
+    return "".join(out)
+
+
+FIELD_CSS = """.fh{font:900 20px/1.1 system-ui,sans-serif;text-transform:uppercase;margin:38px 0 4px}.fh span{font:400 13px ui-monospace,Menlo,monospace;opacity:.7;margin-left:6px}.fd{margin:0 0 12px;font-size:15px}
+.fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}.ft{display:block;color:inherit;text-decoration:none;min-height:44px}.ft img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#0001}
+.ft .bar{display:flex;height:14px}.ft .bar i{display:block}.ft b{display:block;font:700 12px ui-monospace,Menlo,monospace;margin-top:5px}.ft em{display:block;font:italic 13px/1.25 Georgia,serif}"""
+
+
 def build():
     import worldtext as W
     arts = genome(); seq = sequence(arts); N = len(arts)
@@ -212,13 +241,19 @@ def build():
     receipt = "".join("<tr><th>%s</th><td>%s</td><td>%d × %d</td><td>%s</td><td><code>%s…</code></td><td>%s</td></tr>" % (a["id"], e(a["rel_path"]), a["width"], a["height"], "{:,}".format(a["bytes"]), a["sha256"][:16], a["class_id"][:2]) for a in arts)
     seamrows = "".join("<tr><th>%02d → %02d</th><td>%s</td><td>%s</td></tr>" % (a["plate"], b["plate"], s, "class boundary" if a["class_id"] != b["class_id"] else "") for a, b, s in zip(seq, seq[1:], seams))
     worst = min(min(a["palette"][1]["contrast_with_ground"] for a in seq), 21)
+    try:
+        cat, frecs = field(); fhtml = field_html(cat, frecs); FN = len(frecs)
+        flight = sum(1 for r in frecs if r["palette"][0]["lab"][0] >= 80)
+    except FileNotFoundError:
+        fhtml, FN, flight = "<p>The field atlas is not in this checkout.</p>", 0, 0
     page = '''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#181815">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml"><title>Continuum — the plates as one unbroken page · In Other Worlds</title><link rel="stylesheet" href="tokens.css"><style>%s</style></head><body>
-<nav class="top"><a href="../index.html">&larr; In Other Worlds</a><a href="#continuum">Continuum</a><a href="#matrix">Taxonomy matrix</a><a href="#forge">Palette forge</a><a href="#receipt">Manifest receipt</a></nav>
+<nav class="top"><a href="../index.html">&larr; In Other Worlds</a><a href="#continuum">Continuum</a><a href="#field">Field · 100</a><a href="#matrix">Taxonomy matrix</a><a href="#forge">Palette forge</a><a href="#receipt">Manifest receipt</a></nav>
 <header class="wrap"><h1>Continuum</h1><p class="say">A mark becomes a rule. The rule meets what it did not anticipate. The workshop is rebuilt.</p>
 <p class="lede">Most pipelines treat a description or a diagram as a model of a picture: write it, render a surface, judge the likeness. This project turns that round. Its marks are meant to operate, so the plates are sorted here by the work each mark does, not by file type, and laid end to end with no frames between them. The page colour is sampled from each plate and blended as you scroll.</p>
-<p class="scope"><strong>Scope.</strong> This covers the %d image files in <code>assets/plates</code> of this repository: %d plates, plus their reduced copies and three phone captures. The folder <code>IN OTHER WORLDS_VISUAL</code> named in the brief was not available here, so nothing from it is included and nothing about it is guessed. Two of the six classes are empty because this corpus holds no hand-drawn sketches and no moving captures.</p></header>
+<p class="scope"><strong>Scope.</strong> The unbroken run below covers the %d image files in <code>assets/plates</code>: %d plates, plus their reduced copies and three phone captures. The 100 uploaded images of the <a href="../field-atlas/index.html">visual field atlas</a> are below it in <a href="#field">their own section</a>, with colours sampled here and everything else taken from that atlas’s catalogue. Two of the six classes are empty in the plate run because the twenty plates hold no hand-drawn sketches and no moving captures; the field atlas does hold working notes and motion comparisons, filed there under its own nine materials.</p></header>
 <main class="wrap"><div class="flow" id="continuum"><svg aria-hidden="true"></svg>%s</div>
+<section class="end" id="field"><h2>The field · %d images</h2><p>Every file of the visual field atlas with its five sampled colours, grouped by the atlas’s nine materials and ordered light ground to dark inside each. Tap one for its transcription, reading and use in the atlas. %d of %d sit on a light ground (L* 80 or more). Colours were sampled from the web copies in <code>field-atlas/media</code>; the data is in <a href="../research/visual/field-palettes.json">field-palettes.json</a>. These images are not folded into the six classes above: the atlas already sorts them, and a second sorting by a different reader would only blur the first.</p>%s</section>
 <section class="end" id="matrix"><h2>Taxonomy matrix</h2><p>Six classes by the work a mark does, across the four orders. The assignment is one reader’s; plates 07 and 12 could each sit in a neighbouring class.</p><div class="scroll"><table><thead><tr><th>Class</th><th>Name</th><th>Order</th><th>What belongs</th><th>Plates here</th></tr></thead><tbody>%s</tbody></table></div></section>
 <section class="end" id="forge"><h2>Palette forge</h2><p>Five colours were sampled from every file by clustering its pixels in CIELAB: ground (largest area), ink (strongest contrast with ground), signal (highest chroma), shadow (darkest) and remainder. Class tokens are the mean of their plates, except signal, which is the most saturated signal in the class because hues do not average. All of it is in <a href="tokens.css">tokens.css</a> and <a href="../research/visual/genome.json">genome.json</a>.</p>
 <div class="scroll"><table><thead><tr><th>Class</th><th>Ground</th><th>Ink</th><th>Signal</th><th>Remainder</th><th>Shadow</th></tr></thead><tbody>%s</tbody></table></div>
@@ -229,7 +264,7 @@ def build():
 <div class="scroll"><table><thead><tr><th>Join</th><th>ΔE</th><th></th></tr></thead><tbody>%s</tbody></table></div>
 <p style="margin-top:22px"><strong>Limits.</strong> Transcriptions were read from the images by one reader; unreadable or malformed text is marked, not guessed. The quotations on the plates are transcribed, not verified against their sources. The thread between plates is one drawn line joining them; the plates’ own arrows were not redrawn as vectors. The handwriting on plate 13 is not writing and cannot be transcribed.</p></section></main>
 <script>%s</script></body></html>
-''' % (CSS, N, len(seq), "\n".join(body), matrix, forge, worst, N, N, N, receipt, seamrows, JS)
+''' % (CSS + FIELD_CSS, N, len(seq), "\n".join(body), FN, flight, FN, fhtml, matrix, forge, worst, N, N, N, receipt, seamrows, JS)
     (ROOT / "continuum/index.html").write_text(page)
     return N, len(seq), seams
 
