@@ -1,0 +1,93 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#181815">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><title>It rains. The roof leaks. A film in six marks · In Other Worlds</title>
+<meta name="description" content="A short playable film built from six marks, one from each family, drawn with the thirteen shapes and passing through all five worlds.">
+<link rel="stylesheet" href="../design/worlds.css">
+<style>
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{margin:0;font:16.5px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;transition:background .5s,color .5s}
+a{color:inherit;text-underline-offset:.18em}a:focus-visible,button:focus-visible{outline:3px solid var(--signal);outline-offset:2px}h1,h2,h3,p,ul{margin:0}
+.wrap{max-width:860px;margin:auto;padding:0 clamp(16px,4vw,40px)}
+.top{display:flex;flex-wrap:wrap;gap:0 16px;padding:2px clamp(16px,4vw,40px);border-bottom:1.6px solid var(--ink);font:700 12px/1.3 ui-monospace,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase}.top a{display:inline-flex;align-items:center;min-height:44px}
+.kick{font:700 12px/1.3 ui-monospace,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+h1{font:900 clamp(34px,8.6vw,76px)/.9 system-ui,sans-serif;letter-spacing:-.05em;text-transform:uppercase;margin:.4em 0 .25em}
+.lede{max-width:62ch}
+.strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;margin:22px 0 0}.strip button{--size:min(9vw,40px);min-height:56px;border:1.6px solid var(--ink);background:none;color:inherit;cursor:pointer;padding:4px 0;font:700 11px ui-monospace,Consolas,monospace}
+.strip button[aria-current=true]{background:var(--ink);color:var(--ground)}.strip button[aria-current=true] .mi{fill:var(--ground)}.strip button:disabled{opacity:.4;cursor:default}
+.screen{border:1.6px solid var(--ink);border-top:0}.screen svg.st{display:block;width:100%;height:auto}
+.cap{padding:14px clamp(12px,3vw,22px) 18px;border-top:1.6px solid var(--ink)}.cap .fam{font:700 12px ui-monospace,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--fc)}
+.cap h2{font:900 clamp(26px,6.4vw,46px)/1 system-ui,sans-serif;letter-spacing:-.04em;text-transform:uppercase;margin:4px 0 8px}.cap .gl{font:italic 18px/1.35 Georgia,serif;max-width:46ch}.cap .nar{margin-top:10px;max-width:60ch;min-height:4.5em}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.act button,.nav button{min-height:48px;padding:8px 16px;border:1.6px solid var(--ink);background:var(--ground);color:var(--ink);font:700 16px system-ui,sans-serif;cursor:pointer}
+.act button[aria-pressed=true]{background:var(--fc);border-color:var(--fc);color:var(--ground)}.nav{display:flex;gap:8px;justify-content:space-between;margin:12px 0}.nav button.go{background:var(--ink);color:var(--ground)}.nav button:disabled{opacity:.4;cursor:default}
+.st .s{fill:none;stroke:var(--ink);stroke-width:3}.st .d{stroke-dasharray:6 5}.st .a{stroke:var(--fc)}.st .f{fill:var(--ink)}.st .af{fill:var(--fc)}.st text{fill:var(--ink);font:600 9px ui-monospace,Consolas,monospace;letter-spacing:.06em}
+@media(prefers-reduced-motion:no-preference){.st .rain{animation:fall .55s linear infinite}.st .dot{transition:transform 1.4s ease-in-out}}@keyframes fall{to{transform:translate(-8px,22px)}}
+section{padding:40px 0 6px}section h2{font:900 clamp(24px,5vw,38px)/1 system-ui,sans-serif;letter-spacing:-.04em;text-transform:uppercase;margin-bottom:10px}section p{max-width:64ch;margin-bottom:10px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14.5px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}th{font:700 11.5px ui-monospace,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase}
+.note{border-left:4px solid var(--signal);padding-left:12px}
+</style></head><body data-world="paper">
+<nav class="top"><a href="../index.html">&larr; IOW</a><a href="../language/index.html">Language</a><a href="../language/table.html">Table</a><a href="../language/build.html">Build</a><a href="../language/amounts.html">Sum</a></nav>
+<div class="wrap">
+<p class="kick" style="margin-top:24px">A film in six marks</p><h1>It rains.<br>The roof leaks.</h1>
+<p class="lede">One sentence, taken through the six families in order. Each scene is one mark doing its work on a very small world, in a different one of the five worlds. What you choose in one scene is still true in the next. There are eight endings.</p>
+<div class="strip" id="strip" role="group" aria-label="Scenes"></div>
+<div class="screen"><svg class="st" id="st" viewBox="0 0 320 200" role="img" aria-label="The stage"></svg>
+<div class="cap" id="cap" aria-live="polite"></div></div>
+<div class="nav"><button type="button" id="back">← Back</button><button type="button" id="auto">Play as a film</button><button type="button" id="next" class="go">Next →</button></div>
+
+<section><h2>Runs so far</h2><p id="seen">No run finished yet.</p><div class="scroll"><table><thead><tr><th>Run</th><th>Roof</th><th>Step</th><th>Crossing</th><th>What happened</th></tr></thead><tbody id="runs"></tbody></table></div></section>
+<section><h2>What this is</h2><p>The stage is drawn from the thirteen shapes of the <a href="../language/shapes.html">mark language</a>: line, frame, door, dot, step, wave, circle. The six signs along the top are marks traced from the Volume 02 sheets, and each caption quotes the sheet. The film is the smallest whole thing the parts make: an image, a shape, a mark, a definition and a consequence, joined in one place.</p>
+<p class="note">It is a hand-written toy with eight fixed endings. Nothing here is generated, and nothing can happen that was not written in. It shows that six marks can be joined into one world that keeps its own history; it does not show that such a world can surprise its author. That needs a run in which something other than this script decides what happens.</p>
+<p>Next: the same six marks on a different sentence. <a href="../language/amounts.html">What it all amounts to →</a></p></section>
+</div>
+<script src="../language/marks.js"></script><script src="../language/lego.js"></script>
+<script>
+const $=i=>document.getElementById(i),S={i:0,max:0,rained:false,roof:null,again:false,step:null,cross:null},runs=[];
+const SC=[
+ {w:'paper',m:'m50',f:1,fam:'01 Fiction / Fact · leave a trace',t:'It rains.',need:'rained',acts:[['Let it rain',{rained:true}]],
+  n:s=>s.rained?'Rain falls on the roof and on the road. When it passes the road is still marked. The rain has gone and its trace has not: a fact is what a doing leaves behind.':'A house, a road, someone waiting on the left. Nothing has happened yet. Begin with the weather.'},
+ {w:'night',m:'m60',f:2,fam:'02 Alternity · vary one rule',t:'Suppose the roof.',need:'roof',acts:[['Keep the roof whole',{roof:'whole'}],['Open one joint',{roof:'open'}]],
+  n:s=>s.roof==='open'?'One joint in the roof is opened. Nothing else is touched. The house looks almost the same and is now a different house.':s.roof==='whole'?'The roof stays whole. This is the world the sentence assumed without saying so.':'Before the rain returns, decide one thing about this world. The sentence “it rains” never said whether the roof holds.'},
+ {w:'screen',m:'m71',f:3,fam:'03 Verse / Version · return with a difference',t:'It rains again.',need:'again',acts:[['Let it rain again',{again:true}]],
+  n:s=>!s.again?'Bring the same rain back and watch what is different this time.':s.roof==='open'?'The same rain returns under a changed roof, and this time it comes inside. In other words, it rains. In other worlds, the roof leaks.':'The same rain returns. The roof is whole, so nothing changes inside. A refrain with no difference: the world has added nothing to the sentence.'},
+ {w:'proxy',m:'m76',f:4,fam:'04 Carry Across · test a translation',t:'Something to stand on.',need:'step',acts:[['Lay a step',{step:'yes'}],['Leave the floor',{step:'no'}]],
+  n:s=>s.step==='yes'?'A step is laid inside the house. It was a drawing of a step a moment ago. Whether it counts as one depends on whether anyone can stand on it.':s.step==='no'?'The floor is left as it is.':'In grey boxes, before anything has an appearance: should there be a step across the floor?'},
+ {w:'proxy',m:'m81',f:5,fam:'05 In Play / Situation · intervene in play',t:'Someone at the door.',need:'cross',acts:[['Cross',{cross:'yes'}],['Stay outside',{cross:'no'}]],
+  n:s=>s.cross==null?'The one who has been waiting reaches the door. The threshold is now a move in a game.':s.cross==='no'?'They stay outside. The house keeps whatever happened in it to itself.':(s.roof==='open'&&s.step!=='yes')?'They go in and stop at the water. The floor that the sentence never mentioned has decided the crossing.':(s.roof==='open'?'They go in, take the step over the water, and come out the far side. The picture of a step has been stood on.':'They walk straight through a dry house and out the far side.')},
+ {w:'bench',m:'m94',f:6,fam:'06 World / Worlding · revise the instrument',t:'Write it again.',need:null,acts:[['Run it again, differently',{reset:true}]],
+  n:s=>out(s)+' '+(s.roof==='open'?'The first sentence said nothing of a roof, a floor or a step. The world needed all three. So the sentence is rewritten, and the next run starts from more than weather.':'With the roof whole, the world added nothing the words did not already say. Change a rule and run it again.')}
+];
+function out(s){return 'It rained. '+(s.roof==='open'?'The roof leaked. ':'The roof held. ')+(s.step==='yes'?'A step was laid. ':'')+(s.cross==='yes'?((s.roof==='open'&&s.step!=='yes')?'Someone tried to cross and stopped at the water.':'Someone crossed.'):'No one crossed.')}
+function put(svg,x,y,size,cls){return svg.replace('<svg ','<svg x="'+x+'" y="'+y+'" width="'+size+'" height="'+size+'" style="width:'+size+'px;height:'+size+'px" '+(cls?'data-c="'+cls+'" ':''))}
+function stage(){const s=S,i=s.i,leak=s.roof==='open'&&s.again,raining=(i===0&&s.rained)||(i===2&&s.again);let h='';
+ h+='<path class="s" d="M6 170H314"/>';                                             // line: the road, the sentence
+ if(s.rained)h+='<path class="s a" d="M14 177h10M40 177h10M66 177h10M250 177h10M276 177h10M300 177h8" stroke-width="2.4"/>'; // the trace
+ h+='<path class="s" d="M120 170V74M220 74V170"/>';                                 // frame: the house
+ h+=s.roof==='open'?'<path class="s" d="M112 74H158M186 74H228"/><path class="s d a" d="M158 74H186"/>':'<path class="s" d="M112 74H228"/>';
+ h+=put(IOW.shape('door'),106,128,42)+put(IOW.shape('door'),206,128,42);            // doors in and out
+ if(raining){h+='<g class="rain">';for(let k=0;k<26;k++){const x=20+k*11.5,y=8+(k*37%50);h+='<path class="s" stroke-width="1.6" d="M'+x+' '+y+'l-4 11"/>'}h+='</g>';
+  if(leak&&i===2)h+='<path class="s a rain" stroke-width="2" d="M172 78l0 14M172 102l0 14"/>'}
+ if(leak&&i>=2)h+='<g style="--fc:var(--f3)">'+put(IOW.shape('wave+accent'),146,146,52)+'</g>';                               // wave: the water inside
+ if(s.step==='yes'&&i>=3)h+=put(IOW.shape('step+accent'),152,138,34);                                                         // step
+ if(i===2&&s.again)h+='<circle class="s a" cx="170" cy="118" r="'+(leak?76:70)+'" stroke-width="2" '+(leak?'':'stroke-dasharray="3 6"')+'/>'; // circle: the world seen whole
+ let dx=0;if(i>=4&&s.cross==='yes')dx=(s.roof==='open'&&s.step!=='yes')?92:232;else if(i>=4)dx=56;
+ h+='<g class="dot" style="transform:translateX('+dx+'px)">'+put(IOW.shape('dot+accent'),26,142,28)+'</g>';                    // dot: the inhabitant
+ if(i===5)h+='<text x="160" y="24" text-anchor="middle">'+out(s).toUpperCase().slice(0,58)+'</text>';
+ $('st').innerHTML=h;$('st').style.setProperty('--fc','var(--f'+SC[i].f+')')}
+function cap(){const c=SC[S.i],m=IOW_MARKS[c.m];document.body.dataset.world=c.w;
+ $('cap').style.setProperty('--fc','var(--f'+c.f+')');
+ $('cap').innerHTML='<p class="fam">Scene '+(S.i+1)+' of 6 · '+c.fam+' · '+c.w+' world</p><h2>'+c.t+'</h2><p class="gl">'+m.n+': “'+GL[c.m]+'”</p><p class="nar">'+c.n(S)+'</p><div class="act">'+c.acts.map((a,k)=>'<button type="button" data-k="'+k+'" aria-pressed="'+(Object.keys(a[1]).every(x=>S[x]===a[1][x]))+'">'+a[0]+'</button>').join('')+'</div>';
+ $('cap').querySelectorAll('.act button').forEach(b=>b.onclick=()=>act(c.acts[b.dataset.k][1]));
+ $('back').disabled=S.i===0;const ok=!c.need||S[c.need];$('next').disabled=!ok||S.i===5;$('next').textContent=S.i===4?'See what happened →':'Next →';
+ [...$('strip').children].forEach((b,k)=>{b.setAttribute('aria-current',k===S.i);b.disabled=k>S.max})}
+function act(a){if(a.reset){Object.assign(S,{i:0,max:0,rained:false,roof:null,again:false,step:null,cross:null});render();return}
+ Object.assign(S,a);const cut={roof:['again','step','cross'],step:['cross']};Object.keys(a).forEach(k=>(cut[k]||[]).forEach(x=>{if(S[x]!=null&&S[x]!==false){S[x]=x==='again'?false:null}}));
+ if(Object.keys(a).some(k=>cut[k]))S.max=S.i;render()}
+function go(i){if(i<0||i>5)return;if(i===5&&S.i===4)log();S.i=i;S.max=Math.max(S.max,i);render()}
+function log(){runs.push({roof:S.roof,step:S.step,cross:S.cross,o:out(S)});$('runs').innerHTML=runs.map((r,k)=>'<tr><th>'+(k+1)+'</th><td>'+(r.roof==='open'?'one joint open':'whole')+'</td><td>'+(r.step==='yes'?'laid':'none')+'</td><td>'+(r.cross==='yes'?'tried':'stayed')+'</td><td>'+r.o+'</td></tr>').join('');
+ const n=new Set(runs.map(r=>r.roof+r.step+r.cross)).size;$('seen').textContent=n+' of 8 endings seen in '+runs.length+' run'+(runs.length>1?'s':'')+'. The film keeps them so they can be compared.'}
+function render(){stage();cap()}
+const GL={m50:'A mark produces a lasting depression.',m60:'A whole construction depends on one movable joint.',m71:'The same motif returns under changed conditions.',m76:'An image of a step becomes something to stand on.',m81:'A boundary becomes a playable object.',m94:'An instrument creates another kind of instrument.'};
+SC.forEach((c,k)=>{const b=document.createElement('button');b.type='button';b.innerHTML=IOW.mark(c.m)+'<br>'+(k+1);b.setAttribute('aria-label','Scene '+(k+1)+': '+IOW_MARKS[c.m].n);b.onclick=()=>{if(k<=S.max)go(k)};$('strip').appendChild(b)});
+$('back').onclick=()=>go(S.i-1);$('next').onclick=()=>go(S.i+1);
+let timer=null;$('auto').onclick=function(){if(timer){clearInterval(timer);timer=null;this.textContent='Play as a film';return}this.textContent='Stop';const pick=[0,1,0,0,0];
+ const tick=()=>{const c=SC[S.i];if(S.i===5){clearInterval(timer);timer=null;$('auto').textContent='Play as a film';return}if(c.need&&!S[c.need]){act(c.acts[pick[S.i]][1])}else go(S.i+1)};tick();timer=setInterval(tick,2400)};
+render();
+</script></body></html>
