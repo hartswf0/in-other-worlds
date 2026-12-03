@@ -272,6 +272,7 @@ if __name__ == "__main__":
         import marks; marks.build()
         import visual; visual.build()
         import design; design.build()
+        import visual_language; visual_language.write_pages()
         import bench; bench.build()
         import language; language.build()
         import table; table.build()
