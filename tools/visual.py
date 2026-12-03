@@ -201,14 +201,12 @@ def field():
 
 
 def field_sequence(recs):
-    """World order, then job order inside a world, then nearest ground colour inside a job."""
-    seq = []
-    for w in WORLD_IDS:
-        for b in BECOMES:
-            pool = sorted((r for r in recs if r["world"] == w and r["becomes"] == b), key=lambda r: -r["total"])
-            while pool:
-                k = 0 if not seq or seq[-1]["world"] != w or seq[-1]["becomes"] != b else min(range(len(pool)), key=lambda i: dE(pool[i]["palette"][0]["lab"], seq[-1]["palette"][0]["lab"]))
-                seq.append(pool.pop(k))
+    """Follow the editorial order. Keep each theme contiguous and measure the joins."""
+    import visual_language as language
+    by_id = {r["id"]: r for r in recs}
+    ids = [language.vid(n) for _, values in language.lines(language.EDIT / "order.txt") for n in values.split()]
+    assert len(ids) == len(set(ids)) == len(recs)
+    seq = [by_id[k] for k in ids]
     return seq, [round(dE(a["palette"][0]["lab"], b["palette"][0]["lab"]), 1) for a, b in zip(seq, seq[1:])]
 
 
@@ -255,6 +253,8 @@ def build():
     titles = {p[0]: p[4] for p in W.PLATES}
     topo_by_plate = {a["plate"]: a["structural_topology"] for a in seq}
     cat, frecs = field(); crec = {r["id"]: r for r in cat["records"]}
+    import visual_language as language
+    _, _, _, operators, studies, _ = language.load()
     fseq, fseams = field_sequence(frecs)
     body, last = [], None
     for k, r in enumerate(fseq):
@@ -271,13 +271,14 @@ def build():
             topo = "<h3>Arrows and edges</h3><ul class=\"topo\">%s</ul>" % "".join("<li>%s</li>" % e(t) for t in topo_by_plate[c["plate"]])
         links = '<a href="../field-atlas/index.html#%s">Record in the field atlas →</a><a href="../design/index.html#b-%s">%s in the design language →</a>' % (r["id"], r["becomes"], BECOMES[r["becomes"]][0])
         if c.get("plate"): links += '<a href="../atlas/index.html#p%02d">Plate %02d read →</a>' % (c["plate"], c["plate"])
-        body.append('''<section class="pl" id="%s" style="--g:%s" data-g="%s" data-s="%s"><figure class="fig"><a href="../%s" style="aspect-ratio:%d/%d;width:min(100%%,calc(86vh*%d/%d))"><img src="../%s" width="%d" height="%d" alt="%s: %s"%s></a></figure>
+        source_drawing = '<div class="source-drawing"><img loading="lazy" src="../design/language/vectors/%s-reading.svg" alt="%s"><a href="../design/language/vectors/%s-reading.svg" download>Source reduction · SVG ↓</a></div>' % (r["id"], e(studies[r["id"]]["cue"]), r["id"])
+        body.append('''<section class="pl" id="%s" style="--g:%s" data-g="%s" data-s="%s"><figure class="fig"><a href="../%s" style="aspect-ratio:%d/%d;width:min(100%%,calc(86vh*%d/%d))"><img src="../%s" width="%d" height="%d" alt="%s: %s"%s></a>%s</figure>
 <div class="txt"><p class="id">%d of %d · %s · %s world · becomes %s</p><h2>%s</h2><p class="rate"><strong class="tier t-%s">%s · %d / 9</strong>%s</p><p class="why">%s</p>
 <h3>Use</h3><p class="use">%s</p><details><summary>Transcription and reading</summary><pre class="tr">%s</pre><p class="use">%s</p></details>%s<h3>Sampled colours · tap to copy</h3><div class="sw">%s</div>
 <p class="links">%s</p></div></section>''' % (
-            r["id"], g["hex"], g["hex"], r["palette"][2]["hex"], r["image"], c["width"], c["height"], c["width"], c["height"], r["image"], c["width"], c["height"], r["id"], e(c["title"]), "" if k < 2 else ' loading="lazy"',
+            r["id"], g["hex"], g["hex"], r["palette"][2]["hex"], r["image"], c["width"], c["height"], c["width"], c["height"], r["image"], c["width"], c["height"], r["id"], e(c["title"]), "" if k < 2 else ' loading="lazy"', source_drawing,
             k + 1, len(fseq), r["id"], WORLD[r["world"]][1], BECOMES[r["becomes"]][0].lower(), e(c["title"]), r["tier"].split()[0].lower(), r["tier"], r["total"], meters, e(r["reason"]),
-            e(c["use"]), e(c["transcription"]), e(c["reading"]), topo, sw, links))
+            e(c["use"]), e(c["transcription"]), e(c["reading"]), language.continuum_block(r["id"], studies, operators, fseq[k+1]["id"] if k+1 < len(fseq) else None) + topo, sw, links))
     assembly = "".join('<tr><th><a href="#w-%s">%s</a></th><td>%s</td><td>%d</td><td>%s</td><td>%s</td></tr>' % (w[0], w[1], e(w[3]), sum(1 for r in fseq if r["world"] == w[0]),
         ", ".join("%s %d" % (BECOMES[b][0].lower(), n) for b, n in ((b, sum(1 for r in fseq if r["world"] == w[0] and r["becomes"] == b)) for b in BECOMES) if n),
         ", ".join('<a href="#%s">%s</a>' % (r["id"], r["id"]) for r in sorted((r for r in fseq if r["world"] == w[0] and r["total"] >= 8), key=lambda r: -r["total"])) or "—") for w in WORLDS)
@@ -290,24 +291,24 @@ def build():
     worst = min(min(a["palette"][1]["contrast_with_ground"] for a in seq), 21)
     wnav = "".join('<a href="#w-%s">%s</a>' % (w[0], w[1]) for w in WORLDS)
     page = '''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#181815">
-<link rel="icon" href="../favicon.svg" type="image/svg+xml"><title>Continuum — one hundred images as one unbroken page · In Other Worlds</title><link rel="stylesheet" href="tokens.css"><style>%s</style></head><body>
-<nav class="top"><a href="../index.html">&larr; In Other Worlds</a>%s<a href="#assembly">How they assemble</a><a href="../design/index.html">Design language</a></nav>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><title>Continuum — one hundred images as one unbroken page · In Other Worlds</title><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="../design/worlds.css"><link rel="stylesheet" href="../design/language/continuum.css"><style>%s</style></head><body>
+<nav class="top"><a href="../index.html">&larr; In Other Worlds</a>%s<a href="#assembly">How they assemble</a><a href="../design/language/index.html">Visual language</a><a href="../design/language/compose.html">Assemble</a></nav>
 <header class="wrap"><h1>Continuum</h1><p class="say">A mark becomes a rule. The rule meets what it did not anticipate. The workshop is rebuilt.</p>
-<p class="lede">All %d images of the visual field atlas, laid end to end with no frames between them. They are sorted into five worlds by where each image lives and what it is for, and the page takes its colour from each image as you pass it. Every image is rated on three questions and given one job in the <a href="../design/index.html">design language</a>.</p>
+<p class="lede">Follow all %d original plates through five worlds. The first three share a circle. Rain leaves a trace through one, a landmark flips across the next, and a printed entry locates Tlön on the third. Each plate has a working diagram and a test. <a href="../design/language/index.html">Read the field manual</a> or <a href="../design/language/marks.html">inspect the cut marks</a>.</p>
 <p class="scope"><strong>How to read a rating.</strong> Clear: does it read at a glance, and small? Operative: does it state a rule or a test someone could run? Reusable: can it be lifted into code or design as it stands? Each is 0 to 3. Seven or more is <em>carry forward</em> (%d images), four to six is <em>support</em> (%d), three or less is <em>archive</em> (%d). The ratings are one reader’s, made in one pass from the images and the catalogue; they are a starting order, not a measurement.</p></header>
 <main class="wrap"><div class="flow" id="continuum"><svg aria-hidden="true"></svg>%s</div>
 <section class="end" id="assembly"><h2>How they assemble</h2><p>Read in order, the five worlds are one turn of the project’s loop: a claim and its marks on paper, a world imagined at night, what films have already shown on screen, a rule running in grey boxes, and the bench where runs are compared and the instruments revised. Then back to paper with a new mark.</p>
 <div class="scroll"><table><thead><tr><th>World</th><th>What lives there</th><th>Images</th><th>What they become</th><th>Rated 8 or 9</th></tr></thead><tbody>%s</tbody></table></div></section>
-<section class="end" id="seams"><h2>Seams</h2><p>Inside a world, images with the same job sit together, ordered by nearest ground colour. These are the colour jumps that remain at each join (CIELAB ΔE76 between grounds). They are not zero, and the jumps into Night and Screen are large on purpose: those are changes of world. The scroll blend spreads each one over the distance between two images.</p>
+<section class="end" id="seams"><h2>Seams</h2><p>The sequence follows a changing question. In Paper a circle becomes a window, a hinge and an address. In Screen the still doorway is closed, occupied and crossed. In Bench the observed difference returns to the instrument that made it. Ground colors blend between adjacent plates. The table records the difference between each pair of grounds in CIELAB ΔE76.</p>
 <details><summary>All %d joins</summary><div class="scroll"><table><thead><tr><th>Join</th><th>ΔE</th><th></th></tr></thead><tbody>%s</tbody></table></div></details></section>
 <section class="end" id="plates"><h2>The twenty plates, kept</h2><p>Twenty of these images were read earlier as plates. That work is kept: their arrows and edges are listed on the images above, and the earlier six-class sort, class colours and file receipt are below. Two of the six classes are empty because the plates hold no hand-drawn sketches and no moving captures.</p>
 <details><summary>Six-class sort of the plates</summary><div class="scroll"><table><thead><tr><th>Class</th><th>Name</th><th>Order</th><th>What belongs</th><th>Plates</th></tr></thead><tbody>%s</tbody></table></div></details>
 <details><summary>Class colours sampled from the plates</summary><div class="scroll"><table><thead><tr><th>Class</th><th>Ground</th><th>Ink</th><th>Signal</th><th>Remainder</th><th>Shadow</th></tr></thead><tbody>%s</tbody></table></div><p style="margin-top:10px">Lowest sampled ink-on-ground contrast among the plates: %.1f : 1. Text on this page is not set in sampled ink; it switches between near-black and white.</p></details>
 <details><summary>File receipt for <code>assets/plates</code> · %d of %d verified</summary><p>Checked by <code>tools/verify_iow_corpus.py</code>, the scorer supplied with the brief, unmodified.</p><div class="scroll"><table><thead><tr><th>Id</th><th>File</th><th>Pixels</th><th>Bytes</th><th>SHA-256</th><th>Class</th></tr></thead><tbody>%s</tbody></table></div></details>
-<p style="margin-top:22px"><strong>Limits.</strong> Titles, transcriptions, readings and uses are the field atlas catalogue’s. Worlds, jobs, ratings and reasons were added here by one reader. Colours are sampled from the web copies, not the originals. Quotations and names printed on the images are transcribed, not verified. The thread between images is one drawn line; the images’ own arrows were not redrawn here (eight recurring diagrams are redrawn in the <a href="../design/index.html#diagrams">design language</a>).</p></section></main>
-<script>%s</script></body></html>
+<p style="margin-top:22px"><strong>Limits.</strong> Titles, transcriptions, readings and uses are the field atlas catalogue’s. Worlds, jobs, ratings and reasons were added here by one reader. Colours are sampled from the web copies, not the originals. Quotations and names printed on the images are transcribed, not verified. The continuous thread links the original sources. The new state diagrams on each plate are interpretations. Each one links to a named relation, a reproducible test and the source reading in the <a href="../design/language/design.html">visual-language design document</a>.</p></section></main>
+<script defer src="../design/language/data.js"></script><script defer src="../design/language/engine.js"></script><script defer src="../design/language/ui.js"></script><script>%s</script></body></html>
 ''' % (CSS + FIELD_CSS, wnav, len(fseq), tiers[0], tiers[1], tiers[2], "\n".join(body), assembly, len(fseams), seamrows, matrix, forge, worst, N, N, receipt, JS)
-    (ROOT / "continuum/index.html").write_text(page)
+    (ROOT / "continuum/index.html").write_text("\n".join(line.rstrip() for line in page.splitlines()) + "\n")
     return N, len(seq), seams
 
 
