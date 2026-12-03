@@ -88,7 +88,7 @@ pre.code{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,
 HYD = """const q=new URLSearchParams(location.search).get('world'),W=document.getElementById('world');if(q&&[...W.options].some(o=>o.value===q)){document.body.dataset.world=q;W.value=q}
 W.onchange=()=>{document.body.dataset.world=W.value;document.querySelectorAll('.top a[data-k]').forEach(a=>a.href=a.dataset.k+'?world='+W.value)};if(q)W.onchange();
 function hyd(r){r.querySelectorAll('[data-shape]').forEach(x=>x.innerHTML=IOW.shape(x.dataset.shape));r.querySelectorAll('[data-mark]').forEach(x=>x.insertAdjacentHTML('afterbegin',IOW.mark(x.dataset.mark,x.hasAttribute('data-go'))));r.querySelectorAll('[data-row]').forEach(x=>x.innerHTML=IOW.row(x.dataset.row.split(' ')))}hyd(document);"""
-PAGES = [("index.html", "Language"), ("table.html", "Table"), ("shapes.html", "Shapes"), ("marks.html", "Marks"), ("build.html", "Build"), ("../film/index.html", "Film"), ("amounts.html", "Sum")]
+PAGES = [("index.html", "Language"), ("table.html", "Table"), ("shapes.html", "Shapes"), ("marks.html", "Marks"), ("build.html", "Build"), ("../film/index.html", "Film"), ("../disassembly/index.html", "Sheets"), ("amounts.html", "Sum")]
 
 
 def page(fn, title, desc, body, js=""):

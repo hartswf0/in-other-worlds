@@ -124,6 +124,10 @@
     const external=r.repository?'<a href="'+esc(r.repository)+'">Open the source repository ↗</a>':'';
     const originalLink=window.atlasOriginals&&window.atlasOriginals[id]?`<a href="${esc(window.atlasOriginals[id])}" download>Download original</a>`:'';
     byId('recordBody').innerHTML=`<div class="detailgrid"><figure class="detailmedia"><img id="detailImage" src="${asset(r.image)}" alt="${esc(r.reading)}"><figcaption>${r.motion?'<button id="playMotion" aria-pressed="false">Play comparison</button>':''}<a id="openImage" href="${asset(r.image)}" target="_blank" rel="noopener">Open reading copy ↗</a>${originalLink}</figcaption></figure><div class="detailtext"><p class="eyebrow">${r.id} &nbsp;/&nbsp; ${esc(c.name)}</p><h2 id="detailTitle">${esc(r.title)}</h2><p class="meta" style="--chip:${f.color}"><i class="family-dot"></i>${esc(f.name)} · ${esc(f.verb)}</p><h3>Visual reading</h3><p>${esc(r.reading)}</p><h3>Use in the workshop</h3><p>${esc(r.use)}</p>${familyNote}<h3>Transcription</h3><p class="transcript">${esc(r.transcription)}</p>${project}<p class="source-links">${related}${external}</p><details><summary>Original file and fingerprint</summary><pre>${esc(r.original)}\n${r.width} × ${r.height} · ${r.bytes.toLocaleString()} bytes${r.motion?' · '+r.frames+' frames':''}\nSHA-256 ${r.sha256}</pre></details></div></div>`;
+    const studyLink=document.createElement('a');
+    studyLink.href=site('design/language/plates/'+id+'.html');
+    studyLink.textContent='Open the working diagram and wordless reading →';
+    byId('recordBody').querySelector('figcaption').append(studyLink);
     if(r.motion)byId('playMotion').onclick=()=>{const b=byId('playMotion'),play=b.getAttribute('aria-pressed')!=='true';byId('detailImage').src=asset(play?r.motion:r.image);b.setAttribute('aria-pressed',String(play));b.textContent=play?'Stop comparison':'Play comparison';};
     if(!dialog.open)dialog.showModal();dialog.scrollTop=0;
   }
