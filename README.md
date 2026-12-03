@@ -1,17 +1,31 @@
 # IN OTHER WORLDS
 
-**A workshop of potential media.**
-
-*A world is a word with time in it.*
+**A workshop of potential media.** A world is a word with time in it.
 
 Videos make games. Games make videos. Worlds make worlds.
 
-We make worlds to discover what we could not imagine. The project studies how descriptions, images, archives, programs and executable environments acquire new capacities through their passage between media, and how the consequences of those passages can transform the means of production.
+We make worlds to discover what we could not imagine.
 
-## Research architecture
+## Enter
 
-Site Forager → Prime Archaeologist → Master Analyst → SCION → SCION 000.
+- [Mobile project index](index.html)
+- [Crate Digger](library/crate.html) · [Excavations](library/excavations.html) · [Analyses](library/analyses.html) · [SCION library](library/scion.html)
+- [SCION 000](theory/SCION_000.html) · [Argument](theory/argument.html) · [Manifesto](theory/manifesto.html) (Markdown sources alongside)
+- [Experiment 001: operative equivalence](experiments/operative-equivalence.html) · [Contaminant conference deck](works/contaminant-presentation.html)
+- [Full research reader](readers/In_Other_Worlds_Research_Reader.pdf) · [SCION instructions PDF](readers/SCION_274_System_Instructions.pdf) · [Theory notebook](readers/In_Other_Worlds_Theory_Notebook.pdf)
 
-274 sites, 316 source records, 274 local analyses and 274 proposed system instructions. SCION 000 is the proposed swarm of swarms. These records distinguish preliminary evidence, interpretation, proposed systems and demonstrated experiments; they do not claim that every proposed swarm has run.
+## Collection
 
-See the project index as the collection is imported.
+Original ZIPs are in `archives/`. `research/` contains the unpacked final excavation, analysis and SCION repositories. `library/` contains the self-contained readers, including earlier excavation versions, with a small marked mobile layer added (see below); `research/*/index.html` and the ZIPs in `archives/` remain byte-identical originals. `readers/` contains the original PDFs. `works/` contains the Contaminant conference materials. `manifest.json` records file sizes and SHA-256 hashes.
+
+273 preliminary source-checked sites; S252 remains unresolved. The analyses are interpretations; 274 SCIONs and SCION 000 are proposed architectures, not completed experimental swarms. No blanket license is assigned to third-party materials. Check individual rights and evidence before reuse.
+
+## Mobile
+
+Every page is built for phones first: 16px form controls (no zoom-on-focus), 44px touch targets, a home link on every reader, a bottom dock (Previous · Sites · Next) in the excavation and analysis readers, full-screen record dialogs, swipe navigation in the conference deck, and an installable home-screen icon (`site.webmanifest`).
+
+The readers in `library/`, `experiments/` and `works/` carry this as an injected block between `<!--IOW-MOBILE:start-->` and `<!--IOW-MOBILE:end-->`; removing those blocks recovers the original bytes. `python3 tools/build.py` (standard library only, idempotent) re-renders `theory/*.html` from the Markdown, re-applies the layer and regenerates `manifest.json`.
+
+## Publish
+
+Static HTML, no build step. In GitHub Settings → Pages choose Deploy from a branch, `main`, `/ (root)`. The expected site URL is `https://hartswf0.github.io/in-other-worlds/` after GitHub finishes deployment.
