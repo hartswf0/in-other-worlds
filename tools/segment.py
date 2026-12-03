@@ -245,6 +245,93 @@ def motifcut(ml):
     print({k: len(v) for k, v in out.items()})
 
 
+def ink(ids=None):
+    """Second cutter, for printed sheets: no model. Key the whole image out of its ground colour, join ink that sits within a few
+    pixels, and take each joined group as one piece. Finds the thin things SAM returns badly: lines, arrows, small glyphs, words."""
+    for f in sorted(os.listdir(CUT)):
+        if not (f.endswith(".json") and f[0] == "V") or (ids and f[:-5] not in ids): continue
+        d = json.load(open(os.path.join(CUT, f))); v = d["id"]; W, H = d["w"], d["h"]; d["pieces"] = [p for p in d["pieces"] if p["edge"] != "ink group"]
+        im = Image.open(os.path.join(ROOT, "field-atlas/media/%s.webp" % v)).convert("RGB"); a = np.asarray(im).astype(np.int16)
+        qz = (a // 24).reshape(-1, 3); key = qz[:, 0] * 144 + qz[:, 1] * 12 + qz[:, 2]; top = np.bincount(key).argmax(); bg = np.median(a.reshape(-1, 3)[key == top], axis=0); dist = np.abs(a - bg).sum(2); flat = float((dist < 40).mean())
+        d["ground_share"] = round(flat, 2); n0 = len(d["pieces"])
+        if flat >= .38:
+            al = (np.clip((dist - 36) / 60.0, 0, 1) * 255).astype(np.uint8); A = Image.fromarray(al); half = A.resize((W // 2, H // 2), Image.BILINEAR).filter(ImageFilter.MaxFilter(5)); groups = comps(np.asarray(half) > 100)
+            have = [(p["x"], p["y"], p["x"] + p["w"], p["y"] + p["h"]) for p in d["pieces"] if p["edge"] == "keyed from ground"]
+            for px in groups:
+                y0, x0 = px.min(0) * 2; y1, x1 = px.max(0) * 2 + 2; w, h = x1 - x0, y1 - y0
+                if w * h > .12 * W * H or max(w, h) < 14 or min(w, h) < 5 or len(px) < 12: continue
+                if any((min(x1, b[2]) - max(x0, b[0])) > 0 and (min(y1, b[3]) - max(y0, b[1])) > 0 and (min(x1, b[2]) - max(x0, b[0])) * (min(y1, b[3]) - max(y0, b[1])) > .7 * max(w * h, (b[2] - b[0]) * (b[3] - b[1])) for b in have): continue
+                m = np.zeros((h // 2 + 1, w // 2 + 1), np.uint8); m[px[:, 0] - y0 // 2, px[:, 1] - x0 // 2] = 255; m = np.asarray(Image.fromarray(m).resize((w, h), Image.BILINEAR)); pa = (al[y0:y1, x0:x1].astype(np.float32) * (m > 60)).astype(np.uint8)
+                if (pa > 127).sum() < 40: continue
+                rgba = im.crop((x0, y0, x1, y1)).convert("RGBA"); rgba.putalpha(Image.fromarray(pa)); i = len(d["pieces"]); rgba.save(os.path.join(CUT, v, "%03d.webp" % i), "WEBP", quality=82, method=4)
+                d["pieces"].append({"i": i, "k": -1, "x": int(x0), "y": int(y0), "w": int(w), "h": int(h), "area": int((pa > 127).sum()), "agree": 0, "edge": "ink group", "parent": -1, "depth": 0, "kids": []})
+            # an ink group sits inside the smallest solid model piece that holds its centre
+            solid = [p for p in d["pieces"][:n0] if p["edge"] != "keyed from ground"]
+            for p in d["pieces"][n0:]:
+                cx, cy = p["x"] + p["w"] / 2, p["y"] + p["h"] / 2; holders = [q for q in solid if q["x"] <= cx < q["x"] + q["w"] and q["y"] <= cy < q["y"] + q["h"] and q["w"] * q["h"] > 1.5 * p["w"] * p["h"]]
+                if holders: q = min(holders, key=lambda q: q["w"] * q["h"]); p["parent"] = q["i"]; p["depth"] = q["depth"] + 1; q["kids"].append(p["i"])
+        json.dump(d, open(os.path.join(CUT, f), "w")); print(v, "ground %.0f%%" % (flat * 100), "model pieces", n0, "ink groups", len(d["pieces"]) - n0)
+
+
+def units(ml):
+    """every cut piece and every named icon as a small picture on grey, for CLIP"""
+    d = os.path.join(ml, "units"); os.makedirs(d, exist_ok=True); n = 0
+    def put(rgba, name):
+        s = max(rgba.size); pad = int(s * .12) + 2; sq = Image.new("RGBA", (s + 2 * pad, s + 2 * pad), (127, 127, 127, 255)); sq.alpha_composite(rgba, (pad + (s - rgba.width) // 2, pad + (s - rgba.height) // 2)); sq.convert("RGB").resize((224, 224), Image.LANCZOS).save(os.path.join(d, name + ".jpg"), quality=88)
+    for f in sorted(os.listdir(CUT)):
+        if not (f.endswith(".json") and f[0] == "V"): continue
+        c = json.load(open(os.path.join(CUT, f)))
+        for p in c["pieces"]:
+            name = "%s_%03d" % (c["id"], p["i"])
+            if not os.path.exists(os.path.join(d, name + ".jpg")): put(Image.open(os.path.join(CUT, c["id"], "%03d.webp" % p["i"])).convert("RGBA"), name)
+            n += 1
+    ic = json.load(open(os.path.join(CUT, "icons.json")))["icons"]
+    for k, v in ic.items(): put(Image.open(os.path.join(CUT, v["src"])).convert("RGBA"), "icon_" + k); n += 1
+    print("units", n)
+
+
+TYPE = {"text", "word", "logo", "code", "blank", "swatch"}
+
+
+def families(ml, K=72):
+    """group the small pieces by what CLIP sees in each one: k-means on unit vectors, fixed seed"""
+    meta = json.load(open(os.path.join(ml, "unitclip.json"))); labels = meta["labels"]; X = np.fromfile(os.path.join(ml, "unitclip.bin"), dtype=np.float32).reshape(-1, 512); T = np.fromfile(os.path.join(ml, "unittext.bin"), dtype=np.float32).reshape(-1, 512)
+    Z = 100.0 * X @ T.T; Z -= Z.max(1, keepdims=True); P = np.exp(Z); P /= P.sum(1, keepdims=True); top = P.argmax(1)
+    cuts = {f[:-5]: json.load(open(os.path.join(CUT, f))) for f in os.listdir(CUT) if f.endswith(".json") and f[0] == "V"}; ic = json.load(open(os.path.join(CUT, "icons.json")))["icons"]
+    rows = []; lab = {}
+    for n, f in enumerate(meta["files"]):
+        a, b = f[:-4].split("_", 1)
+        if a == "icon": v = ic[b]; rows.append({"n": n, "s": "icon", "i": b, "w": v["w"], "h": v["h"], "unit": True, "share": 0, "src": v["sheet"]}); continue
+        if a not in cuts or int(b) >= len(cuts[a]["pieces"]): continue
+        c = cuts[a]; p = c["pieces"][int(b)]; share = p["w"] * p["h"] / float(c["w"] * c["h"]); lab.setdefault(a, {})[int(b)] = [labels[top[n]], round(float(P[n, top[n]]), 2)]
+        rows.append({"n": n, "s": a, "i": int(b), "w": p["w"], "h": p["h"], "share": share, "src": a, "unit": share <= .05 and max(p["w"], p["h"]) >= 20 and min(p["w"], p["h"]) >= 8})
+    json.dump(lab, open(os.path.join(CUT, "labels.json"), "w"), separators=(",", ":"))
+    U = [r for r in rows if r["unit"] and labels[top[r["n"]]] not in TYPE]; typ = [r for r in rows if r["unit"] and labels[top[r["n"]]] in TYPE]; big = [r for r in rows if not r["unit"]]
+    XU = X[[r["n"] for r in U]]; rng = np.random.default_rng(7); C = XU[rng.choice(len(XU), K, replace=False)].copy()
+    for _ in range(80):
+        a = (XU @ C.T).argmax(1); C2 = np.array([XU[a == j].mean(0) if (a == j).any() else C[j] for j in range(K)]); C2 /= np.linalg.norm(C2, axis=1, keepdims=True)
+        if np.abs(C - C2).max() < 1e-5: break
+        C = C2
+    a = (XU @ C.T).argmax(1); fams = []
+    for j in range(K):
+        idx = np.nonzero(a == j)[0]
+        if len(idx) < 3: continue
+        sim = XU[idx] @ C[j]; order = idx[np.argsort(-sim)]; zc = 100.0 * C[j] @ T.T; names = [labels[t] for t in np.argsort(-zc)[:3]]; srcs = sorted({U[o]["src"] for o in order})
+        fams.append({"id": j, "names": names, "n": int(len(idx)), "images": len(srcs), "tight": round(float(sim.mean()), 3), "px": int(np.median([max(U[o]["w"], U[o]["h"]) for o in order])),
+                     "members": [[U[o]["s"], U[o]["i"], U[o]["w"], U[o]["h"]] for o in order[:36]], "from": srcs})
+    fams.sort(key=lambda f: (-f["images"], -f["n"]))
+    # six nearest units for every unit, across all images
+    near = {}; allu = U + typ; XA = X[[r["n"] for r in allu]]
+    for s0 in range(0, len(allu), 500):
+        S = XA[s0:s0 + 500] @ XA.T
+        for q in range(S.shape[0]):
+            S[q, s0 + q] = -1; o = np.argsort(-S[q])[:6]; r = allu[s0 + q]; near.setdefault(r["s"], {})[r["i"]] = [[allu[t]["s"], allu[t]["i"]] for t in o]
+    json.dump(near, open(os.path.join(CUT, "near.json"), "w"), separators=(",", ":"))
+    out = {"note": "Units are cut pieces whose box is at most 5%% of their image and at least 20 px on the long side, plus the 72 named icons. Each was embedded with CLIP ViT-B/16 on grey. Pieces CLIP calls type (text, word, logo, code, blank, swatch) are set aside. The rest are grouped by k-means on the unit vectors (K=%d, seed 7). names: the three nearest word groups to the family centre. tight: mean similarity of members to the centre." % K,
+           "counts": {"pieces": len(rows), "units": len(U), "type": len(typ), "masses": len(big), "families": len(fams), "images": len({r["src"] for r in U})}, "families": fams}
+    json.dump(out, open(os.path.join(ROOT, "research/visual/families.json"), "w"), separators=(",", ":")); print(out["counts"]); print([(f["names"][0], f["n"], f["images"]) for f in fams[:14]])
+
+
 def check():
     """stack ground + pieces in order (as the stage page does) and compare with the original image"""
     cat = json.load(open(os.path.join(ROOT, "field-atlas/catalogue.json"))); cat = {r["id"]: r for r in (cat["records"] if isinstance(cat, dict) else cat)}; out = []
@@ -261,4 +348,4 @@ def check():
 
 if __name__ == "__main__":
     cmd, ml = sys.argv[1], sys.argv[2]
-    {"pack": lambda: pack(ml), "jobs": lambda: jobs(ml, sys.argv[3:]), "cut": lambda: cut(ml, sys.argv[3:]), "check": check, "atoms": atoms, "motifs": lambda: motifs(ml), "motifcut": lambda: motifcut(ml), "crops": lambda: crops(ml)}[cmd]()
+    {"pack": lambda: pack(ml), "jobs": lambda: jobs(ml, sys.argv[3:]), "cut": lambda: cut(ml, sys.argv[3:]), "check": check, "atoms": atoms, "units": lambda: units(ml), "families": lambda: families(ml, int(sys.argv[3]) if len(sys.argv) > 3 else 72), "ink": lambda: ink(sys.argv[3:] or None), "motifs": lambda: motifs(ml), "motifcut": lambda: motifcut(ml), "crops": lambda: crops(ml)}[cmd]()
