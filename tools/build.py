@@ -268,6 +268,10 @@ def manifest():
 if __name__ == "__main__":
     import worldtext; worldtext.build()
     import guide; guide.build()
+    try:
+        import visual; visual.build()
+    except ImportError as err:
+        print('skipped visual genome and continuum (needs Pillow and numpy):', err)
     theory()
     for path, (css, js, home) in PAGES.items():
         inject(path, css, js, home)

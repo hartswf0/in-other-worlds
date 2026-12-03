@@ -359,6 +359,7 @@ def index():
 <a class="card" href="guide/index.html"><span class="tag">Start here · 274 at a glance</span><h3>Field guide</h3><p>What each SCION does, in one line, with an icon, a family and an operation.</p><span class="go">OPEN →</span></a>
 <a class="card" href="library/scion.html"><span class="tag">274 instruments</span><h3>SCION library</h3><p>Every site as a standalone system instruction.</p><span class="go">OPEN →</span></a>
 <a class="card" href="theory/SCION_000.html"><span class="tag">000 · meta-apparatus</span><h3>SCION 000</h3><p>Compose local theories, test encounters, revise the apparatus.</p><span class="go">READ →</span></a>
+<a class="card" href="continuum/index.html"><span class="tag">20 plates · one page</span><h3>Continuum</h3><p>Every plate transcribed, sorted by what its mark does, with sampled colours and no frames between.</p><span class="go">OPEN →</span></a>
 <a class="card" href="atlas/index.html"><span class="tag">20 plates</span><h3>Plate atlas</h3><p>Every image, read through SCION 000: observed, proposed, in tension.</p><span class="go">OPEN →</span></a></div>
 <h3 class="sub">The marks</h3><div class="cols"><div>%s</div><div>%s</div></div>
 <div class="strip" style="margin-top:12px">%s</div>''' % (
@@ -372,6 +373,7 @@ def index():
 <a href="library/crate.html">Complete research reader · all dossiers and analyses <span>274 sites · searchable</span></a>
 <a href="library/excavations.html">Prime Archaeologist · final excavation <span>Pass 03</span></a>
 <a href="library/analyses.html">Master Analyst · complete analysis <span>274 analyses</span></a>
+<a href="continuum/index.html">Continuum · plates transcribed, sorted and colour-sampled <span>One page</span></a>
 <a href="guide/index.html">Field guide · what each of the 274 does <span>One line each</span></a>
 <a href="library/scion.html">SCION · all 274 system instructions <span>Full text</span></a>
 <a href="library/excavations-v2.html">Prime Archaeologist · pass 02 <span>Earlier edition</span></a>
