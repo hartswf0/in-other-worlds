@@ -12,7 +12,7 @@ We make worlds to discover what we could not imagine.
 - [Crate Digger](library/crate.html) · [Excavations](library/excavations.html) · [Analyses](library/analyses.html) · [SCION library](library/scion.html)
 - [SCION 000](theory/SCION_000.html) · [Argument](theory/argument.html) · [Manifesto](theory/manifesto.html) (Markdown sources alongside)
 - [Experiment 001: operative equivalence](experiments/operative-equivalence.html) · [Contaminant conference deck](works/contaminant-presentation.html)
-- [Full research reader](readers/In_Other_Worlds_Research_Reader.pdf) · [SCION instructions PDF](readers/SCION_274_System_Instructions.pdf) · [Theory notebook](readers/In_Other_Worlds_Theory_Notebook.pdf)
+- [Theory notebook](theory/notebook.html) · everything opens in the browser as a page; the original PDFs, ZIPs and PPTX stay in `readers/`, `archives/` and `works/` but nothing on the site requires downloading them
 
 ## Collection
 

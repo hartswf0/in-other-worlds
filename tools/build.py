@@ -212,7 +212,7 @@ def md(text):
     return "\n".join(out)
 
 
-THEORY = [("manifesto", "Manifesto"), ("argument", "Argument and outline"), ("SCION_000", "SCION 000")]
+THEORY = [("manifesto", "Manifesto"), ("argument", "Argument and outline"), ("notebook", "Theory notebook"), ("SCION_000", "SCION 000")]
 THEORY_CSS = """*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:#f2efe5;color:#252a24;font:17px/1.62 Georgia,'Times New Roman',serif}
 a{color:inherit;text-underline-offset:.18em}a:focus-visible{outline:3px solid #a14c28;outline-offset:3px}
@@ -242,8 +242,8 @@ def theory():
                 '<title>%s — In Other Worlds</title><style>%s</style></head><body>'
                 '<a class="iow-home" href="../index.html">&larr; In Other Worlds</a>'
                 '<nav aria-label="Theory">%s</nav><main%s>\n%s\n</main>'
-                '<footer><a href="%s.md">Markdown source</a><a href="../readers/In_Other_Worlds_Theory_Notebook.pdf">Theory notebook (PDF)</a></footer>'
-                '</body></html>\n') % (title, THEORY_CSS, links, ' class="manifesto"' if slug == "manifesto" else "", body, slug)
+                '<footer><a href="../index.html">In Other Worlds</a><a href="../library/crate.html">Crate Digger</a><a href="../library/scion.html">SCION library</a></footer>'
+                '</body></html>\n') % (title, THEORY_CSS, links, ' class="manifesto"' if slug == "manifesto" else "", body)
         (ROOT / "theory" / (slug + ".html")).write_text(page, encoding="utf-8")
 
 
