@@ -19,4 +19,7 @@ dialog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;bord
 article{padding:16px 16px 40px}
 article pre,article code{white-space:pre-wrap;overflow-wrap:anywhere}
 }
-</style><!--IOW-MOBILE:end-->
+</style><script>
+(function(){function go(){var m=/^#(S\d{3})$/.exec(location.hash);if(!m)return;var r=Array.prototype.filter.call(document.querySelectorAll('.record'),function(b){return b.textContent.trim().indexOf(m[1])===0})[0];if(r)r.click()}
+addEventListener('hashchange',go);setTimeout(go,0);})();
+</script><!--IOW-MOBILE:end-->

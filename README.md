@@ -8,7 +8,9 @@ We make worlds to discover what we could not imagine.
 
 ## Enter
 
-- [Mobile project index](index.html)
+- [Worldtext](index.html): the landing page, in six chapters after the six mark families (Fiction / Fact, Alternity, Verse / Version, Carry Across, In Play / Situation, World / Worlding)
+- [Plate atlas](atlas/index.html): twenty images in `assets/plates/`, each read under the SCION 000 instruction, with encounters, changes and gaps
+
 - [Crate Digger](library/crate.html) · [Excavations](library/excavations.html) · [Analyses](library/analyses.html) · [SCION library](library/scion.html)
 - [SCION 000](theory/SCION_000.html) · [Argument](theory/argument.html) · [Manifesto](theory/manifesto.html) (Markdown sources alongside)
 - [Experiment 001: operative equivalence](experiments/operative-equivalence.html) · [Contaminant conference deck](works/contaminant-presentation.html)
@@ -24,7 +26,7 @@ Original ZIPs are in `archives/`. `research/` contains the unpacked final excava
 
 Every page is built for phones first: 16px form controls (no zoom-on-focus), 44px touch targets, a home link on every reader, a bottom dock (Previous · Sites · Next) in the excavation and analysis readers, full-screen record dialogs, swipe navigation in the conference deck, and an installable home-screen icon (`site.webmanifest`).
 
-The readers in `library/`, `experiments/` and `works/` carry this as an injected block between `<!--IOW-MOBILE:start-->` and `<!--IOW-MOBILE:end-->`; removing those blocks recovers the original bytes. `python3 tools/build.py` (standard library only, idempotent) re-renders `theory/*.html` from the Markdown, re-applies the layer and regenerates `manifest.json`.
+The readers in `library/`, `experiments/` and `works/` carry this as an injected block between `<!--IOW-MOBILE:start-->` and `<!--IOW-MOBILE:end-->`; removing those blocks recovers the original bytes. `python3 tools/build.py` (standard library only, idempotent) regenerates `index.html` and `atlas/index.html` from `tools/worldtext.py`, re-renders `theory/*.html` from the Markdown, re-applies the layer and regenerates `manifest.json`.
 
 ## Publish
 

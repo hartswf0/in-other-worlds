@@ -87,6 +87,10 @@ article{padding:16px 16px 40px}
 article pre,article code{white-space:pre-wrap;overflow-wrap:anywhere}
 }
 """
+SCION_JS = """
+(function(){function go(){var m=/^#(S\\d{3})$/.exec(location.hash);if(!m)return;var r=Array.prototype.filter.call(document.querySelectorAll('.record'),function(b){return b.textContent.trim().indexOf(m[1])===0})[0];if(r)r.click()}
+addEventListener('hashchange',go);setTimeout(go,0);})();
+"""
 CRATE_CSS = """
 .shell{padding-left:max(clamp(16px,4vw,64px),env(safe-area-inset-left));padding-right:max(clamp(16px,4vw,64px),env(safe-area-inset-right))}
 @media(max-width:620px){.shell{padding-left:max(13px,env(safe-area-inset-left));padding-right:max(13px,env(safe-area-inset-right))}}
@@ -159,7 +163,7 @@ PAGES = {
     "library/excavations-v1.html": (EXC_CSS, DOCK_JS % {"reader": "#main"}, True),
     "library/excavations-v2.html": (EXC_CSS, DOCK_JS % {"reader": "#main"}, True),
     "library/analyses.html": (ANA_CSS, DOCK_JS % {"reader": "#reader"}, True),
-    "library/scion.html": (SCION_CSS, "", True),
+    "library/scion.html": (SCION_CSS, SCION_JS, True),
     "library/crate.html": (CRATE_CSS, "", True),
     "experiments/operative-equivalence.html": (EXP_CSS, "", True),
     "works/contaminant-presentation.html": (DECK_CSS, DECK_JS, False),
@@ -213,6 +217,7 @@ def md(text):
 
 
 THEORY = [("manifesto", "Manifesto"), ("argument", "Argument and outline"), ("notebook", "Theory notebook"), ("SCION_000", "SCION 000")]
+THEORY_EXTRA = '<a href="../atlas/index.html">Plate atlas</a>'
 THEORY_CSS = """*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:#f2efe5;color:#252a24;font:17px/1.62 Georgia,'Times New Roman',serif}
 a{color:inherit;text-underline-offset:.18em}a:focus-visible{outline:3px solid #a14c28;outline-offset:3px}
@@ -235,7 +240,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;margin-right:16p
 def theory():
     for slug, title in THEORY:
         body = md((ROOT / "theory" / (slug + ".md")).read_text(encoding="utf-8"))
-        links = "".join('<a href="%s.html"%s>%s</a>' % (s, ' aria-current="page"' if s == slug else "", t) for s, t in THEORY)
+        links = "".join('<a href="%s.html"%s>%s</a>' % (s, ' aria-current="page"' if s == slug else "", t) for s, t in THEORY) + THEORY_EXTRA
         page = ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
                 '<meta name="viewport" content="width=device-width,initial-scale=1">'
                 '<meta name="theme-color" content="#28382f"><link rel="icon" href="../favicon.svg" type="image/svg+xml">'
@@ -261,6 +266,7 @@ def manifest():
 
 
 if __name__ == "__main__":
+    import worldtext; worldtext.build()
     theory()
     for path, (css, js, home) in PAGES.items():
         inject(path, css, js, home)
