@@ -1,0 +1,24 @@
+{
+ "history": [
+  {
+   "checkpoint": "r0",
+   "critic": "inconclusive",
+   "holds_beside_benchmarks": true,
+   "blocking_met": 4,
+   "blocking_total": 6,
+   "attribution_ok": true,
+   "largest_gap": "Not a pass: two measured blocking conditions fail as written on the delivered mp4, while the film itself is stronger than a held still of the card, far stronger than two-worlds, and holds beside the two benchmarks sampled (anemic-cinema, cercle-vicieux). I chose 'inconclusive' because neither other verdict is true: it is not a pass and the references are not stronger.\n\nFalsifiable condition for the largest gap: decode film.mp4 and (a) count distinct frames in every 72-frame window; today 64 windows starting from 52.2 s hold fewer than 24 (minimum 8), all in the end card; (b) run the reserved-zone audit at 6 levels and a 2 px edge; today 178,090 pixels fail across all 714 audited frames, 131,386 of them in cell turn. Both counts must be zero.\n\nThe largest perceptual gap is the house cell: the intended reading is that the woman's room stays the same while the room in the set changes, but both readers saw her room cut away at 2.0 s and read the outer world as removed. Second is the refusal branch, where the black ring's orientation strobes frame to frame during the press, so the one beat where something goes otherwise is the least legible passage. Third is look-in: neither reader read rings, mirror, lens; they saw a face appear at the centre the film says stays empty, and an unidentified knob."
+  },
+  {
+   "checkpoint": "r1",
+   "critic": "inconclusive",
+   "holds_beside_benchmarks": true,
+   "blocking_met": 5,
+   "blocking_total": 6,
+   "attribution_ok": true,
+   "largest_gap": "Not a pass because a blocking measured condition fails on the delivered file, not because the card or the benchmarks carry more. Falsifiable form: decode the final film.mp4 with ffmpeg, take hollow, ochre and middle geometry per frame from the event logs, and count pixels more than 6 levels from paper inside the crescent and the middle with a 2 px edge. The count must be 0 in every shot. It is 108 today (85 of them in the wide crank shot, frames 775-904), and the black ring's hollow in run B cannot be counted at all because the logged hollow no longer matches the drawn one. Behind that, the largest gap in the experience is the last stretch before the end card (41.0-48.4 s): shown frames 985-1168 with no sound and no type, a stranger should say 'the view goes inward, ring inside ring, to a face in a mirror, to a camera lens, and a hand covers the lens'. Neither reader did; both saw unrelated round pictures, read the lens as a knob or eye, and guessed at the cap."
+  }
+ ],
+ "promoted": "r1",
+ "passed": false
+}
