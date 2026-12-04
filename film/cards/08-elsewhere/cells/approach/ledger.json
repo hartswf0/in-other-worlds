@@ -1,0 +1,111 @@
+{
+ "cell": "approach",
+ "segmentation_note": "No SAM model is installed (B30 not run). All mattes are cv2.grabCut (B29) seeded by hand-set polygons read off gridded enlargements (inside the eroded polygon sure figure, outside the dilated polygon sure ground), 4 iterations per frame, largest component kept. Edge alpha is a 1 px gaussian feather pulled inside the edge: a feather, not a closed-form matting solve (B31 only in that weak sense). The boy also uses one rule: below the shirt hem (source y >= 133) only pixels darker than grey 97 are kept.",
+ "foraged": [
+  {
+   "id": "3d19d212-9c63-5a8b-934c-6d5befdbc491",
+   "title": "Winter in Den haag / IJs in Den Haag",
+   "year": 1922,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/winter-in-den-haag-ijs-in-den-haag?clip=3d19d212-9c63-5a8b-934c-6d5befdbc491",
+   "start": 246.08,
+   "end": 247.04,
+   "clip_frames": "49-72 of the 25 fps cache clip (1.92-2.88 s), 24 distinct frames, 1440 x 1080; the camera has stopped panning by frame 49",
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/3d19d212-9c63-5a8b-934c-6d5befdbc491.mp4",
+   "what_it_shows": "onlookers at an ice rink seen from behind: a woman in a brimmed hat and fur collar, a man in a cap, a man in a dark hat and white collar",
+   "used_as": "the row (layers/row/0049..0072.png, source box x775-1294 y176-1050; the left edge at x = 775 is a straight scissor cut where a nearer woman who faces the camera overlaps): standee at d = 1600, right of the aisle"
+  },
+  {
+   "id": "3d19d212-9c63-5a8b-934c-6d5befdbc491",
+   "title": "Winter in Den haag / IJs in Den Haag",
+   "year": 1922,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/winter-in-den-haag-ijs-in-den-haag?clip=3d19d212-9c63-5a8b-934c-6d5befdbc491",
+   "start": 246.08,
+   "end": 247.04,
+   "clip_frames": "49-72, same frames",
+   "local_path": "same clip",
+   "what_it_shows": "a woman in a pale hat and belted coat seen from behind at the left edge of the frame",
+   "used_as": "the woman (layers/woman/0049..0072.png, source box x0-253 y248-1050; her left edge is the edge of the film frame): standee at d = 1850, left of the aisle, placed so that the cut edge lies on the screen edge at the first frame"
+  },
+  {
+   "id": "46874a7c-ade8-50d9-bc08-229951262a4b",
+   "title": "Let Yourself Go",
+   "year": 1940,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/let-yourself-go-d27b607b?clip=46874a7c-ade8-50d9-bc08-229951262a4b",
+   "start": 438.405,
+   "end": 439.206,
+   "clip_frames": "96-119 of the 29.97 fps cache clip (3.17-3.97 s), 24 distinct frames, 320 x 240 (layers/boy also holds 120-125, cut but not shown)",
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/46874a7c-ade8-50d9-bc08-229951262a4b.mp4",
+   "what_it_shows": "the boy standing with his back to the camera, one hand on the edge of a sliding panel",
+   "used_as": "the boy (layers/boy/0096..0119.png, source box x155-229 y55-238): standee at d = 1050, left of the aisle. A different stretch from the one cell room used (164-253)."
+  },
+  {
+   "id": "233bd201-4769-5637-9c20-462a82689d3c",
+   "title": "Under Western Stars",
+   "year": null,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/under-western-stars?clip=233bd201-4769-5637-9c20-462a82689d3c",
+   "start": 1988.88,
+   "end": 2000.88,
+   "clip_frames": "sound only, clip seconds 16.5-28.5",
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/233bd201-4769-5637-9c20-462a82689d3c.mp4",
+   "what_it_shows": "sound only: the room ambience the other cells use (reach 1.5-15.5 s, drift 40-53 s of the same clip; this window overlaps neither)",
+   "used_as": "room sound, cut above 350 Hz, -30 dBFS rms before thinning, played once; steps down as each group of watchers leaves the frame"
+  }
+ ],
+ "handmade": [
+  {
+   "what": "wall, opening, dot",
+   "how": "stage.wall (frozen stage) at every pose; dot held at stage.dot_world() as cells/drift/handoff.json advises (residual below 0.01 px)"
+  },
+  {
+   "what": "parked shutter and rail stub",
+   "how": "build/scene.py shutter_overlay: the same green disc as cell A at shutter = 1.5, and the ink rail from x = -309 to the disc edge x = -19 with ticks at -309, -209, -109"
+  },
+  {
+   "what": "three tracing-paper sheets",
+   "how": "build/scene.py: planes at d = 2300, 1750, 1250, flat paper colour at opacity 0.42, painted in depth order so each veils only what is behind it; torn edges are seeded random polylines fixed in each plane (knots 1.5 world px apart); each sheet covers part of the room and has a torn hole on the aisle (radius 2.0 to 3.2 world px) that the camera goes through"
+  },
+  {
+   "what": "camera move",
+   "how": "build/camera.py: constant-speed straight path from D = 2600 to D = 1000 over 288 poses; arc family generated and rejected"
+  },
+  {
+   "what": "rising sine and paper rustles",
+   "how": "build/sound.py: one phase-continuous sine, 110 to 220 Hz exponentially over 12 s; three band-limited noise bursts (1.2-5 kHz, 0.22 s, a new seed each) at the frames where sheets are passed"
+  },
+  {
+   "what": "stage ringing reset",
+   "how": "pixels of the bare stage frame that stage.absence_report would count (Lanczos ringing of the frozen stage at fractional scales) are set to paper before anything else is drawn; none at stage.CARD"
+  }
+ ],
+ "derivation": [
+  "clip mp4 -> ffmpeg png frames (sources/approach/dh, sources/room/f46874) -> build/cut.py (hand polygons from sources/approach/dh49_grid.jpg, dh72_grid.jpg, boy111_grid.jpg) -> layers/<group>/NNNN.png + cut.json",
+  "build/camera.py -> camera.json (THE PROGRAM: poses, both families, checks, the refused next step)",
+  "build/render.py: camera.json + build/scene.py -> sources/approach/raw/0000-0287.png (RAW FRAMES), control/, arc/ -> measure.json, events.json, absence.json, stations.json, arc_rejected.jpg, control_strip.jpg, depth_passes.jpg",
+  "build/sound.py: events.json + camera.json + clip audio -> sources/approach/approach.wav, sound.json",
+  "build/montage.py: raw frames + wav -> clip.mp4 (THE MONTAGE: libx264 crf 17, AAC), sheet.jpg, montage.json",
+  "build/map.py: every cell's stations -> map.json"
+ ],
+ "retiming": "watchers are shown at the speed they were filmed (nearest source frame for 25 or 29.97 fps at 24 fps), each run of 24 distinct frames played forward and then backward (period 46 frames, 1.84 s for the Den Haag people, 1.53 s for the boy). The backward half is not how they were filmed.",
+ "not_used": [
+  {
+   "id": "7bc4f94d",
+   "why": "reserve (1971, weaker rights); not needed"
+  },
+  {
+   "what": "Den Haag frames 1-48",
+   "why": "the camera pans and the man with clasped hands leaves the frame after 16 whole frames, under the 24-frame minimum"
+  },
+  {
+   "what": "the woman in the fur hat",
+   "why": "she turns her face to the camera; the scene needs backs"
+  }
+ ]
+}

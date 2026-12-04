@@ -1,0 +1,2235 @@
+{
+ "lists": {
+  "use": [
+   {
+    "id": "U1",
+    "text": "READING",
+    "seen": "46874a7c (Let Yourself Go, 1940) f262: books on wall shelves"
+   },
+   {
+    "id": "U2",
+    "text": "SITTING",
+    "seen": "46874a7c (Let Yourself Go, 1940) f200: sofa"
+   },
+   {
+    "id": "U3",
+    "text": "TELEPHONING",
+    "seen": "46874a7c (Let Yourself Go, 1940) f176: telephone on a side table"
+   },
+   {
+    "id": "U4",
+    "text": "RESTING",
+    "seen": "46874a7c (Let Yourself Go, 1940) f300: cushions being laid on the sofa"
+   }
+  ],
+  "module": [
+   {
+    "id": "M1",
+    "text": "A BOOKSHELF",
+    "seen": "46874a7c (Let Yourself Go, 1940) f262",
+    "tall": true,
+    "evidences": "U1",
+    "cut": true
+   },
+   {
+    "id": "M2",
+    "text": "A SOFA",
+    "seen": "46874a7c (Let Yourself Go, 1940) f200",
+    "tall": false,
+    "evidences": "U2",
+    "cut": false
+   },
+   {
+    "id": "M3",
+    "text": "A TELEPHONE TABLE",
+    "seen": "46874a7c (Let Yourself Go, 1940) f176",
+    "tall": false,
+    "evidences": "U3",
+    "cut": false
+   },
+   {
+    "id": "M4",
+    "text": "A CUSHION",
+    "seen": "46874a7c (Let Yourself Go, 1940) f262",
+    "tall": false,
+    "evidences": "U4",
+    "cut": false
+   }
+  ],
+  "inhabitant": [
+   {
+    "id": "I1",
+    "text": "A BOY IN A STRIPED JERSEY",
+    "seen": "46874a7c (Let Yourself Go, 1940) f164-253",
+    "pushes": true
+   },
+   {
+    "id": "I2",
+    "text": "A WOMAN ARRANGING CUSHIONS",
+    "seen": "46874a7c (Let Yourself Go, 1940) f254-326",
+    "pushes": false
+   }
+  ],
+  "slot": [
+   {
+    "id": "L1",
+    "text": "IN SLOT L1 AGAINST THE WALL",
+    "in_shutter_path": true
+   },
+   {
+    "id": "L2",
+    "text": "IN SLOT L2 AGAINST THE WALL",
+    "in_shutter_path": true
+   },
+   {
+    "id": "L3",
+    "text": "IN SLOT L3 AGAINST THE WALL",
+    "in_shutter_path": true
+   },
+   {
+    "id": "L4",
+    "text": "IN SLOT L4 AGAINST THE WALL",
+    "in_shutter_path": false
+   }
+  ]
+ },
+ "seed": 8,
+ "sampling": "random.Random(8).shuffle over range(len(product)) indexing itertools.product(use, module, inhabitant, slot); walk the shuffled order; build the first score that passes the filter",
+ "enumerated": 128,
+ "admissible": 1,
+ "built": 1,
+ "built_score": {
+  "rank": 35,
+  "index": 0,
+  "ids": [
+   "U1",
+   "M1",
+   "I1",
+   "L1"
+  ],
+  "status": "BUILT",
+  "rejected_because": []
+ },
+ "quatrain": [
+  "A ROOM FOR READING",
+  "WITH A BOOKSHELF",
+  "IN SLOT L1 AGAINST THE WALL",
+  "INHABITED BY A BOY IN A STRIPED JERSEY"
+ ],
+ "filter": "tall module AND use evidenced by module AND inhabitant with pushing footage AND slot L1 AND cut-out made",
+ "finding": "measured: the filter admits 1 of 128; chance chose only the rank at which it was met (rank 35). The lists and the filter, not the seed, decided the room.",
+ "trace": [
+  {
+   "rank": 0,
+   "index": 72,
+   "ids": [
+    "U3",
+    "M2",
+    "I1",
+    "L1"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 1,
+   "index": 65,
+   "ids": [
+    "U3",
+    "M1",
+    "I1",
+    "L2"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "use is not evidenced by this module",
+    "slot is not next to the cover: nothing would be blocked at the first push"
+   ]
+  },
+  {
+   "rank": 2,
+   "index": 28,
+   "ids": [
+    "U1",
+    "M4",
+    "I2",
+    "L1"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "no footage of this inhabitant pushing",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 3,
+   "index": 61,
+   "ids": [
+    "U2",
+    "M4",
+    "I2",
+    "L2"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "no footage of this inhabitant pushing",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 4,
+   "index": 94,
+   "ids": [
+    "U3",
+    "M4",
+    "I2",
+    "L3"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "no footage of this inhabitant pushing",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 5,
+   "index": 112,
+   "ids": [
+    "U4",
+    "M3",
+    "I1",
+    "L1"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 6,
+   "index": 40,
+   "ids": [
+    "U2",
+    "M2",
+    "I1",
+    "L1"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 7,
+   "index": 55,
+   "ids": [
+    "U2",
+    "M3",
+    "I2",
+    "L4"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "no footage of this inhabitant pushing",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 8,
+   "index": 85,
+   "ids": [
+    "U3",
+    "M3",
+    "I2",
+    "L2"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "no footage of this inhabitant pushing",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 9,
+   "index": 98,
+   "ids": [
+    "U4",
+    "M1",
+    "I1",
+    "L3"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "use is not evidenced by this module",
+    "slot is not next to the cover: nothing would be blocked at the first push"
+   ]
+  },
+  {
+   "rank": 10,
+   "index": 125,
+   "ids": [
+    "U4",
+    "M4",
+    "I2",
+    "L2"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "no footage of this inhabitant pushing",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 11,
+   "index": 116,
+   "ids": [
+    "U4",
+    "M3",
+    "I2",
+    "L1"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "no footage of this inhabitant pushing",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 12,
+   "index": 25,
+   "ids": [
+    "U1",
+    "M4",
+    "I1",
+    "L2"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 13,
+   "index": 86,
+   "ids": [
+    "U3",
+    "M3",
+    "I2",
+    "L3"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "no footage of this inhabitant pushing",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 14,
+   "index": 80,
+   "ids": [
+    "U3",
+    "M3",
+    "I1",
+    "L1"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 15,
+   "index": 76,
+   "ids": [
+    "U3",
+    "M2",
+    "I2",
+    "L1"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "no footage of this inhabitant pushing",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 16,
+   "index": 126,
+   "ids": [
+    "U4",
+    "M4",
+    "I2",
+    "L3"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "no footage of this inhabitant pushing",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 17,
+   "index": 67,
+   "ids": [
+    "U3",
+    "M1",
+    "I1",
+    "L4"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "use is not evidenced by this module",
+    "slot is not next to the cover: nothing would be blocked at the first push"
+   ]
+  },
+  {
+   "rank": 18,
+   "index": 35,
+   "ids": [
+    "U2",
+    "M1",
+    "I1",
+    "L4"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "use is not evidenced by this module",
+    "slot is not next to the cover: nothing would be blocked at the first push"
+   ]
+  },
+  {
+   "rank": 19,
+   "index": 23,
+   "ids": [
+    "U1",
+    "M3",
+    "I2",
+    "L4"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "no footage of this inhabitant pushing",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 20,
+   "index": 111,
+   "ids": [
+    "U4",
+    "M2",
+    "I2",
+    "L4"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "no footage of this inhabitant pushing",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 21,
+   "index": 27,
+   "ids": [
+    "U1",
+    "M4",
+    "I1",
+    "L4"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 22,
+   "index": 78,
+   "ids": [
+    "U3",
+    "M2",
+    "I2",
+    "L3"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "no footage of this inhabitant pushing",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 23,
+   "index": 120,
+   "ids": [
+    "U4",
+    "M4",
+    "I1",
+    "L1"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 24,
+   "index": 100,
+   "ids": [
+    "U4",
+    "M1",
+    "I2",
+    "L1"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "use is not evidenced by this module",
+    "no footage of this inhabitant pushing"
+   ]
+  },
+  {
+   "rank": 25,
+   "index": 37,
+   "ids": [
+    "U2",
+    "M1",
+    "I2",
+    "L2"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "use is not evidenced by this module",
+    "no footage of this inhabitant pushing",
+    "slot is not next to the cover: nothing would be blocked at the first push"
+   ]
+  },
+  {
+   "rank": 26,
+   "index": 46,
+   "ids": [
+    "U2",
+    "M2",
+    "I2",
+    "L3"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "no footage of this inhabitant pushing",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 27,
+   "index": 93,
+   "ids": [
+    "U3",
+    "M4",
+    "I2",
+    "L2"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "no footage of this inhabitant pushing",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 28,
+   "index": 70,
+   "ids": [
+    "U3",
+    "M1",
+    "I2",
+    "L3"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "use is not evidenced by this module",
+    "no footage of this inhabitant pushing",
+    "slot is not next to the cover: nothing would be blocked at the first push"
+   ]
+  },
+  {
+   "rank": 29,
+   "index": 83,
+   "ids": [
+    "U3",
+    "M3",
+    "I1",
+    "L4"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 30,
+   "index": 1,
+   "ids": [
+    "U1",
+    "M1",
+    "I1",
+    "L2"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "slot is not next to the cover: nothing would be blocked at the first push"
+   ]
+  },
+  {
+   "rank": 31,
+   "index": 118,
+   "ids": [
+    "U4",
+    "M3",
+    "I2",
+    "L3"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "no footage of this inhabitant pushing",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 32,
+   "index": 59,
+   "ids": [
+    "U2",
+    "M4",
+    "I1",
+    "L4"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 33,
+   "index": 21,
+   "ids": [
+    "U1",
+    "M3",
+    "I2",
+    "L2"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "no footage of this inhabitant pushing",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 34,
+   "index": 81,
+   "ids": [
+    "U3",
+    "M3",
+    "I1",
+    "L2"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 35,
+   "index": 0,
+   "ids": [
+    "U1",
+    "M1",
+    "I1",
+    "L1"
+   ],
+   "status": "BUILT",
+   "rejected_because": []
+  },
+  {
+   "rank": 36,
+   "index": 15,
+   "ids": [
+    "U1",
+    "M2",
+    "I2",
+    "L4"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "no footage of this inhabitant pushing",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 37,
+   "index": 115,
+   "ids": [
+    "U4",
+    "M3",
+    "I1",
+    "L4"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 38,
+   "index": 91,
+   "ids": [
+    "U3",
+    "M4",
+    "I1",
+    "L4"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 39,
+   "index": 57,
+   "ids": [
+    "U2",
+    "M4",
+    "I1",
+    "L2"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 40,
+   "index": 42,
+   "ids": [
+    "U2",
+    "M2",
+    "I1",
+    "L3"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 41,
+   "index": 71,
+   "ids": [
+    "U3",
+    "M1",
+    "I2",
+    "L4"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "use is not evidenced by this module",
+    "no footage of this inhabitant pushing",
+    "slot is not next to the cover: nothing would be blocked at the first push"
+   ]
+  },
+  {
+   "rank": 42,
+   "index": 50,
+   "ids": [
+    "U2",
+    "M3",
+    "I1",
+    "L3"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 43,
+   "index": 68,
+   "ids": [
+    "U3",
+    "M1",
+    "I2",
+    "L1"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "use is not evidenced by this module",
+    "no footage of this inhabitant pushing"
+   ]
+  },
+  {
+   "rank": 44,
+   "index": 99,
+   "ids": [
+    "U4",
+    "M1",
+    "I1",
+    "L4"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "use is not evidenced by this module",
+    "slot is not next to the cover: nothing would be blocked at the first push"
+   ]
+  },
+  {
+   "rank": 45,
+   "index": 53,
+   "ids": [
+    "U2",
+    "M3",
+    "I2",
+    "L2"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "no footage of this inhabitant pushing",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 46,
+   "index": 9,
+   "ids": [
+    "U1",
+    "M2",
+    "I1",
+    "L2"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 47,
+   "index": 19,
+   "ids": [
+    "U1",
+    "M3",
+    "I1",
+    "L4"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 48,
+   "index": 88,
+   "ids": [
+    "U3",
+    "M4",
+    "I1",
+    "L1"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 49,
+   "index": 39,
+   "ids": [
+    "U2",
+    "M1",
+    "I2",
+    "L4"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "use is not evidenced by this module",
+    "no footage of this inhabitant pushing",
+    "slot is not next to the cover: nothing would be blocked at the first push"
+   ]
+  },
+  {
+   "rank": 50,
+   "index": 32,
+   "ids": [
+    "U2",
+    "M1",
+    "I1",
+    "L1"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "use is not evidenced by this module"
+   ]
+  },
+  {
+   "rank": 51,
+   "index": 117,
+   "ids": [
+    "U4",
+    "M3",
+    "I2",
+    "L2"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "no footage of this inhabitant pushing",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 52,
+   "index": 41,
+   "ids": [
+    "U2",
+    "M2",
+    "I1",
+    "L2"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 53,
+   "index": 22,
+   "ids": [
+    "U1",
+    "M3",
+    "I2",
+    "L3"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "no footage of this inhabitant pushing",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 54,
+   "index": 77,
+   "ids": [
+    "U3",
+    "M2",
+    "I2",
+    "L2"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "no footage of this inhabitant pushing",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 55,
+   "index": 20,
+   "ids": [
+    "U1",
+    "M3",
+    "I2",
+    "L1"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "no footage of this inhabitant pushing",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 56,
+   "index": 44,
+   "ids": [
+    "U2",
+    "M2",
+    "I2",
+    "L1"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "no footage of this inhabitant pushing",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 57,
+   "index": 96,
+   "ids": [
+    "U4",
+    "M1",
+    "I1",
+    "L1"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "use is not evidenced by this module"
+   ]
+  },
+  {
+   "rank": 58,
+   "index": 6,
+   "ids": [
+    "U1",
+    "M1",
+    "I2",
+    "L3"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "no footage of this inhabitant pushing",
+    "slot is not next to the cover: nothing would be blocked at the first push"
+   ]
+  },
+  {
+   "rank": 59,
+   "index": 38,
+   "ids": [
+    "U2",
+    "M1",
+    "I2",
+    "L3"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "use is not evidenced by this module",
+    "no footage of this inhabitant pushing",
+    "slot is not next to the cover: nothing would be blocked at the first push"
+   ]
+  },
+  {
+   "rank": 60,
+   "index": 121,
+   "ids": [
+    "U4",
+    "M4",
+    "I1",
+    "L2"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 61,
+   "index": 119,
+   "ids": [
+    "U4",
+    "M3",
+    "I2",
+    "L4"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "no footage of this inhabitant pushing",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 62,
+   "index": 105,
+   "ids": [
+    "U4",
+    "M2",
+    "I1",
+    "L2"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 63,
+   "index": 54,
+   "ids": [
+    "U2",
+    "M3",
+    "I2",
+    "L3"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "no footage of this inhabitant pushing",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 64,
+   "index": 45,
+   "ids": [
+    "U2",
+    "M2",
+    "I2",
+    "L2"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "no footage of this inhabitant pushing",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 65,
+   "index": 36,
+   "ids": [
+    "U2",
+    "M1",
+    "I2",
+    "L1"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "use is not evidenced by this module",
+    "no footage of this inhabitant pushing"
+   ]
+  },
+  {
+   "rank": 66,
+   "index": 56,
+   "ids": [
+    "U2",
+    "M4",
+    "I1",
+    "L1"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 67,
+   "index": 108,
+   "ids": [
+    "U4",
+    "M2",
+    "I2",
+    "L1"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "no footage of this inhabitant pushing",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 68,
+   "index": 75,
+   "ids": [
+    "U3",
+    "M2",
+    "I1",
+    "L4"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 69,
+   "index": 104,
+   "ids": [
+    "U4",
+    "M2",
+    "I1",
+    "L1"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 70,
+   "index": 101,
+   "ids": [
+    "U4",
+    "M1",
+    "I2",
+    "L2"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "use is not evidenced by this module",
+    "no footage of this inhabitant pushing",
+    "slot is not next to the cover: nothing would be blocked at the first push"
+   ]
+  },
+  {
+   "rank": 71,
+   "index": 4,
+   "ids": [
+    "U1",
+    "M1",
+    "I2",
+    "L1"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "no footage of this inhabitant pushing"
+   ]
+  },
+  {
+   "rank": 72,
+   "index": 69,
+   "ids": [
+    "U3",
+    "M1",
+    "I2",
+    "L2"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "use is not evidenced by this module",
+    "no footage of this inhabitant pushing",
+    "slot is not next to the cover: nothing would be blocked at the first push"
+   ]
+  },
+  {
+   "rank": 73,
+   "index": 87,
+   "ids": [
+    "U3",
+    "M3",
+    "I2",
+    "L4"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "no footage of this inhabitant pushing",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 74,
+   "index": 18,
+   "ids": [
+    "U1",
+    "M3",
+    "I1",
+    "L3"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 75,
+   "index": 74,
+   "ids": [
+    "U3",
+    "M2",
+    "I1",
+    "L3"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 76,
+   "index": 114,
+   "ids": [
+    "U4",
+    "M3",
+    "I1",
+    "L3"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 77,
+   "index": 95,
+   "ids": [
+    "U3",
+    "M4",
+    "I2",
+    "L4"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "no footage of this inhabitant pushing",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 78,
+   "index": 106,
+   "ids": [
+    "U4",
+    "M2",
+    "I1",
+    "L3"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 79,
+   "index": 102,
+   "ids": [
+    "U4",
+    "M1",
+    "I2",
+    "L3"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "use is not evidenced by this module",
+    "no footage of this inhabitant pushing",
+    "slot is not next to the cover: nothing would be blocked at the first push"
+   ]
+  },
+  {
+   "rank": 80,
+   "index": 30,
+   "ids": [
+    "U1",
+    "M4",
+    "I2",
+    "L3"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "no footage of this inhabitant pushing",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 81,
+   "index": 43,
+   "ids": [
+    "U2",
+    "M2",
+    "I1",
+    "L4"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 82,
+   "index": 7,
+   "ids": [
+    "U1",
+    "M1",
+    "I2",
+    "L4"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "no footage of this inhabitant pushing",
+    "slot is not next to the cover: nothing would be blocked at the first push"
+   ]
+  },
+  {
+   "rank": 83,
+   "index": 13,
+   "ids": [
+    "U1",
+    "M2",
+    "I2",
+    "L2"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "no footage of this inhabitant pushing",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 84,
+   "index": 92,
+   "ids": [
+    "U3",
+    "M4",
+    "I2",
+    "L1"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "no footage of this inhabitant pushing",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 85,
+   "index": 79,
+   "ids": [
+    "U3",
+    "M2",
+    "I2",
+    "L4"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "no footage of this inhabitant pushing",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 86,
+   "index": 107,
+   "ids": [
+    "U4",
+    "M2",
+    "I1",
+    "L4"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 87,
+   "index": 8,
+   "ids": [
+    "U1",
+    "M2",
+    "I1",
+    "L1"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 88,
+   "index": 12,
+   "ids": [
+    "U1",
+    "M2",
+    "I2",
+    "L1"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "no footage of this inhabitant pushing",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 89,
+   "index": 33,
+   "ids": [
+    "U2",
+    "M1",
+    "I1",
+    "L2"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "use is not evidenced by this module",
+    "slot is not next to the cover: nothing would be blocked at the first push"
+   ]
+  },
+  {
+   "rank": 90,
+   "index": 84,
+   "ids": [
+    "U3",
+    "M3",
+    "I2",
+    "L1"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "no footage of this inhabitant pushing",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 91,
+   "index": 14,
+   "ids": [
+    "U1",
+    "M2",
+    "I2",
+    "L3"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "no footage of this inhabitant pushing",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 92,
+   "index": 124,
+   "ids": [
+    "U4",
+    "M4",
+    "I2",
+    "L1"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "no footage of this inhabitant pushing",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 93,
+   "index": 60,
+   "ids": [
+    "U2",
+    "M4",
+    "I2",
+    "L1"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "no footage of this inhabitant pushing",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 94,
+   "index": 52,
+   "ids": [
+    "U2",
+    "M3",
+    "I2",
+    "L1"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "no footage of this inhabitant pushing",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 95,
+   "index": 66,
+   "ids": [
+    "U3",
+    "M1",
+    "I1",
+    "L3"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "use is not evidenced by this module",
+    "slot is not next to the cover: nothing would be blocked at the first push"
+   ]
+  },
+  {
+   "rank": 96,
+   "index": 34,
+   "ids": [
+    "U2",
+    "M1",
+    "I1",
+    "L3"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "use is not evidenced by this module",
+    "slot is not next to the cover: nothing would be blocked at the first push"
+   ]
+  },
+  {
+   "rank": 97,
+   "index": 89,
+   "ids": [
+    "U3",
+    "M4",
+    "I1",
+    "L2"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 98,
+   "index": 2,
+   "ids": [
+    "U1",
+    "M1",
+    "I1",
+    "L3"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "slot is not next to the cover: nothing would be blocked at the first push"
+   ]
+  },
+  {
+   "rank": 99,
+   "index": 97,
+   "ids": [
+    "U4",
+    "M1",
+    "I1",
+    "L2"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "use is not evidenced by this module",
+    "slot is not next to the cover: nothing would be blocked at the first push"
+   ]
+  },
+  {
+   "rank": 100,
+   "index": 29,
+   "ids": [
+    "U1",
+    "M4",
+    "I2",
+    "L2"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "no footage of this inhabitant pushing",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 101,
+   "index": 109,
+   "ids": [
+    "U4",
+    "M2",
+    "I2",
+    "L2"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "no footage of this inhabitant pushing",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 102,
+   "index": 11,
+   "ids": [
+    "U1",
+    "M2",
+    "I1",
+    "L4"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 103,
+   "index": 113,
+   "ids": [
+    "U4",
+    "M3",
+    "I1",
+    "L2"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 104,
+   "index": 122,
+   "ids": [
+    "U4",
+    "M4",
+    "I1",
+    "L3"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 105,
+   "index": 73,
+   "ids": [
+    "U3",
+    "M2",
+    "I1",
+    "L2"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 106,
+   "index": 63,
+   "ids": [
+    "U2",
+    "M4",
+    "I2",
+    "L4"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "no footage of this inhabitant pushing",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 107,
+   "index": 49,
+   "ids": [
+    "U2",
+    "M3",
+    "I1",
+    "L2"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 108,
+   "index": 110,
+   "ids": [
+    "U4",
+    "M2",
+    "I2",
+    "L3"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "no footage of this inhabitant pushing",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 109,
+   "index": 62,
+   "ids": [
+    "U2",
+    "M4",
+    "I2",
+    "L3"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "no footage of this inhabitant pushing",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 110,
+   "index": 127,
+   "ids": [
+    "U4",
+    "M4",
+    "I2",
+    "L4"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "no footage of this inhabitant pushing",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 111,
+   "index": 3,
+   "ids": [
+    "U1",
+    "M1",
+    "I1",
+    "L4"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "slot is not next to the cover: nothing would be blocked at the first push"
+   ]
+  },
+  {
+   "rank": 112,
+   "index": 82,
+   "ids": [
+    "U3",
+    "M3",
+    "I1",
+    "L3"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 113,
+   "index": 51,
+   "ids": [
+    "U2",
+    "M3",
+    "I1",
+    "L4"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 114,
+   "index": 26,
+   "ids": [
+    "U1",
+    "M4",
+    "I1",
+    "L3"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 115,
+   "index": 64,
+   "ids": [
+    "U3",
+    "M1",
+    "I1",
+    "L1"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "use is not evidenced by this module"
+   ]
+  },
+  {
+   "rank": 116,
+   "index": 103,
+   "ids": [
+    "U4",
+    "M1",
+    "I2",
+    "L4"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "use is not evidenced by this module",
+    "no footage of this inhabitant pushing",
+    "slot is not next to the cover: nothing would be blocked at the first push"
+   ]
+  },
+  {
+   "rank": 117,
+   "index": 31,
+   "ids": [
+    "U1",
+    "M4",
+    "I2",
+    "L4"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "no footage of this inhabitant pushing",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 118,
+   "index": 17,
+   "ids": [
+    "U1",
+    "M3",
+    "I1",
+    "L2"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 119,
+   "index": 10,
+   "ids": [
+    "U1",
+    "M2",
+    "I1",
+    "L3"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 120,
+   "index": 5,
+   "ids": [
+    "U1",
+    "M1",
+    "I2",
+    "L2"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "no footage of this inhabitant pushing",
+    "slot is not next to the cover: nothing would be blocked at the first push"
+   ]
+  },
+  {
+   "rank": 121,
+   "index": 90,
+   "ids": [
+    "U3",
+    "M4",
+    "I1",
+    "L3"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 122,
+   "index": 24,
+   "ids": [
+    "U1",
+    "M4",
+    "I1",
+    "L1"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 123,
+   "index": 16,
+   "ids": [
+    "U1",
+    "M3",
+    "I1",
+    "L1"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 124,
+   "index": 48,
+   "ids": [
+    "U2",
+    "M3",
+    "I1",
+    "L1"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 125,
+   "index": 123,
+   "ids": [
+    "U4",
+    "M4",
+    "I1",
+    "L4"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 126,
+   "index": 47,
+   "ids": [
+    "U2",
+    "M2",
+    "I2",
+    "L4"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "no footage of this inhabitant pushing",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  },
+  {
+   "rank": 127,
+   "index": 58,
+   "ids": [
+    "U2",
+    "M4",
+    "I1",
+    "L3"
+   ],
+   "status": "enumerated, never built",
+   "rejected_because": [
+    "module is lower than the rail: it would not block the cover",
+    "use is not evidenced by this module",
+    "slot is not next to the cover: nothing would be blocked at the first push",
+    "no cut-out of this module was made"
+   ]
+  }
+ ],
+ "sha256_lists": "0f6425899821f057f66dc7e5fdc75a6495b0c8458967fe143418ad82045d02db"
+}

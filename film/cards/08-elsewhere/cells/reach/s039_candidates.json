@@ -1,0 +1,202 @@
+{
+ "scion": "S039",
+ "not_built": "no mesh, no unseen-view render, no held-out-view test: no 3D reconstruction tool is installed and the source gives one view",
+ "objects": [
+  {
+   "object": "toddler",
+   "observed": {
+    "frames": 127,
+    "visible_surface_px_min_max": [
+     14098,
+     16770
+    ],
+    "top_world_y": 285.2,
+    "source_edge_world_y": 443.4,
+    "head_height_world_px": 71.3,
+    "evidence": "measured from masks and the hand-set head ellipses"
+   },
+   "unseen": "legs and feet below the source frame edge; the far arm and far side of the body",
+   "candidates": [
+    {
+     "id": "stature-4.0-heads",
+     "assumes": "a toddler is 4.0 head heights tall (proportion rule, not from the source)",
+     "stature_world_px": 285.2,
+     "feet_world_y": 570.4,
+     "missing_below_source_edge_world_px": 126.9,
+     "test_against_stage": {
+      "floor_y": 310.0,
+      "feet_below_floor_line_by": 260.4,
+      "collides_with_floor_line": true,
+      "taller_than_wall_square_168": true
+     },
+     "status": "inferred, unverified"
+    },
+    {
+     "id": "stature-4.5-heads",
+     "assumes": "a toddler is 4.5 head heights tall (proportion rule, not from the source)",
+     "stature_world_px": 320.8,
+     "feet_world_y": 606.0,
+     "missing_below_source_edge_world_px": 162.6,
+     "test_against_stage": {
+      "floor_y": 310.0,
+      "feet_below_floor_line_by": 296.0,
+      "collides_with_floor_line": true,
+      "taller_than_wall_square_168": true
+     },
+     "status": "inferred, unverified"
+    },
+    {
+     "id": "stature-5.0-heads",
+     "assumes": "a toddler is 5.0 head heights tall (proportion rule, not from the source)",
+     "stature_world_px": 356.5,
+     "feet_world_y": 641.7,
+     "missing_below_source_edge_world_px": 198.2,
+     "test_against_stage": {
+      "floor_y": 310.0,
+      "feet_below_floor_line_by": 331.7,
+      "collides_with_floor_line": true,
+      "taller_than_wall_square_168": true
+     },
+     "status": "inferred, unverified"
+    }
+   ],
+   "chosen": null,
+   "drawn": [],
+   "verdict": "every candidate puts his feet far below stage.FLOOR_Y: the standee cannot be completed on this stage at this size; the truncation is kept below the film frame"
+  },
+  {
+   "object": "hand and forearm",
+   "observed": {
+    "frames": 42,
+    "mean_visible_length_source_px": 182.2,
+    "mean_visible_length_world_px": 510.1,
+    "evidence": "measured from masks"
+   },
+   "unseen": "upper arm, shoulder and body beyond the source frame top edge; the palm side of the hand",
+   "candidates": [
+    {
+     "id": "upper-arm-0.8",
+     "assumes": "upper arm is 0.8 x the visible forearm-and-hand length (proportion rule)",
+     "extra_length_world_px": 408.1,
+     "depth_of_shoulder_on_the_plane": 150.0,
+     "test_against_stage": {
+      "shoulder_nearer_than_camera": true,
+      "inside_D_AT_WALL": false
+     },
+     "status": "inferred, unverified"
+    },
+    {
+     "id": "upper-arm-1.0",
+     "assumes": "upper arm is 1.0 x the visible forearm-and-hand length (proportion rule)",
+     "extra_length_world_px": 510.1,
+     "depth_of_shoulder_on_the_plane": 150.0,
+     "test_against_stage": {
+      "shoulder_nearer_than_camera": true,
+      "inside_D_AT_WALL": false
+     },
+     "status": "inferred, unverified"
+    },
+    {
+     "id": "upper-arm-1.2",
+     "assumes": "upper arm is 1.2 x the visible forearm-and-hand length (proportion rule)",
+     "extra_length_world_px": 612.1,
+     "depth_of_shoulder_on_the_plane": 150.0,
+     "test_against_stage": {
+      "shoulder_nearer_than_camera": true,
+      "inside_D_AT_WALL": false
+     },
+     "status": "inferred, unverified"
+    }
+   ],
+   "chosen": null,
+   "drawn": [],
+   "verdict": "the arm runs out of the film frame behind the pan in every frame shown; nothing beyond the source edge is drawn"
+  },
+  {
+   "object": "pan",
+   "observed": {
+    "frames": 30,
+    "rim_width_source_px": 78,
+    "rim_width_world_px": 124.8,
+    "evidence": "hand-set ellipse and masks"
+   },
+   "unseen": "the far outside wall, the underside, the handle (left out of the matte), seeds under the top layer",
+   "candidates": [
+    {
+     "id": "depth-of-pan-shallow",
+     "assumes": "height is a third of the rim width",
+     "status": "inferred, unverified"
+    },
+    {
+     "id": "depth-of-pan-deep",
+     "assumes": "height is two thirds of the rim width",
+     "status": "inferred, unverified"
+    }
+   ],
+   "chosen": null,
+   "drawn": [],
+   "verdict": "the pan is cut by the film frame at the bottom in every frame shown"
+  }
+ ],
+ "seed_past_the_wall": {
+  "observed_until": {
+   "wall_plane_point_world": [
+    222.75,
+    213.85,
+    0.0
+   ],
+   "where": "the lower right rim of the opening, 60 degrees round from its right-hand point",
+   "cell_frame_half_cut": 219,
+   "cell_frame_fully_gone": 221,
+   "film_time_s": 22.125,
+   "screen_xy_at_crossing": [
+    528.8,
+    503.5
+   ]
+  },
+  "candidates": [
+   {
+    "id": "stays",
+    "text": "stays where it was left",
+    "candidate_state_at_cell_end": {
+     "world_xyd": [
+      177.67,
+      174.68,
+      -20.6
+     ]
+    },
+    "assumes": "something there holds it",
+    "evidence": "none"
+   },
+   {
+    "id": "falls",
+    "text": "falls",
+    "candidate_state_at_cell_end": {
+     "direction": [
+      0,
+      1
+     ],
+     "leaves_the_opening_below_world_y": 224.7,
+     "free_fall_world_px_if_1px_is_1cm": 8516.0
+    },
+    "assumes": "down behind the wall is the same down as in the room",
+    "evidence": "none"
+   },
+   {
+    "id": "rises",
+    "text": "rises",
+    "candidate_state_at_cell_end": {
+     "direction": [
+      0,
+      -1
+     ],
+     "leaves_the_opening_above_world_y": 62.7
+    },
+    "assumes": "what is up and what is down can change there",
+    "evidence": "none"
+   }
+  ],
+  "chosen": null,
+  "drawn": []
+ }
+}

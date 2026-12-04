@@ -1,0 +1,117 @@
+{
+ "header": "S252 identity record for this film only. Question: is the ochre dot the seed that the hand let go behind the wall? Kept unresolved on purpose; nothing in the film is permitted to settle it.",
+ "entities": {
+  "seed": {
+   "kind": "FORAGED",
+   "what": "one seed, an elliptical cut 9 x 7 source px from the pan in Victory Gardens clip frame 17",
+   "last_seen_film_frame": 543,
+   "last_seen_where": "being cut off at the wall plane at world (181, 225), the lowest point of the rim",
+   "mean_rgb_in_source": [
+    150,
+    126,
+    120
+   ]
+  },
+  "dot": {
+   "kind": "HANDMADE",
+   "what": "flat ochre disc drawn by stage.wall on the plane d = -120",
+   "first_seen_film_frame": 708,
+   "first_seen_apparent_xy": [
+    181.0,
+    175.0
+   ],
+   "rgb": [
+    194,
+    144,
+    47
+   ]
+  }
+ },
+ "candidate_identities": [
+  {
+   "id": "same",
+   "text": "the dot is the seed, seen again"
+  },
+  {
+   "id": "other",
+   "text": "the dot is something else that was already there or came after"
+  },
+  {
+   "id": "made_of",
+   "text": "the dot is what the seed became"
+  },
+  {
+   "id": "unrelated_sign",
+   "text": "the dot is the card's mark and has no history in the room"
+  }
+ ],
+ "evidence_for_same": [
+  {
+   "film_frame": 708,
+   "text": "the dot is first seen straight above the crossing point (same x = 181) at the x, y where cell reach last modelled the seed (181, 175)",
+   "label": "structurally verified"
+  },
+  {
+   "film_frame": 708,
+   "text": "its area at first sight equals the seed patch's area (radius 8.73 card px is the equal-area radius of the 9 x 7 px seed at 2.2 world px per source px)",
+   "label": "structurally verified"
+  },
+  {
+   "film_frame": 708,
+   "text": "nothing else is seen to go into the opening in the whole film",
+   "label": "perceptually judged (from frames)"
+  }
+ ],
+ "contradictions": [
+  {
+   "kind": "colour",
+   "text": "seed mean RGB [150, 126, 120] (pale, photographic, varying) against flat ochre [194, 144, 47] with no variation",
+   "label": "measured"
+  },
+  {
+   "kind": "shape and size",
+   "text": "the seed is a 9 : 7 ellipse; the dot is a circle, and from 35.2 s it grows from radius 8.7 to 13.9 card px (2.5 times the area) in 2.6 s",
+   "label": "structurally verified"
+  },
+  {
+   "kind": "timing",
+   "text": "last seed pixel at film frame 543, first dot pixel at film frame 708: 165 frames in which neither is on screen, and the dot is not there in the first 12 frames of its own shot",
+   "label": "measured"
+  },
+  {
+   "kind": "motion law",
+   "text": "the seed moved only where the hand carried it; pushed things in the room stop and settle on the floor line. The dot moves by two sinusoids in a 3:2 relation with nothing under it, passes the place a fallen thing would lie, and does not stop there",
+   "label": "structurally verified"
+  },
+  {
+   "kind": "place and depth",
+   "text": "the seed crossed the wall plane at the rim (y = 225, d = 0); the dot is first seen 50 px higher on a plane 120 px behind the wall; the hand's release point (d = -17.5) is model state that was never drawn",
+   "label": "structurally verified"
+  },
+  {
+   "kind": "material",
+   "text": "the seed is photographic grain from Victory Gardens; the dot is drawn in code. No pixel of one is in the other",
+   "label": "structurally verified"
+  }
+ ],
+ "consequence_enforced": {
+  "rule": "no frame joins seed and dot: no morph, no dissolve, a gap of at least 24 frames",
+  "gap_frames": 165,
+  "gap_ok": true,
+  "cell_reach_frames_with_dot_pixels": {
+   "frames": 336,
+   "frames_with_ochre_dot_pixels": 0,
+   "max_ochre_px": 0
+  },
+  "this_cell_loads_seed_source": false,
+  "ochre_px_in_stage_frames_before_onset": 0,
+  "ochre_px_in_frame_before_first": 0,
+  "ochre_px_in_first_dot_frame": 1686,
+  "expected_disc_px": 1693.6,
+  "first_dot_frame_interior_max_deviation_from_ochre_per_channel": 1,
+  "blended_frames": "none: the dot is drawn at full ochre (dot_alpha = 1.0) at seed radius in its first frame; no frame draws it at partial alpha or partial radius",
+  "evidence": "measured"
+ },
+ "confidence": "not assigned. The evidence for and against does not discriminate between the candidates, and no later frame of the film can raise it.",
+ "status": "unresolved"
+}

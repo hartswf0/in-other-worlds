@@ -11,7 +11,7 @@
    "parent": null,
    "length": 251.3140776001217,
    "rest_rotation": -1.7415315382701795,
-   "root_rotation_psi": "set at each plant, within +-50 degrees, turned during lift_replant only"
+   "root_rotation_psi": "within +-50 degrees; set at each plant, and (r1) pivots about the planted heel at most 3 degrees per frame while drawing when the target is out of reach"
   },
   {
    "name": "hand",
@@ -74,6 +74,7 @@
  "animations": {
   "dot": {
    "frames": 18,
+   "r1": "8 down + 10 bearing down",
    "what": "point comes down on X and bears down"
   },
   "draw": {
@@ -81,15 +82,16 @@
    "what": "target driven by the ring oscillator's velocity; nib follows through the spring"
   },
   "lift_replant": {
-   "frames": 12,
-   "what": "point lifts, heel slides to a new plant, point returns to the end of the line"
+   "frames": 14,
+   "what": "point lifts (sin^3 rise, 120 sheet px), hand re-poses in joint space, heel glides to the new plant, point returns to the end of the line",
+   "elided": "the two largest re-orientations run 6 frames up, hard cut, 6 frames down (12 film frames standing for 26); the pose is discontinuous across those cuts by design"
   },
   "hesitate": {
    "frames": 16,
    "what": "point lifts a little, leans toward the first dot, comes back down"
   },
   "drag": {
-   "frames": "12+",
+   "frames": "14+",
    "what": "point pulled across into the first dot, bearing down"
   },
   "hold": {

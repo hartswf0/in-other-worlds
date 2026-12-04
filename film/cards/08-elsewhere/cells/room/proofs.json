@@ -1,0 +1,180 @@
+{
+ "B41": {
+  "lag_push1": {
+   "hand_first_moves": 39,
+   "shutter_first_moves": 40,
+   "lag_frames": 1
+  },
+  "lag_opening_push": {
+   "hand_first_moves": 225,
+   "shutter_first_moves": 226,
+   "lag_frames": 1
+  },
+  "shelf_pushes": [
+   {
+    "palm_reaches_shelf": 74,
+    "shelf_first_moves": 75,
+    "lag_frames": 1
+   },
+   {
+    "palm_reaches_shelf": 107,
+    "shelf_first_moves": 108,
+    "lag_frames": 1
+   },
+   {
+    "palm_reaches_shelf": 142,
+    "shelf_first_moves": 143,
+    "lag_frames": 1
+   },
+   {
+    "palm_reaches_shelf": 177,
+    "shelf_first_moves": 178,
+    "lag_frames": 1
+   }
+  ],
+  "shelf_px_moved_with_palm_on_it": 283.3747303847557,
+  "shelf_px_moved_total": 300.00000000006753,
+  "shelf_px_moved_free_into_detents": 20.198508722430546,
+  "max_palm_past_shelf_edge_px": 6.831542420797874,
+  "park_presets": {
+   "film": {
+    "zero_crossings_about_park": 2,
+    "peak_past_park_px": 3.283360079247643
+   },
+   "loose": {
+    "zero_crossings_about_park": 4,
+    "peak_past_park_px": 14.307025231136663
+   },
+   "heavy": {
+    "zero_crossings_about_park": 0,
+    "peak_past_park_px": -0.37495817770383155
+   }
+  },
+  "hands_stop_frame": 287,
+  "ke_peak": 38757.02865839759,
+  "ke_2s_after_stop": 0.009673948913371866,
+  "ke_ratio": 2.4960501999876054e-07,
+  "min_gap_px": 0.0,
+  "push1_max_px": 5.0,
+  "push1_end_px": 0.5156928065891409,
+  "park_peak": 1.517280842522356,
+  "end_shutter": 1.499998264152781,
+  "overshoots": 1,
+  "contacts": [
+   {
+    "frame": 43,
+    "speed": 49.9
+   }
+  ]
+ },
+ "S203": {
+  "module_collisions": 0,
+  "blocked_request": [
+   {
+    "request": "R1",
+    "frame": 35,
+    "by": "I1 boy",
+    "activity": "slide cover open",
+    "target": "shutter",
+    "sweep_world_x": [
+     -189.0,
+     96.0
+    ],
+    "configuration_before": {
+     "modules": {
+      "M1": "L1"
+     },
+     "shelf_right_edge": 91.0,
+     "shutter": 0.0,
+     "occupied": [
+      "L1"
+     ]
+    },
+    "result": "CONFLICT",
+    "conflict_with": "M1 bookshelf",
+    "conflict_module_id": "M1",
+    "conflict_slot": "L1",
+    "interlock": "cover may travel 5.0 px, then meets the module in the occupied slot"
+   }
+  ],
+  "control_end_shutter": 0.0011949438126630438,
+  "control_max_shutter": 0.02631578947368421,
+  "film_end_shutter": 1.499998264152781
+ },
+ "B114": {
+  "all_transforms_finite": true,
+  "every_part_keeps_parent": true,
+  "camera_locked_per_shot": true,
+  "stations": {
+   "WIDE": {
+    "cx": 30.0,
+    "cy": 195.0,
+    "D": 1750.0
+   },
+   "MEDIUM": {
+    "cx": 120.0,
+    "cy": 200.0,
+    "D": 1000.0
+   },
+   "CLOSE": {
+    "cx": 165.0,
+    "cy": 170.0,
+    "D": 1000.0
+   }
+  },
+  "feet_max_dist_body_lengths": 0.00072,
+  "feet_mean_dist_body_lengths": 0.0005278525641025641,
+  "feet_per_frame": "feet.json",
+  "boy_px_tall_medium": [
+   576,
+   579
+  ],
+  "boy_pose_hold_starts": 288,
+  "boy_pose_hold_frames": 24,
+  "whole_frame_still_from": 309,
+  "whole_frame_still_frames": 3,
+  "cover_last_moves_frame": 306,
+  "shot_cuts": [
+   0,
+   35,
+   72,
+   221,
+   263
+  ],
+  "pose_ops": [
+   "FILMED",
+   "HOLD",
+   "HOLD (final)",
+   "SNAP",
+   "SNAP (re-plant one slot on)",
+   "SNAP (reversed source, stepped)",
+   "STARE"
+  ]
+ },
+ "S061": {
+  "enumerated": 128,
+  "admissible": 1,
+  "built": 1,
+  "quatrain": [
+   "A ROOM FOR READING",
+   "WITH A BOOKSHELF",
+   "IN SLOT L1 AGAINST THE WALL",
+   "INHABITED BY A BOY IN A STRIPED JERSEY"
+  ],
+  "seed": 8,
+  "rank_of_built": 35,
+  "finding": "measured: the filter admits 1 of 128; chance chose only the rank at which it was met (rank 35). The lists and the filter, not the seed, decided the room."
+ },
+ "stage": {
+  "frames_with_any_opening_uncovered": 99,
+  "max_not_paper_px": 0,
+  "frames_failing": []
+ },
+ "sound": {
+  "duration_s": 13.0,
+  "min_100ms_rms": 0.0023583596959164677,
+  "silent_100ms_windows": 0,
+  "peak": 0.98,
+  "note": "all handmade (numpy noise bands and damped sines driven by the simulation); the clip sound of 46874a7c was not used: index speech_band 0.314, speech not ruled out; unknown"
+ }
+}

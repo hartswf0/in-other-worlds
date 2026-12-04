@@ -1,0 +1,124 @@
+{
+ "cell": "reach",
+ "time_s": [
+  13,
+  27
+ ],
+ "frames": 336,
+ "foraged": [
+  {
+   "id": "cd47717f-5187-5c9f-a94b-4336c872ccf6",
+   "title": "[Amateur films: Ivan Besse collection: Britton, South Dakota 1938-39] (Part I)",
+   "year": 1938,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/amateur-films-ivan-besse-collection-britton-south-dakota-1938-39-part-i-24dfd9e6?clip=cd47717f-5187-5c9f-a94b-4336c872ccf6",
+   "start": 90.324,
+   "end": 95.462,
+   "clip_span_used_s": [
+    0.77,
+    4.94
+   ],
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/cd47717f-5187-5c9f-a94b-4336c872ccf6.mp4",
+   "what_it_shows": "a toddler reaches up a dark door, palm flat, then turns and looks at the camera, frowning; silent picture",
+   "used_as": "the child who cannot reach: a standee at d = 60 under the opening, cell frames 0-100, source frames 24-149 at real speed (one shot, lower rim in frame throughout)"
+  },
+  {
+   "id": "4f70731f-824b-526d-b904-039c22f196dd",
+   "title": "Victory Gardens",
+   "year": null,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/victory-gardens-8a7331f3?clip=4f70731f-824b-526d-b904-039c22f196dd",
+   "start": 355.889,
+   "end": 373.807,
+   "clip_span_used_s": [
+    0.4,
+    7.04
+   ],
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/4f70731f-824b-526d-b904-039c22f196dd.mp4",
+   "what_it_shows": "a hand takes pale seeds from a tin pan and sets them in a furrow; colour; its audio is music and is NOT used",
+   "used_as": "(1) close print of the pick-up alone, cell frames 101-132, source frames 172-211 at real speed, crop x170-320 y60-210; (2) arm-and-hand cut-out with the seed in its own fingertips, cell frames 133-287, source frames 16-57 (in: nine poses over 4.3 s, slower than filmed; out: about half speed); (3) the pan as a cut-out on a near plane, source frames 13-42 forward then back"
+  },
+  {
+   "id": "233bd201-4769-5637-9c20-462a82689d3c",
+   "title": "Under Western Stars",
+   "year": 1938,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/under-western-stars?clip=233bd201-4769-5637-9c20-462a82689d3c",
+   "start": 1972.38,
+   "end": 2025.38,
+   "clip_span_used_s": [
+    1.5,
+    15.5
+   ],
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/233bd201-4769-5637-9c20-462a82689d3c.mp4",
+   "what_it_shows": "sound only used: the director's reserve room ambience (lowest speech-band energy in the cache)",
+   "used_as": "room sound under the whole cell, cut above 350 Hz, -30 dBFS rms; the year 1938 is from general knowledge of the film, not from the archive record (which lists none)"
+  }
+ ],
+ "handmade": [
+  {
+   "what": "wall, opening, paper",
+   "how": "stage.wall (frozen stage.py), opening clear; Lanczos ringing inside the opening reset to exact paper (render.py wall_f)"
+  },
+  {
+   "what": "standee placer",
+   "how": "build/render.py place_sub(): one uniform scale m * stage.scale(c, d), sub-pixel translation, bicubic, d >= 0 asserted"
+  },
+  {
+   "what": "tilted-plane renderer and the cut",
+   "how": "build/render.py plane_maps()/hand_layer(): per pixel, the camera ray meets a rigid plane d = -0.5 * ((p - rim point).inward normal - 15), capped at d = 150; in-plane coordinates are rigid (no stretch); pixels with d < 0 and pixels inside the opening are not drawn"
+  },
+  {
+   "what": "camera glide",
+   "how": "build/render.py cam_A (0.7 world px per frame), cam_D and cam_E (0.4), D = 1000, lateral only"
+  },
+  {
+   "what": "palm slaps (2)",
+   "how": "build/sound.py slap(): numpy noise burst, 180-1400 Hz, 12 ms decay, at 0.54 s and 3.08 s"
+  },
+  {
+   "what": "seeds in tin (ticks)",
+   "how": "build/sound.py tick(): three inharmonic damped sine partials 2.3-3.9 kHz plus a 3 ms noise click, irregular, 4.25-5.3 s (shot C only)"
+  }
+ ],
+ "derivation": [
+  "clip mp4 -> ffmpeg -> PNG frames (sources/reach/toddler, sources/reach/hand)",
+  "toddler (build/cut2.py): twelve hand-set head ellipses read off gridded 3.4x enlargements (every 8th frame, interpolated), cv2.grabCut deciding the band between 0.72 and 1.04 of the ellipse, body and raised arm = the bright blob against the dark door, hand-set column rules and a static model of the right door strip, holes filled; every frame cut separately; 3x3 inward feather of alpha (B31, alpha only). No SAM model is installed: B30 was not run.",
+  "hand (build/cut.py, unchanged from r0): one hand-set key polygon on frame 17, grabCut propagated frame by frame; render.py removes cast-shadow pixels (max channel < 62) and keeps finger creases up to 4 px",
+  "pan (build/cut2.py): one hand-set ellipse, grabCut band 0.8-1.02, every frame cut separately, source frames 13-42",
+  "RGBA at source resolution, RGB = untouched source pixels (s039_verify.json: 0 differing) -> layers/toddler, layers/hand, layers/pan, layers/*_masks.npz, layers/s039_records.json",
+  "toddler: standee at d = 60, 0.75 world px per source px, source column 200 under the opening's centre line, highest mask row 60.5 world px below the lower rim; truncation below the film frame",
+  "hand: rigid rotation (source direction 25 degrees off the frame vertical laid along the axis from the rim point toward (181, 175)), anchored at the foremost point of the pinch, 2.8 world px per source px, on the tilted plane, cut by the stage law",
+  "pan: standee at d = 350, 1.6 world px per source px, painted over the hand (nearer plane)",
+  "pan close-up: source crop x170-320 y60-210, Lanczos 5.6x, a rectangular print on paper (shot C)",
+  "frames -> libx264 crf 18 yuv420p 24 fps + AAC 128k -> clip.mp4"
+ ],
+ "not_used": [
+  "audio of 4f70731f (music)",
+  "audio stream of cd47717f"
+ ],
+ "files": {
+  "clip": "clip.mp4",
+  "sheet": "sheet.jpg",
+  "handoff": "handoff.json",
+  "stations": "stations.json",
+  "records": [
+   "s208_vision_only.json",
+   "s208_probe.json",
+   "b44_scene.json",
+   "s038_bench.json",
+   "s039_verify.json",
+   "s039_candidates.json",
+   "layers/s039_records.json",
+   "absence.json",
+   "sound.json"
+  ],
+  "control_frame": "layers/control_hand_not_cut_f0241.png",
+  "previous_version": "clip-r0.mp4",
+  "reader_frames": "frames-reader/ (every 6th frame, no text, git-ignored)"
+ },
+ "revision": "r1 (repair after the first critic); r0 kept as clip-r0.mp4"
+}

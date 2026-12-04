@@ -20,17 +20,47 @@
    "used_as": "picture only: the hand-and-pencil cut-out (116 mattes), split into four rig attachments. Its sound track is narration and is NOT used."
   },
   {
-   "id": "e3bb83b5-32cd-56ae-a49f-b377cc6853f2",
-   "title": "Going Steady? (1951)",
-   "year": 1951,
+   "id": "acefc60e-aea6-533e-ab80-73a1daef5766",
+   "title": "The Unique Contribution (Part II) (1959)",
+   "year": 1959,
    "author": "via movingimagearchive.com",
    "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
-   "source_url": "https://www.movingimagearchive.com/sources/going-steady?clip=e3bb83b5-32cd-56ae-a49f-b377cc6853f2",
-   "start": 594.057,
-   "end": 605.057,
-   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/e3bb83b5-32cd-56ae-a49f-b377cc6853f2.mp4",
-   "what_it_shows": "picture not used. Sound: chosen from the cache index by numbers only (kind 'sound', spectral flatness 0.47, speech-band share 0.25, silence 0.04); what it is by ear is UNKNOWN to the maker, who cannot listen",
-   "used_as": "sound bed under the whole cell, 11 s from 3 s into the clip, mono, set to -30 dBFS RMS. Chosen because the 1940 clip's own track is explanatory speech."
+   "source_url": "https://www.movingimagearchive.com/sources/unique-contribution-the-part-ii-625b9677?clip=acefc60e-aea6-533e-ab80-73a1daef5766",
+   "start": 123.787,
+   "end": 134.787,
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/acefc60e-aea6-533e-ab80-73a1daef5766.mp4",
+   "what_it_shows": "picture not used (index: time-lapse plants). Sound over the 11 s used: steady and low (source level -44.6 dBFS RMS, range 3.2 dB between the 5th and 95th percentile of 25 ms frames); spectrum mostly below 300 Hz with some hiss. Probably the optical track's own hum and noise under a passage without narration; what it is by ear is UNKNOWN to the maker, who cannot listen.",
+   "speech_check": {
+    "method": "build/bed.py: handmade classifier, not a trained detector (none is installed; installing webrtcvad was not permitted in this session). Voiced-frame share = 25 ms frames with a normalised autocorrelation peak >= 0.5 at 80-350 Hz; speech-like runs = voiced runs of 40-600 ms per second.",
+    "result_on_the_11s_as_used": {
+     "voiced": 0.043835616438356165,
+     "voiced_runs_per_s": 0.0,
+     "longest_voiced_run_s": 0.02,
+     "syll": 0.32546537229343564,
+     "rms_db": -30.00354420614987,
+     "quiet_share": 0.0,
+     "level_range_db": 3.209944302690996
+    },
+    "for_comparison": {
+     "previous_bed_going_steady": {
+      "voiced": 0.4044843049327354,
+      "voiced_runs_per_s": 1.9642857142857144,
+      "longest_voiced_run_s": 0.4,
+      "syll": 0.34174486489709466,
+      "level_range_db": 28.3437364652599
+     },
+     "caught_mapping_narration": {
+      "voiced": 0.8278145695364238,
+      "voiced_runs_per_s": 4.438143376687419,
+      "longest_voiced_run_s": 0.6900000000000001,
+      "syll": 0.5902851744410652
+     }
+    },
+    "reading": "4 percent of frames voiced, longest voiced run 0.02 s, no speech-like run in 11 s: no voiced speech detected. The narration track scores 83 percent voiced and 4.4 runs per second. Whispered speech would not be caught by this test.",
+    "calibration_weakness": "the feature does not separate the index labels (most cache clips carry narration or music whatever their label); the bed is chosen on the absolute values, not on the threshold",
+    "evidence": "measured (classifier), not listened to"
+   },
+   "used_as": "sound bed under the whole cell, 11 s from 3 s into the clip, mono, raised to -30 dBFS RMS (about +14.6 dB, so its noise is raised too)."
   }
  ],
  "rejected": [
@@ -45,6 +75,18 @@
   {
    "what": "Surviving Forced Landings (2008) 6022db",
    "why": "reference only in the plan; ring already drawn when the clip begins"
+  },
+  {
+   "what": "Going Steady? (1951) clip e3bb83b5, the r0 sound bed",
+   "why": "speech check: 40 percent of frames voiced, 2.0 speech-like voiced runs per second, level range 28 dB. Speech or sung/played melody cannot be excluded, so it was replaced."
+  },
+  {
+   "what": "Mirror of America (1963) clip 497f7a8c",
+   "why": "least voiced sound in the cache, but only 3.4 s remain after the 3 s offset; too short"
+  },
+  {
+   "what": "Valley Town (1940) clip df82dd90",
+   "why": "one unbroken pitched tone for 10.9 s (voiced share 1.0): a hum or held note; would fight the pencil tone"
   }
  ],
  "handmade": [
@@ -58,11 +100,11 @@
   },
   {
    "what": "rig",
-   "how": "build/rig.py: three bones, four slots, two-bone analytic IK with joint limits, root turn at each plant; skeleton.json"
+   "how": "build/rig.py: three bones, four slots, two-bone analytic IK with joint limits, root turn at each plant and (r1) a rate-limited pivot of the planted heel while drawing; skeleton.json"
   },
   {
    "what": "performance",
-   "how": "build/perform.py: ring oscillator velocity -> target -> critically damped spring -> nib, clamped to the rig's reach; clips dot/draw/lift_replant/hesitate/drag/hold/withdraw"
+   "how": "build/perform.py: ring oscillator velocity -> target -> critically damped spring -> nib, clamped to the rig's reach; clips dot/draw/lift_replant/hesitate/drag/hold/withdraw. r1: the target is kept through a re-plant; at phase 2pi the drive lets go and the point coasts to rest; the two largest re-orientations are elided across the two hard cuts."
   },
   {
    "what": "pencil tone (mapping A, in the film)",
@@ -71,6 +113,14 @@
   {
    "what": "mapping B (not in the film; tone_mapping_B.m4a)",
    "how": "build/score.py render_tone_b: pulse train, rate from heading, pulse width from line width"
+  },
+  {
+   "what": "speech classifier for the bed",
+   "how": "build/bed.py (numpy only): band-limit 60-1000 Hz, frame autocorrelation, voiced runs; scan of 145 cache clips with sound; sources/round/bed_choice.json"
+  },
+  {
+   "what": "gap and closure measurement",
+   "how": "build/make.py closing_measure(): per frame, first-stroke ink and later ink rendered separately, distance transform, enclosed paper regions; closing_measure.json"
   }
  ],
  "derivation": [
@@ -78,19 +128,29 @@
   "frames 1-116 -> build/cut.py: luminance-seeded mask -> cv2.grabCut (4 iterations, GC_INIT_WITH_MASK) -> largest component holding the grip, holes filled -> alpha in the edge band from local foreground/background means (I-B).(F-B)/|F-B|^2 -> RGBA 320x240 (sources/round/cut; every 4th copied to layers/hand). No SAM model is installed; none was used.",
   "landmarks: pencil point and grip read off frame 40, tracked with pyramidal Lucas-Kanade, 5-frame median (layers/hand/landmarks.json)",
   "RGBA frame -> four attachments by geometry about the pencil axis (heel; fingers below the axis; pencil; index/thumb above the axis) -> cv2.warpAffine (uniform scale 4.27 x view scale, rotation, translation; cubic) per slot in slot order -> composited over the ink",
-  "build/perform.py -> ink samples -> state/line.json (cell 'round', i 0-511) -> render_ink (picture) and render_tone (sound), same file",
-  "frames + (bed + tone A) -> ffmpeg libx264 crf 19 yuv420p, AAC 128k -> clip.mp4 (960x960, 24 fps, 264 frames, 11.0 s, 1495795 bytes)"
+  "build/perform.py -> ink samples -> state/line.json (cell 'round', i 0-543) -> render_ink (picture) and render_tone (sound), same file",
+  "bed: clip mp4 -> ffmpeg (-ss 3 -t 11.2, mono, 48 kHz float) -> scaled to -30 dBFS RMS -> added to tone A, clipped at +-0.98",
+  "frames + (bed + tone A) -> ffmpeg libx264 crf 19 yuv420p, AAC 128k -> clip.mp4 (960x960, 24 fps, 264 frames, 11.0 s, 1311099 bytes)"
  ],
  "state_written": [
-  "state/line.json (this cell's 512 samples; other cells' samples kept)",
-  "state/x.json",
-  "state/nibs.json (pencil)",
-  "state/handover_round.json"
+  "state/line.json (this cell's 544 samples; the file held no other cell's samples at build time)",
+  "state/x.json (unchanged values)",
+  "state/nibs.json (pencil: w_min 24, w_max 54)",
+  "state/handover_round.json (first_enclosed_frame 215, kink 12.1 degrees, weight step)"
  ],
  "not_run": [
   "B30 SAM 2: not installed",
   "Spine engine, mesh skinning, atlas: not used",
-  "independent look at the two branches and at the silent closing run: not done by this cell"
+  "independent look at the r1 branches and at the r1 silent closing run: not done by this cell (the r0 look was done by the critic and failed it)",
+  "a trained speech detector: none installed, install not permitted; a handmade classifier was used instead"
  ],
- "checkpoint_sha256": "e2674c9792c19bbd7e63970c69a877fcbfa46aa86e56c6eb38b2850f2fe125e9"
+ "checkpoint_sha256": "e509fa03bfbddee228ccbd06bdab7b3bd3a73b21f360efba9d6c76f4b981ee1a",
+ "version": "r1 (repair after the first critic); r0 kept as clip-r0.mp4",
+ "files": {
+  "clip": "clip.mp4",
+  "first_version": "clip-r0.mp4",
+  "silent_closing": "closing_silent.mp4 (frames 146-263, no sound, no text)",
+  "log": "s216_log.json (r0 records kept, r1 appended); s216_log_r0.json is the r0 log as it was",
+  "measures": "proof_numbers.json, closing_measure.json, r0_closed.json"
+ }
 }

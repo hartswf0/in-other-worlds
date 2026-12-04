@@ -1,0 +1,87 @@
+{
+ "cell": "reach",
+ "revision": 2,
+ "film_frame_offset": 312,
+ "note": "frames below are cell frames (0 = 13.0 s); add 312 for film frames",
+ "seed": {
+  "what": "the pale seed held in the fingertips in Victory Gardens clip frames 16-24: its own pixels in each pose frame, cut together with the hand (no patch)"
+ },
+ "crossed": {
+  "wall_plane_point_world": [
+   222.75,
+   213.85,
+   0.0
+  ],
+  "where": "the lower right rim of the opening, 60 degrees round from its right-hand point",
+  "cell_frame_half_cut": 219,
+  "cell_frame_fully_gone": 221,
+  "film_time_s": 22.125,
+  "screen_xy_at_crossing": [
+   528.8,
+   503.5
+  ]
+ },
+ "last_modelled_position": {
+  "world_xyd": [
+   177.67,
+   174.68,
+   -20.6
+  ],
+  "at_cell_frames": [
+   236,
+   247
+  ],
+  "status": "model state only, never drawn; the hand let go while out of sight (source frames 25-29)"
+ },
+ "candidate_fates": [
+  {
+   "id": "stays",
+   "text": "stays where it was left",
+   "candidate_state_at_cell_end": {
+    "world_xyd": [
+     177.67,
+     174.68,
+     -20.6
+    ]
+   },
+   "assumes": "something there holds it",
+   "evidence": "none"
+  },
+  {
+   "id": "falls",
+   "text": "falls",
+   "candidate_state_at_cell_end": {
+    "direction": [
+     0,
+     1
+    ],
+    "leaves_the_opening_below_world_y": 224.7,
+    "free_fall_world_px_if_1px_is_1cm": 8516.0
+   },
+   "assumes": "down behind the wall is the same down as in the room",
+   "evidence": "none"
+  },
+  {
+   "id": "rises",
+   "text": "rises",
+   "candidate_state_at_cell_end": {
+    "direction": [
+     0,
+     -1
+    ],
+    "leaves_the_opening_above_world_y": 62.7
+   },
+   "assumes": "what is up and what is down can change there",
+   "evidence": "none"
+  }
+ ],
+ "chosen": null,
+ "drawn": [],
+ "end_state": {
+  "shutter": 1.5,
+  "opening": "empty",
+  "dot": null,
+  "hand": "withdrawn, fingers loose and empty, out of the last shot"
+ },
+ "stage_note": "stage.wall does not draw a parked shutter (only shutter < 1.0); frames here are rendered with the opening clear"
+}

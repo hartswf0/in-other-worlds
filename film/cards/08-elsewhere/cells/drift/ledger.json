@@ -1,0 +1,242 @@
+{
+ "cell": "drift",
+ "film_s": [
+  27.0,
+  40.0
+ ],
+ "scions": [
+  "B6 Whitney Harmonic Motion",
+  "S119 Combinatorial Library Navigator",
+  "S252 Unresolved Interactive Fiction Site"
+ ],
+ "backbone": "B29 GrabCut run; B30 SAM 2 NOT run (no model installed); B31 feathered matte only; B54/S183/S215 are this file",
+ "foraged": [
+  {
+   "id": "3f308fbb-c04f-53e9-974c-c55ad23a1adc",
+   "title": "A Place to Live",
+   "year": 1948,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/place-to-live-a-7f791137?clip=3f308fbb-c04f-53e9-974c-c55ad23a1adc",
+   "start": 258.325,
+   "end": 265.265,
+   "clip_span_used_s": [
+    1.67,
+    3.64
+   ],
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/3f308fbb-c04f-53e9-974c-c55ad23a1adc.mp4",
+   "what_it_shows": "a boy's face, full frame: lids lowered, then the eyes lift",
+   "used_as": "shot A_eyes: a rectangular print on bare paper, picture only (the clip's audio is music and is not used)",
+   "derivation": [
+    "ffmpeg decode of every frame to PNG (320 x 240, 29.97 fps)",
+    "film frame i shows source frame round(50 + i * 29.97 / 24): 48 distinct source frames, none repeated, none blended",
+    "Lanczos scale 2.7 to 864 x 648, pasted centred on paper (250, 242, 231); not cut out, not tinted, not filtered"
+   ]
+  },
+  {
+   "id": "6389c954-c738-5c4a-b0a6-32f01aec4232",
+   "title": "Duck and Cover",
+   "year": 1951,
+   "author": "via movingimagearchive.com",
+   "license": "Public domain (US Federal Civil Defense Administration film), as listed by movingimagearchive.com; not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/duck-and-cover?clip=6389c954-c738-5c4a-b0a6-32f01aec4232",
+   "start": 270.583,
+   "end": 297.292,
+   "clip_span_used_s": [
+    [
+     4.71,
+     5.75
+    ],
+    [
+     8.33,
+     9.83
+    ]
+   ],
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/6389c954-c738-5c4a-b0a6-32f01aec4232.mp4",
+   "what_it_shows": "a girl in a headscarf looks up and her gaze travels away to the left (source frames 113 to 137); a man beside her looks up, then throws his arm up and points up and to the right (200 to 235)",
+   "used_as": "shots G_girl and M_man: cut-outs on bare paper, as filmed, one source frame per film frame (the clip is 24 fps); the clip has no usable audio and none is used",
+   "derivation": [
+    "ffmpeg decode to PNG (1440 x 1080)",
+    "girl: crop x 40, y 0, 1080 square; cv2.grabCut at half size seeded from a hand-set polygon on frame 113, then from the previous frame's matte, with hand-set sure-background boxes; matte upsized, feathered 2 px",
+    "man with the girl beside him: crop x 400, y 190, 560 square; a hand-set skyline of 28 points at seven key frames (190 to 235), interpolated per frame; cv2.grabCut decides a band about it; feathered 1.2 px",
+    "no SAM model is installed (B30 not run); B31 is a feathered GrabCut matte, not a matting solve",
+    "RGB of every opaque pixel is the source pixel; Lanczos scale to 960 (girl 0.89, man 1.71), alpha-composited on paper; no tint, grain or filter"
+   ]
+  },
+  {
+   "id": "233bd201-4769-5637-9c20-462a82689d3c",
+   "title": "Under Western Stars",
+   "year": null,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/under-western-stars?clip=233bd201-4769-5637-9c20-462a82689d3c",
+   "start": 1972.38,
+   "end": 2025.38,
+   "clip_span_used_s": [
+    40.0,
+    53.0
+   ],
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/233bd201-4769-5637-9c20-462a82689d3c.mp4",
+   "what_it_shows": "sound only: the director's reserve room ambience",
+   "used_as": "room sound under the whole cell; a different window from the one cell reach used (1.5 to 15.5 s)",
+   "derivation": [
+    "ffmpeg decode to mono 48 kHz",
+    "the 13 s window from 16.5 s on with the least energy above 500 Hz",
+    "cut above 350 Hz (FFT, raised cosine 300 to 400 Hz), set to -30 dBFS rms"
+   ]
+  }
+ ],
+ "handmade": [
+  {
+   "what": "paper, green wall, round opening",
+   "how": "stage.wall (frozen stage.py), shutter 1.0, at two stations with D = 1000"
+  },
+  {
+   "what": "the ochre dot",
+   "how": "stage.wall draws one flat disc on the plane d = -120 at the state given by build/path.py (two oscillators 0.4 and 0.6 Hz, phases 0 and pi, envelope exp(-(t/6)^3), on a hand-set cubic carrier); pixels of Lanczos ringing just outside the disc are reset to paper in build/render.py"
+  },
+  {
+   "what": "two sine tones, 220 and 330 Hz",
+   "how": "build/sound.py: the same two oscillators run 550 times faster, with loudness driven by the oscillators at picture rate"
+  },
+  {
+   "what": "address book of the opening and three traversals",
+   "how": "build/babel.py (not on screen)"
+  },
+  {
+   "what": "identity record and generic text world",
+   "how": "build/verify.py and build/world.py (not on screen)"
+  }
+ ],
+ "shots": [
+  {
+   "id": "A_eyes",
+   "cell_frames": [
+    0,
+    47
+   ],
+   "film_s": [
+    27.0,
+    29.0
+   ],
+   "kind": "print",
+   "camera": null,
+   "source_frames": [
+    50,
+    109
+   ]
+  },
+  {
+   "id": "O1_opening",
+   "cell_frames": [
+    48,
+    149
+   ],
+   "film_s": [
+    29.0,
+    33.25
+   ],
+   "kind": "stage",
+   "camera": {
+    "cx": 181.0,
+    "cy": 162.0,
+    "D": 1000.0
+   },
+   "source_frames": null
+  },
+  {
+   "id": "G_girl",
+   "cell_frames": [
+    150,
+    174
+   ],
+   "film_s": [
+    33.25,
+    34.292
+   ],
+   "kind": "cutout",
+   "camera": null,
+   "source_frames": [
+    113,
+    137
+   ]
+  },
+  {
+   "id": "O2_opening",
+   "cell_frames": [
+    175,
+    275
+   ],
+   "film_s": [
+    34.292,
+    38.5
+   ],
+   "kind": "stage",
+   "camera": {
+    "cx": 196.0,
+    "cy": 128.0,
+    "D": 1000.0
+   },
+   "source_frames": null
+  },
+  {
+   "id": "M_man",
+   "cell_frames": [
+    276,
+    311
+   ],
+   "film_s": [
+    38.5,
+    40.0
+   ],
+   "kind": "cutout",
+   "camera": null,
+   "source_frames": [
+    200,
+    235
+   ]
+  }
+ ],
+ "chain_of_reference": [
+  {
+   "on_screen": "boy's eyes (A_eyes)",
+   "from_": "foraged 3f308fbb",
+   "via": "render.frame branch A_eyes"
+  },
+  {
+   "on_screen": "girl (G_girl)",
+   "from_": "foraged 6389c954 frames 113-137",
+   "via": "cut.py girl -> layers/girl_mattes.npz -> render.frame"
+  },
+  {
+   "on_screen": "man and girl (M_man)",
+   "from_": "foraged 6389c954 frames 200-235",
+   "via": "cut.py man -> layers/man_mattes.npz -> render.frame"
+  },
+  {
+   "on_screen": "wall, opening, dot (O1, O2)",
+   "from_": "handmade",
+   "via": "path.state -> stage.wall"
+  },
+  {
+   "heard": "room",
+   "from_": "foraged 233bd201",
+   "via": "sound.py"
+  },
+  {
+   "heard": "tones",
+   "from_": "handmade",
+   "via": "path.py constants -> sound.py"
+  }
+ ],
+ "build_order": [
+  "build/cut.py",
+  "build/render.py",
+  "build/sound.py",
+  "build/babel.py",
+  "build/world.py",
+  "build/verify.py",
+  "build/ledger.py"
+ ],
+ "not_generated": "no generated imagery, no text-to-speech, no tint, grain, blur (other than the matte feather) or look filter"
+}

@@ -3,40 +3,62 @@
  "film_frame": 959,
  "nib": {
   "id": "skate",
-  "x": 1329.4,
-  "y": 1042.8,
-  "heading_rad": -2.3175,
+  "x": 1237.9,
+  "y": 751.6,
+  "heading_rad": -2.6308,
   "contact": false,
-  "note": "blade lifted at film frame 891; last ink sample here, inside the first ring, 161 sheet px past the ring line"
+  "note": "second blade lifted off the ring line at film frame 919 after gliding along the pencil ring first stroke; no ink of this cell lies inside the ring"
  },
  "lamp": 1.0,
  "ink": {
   "file": "cells/cross/line_cross.json",
-  "samples": 291,
-  "note": "state/line.json schema; frames are film frames; samples with on_old_track true are the captured lap (no new ink wider than what lies there); to be appended by the editor"
+  "samples": 319,
+  "note": "state/line.json schema; frames are film frames; on_old_track true = captured lap or ring glide (drawn no wider than what lies there)"
  },
+ "apex": [
+  1480.0,
+  1107.0
+ ],
  "X": [
   1437.0,
   1140.0
  ],
  "crossing": {
-  "film_frame": 884,
+  "film_frame": 888,
   "at": [
-   1437.7,
-   1161.3
+   1495.9,
+   1095.8
   ],
-  "with_": "pencil ring",
-  "angle_deg": 79.05
+  "with_": "own outgoing track",
+  "angle_deg": 84.6
  },
  "capture": {
-  "film_frame": 742,
+  "film_frame": 733,
   "at": [
-   1669.2,
-   918.5
+   1531.7,
+   1062.7
   ],
-  "angle_deg": 7.5
+  "angle_deg": 9.46
+ },
+ "ring_capture": {
+  "film_frame": 895,
+  "at": [
+   1408.1,
+   991.1
+  ],
+  "angle_deg": 14.25
  },
  "tone_hz": 440.0,
- "nib_params": "cells/cross/nib_skate.json (to be merged into state/nibs.json by the editor)",
- "not_written_to_state": "this maker was told to work only inside cells/cross; the editor copies this file to state/handover_cross.json"
+ "nib_params": "cells/cross/nib_skate.json",
+ "built_against": {
+  "line_json_samples": 544,
+  "ring_ink_bbox": [
+   457,
+   594,
+   1468,
+   1631
+  ],
+  "handover_stuck": "needle end (1787.3,685.6), 54.86 deg"
+ },
+ "not_written_to_state": "this maker works only inside cells/cross; the editor copies this file to state/handover_cross.json"
 }

@@ -19,8 +19,8 @@
    "what_it_shows": "a record turning on a player, close, with highlights and faint surface marks",
    "used_as": [
     "full-frame shot S0, clip frames 515-573 (source 455.25-457.19 s), cropped square, 47 film frames",
-    "the clock: revolution period measured on clip frames 515-604",
-    "sound: one measured revolution of its own track (clip 17.18-19.15 s) repeated as the groove; clip 2.0-4.1 s as the sound after the escape"
+    "the clock: revolution period measured on clip frames 515-604 (unconfirmed; see register.json period_status)",
+    "sound: its own track under S0 and one measured revolution of it (clip 17.18-19.15 s) repeated as the groove sound, both kept only below 350 Hz (FFT roll-off) because the track could not be auditioned for words. r0's use of clip 2.0-4.1 s after the escape is removed (speech-like statistics)."
    ]
   },
   {
@@ -35,8 +35,8 @@
    "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/b3ef2f32-ea89-5744-8940-c804848c95e0.mp4",
    "what_it_shows": "record manufacture: lacquer poured on a disc; a hand bringing a hammer down several times on a punch at the centre of a disc; a press lid",
    "used_as": [
-    "hammer hand cut-out, clip frames 264-295 (source 111.8-112.8 s), 31 distinct mattes in layers/hammer",
-    "sound bed: clip 2.0-16.0 s, continuous under the whole cell (content not auditioned: unknown whether it carries narration)"
+    "hammer hand cut-out, clip frames 264-304 (source 111.8-113.1 s), 40 distinct mattes used from layers/hammer; on screen every matte is mirrored left-right and tipped 15 degrees so the hand comes in from outside the ring. Soft blow = real stroke 279-283 shown on twos; hard blow = the next real stroke 290-298 shown forward on ones.",
+    "sound: NOT USED in this version. r0 used clip 2.0-16.0 s as the bed; analysis (audio_check.json) cannot separate it from narration or music and nobody here can listen, so it was dropped."
    ]
   },
   {
@@ -53,6 +53,22 @@
    "used_as": [
     "pickup arm (the needle) cut-out, 40 mattes in layers/arm; added by amendment because neither planned clip shows a needle or cutter head"
    ]
+  },
+  {
+   "id": "e3bb83b5-32cd-56ae-a49f-b377cc6853f2",
+   "title": "Going Steady?",
+   "year": 1951,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/going-steady?clip=e3bb83b5-32cd-56ae-a49f-b377cc6853f2",
+   "start": 591.057,
+   "end": 611.344,
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/e3bb83b5-32cd-56ae-a49f-b377cc6853f2.mp4",
+   "what_it_shows": "picture not used. Sound: clip 4.6-6.6 s is a pause in the track, optical surface noise at about -48 dBFS with no voiced sound (pitch strength median 0.20, max 0.45; measured, not auditioned)",
+   "used_as": [
+    "sound bed for the whole cell: clip 5.0-6.5 s played forward and backward alternately, raised to about -29 dBFS",
+    "after the escape: clip 4.6 s onward, upper band only (above 900 Hz), level following the nib speed"
+   ]
   }
  ],
  "rejected": [
@@ -67,12 +83,12 @@
    "how": "flat (250,242,231) plus blurred Gaussian noise of about +-3 levels, in sheet coordinates so it turns with the sheet"
   },
   {
-   "what": "the ring (stand-in for cell 1's ring)",
-   "how": "provisional ring from ref/geometry.json (state/x.json absent at build time); drawn as stamped nib segments with a width profile and a kink at X. To be replaced by cell 1's ink when state/line.json exists."
+   "what": "the ring",
+   "how": "NOT handmade here any more: it is cell 1's ink, stamped sample by sample from state/line.json (512 samples, widths as laid). The r0 stand-in ring is gone."
   },
   {
    "what": "ink laid in this cell",
-   "how": "stamped segment per frame under the nib; on the ring the added width is the instrument's ink output; after the escape width = clip(96-1.25*speed,22,92). Samples in line_stuck.json."
+   "how": "stamped segment per frame under the nib along cell 1's line; added width per lap is the instrument's ink output (8.95, 6.55, 3.57, 0.28, 0.0 sheet px); after the escape width = clip(96-1.25*speed,22,92). Samples in line_stuck.json."
   },
   {
    "what": "turntable / camera",
@@ -93,6 +109,10 @@
   {
    "what": "tick and two knocks",
    "how": "synthesized damped clicks/thuds (sine plus noise burst with exponential decay); knock level from blow. Not foraged: the 1942 strike sound was not isolated."
+  },
+  {
+   "what": "groove path the needle rides",
+   "how": "radius against angle about the centre of the ink's bounding box, read from cell 1's samples; where the pencil line overshot X and was dragged back, the needle is pulled from the incoming line into the first pass over 6 degrees (the kink, the tick)."
   }
  ],
  "derivation": [
@@ -106,6 +126,17 @@
   "B30 SAM 2 not installed",
   "no phonemes or visemes (no dialogue)",
   "the foraged audio was never auditioned; its content is unknown",
-  "hard blow is the real raise (frames 286-289) run backwards: a reordering of real frames"
+  "hard blow is the real raise (frames 286-289) run backwards: a reordering of real frames",
+  "r1: no audition of any track (no listening possible, no speech recogniser installed)",
+  "r1: silent textless reading by a fresh viewer not run by the maker (no means to field one from this cell); frames for it are sheet.jpg and the clip with sound removed",
+  "r1: this cell does not append to state/line.json; its ink is in line_stuck.json"
+ ],
+ "derivations_r1": [
+  "state/line.json -> D (ink coverage, sheet px) -> per-frame affine (turntable phase from the measured period) -> frame",
+  "b3ef2f32 frames -> temporal-median difference seed -> cv2.grabCut -> feathered alpha (layers/hammer) -> mirror, 15 degree tilt, scale 2.3-3.8 -> hard-edged composite",
+  "71e98a2b loop frames -> polygon seed -> cv2.grabCut -> alpha (layers/arm) -> scale 3.75-6, tip pinned to the nib, rotation and hop from the needle's lateral motion",
+  "11bb2e14 audio -> one revolution -> low-pass 350 Hz -> repeated per lap, gain = instrument tone output",
+  "e3bb83b5 audio 5.0-6.5 s -> palindrome -> bed; 4.6 s on -> high band -> gain from nib speed",
+  "handmade: 220 Hz tone with partials (level from line width and instrument), tick and two knocks (damped sine plus noise bursts)"
  ]
 }

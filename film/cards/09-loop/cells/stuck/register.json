@@ -60,19 +60,19 @@
    "kind": "whole ring turning under needle, wide",
    "screen_frames_cell": [
     47,
-    187
+    140
    ],
    "screen_frames_film": [
     311,
-    451
+    404
    ],
    "screen_time_s": [
     1.958,
-    7.833
+    5.875
    ],
    "represented_phase_rev": [
     1,
-    3.99
+    2.993
    ],
    "cut_in_boundary_exact_frame": 47.12,
    "cut_in_error_frames": -0.12,
@@ -83,22 +83,48 @@
   },
   {
    "shot": "S2",
-   "kind": "needle medium, hand enters and holds",
+   "kind": "needle medium, hand enters from outside the ring and raises",
+   "screen_frames_cell": [
+    141,
+    187
+   ],
+   "screen_frames_film": [
+    405,
+    451
+   ],
+   "screen_time_s": [
+    5.875,
+    7.833
+   ],
+   "represented_phase_rev": [
+    3,
+    3.99
+   ],
+   "cut_in_boundary_exact_frame": 141.35,
+   "cut_in_error_frames": -0.35,
+   "source": {
+    "clip": null,
+    "note": "handmade sheet; represented time = turntable phase; needle arm from 71e98a2b loop frames (f mod 40); hammer from b3ef2f32 source frames per build pose table"
+   }
+  },
+  {
+   "shot": "S3",
+   "kind": "needle close, one locked framing: soft blow, a further lap, hard blow, needle runs out",
    "screen_frames_cell": [
     188,
-    235
+    305
    ],
    "screen_frames_film": [
     452,
-    499
+    569
    ],
    "screen_time_s": [
     7.833,
-    9.833
+    12.75
    ],
    "represented_phase_rev": [
     4,
-    5.009
+    6.495
    ],
    "cut_in_boundary_exact_frame": 188.47,
    "cut_in_error_frames": -0.47,
@@ -108,32 +134,33 @@
    }
   },
   {
-   "shot": "S3",
-   "kind": "needle close, two blows, escape",
+   "shot": "S4",
+   "kind": "whole sheet, still: the needle draws away from the ring (cut 20 frames after the hard blow, not on a revolution boundary)",
    "screen_frames_cell": [
-    236,
+    306,
     335
    ],
    "screen_frames_film": [
-    500,
+    570,
     599
    ],
    "screen_time_s": [
-    9.833,
+    12.75,
     14.0
    ],
    "represented_phase_rev": [
-    5,
+    6.494531137632943,
     7.131
    ],
-   "cut_in_boundary_exact_frame": 235.58,
-   "cut_in_error_frames": 0.42,
+   "cut_in_boundary_exact_frame": 306.0,
+   "cut_in_error_frames": 0.0,
    "source": {
     "clip": null,
     "note": "handmade sheet; represented time = turntable phase; needle arm from 71e98a2b loop frames (f mod 40); hammer from b3ef2f32 source frames per build pose table"
    }
   }
  ],
+ "period_status": "UNCONFIRMED. Every boundary in this register is k times one measured period (47.12 film frames) whose autocorrelation peak is weak (0.20) on a 1.5-revolution window. Second shot (clip frames 446-511) peaks at 29.62 source frames; read as a half turn that is 59.24, 0.7 percent from 58.84; read as a full turn it would be 121 rpm, which no record speed matches. Neither 33 1/3 (53.9 source frames) nor 45 (40.0) nor 78 (23.1) is where the peak is. If the true period is a multiple or fraction of this one, the cuts are on multiples or fractions of a turn, not on turns.",
  "gaps": [
   {
    "what": "cell end",

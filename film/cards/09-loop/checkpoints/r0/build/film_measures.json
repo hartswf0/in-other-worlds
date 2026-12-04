@@ -1,0 +1,569 @@
+{
+ "B5_final_frame": {
+  "evidence": "measured on the last frame decoded from film.mp4 (ink = sum RGB < 300)",
+  "ink_components": 1,
+  "enclosed_paper_regions": 2,
+  "holes": [
+   {
+    "area_px": 66417,
+    "paper_fraction_eroded3": 1.0,
+    "bbox": [
+     160,
+     223,
+     295,
+     301
+    ]
+   },
+   {
+    "area_px": 54862,
+    "paper_fraction_eroded3": 1.0,
+    "bbox": [
+     501,
+     224,
+     297,
+     333
+    ]
+   }
+  ],
+  "loop_area_ratio": 0.826,
+  "bbox_px": [
+   151,
+   205,
+   664,
+   356
+  ],
+  "aspect": 1.865,
+  "card_aspect": 2.03,
+  "aspect_error_pct": -8.1,
+  "aspect_without_hanging_span": 1.919,
+  "stroke_width_px": {
+   "p2": 4.4,
+   "p50": 14.4,
+   "p98": 28.4,
+   "max_over_min_p98_p2": 6.46
+  },
+  "skeleton_junction_clusters": 38,
+  "junction_centres": [
+   [
+    751,
+    232
+   ],
+   [
+    262,
+    229
+   ],
+   [
+    670,
+    222
+   ],
+   [
+    304,
+    223
+   ],
+   [
+    651,
+    230
+   ],
+   [
+    563,
+    250
+   ],
+   [
+    634,
+    238
+   ],
+   [
+    612,
+    244
+   ],
+   [
+    383,
+    248
+   ],
+   [
+    411,
+    271
+   ],
+   [
+    788,
+    273
+   ],
+   [
+    187,
+    301
+   ],
+   [
+    518,
+    313
+   ],
+   [
+    799,
+    301
+   ],
+   [
+    443,
+    313
+   ],
+   [
+    462,
+    348
+   ],
+   [
+    804,
+    337
+   ],
+   [
+    158,
+    358
+   ],
+   [
+    490,
+    364
+   ],
+   [
+    525,
+    400
+   ],
+   [
+    462,
+    382
+   ],
+   [
+    796,
+    419
+   ],
+   [
+    159,
+    417
+   ],
+   [
+    588,
+    440
+   ],
+   [
+    438,
+    453
+   ],
+   [
+    773,
+    454
+   ],
+   [
+    186,
+    472
+   ],
+   [
+    640,
+    464
+   ],
+   [
+    662,
+    472
+   ],
+   [
+    676,
+    476
+   ],
+   [
+    737,
+    501
+   ],
+   [
+    214,
+    500
+   ],
+   [
+    378,
+    511
+   ],
+   [
+    700,
+    524
+   ],
+   [
+    240,
+    513
+   ],
+   [
+    354,
+    524
+   ],
+   [
+    282,
+    526
+   ],
+   [
+    719,
+    556
+   ]
+  ],
+  "skeleton_free_ends": 0,
+  "paper_rgb_median": [
+   249,
+   241,
+   230
+  ],
+  "ink_rgb_median": [
+   30,
+   29,
+   22
+  ],
+  "paper_err": 1,
+  "ink_err": 2
+ },
+ "A1_weights": {
+  "row": 382,
+  "ink_runs_x_len": [
+   [
+    151,
+    10
+   ],
+   [
+    453,
+    19
+   ],
+   [
+    485,
+    26
+   ],
+   [
+    797,
+    17
+   ]
+  ],
+  "note": "far-left and far-right runs on the row through the loop centres; the two passes at the junction are judged from frames (sources/edit/coda.jpg): the lower-left to upper-right pass is the heavier, but the other is not a hairline"
+ },
+ "A2_register": {
+  "shots": 22,
+  "hard_cuts": 21,
+  "longest_shot_s": 5.88,
+  "longest_shot": "ring turning under the pickup, three laps",
+  "dissolves": 0,
+  "cuts_weak_in_picture": []
+ },
+ "B4_frames": {
+  "test": "mean absolute difference between consecutive source frames below 0.05 of 255 counts as a repeated frame",
+  "repeated_frames_before_final_hold": 60,
+  "still_runs_longer_than_3": [
+   [
+    241,
+    23
+   ],
+   [
+    925,
+    35
+   ],
+   [
+    1368,
+    72
+   ]
+  ],
+  "distinct_frames": 1309,
+  "frames_equal_to_a_frame_2_to_23_earlier": 6
+ },
+ "sound": {
+  "evidence": "measured on the track decoded from film.mp4; nothing was listened to",
+  "duration_s": 60.011,
+  "quietest_half_second_dbfs": -35.2,
+  "quietest_at_s": 22.4,
+  "per_cell_min_dbfs": {
+   "round": -30.5,
+   "stuck": -35.2,
+   "cross": -33.5,
+   "mend": -30.8,
+   "coda": -34.0
+  },
+  "encode_lag_samples": {
+   "hard blow (film frame 550)": 0,
+   "crossing (888)": 0,
+   "break (1059)": 0
+  },
+  "note": "the cell stems are laid sample-exact on the picture cuts (lengths asserted in film.py), so the cells own picture-to-sound offsets carry over; the encode lag above is added to them",
+  "encode_lag_frames": {
+   "hard blow (film frame 550)": 0.0,
+   "crossing (888)": 0.0,
+   "break (1059)": 0.0
+  }
+ },
+ "S015_lamp": {
+  "evidence": "measured: 90th percentile of frame brightness over paper white, every frame (frames 264-310 are the full-frame record shot and are not lamp readings)",
+  "corr_with_state_lamp_in_cell_2": 1.0,
+  "max_abs_difference_cell_2": 0.005,
+  "min_by_cell": {
+   "round": 1.0,
+   "stuck": 0.6,
+   "cross": 0.616,
+   "mend": 1.0,
+   "coda": 1.0
+  },
+  "coda_min": 1.0,
+  "at_cuts": {
+   "264": [
+    1.0,
+    0.556
+   ],
+   "600": [
+    0.9917,
+    0.9917
+   ],
+   "960": [
+    1.0,
+    1.0
+   ],
+   "1272": [
+    1.0,
+    1.0
+   ]
+  },
+  "note": "the editor did not re-run the mapping: cell 3 computed its own lamp fall on the captured lap (see cells/cross/proof.md), cell 4 held 1.0 without importing the function (amendments.md), the coda is 1.0 by construction"
+ },
+ "capture_rule": {
+  "theta_c_deg": 17.75,
+  "events": [
+   {
+    "event": "pencil closing drag meets its first stroke (film 205-225)",
+    "angle_deg": 12.08,
+    "rule": "capture",
+    "on_screen": "capture",
+    "shown": "joins the old stroke and closes the ring",
+    "agrees": true
+   },
+   {
+    "event": "soft blow (film ~500)",
+    "angle_deg": 10.87,
+    "rule": "capture",
+    "on_screen": "capture",
+    "shown": "needle falls back, one more lap",
+    "agrees": true
+   },
+   {
+    "event": "hard blow (film 550)",
+    "angle_deg": 45.97,
+    "rule": "cross",
+    "on_screen": "cross",
+    "shown": "needle leaves across the groove wall",
+    "agrees": true
+   },
+   {
+    "event": "skate, first return (film 733)",
+    "angle_deg": 9.46,
+    "rule": "capture",
+    "on_screen": "capture",
+    "shown": "carried round the second loop again",
+    "agrees": true
+   },
+   {
+    "event": "second boot over the outgoing track (film 888)",
+    "angle_deg": 84.6,
+    "rule": "cross",
+    "on_screen": "cross",
+    "shown": "goes straight across",
+    "agrees": true
+   },
+   {
+    "event": "second boot meets the pencil ring (film 895)",
+    "angle_deg": 14.25,
+    "rule": "capture",
+    "on_screen": "capture",
+    "shown": "glides along the ring line, then lifts",
+    "agrees": true
+   }
+  ],
+  "contradictions": 0,
+  "note": "angles are the cells own measured or computed values; the pencil event was not decided by this rule when it was made (cell 1 predates theta_c) and is listed as a consistency check only. theta_c was derived on the earlier ring; the present ring would give 21.6 (amendments.md): every event falls the same way under either value."
+ },
+ "handovers": [
+  {
+   "cut": 264,
+   "nib_out": [
+    1436.89,
+    1140.65
+   ],
+   "lamp": [
+    1.0,
+    1.0041
+   ],
+   "note": "pencil lifted; cell 2 opens on the full-frame record, then the ring under the needle. STALE: cell 2 was rendered from the ring as it stood at 21:41; cell 1 rewrote the ring at 21:59 (larger, fewer and lighter knots). The ring seen in 311-599 is therefore not the ring seen in 0-263 and 600-1439. A rerun of cells/stuck/build/render.py against the present state/line.json stops with an IndexError at line 53 (the new line stops short of X and no longer overshoots); not repaired by the editor."
+  },
+  {
+   "cut": 600,
+   "nib_out": [
+    1787.3,
+    685.6
+   ],
+   "nib_in": [
+    1800.85,
+    683.46
+   ],
+   "gap_px": 13.7,
+   "heading_out_deg": 54.86,
+   "lamp": [
+    0.9917,
+    0.9917
+   ],
+   "note": "the needle run-out root is 46 sheet px from the present ring line (cell 3 amendments); inked over by the crossing pass"
+  },
+  {
+   "cut": 960,
+   "nib_out": [
+    1237.9,
+    751.6
+   ],
+   "lamp": [
+    1.0,
+    1.0
+   ],
+   "mask_continuity": {
+    "upstream": {
+     "state/line.json": "13d0fd6cc562837e",
+     "cells/stuck/line_stuck.json": "ee54433ac8f07fda",
+     "cells/cross/line_cross.json": "faca09a126486af3",
+     "cells/cross/handover_cross.json": "94ef6de639df6958",
+     "cells/cross/clip.mp4": "3fbc3bcd7d30010d"
+    },
+    "chain_fitted_to_cross_mask": true,
+    "frame0_vs_all_upstream_samples": {
+     "differing_px": 782,
+     "ink_px": 284324,
+     "iou": 0.99726
+    },
+    "frame0_vs_cross_final_mask": {
+     "differing_px": 782,
+     "ink_px": 284324,
+     "iou": 0.99726,
+     "cross_mask_sha": "dd6343ad2b01fe7a",
+     "cross_mask_mtime": 1796421913.587451,
+     "cross_clip_mtime": 1796421929.503452
+    }
+   },
+   "note": "skate lifted at 919; cell 4 opens on the line alone"
+  },
+  {
+   "cut": 1272,
+   "body_out": [
+    2718.6,
+    1185.6
+   ],
+   "body_in": "same point: the coda spider starts from state/handover_mend.json body and heading",
+   "lamp": [
+    1.0,
+    1.0
+   ],
+   "note": "cut from whole sheet to close; matte sequence restarts at source frame 398"
+  }
+ ],
+ "line_index": {
+  "samples": 1179,
+  "by_file": {
+   "state/line.json": 544,
+   "cells/stuck/line_stuck.json": 288,
+   "cells/cross/line_cross.json": 257,
+   "cells/mend/line_mend.json": 90
+  },
+  "samples_without_nib_or_frame": 0,
+  "restamped_vs_final_mask_iou": 0.6558,
+  "final_mask_px_not_under_any_sample": 0.0,
+  "note": "state/line.json itself still holds only cell 1 (cells 2-4 kept their ink in their own files and cell 4 proof stops if state/line.json changes); build/line_film.json is the merged index. The picture of the line in every shot is stamped by the cells from these files; the coda uses cell 4 final mask."
+ },
+ "B3_coda": {
+  "last_frame_with_any_photographic_pixel": 1319,
+  "frames_of_line_and_paper_only_at_end": 120,
+  "spider_width_px": [
+   222,
+   434
+  ],
+  "photographic_px_in_whole_sheet_coda_frames": 0,
+  "distinct_spider_mattes_used": 27
+ },
+ "S198": {
+  "weakest_claim": "the second blow frees the needle because it is harder, not because it is the second (or the fourth-lap) blow",
+  "rivals": {
+   "H_force": "outcome is decided by the blow speed against the capture threshold",
+   "H_order": "the needle is freed on the second attempt whatever its force (a scripted release)"
+  },
+  "predictions": {
+   "H_force": "soft,soft -> never leaves; hard,soft -> leaves on the first; soft x4 -> never",
+   "H_order": "soft,soft -> leaves on the second; hard,soft -> leaves on the second"
+  },
+  "control": "soft,soft from the same initial state (identical first blow)",
+  "result": {
+   "soft, hard (the film)": [
+    [
+     "capture",
+     18.1
+    ],
+    [
+     "cross",
+     30.0
+    ]
+   ],
+   "hard, soft (order reversed)": [
+    [
+     "cross",
+     30.0
+    ]
+   ],
+   "soft, soft (second blow no harder)": [
+    [
+     "capture",
+     18.1
+    ],
+    [
+     "capture",
+     18.8
+    ]
+   ],
+   "hard alone": [
+    [
+     "cross",
+     30.0
+    ]
+   ],
+   "soft x4 (persistence)": [
+    [
+     "capture",
+     18.1
+    ],
+    [
+     "capture",
+     18.8
+    ],
+    [
+     "capture",
+     18.8
+    ],
+    [
+     "capture",
+     18.8
+    ]
+   ]
+  },
+  "verdict": "H_force",
+  "soft_peak_matches_cell": [
+   18.1,
+   17.7
+  ],
+  "limits": "run in the model only (re-implemented from the frozen parameters, 50 substeps per frame); the reversed and repeated orders are not rendered as picture, so on screen force and order remain confounded except through the visible wind-up and speed of the hammer (3.89 against 20.96 source px per frame, measured by cell 2). One gain in the model was hand-set by cell 2 so that the soft blow sits at 0.6 of critical."
+ },
+ "A4_delivery": {
+  "programs": [],
+  "streams": [
+   {
+    "codec_name": "h264",
+    "width": 960,
+    "height": 960,
+    "r_frame_rate": "24/1",
+    "nb_frames": "1440"
+   },
+   {
+    "codec_name": "aac",
+    "r_frame_rate": "0/0",
+    "nb_frames": "2814"
+   }
+  ],
+  "format": {
+   "duration": "60.000000",
+   "size": "7314744"
+  }
+ }
+}

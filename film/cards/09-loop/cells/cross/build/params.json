@@ -1,0 +1,32 @@
+{
+ "_note": "One parameter file for cell cross, read by build/sim.py (and through it by render.py and measure.py). Nothing is overridden anywhere else.",
+ "apex": [
+  1480.0,
+  1107.0
+ ],
+ "right_lobe": {
+  "A": 1040.0,
+  "B": 420.0,
+  "tilt_deg": -5.0,
+  "_fit": "grid fit: right reach 127/123 of the ring's reach as laid in state/line.json (ink 1012 x 1038 sheet px), height inside the ring's, outgoing arm as near the needle's run-out end as that allows (111 px off)"
+ },
+ "left_lobe": {
+  "A": 600.0,
+  "B": 380.0,
+  "tilt_deg": 7.0,
+  "_fit": "grid least squares to the ring's first stroke, 60-420 sheet px of arc from X (state/line.json), rms 9.6 sheet px"
+ },
+ "RATIO": 2.0,
+ "PHI": 0.0,
+ "OMEGA0": 0.022,
+ "WN": 0.3,
+ "ZETA": 0.7,
+ "FOOT_ANGLE_DEG": 29.2,
+ "PUSH_PERIOD": 22,
+ "PUSH0": 4,
+ "GLIDE_FRAMES": 24,
+ "w_min": 30.0,
+ "w_max": 112.0,
+ "v0": 20.0,
+ "_tuning": "OMEGA0 and WN were chosen from a 5 x 3 scan (proof.md) among the combinations in which the unchanged foot is captured at its first return; in 9 of the 15 it crosses instead."
+}

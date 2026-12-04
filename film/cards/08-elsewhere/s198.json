@@ -1,0 +1,46 @@
+{
+ "scion": "S198 Discriminating Experiment Engine",
+ "status": "controls built; the blind comparison itself was NOT run (the editor has no way to start fresh readers)",
+ "evidence": "structurally verified (files exist, frames looked at as stills); reading outcome unknown",
+ "experiments": [
+  {
+   "id": "E1 shelf",
+   "claim": "the cover opens because the shelf was moved",
+   "pair": [
+    "controls/pair_room_X.mp4",
+    "controls/pair_room_Y.mp4"
+   ],
+   "manipulation": "shot 3 (the four shelf pushes) left out and shots 4-5 re-rendered from cells/room engine.simulate(leave_shelf); everything else identical",
+   "question": "In each clip, does the round cover open? If the two differ, what is different beforehand?",
+   "prediction_if_cause_reads": "readers say it opens only in the clip where the boy moves the shelf",
+   "prediction_if_not": "readers describe both as a boy pushing at a wall, or cannot say why one opens",
+   "measured": {
+    "film_end_shutter": 1.5,
+    "control_max_shutter": 0.0263
+   },
+   "reading_result": "unknown"
+  },
+  {
+   "id": "E2 gravity",
+   "claim": "the dot does not behave as things in the room do",
+   "pair": [
+    "controls/pair_drift_X.mp4",
+    "controls/pair_drift_Y.mp4"
+   ],
+   "manipulation": "same first frame and place for the dot; then free fall at 980 cm/s2 (1 world px = 1 cm), restitution 0.3, at rest at the bottom of the opening; faces unchanged",
+   "question": "What does the yellow dot do in each clip? In which do the people's looks fit what it does?",
+   "prediction_if_cause_reads": "readers say one dot drops and lies still and the other floats and climbs, and that the upward looks and the pointing fit only the second",
+   "prediction_if_not": "readers do not distinguish the clips or call both a dot moving in a circle",
+   "measured": "controls/gravity_track.json",
+   "reading_result": "unknown"
+  }
+ ],
+ "key_file": "controls/key.json (not to be shown to readers)",
+ "key_summary": {
+  "pair_room_Y.mp4": "film",
+  "pair_room_X.mp4": "control",
+  "pair_drift_X.mp4": "film",
+  "pair_drift_Y.mp4": "control"
+ },
+ "limits": "the controls are the two changed segments (13 s each), silent, 480 px, not the whole film; the approach and ending were not re-rendered with a fallen dot"
+}

@@ -1,0 +1,86 @@
+{
+ "cell": "room",
+ "segmentation_note": "No SAM model is installed (B30 not run). r1: the boy's mattes are HAND-DRAWN at nine keyframes (source frames 164,176,188,200,212,220,228,240,253) as eight fixed parts, interpolated linearly between keyframes, then cv2.grabCut (B29) may move the edge only inside a 2.5 source-px band for head, torso, arms and breeches, and may add only dark pixels. The legs and shoes are NOT solved: they are the drawn polygons with pale pixels removed, because his legs stand in shadow on a dark floor. Edge alpha is a 0.9 px gaussian feather pulled inside the edge (a feather, not a closed-form matting solve: B31 only in that weak sense).",
+ "foraged": [
+  {
+   "id": "46874a7c-ade8-50d9-bc08-229951262a4b",
+   "title": "Let Yourself Go",
+   "year": 1940,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified. r1: an archive.org title search was tried and did not identify this film; status unknown beyond the cache listing.",
+   "source_url": "https://www.movingimagearchive.com/sources/let-yourself-go-d27b607b?clip=46874a7c-ade8-50d9-bc08-229951262a4b",
+   "start": 440.7,
+   "end": 443.37,
+   "clip_frames": "164-244 of the 30 fps cache clip (5.47-8.13 s), continuous; 245-253 are cut out but not on screen",
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/46874a7c-ade8-50d9-bc08-229951262a4b.mp4",
+   "what_it_shows": "a boy seen from behind slides a wall panel to the left: one arm out at first, then both hands on its edge",
+   "used_as": "the boy (I1): cut out frame by frame, layers/boy/0164..0253.png; the centre of his drawn leading hand drives both simulated masses"
+  },
+  {
+   "id": "46874a7c-ade8-50d9-bc08-229951262a4b",
+   "title": "Let Yourself Go",
+   "year": 1940,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/let-yourself-go-d27b607b?clip=46874a7c-ade8-50d9-bc08-229951262a4b",
+   "start": 443.935,
+   "end": 443.96833333333336,
+   "clip_frames": "262 (8.70 s), crop x222-300 y0-120",
+   "local_path": "same clip",
+   "what_it_shows": "wall shelves with books and binders",
+   "used_as": "the bookshelf module (M1): one rectangular crop repeated twice vertically (TILE), layers/shelf.png"
+  }
+ ],
+ "not_used": [
+  {
+   "id": "46cd8d58-7326-58f5-b21f-175669cccac1",
+   "title": "Amateur Film Children Playing Near Hudson",
+   "why": "reserve only; no frame of it is on screen and, since r1, no list entry cites it (the wicker chair M5 was removed from the score lists)"
+  },
+  {
+   "what": "sound of clip 46874a7c",
+   "why": "index speech_band 0.314; speech not ruled out by any measurement made here; unknown; not used"
+  },
+  {
+   "what": "build/clean.py and the r0 flow-carried mattes",
+   "why": "superseded by the keyframe mattes; r0 cut-outs are kept only under sources/room/boy-r0 (git-ignored)"
+  }
+ ],
+ "handmade": [
+  {
+   "what": "wall, opening, shutter disc",
+   "how": "stage.wall (frozen stage); for shutter >= 1.0 the same green disc is drawn by build/render.py at the slid position"
+  },
+  {
+   "what": "seam",
+   "how": "1 world px ink ellipse outline on the disc, clipped to the green slab"
+  },
+  {
+   "what": "rail and slot ticks",
+   "how": "ink line y=230, x=-309..268, ticks at the bounds of five 75 px slots: 91, 16, -59, -134, -209, -284 (build/render.py draw_frame, from engine.SLOTS)"
+  },
+  {
+   "what": "motion of shutter and shelf",
+   "how": "build/engine.py: semi-implicit Euler at 480 Hz. Cover = unit mass, seat spring, one-sided hand spring-damper with 6 px give, rolling friction, contact with restitution 0.45 against the shelf, a downhill rail past 88 px, park detent (zeta 0.40). Shelf = unit mass on a rail with a sinusoidal detent every 75 px and damping, pushed only by a one-sided hand spring-damper (2 px give); no engine-moved anchor. While a palm is on a mass it is shown every frame; the shelf running free into a detent is shown at 8 poses a second."
+  },
+  {
+   "what": "sound",
+   "how": "build/render.py sound(): numpy noise bands (room tone 60-900 Hz and 900-5000 Hz, seed 8), rumble 35-170 Hz with amplitude following |shutter speed|, scrape 250-1800 Hz following |shelf speed|, damped 92 Hz knock at each logged contact scaled by impact speed, 140 Hz clicks at each slot arrival, 70 Hz soft stop at the park. No foraged sound."
+  },
+  {
+   "what": "boy mattes",
+   "how": "build/cut.py KEYS: nine hand-drawn keyframes read from 6x gridded enlargements; see segmentation_note"
+  }
+ ],
+ "derivation": [
+  "clip mp4 -> ffmpeg png frames (sources/room/f46874) -> build/cut.py (nine hand-drawn keyframe mattes, linear interpolation, band-limited grabCut, legs as drawn) -> layers/boy/0164..0253.png + track.json (bbox, leading-hand centre from the drawn hand, foot_contact_y = lowest opaque row)",
+  "source frame 262 crop -> layers/shelf.png (one crop tiled twice)",
+  "build/score.py -> score_trace.json (128 enumerated, 1 built)",
+  "build/engine.py timeline() + simulate() -> per-frame state; engine_log.json (film policy and control policy)",
+  "build/render.py -> sources/room/render/NNNN.png -> clip.mp4 (libx264 crf 20, AAC 128k), sheet.jpg, frames-run/ (every 4th frame at 480 px and thumb240.jpg), control_strip.jpg, damping_split.jpg, proofs.json, stations.json, feet.json",
+  "boy placement: x = -78 + offset + 1.2 * source x (offset +90 in shot 1, +13 - 75n for shelf push n, 0 on the cover); y: the lowest opaque row of each cut-out is put on world y = 310 at depth 14, every frame",
+  "reversed, stepped source frames are used only in shot 2 (he eases off); the re-plants between shelf pushes and the three-step return to the cover are SNAPs of whole poses and are logged as such in stations.json"
+ ],
+ "retiming": "source is 30 fps, shown at real speed by nearest-frame sampling (1.25 source frames per film frame). Shots 4 and 5 are continuous in source time across the cut (212 -> 213). Source frames 171-212 are used five times (walk-in, four shelf pushes share them with the two cover pushes): the same filmed push applied to different things.",
+ "revision": "r1 (repair after the first critic); the first version is kept as clip-r0.mp4"
+}

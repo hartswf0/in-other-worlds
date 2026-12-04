@@ -1,0 +1,408 @@
+{
+ "policy_film": [
+  {
+   "request": "R1",
+   "frame": 35,
+   "by": "I1 boy",
+   "activity": "slide cover open",
+   "target": "shutter",
+   "sweep_world_x": [
+    -189.0,
+    96.0
+   ],
+   "configuration_before": {
+    "modules": {
+     "M1": "L1"
+    },
+    "shelf_right_edge": 91.0,
+    "shutter": 0.0,
+    "occupied": [
+     "L1"
+    ]
+   },
+   "result": "CONFLICT",
+   "conflict_with": "M1 bookshelf",
+   "conflict_module_id": "M1",
+   "conflict_slot": "L1",
+   "interlock": "cover may travel 5.0 px, then meets the module in the occupied slot"
+  },
+  {
+   "request": "R2",
+   "frame": 72,
+   "by": "I1 boy",
+   "activity": "push module one slot left",
+   "target": "M1 bookshelf",
+   "from_slot": "L1",
+   "to_slot": "L2",
+   "target_slot_overlaps_cover": false,
+   "configuration_before": {
+    "modules": {
+     "M1": "L1"
+    },
+    "shelf_right_edge": 91.0,
+    "shutter": 0.0027,
+    "occupied": [
+     "L1"
+    ]
+   },
+   "result": "ACCEPTED (brake off; the hand must do the moving)"
+  },
+  {
+   "event": "reconfigure",
+   "frame": 98,
+   "t": 4.125,
+   "module": "M1 bookshelf",
+   "to_slot": "L2",
+   "collision": false,
+   "configuration_after": {
+    "modules": {
+     "M1": "L2"
+    },
+    "shelf_right_edge": 51.02,
+    "shutter": 0.0001,
+    "occupied": [
+     "L2"
+    ]
+   }
+  },
+  {
+   "request": "R3",
+   "frame": 107,
+   "by": "I1 boy",
+   "activity": "push module one slot left",
+   "target": "M1 bookshelf",
+   "from_slot": "L2",
+   "to_slot": "L3",
+   "target_slot_overlaps_cover": false,
+   "configuration_before": {
+    "modules": {
+     "M1": "L2"
+    },
+    "shelf_right_edge": 20.01,
+    "shutter": 0.0,
+    "occupied": [
+     "L2"
+    ]
+   },
+   "result": "ACCEPTED (brake off; the hand must do the moving)"
+  },
+  {
+   "event": "reconfigure",
+   "frame": 133,
+   "t": 5.583,
+   "module": "M1 bookshelf",
+   "to_slot": "L3",
+   "collision": false,
+   "configuration_after": {
+    "modules": {
+     "M1": "L3"
+    },
+    "shelf_right_edge": -23.98,
+    "shutter": 0.0,
+    "occupied": [
+     "L3"
+    ]
+   }
+  },
+  {
+   "request": "R4",
+   "frame": 142,
+   "by": "I1 boy",
+   "activity": "push module one slot left",
+   "target": "M1 bookshelf",
+   "from_slot": "L3",
+   "to_slot": "L4",
+   "target_slot_overlaps_cover": false,
+   "configuration_before": {
+    "modules": {
+     "M1": "L3"
+    },
+    "shelf_right_edge": -54.99,
+    "shutter": 0.0,
+    "occupied": [
+     "L3"
+    ]
+   },
+   "result": "ACCEPTED (brake off; the hand must do the moving)"
+  },
+  {
+   "event": "reconfigure",
+   "frame": 168,
+   "t": 7.042,
+   "module": "M1 bookshelf",
+   "to_slot": "L4",
+   "collision": false,
+   "configuration_after": {
+    "modules": {
+     "M1": "L4"
+    },
+    "shelf_right_edge": -98.98,
+    "shutter": 0.0,
+    "occupied": [
+     "L4"
+    ]
+   }
+  },
+  {
+   "request": "R5",
+   "frame": 177,
+   "by": "I1 boy",
+   "activity": "push module one slot left",
+   "target": "M1 bookshelf",
+   "from_slot": "L4",
+   "to_slot": "L5",
+   "target_slot_overlaps_cover": false,
+   "configuration_before": {
+    "modules": {
+     "M1": "L4"
+    },
+    "shelf_right_edge": -129.99,
+    "shutter": 0.0,
+    "occupied": [
+     "L4"
+    ]
+   },
+   "result": "ACCEPTED (brake off; the hand must do the moving)"
+  },
+  {
+   "event": "reconfigure",
+   "frame": 203,
+   "t": 8.5,
+   "module": "M1 bookshelf",
+   "to_slot": "L5",
+   "collision": false,
+   "configuration_after": {
+    "modules": {
+     "M1": "L5"
+    },
+    "shelf_right_edge": -173.98,
+    "shutter": 0.0,
+    "occupied": [
+     "L5"
+    ]
+   }
+  },
+  {
+   "request": "R6",
+   "frame": 221,
+   "by": "I1 boy",
+   "activity": "slide cover open",
+   "target": "shutter",
+   "sweep_world_x": [
+    -189.0,
+    96.0
+   ],
+   "configuration_before": {
+    "modules": {
+     "M1": "L5"
+    },
+    "shelf_right_edge": -209.48,
+    "shutter": 0.0,
+    "occupied": [
+     "L5"
+    ]
+   },
+   "result": "ACCEPTED",
+   "interlock": "swept slots empty: rail clear to park"
+  },
+  {
+   "event": "end",
+   "configuration_after": {
+    "modules": {
+     "M1": "L5"
+    },
+    "shelf_right_edge": -209.0,
+    "shutter": 1.5,
+    "occupied": [
+     "L5"
+    ]
+   },
+   "module_collisions": 0,
+   "policy": "move_shelf"
+  }
+ ],
+ "policy_control": [
+  {
+   "request": "R1",
+   "frame": 35,
+   "by": "I1 boy",
+   "activity": "slide cover open",
+   "target": "shutter",
+   "sweep_world_x": [
+    -189.0,
+    96.0
+   ],
+   "configuration_before": {
+    "modules": {
+     "M1": "L1"
+    },
+    "shelf_right_edge": 91.0,
+    "shutter": 0.0,
+    "occupied": [
+     "L1"
+    ]
+   },
+   "result": "CONFLICT",
+   "conflict_with": "M1 bookshelf",
+   "conflict_module_id": "M1",
+   "conflict_slot": "L1",
+   "interlock": "cover may travel 5.0 px, then meets the module in the occupied slot"
+  },
+  {
+   "request": "R2",
+   "frame": 72,
+   "by": "I1 boy",
+   "activity": "push module one slot left",
+   "target": "M1 bookshelf",
+   "from_slot": "L1",
+   "to_slot": "L2",
+   "target_slot_overlaps_cover": false,
+   "configuration_before": {
+    "modules": {
+     "M1": "L1"
+    },
+    "shelf_right_edge": 91.0,
+    "shutter": 0.0027,
+    "occupied": [
+     "L1"
+    ]
+   },
+   "result": "REFUSED (control policy: shelf not moved, brake on)"
+  },
+  {
+   "request": "R3",
+   "frame": 107,
+   "by": "I1 boy",
+   "activity": "push module one slot left",
+   "target": "M1 bookshelf",
+   "from_slot": "L1",
+   "to_slot": "L2",
+   "target_slot_overlaps_cover": false,
+   "configuration_before": {
+    "modules": {
+     "M1": "L1"
+    },
+    "shelf_right_edge": 91.0,
+    "shutter": 0.0,
+    "occupied": [
+     "L1"
+    ]
+   },
+   "result": "REFUSED (control policy: shelf not moved, brake on)"
+  },
+  {
+   "request": "R4",
+   "frame": 142,
+   "by": "I1 boy",
+   "activity": "push module one slot left",
+   "target": "M1 bookshelf",
+   "from_slot": "L1",
+   "to_slot": "L2",
+   "target_slot_overlaps_cover": false,
+   "configuration_before": {
+    "modules": {
+     "M1": "L1"
+    },
+    "shelf_right_edge": 91.0,
+    "shutter": 0.0,
+    "occupied": [
+     "L1"
+    ]
+   },
+   "result": "REFUSED (control policy: shelf not moved, brake on)"
+  },
+  {
+   "request": "R5",
+   "frame": 177,
+   "by": "I1 boy",
+   "activity": "push module one slot left",
+   "target": "M1 bookshelf",
+   "from_slot": "L1",
+   "to_slot": "L2",
+   "target_slot_overlaps_cover": false,
+   "configuration_before": {
+    "modules": {
+     "M1": "L1"
+    },
+    "shelf_right_edge": 91.0,
+    "shutter": 0.0,
+    "occupied": [
+     "L1"
+    ]
+   },
+   "result": "REFUSED (control policy: shelf not moved, brake on)"
+  },
+  {
+   "request": "R6",
+   "frame": 221,
+   "by": "I1 boy",
+   "activity": "slide cover open",
+   "target": "shutter",
+   "sweep_world_x": [
+    -189.0,
+    96.0
+   ],
+   "configuration_before": {
+    "modules": {
+     "M1": "L1"
+    },
+    "shelf_right_edge": 91.0,
+    "shutter": 0.0,
+    "occupied": [
+     "L1"
+    ]
+   },
+   "result": "CONFLICT",
+   "conflict_with": "M1 bookshelf",
+   "conflict_module_id": "M1",
+   "conflict_slot": "L1",
+   "interlock": "cover may travel 5.0 px, then meets the module in the occupied slot"
+  },
+  {
+   "event": "end",
+   "configuration_after": {
+    "modules": {
+     "M1": "L1"
+    },
+    "shelf_right_edge": 91.0,
+    "shutter": 0.0012,
+    "occupied": [
+     "L1"
+    ]
+   },
+   "module_collisions": 0,
+   "policy": "leave_shelf"
+  }
+ ],
+ "slots": {
+  "L1": [
+   16.0,
+   91.0
+  ],
+  "L2": [
+   -59.0,
+   16.0
+  ],
+  "L3": [
+   -134.0,
+   -59.0
+  ],
+  "L4": [
+   -209.0,
+   -134.0
+  ],
+  "L5": [
+   -284.0,
+   -209.0
+  ]
+ },
+ "modules": [
+  {
+   "id": "M1",
+   "type": "bookshelf",
+   "tall": true,
+   "width": 70.0,
+   "movable_by": "hand push along the rail"
+  }
+ ]
+}

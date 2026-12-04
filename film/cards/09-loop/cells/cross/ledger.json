@@ -16,20 +16,20 @@
    "end": 70.16,
    "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/f1c85218-f24c-5b8c-ab06-6279bd4a2c43.mp4",
    "what_it_shows": "four pairs of skates close on ice, silent, 1440x1080, 25 fps, 387 frames. Clip frames 334-387: one dark boot on a long speed-skate blade, side view, standing nearly still. Clip frames 250-331: two laced figure boots, one crossed behind the other, standing nearly still. The feet do not push or step in either shot.",
-   "used_as": "skate cut-out (clip frames 345-387, 43 mattes, with its trouser cuff as a separate layer); second boot and skirt hem (clip frames 250-331, 82 mattes each); the crossed angle of the two blades in frame 290 (29.2 deg, read off a gridded frame) is the change-of-foot angle used by the simulation"
+   "used_as": "skate cut-out (clip frames 345-387, 43 mattes, with its trouser cuff as a separate layer); second boot and skirt hem (clip frames 250-331, 82 mattes each; in r1 the hem hangs from the top of the second boot's shaft, behind it); the crossed angle of the two blades in frame 290 (29.2 deg, read off a gridded frame) and its sense (front blade clockwise of the rear one) are the change-of-foot angle and direction used by the simulation. In the wide shots of the ring glide the second-boot cut-out is mirrored."
   },
   {
-   "id": "b3ef2f32-ea89-5744-8940-c804848c95e0",
-   "title": "Command Performance",
-   "year": 1942,
+   "id": "e3bb83b5-32cd-56ae-a49f-b377cc6853f2",
+   "title": "Going Steady?",
+   "year": 1951,
    "author": "via movingimagearchive.com",
    "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
-   "source_url": "https://www.movingimagearchive.com/sources/command-performance-66691535?clip=b3ef2f32-ea89-5744-8940-c804848c95e0",
-   "start": 103.4,
-   "end": 118.4,
-   "local_path": "sources/stuck/b3.wav (extracted by cell stuck; git-ignored)",
-   "what_it_shows": "the clip's own soundtrack (factory room sound and narration-free machine noise as used by cell 2)",
-   "used_as": "continuous sound bed under the whole cell, 0.4-15.4 s of the clip audio, at about -26 dBFS RMS. NOT inspected for speech by this maker: cell 2 chose it; nobody here can listen"
+   "source_url": "https://www.movingimagearchive.com/sources/going-steady?clip=e3bb83b5-32cd-56ae-a49f-b377cc6853f2",
+   "start": 596.057,
+   "end": 597.557,
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/e3bb83b5-32cd-56ae-a49f-b377cc6853f2.mp4 (audio extracted to sources/cross/bed_e3bb83b5.wav, git-ignored)",
+   "what_it_shows": "sound only: 1.5 s of optical-track surface noise between sounds (clip time 5.0-6.5 s)",
+   "used_as": "continuous sound bed, laid forward, backward, forward under the whole cell at about -29 dBFS RMS before the mix; the same stretch cell 2 uses. Checked for speech by measurement only (proof_numbers.json speech_check): voicing strength median 0.20, max 0.45; not auditioned"
   }
  ],
  "rejected": [
@@ -44,6 +44,10 @@
   {
    "what": "foraged blade sound",
    "why": "not searched for in the time available; the scrape is handmade from the stroke score (stated in proof.md)"
+  },
+  {
+   "what": "Command Performance (1942) soundtrack, the r0 bed",
+   "why": "cell 2 measured speech-like statistics in it and nobody can listen; dropped in r1"
   }
  ],
  "handmade": [
@@ -57,7 +61,7 @@
   },
   {
    "what": "motion of the cut-outs",
-   "how": "the footage is nearly still, so every movement of the boots is puppet animation computed per frame: yaw from nib heading minus camera heading, dip and tilt from the push envelope, descent of the second boot over 10 frames, lift-off; cuff and hem are spring links (sim.py)"
+   "how": "the footage is nearly still, so every movement of the boots is puppet animation computed per frame: yaw from nib heading minus camera heading, dip and tilt from the push envelope, descent of the second boot over 10 frames, lift-off; cuff and hem are spring links (sim.py); r1: from 12 frames before the change of foot the camera heading is held, the first boot is taken straight out of frame, the second boot glides along the ring's line into the last wide shot and is lifted away outwards"
   },
   {
    "what": "tone",
@@ -74,6 +78,10 @@
   {
    "what": "lamp",
    "how": "cell 2's adaptive mapping with its constants from state/lamp.json: h += 0.006367 per frame while the nib is on old track, h *= 0.72 per frame otherwise; lamp = 0.45+0.55(1-h)"
+  },
+  {
+   "what": "build/params.json",
+   "how": "r1: the one parameter file (apex, lobe amplitudes and tilts, rates, foot angle); read by sim.py, and through it by render.py and measure.py"
   }
  ],
  "segmentation": {
@@ -97,5 +105,17 @@
   "line_cross.json": "515230d8dedb867f0ee52456afb2103a1f7a7a92170fe42fd695a025cd1dc604",
   "oscillator_state.json": "73ba9d36b35c02ca62047a92b3d76b1df289e7346eabdace889e1af3d21bc2c7",
   "control_links_off.mp4": "33c4720bae46d10b815d8cf01f1f709e635539dfd48962a5163c9d4b6e647ec1"
+ },
+ "r1": {
+  "clip_r0": "clip-r0.mp4 is the failed first version, kept",
+  "built_against": "state/line.json as rewritten by cell round at 21:59 (544 samples, ring ink 1012 x 1038 sheet px) and state/handover_stuck.json of 21:41 (needle run-out fitted to the earlier, smaller ring)",
+  "derivation": [
+   "state/line.json + cells/stuck/line_stuck.json -> old tracks",
+   "build/params.json -> sim.py: oscillator bank (1:2, phase 0) -> sprung nib -> width; capture rule from state/capture.json at every meeting -> oscillator_state.json, line_cross.json",
+   "line_cross.json -> render.py stamps the sheet mask (picture) and cells/round/build/score.py render_tone (tone): one source",
+   "layers (cut.py: cv2.grabCut + local matte; no SAM model installed) composited per frame over the sheet; lamp multiplies the frame",
+   "frames + mix -> ffmpeg libx264/aac -> clip.mp4",
+   "measure.py -> proof_numbers.json, sheet.jpg, pair_sheet.jpg"
+  ]
  }
 }

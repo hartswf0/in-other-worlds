@@ -1,14 +1,14 @@
 {
  "pencil": {
   "nib_id": "pencil",
-  "w_min": 30.0,
-  "w_max": 100.0,
+  "w_min": 24.0,
+  "w_max": 54.0,
   "v0": 22.0,
   "omega_n": 0.6666666666666666,
   "zeta": 1.0,
   "tone_f0": 220.0,
   "tone_dev_semitones": 2.0,
   "strain_limit": 90.0,
-  "note": "width = w_min + (w_max-w_min)*press/(1+(v/v0)^2), v in sheet px/frame; critically damped spring between target and nib, omega_n per frame; pencil parameters, set before the first run and not changed after the miss was seen"
+  "note": "width = w_min + (w_max-w_min)*press/(1+(v/v0)^2), v in sheet px/frame; critically damped spring between target and nib, omega_n per frame. Repair r1 (2026-12-04): w_min 30->24 and w_max 100->54 after the critic found the ring read as seven balls; strain_limit, v0, omega_n, zeta unchanged"
  }
 }

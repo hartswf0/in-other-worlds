@@ -1,0 +1,270 @@
+{
+ "card": "08",
+ "evidence": "structurally verified from the build scripts and per-frame logs; the editor did not re-derive each cut-out pixel (cells/reach/s039_verify.json reports 0 altered pixels for its cut-outs)",
+ "law": "B54/S215: each link names the file or code that carries the reference one step; raw frames live in sources/ (git-ignored) and are remade by the cells' build scripts",
+ "chain": [
+  {
+   "film_frames": [
+    0,
+    311
+   ],
+   "element": "boy (cut-out)",
+   "kind": "FORAGED",
+   "ref": "Let Yourself Go (1940) clip 46874a7c frames 164-244",
+   "via": [
+    "cells/room/build/cut.py (hand keyframes + cv2.grabCut band)",
+    "cells/room/layers/boy",
+    "cells/room/build/render.py",
+    "sources/room/render/NNNN.png",
+    "build/film.py"
+   ],
+   "per_frame": "cells/room/stations.json timeline[f].src"
+  },
+  {
+   "film_frames": [
+    0,
+    311
+   ],
+   "element": "bookshelf",
+   "kind": "FORAGED",
+   "ref": "same clip, frame 262, tiled twice",
+   "via": [
+    "cells/room/layers/shelf.png",
+    "render.py"
+   ]
+  },
+  {
+   "film_frames": [
+    0,
+    311
+   ],
+   "element": "wall, cover, seam, rail, slot ticks",
+   "kind": "HANDMADE",
+   "ref": "stage.py wall(); cells/room/build/render.py draw_frame(); motion cells/room/build/engine.py"
+  },
+  {
+   "film_frames": [
+    312,
+    412
+   ],
+   "element": "toddler (cut-out)",
+   "kind": "FORAGED",
+   "ref": "Ivan Besse amateur film (1938) clip cd47717f frames 24-149",
+   "via": [
+    "cells/reach/build/cut.py, cut2.py",
+    "cells/reach/layers/toddler",
+    "render.py"
+   ],
+   "per_frame": "cells/reach/s208_probe.json per_frame.toddler[].src"
+  },
+  {
+   "film_frames": [
+    413,
+    444
+   ],
+   "element": "print of hand in pan",
+   "kind": "FORAGED",
+   "ref": "Victory Gardens clip 4f70731f frames 172-211, crop x170-320 y60-210",
+   "via": [
+    "cells/reach/build/render.py"
+   ]
+  },
+  {
+   "film_frames": [
+    445,
+    599
+   ],
+   "element": "hand with seed; pan (cut-outs)",
+   "kind": "FORAGED",
+   "ref": "Victory Gardens clip 4f70731f frames 16-57 (hand), 13-42 (pan)",
+   "via": [
+    "cells/reach/layers/hand, pan",
+    "render.py tilted plane, cut at the rim"
+   ],
+   "per_frame": "cells/reach/b44_scene.json"
+  },
+  {
+   "film_frames": [
+    312,
+    647
+   ],
+   "element": "wall and bare opening",
+   "kind": "HANDMADE",
+   "ref": "stage.py wall()"
+  },
+  {
+   "film_frames": [
+    648,
+    695
+   ],
+   "element": "print of a boy's eyes",
+   "kind": "FORAGED",
+   "ref": "A Place to Live (1948) clip 3f308fbb source frames 50-109",
+   "per_frame": "cells/drift/framelog.json[f].src"
+  },
+  {
+   "film_frames": [
+    798,
+    822
+   ],
+   "element": "girl (cut-out)",
+   "kind": "FORAGED",
+   "ref": "Duck and Cover (1951) clip 6389c954 frames 113-137",
+   "via": [
+    "cells/drift/build/cut.py",
+    "layers/girl_mattes.npz"
+   ],
+   "per_frame": "cells/drift/framelog.json"
+  },
+  {
+   "film_frames": [
+    924,
+    959
+   ],
+   "element": "man and girl (cut-out)",
+   "kind": "FORAGED",
+   "ref": "Duck and Cover (1951) clip 6389c954 frames 200-235",
+   "via": [
+    "cells/drift/build/cut.py",
+    "layers/man_mattes.npz"
+   ],
+   "per_frame": "cells/drift/framelog.json"
+  },
+  {
+   "film_frames": [
+    696,
+    923
+   ],
+   "element": "wall, opening, ochre dot",
+   "kind": "HANDMADE",
+   "ref": "stage.py wall(); cells/drift/build/path.py (oscillators and carrier)",
+   "per_frame": "cells/drift/framelog.json[f].world"
+  },
+  {
+   "film_frames": [
+    960,
+    1247
+   ],
+   "element": "row and woman (cut-outs)",
+   "kind": "FORAGED",
+   "ref": "Winter in Den Haag (1922) clip 3d19d212 frames 49-72",
+   "via": [
+    "cells/approach/build/cut.py",
+    "layers/row, woman",
+    "scene.py"
+   ]
+  },
+  {
+   "film_frames": [
+    960,
+    1247
+   ],
+   "element": "boy, back view (cut-out)",
+   "kind": "FORAGED",
+   "ref": "Let Yourself Go (1940) clip 46874a7c frames 96-119",
+   "via": [
+    "cells/approach/layers/boy"
+   ]
+  },
+  {
+   "film_frames": [
+    960,
+    1247
+   ],
+   "element": "wall, dot, parked cover, rail stub, three paper sheets, camera",
+   "kind": "HANDMADE",
+   "ref": "stage.py; cells/approach/build/scene.py, camera.py",
+   "per_frame": "cells/approach/camera.json poses"
+  },
+  {
+   "film_frames": [
+    1248,
+    1343
+   ],
+   "element": "wall, opening, dot",
+   "kind": "HANDMADE",
+   "ref": "stage.py wall(CARD)"
+  },
+  {
+   "film_frames": [
+    1248,
+    1343
+   ],
+   "element": "type: 08 THE ELSEWHERE / in other worlds / A place for the possible.",
+   "kind": "FORAGED from the plate",
+   "ref": "ref/card.png (crop of field-atlas/media/V057.webp x730-1091 y366-727) through stage.card_type"
+  },
+  {
+   "film_s": [
+    0,
+    13.3
+   ],
+   "element": "sound bed",
+   "kind": "FORAGED",
+   "ref": "The Unique Contribution (Part II) (1959) clip acefc60e clip s 0-13.3, unfiltered"
+  },
+  {
+   "film_s": [
+    0,
+    13
+   ],
+   "element": "room tone, rumble, scrape, knock, clicks, soft stop",
+   "kind": "HANDMADE",
+   "ref": "cells/room/build/render.py sound(), driven by engine.py"
+  },
+  {
+   "film_s": [
+    13,
+    27
+   ],
+   "element": "sound bed",
+   "kind": "FORAGED, filtered",
+   "ref": "Under Western Stars clip 233bd201 clip s 1.5-15.5, cut above 350 Hz"
+  },
+  {
+   "film_s": [
+    13,
+    27
+   ],
+   "element": "palm slaps, seed ticks",
+   "kind": "HANDMADE",
+   "ref": "cells/reach/build/sound.py"
+  },
+  {
+   "film_s": [
+    27,
+    40
+   ],
+   "element": "sound bed",
+   "kind": "FORAGED, filtered",
+   "ref": "Under Western Stars clip 233bd201 clip s 40-53, cut above 350 Hz"
+  },
+  {
+   "film_s": [
+    29.5,
+    41.2
+   ],
+   "element": "220 and 330 Hz tones",
+   "kind": "HANDMADE",
+   "ref": "cells/drift/build/sound.py; tail build/film.py"
+  },
+  {
+   "film_s": [
+    40,
+    49.25
+   ],
+   "element": "sound bed",
+   "kind": "FORAGED, filtered",
+   "ref": "Under Western Stars clip 233bd201 clip s 16.5-28.5, cut above 350 Hz, stepping down"
+  },
+  {
+   "film_s": [
+    40,
+    56
+   ],
+   "element": "rising sine 110-220 Hz, paper rustles, held 220 Hz",
+   "kind": "HANDMADE",
+   "ref": "cells/approach/build/sound.py; build/film.py"
+  }
+ ]
+}

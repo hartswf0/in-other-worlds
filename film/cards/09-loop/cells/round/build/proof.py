@@ -39,9 +39,16 @@ worst = {}
 for v, t, g, j in pops: worst.setdefault(t, (v, g, j))
 out['B23']['transition_pop'] = dict(definition='distance between each joint (heel plant, wrist, grip, point) on the first frame of the incoming clip and where the last per-frame motion of the outgoing clip would have carried it, in screen px at the shot scale',
                                     max_px=pops[0][0], worst_by_transition={t: dict(px=v, frame=g, joint=j) for t, (v, g, j) in worst.items()}, limit=6.0, passed=pops[0][0] <= 6.0)
-acc = [(math.hypot(poses[g+1][j][0]-2*poses[g][j][0]+poses[g-1][j][0], poses[g+1][j][1]-2*poses[g][j][1]+poses[g-1][j][1])*zof(g), g, j, poses[g]['clip']) for g in range(1, len(poses)-1) if not poses[g+1]['gone'] for j in ('P','W','G','tip')]
+cutf = [e['frame'] for e in run['events'] if e.get('note') == 'elide_cut']
+nearcut = lambda g: any(g in (c - 1, c) for c in cutf)
+acc = [(math.hypot(poses[g+1][j][0]-2*poses[g][j][0]+poses[g-1][j][0], poses[g+1][j][1]-2*poses[g][j][1]+poses[g-1][j][1])*zof(g), g, j, poses[g]['clip']) for g in range(1, len(poses)-1) if not poses[g+1]['gone'] and not nearcut(g) for j in ('P','W','G','tip')]
+rotf = [(abs(math.degrees(poses[g+1]['a1'] - poses[g]['a1'])), g + 1, poses[g+1]['clip']) for g in range(len(poses)-1) if not poses[g+1]['gone'] and (g + 1) not in cutf]
+rotf.sort(reverse=True)
+out['B23']['hand_turn_per_frame_deg'] = dict(max=rotf[0][0], frame=rotf[0][1], clip=rotf[0][2], r0_max=17.9, note='hand bone world angle, frame to frame, excluding the two cut frames')
+out['B23']['elided_reorientations'] = [dict(cut_frame=e['frame'], lift=e['lift'], turn_deg=e['turn_deg'], pose_jump_at_cut_deg=abs(math.degrees(poses[e['frame']]['a1'] - poses[e['frame'] - 1]['a1']))) for e in run['events'] if e.get('note') == 'elide_cut']
+out['B23']['shown_reorientations'] = [dict(lift=e['lift'], frame=e['frame'], turn_deg=e['turn_deg']) for e in run['events'] if e.get('note') == 'lift']
 acc.sort(reverse=True)
-out['B23']['largest_in_clip_acceleration'] = dict(px=acc[0][0], frame=acc[0][1], joint=acc[0][2], clip=acc[0][3], note='authored motion inside a clip (the hand swinging to its next plant), not a transition pop; reported so it can be disputed')
+out['B23']['largest_in_clip_acceleration'] = dict(px=acc[0][0], frame=acc[0][1], joint=acc[0][2], clip=acc[0][3], note='authored motion inside a clip, not a transition pop; the two frames at each elided cut are excluded; reported so it can be disputed')
 out['B23']['clips'] = sorted(set(p['clip'] for p in poses)); out['B23']['transitions'] = [e for e in run['events'] if 'transition' in e]
 st = run['stats']
 out['B23']['hand_width_px_close'] = dict(min=min(s['hand_w'] for s in st if s['shot'] == 'close' and s['hand_w']), median=float(np.median([s['hand_w'] for s in st if s['shot'] == 'close' and s['hand_w']])))
@@ -101,6 +108,37 @@ out['S020']['mapping_A_vs_B'] = dict(envelope_correlation=float(np.corrcoef(envA
 ring_s = [s for s in line if s['speed'] > 0.5]
 f0 = perform.PENCIL['tone_f0']; pit = lambda s: f0 * 2 ** (2.0 * (1 - math.cos(s['osc'])) / 2 / 12)
 out['S020']['pitch_hz'] = dict(start=pit(line[0]), far_side=max(pit(s) for s in line), end=pit(line[-1]))
+# ---- the gap and the closure, from rendered pixels
+cm = json.load(open(os.path.join(CELL, 'closing_measure.json'))); arrival, drag_start = cm['arrival'], cm['drag_start']
+rowsA = cm['artifact']; wait = [r for r in rowsA if arrival <= r['f'] < drag_start]
+first_closed = next((r['f'] for r in rowsA if r['enclosed_regions'] > 0), None)
+# in the finished frames (hand included): how much of the straight line from the end of the line to X is bare paper
+vis = []
+X = perform.X
+for r in wait:
+    f = r['f']; p = poses[f]; g = p.get('cam', p['ground']); z = 0.75
+    endpt = [q for q in line if q['frame'] < arrival][-1]
+    sx = lambda x, y: ((x - (g[0] + (480 - 430.0) / z)) * z + 480, (y - (g[1] + (480 - 520.0) / z)) * z + 480)
+    a = sx(endpt['x'], endpt['y']); b = sx(X[0], X[1])
+    im = cv2.imread(os.path.join(SRC, 'frames-main', '%04d.png' % f)).astype(int)
+    n = int(math.hypot(b[0] - a[0], b[1] - a[1])); cnt = 0
+    for k in range(n + 1):
+        x = int(round(a[0] + (b[0] - a[0]) * k / max(1, n))); y = int(round(a[1] + (b[1] - a[1]) * k / max(1, n)))
+        if 0 <= x < 960 and 0 <= y < 960 and np.abs(im[y, x] - np.array(score.PAPER[::-1])).sum() < 30: cnt += 1
+    vis.append(cnt)
+out['GAP'] = dict(frames=[arrival, drag_start - 1], n_frames=len(wait), paper_gap_screen_px_min=min(r['paper_gap_screen_px'] for r in wait), paper_gap_screen_px_max=max(r['paper_gap_screen_px'] for r in wait),
+                  frames_with_no_paper_between=sum(1 for r in wait if not r['paper_gap_screen_px'] or r['paper_gap_screen_px'] <= 0),
+                  bare_paper_px_on_line_end_to_X_in_finished_frames=dict(min=min(vis), max=max(vis), note='pixels of paper colour on the straight screen line from the end of the line to X in the finished frame, so neither ink nor hand'),
+                  enclosed_regions_before_drag=sum(r['enclosed_regions'] for r in rowsA if r['f'] < drag_start), first_frame_with_enclosed_region=first_closed, drag_frames=[drag_start, next((e['frame'] - 1 for e in run['events'] if e.get('transition') == 'drag>hold'), None)],
+                  enclosed_regions_at_end=rowsA[-1]['enclosed_regions'],
+                  method='build/make.py closing_measure(): ink of the first stroke and ink of all strokes after the second rendered separately at the close-shot view; distance transform; smallest edge-to-edge distance. Enclosed regions: 4-connected paper not touching the frame edge at the wide view.')
+import bed as bedmod
+bc = json.load(open(os.path.join(SRC, 'bed_choice.json')))
+raw16 = subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(SRC, 'bed.wav'), '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], capture_output=True).stdout
+out['bed'] = dict(chosen={k: bc['chosen'][k] for k in ('id', 'title', 'year', 'voiced', 'voiced_runs_per_s', 'longest_voiced_run_s', 'syll', 'rms_db', 'level_range_db')},
+                  as_used_11s=bedmod.features(np.frombuffer(raw16, np.float32).astype(np.float64)),
+                  previous_bed_going_steady={k: bc['previous_bed'][k] for k in ('voiced', 'voiced_runs_per_s', 'longest_voiced_run_s', 'syll', 'level_range_db')},
+                  caught_mapping_narration={k: bc['caught_mapping_own_track'][k] for k in ('voiced', 'voiced_runs_per_s', 'longest_voiced_run_s', 'syll')}, calibration=bc['calibration'])
 # ---- B3 absence, from the closing wide shot
 cut = shots[-1][0]
 ink = score.render_ink(line, (perform.C[0] + 150.0, perform.C[1], 0.5), 960)
@@ -134,3 +172,8 @@ ws = [s['width'] for s in line]
 out['line'] = dict(samples=len(line), width_min=min(ws), width_max=max(ws), ratio=max(ws) / min(ws), strokes=len(strokes))
 json.dump(out, open(os.path.join(CELL, 'proof_numbers.json'), 'w'), indent=1)
 print(json.dumps(out, indent=1)[:6000])
+
+# ---- reusable layer: the ring's ink at card scale, with alpha
+ink = score.render_ink(line, (1440, 1440, 1 / 3.0), 960)
+paper = np.array(score.PAPER[::-1]); dd = np.abs(ink.astype(float) - paper).sum(2) / np.abs(np.array(score.BLACK[::-1]) - paper).sum()
+cv2.imwrite(os.path.join(CELL, 'layers', 'ring_ink_cardscale.png'), np.dstack([np.full((960, 960), score.BLACK[2]), np.full((960, 960), score.BLACK[1]), np.full((960, 960), score.BLACK[0]), np.clip(dd * 255, 0, 255)]).astype(np.uint8))

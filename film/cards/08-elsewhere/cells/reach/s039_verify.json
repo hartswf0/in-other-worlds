@@ -1,0 +1,23 @@
+{
+ "toddler": {
+  "frames": 127,
+  "opaque_px": 1896609,
+  "px_not_equal_to_source": 0,
+  "px_outside_mask": 0
+ },
+ "hand": {
+  "frames": 45,
+  "opaque_px": 230332,
+  "px_not_equal_to_source": 0,
+  "px_outside_mask": 0
+ },
+ "pan": {
+  "frames": 30,
+  "opaque_px": 104798,
+  "px_not_equal_to_source": 0,
+  "px_outside_mask": 0
+ },
+ "seed": "no patch: the seed is the pale pixels at the pinch in each hand pose frame 16-24, inside the hand mask, cut together with the hand",
+ "hand_render_note": "render.py drops the cast-shadow pixels (max channel < 62) from the hand cut-outs and keeps dark creases up to 4 px wide; it only removes pixels, it adds none",
+ "render_resampling": "Lanczos (print) and bicubic (standees, tilted plane) resampling of these pixels; no inpainting, no completion, no fill"
+}

@@ -12,57 +12,82 @@ TPH=0.08                                   # X passes under the needle 0.08 rev 
 tick=lambda k:int(round((k+TPH)*P))
 # ---------------- S128 register ----------------
 shots=[dict(id='S0',kind='real record, full frame (1958)',rev=(0,1)),
-       dict(id='S1',kind='whole ring turning under needle, wide',rev=(1,4),scale=0.62,N=(767,480),arm=3.3,ham=None),
-       dict(id='S2',kind='needle medium, hand enters and holds',rev=(4,5),scale=1.1,N=(600,560),arm=4.6,ham=2.8),
-       dict(id='S3',kind='needle close, two blows, escape',rev=(5,None),scale=1.5,N=(600,560),arm=6.0,ham=3.64)]
+       dict(id='S1',kind='whole ring turning under needle, wide',rev=(1,3),scale=0.56,N=(545,480),arm=3.75,ham=None),
+       dict(id='S2',kind='needle medium, hand enters from outside the ring and raises',rev=(3,4),scale=1.0,N=(330,610),arm=5.7,ham=1.9),
+       dict(id='S3',kind='needle close, one locked framing: soft blow, a further lap, hard blow, needle runs out',rev=(4,None),scale=1.6,N=(300,640),arm=6.0,ham=3.0),
+       dict(id='S4',kind='whole sheet, still: the needle draws away from the ring (cut 20 frames after the hard blow, not on a revolution boundary)',rev=(None,None),scale=0.42,N=(480,480),arm=3.2,ham=None)]
 for s in shots:
+    if s['id']=='S4': continue
     s['f0']=bnd(s['rev'][0]); s['f1']=bnd(s['rev'][1]) if s['rev'][1] is not None else NF
+CUT4=tick(6)+20; shots[3]['f1']=CUT4; shots[4]['f0']=CUT4; shots[4]['f1']=NF; shots[4]['rev']=(CUT4/P,None)
 def shot_of(f): return [s for s in shots if s['f0']<=f<s['f1']][0]
-T_enter,T_soft,T_hard=tick(4),tick(5),tick(6)
+T_enter,T_soft,T_hard=tick(3),tick(4)+18,tick(6)
 ticks=[tick(k) for k in range(1,7)]
-# ---------------- sheet + ring (cell 1's ring if state exists, else provisional) ----------------
-XJ=STATE+'/x.json'; ring_src='provisional ring from ref/geometry.json (state/x.json absent at build time)'
-Xp=np.array([1436.,1141.]); R0=463.
-if os.path.exists(XJ):
-    try:
-        xj=json.load(open(XJ)); Xp=np.array([float(xj.get('x',xj.get('X',[0,0])[0] if isinstance(xj.get('X'),list) else 1436)),float(xj.get('y',1141))]); ring_src='X read from state/x.json; ring radius from ref/geometry.json'
-    except Exception as e: ring_src+=' (x.json unreadable: %s)'%e
-C=Xp-np.array([R0,0.])
-def ring_r(phi):   # slight ellipse + the kink where the pencil dragged the line shut (at phi=0, i.e. X)
-    return R0*(1-0.035*(1-np.cos(2*phi))/2)+16*np.exp(-((np.angle(np.exp(1j*phi))+0.07)/0.05)**2)
-def ring_pt(phi): r=ring_r(phi); return C+np.array([r*np.cos(phi),-r*np.sin(phi)])   # phi increases anticlockwise on screen: at X heading is up
-def ring_w(phi): return 58+26*np.cos(phi-np.pi)+10*np.cos(2*phi+1.0)                   # heavy far left, thinner along top/right
+# ---------------- sheet + ring: cell 1's actual ink (state/line.json, state/x.json) ----------------
+LJ=[q for q in json.load(open(STATE+'/line.json')) if q.get('cell')=='round']; xj=json.load(open(STATE+'/x.json'))
+Xp=np.array(xj['X'],float); ring_src='cell 1 ink: state/line.json (%d samples, cell round) and X from state/x.json'%len(LJ)
+LP=np.array([[q['x'],q['y']] for q in LJ]); LW=np.array([q['width'] for q in LJ])
+C=np.array([(LP[:,0].min()+LP[:,0].max())/2,(LP[:,1].min()+LP[:,1].max())/2])       # turntable spindle = centre of the ink's bounding box (measured; x.json's ring_centre is the ideal ring, not the ink)
 SH=2880
 D=np.zeros((SH,SH),np.float32)            # ink coverage 0..1 in sheet coordinates
 def stamp(p0,p1,w):
     cv2.line(D,(int(round(p0[0]*4)),int(round(p0[1]*4))),(int(round(p1[0]*4)),int(round(p1[1]*4))),1.0,max(1,int(round(w))),cv2.LINE_AA,2)
-ph=np.linspace(0,2*np.pi,721)
-for a,b in zip(ph[:-1],ph[1:]): stamp(ring_pt(a),ring_pt(b),ring_w(a))
+for i in range(1,len(LP)): stamp(LP[i-1],LP[i],LW[i])                                  # the pencil ring exactly as cell 1 laid it
+ang=np.unwrap(np.arctan2(-(LP[:,1]-C[1]),LP[:,0]-C[0])); rad=np.linalg.norm(LP-C,axis=1)
+i_hook=int(np.argmax(ang)); a0=ang[0]                                                  # the line overshoots X's angle and is dragged back: i_hook is where it turns
+keep=[0]
+for i in range(1,i_hook+1):
+    if ang[i]>ang[keep[-1]]+1e-4: keep.append(i)
+GA,GR,GW=ang[keep]-a0,rad[keep],LW[keep]                                               # groove: radius and width against angle from X, 0 .. 2pi+overshoot
+over_ang=float(GA[-1]-2*np.pi); PJ0,PJ1=0.45*over_ang,0.45*over_ang+math.radians(6)    # where the needle is pulled off the incoming line into the first pass (the kink)
+PJ=(PJ0+PJ1)/2
+def grv(phi):
+    """radius and ink width of the groove under the needle at angle phi from X (anticlockwise). Before the kink the needle is still on the incoming (outer) line."""
+    phi=phi%(2*np.pi); rC=np.interp(phi,GA,GR); rA=np.interp(phi+2*np.pi,GA,GR) if phi<=GA[-1]-2*np.pi else rC
+    k=float(np.clip((phi-PJ0)/(PJ1-PJ0),0,1)); k=k*k*(3-2*k)
+    return rA*(1-k)+rC*k, float(np.interp(phi,GA,GW))
+_ph=np.linspace(0,2*np.pi,720,endpoint=False); _r=np.array([grv(p)[0] for p in _ph]); R0=float(_r.mean())
+_k=np.exp(-0.5*((np.arange(-90,91)*0.5)/12.0)**2); _k/=_k.sum(); _rs=np.convolve(np.concatenate([_r[-90:],_r,_r[:90]]),_k,'valid')   # 12 degree gaussian: what the camera follows
+def rsm(phi): return float(np.interp(phi%(2*np.pi),_ph,_rs,period=2*np.pi))
+def U(phi): return np.array([np.cos(a0+phi),-np.sin(a0+phi)])
+def ring_pt(phi): return C+grv(phi)[0]*U(phi)
+def ring_w(phi): return grv(phi)[1]
+# incoming line's own heading just before X (what "straight on" means), measured on cell 1's samples
+_i0=keep[min(len(keep)-1,int(np.searchsorted(GA,2*np.pi-math.radians(14))))]; _i1=keep[min(len(keep)-1,int(np.searchsorted(GA,2*np.pi+PJ0)))]
+if _i1==_i0: _i0=keep[max(0,keep.index(_i1)-6)]
+IN_DIR=(LP[_i1]-LP[_i0])/np.linalg.norm(LP[_i1]-LP[_i0])
+FIRST_DIR=(LP[keep[6]]-LP[0]); FIRST_DIR=FIRST_DIR/np.linalg.norm(FIRST_DIR) if np.linalg.norm(FIRST_DIR)>1 else np.array([0.,-1.])
+# bare interior of the ring in sheet coordinates (for the reserved-absence check)
+INT=np.zeros((SH,SH),np.uint8); cv2.fillPoly(INT,[LP.astype(np.int32)],1); INT[cv2.dilate((D>0.05).astype(np.uint8),np.ones((9,9),np.uint8))>0]=0
 rng=np.random.default_rng(9)
 grain=cv2.GaussianBlur(rng.normal(0,1,(SH//2,SH//2)).astype(np.float32),(0,0),1.2); grain=cv2.resize(grain,(SH,SH))*5.0  # handmade paper tooth, +-3 levels
 # ---------------- B47: hammer poses (source frame per film frame) and measured blow speeds ----------------
 trk={t['src']:t for t in json.load(open(CELL+'/layers/hammer/track.json')) if t.get('area',0)>0}
-pose={}
-for i,sidx in enumerate([264,265,266,267,268,269,270]): pose[T_enter-2+i]=sidx           # arrival: big on the tick
-f=T_enter+5
+pose={}; href={}                       # film frame -> source matte ; film frame -> source point that sits on the strike target
+def hp(sidx): return np.array([trk[sidx]['head_x'],trk[sidx]['head_y']])
+REF_A=hp(283); REF_B=hp(298)           # contact points of the two different real strokes (the hand has drawn back between them)
+f=T_enter-2                                                                              # arrival: no descent, the raised hand slides in from the right edge (puppet move) while the real raise plays
 for sidx in [271,272,273,274,275,276,277,278,279]:
     pose[f]=sidx; pose[f+1]=sidx; f+=2                                                    # slow raise on twos
 hold1=(f,T_soft-5)
 for g in range(f,T_soft-4): pose[g]=279                                                   # expressive hold, raised
-for i,sidx in enumerate([281,282,283,284,285]): pose[T_soft-4+i]=sidx                     # soft blow, contact pose 285 on the tick
-pose[T_soft+1]=286; pose[T_soft+2]=286
+for i,sidx in enumerate([281,281,282,282,283]): pose[T_soft-4+i]=sidx                     # SOFT: the first real stroke, on twos, short travel; lands on the arm's shoulder, not the head
+pose[T_soft+1]=284; pose[T_soft+2]=285
+for g in range(T_enter-2,T_soft+3): href[g]=REF_A
 f=T_soft+3
-for sidx in [287,288,289,290]: pose[f]=sidx; pose[f+1]=sidx; f+=2                         # wind-up higher
-hold2=(f,T_hard-4)
-for g in range(f,T_hard-3): pose[g]=290                                                   # second hold, high
-for i,sidx in enumerate([289,288,287,286]): pose[T_hard-3+i]=sidx                         # hard blow = the real raise run backwards
-pose[T_hard+1]=286; pose[T_hard+2]=285
-for i,sidx in enumerate([286,287,288,289,290,291,292,293,294,295]): pose[T_hard+3+i]=sidx # lifts away and leaves
-def hp(sidx): return np.array([trk[sidx]['head_x'],trk[sidx]['head_y']])
-v_soft=float(np.linalg.norm(hp(285)-hp(281))/4); v_hard=float(np.linalg.norm(hp(286)-hp(289))/3)   # source px per shown frame
-STRIKE=hp(285)                                                                             # source point that lands on the pickup head
+for i,sidx in enumerate([286,287,288,289,290]):
+    pose[f]=sidx; href[f]=REF_A+(REF_B-REF_A)*(i+1)/5; f+=1                               # wind-up, real frames forward; the hand draws back (as it does in the footage)
+hold2=(T_soft+19,T_hard-8)
+for g in range(f,T_hard-7): pose[g]=290; href[g]=REF_B                                    # second hold, high, through the dark lap
+for i,sidx in enumerate([291,292,293,294,295,296,297,298]): pose[T_hard-7+i]=sidx; href[T_hard-7+i]=REF_B   # HARD: the second real stroke, forward, on ones, motion blur and all; 298 = contact on the tick
+for i,sidx in enumerate([299,300,301,302,303,304]): pose[T_hard+1+i]=sidx; href[T_hard+1+i]=REF_B           # real follow-through, hammer stays down
+LEAVE=(T_hard+7,T_hard+16)
+for g in range(LEAVE[0],LEAVE[1]): pose[g]=304; href[g]=REF_B                             # then the cut-out is slid out of frame (puppet move)
+v_soft=float(np.linalg.norm(hp(283)-hp(281))/4)                                            # source px per shown frame (281->283 shown over 4 frames)
+v_hard=float(np.linalg.norm(hp(294)-hp(293)))                                              # source px per shown frame (on ones)
 # ---------------- needle in the groove: lateral dynamics, capture rule ----------------
-VT=2*np.pi*R0/P                         # nib speed along the groove, sheet px / frame
+VT=61.74                                # frozen with state/capture.json (r0): groove speed used by the capture model
+VT_REAL=2*np.pi*R0/P                    # the real ring's mean speed under the needle
 OM,ZE,WALL=0.55,0.12,30.0               # groove restoring spring (rad/frame), damping ratio, wall half-width (sheet px)
 SUB=20
 def lateral(J,n=80):
@@ -87,38 +112,20 @@ def capture_rule(theta_deg,theta_c=theta_c): return 'capture' if theta_deg<theta
 esc_soft=lateral(J_soft); esc_hard=lateral(J_hard)
 assert capture_rule(th_soft)=='capture' and not esc_soft[0]
 hard_escapes = capture_rule(th_hard)=='cross' and esc_hard[0]
-# per-frame nib state
-ylat=np.zeros(NF); yv=0.; yy=0.; escaped=False; f_esc=None
-nib=np.zeros((NF,2)); head=np.zeros((NF,2)); anchor=np.zeros((NF,2)); width=np.zeros(NF); on_ring=np.ones(NF,bool); phi_f=np.zeros(NF)
+# per-frame nib state. The hard blow's outcome is decided above (capture_rule + lateral model); the picture follows it.
+f_esc=T_hard if hard_escapes else None
+nib=np.zeros((NF,2)); head=np.zeros((NF,2)); anchor=np.zeros((NF,2)); width=np.zeros(NF); on_ring=np.ones(NF,bool); phi_f=np.zeros(NF); ylat=np.zeros(NF)
+if f_esc: on_ring[f_esc:]=False
 knock=np.zeros(NF); tickf=np.zeros(NF)
 for t in ticks: tickf[t]=1
 knock[T_soft]=J_soft/J_hard; knock[T_hard]=1.0
+RO=json.load(open(CELL+'/runout_frozen.json'))   # the needle's run-out exactly as cells 3 and 4 were built on it (film frames 550-599): replayed, not recomputed
 fs=shots[1]['f0']
-for f in range(fs,NF):
-    if not escaped:
-        if f in ticks: yv+=J_tick*(1 if f not in (T_soft,T_hard) else 0)
-        if f==T_soft: yv+=J_soft
-        if f==T_hard: yv+=J_hard
-        for s in range(SUB):
-            a=-OM*OM*yy-2*ZE*OM*yv; yv+=a/SUB; yy+=yv/SUB
-            if abs(yy)>=WALL and hard_escapes and f>=T_hard: escaped=True; f_esc=f; break
-        phi=2*np.pi*((f-fs)/P-TPH)      # phi=0 (X) under the needle on each tick
-        phi_f[f]=phi; g=ring_pt(phi); d=np.array([-np.sin(phi),-np.cos(phi)])   # camera/turntable heading from the smooth circle, so the kink passes as a bump and does not swing the view
-        nrm=(g-C)/np.linalg.norm(g-C)
-        anchor[f]=g; head[f]=d; nib[f]=g+nrm*yy; ylat[f]=yy; width[f]=ring_w(phi)
-        if escaped:
-            th=math.atan2(yv,VT); hd=d*math.cos(th)+nrm*math.sin(th); hd/=np.linalg.norm(hd)
-            esc=dict(f=f,pos=nib[f].copy(),hd=hd,theta_exit=math.degrees(th),y=yy,d=d.copy(),nrm=nrm.copy()); dist=0.
-    else:
-        t=f-esc['f']; sp=VT*math.exp(-t/5.0)+5.5; dist+=sp
-        nib[f]=esc['pos']+esc['hd']*dist; on_ring[f]=False; ylat[f]=esc['y']
-        k=1-math.exp(-t/6.0); hdv=esc['d']*(1-k)+esc['hd']*k; head[f]=hdv/np.linalg.norm(hdv)
-        anchor[f]=nib[f]-esc['nrm']*esc['y']*math.exp(-t/6.0)
-        width[f]=float(np.clip(96-1.25*sp,22,92))        # nib model: heavy where slow, hairline where quick
+def phase(f): return 2*np.pi*((f-fs)/P-TPH)+PJ      # the kink is under the needle on each tick
 # ---------------- groove sound input (foraged) ----------------
 def rd(p):
     w=wave.open(p); x=np.frombuffer(w.readframes(w.getnframes()),np.int16).astype(np.float32)/32768; return x
-bb=rd(SRC+'/bb.wav'); b3=rd(SRC+'/b3.wav')
+bb=rd(SRC+"/bb.wav")
 spf=SR/FPS; Ps=int(round(P*spf))
 g0=int(515/29.97*SR); groove=bb[g0:g0+Ps].copy()            # exactly one measured revolution of the 1958 record's own track
 grms=np.array([np.sqrt((groove[int(i*spf):int((i+1)*spf)]**2).mean()) for i in range(int(P)+1)]); grms/=grms.max()+1e-9
@@ -135,7 +142,7 @@ def run_instrument(adaptive,events):
             if nov<thr: h=min(HMAX,h+RATE)                # a lap that repeats: go deaf to it, capped (drift cap HMAX)
             else: h=h*0.72                                # novelty: recover
         g=1-h
-        o=dict(f=f,novelty=round(nov,3),threshold=round(thr,3),h=round(h,4),lamp=round(0.45+0.55*g,4),tone=round(max(0.12,g),4),ink=round(max(0.,(g-0.35)/0.65),4))
+        o=dict(f=f,novelty=round(nov,3),threshold=round(thr,3),h=round(h,4),lamp=round(0.60+0.40*g,4),tone=round(max(0.12,g),4),ink=round(max(0.,(g-0.35)/0.65),4))
         st=('rep' if nov<thr else 'new', round(h,1))
         if adaptive and st!=last: log.append(dict(o,change='state %s -> %s'%(last,st))); last=st
         out.append(o); hist.append(e)
@@ -157,6 +164,24 @@ def lapstats(o,k):
 control=dict(input='three identical laps (same groove chunk, same tick, old ink under the nib), no blows',
              fixed=[lapstats(fix3,k) for k in range(3)],adaptive=[lapstats(ada3,k) for k in range(3)])
 lamp=np.array([o['lamp'] if o else 1.0 for o in ada]); tone=np.array([o['tone'] if o else 1.0 for o in ada]); inkg=np.array([o['ink'] if o else 0.0 for o in ada])
+# needle dynamics, after the instrument: the jolt the needle takes at the kink is scaled by the instrument's tone output (a lap it has gone deaf to moves it less)
+yv=0.; yy=0.; esc=None; dist=0.
+for f in range(fs,NF):
+    phi=phase(f); phi_f[f]=phi; u=U(phi); d=np.array([-np.sin(a0+phi),-np.cos(a0+phi)])
+    if on_ring[f]:
+        if f in ticks and f not in (T_soft,T_hard): yv+=0.30*J_c*tone[f]
+        if f==T_soft: yv+=J_soft
+        for s_ in range(SUB):
+            a_=-OM*OM*yy-2*ZE*OM*yv; yv+=a_/SUB; yy+=yv/SUB
+        r,w_=grv(phi); nib[f]=C+(r+yy)*u; anchor[f]=C+rsm(phi)*u; head[f]=d; ylat[f]=yy; width[f]=w_
+    else:
+        q_=RO[f-f_esc]; assert q_['frame']==F0+f
+        if esc is None: esc=dict(f=f,pos=np.array([q_['x'],q_['y']]),hd=IN_DIR.copy())
+        nib[f]=[q_['x'],q_['y']]; hr_=math.radians(q_['heading']); head[f]=[math.cos(hr_),-math.sin(hr_)]; width[f]=q_['width']
+        anchor[f]=anchor[f_esc-1]                         # camera locked where it was at the blow: the needle is seen to travel
+exit_vs_first=math.degrees(math.acos(float(np.clip(IN_DIR@FIRST_DIR,-1,1))))   # angle between the needle's heading as it leaves and the track it refused (first pass at X)
+root_off=float(np.min(np.linalg.norm(LP-np.array([RO[0]['x'],RO[0]['y']]),axis=1)))   # r2: on the present ring the exit heading is only about 11.5 degrees off the first pass (exit_vs_first), under theta_c; what decides the exit is the blow angle th_hard and the wall: the run-out's root must lie outside the groove wall
+assert root_off>WALL, root_off
 rec12=[o['lamp'] for o in ada[f_esc:f_esc+13]] if f_esc else []
 # ---------------- picture ----------------
 def load_rgba(p): return cv2.imread(p,cv2.IMREAD_UNCHANGED)
@@ -166,47 +191,58 @@ def over(dst,rgba,M):
     wr=cv2.warpAffine(rgba,M,(W,W),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_CONSTANT,borderValue=(0,0,0,0)).astype(np.float32)
     a=np.clip(wr[:,:,3:4]/255.,0,1); a=np.clip((a-0.35)/0.3,0,1)        # hard paper edge, not a soft blend
     dst[:]=dst*(1-a)+wr[:,:,:3]*a; return a[:,:,0]
-lines=[]; ink_lap={}; mattew=[]; cumdep=0.
+lines=[]; ink_lap={}; mattew=[]; cumdep=0.; interior=[]; armw=[]; guard=[]
 src0=[515+int(round(i*29.97/24)) for i in range(shots[0]['f1'])]
+RHO=math.radians(15); RR=np.array([[math.cos(RHO),math.sin(RHO)],[-math.sin(RHO),math.cos(RHO)]])   # hammer cut-out: mirrored, then tipped 15 degrees so the hand comes down from the upper right, outside the ring
 for f in range(NF):
     s=shot_of(f)
     if s['id']=='S0':
         im=cv2.imread(f'{SRC}/bb/{src0[f]:04d}.png')[:,40:280]; fr=cv2.resize(im,(W,W),interpolation=cv2.INTER_CUBIC).astype(np.float32)
     else:
-        # ink laid this frame (only where the nib is in contact)
         if f>fs:
             if on_ring[f]:
-                add=14.0*inkg[f]/P; cumdep+=add                           # width the nib adds this frame (sheet px), from the instrument
-                stamp(anchor[f-1],anchor[f],width[f]+cumdep); given=add
+                add=0.0*inkg[f]/P; cumdep+=add   # r2: the needle lays no new ink on the ring (cells 3-4 never drew it); the instrument's ink output stays a logged number                            # width the nib adds this frame (sheet px), from the instrument
+                stamp(ring_pt(phi_f[f-1]),ring_pt(phi_f[f]),width[f]+cumdep); given=add
             else:
                 stamp(nib[f-1],nib[f],width[f]); given=width[f]
             lap=int((f-fs)/P-TPH+1); ink_lap[lap]=ink_lap.get(lap,0)+ (given if on_ring[f] else 0)
-            lines.append(dict(i=len(lines),cell='stuck',frame=F0+f,x=round(float(nib[f][0]),1),y=round(float(nib[f][1]),1),width=round(float(width[f]+(cumdep if on_ring[f] else 0)),2),
+            if not on_ring[f]: lines.append(dict(RO[f-f_esc],i=len(lines)))
+            else: lines.append(dict(i=len(lines),cell='stuck',frame=F0+f,x=round(float(nib[f][0]),1),y=round(float(nib[f][1]),1),width=round(float(width[f]+(cumdep if on_ring[f] else 0)),2),
                               heading=round(math.degrees(math.atan2(-head[f][1],head[f][0])),2),nib_id='needle',contact=True,ink_given=round(float(given),3),on_old_track=bool(on_ring[f])))
-        sc=s['scale']; N=np.array(s['N'],float); hd=head[f]
-        # rotate so that the heading points up the screen; nib anchor fixed at N
-        c,sn=-hd[1],hd[0]            # R maps hd -> (0,-1)
+        sc=s['scale']; N=np.array(s['N'],float); hd=head[f] if on_ring[f] else head[f_esc-1]
+        c,sn=-hd[1],hd[0]            # R maps hd -> (0,-1): heading up the screen, nib anchor fixed at N
         Rm=np.array([[c,sn],[-sn,c]])*sc
-        assert abs((Rm@hd)[0])<1e-6*sc+1e-6 and (Rm@hd)[1]<0
         M=np.hstack([Rm,(N-Rm@anchor[f]).reshape(2,1)])
+        if s['id']=='S4': Rm=np.eye(2)*sc; M=np.hstack([Rm,(N-Rm@np.array([1330.,960.])).reshape(2,1)])
         cov=cv2.warpAffine(D,M,(W,W),flags=cv2.INTER_AREA if sc<1 else cv2.INTER_LINEAR,borderValue=0)
         gr=cv2.warpAffine(grain,M,(W,W),flags=cv2.INTER_LINEAR,borderValue=0)
+        inside=cv2.warpAffine(INT,M,(W,W),flags=cv2.INTER_NEAREST,borderValue=0)
         cov=np.clip(cov,0,1)[:,:,None]
         fr=(PAPER+gr[:,:,None])*(1-cov)+INK*cov
-        # pickup arm: tip on the nib, arm reaching in from the right, outside the ring
-        tip=N+Rm@(nib[f]-anchor[f]); k=s['arm']
-        bounce=-abs(ylat[f])*0.25*sc if on_ring[f] else 0
-        rot=math.radians(-0.25*ylat[f]) if on_ring[f] else 0
+        # pickup arm: tip on the nib, arm reaching in from the right, outside the ring. Its shudder is the needle's lateral motion, enlarged.
+        tip=M[:,:2]@nib[f]+M[:,2]; k=s['arm']
+        bounce=-abs(ylat[f])*3.0*sc if on_ring[f] else 0
+        rot=math.radians(-0.6*ylat[f]) if on_ring[f] else 0
         ca,sa=math.cos(rot)*k,math.sin(rot)*k; A=np.array([[ca,-sa],[sa,ca]])
-        Ma=np.hstack([A,(tip+np.array([0,bounce])-A@np.array([11.,40.])).reshape(2,1)])
-        over(fr,arm[f%40],Ma)
-        # hammer hand
+        Ma=np.hstack([A,(tip+np.array([0,bounce])-A@np.array([6.,40.])).reshape(2,1)])
+        pa=over(fr,arm[f%40],Ma); xs=np.nonzero(pa.max(0)>0.5)[0]; armw.append(dict(f=f,shot=s['id'],width_px=int(xs.max()-xs.min()+1) if len(xs) else 0))
+        photo=pa>0.5
         if s['ham'] and f in pose:
-            kh=s['ham']; target=tip+np.array([30.,-8.*k])            # top of the pickup head
-            tgt_rest=N+np.array([30.,-8.*k])
-            Mh=np.array([[kh,0,tgt_rest[0]-kh*STRIKE[0]],[0,kh,tgt_rest[1]-kh*STRIKE[1]]])
-            a=over(fr,ham[pose[f]],Mh); xs=np.nonzero(a.max(0)>0.5)[0]
+            SOFT_T=np.array([0.27*118*min(k,6.0)*(0.8 if s['id']=='S2' else 1),-0.30*50*k]); HARD_T=np.array([0.20*118*k,-0.50*50*k])   # soft: on the arm's shoulder, further out; hard: on the pickup head end
+            q=float(np.clip((f-(T_soft+2))/16.0,0,1)) if s['id']=='S3' else 0.; q=q*q*(3-2*q)   # after the soft blow the hand draws back and comes nearer (ref and scale move together over 16 frames, then hold still)
+            kh=s['ham']; Lh=kh*RR@np.diag([-1.,1.])
+            hr=REF_A*(1-q)+REF_B*q if T_soft+2<f<T_hard-7 else href[f]
+            base=N+SOFT_T*(1-q)+HARD_T*q
+            if f<T_enter+8: base=base+np.array([520.,-60.])*(1-(f-(T_enter-2))/10.0)**2
+            if f>=LEAVE[0]: base=base+np.array([70.,-45.])*(f-LEAVE[0]+1)**1.3
+            for dx in range(0,241,12):                                        # guard: if any of the cut-out would lie over the bare interior, it is moved outward until none does
+                tgt=base+np.array([dx,0.]); Mh=np.hstack([Lh,(tgt-Lh@hr).reshape(2,1)])
+                wr_=cv2.warpAffine(ham[pose[f]][:,:,3],Mh,(W,W),flags=cv2.INTER_LINEAR,borderValue=0)
+                if not ((wr_>100)&(inside>0)).any(): break
+            guard.append(dx)
+            a=over(fr,ham[pose[f]],Mh); xs=np.nonzero(a.max(0)>0.5)[0]; photo|=a>0.5
             mattew.append(dict(f=f,src=pose[f],width_px=int(xs.max()-xs.min()+1) if len(xs) else 0))
+        interior.append(dict(f=f,shot=s['id'],photo_px_inside=int((photo&(inside>0)).sum()),interior_px=int((inside>0).sum())))
         fr=fr*lamp[f]
     cv2.imwrite(f'{FR}/{f:04d}.png',np.clip(fr,0,255).astype(np.uint8))
 # ---------------- sound ----------------
@@ -215,10 +251,19 @@ def place(buf,x,at,gain=1.0):
     a=int(at); b=min(len(buf),a+len(x)); 
     if b>a: buf[a:b]+=x[:b-a]*gain
 def env_frames(v): return np.interp(np.arange(n)/spf,np.arange(NF)+0.5,v)
-bed=b3[int(2.0*SR):int(2.0*SR)+n].copy(); bed*=0.05/ (np.sqrt((bed**2).mean())+1e-9)        # foraged bed, continuous, about -26 dBFS RMS
+# foraged bed: optical-track surface noise from 'Going Steady?' (1951), clip 5.0-6.5 s, a stretch with no voiced sound in it (see audio_check in b47.json).
+# The 1942 track used in r0 is dropped: its statistics are those of speech or music and it could not be auditioned.
+gs=rd(SRC+'/bed_e3bb83b5.wav'); q0=gs[int(5.0*SR):int(6.5*SR)].copy(); xf=2400; r_=np.linspace(0,1,xf)
+pal=[]; cur=q0
+while sum(len(x) for x in pal)<n+len(q0):
+    pal.append(cur); cur=cur[::-1]                                                         # forward, backward, forward: no splice click, no fixed-length repeat heard as a cycle of the same direction
+bed=np.concatenate(pal)[:n].copy(); bed*=0.035/(np.sqrt((bed**2).mean())+1e-9)
+def lowpass(x,fc):
+    X=np.fft.rfft(x); fq=np.fft.rfftfreq(len(x),1/SR); X*=1/(1+(fq/fc)**8); return np.fft.irfft(X,len(x)).astype(np.float32)
+groove=lowpass(groove,350.0)                                                               # the record's own sound kept below 350 Hz: no intelligible words can pass, whatever is on the track
 tone_env=env_frames(tone)
 gbus=np.zeros(n)
-place(gbus,bb[g0:g0+shots[0]['f1']*int(spf)],0,1.0)                                      # the record shot plays its own track in source time
+place(gbus,lowpass(bb[g0:g0+shots[0]['f1']*int(spf)].copy(),350.0),0,1.0)                                      # the record shot plays its own track in source time
 fade=np.ones(Ps); fade[:240]=np.linspace(0,1,240); fade[-240:]=np.linspace(1,0,240)
 start=tick(1)*spf; k=0
 end_groove=(f_esc if f_esc else NF)*spf
@@ -229,8 +274,9 @@ gbus[int(end_groove):]=0
 gbus*=0.11/(np.sqrt((groove**2).mean())+1e-9)
 gbus[int(fs*spf):]*=tone_env[int(fs*spf):]
 if f_esc:
-    m_=n-int(end_groove); seg=bb[int(2.0*SR):int(2.0*SR)+m_].copy(); seg*=0.10/(np.sqrt((seg**2).mean())+1e-9)
-    place(gbus,seg*tone_env[int(end_groove):int(end_groove)+m_],end_groove,1.0)   # off the groove: a different, non-repeating stretch of the same record's track
+    m_=n-int(end_groove); seg=gs[int(4.6*SR):int(4.6*SR)+m_].copy(); seg=seg-lowpass(seg,900.0); seg*=0.09/(np.sqrt((seg**2).mean())+1e-9)
+    spd=env_frames(np.concatenate([[0],np.linalg.norm(np.diff(nib,axis=0),axis=1)]))[int(end_groove):int(end_groove)+m_]
+    place(gbus,seg*tone_env[int(end_groove):int(end_groove)+m_]*np.clip(0.35+spd/40.0,0,1.6),end_groove,1.0)   # off the groove: the same surface noise, its upper band only, level following the nib's speed over bare paper
 # handmade tone from the line score: 220 Hz + partials, amplitude follows the width under the nib, level from the instrument
 wenv=env_frames(np.where(np.arange(NF)>=fs,width/90.0,0)); f1=220.0
 tn=sum(a*np.sin(2*np.pi*f1*h*t+ph) for h,a,ph in [(1,1,0),(2,0.5,1),(3,0.33,2),(4.02,0.2,0.5),(5,0.12,1.3)])
@@ -272,30 +318,31 @@ for s in shots:
     else: r['source']=dict(clip=None,note='handmade sheet; represented time = turntable phase; needle arm from 71e98a2b loop frames (f mod 40); hammer from b3ef2f32 source frames per build pose table')
     reg.append(r)
 reg_out=dict(clock=clock,period_film_frames=P,tick_phase_rev=TPH,shots=reg,
+    period_status='UNCONFIRMED. Every boundary in this register is k times one measured period (47.12 film frames) whose autocorrelation peak is weak (0.20) on a 1.5-revolution window. Second shot (clip frames 446-511) peaks at 29.62 source frames; read as a half turn that is 59.24, 0.7 percent from 58.84; read as a full turn it would be 121 rpm, which no record speed matches. Neither 33 1/3 (53.9 source frames) nor 45 (40.0) nor 78 (23.1) is where the peak is. If the true period is a multiple or fraction of this one, the cuts are on multiples or fractions of a turn, not on turns.',
     gaps=[dict(what='cell end',frame=NF,exact_boundary=round(7*P,2),error_frames=round(NF-7*P,2),note='the cell end is fixed by plan.json at film frame 599/600; it is 6.2 frames after revolution boundary 7. Left visible, not hidden.'),
           dict(what='source time of sheet shots',note='the sheet shots have no source time; only represented phase'),
           dict(what='revolutions not covered by real footage',note='revs 1-7 are represented by the handmade sheet; only rev 0-1 is real record footage')],
     max_cut_error_frames=max(abs(r['cut_in_error_frames']) for r in reg))
 json.dump(reg_out,open(CELL+'/register.json','w'),indent=1)
-json.dump(dict(mapping='S015 adaptive; see cells/stuck/build/render.py run_instrument',drift_cap='h<=1.0 so lamp>=0.45',changes=alog,per_frame=[o for o in ada if o],control=control,
+json.dump(dict(mapping='S015 adaptive; see cells/stuck/build/render.py run_instrument',drift_cap='h<=1.0 so lamp>=0.60',changes=alog,per_frame=[o for o in ada if o],control=control,
                laps=laps,recovery=dict(escape_frame=f_esc,lamp_next_12=rec12,frames_to_0p9=next((i for i,v in enumerate(rec12) if v>=0.9),None))),open(CELL+'/instrument.json','w'),indent=0)
-json.dump(dict(owner='cell stuck (S015)',range=[0.45,1.0],film_frames=[F0,F0+NF-1],lamp=[round(float(v),4) for v in lamp],
-               mapping=dict(fn='run_instrument in cells/stuck/build/render.py',rate_per_frame=0.30/P,threshold='0.10+0.55*h',recover='h*=0.72 per novel frame',cap=1.0,outputs='lamp=0.45+0.55*(1-h); tone=max(0.12,1-h); ink=max(0,(1-h-0.35)/0.65)')),open(STATE+'/lamp.json','w'),indent=0)
+json.dump(dict(owner='cell stuck (S015)',range=[0.60,1.0],film_frames=[F0,F0+NF-1],lamp=[round(float(v),4) for v in lamp],
+               mapping=dict(fn='run_instrument in cells/stuck/build/render.py',rate_per_frame=0.30/P,threshold='0.10+0.55*h',recover='h*=0.72 per novel frame',cap=1.0,outputs='lamp=0.60+0.40*(1-h); tone=max(0.12,1-h); ink=max(0,(1-h-0.35)/0.65)')),open(STATE+'/lamp.json','w'),indent=0)
 cap=dict(theta_c_deg=round(theta_c,2),rule='angle between nib heading and old track below theta_c: capture (follows old track); at or above: cross',
-    derived_from=dict(model='needle in groove: lateral spring OM=%.2f rad/frame, damping ratio %.2f, wall half-width %.0f sheet px, groove speed %.2f px/frame (2*pi*R/P)'%(OM,ZE,WALL,VT),
+    derived_from=dict(model='needle in groove: lateral spring OM=%.2f rad/frame, damping ratio %.2f, wall half-width %.0f sheet px, groove speed %.2f px/frame (frozen from r0; the real ring gives %.2f)'%(OM,ZE,WALL,VT,VT_REAL),
       J_c_px_per_frame=round(J_c,2),soft=dict(hammer_head_speed_src_px_per_frame=round(v_soft,2),J=round(J_soft,2),theta_deg=round(th_soft,2),peak_excursion_px=round(float(max(np.abs(esc_soft[2]))),1),outcome=capture_rule(th_soft)),
-      hard=dict(hammer_head_speed_src_px_per_frame=round(v_hard,2),J=round(J_hard,2),theta_deg=round(th_hard,2),outcome=capture_rule(th_hard),escape_frame_cell=f_esc,exit_angle_deg=round(esc['theta_exit'],2) if f_esc else None),
+      hard=dict(hammer_head_speed_src_px_per_frame=round(v_hard,2),J=round(J_hard,2),theta_deg=round(th_hard,2),outcome=capture_rule(th_hard),escape_frame_cell=f_esc,exit_heading_vs_refused_track_deg=round(exit_vs_first,2) if f_esc else None),
       gain_note='one gain maps hammer-head speed to needle speed; it is set so the soft blow is 0.6 of J_c. The hard blow is then decided by the measured speed ratio %.2f (it would have failed below 1.67).'%(v_hard/v_soft)),
     frozen=True,evidence='structurally verified (computed); blow speeds measured from mattes')
 json.dump(cap,open(STATE+'/capture.json','w'),indent=1)
 L=NF-1
 json.dump(dict(cell='stuck',film_frame=F0+L,nib=dict(id='needle',x=round(float(nib[L][0]),1),y=round(float(nib[L][1]),1),heading_deg=round(math.degrees(math.atan2(-head[L][1],head[L][0])),2),speed_px_per_frame=round(float(np.linalg.norm(nib[L]-nib[L-1])),2),width=round(float(width[L]),1)),
-    lamp=round(float(lamp[L]),4),ink=dict(file='cells/stuck/line_stuck.json',samples=len(lines),note='state/line.json was absent at build time; these samples use its schema and are to be appended by the editor after cell 1'),
+    lamp=round(float(lamp[L]),4),ink=dict(file='cells/stuck/line_stuck.json',samples=len(lines),note='needle samples in the schema of state/line.json, drawn over cell 1 ink read from that file; to be appended by the editor (this maker does not write to line.json)'),
     X=[float(Xp[0]),float(Xp[1])],ring=ring_src,ring_centre=[float(C[0]),float(C[1])],ring_radius=R0,escape=dict(film_frame=F0+f_esc if f_esc else None,point=[round(float(esc['pos'][0]),1),round(float(esc['pos'][1]),1)] if f_esc else None),
     tone_hz=220.0,revolution_period_frames=P),open(STATE+'/handover_stuck.json','w'),indent=1)
 json.dump(lines,open(CELL+'/line_stuck.json','w'))
 json.dump(dict(sync=sync,hold_frames=dict(first=[hold1[0],hold1[1]],first_len=hold1[1]-hold1[0]+1,second=[hold2[0],hold2[1]],second_len=hold2[1]-hold2[0]+1),
     hammer_matte_width_px=dict(min=min(m['width_px'] for m in mattew if m['width_px']),median=float(np.median([m['width_px'] for m in mattew])),max=max(m['width_px'] for m in mattew),frames_visible=len(mattew),distinct_source_mattes=len(set(pose.values()))),
-    quietest_half_second_dBFS=round(float(mn),1),ticks=ticks,T=dict(enter=T_enter,soft=T_soft,hard=T_hard,escape=f_esc)),open(CELL+'/b47.json','w'),indent=1)
+    quietest_half_second_dBFS=round(float(mn),1),interior=dict(max_photo_px_inside_ring=max(i['photo_px_inside'] for i in interior),by_shot={k:max(i['photo_px_inside'] for i in interior if i['shot']==k) for k in ('S1','S2','S3')},frames_checked=len(interior),hammer_frames_moved_by_guard=int(sum(1 for g in guard if g>0)),max_guard_shift_px=int(max(guard))),arm_width_px={k:float(np.median([a['width_px'] for a in armw if a['shot']==k])) for k in ('S1','S2','S3')},blows=dict(soft=dict(mattes=[281,282,283],contact_matte=283,shown='on twos',v=round(v_soft,2)),hard=dict(mattes=list(range(291,299)),contact_matte=298,shown='on ones',v=round(v_hard,2))),exit_vs_first_deg=round(exit_vs_first,2),ticks=ticks,T=dict(enter=T_enter,soft=T_soft,hard=T_hard,escape=f_esc)),open(CELL+'/b47.json','w'),indent=1)
 print(json.dumps(dict(P=P,cuts=[(r['shot'],r['screen_frames_cell'],r['cut_in_error_frames']) for r in reg],theta=(th_soft,theta_c,th_hard),v=(v_soft,v_hard),f_esc=f_esc,sync=sync,laps=laps,control=control,rec12=rec12,quiet=mn,
-   hold=(hold1,hold2),nib_end=nib[L].tolist(),matte=min(m['width_px'] for m in mattew if m['width_px'])),indent=0,default=str))
+   hold=(hold1,hold2),nib_end=nib[L].tolist(),matte=min(m['width_px'] for m in mattew if m['width_px']),interior=max(i['photo_px_inside'] for i in interior),PJ=math.degrees(PJ),R0=R0,C=C.tolist(),exit=exit_vs_first),indent=0,default=str))

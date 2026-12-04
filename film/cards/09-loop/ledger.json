@@ -1,0 +1,579 @@
+{
+ "scions": {
+  "B29": "cv2.grabCut in every cell (see matte_log)",
+  "B30": "not run: no SAM model is installed",
+  "B31": "alpha mattes: edge-band estimate (cell 1), feather (cells 2, 4), local band matte (cell 3)",
+  "B54": "provenance_graph",
+  "S183": "derivations (cell ledgers) + assembly",
+  "S215": "chain_of_reference"
+ },
+ "matte_log": {
+  "cross": {
+   "file": "cells/cross/layers/mattes.json",
+   "layers": {
+    "boxes": null,
+    "source_space": 2,
+    "frames": 136
+   }
+  },
+  "mend": {
+   "file": "cells/mend/layers/mattes.json",
+   "layers": {
+    "rod": 47,
+    "spider": 41
+   }
+  },
+  "round": {
+   "file": "cells/round/ledger.json derivation",
+   "count": 116,
+   "method": "luminance-seeded mask -> cv2.grabCut (4 it.) -> largest component -> alpha in the edge band from local fg/bg means"
+  },
+  "stuck": {
+   "file": "cells/stuck/ledger.json derivation",
+   "hammer": 74,
+   "arm": 40,
+   "method": "temporal-median difference seed / polygon seed -> cv2.grabCut -> Gaussian-feathered alpha"
+  },
+  "coda": {
+   "file": "cells/mend/layers/spider",
+   "count": 27,
+   "method": "re-use of cell 4 spider mattes (GrabCut + feather); composited with a hard alpha threshold ramp 0.25-0.75; no new cut made by the editor"
+  }
+ },
+ "provenance_graph": {
+  "nodes": [
+   {
+    "id": "card",
+    "kind": "reference",
+    "file": "ref/card.png",
+    "sha": "0a7f12cb58372b15"
+   },
+   {
+    "id": "geometry",
+    "kind": "measurement",
+    "file": "ref/geometry.json",
+    "from_": [
+     "card"
+    ]
+   },
+   {
+    "id": "F-round-c3c494ef",
+    "kind": "foraged",
+    "title": "Caught Mapping (1940)",
+    "url": "https://www.movingimagearchive.com/sources/caught-mapping-acde4511?clip=c3c494ef-dcb3-5ef5-8705-a1dd1b3bce5b"
+   },
+   {
+    "id": "F-round-acefc60e",
+    "kind": "foraged",
+    "title": "The Unique Contribution (Part II) (1959)",
+    "url": "https://www.movingimagearchive.com/sources/unique-contribution-the-part-ii-625b9677?clip=acefc60e-aea6-533e-ab80-73a1daef5766"
+   },
+   {
+    "id": "F-stuck-11bb2e14",
+    "kind": "foraged",
+    "title": "Have I Told You Lately That I Love You? (1958)",
+    "url": "https://www.movingimagearchive.com/sources/have-i-told-you-lately-that-i-love-you-0e6a48dc?clip=11bb2e14-0ce1-55e5-af10-8b4aeb36d9c1"
+   },
+   {
+    "id": "F-stuck-b3ef2f32",
+    "kind": "foraged",
+    "title": "Command Performance (1942)",
+    "url": "https://www.movingimagearchive.com/sources/command-performance-66691535?clip=b3ef2f32-ea89-5744-8940-c804848c95e0"
+   },
+   {
+    "id": "F-stuck-71e98a2b",
+    "kind": "foraged",
+    "title": "Back of the Mike (1938)",
+    "url": "https://www.movingimagearchive.com/sources/back-of-the-mike?clip=71e98a2b-3b6f-5ca4-a025-e15ba7dc4ba7"
+   },
+   {
+    "id": "F-stuck-e3bb83b5",
+    "kind": "foraged",
+    "title": "Going Steady? (1951)",
+    "url": "https://www.movingimagearchive.com/sources/going-steady?clip=e3bb83b5-32cd-56ae-a49f-b377cc6853f2"
+   },
+   {
+    "id": "F-cross-f1c85218",
+    "kind": "foraged",
+    "title": "Winter in Den Haag / IJs in Den Haag (1922)",
+    "url": "https://www.movingimagearchive.com/sources/winter-in-den-haag-ijs-in-den-haag?clip=f1c85218-f24c-5b8c-ab06-6279bd4a2c43"
+   },
+   {
+    "id": "F-cross-e3bb83b5",
+    "kind": "foraged",
+    "title": "Going Steady? (1951)",
+    "url": "https://www.movingimagearchive.com/sources/going-steady?clip=e3bb83b5-32cd-56ae-a49f-b377cc6853f2"
+   },
+   {
+    "id": "F-mend-b9bbcf68",
+    "kind": "foraged",
+    "title": "Spider Engineers (1956)",
+    "url": "https://www.movingimagearchive.com/sources/spider-engineers-009137b7?clip=b9bbcf68-2f2a-504d-820d-f7053de9821f"
+   },
+   {
+    "id": "F-mend-8a8be5c4",
+    "kind": "foraged",
+    "title": "Spider Engineers (1956)",
+    "url": "https://www.movingimagearchive.com/sources/spider-engineers-009137b7?clip=8a8be5c4-8f70-54bc-a26c-af72609fd628"
+   },
+   {
+    "id": "F-mend-e3bb83b5",
+    "kind": "foraged",
+    "title": "Going Steady? (1951)",
+    "url": "https://www.movingimagearchive.com/sources/going-steady?clip=e3bb83b5-32cd-56ae-a49f-b377cc6853f2"
+   },
+   {
+    "id": "F-coda-8a8be5c4",
+    "kind": "foraged",
+    "title": "Spider Engineers (1956)",
+    "url": "https://www.movingimagearchive.com/sources/spider-engineers-009137b7?clip=8a8be5c4-8f70-54bc-a26c-af72609fd628"
+   },
+   {
+    "id": "F-coda-e3bb83b5",
+    "kind": "foraged",
+    "title": "Going Steady? (1951)",
+    "url": "https://www.movingimagearchive.com/sources/going-steady?clip=e3bb83b5-32cd-56ae-a49f-b377cc6853f2"
+   },
+   {
+    "id": "mattes-round",
+    "kind": "mattes (cv2.grabCut + alpha; no SAM)",
+    "from_": [
+     "F-round-c3c494ef"
+    ]
+   },
+   {
+    "id": "frames-round",
+    "kind": "cell frames",
+    "file": "sources/round/frames-main",
+    "n": 264,
+    "from_": [
+     "mattes-round",
+     "ink"
+    ],
+    "clip_sha": "0890fafa53dc1073"
+   },
+   {
+    "id": "stem-round",
+    "kind": "cell sound stem",
+    "file": "sources/round/mix.wav",
+    "sha": "ad32bdce542f0f47",
+    "from_": [
+     "F-round-c3c494ef",
+     "F-round-acefc60e",
+     "ink"
+    ]
+   },
+   {
+    "id": "mattes-stuck",
+    "kind": "mattes (cv2.grabCut + alpha; no SAM)",
+    "from_": [
+     "F-stuck-11bb2e14",
+     "F-stuck-b3ef2f32",
+     "F-stuck-71e98a2b"
+    ]
+   },
+   {
+    "id": "frames-stuck",
+    "kind": "cell frames",
+    "file": "sources/stuck/frames-stuck",
+    "n": 336,
+    "from_": [
+     "mattes-stuck",
+     "ink"
+    ],
+    "clip_sha": "06051ce557fdf7df"
+   },
+   {
+    "id": "stem-stuck",
+    "kind": "cell sound stem",
+    "file": "sources/stuck/stuck_mix.wav",
+    "sha": "0b60f2a2ce285d68",
+    "from_": [
+     "F-stuck-11bb2e14",
+     "F-stuck-b3ef2f32",
+     "F-stuck-71e98a2b",
+     "F-stuck-e3bb83b5",
+     "ink"
+    ]
+   },
+   {
+    "id": "mattes-cross",
+    "kind": "mattes (cv2.grabCut + alpha; no SAM)",
+    "from_": [
+     "F-cross-f1c85218",
+     "F-cross-e3bb83b5"
+    ]
+   },
+   {
+    "id": "frames-cross",
+    "kind": "cell frames",
+    "file": "sources/cross/frames-cross",
+    "n": 360,
+    "from_": [
+     "mattes-cross",
+     "ink"
+    ],
+    "clip_sha": "3fbc3bcd7d30010d"
+   },
+   {
+    "id": "stem-cross",
+    "kind": "cell sound stem",
+    "file": "sources/cross/cross_mix.wav",
+    "sha": "57791edbd74036cf",
+    "from_": [
+     "F-cross-f1c85218",
+     "F-cross-e3bb83b5",
+     "ink"
+    ]
+   },
+   {
+    "id": "mattes-mend",
+    "kind": "mattes (cv2.grabCut + alpha; no SAM)",
+    "from_": [
+     "F-mend-b9bbcf68",
+     "F-mend-8a8be5c4"
+    ]
+   },
+   {
+    "id": "frames-mend",
+    "kind": "cell frames",
+    "file": "sources/mend/frames-mend",
+    "n": 312,
+    "from_": [
+     "mattes-mend",
+     "ink"
+    ],
+    "clip_sha": "7daf9bc6d6ee3c72"
+   },
+   {
+    "id": "stem-mend",
+    "kind": "cell sound stem",
+    "file": "sources/mend/mend_mix.wav",
+    "sha": "606023a75eb1cb93",
+    "from_": [
+     "F-mend-b9bbcf68",
+     "F-mend-8a8be5c4",
+     "F-mend-e3bb83b5",
+     "ink"
+    ]
+   },
+   {
+    "id": "ink",
+    "kind": "line score",
+    "files": [
+     "state/line.json",
+     "cells/stuck/line_stuck.json",
+     "cells/cross/line_cross.json",
+     "cells/mend/line_mend.json"
+    ],
+    "merged": "build/line_film.json",
+    "samples": 1179
+   },
+   {
+    "id": "final-mask",
+    "kind": "ink mask after the mend",
+    "file": "sources/mend/final_mask.png",
+    "sha": "7176dc2c9c5d620e",
+    "from_": [
+     "ink",
+     "frames-mend"
+    ]
+   },
+   {
+    "id": "coda",
+    "kind": "editor frames 1272-1439",
+    "from_": [
+     "final-mask",
+     "F-coda-8a8be5c4",
+     "geometry"
+    ]
+   },
+   {
+    "id": "coda-sound",
+    "kind": "editor sound",
+    "from_": [
+     "F-coda-e3bb83b5",
+     "ink"
+    ]
+   },
+   {
+    "id": "film",
+    "kind": "film.mp4",
+    "sha": "df3ff09ae057eb4b",
+    "from_": [
+     "frames-round",
+     "frames-stuck",
+     "frames-cross",
+     "frames-mend",
+     "coda",
+     "stem-round",
+     "stem-stuck",
+     "stem-cross",
+     "stem-mend",
+     "coda-sound"
+    ]
+   }
+  ]
+ },
+ "chain_of_reference": [
+  {
+   "step": 1,
+   "what": "plate V057 -> crop ref/card.png -> ref/geometry.json",
+   "by": "director",
+   "evidence": "measured"
+  },
+  {
+   "step": 2,
+   "what": "geometry -> state/x.json ring size and oscillator fit (cells 1, 3)",
+   "evidence": "structurally verified in the cells proofs"
+  },
+  {
+   "step": 3,
+   "what": "ink samples laid by nibs in contact -> sheet masks -> cell frames",
+   "evidence": "measured: every sample has nib id and frame (0 without)"
+  },
+  {
+   "step": 4,
+   "what": "cell 4 final mask -> coda frames; bounding box mapped uniformly onto the card mark box",
+   "evidence": "structurally verified (build/film.py card_view)"
+  },
+  {
+   "step": 5,
+   "what": "last decoded frame of film.mp4 measured against geometry",
+   "evidence": "measured",
+   "numbers": {
+    "evidence": "measured on the last frame decoded from film.mp4 (ink = sum RGB < 300)",
+    "ink_components": 1,
+    "enclosed_paper_regions": 2,
+    "holes": [
+     {
+      "area_px": 66417,
+      "paper_fraction_eroded3": 1.0,
+      "bbox": [
+       160,
+       223,
+       295,
+       301
+      ]
+     },
+     {
+      "area_px": 54862,
+      "paper_fraction_eroded3": 1.0,
+      "bbox": [
+       501,
+       224,
+       297,
+       333
+      ]
+     }
+    ],
+    "loop_area_ratio": 0.826,
+    "bbox_px": [
+     151,
+     205,
+     664,
+     356
+    ],
+    "aspect": 1.865,
+    "card_aspect": 2.03,
+    "aspect_error_pct": -8.1,
+    "aspect_without_hanging_span": 1.919,
+    "stroke_width_px": {
+     "p2": 4.4,
+     "p50": 14.4,
+     "p98": 28.4,
+     "max_over_min_p98_p2": 6.46
+    },
+    "skeleton_junction_clusters": 38,
+    "junction_centres": [
+     [
+      751,
+      232
+     ],
+     [
+      262,
+      229
+     ],
+     [
+      670,
+      222
+     ],
+     [
+      304,
+      223
+     ],
+     [
+      651,
+      230
+     ],
+     [
+      563,
+      250
+     ],
+     [
+      634,
+      238
+     ],
+     [
+      612,
+      244
+     ],
+     [
+      383,
+      248
+     ],
+     [
+      411,
+      271
+     ],
+     [
+      788,
+      273
+     ],
+     [
+      187,
+      301
+     ],
+     [
+      518,
+      313
+     ],
+     [
+      799,
+      301
+     ],
+     [
+      443,
+      313
+     ],
+     [
+      462,
+      348
+     ],
+     [
+      804,
+      337
+     ],
+     [
+      158,
+      358
+     ],
+     [
+      490,
+      364
+     ],
+     [
+      525,
+      400
+     ],
+     [
+      462,
+      382
+     ],
+     [
+      796,
+      419
+     ],
+     [
+      159,
+      417
+     ],
+     [
+      588,
+      440
+     ],
+     [
+      438,
+      453
+     ],
+     [
+      773,
+      454
+     ],
+     [
+      186,
+      472
+     ],
+     [
+      640,
+      464
+     ],
+     [
+      662,
+      472
+     ],
+     [
+      676,
+      476
+     ],
+     [
+      737,
+      501
+     ],
+     [
+      214,
+      500
+     ],
+     [
+      378,
+      511
+     ],
+     [
+      700,
+      524
+     ],
+     [
+      240,
+      513
+     ],
+     [
+      354,
+      524
+     ],
+     [
+      282,
+      526
+     ],
+     [
+      719,
+      556
+     ]
+    ],
+    "skeleton_free_ends": 0,
+    "paper_rgb_median": [
+     249,
+     241,
+     230
+    ],
+    "ink_rgb_median": [
+     30,
+     29,
+     22
+    ],
+    "paper_err": 1,
+    "ink_err": 2
+   }
+  },
+  {
+   "step": 6,
+   "what": "side-by-side.jpg",
+   "evidence": "perceptually judged by the editor only; no independent judge",
+   "broken_links": [
+    "cell 2 renders an earlier ring than cells 1, 3, 4 (stale)",
+    "needle run-out root is 46 sheet px from the present ring"
+   ]
+  }
+ ],
+ "assembly_derivation": [
+  "cell PNG frames (sources/<cell>/frames-*) hard-linked in film order, unaltered",
+  "coda frames from sources/mend/final_mask.png + spider mattes (build/film.py coda)",
+  "cell stems concatenated sample-exact; coda sound from the 1951 bed + cells/round/build/score.py render_tone on line samples",
+  "two-pass libx264 860k + AAC 112k"
+ ],
+ "cell_ledgers": [
+  "cells/round/ledger.json",
+  "cells/stuck/ledger.json",
+  "cells/cross/ledger.json",
+  "cells/mend/ledger.json"
+ ]
+}

@@ -3,67 +3,118 @@
   "frequency_ratio": 2.0,
   "phase_rad": 0.0,
   "ring_ratio": "1:1 (x = cx + R cos t, y = cy - R sin t)",
-  "target_closure_error_px": 3.2155493553843715e-13,
-  "nib_closure_error_px": 19.3,
-  "note_closure": "target closure: distance between the oscillator target at th_x=0 and th_x=pi (both X). nib closure: nearest the crossing pass of the sprung nib comes to X",
+  "target_closure_error_px": 2.2737367544323206e-13,
+  "nib_closure_error_px": 19.5,
+  "note_closure": "target closure: distance between the oscillator target at th_x=0 and th_x=pi (both the apex). nib closure: distance from the bank apex to where the sprung nib actually crossed its outgoing pass",
+  "params": {
+   "_note": "One parameter file for cell cross, read by build/sim.py (and through it by render.py and measure.py). Nothing is overridden anywhere else.",
+   "apex": [
+    1480.0,
+    1107.0
+   ],
+   "right_lobe": {
+    "A": 1040.0,
+    "B": 420.0,
+    "tilt_deg": -5.0,
+    "_fit": "grid fit: right reach 127/123 of the ring's reach as laid in state/line.json (ink 1012 x 1038 sheet px), height inside the ring's, outgoing arm as near the needle's run-out end as that allows (111 px off)"
+   },
+   "left_lobe": {
+    "A": 600.0,
+    "B": 380.0,
+    "tilt_deg": 7.0,
+    "_fit": "grid least squares to the ring's first stroke, 60-420 sheet px of arc from X (state/line.json), rms 9.6 sheet px"
+   },
+   "RATIO": 2.0,
+   "PHI": 0.0,
+   "OMEGA0": 0.022,
+   "WN": 0.3,
+   "ZETA": 0.7,
+   "FOOT_ANGLE_DEG": 29.2,
+   "PUSH_PERIOD": 22,
+   "PUSH0": 4,
+   "GLIDE_FRAMES": 24,
+   "w_min": 30.0,
+   "w_max": 112.0,
+   "v0": 20.0,
+   "_tuning": "OMEGA0 and WN were chosen from a 5 x 3 scan (proof.md) among the combinations in which the unchanged foot is captured at its first return; in 9 of the 15 it crosses instead."
+  },
   "figure_bbox_sheet": [
-   673,
-   583,
-   2473,
-   1668
+   457,
+   593,
+   2544,
+   1631
   ],
-  "figure_w": 1801,
-  "figure_h": 1086,
-  "aspect": 1.658,
+  "figure_w": 2088,
+  "figure_h": 1039,
+  "aspect": 2.01,
   "ref_aspect": 2.03,
-  "aspect_err_pct": -18.31,
+  "aspect_err_pct": -1.0,
   "crossing_sheet": [
-   1437.7,
-   1161.3
+   1495.9,
+   1095.8
   ],
   "crossing_frac": [
-   0.425,
-   0.533
+   0.498,
+   0.484
   ],
   "ref_crossing_frac": [
    0.492,
    0.488
   ],
   "crossing_err_pct_of_bbox": [
-   -6.74,
-   4.47
+   0.56,
+   -0.39
   ],
   "handedness": {
    "ring": "anticlockwise on screen (cell 1: up from X, over the top to the left)",
    "lobe_signed_area_sign": "clockwise on screen"
-  }
+  },
+  "ring_ink_bbox": [
+   457,
+   594,
+   1468,
+   1631
+  ],
+  "ring_ink_w_h": [
+   1012,
+   1038
+  ],
+  "lobe_centreline_bbox": [
+   1520.7,
+   623.9,
+   2517.1,
+   1460.2
+  ],
+  "left_reach_over_right_reach": 0.991,
+  "card_left_over_right": 0.976,
+  "own_free_ink_samples_inside_ring_beyond_its_line": 0
  },
  "B41": {
-  "width_max": 77.9,
-  "width_min": 38.6,
-  "max_over_min": 2.02,
-  "corr_width_speed": -0.546,
-  "n": 153,
-  "stop_frame_local": 291,
-  "stop_frame_film": 891,
+  "width_max": 85.8,
+  "width_min": 39.2,
+  "max_over_min": 2.19,
+  "corr_width_speed": -0.445,
+  "n": 144,
+  "stop_frame_local": 319,
+  "stop_frame_film": 919,
   "cuff": {
    "link_length_px": 180.0,
-   "peak_px_whole_scene": 52.2,
-   "px_at_stop": 12.19,
-   "frames_to_under_1px_after_stop": 14,
-   "zero_crossings_after_stop": 6,
-   "max_px_last_24_frames": 0.0005
+   "peak_px_whole_scene": 67.1,
+   "px_at_stop": 12.5,
+   "frames_to_under_1px_after_stop": 15,
+   "zero_crossings_after_stop": 3,
+   "max_px_last_24_frames": 0.4931
   },
   "hem": {
    "link_length_px": 288.0,
-   "peak_px_whole_scene": 152.6,
-   "px_at_stop": 14.41,
+   "peak_px_whole_scene": 169.0,
+   "px_at_stop": 30.33,
    "frames_to_under_1px_after_stop": 15,
-   "zero_crossings_after_stop": 3,
-   "max_px_last_24_frames": 0.0052
+   "zero_crossings_after_stop": 2,
+   "max_px_last_24_frames": 0.8466
   },
   "links_off": {
-   "clip": "control_links_off.mp4 (film frames 825-917, silent)",
+   "clip": "control_links_off.mp4 (film frames 836-911, silent)",
    "cuff_max": 0.0,
    "hem_max": 0.0,
    "nib_path_identical": true
@@ -72,23 +123,23 @@
  "S266": {
   "pair": "same score, same state, switch at the second arrival off vs on",
   "identical_before_switch": true,
-  "switch_frame_film": 880,
+  "switch_frame_film": 884,
   "on": {
    "events": [
     {
-     "f": 280,
-     "film": 880,
-     "event": "score arrival at X (th_x = pi)",
+     "f": 284,
+     "film": 884,
+     "event": "score arrival at the apex (th_x = pi)",
      "arrival": 2,
      "switch": true,
      "nib": [
-      1553.6,
-      1251.5
+      1578.8,
+      1172.6
      ]
     },
     {
-     "f": 280,
-     "film": 880,
+     "f": 284,
+     "film": 884,
      "event": "change of foot",
      "blade_angle_deg": 29.2,
      "rule": "cross",
@@ -96,24 +147,37 @@
      "note": "the new blade lies at the crossed-feet angle to the track under the old one; at or above theta_c it leaves that track"
     },
     {
-     "f": 284,
-     "film": 884,
-     "event": "meets the pencil ring",
+     "f": 288,
+     "film": 888,
+     "event": "meets own outgoing track",
      "at": [
-      1437.7,
-      1161.3
+      1495.9,
+      1095.8
      ],
-     "meeting_angle_deg": 79.05,
+     "meeting_angle_deg": 84.6,
      "rule": "cross",
+     "foot": "second",
+     "part": "needle run-out"
+    },
+    {
+     "f": 295,
+     "film": 895,
+     "event": "meets the pencil ring (first stroke)",
+     "at": [
+      1408.1,
+      991.1
+     ],
+     "meeting_angle_deg": 14.25,
+     "rule": "capture",
      "foot": "second"
     },
     {
-     "f": 291,
-     "film": 891,
-     "event": "blade lifts off",
+     "f": 319,
+     "film": 919,
+     "event": "blade lifts off the ring line",
      "at": [
-      1313.2,
-      1025.7
+      1229.5,
+      747.2
      ]
     }
    ]
@@ -121,59 +185,48 @@
   "off": {
    "events": [
     {
-     "f": 280,
-     "film": 880,
-     "event": "score arrival at X (th_x = pi)",
+     "f": 284,
+     "film": 884,
+     "event": "score arrival at the apex (th_x = pi)",
      "arrival": 2,
      "switch": false,
      "nib": [
-      1553.6,
-      1251.5
+      1578.8,
+      1172.6
      ]
     }
    ]
   },
   "path_divergence_px": {
-   "+6": 91.6,
-   "+12": 270.1,
-   "+30": 726.0
+   "+6": 75.3,
+   "+12": 288.2,
+   "+30": 680.6
   },
   "first_arrival": {
    "events": [
     {
-     "f": 125,
-     "film": 725,
-     "event": "score arrival at X (th_x = pi)",
+     "f": 127,
+     "film": 727,
+     "event": "score arrival at the apex (th_x = pi)",
      "arrival": 1,
      "switch": false,
      "nib": [
-      1572.4,
-      1269.0
+      1585.0,
+      1177.0
      ]
     },
     {
-     "f": 130,
-     "film": 730,
-     "event": "meets the pencil ring",
-     "at": [
-      1486.8,
-      1133.0
-     ],
-     "meeting_angle_deg": 43.87,
-     "rule": "cross",
-     "foot": "first"
-    },
-    {
-     "f": 142,
-     "film": 742,
+     "f": 133,
+     "film": 733,
      "event": "meets own outgoing track",
      "at": [
-      1669.2,
-      918.5
+      1531.7,
+      1062.7
      ],
-     "meeting_angle_deg": 7.5,
+     "meeting_angle_deg": 9.46,
      "rule": "capture",
-     "foot": "first"
+     "foot": "first",
+     "part": "needle run-out"
     }
    ]
   },
@@ -223,8 +276,8 @@
    {
     "push_frame_film": 758,
     "body_pulse_frame_film": 759,
-    "sound_onset_frame_film": 757.8,
-    "offset_frames": -1.2
+    "sound_onset_frame_film": 757.9,
+    "offset_frames": -1.1
    },
    {
     "push_frame_film": 780,
@@ -259,58 +312,91 @@
    {
     "push_frame_film": 890,
     "body_pulse_frame_film": 891,
-    "sound_onset_frame_film": 889.9,
+    "sound_onset_frame_film": 887.9,
+    "offset_frames": -3.1
+   },
+   {
+    "push_frame_film": 912,
+    "body_pulse_frame_film": 913,
+    "sound_onset_frame_film": 911.9,
     "offset_frames": -1.1
    }
   ],
-  "max_abs_push_offset_frames": 1.2,
-  "captured_frames": 138,
-  "lamp_at_capture": 0.9964980469355902,
-  "lamp_min": 0.5167304771114312,
-  "lamp_end": 0.9999999999981346
+  "max_abs_push_offset_frames": 3.1,
+  "captured_frames": 151,
+  "lamp_at_capture": 0.9974531250440655,
+  "lamp_min": 0.6154218816538926,
+  "lamp_end": 0.9999999999794447
  },
  "S020": {
   "compiler": "cells/round/build/score.py render_tone (mapping A), unmodified, imported",
   "ring_tone_median_hz": 227.05,
-  "loop2_tone_median_hz": 468.75,
-  "ratio_of_medians_unmatched": 2.0645,
+  "loop2_tone_median_hz": 464.36,
+  "ratio_of_medians_unmatched": 2.0452,
   "ratio_matched_oscillator_phase_median": 2.0,
   "ratio_matched_p10_p90": [
-   1.9976,
-   2.003
+   1.9975,
+   2.002
   ],
-  "n_matched": 96,
+  "n_matched": 106,
   "ring_range_hz": [
    216.8,
-   249.0
+   247.6
   ],
   "loop2_range_hz": [
    439.5,
    493.7
   ],
   "measured_on": "tone stems rendered by the compiler from state/line.json (ring) and line_cross.json (second loop), before the mix",
+  "decoded_mix": {
+   "ring_from": "cells/round/clip.mp4 decoded",
+   "loop2_from": "cells/cross/clip.mp4 decoded, first lap only (new ink)",
+   "ring_median_hz": 227.05,
+   "loop2_median_hz": 470.21,
+   "ratio_of_medians_unmatched": 2.071,
+   "ratio_matched_oscillator_phase_median": 2.0,
+   "ratio_matched_p10_p90": [
+    1.9973,
+    2.0027
+   ],
+   "n": 44
+  },
   "first_ink_frame": 0,
   "first_tone_sample": 0,
   "offset_frames": 0.0,
   "ranges": {
-   "samples": 291,
-   "ranges": 291,
+   "samples": 319,
+   "ranges": 319,
    "empty_or_duplicate": 0
   }
  },
+ "speech_check": {
+  "bed": "Going Steady? (1951), clip e3bb83b5, 5.0-6.5 s of the clip audio, laid forward/backward",
+  "windows": 69,
+  "voicing_strength_median": 0.203,
+  "voicing_strength_max": 0.448,
+  "speech_band_300_3400_share": 0.457,
+  "level_modulation_depth": 0.275,
+  "rms_dbfs": -48.1,
+  "reading": "voiced speech gives voicing strength above about 0.6 over runs of windows and a level modulation depth near or above 0.5 (syllables); not auditioned"
+ },
  "sound": {
-  "min_half_second_dbfs": -36.2
+  "min_half_second_dbfs": -33.5
  },
  "frames": {
-  "close_body_width_px_min": 0,
-  "close_body_width_px_median": 574,
+  "close_frames_total": 200,
+  "close_frames_without_body": 0,
+  "wide_body_width_px_median": 229,
+  "wide_frames_with_body": 126,
+  "close_body_width_px_min": 478,
+  "close_body_width_px_median": 582,
   "third_of_frame": 320,
-  "close_frames_with_body": 216,
+  "close_frames_with_body": 200,
   "photographic_px_inside_ring_worst_wide_frame": 0,
-  "photographic_px_inside_right_lobe_worst_wide_frame_after_closure": 0,
-  "interior_paper_fraction_min": 0.9922,
-  "consecutive_duplicate_frames": 54,
-  "repeated_frames_within_60": 847,
+  "photographic_px_inside_right_lobe_worst_wide_frame_after_closure": 1114,
+  "interior_paper_fraction_min": 0.9999,
+  "consecutive_duplicate_frames": 34,
+  "repeated_frames_within_60": 561,
   "distinct_mattes": {
    "skate": 43,
    "cuff": 43,
@@ -325,26 +411,26 @@
    ],
    [
     50,
-    92,
+    96,
     "wide"
    ],
    [
-    92,
-    165,
+    96,
+    170,
     "close"
    ],
    [
-    165,
-    225,
+    170,
+    236,
     "wide"
    ],
    [
-    225,
-    318,
+    236,
+    312,
     "close"
    ],
    [
-    318,
+    312,
     360,
     "wide"
    ]

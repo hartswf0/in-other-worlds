@@ -11,7 +11,7 @@ SKELETON = {
     "skeleton": {"name": "hand-1940", "units": "sheet px", "source": "Caught Mapping (1940) clip c3c494ef, frames 1-116", "scale_from_source_px": K},
     "bones": [
         {"name": "heel", "parent": None, "length": K * math.hypot(10, 58), "rest_rotation": math.atan2(-58, -10),
-         "root_rotation_psi": "set at each plant, within +-50 degrees, turned during lift_replant only"},
+         "root_rotation_psi": "within +-50 degrees; set at each plant, and (r1) pivots about the planted heel at most 3 degrees per frame while drawing when the target is out of reach"},
         {"name": "hand", "parent": "heel", "length": K * 98.0, "rest_rotation": math.pi,
          "limit": [math.pi - math.radians(26), math.pi + math.radians(26)]},
         {"name": "pencil", "parent": "hand", "length": K * G_T_SRC, "rest_relative": math.atan2(15, -40) - math.pi,
@@ -25,11 +25,11 @@ SKELETON = {
     "attachments": {"sequence": "source frames 1..116, ping-pong, one source frame per film frame",
                     "anchors": "heel: G_f+(108,58) -> heel origin; hand: G_f -> grip; pencil: T_f -> point, rotated by bone angle minus its own source angle"},
     "animations": {
-        "dot": {"frames": 18, "what": "point comes down on X and bears down"},
+        "dot": {"frames": 18, "r1": "8 down + 10 bearing down", "what": "point comes down on X and bears down"},
         "draw": {"frames": "until reach strain or phase 2pi", "what": "target driven by the ring oscillator's velocity; nib follows through the spring"},
-        "lift_replant": {"frames": 12, "what": "point lifts, heel slides to a new plant, point returns to the end of the line"},
+        "lift_replant": {"frames": 14, "what": "point lifts (sin^3 rise, 120 sheet px), hand re-poses in joint space, heel glides to the new plant, point returns to the end of the line", "elided": "the two largest re-orientations run 6 frames up, hard cut, 6 frames down (12 film frames standing for 26); the pose is discontinuous across those cuts by design"},
         "hesitate": {"frames": 16, "what": "point lifts a little, leans toward the first dot, comes back down"},
-        "drag": {"frames": "12+", "what": "point pulled across into the first dot, bearing down"},
+        "drag": {"frames": "14+", "what": "point pulled across into the first dot, bearing down"},
         "hold": {"frames": 5, "what": "point rests in the dot"},
         "withdraw": {"frames": 18, "what": "lift and leave to the right"}},
     "transitions": {   # from -> to : mix frames (smootherstep weight on plant, point and lift)

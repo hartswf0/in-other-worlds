@@ -2,24 +2,24 @@
  "theta_c_deg": 17.75,
  "rule": "angle between nib heading and old track below theta_c: capture (follows old track); at or above: cross",
  "derived_from": {
-  "model": "needle in groove: lateral spring OM=0.55 rad/frame, damping ratio 0.12, wall half-width 30 sheet px, groove speed 61.74 px/frame (2*pi*R/P)",
+  "model": "needle in groove: lateral spring OM=0.55 rad/frame, damping ratio 0.12, wall half-width 30 sheet px, groove speed 61.74 px/frame (frozen from r0; the real ring gives 63.17)",
   "J_c_px_per_frame": 19.76,
   "soft": {
-   "hammer_head_speed_src_px_per_frame": 3.21,
+   "hammer_head_speed_src_px_per_frame": 3.89,
    "J": 11.86,
    "theta_deg": 10.87,
    "peak_excursion_px": 17.7,
    "outcome": "capture"
   },
   "hard": {
-   "hammer_head_speed_src_px_per_frame": 15.61,
-   "J": 57.61,
-   "theta_deg": 43.02,
+   "hammer_head_speed_src_px_per_frame": 20.96,
+   "J": 63.88,
+   "theta_deg": 45.97,
    "outcome": "cross",
    "escape_frame_cell": 286,
-   "exit_angle_deg": 39.87
+   "exit_heading_vs_refused_track_deg": 11.49
   },
-  "gain_note": "one gain maps hammer-head speed to needle speed; it is set so the soft blow is 0.6 of J_c. The hard blow is then decided by the measured speed ratio 4.86 (it would have failed below 1.67)."
+  "gain_note": "one gain maps hammer-head speed to needle speed; it is set so the soft blow is 0.6 of J_c. The hard blow is then decided by the measured speed ratio 5.39 (it would have failed below 1.67)."
  },
  "frozen": true,
  "evidence": "structurally verified (computed); blow speeds measured from mattes"

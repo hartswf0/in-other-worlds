@@ -1,0 +1,80 @@
+{
+ "header_says_generic_probe": true,
+ "states_reached_in_order": [
+  "shut",
+  "blocked",
+  "clear",
+  "empty",
+  "dot"
+ ],
+ "reaches_every_state_in_film_order": true,
+ "end_state": "dot",
+ "push_shutter_refused_while_shelf_in_place": true,
+ "refusals": [
+  [
+   "reach in",
+   "shut",
+   "REFUSED. The round place is shut."
+  ],
+  [
+   "wait",
+   "shut",
+   "REFUSED. Nothing happens. The round place is shut."
+  ],
+  [
+   "push shutter",
+   "blocked",
+   "REFUSED. The cover moves a little, meets the shelf, and comes back."
+  ],
+  [
+   "let go",
+   "blocked",
+   "REFUSED. There is nothing to let go of in there."
+  ],
+  [
+   "enter",
+   "empty",
+   "REFUSED. Nothing was recorded past the wall. There is nothing here to show you."
+  ],
+  [
+   "is the dot the seed",
+   "dot",
+   "UNRESOLVED. This world does not know, and will not say."
+  ],
+  [
+   "enter",
+   "dot",
+   "REFUSED. Nothing was recorded past the wall. There is nothing here to show you."
+  ]
+ ],
+ "wrong_order_on_fresh_world": [
+  {
+   "command": "reach in",
+   "accepted": false,
+   "reply": "REFUSED. The round place is shut."
+  },
+  {
+   "command": "let go",
+   "accepted": false,
+   "reply": "REFUSED. There is nothing to let go of in there."
+  },
+  {
+   "command": "withdraw",
+   "accepted": false,
+   "reply": "REFUSED. Your hand is not in."
+  },
+  {
+   "command": "wait",
+   "accepted": false,
+   "reply": "REFUSED. Nothing happens. The round place is shut."
+  },
+  {
+   "command": "push shutter",
+   "accepted": false,
+   "reply": "REFUSED. The cover moves a little, meets the shelf, and comes back."
+  }
+ ],
+ "all_wrong_order_refused": true,
+ "enter_refused": true,
+ "identity_question_unresolved": true
+}

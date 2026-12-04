@@ -93,42 +93,61 @@ for r in rod_rows:
 log['rod'] = dict(axis_deg=A, frames=kept, canonical='120x600 RGBA, rod pointing down, tip at (60,560)')
 print('rod mattes', len(kept))
 
-# ---------------- spider: frames 386..452 ----------------
-prev = None; sp = []
-for fi in range(386, 453):
-    im = cv2.imread(f'{SRC}/spider/{fi:04d}.png'); g = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY).astype(np.float32)
+# ---------------- spider: frames 398..452 (r1: background-difference prior, grey patches dropped, shape jumps rejected) ----------------
+for q in glob.glob(CELL + '/layers/spider/*.png'): os.remove(q)
+prev = None; sp = []; cand = []
+K3 = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3)); K5 = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5)); K7 = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7))
+for fi in range(398, 453):
+    im = cv2.imread(f'{SRC}/spider/{fi:04d}.png'); g8 = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY); g = g8.astype(np.float32)
     bgl = cv2.GaussianBlur(g, (0, 0), 25); hp = g - bgl
-    # abdomen: brightest compact blob (smoothed), near the previous one
-    sm = cv2.GaussianBlur(hp, (0, 0), 6)
-    if prev is not None:
-        yy, xx = np.mgrid[0:480, 0:640]; sm = sm - 0.15 * np.hypot(xx - prev[0], yy - prev[1])
-    else:
-        sm[:, 330:] = -99; sm[:120] = -99
+    sm = cv2.GaussianBlur(hp, (0, 0), 6); yy, xx = np.mgrid[0:480, 0:640]
+    if prev is not None: sm = sm - 0.15 * np.hypot(xx - prev[0], yy - prev[1])
+    else: sm[:, 330:] = -99; sm[:120] = -99
     cy, cx = np.unravel_index(np.argmax(sm), sm.shape); prev = (cx, cy)
-    yy, xx = np.mgrid[0:480, 0:640]; rr = np.hypot(xx - cx, yy - (cy - 25))
-    m = np.full((480, 640), cv2.GC_BGD, np.uint8)
-    m[rr < 150] = cv2.GC_PR_BGD
-    sharp = cv2.GaussianBlur(np.abs(g - cv2.GaussianBlur(g, (0, 0), 4)), (0, 0), 2)
-    m[(rr < 140) & ((hp > 14) | (hp < -16)) & (sharp > 3.0)] = cv2.GC_PR_FGD
-    m[np.hypot(xx - cx, yy - cy) < 14] = cv2.GC_FGD
-    cv2.grabCut(im, m, None, np.zeros((1, 65)), np.zeros((1, 65)), 3, cv2.GC_INIT_WITH_MASK)
+    # the spider is lighter than the water behind it: difference from a wide median of the frame (the median does not see legs)
+    bgm = cv2.medianBlur(g8, 81).astype(np.float32); diff = cv2.GaussianBlur(g, (0, 0), 0.8) - bgm
+    rr = np.hypot(xx - cx, yy - (cy - 25))
+    light = ((diff > 11) & (rr < 135)).astype(np.uint8)
+    core = (np.hypot((xx - cx) / 30.0, (yy - (cy - 28)) / 52.0) < 1).astype(np.uint8)            # abdomen and cephalothorax (dark stripes included)
+    seed = cv2.morphologyEx(light | core, cv2.MORPH_CLOSE, K5)
+    nlab, lab = cv2.connectedComponents(seed); seed = (lab == lab[cy, cx]).astype(np.uint8)
+    m = np.full((480, 640), cv2.GC_BGD, np.uint8); m[cv2.dilate(seed, K7) > 0] = cv2.GC_PR_BGD; m[seed > 0] = cv2.GC_PR_FGD
+    m[(seed > 0) & (diff > 22)] = cv2.GC_FGD; m[np.hypot(xx - cx, yy - cy) < 14] = cv2.GC_FGD
+    try: cv2.grabCut(im, m, None, np.zeros((1, 65)), np.zeros((1, 65)), 3, cv2.GC_INIT_WITH_MASK)
+    except cv2.error: continue
     fg = ((m == cv2.GC_FGD) | (m == cv2.GC_PR_FGD)).astype(np.uint8)
-    fg = cv2.morphologyEx(fg, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5)))
+    # drop the grey background component: a matte pixel must be lighter than the water or belong to the body core
+    fg = fg & ((diff > 7).astype(np.uint8) | cv2.erode(core, K5))
+    fg = cv2.morphologyEx(fg, cv2.MORPH_OPEN, K3)
     nlab, lab = cv2.connectedComponents(fg); fg = (lab == lab[cy, cx]).astype(np.uint8) if lab[cy, cx] else fg * 0
-    alpha = cv2.GaussianBlur(fg.astype(np.float32) * 255, (0, 0), 1.0)
+    cand.append((fi, im, fg, cx, cy))
+# reject shape jumps: a matte whose overlap (IoU, abdomen-aligned) with BOTH its kept neighbours' shapes is low, or whose area is far from the running median
+def canon(fg, cx, cy): return cv2.warpAffine(fg, np.float32([[1, 0, 170 - cx], [0, 1, 195 - cy]]), (340, 340))
+areas = np.array([c[2].sum() for c in cand], float); med = np.median(areas); rejected = []
+keep = []
+for i, (fi, im, fg, cx, cy) in enumerate(cand):
+    c = canon(fg, cx, cy)
+    if not (0.6 * med < areas[i] < 1.5 * med): rejected.append(dict(src=fi, why='area %d against median %d' % (areas[i], med))); continue
+    if keep:
+        pc = keep[-1][5]; iou = (c & pc).sum() / max(1, (c | pc).sum())
+        if iou < 0.42 and fi - keep[-1][0] <= 2: rejected.append(dict(src=fi, why='IoU %.2f with previous kept matte' % iou)); continue
+    keep.append((fi, im, fg, cx, cy, c))
+for fi, im, fg, cx, cy, c in keep:
+    alpha = cv2.GaussianBlur(fg.astype(np.float32) * 255, (0, 0), 0.8)
     rgba = np.dstack([im, alpha.astype(np.uint8)])
-    T = np.float32([[1, 0, 170 - cx], [0, 1, 195 - cy]])                       # abdomen at (170,195) in a 340x340 layer
-    out = cv2.warpAffine(rgba, T, (340, 340), borderValue=0)
+    out = cv2.warpAffine(rgba, np.float32([[1, 0, 170 - cx], [0, 1, 195 - cy]]), (340, 340), borderValue=0)
     cv2.imwrite(f'{CELL}/layers/spider/{fi:04d}.png', out)
-    ys, xs = np.nonzero(fg); sp.append(dict(src=fi, abdomen=[int(cx), int(cy)], area=int(fg.sum()), bbox=[int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())] if len(xs) else None))
-log['spider'] = dict(frames=sp, canonical='340x340 RGBA, abdomen at (170,195), head up')
-print('spider mattes', len(sp), 'areas', min(s['area'] for s in sp), max(s['area'] for s in sp))
+    ys, xs = np.nonzero(c)
+    sp.append(dict(src=fi, abdomen=[int(cx), int(cy)], area=int(fg.sum()), half_width_layer_px=[int(170 - xs.min()), int(xs.max() - 170)], extent_y_layer_px=[int(ys.min()), int(ys.max())]))
+log['spider'] = dict(frames=sp, rejected=rejected, canonical='340x340 RGBA, abdomen at (170,195), head up',
+                     method='seed = lighter than an 81 px median of the frame by 11 grey levels, joined to an elliptical body core, component holding the abdomen; cv2.grabCut from that seed; pixels within 7 levels of the water dropped unless in the core; 3 px opening; frames whose shape jumps (IoU with the previous kept matte under 0.42, or area outside 0.6-1.5 of the median) rejected')
+print('spider mattes', len(sp), 'rejected', len(rejected), rejected)
 json.dump(log, open(CELL + '/layers/mattes.json', 'w'), indent=1)
 
 # contact sheets of the mattes on paper
 def sheet(dirname, out, w, h, cols):
     ps = sorted(glob.glob(f'{CELL}/layers/{dirname}/*.png')); ims = []
-    for p in ps[::max(1, len(ps) // 24)][:24]:
+    for p in ps[::max(1, len(ps) // 48)][:48]:
         a = cv2.imread(p, cv2.IMREAD_UNCHANGED); al = a[..., 3:4] / 255.0
         c = (np.array([231, 242, 250]) * (1 - al) + a[..., :3] * al).astype(np.uint8); c = cv2.resize(c, (w, h)); cv2.putText(c, p[-8:-4], (2, 12), 0, 0.4, (0, 0, 255), 1); ims.append(c)
     while len(ims) % cols: ims.append(np.zeros_like(ims[0]))

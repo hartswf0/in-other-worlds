@@ -6,20 +6,30 @@ import os, json, math
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); CELL = os.path.dirname(HERE); CARD = os.path.abspath(os.path.join(CELL, '..', '..'))
 NF = 312; F0 = 960
-K_A, K_B = 78, 110                 # lap-1 samples of cells/cross/line_cross.json that become the chain (bottom of the second loop)
-SPACING = 12.0
+SPACING = 12.0; HALF_ARC = 282.0   # the chain is the stretch of the second loop within 282 sheet px of arc either side of its lowest point
+def chain_window():
+    """r1: the chain follows the CURRENT cells/cross/line_cross.json: lowest first-lap sample of the second loop (right of the apex in
+    handover_cross.json), then HALF_ARC of arc either way. No fixed sample indices."""
+    L = json.load(open(CARD + '/cells/cross/line_cross.json')); apex = json.load(open(CARD + '/cells/cross/handover_cross.json'))['apex']
+    lap1 = [k for k, s in enumerate(L) if not s.get('on_old_track') and s.get('contact', True) and s['x'] > apex[0] + 100 and k < len(L) // 2]
+    kb = max(lap1, key=lambda k: L[k]['y'])
+    P = np.array([[s['x'], s['y']] for s in L]); arc = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(P, axis=0).T))])
+    ka = min(k for k in lap1 if k <= kb and arc[kb] - arc[k] <= HALF_ARC); kc = max(k for k in lap1 if k >= kb and arc[k] - arc[kb] <= HALF_ARC)
+    assert all(k in lap1 for k in range(ka, kc + 1)) and kc - ka >= 16
+    return ka, kc, kb
+K_A, K_B, K_BOTTOM = chain_window()
 # ---- S111 parameters (stated before the run; see proof.md for which were adjusted and why)
-KG = 0.25        # paper grip per node (1/frame^2)
-BEND = 39.0      # bending stiffness in displacement space
-KS0 = 30.0       # stretch stiffness of a segment of mean width
-CDAMP = 0.34     # viscous damping (1/frame): the B13 link damping
-GRAV = 3.0       # px/frame^2, down the sheet (+y), acts only on nodes the paper no longer holds
-D_PEEL = 150.0   # grip fails (irreversibly) when a node is carried further than this from its place
-EPS_BREAK = 0.60 # a segment parts when its strain exceeds this
+KG = 0.5         # paper grip per node (1/frame^2)
+BEND = 78.0      # bending stiffness in displacement space
+KS0 = 20.0       # stretch stiffness of a segment of mean width
+CDAMP = 0.5      # viscous damping (1/frame): the B13 link damping
+GRAV = 14.0      # px/frame^2, down the sheet (+y), acts only on nodes the paper no longer holds
+D_PEEL = 130.0   # grip fails (irreversibly) when a node is carried further than this from its place
+EPS_BREAK = 0.85 # a segment parts when its strain exceeds this
 ROD_R = 14.0; KC = 40.0
 SUB = 48
 BOUND_PX = 1.0; BOUND_FRAMES = 24      # stability criterion: after release every node is back within 1 px inside 24 frames
-PRESSES = [dict(start=10, push=11, depth=70.0, hold=4, out=5), dict(start=42, push=12, depth=120.0, hold=4, out=5), dict(start=74, rate=13.0)]
+PRESSES = [dict(start=8, push=10, depth=70.0, hold=3, out=4), dict(start=46, push=11, depth=120.0, hold=3, out=4), dict(start=84, rate=13.0)]
 REST_DEPTH = -70.0                     # rod tip parked this far outside the line between presses
 
 def smooth(t): t = max(0.0, min(1.0, t)); return t * t * (3 - 2 * t)
@@ -38,6 +48,20 @@ def load_chain():
     arc = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(P, axis=0).T))])
     n = int(round(arc[-1] / SPACING)) + 1; s = np.linspace(0, arc[-1], n)
     H = np.stack([np.interp(s, arc, P[:, 0]), np.interp(s, arc, P[:, 1])], 1); W = np.interp(s, arc, Wd)
+    # r1: where cell 3's final ink mask is on disk, each node is centred on the ink actually lying there and takes its width from it
+    # (cell 3 draws its second lap a little wider than line_cross.json's width field says); without the file the json values stand
+    cp = CARD + '/sources/cross/final_mask.png'; load_chain.fitted = False
+    if os.path.exists(cp):
+        import cv2
+        m = cv2.imread(cp, 0) > 127
+        for i in range(n):
+            t = H[min(i + 1, n - 1)] - H[max(i - 1, 0)]; t /= np.hypot(*t); nn = np.array([-t[1], t[0]]); ext = []
+            for sg in (1, -1):
+                e = 0.0
+                while e < 60 and m[int(round(H[i][1] + sg * nn[1] * (e + 0.5))), int(round(H[i][0] + sg * nn[0] * (e + 0.5)))]: e += 0.5
+                ext.append(e)
+            if 20 < ext[0] + ext[1] < 110: H[i] = H[i] + nn * (ext[0] - ext[1]) / 2; W[i] = ext[0] + ext[1]
+        W = np.convolve(np.pad(W, 1, mode='edge'), np.ones(3) / 3, 'valid'); load_chain.fitted = True
     removed = list(range(K_A + 1, K_B))                          # interior samples replaced by the chain (logged break)
     rem2 = []
     for k in range(K_B + 1, len(L)):

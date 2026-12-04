@@ -1,0 +1,131 @@
+{
+ "cell": "mend",
+ "film_frames": [
+  960,
+  1271
+ ],
+ "segmentation_note": "B29 GrabCut and a 1-1.2 px Gaussian alpha feather (B31, simple feather, not closed-form matting). B30 SAM 2 was not run: no SAM model is installed.",
+ "foraged": [
+  {
+   "id": "b9bbcf68-2f2a-504d-820d-f7053de9821f",
+   "title": "Spider Engineers",
+   "year": 1956,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/spider-engineers-009137b7?clip=b9bbcf68-2f2a-504d-820d-f7053de9821f",
+   "start": 282.649,
+   "end": 295.529,
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/b9bbcf68-2f2a-504d-820d-f7053de9821f.mp4",
+   "what_it_shows": "a glass rod with a drop on its tip sliding through the threads of a web, close, 640x480, brown print",
+   "used_as": "the rod that presses the line (picture only; 31 mattes from source frames 10-130 on screen, cell frames 0-117); source frames 160-232 measured for the real thread's return (S111 reference). Its sound track is not used."
+  },
+  {
+   "id": "8a8be5c4-8f70-54bc-a26c-af72609fd628",
+   "title": "Spider Engineers",
+   "year": 1956,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/spider-engineers-009137b7?clip=8a8be5c4-8f70-54bc-a26c-af72609fd628",
+   "start": 557.023,
+   "end": 581.514,
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/8a8be5c4-8f70-54bc-a26c-af72609fd628.mp4",
+   "what_it_shows": "a spider (a water spider, filmed under water) large in frame, legs working; source frames 386-452 show it from the front against a plain ground",
+   "used_as": "the spider that crosses the break (picture only; r1: 41 mattes cut from source frames 398-452, 14 rejected for shape jumps, 15 used: 404-407, 411-418, 443, 446, 447; cell frames 120-311). Its sound track is not used (it may carry narration)."
+  },
+  {
+   "id": "e3bb83b5-32cd-56ae-a49f-b377cc6853f2",
+   "title": "Going Steady?",
+   "year": 1951,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/going-steady?clip=e3bb83b5-32cd-56ae-a49f-b377cc6853f2",
+   "start": 596.057,
+   "end": 597.557,
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/e3bb83b5-32cd-56ae-a49f-b377cc6853f2.mp4 (audio extracted to sources/mend/bed_e3bb83b5.wav, git-ignored)",
+   "what_it_shows": "optical sound track; the stretch 5.0-6.5 s of the clip is surface noise",
+   "used_as": "sound only: 5.0-6.5 s of the clip audio laid forward, backward, forward for 13 s at RMS 0.05 of full scale before the mix, as the continuous bed (the stretch cells 2 and 3 use). Speech status resolved by measurement on the stem as laid (proof_numbers.json speech_check): voicing strength median 0.20, max 0.47, no window above 0.6; modulation depth 0.26: no voiced speech. Not auditioned."
+  }
+ ],
+ "handmade": [
+  {
+   "what": "paper sheet and its tooth",
+   "how": "flat (250,242,231) plus two layers of blurred seeded noise fixed to the sheet (same seed as cell 3), build/render.py TOOTH"
+  },
+  {
+   "what": "the old line",
+   "how": "outside the chain stretch: cell 3's final ink mask (sources/cross/final_mask.png) when on disk, otherwise stamped from state/line.json, cells/stuck/line_stuck.json and cells/cross/line_cross.json; 62 cross samples under the rod are replaced by a 47-node chain centred on and as wide as the ink lying there (first frame differs from cell 3's last mask by 782 px, IoU 0.99726)"
+  },
+  {
+   "what": "bow, spring-back, break, recoil",
+   "how": "build/sim.py run_chain: masses, stretch and bending springs, paper grip, damping; explicit integration, 48 substeps per frame"
+  },
+  {
+   "what": "spider's path, body lag, silk thread",
+   "how": "build/render.py build_world and sim.bob_follow / sim.thread_relax"
+  },
+  {
+   "what": "the mended span",
+   "how": "build/sim.py grow_step (rule G) on a 79x63 grid of 8 px cells whose origin is derived from the broken line and the silk; drawn 14 sheet px wide where the silk's cells are ink"
+  },
+  {
+   "what": "string tone, rod creak, snap, recoil rattle, step ticks, cell ticks, thin returning tone",
+   "how": "build/render.py sound(): all synthesized with numpy from the same per-frame numbers that draw the picture (strain, displacement, contact force, rod travel, node speed, matte change, cells changed)"
+  }
+ ],
+ "derivation": [
+  "clip mp4 -> ffmpeg -> sources/mend/rod/*.png, sources/mend/spider/*.png (git-ignored)",
+  "rod: top-hat + HoughLinesP axis (median 50-52 deg) -> tip by profile along the axis -> band prior -> cv2.grabCut(mask init, 3 it) -> largest component -> feather -> rotated to a 120x600 RGBA strip, tip at (60,560) -> layers/rod/NNNN.png (47 cut, 31 used: visible length >= 470 px)",
+  "spider (r1): brightest blob (abdomen) tracked -> seed = pixels lighter than an 81 px median of the frame by 11 grey levels, joined to an elliptical body core -> cv2.grabCut(mask init, 3 it) -> pixels within 7 grey levels of the water dropped unless in the core -> 3 px opening -> component holding the abdomen -> shape-jump rejection (IoU with the previous kept matte under 0.42, or area outside 0.6-1.5 of the median) -> 0.8 px feather -> 340x340 RGBA, abdomen at (170,195) -> layers/spider/NNNN.png (41 kept, 15 used)",
+  "layers/mattes.json: per-frame matte record (source frame, tip or abdomen position, area)",
+  "sim.run_chain -> per-frame node positions, rod position, strains -> render.render stamps the chain into the ink mask in the camera's coordinates -> paper/ink composite -> cut-outs laid over with warpAffine (no blends other than the mattes' own alpha, no shadows, no grading) -> sources/mend/frames-mend/NNNN.png -> libx264 crf 21",
+  "sound stems -> sum -> peak-limited -> sources/mend/mend_mix.wav -> AAC 128k -> clip.mp4",
+  "proof.py -> proof_numbers.json, line_mend.json, state/handover_mend.json, layers/final_ink_cardscale.png, sources/mend/final_mask.png",
+  "r1: build/render.py continuity() -> continuity.json (upstream sha256 prefixes, first-frame mask against cell 3's final mask); build/proof.py asserts the hashes are unchanged before writing proof_numbers.json"
+ ],
+ "shots": [
+  [
+   960,
+   1079,
+   "close, static: rod and line"
+  ],
+  [
+   1080,
+   1115,
+   "whole sheet: the gap, the spider coming along the line"
+  ],
+  [
+   1116,
+   1195,
+   "close, travelling with the spider across the gap"
+  ],
+  [
+   1196,
+   1247,
+   "close, static: ink growing along the silk"
+  ],
+  [
+   1248,
+   1271,
+   "whole sheet: the spider leaving"
+  ]
+ ],
+ "state_written": [
+  "state/handover_mend.json",
+  "cells/mend/line_mend.json"
+ ],
+ "rejected": [
+  "Command Performance (1942) sound track, the r0 bed: cell 2 measured speech-like statistics in it and nobody can listen; replaced in r1",
+  "spider source frames 386-397 (legs lost by the cut)",
+  "14 spider mattes with shape jumps and 26 whose line-side legs fall outside the 104-115 px reach band (listed in layers/mattes.json and build/render.py REACH_BAND)",
+  "rod mattes shorter than 470 px (the cut end would show inside the frame)",
+  "the two Spider Engineers sound tracks (not checked for narration)"
+ ],
+ "upstream_built_against": {
+  "state/line.json": "13d0fd6cc562837e",
+  "cells/stuck/line_stuck.json": "ee54433ac8f07fda",
+  "cells/cross/line_cross.json": "faca09a126486af3",
+  "cells/cross/handover_cross.json": "94ef6de639df6958",
+  "cells/cross/clip.mp4": "3fbc3bcd7d30010d"
+ },
+ "revision": "r1 (repair); r0 kept as clip-r0.mp4 and proof_numbers_r0.json"
+}

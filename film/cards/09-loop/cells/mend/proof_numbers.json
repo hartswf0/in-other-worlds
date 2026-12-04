@@ -1,0 +1,714 @@
+{
+ "upstream": {
+  "upstream": {
+   "state/line.json": "13d0fd6cc562837e",
+   "cells/stuck/line_stuck.json": "ee54433ac8f07fda",
+   "cells/cross/line_cross.json": "faca09a126486af3",
+   "cells/cross/handover_cross.json": "94ef6de639df6958",
+   "cells/cross/clip.mp4": "3fbc3bcd7d30010d"
+  },
+  "chain_fitted_to_cross_mask": true,
+  "frame0_vs_all_upstream_samples": {
+   "differing_px": 782,
+   "ink_px": 284324,
+   "iou": 0.99726
+  },
+  "frame0_vs_cross_final_mask": {
+   "differing_px": 782,
+   "ink_px": 284324,
+   "iou": 0.99726,
+   "cross_mask_sha": "dd6343ad2b01fe7a",
+   "cross_mask_mtime": 1796421913.587451,
+   "cross_clip_mtime": 1796421929.503452
+  }
+ },
+ "chain_window": {
+  "K_A": 78,
+  "K_B": 110,
+  "lowest_sample": 97,
+  "half_arc_px": 282.0,
+  "rule": "lowest first-lap sample of the second loop in the current line_cross.json, 282 px of arc either way"
+ },
+ "S111": {
+  "criterion": "essential variables: every node within 130.0 px of its place (grip holds) and every segment strain below 0.85; after the rod lets go every node back within 1.0 px inside 24 frames",
+  "params": {
+   "KG": 0.5,
+   "BEND": 78.0,
+   "KS0": 20.0,
+   "CDAMP": 0.5,
+   "GRAV": 14.0,
+   "D_PEEL": 130.0,
+   "EPS_BREAK": 0.85,
+   "substeps": 48,
+   "nodes": 47,
+   "spacing": 12.0
+  },
+  "presses": [
+   {
+    "depth_px": 70.0,
+    "peak_displacement_px": 67.4,
+    "peak_strain": 0.1599,
+    "last_contact_frame": 21,
+    "frames_to_within_bound": 14,
+    "recovered": true,
+    "max_peeled": 0,
+    "t90_to_t10_frames": 2,
+    "curve_mid_px": [
+     0.0,
+     0.0,
+     1.27,
+     6.2,
+     13.5,
+     22.62,
+     32.82,
+     42.98,
+     52.38,
+     60.09,
+     65.39,
+     67.4,
+     67.27,
+     67.24,
+     67.22,
+     50.38,
+     18.76,
+     5.22,
+     15.24,
+     14.64,
+     7.99,
+     1.93,
+     2.32,
+     4.27,
+     4.0,
+     1.92,
+     0.04,
+     1.23,
+     1.52,
+     0.9,
+     0.12,
+     0.31,
+     0.34,
+     0.28,
+     0.17,
+     0.05,
+     0.06,
+     0.11,
+     0.1,
+     0.04
+    ],
+    "curve_from_frame": 6
+   },
+   {
+    "depth_px": 120.0,
+    "peak_displacement_px": 114.78,
+    "peak_strain": 0.4104,
+    "last_contact_frame": 61,
+    "frames_to_within_bound": 15,
+    "recovered": true,
+    "max_peeled": 0,
+    "t90_to_t10_frames": 2,
+    "curve_mid_px": [
+     0.1,
+     0.04,
+     1.86,
+     8.92,
+     19.77,
+     33.66,
+     49.14,
+     65.14,
+     80.48,
+     94.08,
+     104.94,
+     112.17,
+     114.78,
+     114.38,
+     114.09,
+     113.88,
+     89.28,
+     36.06,
+     6.27,
+     25.48,
+     25.41,
+     15.23,
+     4.14,
+     4.2,
+     7.63,
+     6.89,
+     3.37,
+     0.14,
+     2.01,
+     2.51,
+     1.55,
+     0.28,
+     0.42,
+     0.56,
+     0.48,
+     0.32,
+     0.11,
+     0.1,
+     0.19,
+     0.13
+    ],
+    "curve_from_frame": 44
+   }
+  ],
+  "third": {
+   "failed": true,
+   "break_cell_frame": 99,
+   "break_film_frame": 1059,
+   "rod_depth_px": 197.4,
+   "segment": 17,
+   "contact_node": 23,
+   "strain_at_break": 0.8505,
+   "is_strain_maximum": true,
+   "next_highest": [
+    [
+     18,
+     0.8284
+    ],
+    [
+     16,
+     0.7905
+    ],
+    [
+     19,
+     0.714
+    ]
+   ],
+   "width_at_break_px": 53.2,
+   "min_width_in_chain": 46.8,
+   "peeled_nodes_at_break": 9,
+   "offset_from_rod_px": 66.0,
+   "curve_mid_px": [
+    0.19,
+    0.13,
+    11.46,
+    23.94,
+    36.66,
+    49.46,
+    61.92,
+    74.83,
+    87.12,
+    99.44,
+    111.51,
+    123.34,
+    135.97,
+    148.23,
+    160.23,
+    171.73,
+    182.99,
+    192.06,
+    178.34,
+    167.74,
+    142.02,
+    112.16,
+    85.46,
+    61.3,
+    47.02,
+    42.95,
+    51.7,
+    61.99,
+    66.93,
+    72.68,
+    84.09,
+    96.85,
+    107.2,
+    115.75,
+    121.86,
+    127.08,
+    130.75,
+    132.44,
+    133.57,
+    134.7,
+    135.57,
+    136.44,
+    137.1,
+    137.64,
+    138.06,
+    138.33,
+    138.57,
+    138.8,
+    138.91,
+    138.99,
+    139.01,
+    138.99,
+    138.96,
+    138.91,
+    138.86,
+    138.82,
+    138.79
+   ],
+   "curve_peak_strain": [
+    0.0018,
+    0.0013,
+    0.0365,
+    0.0402,
+    0.0633,
+    0.1111,
+    0.1534,
+    0.1986,
+    0.2827,
+    0.3435,
+    0.4044,
+    0.4841,
+    0.5852,
+    0.6585,
+    0.729,
+    0.7853,
+    0.8357,
+    0.8505,
+    0.6756
+   ]
+  },
+  "real_thread": {
+   "method": "cv2.goodFeaturesToTrack + pyramidal LK on source frames 160-232 of clip b9bbcf68 while the rod withdraws; median drift removed; points that move more than 6 px and end within 1 px of rest",
+   "tracked": 81,
+   "returning_points": 4,
+   "top": [
+    {
+     "point": 23,
+     "start_xy": [
+      191.0,
+      98.0
+     ],
+     "peak_px": 24.2,
+     "t90_to_t10_src_frames": 61,
+     "seconds": 2.035
+    },
+    {
+     "point": 78,
+     "start_xy": [
+      178.0,
+      106.0
+     ],
+     "peak_px": 20.1,
+     "t90_to_t10_src_frames": 61,
+     "seconds": 2.035
+    },
+    {
+     "point": 10,
+     "start_xy": [
+      237.0,
+      93.0
+     ],
+     "peak_px": 19.4,
+     "t90_to_t10_src_frames": 57,
+     "seconds": 1.902
+    },
+    {
+     "point": 42,
+     "start_xy": [
+      135.0,
+      65.0
+     ],
+     "peak_px": 18.2,
+     "t90_to_t10_src_frames": 55,
+     "seconds": 1.835
+    }
+   ],
+   "median_90_to_10_seconds": 1.9685000000000001,
+   "simulated_90_to_10_seconds": [
+    0.08333333333333333,
+    0.08333333333333333
+   ],
+   "mismatch": "real/sim ratio 23.6",
+   "note": "the real return is paced by the hand withdrawing the rod through a sticky web, not a free release; the simulation releases in 4 frames. The two numbers are compared, not matched; no parameter was fitted to the footage."
+  }
+ },
+ "B13": {
+  "links": {
+   "ends": "the peeled nodes of the S111 chain: unit masses, stretch springs, bending springs to the unpeeled line, gravity 14 px/f^2, damping 0.50 /f",
+   "spider_body": "spring-damper link to its path target, wn 0.42 rad/f, zeta 0.45",
+   "thread": "chain of point masses between the two ends, rest length = paid-out length (capped at 1.25 chord), gravity 3, damping 0.9"
+  },
+  "ends_settle_frames_to_under_1px": 27,
+  "bar_36_frames_met": true,
+  "ends_deviation_px_after_break": {
+   "0": 414.06,
+   "3": 390.16,
+   "6": 287.09,
+   "12": 119.34,
+   "18": 39.99,
+   "24": 4.76,
+   "30": 0.65,
+   "36": 0.4
+  },
+  "max_end_excursion_px": 464.4,
+  "final_tip_positions": {
+   "left": [
+    2149.1,
+    1453.1
+   ],
+   "right": [
+    2276.5,
+    1653.6
+   ]
+  },
+  "gap_px": 237.6,
+  "spider_lag_px": {
+   "max": 40.3,
+   "at_attach": 5.1,
+   "while_the_rule_runs_max": 7.4,
+   "frames_after_slowing_to_under_5px": -1
+  },
+  "thread": {
+   "slack": 1.25,
+   "paid_out_px": 482.3,
+   "chord_px": 237.6,
+   "speed_px_per_frame_at_freeze": 0.609,
+   "frames_to_under_1px_per_frame": 19
+  },
+  "ablation": "control_links_off.mp4: same shots (cell frames 92-149 and 170-215) with the links off: the ends are at their rest place on the frame of the break and the spider body sits rigidly on its target",
+  "not_done": "the spider's legs are not rigged as separate links: they are the 1956 footage's own leg positions, advanced one matte per 9 sheet px of body travel; the tips of the loose ends are held fixed while the thread and spider load them",
+  "tuning": "GRAV and CDAMP were tried at 9 settings; the first setting (6, 0.5 with EPS 0.8) settled in 56 frames, the kept one in 27"
+ },
+ "S160": {
+  "engine": "sim.moore + sim.life_step: neighbour counts taken from the old grid only (synchronous); B3/S23",
+  "blinker_8_generations_exact": true,
+  "glider_8_generations_exact": true,
+  "glider_check": "each of generations 0-8 equals the hand-typed phase k mod 4; generation 4 = start shifted (1,1), generation 8 = start shifted (2,2), on a 12x12 torus",
+  "async_control_differs": true,
+  "finite_boundary": {
+   "field": "8x8, dead edge",
+   "population_by_generation": [
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    4,
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "final": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "note": "at the dead edge the glider stops being a glider and ends as a still block: a boundary artifact, not a property of the rule"
+  },
+  "changed_rule": "G (sim.grow_step): three states paper/thread/ink, not Life. G1 thread->ink if any Moore neighbour is ink; G2 paper->ink if two opposite neighbours are ink; G3 otherwise unchanged. Dead boundary. Used only after the two Life checks passed.",
+  "grid": {
+   "origin": [
+    1888,
+    1264
+   ],
+   "size": [
+    79,
+    63
+   ],
+   "cell_px": 8,
+   "anchors": {
+    "a": [
+     11,
+     17
+    ],
+    "b": [
+     68,
+     11
+    ]
+   },
+   "anchors_on_ink_inside_grid": true,
+   "derived": "bounding box of the broken line and the silk plus 64 px, snapped to 8 px (asserted in render.build_world)"
+  }
+ },
+ "S162": {
+  "rule": "constructed by hand (G1-G3), nothing trained, no target image anywhere in the code",
+  "test": "8-connected ink path between a cell on the left old line and a cell on the right old line (connected components), then 200 more steps",
+  "film_case": {
+   "carried_at_step": 16,
+   "steps_to_fixed_point": 16,
+   "connected_before": false,
+   "connected_after": true,
+   "thread_cells": 40,
+   "thread_cells_left": 0,
+   "old_ink_cells_changed_by_G2": 3,
+   "changes_in_200_further_steps": 0,
+   "mean_distance_mended_to_lost_span_px": 145.8,
+   "max_distance_px": 243.7,
+   "old_line_width_px": 55.1,
+   "mended_width_px": 14.0,
+   "greater_than_line_width": true
+  },
+  "unseen": [
+   {
+    "case": "synthetic break, random line weight, gap and silk route",
+    "seed": 11,
+    "line_cells": 3,
+    "gap_cells": 15,
+    "connected_before": false,
+    "carried_at_step": 9,
+    "connected_after": true,
+    "changes_in_200_further_steps": 0
+   },
+   {
+    "case": "synthetic break, random line weight, gap and silk route",
+    "seed": 12,
+    "line_cells": 5,
+    "gap_cells": 19,
+    "connected_before": false,
+    "carried_at_step": 14,
+    "connected_after": true,
+    "changes_in_200_further_steps": 0
+   },
+   {
+    "case": "synthetic break, random line weight, gap and silk route",
+    "seed": 13,
+    "line_cells": 6,
+    "gap_cells": 36,
+    "connected_before": false,
+    "carried_at_step": 28,
+    "connected_after": true,
+    "changes_in_200_further_steps": 0
+   },
+   {
+    "case": "synthetic break, random line weight, gap and silk route",
+    "seed": 14,
+    "line_cells": 3,
+    "gap_cells": 35,
+    "connected_before": false,
+    "carried_at_step": 21,
+    "connected_after": true,
+    "changes_in_200_further_steps": 0
+   },
+   {
+    "case": "mended span: 6 ink cells worn back to bare silk",
+    "cells_removed": 6,
+    "connected_right_after_damage": false,
+    "connected_after_rule": true,
+    "steps": 3
+   },
+   {
+    "case": "mended span: one cell cut out, silk and all",
+    "cells_removed": 1,
+    "connected_right_after_damage": false,
+    "connected_after_rule": false,
+    "steps": 0
+   },
+   {
+    "case": "mended span: 6 cells cut out, silk and all (expected to fail: nothing to grow along)",
+    "cells_removed": 6,
+    "connected_right_after_damage": false,
+    "connected_after_rule": false,
+    "steps": 0
+   }
+  ],
+  "grid_hashes": {
+   "before": "8caf1ab720bf4a1c",
+   "after": "bb8da6644f395a1a"
+  }
+ },
+ "S206": {
+  "definition": "Working definition used here (after Maturana and Varela, operationally): a system is self-producing only if the processes that make its components are themselves components of it, so that with outside makers removed it still regenerates a lost component and its own boundary. Test: remove the outside maker (the spider and its silk), keep everything else identical, and see whether the lost span is regenerated.",
+  "with_spider": {
+   "carried": true,
+   "at_step": 16
+  },
+  "without_spider": {
+   "steps_run": 400,
+   "ink_cells_changed": 1,
+   "of_which_gap_cells": 0,
+   "connected_after": false
+  },
+  "control_removed_silk_after_mend": {
+   "case": "mended span: 6 cells cut out, silk and all (expected to fail: nothing to grow along)",
+   "cells_removed": 6,
+   "connected_right_after_damage": false,
+   "connected_after_rule": false,
+   "steps": 0
+  },
+  "finding": "Negative. Without the spider the line does not renew itself: after 400 steps the gap is still open and no cell has changed. With the spider it is rejoined, but the silk is produced by the spider, the ink only travels along it, and the rule cannot replace silk that is cut away. The line is externally maintained. Nothing in this film is self-producing."
+ },
+ "frames": {
+  "shots": [
+   [
+    0,
+    120,
+    "closeA"
+   ],
+   [
+    120,
+    156,
+    "wide"
+   ],
+   [
+    156,
+    236,
+    "travel"
+   ],
+   [
+    236,
+    288,
+    "closeC"
+   ],
+   [
+    288,
+    312,
+    "wide"
+   ]
+  ],
+  "rod": {
+   "frames_on_screen": 118,
+   "distinct_mattes": 31,
+   "max_len_px": 784
+  },
+  "spider": {
+   "frames_on_screen": 192,
+   "distinct_mattes": 15,
+   "width_px_close": [
+    238,
+    529
+   ],
+   "width_px_wide": [
+    79,
+    169
+   ]
+  },
+  "contact_wide": {
+   "frames": 60,
+   "frames_with_spider_pixels_on_the_ink": 59,
+   "min_px_on_ink": 0,
+   "median_px_on_ink": 48,
+   "frames_without": [
+    308
+   ]
+  },
+  "absence_wide": {
+   "frames": 60,
+   "max_photo_px_inside_a_closed_loop": 0,
+   "closed_loops_by_frame": {
+    "120": 1,
+    "126": 1,
+    "132": 1,
+    "138": 1,
+    "144": 1,
+    "150": 1,
+    "288": 2,
+    "294": 2,
+    "300": 2,
+    "306": 2
+   },
+   "worst": []
+  },
+  "sound": {
+   "steps": [
+    124,
+    128,
+    133,
+    137,
+    140,
+    144,
+    149,
+    153,
+    155,
+    158,
+    163,
+    167,
+    169,
+    173,
+    178,
+    182,
+    184,
+    188,
+    197,
+    201,
+    208,
+    212,
+    215,
+    218,
+    222,
+    226,
+    233,
+    272,
+    286,
+    292,
+    294,
+    298,
+    300,
+    303,
+    306
+   ],
+   "snap_frame": 99,
+   "carried_frame": 272
+  },
+  "stem_rms": {
+   "tone": 0.042007816784144066,
+   "creak": 0.016753606997017296,
+   "events": 0.01797393980082544,
+   "rattle": 0.00946618721514682,
+   "thin": 0.016114450579094757,
+   "bed": 0.049999989569187164
+  },
+  "spider_mattes_used": [
+   404,
+   405,
+   406,
+   407,
+   411,
+   412,
+   413,
+   414,
+   415,
+   416,
+   417,
+   418,
+   443,
+   446,
+   447
+  ],
+  "frames_identical_to_previous": 2,
+  "longest_still_run": 2,
+  "sound_min_half_second_dbfs": -30.8,
+  "clip": {
+   "bytes": 1273493,
+   "frames": 312
+  }
+ },
+ "speech_check": {
+  "bed": "Going Steady? (1951), clip e3bb83b5, 5.0-6.5 s of the clip audio, laid forward/backward/forward for 13 s",
+  "windows": 608,
+  "voicing_strength_median": 0.199,
+  "voicing_strength_max": 0.472,
+  "longest_run_of_windows_above_0_6": 0,
+  "speech_band_300_3400_share": 0.457,
+  "level_modulation_depth": 0.263,
+  "reading": "normalised autocorrelation peak at 80-300 Hz lags in 43 ms windows; voiced speech gives above about 0.6 over runs of windows and a level modulation depth near 0.5 or more. Measured, not auditioned.",
+  "verdict_no_voiced_speech": true
+ }
+}

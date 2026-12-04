@@ -1,0 +1,48 @@
+{
+ "cell": "drift",
+ "film_frame_offset": 648,
+ "note": "cell frames 0..311 = film 27.0 to 40.0 s; state below is at the last frame (cell 311) unless stated",
+ "dot": {
+  "world_xy": [
+   226.2211174820788,
+   105.02166040296356
+  ],
+  "target_world_xy": [
+   226.196,
+   105.012
+  ],
+  "distance_world_px": 0.026911174099193948,
+  "r_world": 15.568000000000001,
+  "stage_DOT_R_WORLD": 15.568000000000001,
+  "speed_screen_px_per_frame_at_D_1000": 0.029433922435373336,
+  "plane_d": -120.0
+ },
+ "residual_oscillator": {
+  "t_s_after_onset_at_next_frame": 10.5,
+  "envelope": 0.004703845092237552,
+  "x": {
+   "hz": 0.4,
+   "phase_rad": 1.2566370614359172,
+   "amplitude_apparent_px": 0.05174229601461307
+  },
+  "y": {
+   "hz": 0.6000000000000001,
+   "phase_rad": 5.026548245743669,
+   "amplitude_apparent_px": 0.05174229601461307
+  },
+  "carrier": "at the card address since 39.5 s",
+  "advice": "residual swing about 0.05 card px (0.14 screen px): cell D may hold the dot at stage.dot_world() exactly"
+ },
+ "tone": {
+  "hz": 220.0,
+  "level_linear": 0.05500000000000001,
+  "level_dbfs_peak": -25.2,
+  "phase_rad_at_40_0_s": 3.268496584496461e-13,
+  "second_tone": "330 Hz, below -70 dBFS by 40.0 s",
+  "room": "Under Western Stars clip 233bd201, clip seconds 40.0 to 53.0 used here; do not reuse"
+ },
+ "shutter": 1.0,
+ "shutter_note": "rendered with the opening clear and no parked shutter in frame (stations at D = 1000 show world x from about 0 to 376)",
+ "identity": "unresolved (s252_identity.json)",
+ "stage_note": "stage.wall leaves up to 3 pixels of Lanczos ringing outside the dot that stage.absence_report counts; this cell resets them to paper (render.py). Cell D and the editor will meet the same count."
+}
