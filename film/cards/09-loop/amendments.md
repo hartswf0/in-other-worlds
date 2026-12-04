@@ -67,3 +67,15 @@ plan.json is frozen. Makers propose changes here, dated, with the evidence, and 
 - state/line.json holds only cell 1. The merged index of all ink is build/line_film.json (1179 samples); it was not appended to state/line.json because cell 4's proof stops if that file changes.
 - clip-r0.mp4 added to the card's .gitignore to hold the committed size down (files kept on disk).
 - No blind reader and no return of cells was possible in this pass; the cause readings in assembly.md are the editor's own.
+
+## 2026-12-04, editor (assembly r1, after the r0 review)
+- Cell 2 rerun by the editor on the present state/line.json. cells/stuck/build/render.py line 53 indexed past the end of a list when the line does not overshoot X; the index is clamped. The earlier script is kept at sources/edit/stuck_render_r1.py (git-ignored).
+- Cell 2 shots changed: wide two laps (311-404), medium hand enters raised (405-451), one locked close framing for both blows (452-569), whole sheet (570-599, cut 20 frames after the hard blow, off a revolution boundary by choice). The entry no longer descends, so two blows are shown. Soft blow moved to film 474 (mid-lap); hard blow stays at 550.
+- The needle's run-out is replayed from cells/stuck/runout_frozen.json (the 50 samples of film 550-599 that cells 3 and 4 were built on), so those cells' ink is unchanged. The needle is knocked about 80 sheet px in the blow frame; no ink is laid between the ring and the root.
+- The needle adds no ink to the ring (the bar says the line is rendered only from the line files; r1's 19 px of thickening was never drawn by later cells).
+- Capture rule. theta_c stays 17.75. Re-derived on the present ring: 17.37. On this ring the run-out lies 11.5 degrees off the first pass, under theta_c; r1's assertion that this angle is a "cross" no longer holds and was replaced by a check that the run-out root is outside the groove wall. Proposed for plan.json: say that the angle rule decides meetings, and the wall decides whether a knocked needle is still in the groove.
+- Cell 3 picture restaged by the editor without touching sim.py or line_cross.json (hashes equal before and after): both returns in one sheet-fixed junction framing (704-749, 858-911); second foot is the first boot mirrored; hem not drawn; second 1922 boot no longer on screen.
+- Cell 4 not re-rendered. Its proof's upstream check will stop on the changed cross clip and line_stuck.json; its ink inputs are identical by content.
+- Not done: a plain X at the crossing, a smaller hanging span, a hairline thin pass. These need the ring or the second loop relaid (cells 1 and 3) and cell 4 rerun.
+- Size: unused mattes moved to superseded/ folders (git-ignored); cells 2 and 3 clips re-encoded at crf 27; film at 770k video.
+- side-by-side.jpg is kept as a review file and is no longer shown on index.html; the plate is credited as of unknown origin (credits.json P-V057).

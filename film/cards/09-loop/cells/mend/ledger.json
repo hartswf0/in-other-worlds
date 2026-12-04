@@ -127,5 +127,19 @@
   "cells/cross/handover_cross.json": "94ef6de639df6958",
   "cells/cross/clip.mp4": "3fbc3bcd7d30010d"
  },
- "revision": "r1 (repair); r0 kept as clip-r0.mp4 and proof_numbers_r0.json"
+ "revision": "r1 (repair); r0 kept as clip-r0.mp4 and proof_numbers_r0.json",
+ "r2_editor": [
+  "NOT re-rendered in editor r1. Its ink inputs are unchanged: state/line.json, the 50 run-out samples of cells/stuck/line_stuck.json (identical to runout_frozen.json), cells/cross/line_cross.json and the cross final mask have the same content. cells/cross/clip.mp4 and the on-ring samples of line_stuck.json did change, so build/proof.py upstream check will stop until the cell is rerun.",
+  "16 rod mattes that never pass the on-screen filter moved to superseded/ (git-ignored)"
+ ],
+ "not_enacted": [
+  "no listening: every statement about sound is a measurement on samples or a construction",
+  "no viewing at speed: every statement about picture is from frames",
+  "B30 SAM 2: no model installed; cv2.grabCut + alpha matte used instead",
+  "S206: probe only; the finding is negative (externally maintained)",
+  "S162: no trained rule; two of seven damage cases fail",
+  "S111: no physical homeostat; simulated recovery about 24 times faster than the real thread",
+  "S015: this cell does not call the lamp mapping (lamp held at 1.0)",
+  "silent textless run to an outside reader: not run by the cell"
+ ]
 }

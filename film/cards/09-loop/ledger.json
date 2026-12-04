@@ -7,6 +7,16 @@
   "S183": "derivations (cell ledgers) + assembly",
   "S215": "chain_of_reference"
  },
+ "not_enacted": [
+  "no listening and no viewing at speed by anyone in the build: sound statements are measurements, picture statements are from frames",
+  "B30 SAM 2: no model installed; every cut-out is cv2.grabCut + alpha matte",
+  "S274 Swarm System Instruction Foundry: the editor wrote and compiled no system instructions; named only",
+  "silent textless cause runs past an outside reader before this assembly: not run (the editor has no way to field a reader); the r0 blind readers reports were used to restage, and the restaged causes have been read from frames by the editor only",
+  "cell 4 (mend) not re-rendered for r1; its ink inputs are unchanged by content, its own upstream hash check will stop",
+  "cell proofs (proof.md, sheets) of cells 2 and 3 not rewritten for the editor restaging; their simulation numbers stand, their picture descriptions are of the earlier cut",
+  "plain X at the crossing: not achieved (the ring is round at the junction, so the two passes meet it in a knot); the hanging mended span and the weight of the thin pass were not changed",
+  "per-item rights statements: none read; movingimagearchive.com, Wikimedia Commons and openbeelden.nl were not reachable"
+ ],
  "matte_log": {
   "cross": {
    "file": "cells/cross/layers/mattes.json",
@@ -30,7 +40,7 @@
   },
   "stuck": {
    "file": "cells/stuck/ledger.json derivation",
-   "hammer": 74,
+   "hammer": 35,
    "arm": 40,
    "method": "temporal-median difference seed / polygon seed -> cv2.grabCut -> Gaussian-feathered alpha"
   },
@@ -44,7 +54,7 @@
   "nodes": [
    {
     "id": "card",
-    "kind": "reference",
+    "kind": "reference (plate crop; origin unrecorded, see credits P-V057)",
     "file": "ref/card.png",
     "sha": "0a7f12cb58372b15"
    },
@@ -158,7 +168,6 @@
     "file": "sources/round/mix.wav",
     "sha": "ad32bdce542f0f47",
     "from_": [
-     "F-round-c3c494ef",
      "F-round-acefc60e",
      "ink"
     ]
@@ -181,17 +190,15 @@
      "mattes-stuck",
      "ink"
     ],
-    "clip_sha": "06051ce557fdf7df"
+    "clip_sha": "17e7c74618802228"
    },
    {
     "id": "stem-stuck",
     "kind": "cell sound stem",
     "file": "sources/stuck/stuck_mix.wav",
-    "sha": "0b60f2a2ce285d68",
+    "sha": "7d4d999c4158bcfd",
     "from_": [
      "F-stuck-11bb2e14",
-     "F-stuck-b3ef2f32",
-     "F-stuck-71e98a2b",
      "F-stuck-e3bb83b5",
      "ink"
     ]
@@ -200,8 +207,7 @@
     "id": "mattes-cross",
     "kind": "mattes (cv2.grabCut + alpha; no SAM)",
     "from_": [
-     "F-cross-f1c85218",
-     "F-cross-e3bb83b5"
+     "F-cross-f1c85218"
     ]
    },
    {
@@ -213,7 +219,7 @@
      "mattes-cross",
      "ink"
     ],
-    "clip_sha": "3fbc3bcd7d30010d"
+    "clip_sha": "02a59b18cec17689"
    },
    {
     "id": "stem-cross",
@@ -221,7 +227,6 @@
     "file": "sources/cross/cross_mix.wav",
     "sha": "57791edbd74036cf",
     "from_": [
-     "F-cross-f1c85218",
      "F-cross-e3bb83b5",
      "ink"
     ]
@@ -251,8 +256,6 @@
     "file": "sources/mend/mend_mix.wav",
     "sha": "606023a75eb1cb93",
     "from_": [
-     "F-mend-b9bbcf68",
-     "F-mend-8a8be5c4",
      "F-mend-e3bb83b5",
      "ink"
     ]
@@ -299,7 +302,7 @@
    {
     "id": "film",
     "kind": "film.mp4",
-    "sha": "df3ff09ae057eb4b",
+    "sha": "eaea5e29b925becb",
     "from_": [
      "frames-round",
      "frames-stuck",
@@ -347,7 +350,7 @@
     "enclosed_paper_regions": 2,
     "holes": [
      {
-      "area_px": 66417,
+      "area_px": 66419,
       "paper_fraction_eroded3": 1.0,
       "bbox": [
        160,
@@ -357,7 +360,7 @@
       ]
      },
      {
-      "area_px": 54862,
+      "area_px": 54858,
       "paper_fraction_eroded3": 1.0,
       "bbox": [
        501,
@@ -559,16 +562,17 @@
    "what": "side-by-side.jpg",
    "evidence": "perceptually judged by the editor only; no independent judge",
    "broken_links": [
-    "cell 2 renders an earlier ring than cells 1, 3, 4 (stale)",
-    "needle run-out root is 46 sheet px from the present ring"
+    "needle run-out root is 46 sheet px from the present ring line: the needle is knocked that far in one frame, and the paper between is inked only later by the crossing pass",
+    "cell 4 was not re-rendered after the editor restaged cells 2 and 3 (ink inputs identical by content)"
    ]
   }
  ],
  "assembly_derivation": [
+  "r1: cell 2 re-rendered by the editor on the present ring and restaged (one locked framing for both blows); cell 3 picture restaged (sheet-fixed junction framing for both returns; same boot mirrored as the second foot); cells 1 and 4 as they stood",
   "cell PNG frames (sources/<cell>/frames-*) hard-linked in film order, unaltered",
   "coda frames from sources/mend/final_mask.png + spider mattes (build/film.py coda)",
   "cell stems concatenated sample-exact; coda sound from the 1951 bed + cells/round/build/score.py render_tone on line samples",
-  "two-pass libx264 860k + AAC 112k"
+  "two-pass libx264 770k + AAC 112k"
  ],
  "cell_ledgers": [
   "cells/round/ledger.json",

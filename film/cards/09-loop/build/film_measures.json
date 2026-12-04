@@ -5,7 +5,7 @@
   "enclosed_paper_regions": 2,
   "holes": [
    {
-    "area_px": 66417,
+    "area_px": 66419,
     "paper_fraction_eroded3": 1.0,
     "bbox": [
      160,
@@ -15,7 +15,7 @@
     ]
    },
    {
-    "area_px": 54862,
+    "area_px": 54858,
     "paper_fraction_eroded3": 1.0,
     "bbox": [
      501,
@@ -234,16 +234,16 @@
   "note": "far-left and far-right runs on the row through the loop centres; the two passes at the junction are judged from frames (sources/edit/coda.jpg): the lower-left to upper-right pass is the heavier, but the other is not a hairline"
  },
  "A2_register": {
-  "shots": 22,
-  "hard_cuts": 21,
-  "longest_shot_s": 5.88,
-  "longest_shot": "ring turning under the pickup, three laps",
+  "shots": 26,
+  "hard_cuts": 25,
+  "longest_shot_s": 5.0,
+  "longest_shot": "close, static: rod and line",
   "dissolves": 0,
   "cuts_weak_in_picture": []
  },
  "B4_frames": {
   "test": "mean absolute difference between consecutive source frames below 0.05 of 255 counts as a repeated frame",
-  "repeated_frames_before_final_hold": 60,
+  "repeated_frames_before_final_hold": 61,
   "still_runs_longer_than_3": [
    [
     241,
@@ -258,7 +258,7 @@
     72
    ]
   ],
-  "distinct_frames": 1309,
+  "distinct_frames": 1308,
   "frames_equal_to_a_frame_2_to_23_earlier": 6
  },
  "sound": {
@@ -329,7 +329,7 @@
     "agrees": true
    },
    {
-    "event": "soft blow (film ~500)",
+    "event": "soft blow (film 474)",
     "angle_deg": 10.87,
     "rule": "capture",
     "on_screen": "capture",
@@ -370,7 +370,8 @@
    }
   ],
   "contradictions": 0,
-  "note": "angles are the cells own measured or computed values; the pencil event was not decided by this rule when it was made (cell 1 predates theta_c) and is listed as a consistency check only. theta_c was derived on the earlier ring; the present ring would give 21.6 (amendments.md): every event falls the same way under either value."
+  "note": "angles are the cells own measured or computed values; the pencil event was not decided by this rule when it was made (cell 1 predates theta_c) and is listed as a consistency check only. theta_c (17.75) stays frozen as derived in r0. Re-derived in r2 on the present ring (cell 2 rerun on state/line.json: mean radius 473.7, groove speed 63.17 px/frame, same J_c 19.76): 17.37 degrees; every event falls the same way under either value. One thing the rule does not decide: after the hard blow the needle runs out at only 11.5 degrees to the first pass; it is not recaptured because it is outside the groove wall (run-out root further than the 30 px wall from the ring line), which is the lateral model, not the angle rule.",
+  "theta_c_rederived_on_present_ring_deg": 17.37
  },
  "handovers": [
   {
@@ -383,7 +384,7 @@
     1.0,
     1.0041
    ],
-   "note": "pencil lifted; cell 2 opens on the full-frame record, then the ring under the needle. STALE: cell 2 was rendered from the ring as it stood at 21:41; cell 1 rewrote the ring at 21:59 (larger, fewer and lighter knots). The ring seen in 311-599 is therefore not the ring seen in 0-263 and 600-1439. A rerun of cells/stuck/build/render.py against the present state/line.json stops with an IndexError at line 53 (the new line stops short of X and no longer overshoots); not repaired by the editor."
+   "note": "pencil lifted; cell 2 opens on the full-frame record, then the ring under the needle. r2: cell 2 was rerun by the editor on the present state/line.json (IndexError fixed), so the ring under the needle in 311-599 is stamped from the same 544 samples as in 0-263 and 600-1439. The needle lays no new ink on the ring. Its run-out (film 550-599) is replayed from cells/stuck/runout_frozen.json, the 50 samples cells 3 and 4 were built on, not recomputed."
   },
   {
    "cut": 600,
@@ -461,9 +462,16 @@
    "cells/mend/line_mend.json": 90
   },
   "samples_without_nib_or_frame": 0,
-  "restamped_vs_final_mask_iou": 0.6558,
+  "restamped_vs_final_mask_iou": 0.9301,
   "final_mask_px_not_under_any_sample": 0.0,
   "note": "state/line.json itself still holds only cell 1 (cells 2-4 kept their ink in their own files and cell 4 proof stops if state/line.json changes); build/line_film.json is the merged index. The picture of the line in every shot is stamped by the cells from these files; the coda uses cell 4 final mask."
+ },
+ "B3_cross_wide": {
+  "evidence": "measured from the layer cover masks of cell 3 (sources/cross/frames-cross/cover_*.png) against the enclosed regions of its final ink mask; frames 770-835 include only the ring as a closed loop until the second loop closes, so the count there is conservative",
+  "frames_checked": 114,
+  "max_cutout_px_inside_a_loop": 0,
+  "frames_with_any": [],
+  "holes_px": 130138
  },
  "B3_coda": {
   "last_frame_with_any_photographic_pixel": 1319,
@@ -563,7 +571,7 @@
   ],
   "format": {
    "duration": "60.000000",
-   "size": "7314744"
+   "size": "6658243"
   }
  }
 }

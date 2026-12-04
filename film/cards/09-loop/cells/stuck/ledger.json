@@ -35,8 +35,8 @@
    "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/b3ef2f32-ea89-5744-8940-c804848c95e0.mp4",
    "what_it_shows": "record manufacture: lacquer poured on a disc; a hand bringing a hammer down several times on a punch at the centre of a disc; a press lid",
    "used_as": [
-    "hammer hand cut-out, clip frames 264-304 (source 111.8-113.1 s), 40 distinct mattes used from layers/hammer; on screen every matte is mirrored left-right and tipped 15 degrees so the hand comes in from outside the ring. Soft blow = real stroke 279-283 shown on twos; hard blow = the next real stroke 290-298 shown forward on ones.",
-    "sound: NOT USED in this version. r0 used clip 2.0-16.0 s as the bed; analysis (audio_check.json) cannot separate it from narration or music and nobody here can listen, so it was dropped."
+    "hammer hand cut-out, clip source frames 271-304, 33 distinct mattes on screen (layers/hammer; unused cuts moved to superseded/); every matte is mirrored left-right and tipped 15 degrees so the hand comes in from outside the ring; scale 1.9 in the medium shot, 3.0 in the close shot. The hand enters already raised (no descent at entry). Soft blow = real stroke, source frames 281-283, shown on twos; hard blow = the next real stroke, source frames 291-298, shown forward on ones.",
+    "sound: NOT USED."
    ]
   },
   {
@@ -66,7 +66,7 @@
    "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/e3bb83b5-32cd-56ae-a49f-b377cc6853f2.mp4",
    "what_it_shows": "picture not used. Sound: clip 4.6-6.6 s is a pause in the track, optical surface noise at about -48 dBFS with no voiced sound (pitch strength median 0.20, max 0.45; measured, not auditioned)",
    "used_as": [
-    "sound bed for the whole cell: clip 5.0-6.5 s played forward and backward alternately, raised to about -29 dBFS",
+    "sound bed for the whole cell: clip 5.0-6.5 s played forward and backward alternately, raised to about -29 dBFS. Chosen because it measures as noise-like (no voiced frames found by the cell check); not listened to.",
     "after the escape: clip 4.6 s onward, upper band only (above 900 Hz), level following the nib speed"
    ]
   }
@@ -126,7 +126,6 @@
   "B30 SAM 2 not installed",
   "no phonemes or visemes (no dialogue)",
   "the foraged audio was never auditioned; its content is unknown",
-  "hard blow is the real raise (frames 286-289) run backwards: a reordering of real frames",
   "r1: no audition of any track (no listening possible, no speech recogniser installed)",
   "r1: silent textless reading by a fresh viewer not run by the maker (no means to field one from this cell); frames for it are sheet.jpg and the clip with sound removed",
   "r1: this cell does not append to state/line.json; its ink is in line_stuck.json"
@@ -138,5 +137,24 @@
   "11bb2e14 audio -> one revolution -> low-pass 350 Hz -> repeated per lap, gain = instrument tone output",
   "e3bb83b5 audio 5.0-6.5 s -> palindrome -> bed; 4.6 s on -> high band -> gain from nib speed",
   "handmade: 220 Hz tone with partials (level from line width and instrument), tick and two knocks (damped sine plus noise bursts)"
+ ],
+ "r2_editor": [
+  "rerun on the present state/line.json (IndexError at line 53 fixed by clamping the index): the ring under the needle is cell 1 ink as it now stands",
+  "shots: wide two laps (311-404), medium, hand enters and raises (405-451), ONE locked close framing for both blows (452-569), whole sheet (570-599)",
+  "exactly two blows: the entry no longer descends; soft blow at film 474 (arm hops and settles, kink tick returns at film 503), hard blow at film 550",
+  "after the hard blow the camera stays where it was, so the needle is seen to travel; its run-out is replayed from runout_frozen.json (the 50 samples cells 3 and 4 were built on)",
+  "the needle lays no new ink on the ring (r1 added up to 19 px that later cells never drew); the S015 ink output remains a logged number only",
+  "theta_c stays 17.75 (frozen). Re-derived on this ring: 17.37. The exit heading is 11.5 degrees off the first pass, under theta_c: the exit is decided by the blow angle (45.97) and by the wall, not by that angle. Stated in state/capture.json and build/film_measures.json.",
+  "proof.md and sheet.jpg were NOT regenerated for r2; register.json, instrument.json, b47.json, checks and state files were (the render writes them)"
+ ],
+ "not_enacted": [
+  "no listening: every statement about sound is a measurement on samples or a construction",
+  "no viewing at speed: every statement about picture is from frames",
+  "B30 SAM 2: no model installed; cv2.grabCut + alpha matte used instead",
+  "B47: no phonemes or visemes; audio events and gesture accents only",
+  "S128: no wall-clock alignment; one record revolution, weakly measured (autocorrelation 0.20)",
+  "S015: no live performer",
+  "fresh-viewer silent reading of the two blows: not run for r2",
+  "proof.md not rewritten for r2"
  ]
 }

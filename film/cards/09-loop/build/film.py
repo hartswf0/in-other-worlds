@@ -2,20 +2,20 @@
 """Card 09, The Loop: assembly (montage editor).
 One film from the four cells' own frames and stems plus the editor's coda (film frames 1272-1439).
 Hard cuts only. The line in the coda is the film's own ink mask as left by cell 4 (never redrawn).
-Rerun:  python3 build/film.py   then   python3 build/measure.py
+Rerun:  python3 build/stuck_render.py; python3 build/cross_restage.py; python3 build/film.py   then   python3 build/measure.py
 Reads git-ignored sources/ (cell frames, stems, masks): rebuild the cells first if sources/ is empty.
 Segmentation everywhere is cv2.grabCut + alpha matte; no SAM model is installed (B30 not run)."""
 import os, sys, json, math, wave, subprocess, hashlib, glob, shutil
 import numpy as np, cv2
 CARD = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC = CARD + '/sources'; ED = SRC + '/edit'; FR = ED + '/frames-film'
+SRC = CARD + '/sources'; ED = SRC + '/edit'; FR = ED + '/frames-film'; R2 = ED + '/r2'   # r2 (branch A promoted): cells 2 and 3 come from build/stuck_render.py and build/cross_restage.py, which write under sources/edit/r2/
 sys.path.insert(0, CARD + '/cells/round/build')
 import score                                           # S020 compiler written by cell 1; used unchanged
 FPS = 24; SR = 48000; SPF = 2000; NF = 1440
 PAPER = np.array([231, 242, 250], np.float32); BLACK = np.array([24, 29, 30], np.float32)   # BGR, ref/geometry.json
 CELLS = [('round', 0, 264, SRC + '/round/frames-main', SRC + '/round/mix.wav'),
-         ('stuck', 264, 336, SRC + '/stuck/frames-stuck', SRC + '/stuck/stuck_mix.wav'),
-         ('cross', 600, 360, SRC + '/cross/frames-cross', SRC + '/cross/cross_mix.wav'),
+         ('stuck', 264, 336, R2 + '/frames-stuck', R2 + '/stuck_mix.wav'),
+         ('cross', 600, 360, R2 + '/frames-cross', R2 + '/cross_mix.wav'),
          ('mend', 960, 312, SRC + '/mend/frames-mend', SRC + '/mend/mend_mix.wav')]
 CODA0 = 1272
 # coda shots (film frames): the last body leaves in a close shot, the camera reads the line back to the crossing, whole sheet at card scale
@@ -50,7 +50,7 @@ def coda(mask, TOOTH):
     hm = json.load(open(CARD + '/state/handover_mend.json'))
     sm = json.load(open(CARD + '/cells/mend/layers/mattes.json'))['spider']['frames']
     spd = [(m['src'], cv2.imread(f"{CARD}/cells/mend/layers/spider/{m['src']:04d}.png", cv2.IMREAD_UNCHANGED)) for m in sm]
-    spd = [(k, im) for k, im in spd if im is not None]                                  # all kept mattes in source order (40): off the line no reach band is needed
+    spd = [(k, im) for k, im in spd if im is not None]                                  # all kept mattes in source order (41 loaded, 27 distinct used): off the line no reach band is needed
     lc = json.load(open(CARD + '/cells/cross/line_cross.json'))
     hx = json.load(open(CARD + '/cells/cross/handover_cross.json'))
     frames = []; meas = []
@@ -133,8 +133,7 @@ def main():
         fs = sorted(p for p in glob.glob(d + '/[0-9][0-9][0-9][0-9].png'))
         assert len(fs) == n, (name, len(fs), n)
         for i, p in enumerate(fs): os.link(p, f'{FR}/{f0 + i:04d}.png')
-        inputs[name] = dict(frames=n, frames_dir=os.path.relpath(d, CARD), first_sha=sha(fs[0]), last_sha=sha(fs[-1]), stem=os.path.relpath(wav, CARD), stem_sha=sha(wav),
-                            clip_sha=sha(f'{CARD}/cells/{name}/clip.mp4'))
+        inputs[name] = dict(frames=n, frames_dir=os.path.relpath(d, CARD), first_sha=sha(fs[0]), last_sha=sha(fs[-1]), stem=os.path.relpath(wav, CARD), stem_sha=sha(wav))
     mask = cv2.imread(SRC + '/mend/final_mask.png', 0); inputs['final_mask'] = dict(file='sources/mend/final_mask.png', sha=sha(SRC + '/mend/final_mask.png'))
     T = tooth()
     frames, meas, read, info = coda(mask, T)
@@ -147,7 +146,7 @@ def main():
     pk = float(np.abs(mix).max()); mix = mix / max(1.0, pk / 0.97)
     w = wave.open(ED + '/film_mix.wav', 'w'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(mix, -1, 1) * 32767).astype(np.int16).tobytes()); w.close()
     # ---- encode: two-pass H.264 to stay under 8 MB, AAC
-    out = CARD + '/film.mp4'; vb = '860k'
+    out = CARD + '/film.mp4'; vb = '770k'
     common = ['ffmpeg', '-v', 'error', '-y', '-framerate', '24', '-i', FR + '/%04d.png']
     subprocess.run(common + ['-c:v', 'libx264', '-preset', 'slow', '-b:v', vb, '-pix_fmt', 'yuv420p', '-pass', '1', '-passlogfile', ED + '/x264', '-an', '-f', 'mp4', '/dev/null'], check=True)
     subprocess.run(common + ['-i', ED + '/film_mix.wav', '-c:v', 'libx264', '-preset', 'slow', '-b:v', vb, '-pix_fmt', 'yuv420p', '-pass', '2', '-passlogfile', ED + '/x264',

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Cell 'cross' (film frames 600-959): picture, sound, state, measurements.  Rerun:  python3 build/cut.py && python3 build/render.py
 Needs: state/{x,capture,lamp,line,handover_stuck}.json, cells/stuck/line_stuck.json, cells/round/build/score.py (S020 compiler),
+(r2: sources/stuck/b3.wav, the dropped 1942 track, is NOT needed; any later mention of it in this docstring is stale)
 sources/stuck/b3.wav (foraged bed, cut by cell 2), layers/ from build/cut.py."""
 import os, sys, json, math, wave, subprocess, glob
 import numpy as np, cv2
@@ -14,14 +15,14 @@ PAPER = np.array([231, 242, 250], np.float32); BLACK = np.array([24, 29, 30], np
 SHOTS = [(0, 50, 'close'), (50, 96, 'wide'), (96, 104, 'close'), (104, 150, 'junction'), (150, 170, 'close'), (170, 236, 'wide'), (236, 258, 'close'), (258, 312, 'junction'), (312, 360, 'wide')]
 # r2 (editor): both returns to the junction are shown in ONE sheet-fixed framing ('junction'): the camera does not follow the boot, so the boot is seen to arrive,
 # and either bend onto the old track (first return) or change foot and go across (second return). The second foot is the first boot's cut-out mirrored (one pair), not the other 1922 boot.
-ZJ = 0.8; JC = np.array([1560.0, 1080.0]); JM = np.hstack([ZJ * np.eye(2), (np.array([480.0, 480.0]) - ZJ * JC).reshape(2, 1)]); SJ = 0.75
+ZJ = 0.8; JC = np.array([1560.0, 1080.0]); JM = np.hstack([ZJ * np.eye(2), (np.array([480.0, 480.0]) - ZJ * JC).reshape(2, 1)]); SJ = 1.0
 WIDE_M = np.array([[1 / 3, 0, -62.0], [0, 1 / 3, 0.0]]); SHIFT_M = np.array([[1.0, 0, -62.0], [0, 1.0, 0.0]])   # wide shots: the whole sheet at 1/3, moved 62 px left so the skate is whole in frame at the far side of the second loop
 WS = 0.62      # scale of the cut-outs in the wide shots (layer px -> frame px): the skate is about 300 px long
 def shot_of(f): return [s for s in SHOTS if s[0] <= f < s[1]][0]
 ZC = 1.25; ANCHOR = np.array([640.0, 620.0]); KB = 1.2
 
 def load(dirname): return [cv2.imread(p, cv2.IMREAD_UNCHANGED) for p in sorted(glob.glob(f'{SRC}/layers/{dirname}/*.png'))]
-SK = load('skate')[11:]; CU = load('cuff')[11:]; B2 = load('boot2'); HM = load('hem')     # skate frames 345-387 (the first 11 are a printing flicker)
+SK = load('skate')[11:]; CU = load('cuff')[11:]; B2 = HM = None   # r2 (editor): the second 1922 boot and the hem are no longer drawn (layers moved to cells/cross/superseded/)     # skate frames 345-387 (the first 11 are a printing flicker)
 def pp(seq, f):                                         # ping-pong through the cut frames: 2n-2 distinct steps
     n = len(seq); k = f % (2 * n - 2); return seq[k if k < n else 2 * n - 2 - k]
 TAIL = np.array([435.0, 192.0]); CUFF_OFF = np.array([230.0, -130.0]); CUFF_PIV = np.array([115.0, 150.0])
@@ -189,7 +190,7 @@ def sound(r):
     mix = sum(stems.values()); mix *= min(1.0, 0.97 / np.abs(mix).max())
     return mix, stems, loc, nibs
 
-def encode(frames_dir, wav, out, crf=21):
+def encode(frames_dir, wav, out, crf=27):
     cmd = ['ffmpeg', '-v', 'error', '-y', '-framerate', '24', '-i', frames_dir + '/%04d.png']
     if wav: cmd += ['-i', wav, '-c:a', 'aac', '-b:a', '128k', '-shortest']
     subprocess.run(cmd + ['-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', str(crf), '-preset', 'slow', out], check=True)

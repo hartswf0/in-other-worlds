@@ -186,6 +186,7 @@ rec12=[o['lamp'] for o in ada[f_esc:f_esc+13]] if f_esc else []
 # ---------------- picture ----------------
 def load_rgba(p): return cv2.imread(p,cv2.IMREAD_UNCHANGED)
 ham={i:load_rgba(f'{CELL}/layers/hammer/{i:04d}.png') for i in set(pose.values())}
+json.dump(sorted(set(pose.values())),open(CELL+'/layers/hammer/used.json','w'))
 arm=[load_rgba(f'{CELL}/layers/arm/{i:04d}.png') for i in range(1,41)]
 def over(dst,rgba,M):
     wr=cv2.warpAffine(rgba,M,(W,W),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_CONSTANT,borderValue=(0,0,0,0)).astype(np.float32)
@@ -291,7 +292,7 @@ place(ev_bus,click(0.25,180,0.05,0.15,50)+0.6*click(0.25,1900,0.012,0.6,51),T_so
 place(ev_bus,click(0.45,150,0.09,0.15,60)+0.8*click(0.45,1700,0.02,0.6,61),T_hard*spf,0.85)
 mix=bed+gbus+tn+ev_bus; pk=np.abs(mix).max(); mix*=min(1.0,0.97/pk)
 w=wave.open(SRC+'/stuck_mix.wav','w'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix*32767).astype(np.int16).tobytes()); w.close()
-subprocess.run(['ffmpeg','-v','error','-y','-framerate','24','-i',FR+'/%04d.png','-i',SRC+'/stuck_mix.wav','-c:v','libx264','-pix_fmt','yuv420p','-crf','20','-preset','slow','-c:a','aac','-b:a','128k','-shortest',CELL+'/clip.mp4'],check=True)
+subprocess.run(['ffmpeg','-v','error','-y','-framerate','24','-i',FR+'/%04d.png','-i',SRC+'/stuck_mix.wav','-c:v','libx264','-pix_fmt','yuv420p','-crf','27','-preset','slow','-c:a','aac','-b:a','96k','-shortest',CELL+'/clip.mp4'],check=True)
 # ---------------- measurements from the rendered track ----------------
 subprocess.run(['ffmpeg','-v','error','-y','-i',CELL+'/clip.mp4','-ac','1','-ar','48000',SRC+'/stuck_dec.wav'],check=True)
 dec=rd(SRC+'/stuck_dec.wav')

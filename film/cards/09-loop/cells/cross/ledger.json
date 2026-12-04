@@ -16,7 +16,7 @@
    "end": 70.16,
    "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/f1c85218-f24c-5b8c-ab06-6279bd4a2c43.mp4",
    "what_it_shows": "four pairs of skates close on ice, silent, 1440x1080, 25 fps, 387 frames. Clip frames 334-387: one dark boot on a long speed-skate blade, side view, standing nearly still. Clip frames 250-331: two laced figure boots, one crossed behind the other, standing nearly still. The feet do not push or step in either shot.",
-   "used_as": "skate cut-out (clip frames 345-387, 43 mattes, with its trouser cuff as a separate layer); second boot and skirt hem (clip frames 250-331, 82 mattes each; in r1 the hem hangs from the top of the second boot's shaft, behind it); the crossed angle of the two blades in frame 290 (29.2 deg, read off a gridded frame) and its sense (front blade clockwise of the rear one) are the change-of-foot angle and direction used by the simulation. In the wide shots of the ring glide the second-boot cut-out is mirrored."
+   "used_as": "picture only. Skate cut-out (clip frames 345-387, 43 mattes, with its trouser cuff as a separate layer): the first foot throughout, and, mirrored, the second foot (r2: one pair). The second 1922 boot and the hem (clip frames 250-331) are no longer on screen; only the crossed angle of the two blades in clip frame 290 (29.2 degrees, read off a gridded frame) and its sense are still taken from that footage as the change-of-foot angle."
   },
   {
    "id": "e3bb83b5-32cd-56ae-a49f-b377cc6853f2",
@@ -29,7 +29,7 @@
    "end": 597.557,
    "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/e3bb83b5-32cd-56ae-a49f-b377cc6853f2.mp4 (audio extracted to sources/cross/bed_e3bb83b5.wav, git-ignored)",
    "what_it_shows": "sound only: 1.5 s of optical-track surface noise between sounds (clip time 5.0-6.5 s)",
-   "used_as": "continuous sound bed, laid forward, backward, forward under the whole cell at about -29 dBFS RMS before the mix; the same stretch cell 2 uses. Checked for speech by measurement only (proof_numbers.json speech_check): voicing strength median 0.20, max 0.45; not auditioned"
+   "used_as": "sound only: continuous bed, laid forward, backward, forward under the whole cell at about -29 dBFS RMS before the mix; the same stretch cell 2 uses. Measures as noise-like (voicing strength median 0.20, max 0.45); not listened to."
   }
  ],
  "rejected": [
@@ -101,10 +101,10 @@
   "controls: sim.run(links=False) -> control_links_off.mp4; sim.run(switch_second=False) -> sources/cross/frames-switch-off -> third row of pair_sheet.jpg"
  ],
  "files": {
-  "clip.mp4": "351f095191c6d2ee62808a5c80711d92bc4d70415104e2c20eb23862d8153311",
-  "line_cross.json": "515230d8dedb867f0ee52456afb2103a1f7a7a92170fe42fd695a025cd1dc604",
-  "oscillator_state.json": "73ba9d36b35c02ca62047a92b3d76b1df289e7346eabdace889e1af3d21bc2c7",
-  "control_links_off.mp4": "33c4720bae46d10b815d8cf01f1f709e635539dfd48962a5163c9d4b6e647ec1"
+  "clip.mp4": "02a59b18cec17689ee26eeb9cde60e1a43a380b6c868ed140ff53136734e9bf9",
+  "line_cross.json": "faca09a126486af3d4f71158440884afdc605b8a07096f13f9a146c53cf334aa",
+  "oscillator_state.json": "265373ff31d6e698c8d7d9f4f35f8560884ff4a21fd61ae54737e2276f410372",
+  "control_links_off.mp4": "e6d517f027d0a6bcabe8e9b37e08faa12e7f644afcd7cae48a8732aea06731a0"
  },
  "r1": {
   "clip_r0": "clip-r0.mp4 is the failed first version, kept",
@@ -117,5 +117,22 @@
    "frames + mix -> ffmpeg libx264/aac -> clip.mp4",
    "measure.py -> proof_numbers.json, sheet.jpg, pair_sheet.jpg"
   ]
- }
+ },
+ "r2_editor": [
+  "picture only; sim.py, params.json and line_cross.json are unchanged (sha256 of line_cross.json, handover_cross.json and the final mask verified equal before and after)",
+  "both returns to the junction are shown in one sheet-fixed framing (film 704-749 and 858-911, scale 0.8 about sheet point (1560, 1080)): the camera does not follow the boot",
+  "change of foot: the second foot is the same boot mirrored, comes down beside the line over 10 frames; the first lifts away over 17 frames; both are in frame together",
+  "hem no longer drawn; boot2 and hem layers moved to superseded/ (git-ignored)",
+  "clip.mp4 re-encoded at crf 27 to hold the folder size down",
+  "NOT regenerated for r2: proof.md, proof_numbers.json, sheet.jpg, pair_sheet.jpg, control_links_off.mp4 (they describe the r1 picture; the simulation numbers in them still hold)"
+ ],
+ "not_enacted": [
+  "no listening: every statement about sound is a measurement on samples or a construction",
+  "no viewing at speed: every statement about picture is from frames",
+  "B30 SAM 2: no model installed; cv2.grabCut + alpha matte used instead",
+  "every act is puppetry of standing 1922 boots: push, swing, descent, glide, lift are computed",
+  "S020 mapping B not run in this cell; plain-median pitch ratio 2.071 fails the 3 percent bar",
+  "stranger test of captured / crossed: not run for r2",
+  "no foraged blade sound"
+ ]
 }

@@ -74,11 +74,12 @@ reg = []
 def add(f0, f1, scale, what, source, rep): reg.append(dict(film_frames=[f0, f1 - 1], screen_frames=f1 - f0, screen_s=round((f1 - f0) / 24, 2), scale=scale, what=what, source=source, represented_time=rep))
 for a, b, sc in [(0, 72, 'close'), (72, 146, 'wide'), (146, 231, 'close'), (231, 264, 'wide')]:
     add(a, b, sc, 'hand and pencil draw the ring', 'Caught Mapping (1940) cut-out + handmade line', 'continuous within the shot; 12 film frames stand for 26 at each of two re-plants (cuts at 72 and 146)')
-for k, (r0, r1, sc, what) in enumerate([(0, 1, 'full-frame footage', 'the 1958 record, one revolution'), (1, 4, 'wide', 'ring turning under the pickup, three laps'), (4, 5, 'medium', 'hammer hand enters and holds'), (5, None, 'close', 'soft blow, dark lap, hard blow, escape')]):
-    a = 264 + int(round(r0 * P)); b = 264 + int(round(r1 * P)) if r1 is not None else 600
-    add(a, b, sc, what, '1958 record / 1938 pickup arm / 1942 hammer hand + line', f'revolutions {r0} to {r1 if r1 is not None else "end"} of the measured clock (period {P} film frames, unconfirmed: autocorrelation 0.20); cut-in error {round(abs((a - 264) - r0 * P), 2)} frame')
-for a, b, sc in [(0, 50, 'close'), (50, 96, 'wide'), (96, 170, 'close'), (170, 236, 'wide'), (236, 312, 'close'), (312, 360, 'wide')]:
-    add(600 + a, 600 + b, sc, 'skate lays the second loop; capture; change of foot; crossing', 'Winter in Den Haag (1922) cut-outs + line', 'continuous simulation time, one sim frame per film frame')
+SC2 = dict(S0='full-frame footage', S1='wide', S2='medium', S3='close, locked', S4='whole sheet')
+for sh in stuck_shots:
+    a, b = sh['screen_frames_film']; e = sh['cut_in_error_frames']
+    add(a, b + 1, SC2[sh['shot']], sh['kind'], '1958 record / 1938 pickup arm / 1942 hammer hand + line', f"revolutions {sh['represented_phase_rev'][0]:.2f} to {sh['represented_phase_rev'][1]:.2f} of the measured clock (period {P} film frames, unconfirmed: autocorrelation 0.20); cut-in error {abs(e)} frame" + (' (S4 is deliberately off a boundary: 20 frames after the hard blow)' if sh['shot'] == 'S4' else ''))
+for a, b, sc in J('cells/cross/oscillator_state.json')['shots']:
+    add(600 + a, 600 + b, {'junction': 'medium, sheet-fixed on the junction', 'close': 'close travelling', 'wide': 'whole sheet'}[sc], 'skate lays the second loop; first return bends onto the old track; second return changes foot and crosses', 'Winter in Den Haag (1922) cut-outs + line', 'continuous simulation time, one sim frame per film frame')
 for a, b, t in J('cells/mend/ledger.json')['shots']:
     add(a, b + 1, 'wide' if t.startswith('whole') else 'close', t, 'Spider Engineers (1956) cut-outs + line', 'continuous; the growth rule advances one step per 2 film frames in the fourth shot')
 add(1272, 1320, 'close', 'spider steps off the line and leaves the frame', 'Spider Engineers (1956) spider mattes + ink mask', 'continues from the handover')
@@ -137,22 +138,23 @@ out['S015_lamp'] = dict(evidence='measured: 90th percentile of frame brightness 
     note='the editor did not re-run the mapping: cell 3 computed its own lamp fall on the captured lap (see cells/cross/proof.md), cell 4 held 1.0 without importing the function (amendments.md), the coda is 1.0 by construction')
 json.dump(dict(per_frame=lamp), open(CARD + '/build/lamp_film.json', 'w'))
 # ---------------- the capture rule over the whole film ----------------
-cap = J('state/capture.json'); th = cap['theta_c_deg']; hc = J('cells/cross/handover_cross.json'); hr = J('state/handover_round.json')
+hs_ = J('state/handover_stuck.json'); cap = J('state/capture.json'); th = cap['theta_c_deg']; hc = J('cells/cross/handover_cross.json'); hr = J('state/handover_round.json')
 def capture_rule(angle_deg, theta_c=th): return 'capture' if angle_deg < theta_c else 'cross'
 ev = [('pencil closing drag meets its first stroke (film 205-225)', hr['kink']['kink_deg'], 'capture', 'joins the old stroke and closes the ring'),
-      ('soft blow (film ~500)', cap['derived_from']['soft']['theta_deg'], 'capture', 'needle falls back, one more lap'),
+      ('soft blow (film 474)', cap['derived_from']['soft']['theta_deg'], 'capture', 'needle falls back, one more lap'),
       ('hard blow (film 550)', cap['derived_from']['hard']['theta_deg'], 'cross', 'needle leaves across the groove wall'),
       ('skate, first return (film 733)', hc['capture']['angle_deg'], 'capture', 'carried round the second loop again'),
       ('second boot over the outgoing track (film 888)', hc['crossing']['angle_deg'], 'cross', 'goes straight across'),
       ('second boot meets the pencil ring (film 895)', hc['ring_capture']['angle_deg'], 'capture', 'glides along the ring line, then lifts')]
 out['capture_rule'] = dict(theta_c_deg=th, events=[dict(event=e, angle_deg=round(a, 2), rule=capture_rule(a), on_screen=o, shown=s, agrees=capture_rule(a) == o) for e, a, o, s in ev])
 out['capture_rule']['contradictions'] = sum(1 for e in out['capture_rule']['events'] if not e['agrees'])
-out['capture_rule']['note'] = 'angles are the cells own measured or computed values; the pencil event was not decided by this rule when it was made (cell 1 predates theta_c) and is listed as a consistency check only. theta_c was derived on the earlier ring; the present ring would give 21.6 (amendments.md): every event falls the same way under either value.'
+out['capture_rule']['note'] = 'angles are the cells own measured or computed values; the pencil event was not decided by this rule when it was made (cell 1 predates theta_c) and is listed as a consistency check only. theta_c (17.75) stays frozen as derived in r0. Re-derived in r2 on the present ring (cell 2 rerun on state/line.json: mean radius 473.7, groove speed 63.17 px/frame, same J_c 19.76): 17.37 degrees; every event falls the same way under either value. One thing the rule does not decide: after the hard blow the needle runs out at only 11.5 degrees to the first pass; it is not recaptured because it is outside the groove wall (run-out root further than the 30 px wall from the ring line), which is the lateral model, not the angle rule.'
+out['capture_rule']['theta_c_rederived_on_present_ring_deg'] = round(math.degrees(math.atan2(cap['derived_from']['J_c_px_per_frame'], 2 * math.pi * hs_['ring_radius'] / hs_['revolution_period_frames'])), 2)
 # ---------------- handovers ----------------
 hs = J('state/handover_stuck.json'); lc = J('cells/cross/line_cross.json'); ls = J('cells/stuck/line_stuck.json'); hm = J('state/handover_mend.json'); fr_run = J('build/film_run.json')
 ring = [q for q in J('state/line.json') if q.get('cell') == 'round']
 out['handovers'] = [
- dict(cut=264, nib_out=[hr['nib']['x'], hr['nib']['y']], lamp=[lamp[263], lamp[311]], note='pencil lifted; cell 2 opens on the full-frame record, then the ring under the needle. STALE: cell 2 was rendered from the ring as it stood at 21:41; cell 1 rewrote the ring at 21:59 (larger, fewer and lighter knots). The ring seen in 311-599 is therefore not the ring seen in 0-263 and 600-1439. A rerun of cells/stuck/build/render.py against the present state/line.json stops with an IndexError at line 53 (the new line stops short of X and no longer overshoots); not repaired by the editor.'),
+ dict(cut=264, nib_out=[hr['nib']['x'], hr['nib']['y']], lamp=[lamp[263], lamp[311]], note='pencil lifted; cell 2 opens on the full-frame record, then the ring under the needle. r2: cell 2 was rerun by the editor on the present state/line.json (IndexError fixed), so the ring under the needle in 311-599 is stamped from the same 544 samples as in 0-263 and 600-1439. The needle lays no new ink on the ring. Its run-out (film 550-599) is replayed from cells/stuck/runout_frozen.json, the 50 samples cells 3 and 4 were built on, not recomputed.'),
  dict(cut=600, nib_out=[hs['nib']['x'], hs['nib']['y']], nib_in=[lc[0]['x'], lc[0]['y']], gap_px=round(math.hypot(lc[0]['x'] - hs['nib']['x'], lc[0]['y'] - hs['nib']['y']), 1), heading_out_deg=hs['nib']['heading_deg'], lamp=[lamp[599], lamp[600]],
       note='the needle run-out root is 46 sheet px from the present ring line (cell 3 amendments); inked over by the crossing pass'),
  dict(cut=960, nib_out=[hc['nib']['x'], hc['nib']['y']], lamp=[lamp[959], lamp[960]], mask_continuity=J('cells/mend/continuity.json'), note='skate lifted at 919; cell 4 opens on the line alone'),
@@ -174,6 +176,17 @@ fm = cv2.imread(SRC + '/mend/final_mask.png', 0) > 127; MM = M > 127
 out['line_index'] = dict(samples=len(allink), by_file={f: sum(1 for q in allink if q['from_file'] == f) for f in ['state/line.json', 'cells/stuck/line_stuck.json', 'cells/cross/line_cross.json', 'cells/mend/line_mend.json']},
     samples_without_nib_or_frame=len(missing), restamped_vs_final_mask_iou=round(float((fm & MM).sum() / (fm | MM).sum()), 4), final_mask_px_not_under_any_sample=round(float((fm & ~cv2.dilate(M, np.ones((25, 25), np.uint8)).astype(bool)).sum() / fm.sum()), 4),
     note='state/line.json itself still holds only cell 1 (cells 2-4 kept their ink in their own files and cell 4 proof stops if state/line.json changes); build/line_film.json is the merged index. The picture of the line in every shot is stamped by the cells from these files; the coda uses cell 4 final mask.')
+# ---------------- B3: cell 3 whole-sheet shots, cut-out pixels inside the closed loops ----------------
+fm3 = cv2.warpAffine(cv2.resize(cv2.imread(SRC + '/cross/final_mask.png', 0), (960, 960), interpolation=cv2.INTER_AREA), np.array([[1.0, 0, -62.0], [0, 1.0, 0.0]]), (960, 960))
+n3, lab3, st3, _ = cv2.connectedComponentsWithStats((fm3 < 60).astype(np.uint8), connectivity=4)
+holes3 = np.zeros((960, 960), bool)
+for k in range(1, n3):
+    if st3[k, cv2.CC_STAT_LEFT] > 0 and st3[k, cv2.CC_STAT_TOP] > 0 and st3[k, cv2.CC_STAT_AREA] > 2000 and st3[k, cv2.CC_STAT_AREA] < 400000: holes3 |= lab3 == k
+b3c = {}
+for f in list(range(170, 236)) + list(range(312, 360)):
+    cp = SRC + '/cross/frames-cross/cover_%04d.png' % f
+    if os.path.exists(cp): b3c[600 + f] = int(((cv2.imread(cp, 0) > 127) & holes3).sum())
+out['B3_cross_wide'] = dict(evidence='measured from the layer cover masks of cell 3 (sources/cross/frames-cross/cover_*.png) against the enclosed regions of its final ink mask; frames 770-835 include only the ring as a closed loop until the second loop closes, so the count there is conservative', frames_checked=len(b3c), max_cutout_px_inside_a_loop=max(b3c.values()) if b3c else None, frames_with_any=[k for k, v in b3c.items() if v > 0][:40], holes_px=int(holes3.sum()))
 # ---------------- coda body ----------------
 cm = fr_run['coda_frames']
 last_body = max([c['film'] for c in cm if c['body_px'] > 0] or [0])
