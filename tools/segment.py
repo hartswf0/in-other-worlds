@@ -307,6 +307,10 @@ def families(ml, K=72):
         rows.append({"n": n, "s": a, "i": int(b), "w": p["w"], "h": p["h"], "share": share, "src": a, "unit": share <= .05 and max(p["w"], p["h"]) >= 20 and min(p["w"], p["h"]) >= 8})
     json.dump(lab, open(os.path.join(CUT, "labels.json"), "w"), separators=(",", ":"))
     U = [r for r in rows if r["unit"] and labels[top[r["n"]]] not in TYPE]; typ = [r for r in rows if r["unit"] and labels[top[r["n"]]] in TYPE]; big = [r for r in rows if not r["unit"]]
+    NN = json.load(open(os.path.join(ml, "names.json"))); NT = np.fromfile(os.path.join(ml, "namestext.bin"), dtype=np.float32).reshape(-1, 512)
+    NTYPE = {"single letter", "number", "word", "logo", "colour swatch", "blank patch", "page of text", "texture"}
+    # a second pass at setting type aside, with the longer naming vocabulary: a unit whose nearest name is a type word is type
+    nt = (X @ NT.T).argmax(1); moved = [r for r in U if NN[nt[r["n"]]] in NTYPE]; U = [r for r in U if NN[nt[r["n"]]] not in NTYPE]; typ += moved
     XU = X[[r["n"] for r in U]]; rng = np.random.default_rng(7); C = XU[rng.choice(len(XU), K, replace=False)].copy()
     for _ in range(80):
         a = (XU @ C.T).argmax(1); C2 = np.array([XU[a == j].mean(0) if (a == j).any() else C[j] for j in range(K)]); C2 /= np.linalg.norm(C2, axis=1, keepdims=True)
@@ -316,7 +320,7 @@ def families(ml, K=72):
     for j in range(K):
         idx = np.nonzero(a == j)[0]
         if len(idx) < 3: continue
-        sim = XU[idx] @ C[j]; order = idx[np.argsort(-sim)]; zc = 100.0 * C[j] @ T.T; names = [labels[t] for t in np.argsort(-zc)[:3]]; srcs = sorted({U[o]["src"] for o in order})
+        sim = XU[idx] @ C[j]; order = idx[np.argsort(-sim)]; zc = C[j] @ NT.T; names = [NN[t] for t in np.argsort(-zc) if NN[t] not in NTYPE][:3]; srcs = sorted({U[o]["src"] for o in order})
         fams.append({"id": j, "names": names, "n": int(len(idx)), "images": len(srcs), "tight": round(float(sim.mean()), 3), "px": int(np.median([max(U[o]["w"], U[o]["h"]) for o in order])),
                      "members": [[U[o]["s"], U[o]["i"], U[o]["w"], U[o]["h"]] for o in order[:36]], "from": srcs})
     fams.sort(key=lambda f: (-f["images"], -f["n"]))
