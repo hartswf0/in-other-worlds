@@ -1,0 +1,362 @@
+{
+ "card": {
+  "number": "01",
+  "name": "The Threshold",
+  "sentence": "Things could be otherwise.",
+  "plate": "field-atlas/media/V057.webp",
+  "ref": "ref/card.png",
+  "counterpart": "ref/card-b.png (V059: Enter a different set of rules.)",
+  "geometry": "ref/geometry.json"
+ },
+ "frozen": "Written by the director on 2026-12-04. Fixed. Makers propose changes in amendments.md and keep working to this bar.",
+ "thesis": "Two shapes lying apart do not show which is in front; pushed together, the overlap has to be decided. The film performs that decision both ways with bodies cut from old films: once nothing opens, once a lens of bare paper opens that belongs to neither side and is kept empty, while a man goes on knocking at the wrong edge.",
+ "marks": [
+  "62 Hold a place open without filling it",
+  "58 Keep the alternative visible under the statement that was made",
+  "61 Apply the same division and get a different result",
+  "81 Make the boundary itself something that can be played",
+  "78 Notice where an image promises an action it cannot support",
+  "92 Let two forms shape each other's edge",
+  "63 Change one law and see which way things now fall",
+  "71 Bring the same thing back after conditions have changed"
+ ],
+ "otherwise": "The same push from the same first frame is run twice: with the disc in front the ring's rim is swallowed and the overlap stays black; with the ring in front the black is held out and a paper lens opens. The viewer sees the identical frame return after a hard cut and sees the two different ends. Also seen to go either way: of two women called to the opening one goes through and one stops; a child touches the edge, looks back and stays; the same dive ends differently after the ring is turned; and the man who knocks is never let in.",
+ "defining_beat": "About 0:19 (cell 2). The boy, a contour inside the ring, has pushed the ring into the disc and nothing opened. Hard cut to the identical first frame. He pushes again, the same push, and this time a lens of bare paper opens between the shapes; the sound drops out for 12 frames; the man on the far side is still at the shut edge.",
+ "aesthetic": "Sampled from the plate: paper (251,243,234), black (28,28,26), lens paper (249,240,226). Two shapes, one 4 px line weight, flat, mostly paper; no shadow, glow, vignette or added grain. The only texture is archive film inside cut-outs in its own greys. Bodies are photographic cut-outs on the paper field and in the disc, drawn contour only inside the ring, and not shown at all in the lens. Stepped movement (8 poses/s objects, 12 poses/s figures) on 24 fps, with holds. Hard cuts only. Type only in the last four seconds, taken from the plate crop. Ochre, green and red are not used because this card does not carry them.",
+ "stage_contract": {
+  "frame": [
+   960,
+   960
+  ],
+  "fps": 24,
+  "paper": [
+   251,
+   243,
+   234
+  ],
+  "black": [
+   28,
+   28,
+   26
+  ],
+  "disc": {
+   "c": [
+    407.6,
+    404.1
+   ],
+   "r": 228.9,
+   "invariant": "never moves, scales, opens or changes in any frame"
+  },
+  "ring": {
+   "r": 216.7,
+   "stroke": 4,
+   "apart_c": [
+    900.0,
+    397.1
+   ],
+   "registered_c": [
+    621.3,
+    397.1
+   ]
+  },
+  "lens": "disc ∩ ring interior, existing only while world state ring_in_front is true; drawn by nobody; the disc's lost edge is redrawn as a 4 px line on its right side",
+  "body_rule": "per pixel of the body's matte, every frame: paper field or disc → photographic cut-out, original greys; ring interior outside lens → drawn contour only; lens → nothing",
+  "sound_rule": "a body inside the lens makes no sound; when the lens opens the whole mix is silent for 12 frames",
+  "camera": "locked; at most one closer station per cell, rendered at full resolution",
+  "transitions": "hard cuts only",
+  "type": "none before the end card"
+ },
+ "timeline": [
+  {
+   "t": [
+    0,
+    12
+   ],
+   "part": "cell knock"
+  },
+  {
+   "t": [
+    12,
+    26
+   ],
+   "part": "cell twins"
+  },
+  {
+   "t": [
+    26,
+    40
+   ],
+   "part": "cell call"
+  },
+  {
+   "t": [
+    40,
+    54
+   ],
+   "part": "cell law"
+  },
+  {
+   "t": [
+    54,
+    64
+   ],
+   "part": "coda and end card (editor)"
+  }
+ ],
+ "footage": [
+  {
+   "id": "9199c819-2497-569f-80c0-9e096b58e8af",
+   "title": "Door to Heaven, The (1941)",
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/door-to-heaven-the?clip=9199c819-2497-569f-80c0-9e096b58e8af",
+   "start": 359.292,
+   "end": 380.647,
+   "used_as": "cell knock and coda: the man who knocks (hinged cut-out)",
+   "audio": "none"
+  },
+  {
+   "id": "46874a7c-ade8-50d9-bc08-229951262a4b",
+   "title": "Let Yourself Go (1940)",
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/let-yourself-go-d27b607b?clip=46874a7c-ade8-50d9-bc08-229951262a4b",
+   "start": 435.235,
+   "end": 446.113,
+   "used_as": "cells twins and law: the boy who pushes; optical-track hiss as sound bed",
+   "audio": "sound"
+  },
+  {
+   "id": "cd47717f-5187-5c9f-a94b-4336c872ccf6",
+   "title": "[Amateur films: Ivan Besse collection: Britton, South Dakota 1938-39] (Part I) (1938)",
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/amateur-films-ivan-besse-collection-britton-south-dakota-1938-39-part-i-24dfd9e6?clip=cd47717f-5187-5c9f-a94b-4336c872ccf6",
+   "start": 90.324,
+   "end": 95.462,
+   "used_as": "cell call: the child who touches the edge and stays",
+   "audio": "none"
+  },
+  {
+   "id": "03ee79a6-21b5-5f6d-a237-1ee4ebaee4a1",
+   "title": "Brooklyn Goes to San Francisco (1947)",
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/brooklyn-goes-to-san-francisco-d98ccfcb?clip=03ee79a6-21b5-5f6d-a237-1ee4ebaee4a1",
+   "start": 66.967,
+   "end": 75.375,
+   "used_as": "cell call: the two women called to the opening",
+   "audio": "none"
+  },
+  {
+   "id": "a11ba534-ceca-5859-a69f-9d622f30c4e7",
+   "title": "Valley Town (1940)",
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/valley-town-9978c98d?clip=a11ba534-ceca-5859-a69f-9d622f30c4e7",
+   "start": 1130.3,
+   "end": 1133.97,
+   "used_as": "cell call: the steam whistle (sound only)",
+   "audio": "sound"
+  },
+  {
+   "id": "55c605ed-9ddd-563f-89b4-acf69aaed8f6",
+   "title": "Century of Progress Exposition: Wings of a Century (1933)",
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/century-of-progress-exposition-wings-of-a-century-95835f19?clip=55c605ed-9ddd-563f-89b4-acf69aaed8f6",
+   "start": 490.057,
+   "end": 519.786,
+   "used_as": "cell law: the diver (sky scrap cut frame by frame)",
+   "audio": "silent track"
+  },
+  {
+   "id": "6eb03e7f-b5eb-5366-9aca-ffebedfae20e",
+   "title": "Formations (1936)",
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/formations-59719c02?clip=6eb03e7f-b5eb-5366-9aca-ffebedfae20e",
+   "start": 394.761,
+   "end": 408.575,
+   "used_as": "reserve: second body for cell law's transfer test",
+   "audio": "sound"
+  },
+  {
+   "id": "bb5ffe06-28d9-56e7-a7af-41909ddce0a9",
+   "title": "The Electric House (1922)",
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/the-electric-house-4864a465?clip=bb5ffe06-28d9-56e7-a7af-41909ddce0a9",
+   "start": 401.8,
+   "end": 408.96,
+   "used_as": "reserve",
+   "audio": "none"
+  }
+ ],
+ "cell_deliverables": "Each cell works in cells/<name>/ and delivers scene.mp4 (960x960, 24 fps, H.264 + AAC), trace.json (executed state the frames were rendered from), proof.json (tests with evidence labels), ledger.json (source shot, source times, matte method, transforms per element), notes.md (what was run and what was not). Mattes by cv2.grabCut and hand-corrected cv2 masks; no SAM model is installed and none is claimed.",
+ "cells": [
+  {
+   "name": "knock",
+   "time": [
+    0,
+    12
+   ],
+   "scions": [
+    "B2",
+    "S237",
+    "S224"
+   ],
+   "task": "THE DISC THAT STAYED SHUT. Build a hinged silhouette-cut puppet of the man from Door to Heaven (1941, clip 9199c819): hat-and-head, torso, upper arm, forearm-and-fist as separate GrabCut pieces with pinned joints and joint-angle limits (B2 Reiniger: pinned joints, limits, contact plane, exposure sheet at 12 poses/s). He stands bottom-left on the paper, back to us, as large as the disc. Stage the ring apart at right. He attends to the black edge, knocks three times at three different points of the rim (the third with the flat hand), leans his head to it, lowers his arm, holds. One cut to a close station for the second knock. S237 Boundary Atlas: treat the stage as the world and run a real collision probe; for each knock record {world/version, boundary hypothesis, action, collision point, camera, recorded outcome}; also run and record one probe of a depicted boundary (the puppet's hand swept across the ring's line in an off-screen test render, or the boy's step across it supplied by cell twins) so the atlas distinguishes an enforced edge from a drawn one. S224 Mechanic Contract: write knock(actor, boundary, point) and enter(actor, region) as methods with actor, precondition, argument, state delta and failure result; execute them; the negative path (enter(disc) refused, state unchanged) is what the film shows. Sound: handmade dead knocks from noise through a damped low resonator, cloth movement; foraged optical hiss bed.",
+   "proof": "B2: in every frame the fist and hand stay distinguishable in the knock poses, no limb detaches (joint gap 0 px, measured from the rig), the support point at the frame bottom stays fixed, and the action reads with colour removed (perceptually judged from a thresholded strip). S237: the atlas holds at least three enforced-boundary encounters with fist-matte ∩ disc-mask = 0 pixels in every frame (measured) and at least one depicted-boundary encounter where the matte crosses the ring line with > 0 pixels on both sides (measured); failed traversals are preserved in trace.json. S224: a test run prints, for knock and enter, precondition, state before, state after and failure result; enter(disc) returns 'refused' and the world-state hash is unchanged (measured); the disc mask is bit-identical in the first and last frame of the cell (measured)."
+  },
+  {
+   "name": "twins",
+   "time": [
+    12,
+    26
+   ],
+   "scions": [
+    "B45",
+    "B114",
+    "S054",
+    "S091"
+   ],
+   "task": "THE SAME PUSH, TWICE. Cut the boy from Let Yourself Go (1940, clip 46874a7c) frame by frame (GrabCut per frame, at least 24 distinct mattes of the walk-in and the two-handed push). He enters at the right edge as a photographic cut-out, steps across the ring's line and is contour-only from then on, sets both hands on the inside of the rim and pushes the ring from the apart position to the registered position. B114 Niu Lai: run the gate theorem with typed scene operations SLIDE, SNAP, HOLD, STARE on primitives: the disc is the gate with zero transform; the ring is the fence that moves; stepped at 8 poses/s with no easing; locked camera; a held pose after each run. B45 Occlusion: keep RGBA layers and an explicit occlusion DAG with holdout masks; the DAG has one switch, ring_in_front. S054 Counterfactual Twin Bench: produce a twin pair record {pair id, shared first frame, hidden value ring_in_front, action = pose list, expected ending}; render run A (false: the rim goes under the disc, overlap black, he pushes to the end and drops his arms) and run B (true: the black is held out, the lens opens as paper, the disc's lost edge stays as a line); then run a blind judge script that receives only frames, never the hidden value, and must name it from the last frame and fail to name it from the first. S091 Forking History: record both branches from one snapshot with event propositions, branch condition, world states and temporal relations, and run a consistency probe that the two histories are mutually exclusive on lens_open and identical on everything before first contact. The film shows A, a hard cut to the identical first frame, then B. The man from cell knock stays far left in both runs. Sound: handmade scrape per step, footfalls; run A ends on a dull stop; run B cuts to silence for 12 frames at first overlap.",
+   "proof": "S054: the first frames of run A and run B are pixel-identical before encoding (max abs difference 0, measured) and the pose and position lists are identical (structurally verified from trace.json); the blind judge names the hidden value correctly from the final frames of both runs and is at chance on the first frame (it must answer 'cannot tell'; measured, judge script and output kept). Lens-region mean luminance at the end of A < 45 and at the end of B > 230 (measured). B45: layer order is asserted in every frame, the DAG has no cycle, alpha is valid, and there is no pop at the crossing other than the declared holdout (structurally verified plus a failure-frame gallery, empty or not). B114: the disc's transform is zero in every frame of both runs (measured); the ring moves only by SLIDE/SNAP steps at 8 poses/s; the boy's planted foot stays within 0.04 body lengths of its declared contact while planted (measured); the barrier is understood before it moves and the last hold reads as attention (perceptually judged from frames). S091: the consistency probe passes: histories share every event up to first contact and differ on lens_open; both are kept in the film and in the record."
+  },
+  {
+   "name": "call",
+   "time": [
+    26,
+    40
+   ],
+   "scions": [
+    "B48",
+    "B25",
+    "S153",
+    "S097"
+   ],
+   "task": "WHO CROSSES. The mark is as on the card and the lens is open. Cut the child from the Ivan Besse amateur film (1938, clip cd47717f) frame by frame: hand flat on the door, head turning to look at the camera. Cut the two women from Brooklyn Goes to San Francisco (1947, clip 03ee79a6) frame by frame as two separate walking figures, using the real stretch where they drift apart. Place the child low in the disc by the lens's left edge, clipped by the disc as by a window, and the women further in. B48 State Machines: give each of the three a state machine with states, guards, transitions, priorities and persistent world data (child: watch, approach, touch, look-back, refuse; women: walk, slow, stop, cross, turn); choices are conditioned on declared state, never random. B25 Rive: drive the puppets from typed inputs (trigger whistle, boolean lens_open, number distance_to_edge) and nested clips, and log a deterministic event trace; replay the runtime with one alternative input schedule and keep that trace too. S153 Practice Based Drama: define the practice 'cross together' with roles, a proposed joint action and per-agent utilities; the joint action cannot occur without both participants; run the same practice under two utility profiles and keep both outcomes; in the filmed profile the woman in the dark dress declines, the conflict is retained, and the woman in the light dress crosses alone. S097 Builder Language Game: the steam whistle from Valley Town (1940, clip a11ba534) is the one word. Two interpreters: on the disc side it means come to the edge; on the ring side it means go on. Sound it twice with the same samples. First whistle: the child touches the edge, the women walk to it, one stops, one enters the lens (not drawn, not heard) and comes out as a contour. Second whistle: the contour woman, now under the ring-side interpreter, turns and walks on; for the child and the dark-dressed woman the command asks for something unavailable and is rejected without changing state; the child looks back at us. Sound: foraged whistle; handmade footsteps that stop in the lens and return thinner.",
+   "proof": "B48: a model-based test over the three machines finds no unreachable and no unintended absorbing state; every transition taken in the film is listed in trace.json with the guard that allowed it; each refusal has a visible consequence in the body (the stop, the look back) (structurally verified; refusal legibility perceptually judged). B25: replaying the runtime with the filmed inputs reproduces trace.json byte for byte, and the alternative input schedule yields a different trace with no dead-end state (measured). S153: with profile 1 the joint action 'cross together' does not occur and one agent crosses alone; with profile 2 (utilities changed, nothing else) both cross; both runs are in proof.json; no joint action is ever logged without both consents (measured). S097: the same audio samples (identical hash) are sent to both interpreters; the logged state deltas differ by side; the rejected commands leave the world-state hash unchanged (measured). The lens holds no body pixel in any frame of the cell (measured)."
+  },
+  {
+   "name": "law",
+   "time": [
+    40,
+    54
+   ],
+   "scions": [
+    "B5",
+    "S084",
+    "S239",
+    "S217"
+   ],
+   "task": "FALLING OTHERWISE. Cut the diver from Wings of a Century (1933, clip 55c605ed) frame by frame as a rough scrap of sky with the dark body in it (at least 24 distinct frames of the dive), and keep a tight body matte for the contour. Write one small simulation: a body under a constant force law per region; in the disc the law points down; in the lens no body is drawn or heard; in the ring the law is the ring's own vector. S084 Force Display: the law is shown only by what the body does when someone acts: the boy (contour, from cell twins' mattes) walks the rim round and the ring's law turns by the angle he turned it; check the simulated falls against the closed-form parabola for the disc law and keep a visualization-only render (the body moved by hand along a drawn path) as the control beside the controllable one. S239 Rule Invention: run the fixed-rule branch (the ring keeps the disc's law: the diver falls on down, out through the ring's bottom line, becomes photograph again and leaves the frame) and the alternative-rule branch (the ring turned: the same dive, the same frames, another fall); both are in the film in that order; the rule change is an on-screen act, never a silent one. S217 Emergent Possibility: before any sweep, write the outcome classes you expect to cells/law/prior_option_space.json and record its hash and time; then sweep the turn angle and launch speed, classify every run, and look for an outcome outside the classes; if one is found, test it with a second body (a model car cut from Formations, 1936, clip 6eb03e7f) and film it; if none is found, say so in notes.md and film what did happen. B5 Norstein: build the shot as a multiplane scene graph with the disc, the ring and the paper of the lens at three z distances; a slow camera drift of at most 12 px gives parallax that respects depth, so the lens, being the overlap of two planes, changes shape slightly; the body passes behind the lens plane and its position is lost and found; depth sets the level of the air sound. End the cell with the camera back in registration. Sound: handmade air from filtered noise scaled by speed, silence in the lens, scrape as the ring turns.",
+   "proof": "S084: simulated disc-side trajectories match the closed-form parabola within 1 px over the fall (measured); the ring-side law vector equals the disc law rotated by the logged turn angle within 1 degree (measured); the controllable render and the visualization-only control are both kept and differ under a changed angle while the control does not (measured). S239: the fixed-rule and alternative-rule branches start from identical launch state and frames (measured), are both in the film, the bar in plan.json was not altered, and the rule change coincides with the boy's act in trace.json (structurally verified). S217: prior_option_space.json has a hash and timestamp earlier than the sweep log (measured); every swept run is classified; any outcome outside the classes is recorded as a proposal with its preconditions and the result of the transfer test with a second body, pass or fail; a null result is reported as null (structurally verified). B5: parallax per plane is proportional to declared depth and near/far order persists through the drift (measured); the body is absent for at least 4 frames behind the lens plane and reappears displaced consistently with its velocity (measured); the camera is back in registration within 1 px at the cell's last frame (measured); whether the loss and finding reads as an event is perceptually judged from frames."
+  }
+ ],
+ "editor_scions": [
+  "B29 GrabCut (audit of every cell's mattes)",
+  "B30 SAM 2 (declared not installed; GrabCut/cv2 used and said so)",
+  "B31 Alpha Matting (edge check of cut-outs against paper and black)",
+  "B54 Provenance Graph",
+  "S183 Derivation Ledger",
+  "S215 Chain of Reference",
+  "S273 Constraint Proof Studio",
+  "S274 Swarm System Instruction Foundry",
+  "S198 Discriminating Experiment Engine",
+  "B45 Occlusion Compositing (film-wide lens holdout assertion)",
+  "S091 Forking History Machine (keeps both histories in the cut with a hard cut back)",
+  "B2 Reiniger (coda re-uses cell knock's puppet)"
+ ],
+ "editor_task": "Assemble the four scene.mp4 files in order with hard cuts only, on the shared stage, to 64 s (allowed 40-75 s), 960x960, 24 fps, H.264 + AAC, under 8 MB. Build the coda (54-64 s): the mark registered exactly to the card, lens and ring side empty; the man from cell knock, bottom-left, knocks once more at the same point and is stopped at the edge; hold; cut to the mark alone with the card's own type taken from the plate crop (ref/card.png), enlarged with Lanczos, held four seconds. Add no type anywhere else, no dissolves, no music, no grading. Backbone, run for real: merge the cells' ledgers into one provenance graph and derivation ledger (every on-screen and audible element → source shot, archive page, source times, matte method, transforms, or handmade generator and seed) and write credits.json in the required form; chain of reference from each final frame range back to a trace; constraint proofs on the decoded final mp4: lens holdout in every lens-open frame, disc invariance, no type before the end card, cut profile, format; one discriminating experiment: a blind reader script or agent given only frames from the film, with the last six seconds removed, answers the reader questions, and the answers are compared with the intended reading. Report every evidence label as measured, structurally verified, perceptually judged or unknown. Write film/cards/01-threshold/film.mp4, credits.json, ledger.json, proofs.json and a side-by-side sheet of the final hold frame with ref/card.png.",
+ "not_enacted": [
+  "B30 SAM 2: no SAM model is installed; all segmentation is cv2.grabCut with hand-corrected masks, and is labelled as such.",
+  "B25 Rive: the touch input, hit areas and mobile acceptance tests cannot be enacted in a film; what is run is the typed-input state machine, the deterministic event trace and its replay with an alternative input schedule.",
+  "B48 State Machines: there is no live player who changes circumstances to earn an approach; the circumstances are changed by the second whistle and by the alternative utility profile in the test run, not by a viewer.",
+  "B114 Niu Lai: the primitive-built calf, bird, tiled meadow and original voice are not built; the figures are foraged cut-outs. What is run is the spatial theorem (the gate with zero transform, the world moved round it), the typed stepped operations and the locked stations.",
+  "B5 Norstein: diffusion, fog fields and a focus schedule are not used, because a blur over the footage would be a filter faking a look; z planes, parallax, occlusion as an event and depth sound are run.",
+  "B2 Reiniger: the puppet is a photographic cut-out with hinges, not a backlit black silhouette; the silhouette-read test is made on a thresholded copy for the proof only.",
+  "All Bolas SCIONs: the mobile operator page with one-tap preview, and a separately staffed independent critic per cell, are not produced inside the cells; independent review is the workflow's later review stage.",
+  "S054 Twin Bench: one twin pair, not a 50-pair benchmark; the blind judge is a script reading frames, not an independent model or human panel.",
+  "S091 Forking History: the 1941 text is not retrieved and no claim about it is made; only the branching-history record and its consistency probe are run.",
+  "S217 Emergent Possibility: the Bergson essay is not recovered and no claim about it is made; the precommitted option space, the sweep and the transfer test are run, and a null result is reported as null.",
+  "S239 Rule Invention: section 14 of the source is not read; the fixed-rule and alternative-rule branches are run and the bar itself is not changed.",
+  "S237 Boundary Atlas: no commercial game is probed and no filmed analysis is compared; the world probed is this film's own stage runtime.",
+  "S084 Force Display: no force feedback or physical actuation exists here; the law is displayed only through a controllable simulation whose control is an on-screen act.",
+  "S153 Practice Based Drama: Versu's executable rules are not recovered; a small practice runtime with roles, utilities and consent is written for this scene.",
+  "S097 Builder Language Game: a one-word game with two interpreters, not four words; the out-of-domain command test is run."
+ ],
+ "acceptance": [
+  {
+   "id": "B1",
+   "kind": "blocking",
+   "evidence": "perceptually judged",
+   "text": "The sentence is enacted, not captioned. No type, label, arrow or diagram is on screen before the end card (frames 0 to end minus 6 s; checked on decoded frames), and a blind reader given only frames from that part of the film can say that one action was done twice with two different results and that someone was refused."
+  },
+  {
+   "id": "B2",
+   "kind": "blocking",
+   "evidence": "measured",
+   "text": "Something could go otherwise and is seen to. In the final film the first frame of run A and the first frame of run B of the push differ by a mean absolute pixel difference under 2.0 after decoding (0 before encoding); the pose lists are identical in the trace; at the end of run A the overlap region has mean luminance under 45 and at the end of run B over 230; the two runs are joined by a hard cut."
+  },
+  {
+   "id": "B3",
+   "kind": "blocking",
+   "evidence": "measured",
+   "text": "The reserved absence stays empty. In every decoded frame of the final mp4 in which the trace says the lens is open, every pixel of the lens interior eroded by 4 px is within 16 per channel of paper (251,243,234); zero frames fail. No frame anywhere in the film has photographic pixels inside the ring's interior (contour lines only: at most 12 percent of ring-interior pixels darker than 128, and none mid-grey in blocks larger than 6x6)."
+  },
+  {
+   "id": "B4",
+   "kind": "blocking",
+   "evidence": "structurally verified",
+   "text": "Material is real and genuinely cut and animated. Every figure and every non-synthesised sound traces in ledger.json to an archive shot with page URL and source times; every other element is generated by code in this folder; nothing is generated imagery or synthetic speech. Each cell contains at least one sequence of 24 or more consecutive distinct poses made from frame-by-frame mattes or hinged joints (counted from the ledger), and frames sampled from it show reach, contact and stopping, not a still being slid (perceptually judged)."
+  },
+  {
+   "id": "B5",
+   "kind": "blocking",
+   "evidence": "measured",
+   "text": "It holds beside the card. In the final hold frame, circles fitted to the disc and ring have centres and radii within 8 px of ref/geometry.json stage values; paper and black are within 12 per channel of the plate samples; the lens is paper; the disc mask is identical (IoU over 0.995) in the first frame of the film and the final hold. The side-by-side sheet with ref/card.png is produced."
+  },
+  {
+   "id": "B6",
+   "kind": "blocking",
+   "evidence": "structurally verified",
+   "text": "The SCIONs were run, not named, and the file is deliverable. Every cell has trace.json and proof.json produced by executing code kept in the folder, the rendered frames are driven by that trace, and each test named in the cell's proof has a recorded result, pass or fail; whatever was not run is written down. The film is 960x960, 24 fps, H.264 + AAC, 40 to 75 s, under 8 MB (measured with ffprobe)."
+  },
+  {
+   "id": "A1",
+   "kind": "advisory",
+   "evidence": "measured",
+   "text": "The lens is silent: the mix RMS falls by at least 12 dB during the 12 frames after the lens opens and during each body's transit of the lens, compared with the half second before."
+  },
+  {
+   "id": "A2",
+   "kind": "advisory",
+   "evidence": "measured",
+   "text": "Every transition is a hard cut: no run of three or more frames is a linear blend of the shots on either side."
+  },
+  {
+   "id": "A3",
+   "kind": "advisory",
+   "evidence": "perceptually judged",
+   "text": "The acting reads small: at 240 px wide, the man's stopped fist, the woman's stop at the edge and the child's look back are each legible in a strip of frames."
+  },
+  {
+   "id": "A4",
+   "kind": "advisory",
+   "evidence": "structurally verified",
+   "text": "The four cells are four operations: their trace.json files have different state types (collision records; twin pair and branch record; agent choices and consents; force law and option space) and no cell re-uses another's mechanic with new pictures."
+  }
+ ],
+ "reader_questions": [
+  "What does the large man at the lower left want, and does he get it? What tells you?",
+  "One action in this film is carried out twice. What is the action, and what is different the second time?",
+  "Is there a part of the picture that nothing ever occupies? Where is it, and what happens to things that go into it?",
+  "How do bodies look on the left side compared with the right side?",
+  "Who declines to do something they could have done, and how can you tell from their body?",
+  "Something falls twice. What is different between the two falls, and what happened in between?",
+  "In one sentence of your own, what is this film saying?"
+ ],
+ "intended_reading": "A black disc is shut and stays shut: a man knocks on it as on a door and is never let in. A boy pushes an outlined circle into the disc. The first time the outline slides under the black and nothing happens; the film cuts back to the same moment and the same push now clears a lens of bare paper between the two shapes. Nothing is ever shown in that lens: a woman who walks into it disappears and comes out on the other side as a drawing; a diver does the same. On the black side bodies are photographs, on the outlined side they are only outlines. A child touches the edge of the opening, looks at us and stays; one woman stops at the edge and one goes through. The same dive ends differently after the boy turns the outlined circle. The man knocks again at the end, at the same shut place, with the opening behind the disc where he cannot see it. The film says that what is the case rests on a decision that could have fallen the other way, that the place where it could is kept empty, and that the other outcome is not available to everyone."
+}

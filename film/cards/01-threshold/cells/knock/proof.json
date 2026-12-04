@@ -1,0 +1,321 @@
+{
+ "cell": "knock",
+ "tests": [
+  {
+   "scion": "S224",
+   "test": "enter(man, disc) returns 'refused'",
+   "result": "refused",
+   "pass": true,
+   "evidence": "measured"
+  },
+  {
+   "scion": "S224",
+   "test": "world-state hash unchanged by the refused enter",
+   "result": {
+    "before": "70b1fbb62f811cca50ec993424ccdcb88c757490a3623bfc6f3b863ef43c2768",
+    "after": "70b1fbb62f811cca50ec993424ccdcb88c757490a3623bfc6f3b863ef43c2768"
+   },
+   "pass": true,
+   "evidence": "measured"
+  },
+  {
+   "scion": "S224",
+   "test": "knock changes actor state only; disc mask hash unchanged",
+   "result": {
+    "state_changed": true,
+    "disc_sha_before": "e6dfead7055d75e58a36e4db95ac5483197ca74e93188b40146570c11324be61",
+    "disc_sha_after": "e6dfead7055d75e58a36e4db95ac5483197ca74e93188b40146570c11324be61"
+   },
+   "pass": true,
+   "evidence": "measured"
+  },
+  {
+   "scion": "S224",
+   "test": "knock negative path: rim point out of reach fails with no state change",
+   "result": "out_of_reach",
+   "pass": true,
+   "evidence": "measured"
+  },
+  {
+   "scion": "S224",
+   "test": "control world (disc.enforced=False): same knock passes and the hand is inside the disc; enter succeeds",
+   "result": {
+    "knock": "passed",
+    "forearm_px_inside_disc": {
+     "forearm@wide": 7749,
+     "forearm@close": 37547
+    },
+    "enter": "entered"
+   },
+   "pass": true,
+   "evidence": "measured"
+  },
+  {
+   "scion": "S224",
+   "test": "enter(man, ring) on a fork succeeds and changes state (positive path)",
+   "result": "entered",
+   "pass": true,
+   "evidence": "measured"
+  },
+  {
+   "scion": "S224",
+   "test": "film run: three knocks stopped_at_edge and enter(disc) refused, recorded in trace.json",
+   "result": [
+    "stopped_at_edge",
+    "stopped_at_edge",
+    "stopped_at_edge",
+    "refused"
+   ],
+   "pass": true,
+   "evidence": "structurally verified"
+  },
+  {
+   "scion": "S224",
+   "test": "disc mask bit-identical in first and last rendered frame of the cell (pixels < 64 inside the disc; and all disc pixels equal)",
+   "result": {
+    "mask_px_first": 164258,
+    "mask_px_last": 164258,
+    "differing_mask_px": 0,
+    "differing_rgb_px_in_disc": 0
+   },
+   "pass": true,
+   "evidence": "measured"
+  },
+  {
+   "scion": "S237",
+   "test": "enforced-boundary encounters in the atlas (>= 3), each with a preserved failed traversal",
+   "result": {
+    "count": 4,
+    "collision_points": [
+     [
+      354,
+      628
+     ],
+     [
+      390,
+      634
+     ],
+     [
+      453,
+      629
+     ],
+     [
+      199,
+      499
+     ]
+    ],
+    "failed_traversals_preserved": 4
+   },
+   "pass": true,
+   "evidence": "structurally verified"
+  },
+  {
+   "scion": "S237",
+   "test": "forearm/fist matte intersect disc mask = 0 px in every exposure, at the stage raster and at the raster of the camera in use",
+   "result": {
+    "max_px": 0,
+    "exposures": 144
+   },
+   "pass": true,
+   "evidence": "measured"
+  },
+  {
+   "scion": "S237",
+   "test": "whole body matte intersect disc mask = 0 px in every exposure",
+   "result": {
+    "max_px": 0
+   },
+   "pass": true,
+   "evidence": "measured"
+  },
+  {
+   "scion": "S237",
+   "test": "depicted-boundary encounter: matte crosses the ring line with > 0 px on both sides",
+   "result": {
+    "steps_with_px_on_both_sides": 13,
+    "example": {
+     "step": 6,
+     "tip": [
+      760.0,
+      575.0
+     ],
+     "forearm_px_outside_ring": 39183,
+     "forearm_px_on_line": 425,
+     "forearm_px_inside_ring": 2904,
+     "refused": false,
+     "mid_grey_px_inside_ring_in_render": 49
+    }
+   },
+   "pass": true,
+   "evidence": "measured"
+  },
+  {
+   "scion": "S237",
+   "test": "atlas distinguishes enforced from depicted",
+   "result": {
+    "enforced": 4,
+    "depicted": 1
+   },
+   "pass": true,
+   "evidence": "structurally verified"
+  },
+  {
+   "scion": "B2",
+   "test": "joint gap at neck, shoulder, elbow in every exposure (pin as carried by parent vs by child)",
+   "result": {
+    "max_gap_px": 0.0
+   },
+   "pass": true,
+   "evidence": "measured"
+  },
+  {
+   "scion": "B2",
+   "test": "no limb detaches: union of the four mattes is one connected component in every exposure",
+   "result": {
+    "component_counts_seen": [
+     1
+    ]
+   },
+   "pass": true,
+   "evidence": "measured"
+  },
+  {
+   "scion": "B2",
+   "test": "support point at the frame bottom fixed in every exposure",
+   "result": {
+    "points_seen": [
+     [
+      30.0,
+      960.0
+     ]
+    ]
+   },
+   "pass": true,
+   "evidence": "measured"
+  },
+  {
+   "scion": "B2",
+   "test": "joint-angle limits respected in every exposure",
+   "result": {
+    "limits_deg": {
+     "torso": [
+      -8,
+      8
+     ],
+     "neck": [
+      -28,
+      28
+     ],
+     "elev": [
+      -25,
+      185
+     ],
+     "flex": [
+      -155,
+      5
+     ]
+    },
+    "violations": [],
+    "exposures_at_a_limit": 0
+   },
+   "pass": true,
+   "evidence": "measured"
+  },
+  {
+   "scion": "B2",
+   "test": "exposure sheet: 144 exposures at 12 poses/s; longest run of consecutive distinct hinged poses (bar B4 needs >= 24)",
+   "result": {
+    "longest_run": 25,
+    "distinct_poses": 89
+   },
+   "pass": true,
+   "evidence": "measured"
+  },
+  {
+   "scion": "B2",
+   "test": "fist and flat hand are different silhouettes in the knock poses (replacement profiles)",
+   "result": {
+    "fist_e33": {
+     "area": 31240,
+     "solidity": 0.829,
+     "elongation": 1.36
+    },
+    "flat_e82": {
+     "area": 42526,
+     "solidity": 0.784,
+     "elongation": 2.65
+    }
+   },
+   "pass": true,
+   "evidence": "measured"
+  },
+  {
+   "scion": "format",
+   "test": "scene.mp4 container",
+   "result": {
+    "video": "h264",
+    "size": [
+     960,
+     960
+    ],
+    "fps": "24/1",
+    "frames": "288",
+    "audio": "aac",
+    "duration_s": 12.0,
+    "bytes": 448708
+   },
+   "pass": true,
+   "evidence": "measured"
+  },
+  {
+   "scion": "S237",
+   "test": "decoded mp4: brightest pixel inside the disc (eroded 4 px) over all frames; a body in the disc would be grey >= 40",
+   "result": {
+    "frames": 288,
+    "max_luma": 28
+   },
+   "pass": true,
+   "evidence": "measured"
+  },
+  {
+   "scion": "S224",
+   "test": "decoded mp4: disc mask IoU first vs last frame",
+   "result": {
+    "iou": 0.9999573869689351
+   },
+   "pass": true,
+   "evidence": "measured"
+  },
+  {
+   "scion": "format",
+   "test": "transitions: camera changes are single-frame hard cuts",
+   "result": {
+    "cut_frames": [
+     94,
+     134
+    ],
+    "mean_abs_diff_at_cuts": [
+     83.96972330729167,
+     72.58635959201389
+    ]
+   },
+   "pass": true,
+   "evidence": "measured"
+  },
+  {
+   "scion": "sound",
+   "test": "decoded audio: level in 80 ms after each knock frame vs the bed in a hold (0.2-0.6 s)",
+   "result": {
+    "bed_dbfs": -49.6,
+    "knock1": -22.6,
+    "knock2": -18.4,
+    "slap3": -23.6,
+    "listening_hold_8.3-9.2s": -49.4
+   },
+   "pass": true,
+   "evidence": "measured"
+  }
+ ],
+ "all_pass": true,
+ "perceptual": "see proof.md; judged from sheet.jpg, silhouette_strip.jpg and full frames, not from playback"
+}

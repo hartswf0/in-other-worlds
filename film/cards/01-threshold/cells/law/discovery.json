@@ -1,0 +1,196 @@
+{
+ "scion": "S217",
+ "status": "proposal, not a finding about any source world",
+ "outside_runs": 36,
+ "outside_sequences": {
+  "DLRPRLDP": {
+   "n": 12,
+   "theta_speed": [
+    [
+     195,
+     200
+    ],
+    [
+     200,
+     225
+    ],
+    [
+     205,
+     225
+    ],
+    [
+     205,
+     250
+    ],
+    [
+     210,
+     250
+    ],
+    [
+     215,
+     275
+    ],
+    [
+     220,
+     275
+    ],
+    [
+     220,
+     300
+    ],
+    [
+     225,
+     300
+    ],
+    [
+     225,
+     325
+    ],
+    [
+     230,
+     325
+    ],
+    [
+     235,
+     325
+    ]
+   ]
+  },
+  "DLRLRP": {
+   "n": 2,
+   "theta_speed": [
+    [
+     210,
+     200
+    ],
+    [
+     220,
+     225
+    ]
+   ]
+  },
+  "DPRPRLDP": {
+   "n": 4,
+   "theta_speed": [
+    [
+     230,
+     350
+    ],
+    [
+     235,
+     350
+    ],
+    [
+     245,
+     350
+    ],
+    [
+     245,
+     375
+    ]
+   ]
+  },
+  "DPRLDP": {
+   "n": 17,
+   "theta_speed": [
+    [
+     255,
+     350
+    ],
+    [
+     260,
+     350
+    ],
+    [
+     260,
+     375
+    ],
+    [
+     265,
+     350
+    ],
+    [
+     265,
+     375
+    ],
+    [
+     265,
+     400
+    ],
+    [
+     270,
+     350
+    ],
+    [
+     270,
+     375
+    ],
+    [
+     270,
+     400
+    ],
+    [
+     275,
+     350
+    ],
+    [
+     275,
+     375
+    ],
+    [
+     275,
+     400
+    ],
+    [
+     280,
+     350
+    ],
+    [
+     280,
+     375
+    ],
+    [
+     280,
+     400
+    ],
+    [
+     285,
+     350
+    ],
+    [
+     285,
+     375
+    ]
+   ]
+  },
+  "DPRLRP": {
+   "n": 1,
+   "theta_speed": [
+    [
+     290,
+     350
+    ]
+   ]
+  }
+ },
+ "proposal": {
+  "name": "the return crossing",
+  "what": "a body reaches the ring from the paper field and is carried by the ring law back through the lens into the disc: the lens is entered from the ring side (sequence contains R L D after P R). No precommitted class has the lens entered from the ring by a body that came in from the field.",
+  "preconditions": [
+   "the ring law has a component toward the lens (turn angle roughly 195-290 degrees)",
+   "the body is in the ring having entered it across the ring line from the paper field",
+   "the lens is open"
+  ],
+  "also_seen_not_tested": "1 run (theta 195, speed 200) did not leave the frame within 12 s; not followed up"
+ },
+ "transfer_test": {
+  "second_body": "model car, Formations (1936)",
+  "held_out_condition": "different launch point (right frame edge, x 1010 y 375), different velocity (-350, 0), not in the sweep grid, theta 220",
+  "criterion": "region sequence starts P R L D",
+  "sequence": "PRLDP",
+  "exit": "left",
+  "class_under_prior": "OUTSIDE",
+  "pass": true
+ },
+ "caveat": "the car launch state was chosen by search among right-edge launches after the sweep; the test shows the outcome transfers to another body and entry, not that it is generic"
+}

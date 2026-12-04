@@ -1,0 +1,122 @@
+{
+ "cell": "call",
+ "segmentation": "cv2.grabCut seeded by thresholds, hand-placed head ellipses and hand-placed figure rectangles (keyframed, interpolated). No SAM model is installed; none was used.",
+ "foraged": [
+  {
+   "id": "cd47717f-5187-5c9f-a94b-4336c872ccf6",
+   "title": "[Amateur films: Ivan Besse collection: Britton, South Dakota 1938-39] (Part I)",
+   "year": 1938,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/amateur-films-ivan-besse-collection-britton-south-dakota-1938-39-part-i-24dfd9e6?clip=cd47717f-5187-5c9f-a94b-4336c872ccf6",
+   "start": 90.324,
+   "end": 95.462,
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/cd47717f-5187-5c9f-a94b-4336c872ccf6.mp4",
+   "sha256": "7700a9dcdbbf4eb36c10dc8d5d2f5888110dd7f1df7bfc3d6c2e093557849aec",
+   "what_it_shows": "a small child at a black door: walks to it, puts a hand up on it, turns the head and looks at the camera, hand flat on the door",
+   "used_as": "the child in the disc (picture only; 154 frames cut, frames 1-150 used; mirrored left-right)"
+  },
+  {
+   "id": "03ee79a6-21b5-5f6d-a237-1ee4ebaee4a1",
+   "title": "Brooklyn Goes to San Francisco",
+   "year": 1947,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/brooklyn-goes-to-san-francisco-d98ccfcb?clip=03ee79a6-21b5-5f6d-a237-1ee4ebaee4a1",
+   "start": 66.967,
+   "end": 75.375,
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/03ee79a6-21b5-5f6d-a237-1ee4ebaee4a1.mp4",
+   "sha256": "89d28575ad75d3aaa3e370c6a8d7efdfebca721e9e81823ab7bbba5298a9cb9f",
+   "what_it_shows": "two women seen from behind on a sunlit pavement, one in a dark dress, one in a light dress holding her hat, walking away and drifting apart",
+   "used_as": "the two women (picture only; source frames 96-170 cut as two separate figures; walk cycles looped from frames {\"dark\": {\"err\": 0.3696180582046509, \"start\": 96, \"end\": 131}, \"light\": {\"err\": 0.368507444858551, \"start\": 106, \"end\": 129}}; the dark woman's step back is her own cycle frames played in reverse order for 5 poses)"
+  },
+  {
+   "id": "a11ba534-ceca-5859-a69f-9d622f30c4e7",
+   "title": "Valley Town",
+   "year": 1940,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/valley-town-9978c98d?clip=a11ba534-ceca-5859-a69f-9d622f30c4e7",
+   "start": 1130.3,
+   "end": 1133.97,
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/a11ba534-ceca-5859-a69f-9d622f30c4e7.mp4",
+   "sha256": "3b6bc5c86b2d0b36b368fbf0065b7937c8de7925fbb519c8f82bc8903cb87bc9",
+   "what_it_shows": "a steam whistle on a factory roof (optical sound)",
+   "used_as": "sound only: the first 3.0 s of the track, mono 48 kHz, sounded twice from the same samples (build/whistle_word.pcm, sha256 c890693f1cf84ee24959ba9236ec0fa5945a367f78e4bffc075acce14d91fdff); picture not used"
+  }
+ ],
+ "handmade": [
+  {
+   "what": "paper field, black disc, ring line, lost edge of the disc, lens",
+   "how": "computed in build/03_render.py from ref/geometry.json; the lens is disc AND ring-interior with the black held out, nothing is drawn in it"
+  },
+  {
+   "what": "contour of the light-dressed woman inside the ring",
+   "how": "outline of that frame's matte (dilate minus erode, 5 px ellipse), black, drawn only inside the ring and outside the disc"
+  },
+  {
+   "what": "footsteps and one hand pat",
+   "how": "numpy: noise burst (RandomState 1938) through a damped two-pole resonator (150 Hz dark, 210 Hz light) plus a click; ring-side steps are shorter, quieter and have the low part removed; steps while the foot is in the lens are logged and not synthesised (sound_events.json)"
+  },
+  {
+   "what": "who goes and who stays",
+   "how": "build/02_runtime.py: three state machines, the practice, the two interpreters; trace.json drives every frame"
+  },
+  {
+   "what": "spare take otherwise-profile2.mp4 (4.0 s)",
+   "how": "the same runtime, layers, whistle samples and renderer, run with utility profile 2 (only the dark woman's three weights changed); ticks 26-74; both women go into the lens. Not part of clip.mp4."
+  }
+ ],
+ "derivation": [
+  "clip mp4 -> ffmpeg -> PNG frames in sources/call/{child,women}/ (untouched)",
+  "child: x3 cubic enlargement -> hand-placed boxes over the static lit parts of the door marked certain background (DOOR in 01_matte.py, one box keyframed by frame number; inside the head ellipse only paper-white pixels are treated as door) -> seeds (lit clothes; lit arm on the door side; hand-placed head ellipse, 14 keys; a neck zone) with head and body both kept by rule -> cv2.grabCut -> close, small opening, components touching the seeds -> alpha edge softened 1.2 px -> layers/child/cNNNN.png at x1.6, MIRRORED left-right so that the hand reaches toward the lens",
+  "r1 change to the child cut: r0 kept only what was connected to the head ellipse and lost the body or the head in source frames 23-29 and 32-35; r0 trimmed door scraps at render time by one rule. r1 keeps head and body by rule and masks the door at matte time; the render-time trim is removed.",
+  "women: x3 cubic enlargement -> dark woman: dark core in her hand-placed rectangle + legs darker than the pavement -> grabCut; light woman: dress highlights, hat, shoes, centre of her rectangle as seeds, dark woman and the cast shadow beside her feet held out -> grabCut -> each dilated by 2 source px (a scissor margin of pavement) -> r1: below the hem only shoe/leg columns kept -> layers/dark, layers/light, each normalised to 150 px rectangle height",
+  "render: child x1.15 of source, translated so the hand tip sits on the lens edge (contact constraint), clipped by the disc; women x(184/150)*scale (an enlargement of about 1.4-1.9x over the source figure, bilinear), translated to the runtime's foot point (feet at y=385); no rotation, warping, grading or toning. Retiming: stepped poses at 12/s; half-rate cycle while slowing; reverse order for the 5-pose step back",
+  "per pixel: outside the ring circle -> photograph; inside ring and outside disc -> contour; lens -> nothing",
+  "whistle: ffmpeg -ac 1 -ar 48000 -> first 144000 samples -> placed at ticks 12 and 100 -> one fixed gain 3.2 in the mix (same for both)",
+  "frames (2 per tick, 336) + build/sound.wav -> ffmpeg libx264 crf 17 yuv420p + aac 128k -> clip.mp4 = scene.mp4",
+  "clip-r0.mp4 is the first version, kept unchanged (failed by the critic)"
+ ],
+ "layers": {
+  "child": "layers/child/c0001..c0154.png + index.json (crop box, hand point, head ellipse)",
+  "dark": "layers/dark/d0096..d0170.png + index.json",
+  "light": "layers/light/l0096..l0170.png + index.json",
+  "all": "RGBA PNG, straight alpha"
+ },
+ "outputs": {
+  "clip.mp4": "5ced4645d9aab45bdbf887ce9f29a6af37b5d50e1ba4508c3a94102da9c827ab",
+  "scene.mp4": "5ced4645d9aab45bdbf887ce9f29a6af37b5d50e1ba4508c3a94102da9c827ab",
+  "clip-r0.mp4": "b2549298d5c387a69edb0f4c766427e5fdca0d8332dbc9507cc4031bc1968f24",
+  "otherwise-profile2.mp4": "1a17ce715960e8ef9fa7ef60a9b6c2f9ae4becd12a4894b7b9d81f8eef87ffee",
+  "trace.json": "c52ae31dec4cae662d722cf70de9288752170695922065bca7fb76eccfadaa77",
+  "trace_alt.json": "6abfe1701190ab32b16bfcb52488f2fc3dffe6929471a73dc5174ebe00aeb59b",
+  "trace_profile2.json": "4d87111591a471860865642132f7325b27be6cab73f8ad0a362b385eef88103e",
+  "proof.json": "41d5ec2a3250feb2783d8098e30031a5576d9bfd0eb1169b5631a3391bc3fd18"
+ },
+ "optional_not_in_clip": [
+  {
+   "id": "9199c819-2497-569f-80c0-9e096b58e8af",
+   "title": "Door to Heaven, The",
+   "year": 1941,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/door-to-heaven-the?clip=9199c819-2497-569f-80c0-9e096b58e8af",
+   "start": 359.292,
+   "end": 380.647,
+   "local_path": "../twins/layers/man/man_held.png (cut by cell twins; read, not modified)",
+   "what_it_shows": "a man in hat and coat, back to us",
+   "used_as": "NOT in clip.mp4 since repair r1. Only drawn if build/03_render.py is run with --man (a held still cut by cell twins); the choice is the editor's.",
+   "sha256_of_layer_read": "0146111f39aab6454e129dd3a13238544a05281846c8f918892afebca58ff3b5"
+  }
+ ],
+ "repair_r1": [
+  "child mattes re-seeded (frames 23-35) and gated by a continuity test",
+  "door scraps masked at matte time",
+  "women 184 px (were 115), start further left, walk about 100 px; child lowered and x1.15",
+  "dark woman: 5-pose step back when the other goes",
+  "knocker out by default",
+  "guard renamed reached_own_stop_distance (stop_d logged)",
+  "profile 2 filmed as a spare 4 s take"
+ ]
+}

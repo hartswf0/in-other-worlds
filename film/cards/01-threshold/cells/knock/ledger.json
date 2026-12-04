@@ -1,0 +1,117 @@
+{
+ "cell": "knock",
+ "foraged": [
+  {
+   "id": "9199c819-2497-569f-80c0-9e096b58e8af",
+   "title": "Door to Heaven, The (1941)",
+   "year": 1941,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/door-to-heaven-the?clip=9199c819-2497-569f-80c0-9e096b58e8af",
+   "start": 359.292,
+   "end": 380.647,
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/9199c819-2497-569f-80c0-9e096b58e8af.mp4",
+   "what_it_shows": "a man in hat and coat, back to camera, hammers with fist and flat hand on a white door that stays shut (640x480, silent)",
+   "used_as": "the knocker: five cut pieces (torso, hat-and-head, upper arm, forearm-with-fist, forearm-with-flat-hand) from three frames",
+   "frames_used": [
+    {
+     "piece": "torso",
+     "clip_frame": 326,
+     "clip_time_s": 10.878,
+     "film_time_s": 370.17,
+     "matte_method": "grabcut right/top, polygon on left edge (dark on dark)"
+    },
+    {
+     "piece": "head",
+     "clip_frame": 326,
+     "clip_time_s": 10.878,
+     "film_time_s": 370.17,
+     "matte_method": "grabcut"
+    },
+    {
+     "piece": "upper",
+     "clip_frame": 341,
+     "clip_time_s": 11.378,
+     "film_time_s": 370.67,
+     "matte_method": "polygon (GrabCut result rejected: 0.90 of polygon area)"
+    },
+    {
+     "piece": "fore_fist",
+     "clip_frame": 341,
+     "clip_time_s": 11.378,
+     "film_time_s": 370.67,
+     "matte_method": "grabcut, pale door sliver removed by grey threshold 105"
+    },
+    {
+     "piece": "fore_flat",
+     "clip_frame": 78,
+     "clip_time_s": 2.603,
+     "film_time_s": 361.895,
+     "matte_method": "grabcut on sleeve, polygon on hand (pale on pale)"
+    }
+   ]
+  },
+  {
+   "id": "46874a7c-ade8-50d9-bc08-229951262a4b",
+   "title": "Let Yourself Go (1940)",
+   "year": 1940,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/let-yourself-go-d27b607b?clip=46874a7c-ade8-50d9-bc08-229951262a4b",
+   "start": 435.235,
+   "end": 446.113,
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/46874a7c-ade8-50d9-bc08-229951262a4b.mp4",
+   "what_it_shows": "sound only is used: 0.75 s of the optical track between spoken phrases (clip 8.00-8.75 s, film 443.235-443.985 s), level about -52 dBFS",
+   "used_as": "hiss bed under the whole cell, looped with 60 ms crossfades, placed at -46 dBFS RMS (gain only, no filtering)"
+  }
+ ],
+ "handmade": [
+  {
+   "what": "paper field, black disc, ring line",
+   "how": "drawn in code (cv2.circle, 3x supersampled) from ref/geometry.json: paper (251,243,234), black (28,28,26), disc (407.6,404.1) r 228.9, ring apart (900,397.1) r 216.7, 4 px"
+  },
+  {
+   "what": "hinged puppet rig",
+   "how": "build/world.py: pins neck/shoulder/elbow, limits, two-bone solver, support point pinned at (30,960); puppet scale 2.2 from source pixels, bilinear, no sharpening or toning"
+  },
+  {
+   "what": "exposure sheet",
+   "how": "build/02_film.py: 144 exposures at 12 poses/s, each shown for 2 frames at 24 fps; contact poses come from the collider, not from keyframes"
+  },
+  {
+   "what": "two dead knocks and one flat-hand slap",
+   "how": "numpy: 4 ms (slap 14 ms) decaying white-noise burst convolved with damped resonators (88 Hz tau 30 ms + 171 Hz tau 14 ms; slap 122/260 Hz) plus the raw burst as attack; seed 1941"
+  },
+  {
+   "what": "cloth movement",
+   "how": "numpy: white noise band-limited 500-3200 Hz by FFT mask, one 90 ms swish per pose change, level proportional to joint travel in the trace"
+  },
+  {
+   "what": "contour line inside the ring (off-screen probe only)",
+   "how": "cv2.findContours on the frame's matte, drawn 4 px black, clipped to the ring interior"
+  }
+ ],
+ "derivation": [
+  "archive clip 9199c819 -> ffmpeg select frames 78, 326, 341 (PNG, sources/knock/frames-src/)",
+  "frame -> hand polygon + cv2.grabCut (mask init) + hand corrections listed per piece in layers/rig.json -> layers/<piece>.png (RGBA, source resolution, source greys) and <piece>_matte.png",
+  "pieces + pins -> world.transforms(pose) -> cv2.warpAffine (bilinear, premultiplied alpha) at the camera raster -> composite head, torso, upper arm, forearm over the handmade stage",
+  "World.knock / World.enter / lean stepping executed -> contact poses and refusals -> exposure sheet -> World.move validates every pose -> frames -> libx264 crf 16",
+  "close station (exposures 47-66): same world re-rendered from source pixels with camera centre (425,700) zoom 2.2; not an enlargement of the wide frame",
+  "archive clip 46874a7c -> ffmpeg mono 48 kHz wav -> samples 8.00-8.75 s -> crossfade loop -> gain -> mix with handmade sounds -> AAC 128k"
+ ],
+ "segmentation_note": "Bolas 29 GrabCut run for real; Bolas 30 SAM 2 not installed and not used; Bolas 31 alpha matting is a 3x3 Gaussian feather of the binary matte, not a learned or closed-form matting",
+ "layers_for_editor": [
+  "layers/torso.png",
+  "layers/head.png",
+  "layers/upper.png",
+  "layers/fore_fist.png",
+  "layers/fore_flat.png",
+  "layers/*_matte.png",
+  "layers/rig.json",
+  "layers/man_rest_e000.png",
+  "layers/man_knock1_e033.png",
+  "layers/man_knock3_e082.png",
+  "layers/man_lean_e100.png",
+  "layers/man_hold_e143.png (960x960 RGBA, wide station, straight alpha)"
+ ]
+}

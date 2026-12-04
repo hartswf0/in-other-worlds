@@ -1,0 +1,128 @@
+{
+ "cell": "law",
+ "card": "01 The Threshold",
+ "scene": "0:40-0:54 FALLING OTHERWISE",
+ "foraged": [
+  {
+   "id": "55c605ed-9ddd-563f-89b4-acf69aaed8f6",
+   "title": "Century of Progress Exposition: Wings of a Century (1933)",
+   "year": 1933,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/century-of-progress-exposition-wings-of-a-century-95835f19?clip=55c605ed-9ddd-563f-89b4-acf69aaed8f6",
+   "start": 490.057,
+   "end": 519.786,
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/55c605ed-9ddd-563f-89b4-acf69aaed8f6.mp4",
+   "local_sha256": "f89209ccf40c9961cdb7b9285eb035d35654e9ee8e773dc46be0720d7fd87000",
+   "what_it_shows": "a man climbs a tall mast and dives; clip frames 312-447 (10.38-14.88 s into the clip): the body dark against sky and cloud, turning from head-up to flat to head-down",
+   "used_as": "picture: the diver, 46 frame-by-frame cut-outs (sky scrap + tight body matte), 39 distinct drawn in the film. Its silent track is not used"
+  },
+  {
+   "id": "46874a7c-ade8-50d9-bc08-229951262a4b",
+   "title": "Let Yourself Go (1940)",
+   "year": 1940,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/let-yourself-go-d27b607b?clip=46874a7c-ade8-50d9-bc08-229951262a4b",
+   "start": 435.235,
+   "end": 446.113,
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/46874a7c-ade8-50d9-bc08-229951262a4b.mp4",
+   "local_sha256": "0befa10117285e5c2879c2b2af86b18129717832fd5c2ddf9b70bfc546443142",
+   "what_it_shows": "a boy in a striped shirt, back to us, arm out, sliding wall panels; clip frames 165-193",
+   "used_as": "picture: the boy, contour only (15 mattes, the GrabCut mattes cut by cell twins, copied to layers/boy). Sound not used"
+  },
+  {
+   "id": "6eb03e7f-b5eb-5366-9aca-ffebedfae20e",
+   "title": "Formations (1936)",
+   "year": 1936,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/formations-59719c02?clip=6eb03e7f-b5eb-5366-9aca-ffebedfae20e",
+   "start": 394.761,
+   "end": 408.575,
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/6eb03e7f-b5eb-5366-9aca-ffebedfae20e.mp4",
+   "local_sha256": "c11246b3ffcd7a4e548ef1ab3f64e6391562a8297322a30c58006e11ff14d409",
+   "what_it_shows": "model cars at a crossroads seen from above; clip frame 60 (1.97 s): one dark car on the pale road",
+   "used_as": "picture: the second body for the transfer test (one cut-out with a scrap of road, laid on its side by a quarter turn). Sound not used"
+  }
+ ],
+ "handmade": [
+  {
+   "what": "paper, black disc, ring line, the disc's lost edge",
+   "how": "analytic circles in numpy, 1 px antialias, geometry and colours from ref/geometry.json"
+  },
+  {
+   "what": "the lens",
+   "how": "not drawn: disc alpha x (1 - disc x ring interior); every body layer is held out of it"
+  },
+  {
+   "what": "contours of diver, car and boy inside the ring",
+   "how": "dilate minus erode (5 px ellipse) of that frame's matte, card black, clipped to ring interior outside the disc"
+  },
+  {
+   "what": "the falls",
+   "how": "build/sim.py, velocity Verlet at 240 Hz, constant acceleration per region; positions sampled at 12 per second (diver) and 8 per second (car)"
+  },
+  {
+   "what": "the boy's turn",
+   "how": "his matte is turned rigidly about the ring centre by the same matrix that turns the ring's law; 10 degrees per ring step, 8 steps a second, only on frames where he makes a walking pose"
+  },
+  {
+   "what": "camera drift",
+   "how": "c(t) triangular 0-6-0 px per unit depth, stepped every 3 frames; plane shift = c*z (disc 0, body 0.5, ring 2)"
+  },
+  {
+   "what": "air",
+   "how": "white noise band-passed 350-2600 Hz (numpy FFT, seed 1933), gain = depth level (disc 0.40, field 0.65, ring 1.0) x speed/700, zero while the body is in the lens"
+  },
+  {
+   "what": "scrape",
+   "how": "115 ms band-passed noise 1.5-6.5 kHz with 37 Hz flutter at each ring step, only while any of the boy is drawn"
+  }
+ ],
+ "derivation": [
+  {
+   "step": 1,
+   "from": "clips (local cache)",
+   "op": "ffmpeg decode of every frame to PNG",
+   "to": "sources/law/diver (891), sources/law/car (415)"
+  },
+  {
+   "step": 2,
+   "from": "sources/law/diver/f0312..f0450 step 3",
+   "op": "build/01_matte_diver.py: track darkest compact blob; Lanczos x2.2; cv2.grabCut mask-init 5 iterations; keep main components; jagged seeded polygon scrap per frame. No SAM model installed; GrabCut only",
+   "to": "layers/diver/d####.png (RGBA scrap), m####.png (body matte), index.json"
+  },
+  {
+   "step": 3,
+   "from": "sources/law/car/f0060.png; cells/twins/layers/boy",
+   "op": "build/01b_matte_car_boy.py: grabCut rect-init x3.0 for the car; copy of 15 boy mattes",
+   "to": "layers/car, layers/boy"
+  },
+  {
+   "step": 4,
+   "from": "nothing run yet",
+   "op": "build/02_prior.py writes outcome classes with hash and time",
+   "to": "prior_option_space.json"
+  },
+  {
+   "step": 5,
+   "from": "build/sim.py",
+   "op": "build/03_sweep.py: 936 runs classified",
+   "to": "sweep_log.json"
+  },
+  {
+   "step": 6,
+   "from": "layers + sim",
+   "op": "build/04_render.py: schedule (boy act -> theta), three simulated branches, multiplane composite, sound; --control renders the visualization-only twin",
+   "to": "sources/law/frames-render, trace.json, build/sound.wav, clip.mp4 (= scene.mp4), control/"
+  },
+  {
+   "step": 7,
+   "from": "all of the above",
+   "op": "build/05_tests.py",
+   "to": "proof.json, discovery.json, build/tests_output.txt"
+  }
+ ],
+ "transforms_on_foraged_pixels": "translate (integer px) and uniform enlargement only for diver; car also a quarter turn and x0.8; the boy's matte (not his photograph) is rotated; no toning, sharpening or filters"
+}

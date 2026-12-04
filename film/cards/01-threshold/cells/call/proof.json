@@ -1,0 +1,708 @@
+{
+ "B48": {
+  "structural": {
+   "result": {
+    "child": {
+     "unreachable": [],
+     "absorbing": []
+    },
+    "light": {
+     "unreachable": [],
+     "absorbing": []
+    },
+    "dark": {
+     "unreachable": [],
+     "absorbing": []
+    }
+   },
+   "verdict": "pass",
+   "evidence": "structurally verified"
+  },
+  "sweep": {
+   "runs": 96,
+   "ticks_each": 320,
+   "states_visited": {
+    "child": [
+     "approach",
+     "look_back",
+     "refuse",
+     "touch",
+     "watch"
+    ],
+    "light": [
+     "cross",
+     "slow",
+     "stop",
+     "turn",
+     "walk"
+    ],
+    "dark": [
+     "cross",
+     "slow",
+     "stop",
+     "turn",
+     "walk"
+    ]
+   },
+   "states_never_visited": {
+    "child": [],
+    "light": [],
+    "dark": []
+   },
+   "declared_transitions_never_fired": {
+    "child": [
+     [
+      "approach",
+      "watch",
+      "lens_closed"
+     ]
+    ],
+    "light": [
+     [
+      "walk",
+      "stop",
+      "lens_closed_on_disc"
+     ],
+     [
+      "slow",
+      "stop",
+      "lens_closed_on_disc"
+     ]
+    ],
+    "dark": [
+     [
+      "walk",
+      "stop",
+      "lens_closed_on_disc"
+     ],
+     [
+      "slow",
+      "stop",
+      "lens_closed_on_disc"
+     ]
+    ]
+   },
+   "dead_end_worlds": [],
+   "verdict": "pass",
+   "evidence": "measured"
+  },
+  "transitions_in_film": [
+   {
+    "tick": 12,
+    "agent": "child",
+    "from": "watch",
+    "to": "approach",
+    "guard": "goal_edge_and_lens_open",
+    "priority": 2
+   },
+   {
+    "tick": 15,
+    "agent": "light",
+    "from": "stop",
+    "to": "walk",
+    "guard": "goal_edge_far_and_latency_over",
+    "priority": 3
+   },
+   {
+    "tick": 17,
+    "agent": "dark",
+    "from": "stop",
+    "to": "walk",
+    "guard": "goal_edge_far_and_latency_over",
+    "priority": 3
+   },
+   {
+    "tick": 24,
+    "agent": "light",
+    "from": "walk",
+    "to": "slow",
+    "guard": "near_edge",
+    "priority": 4
+   },
+   {
+    "tick": 28,
+    "agent": "dark",
+    "from": "walk",
+    "to": "slow",
+    "guard": "near_edge",
+    "priority": 4
+   },
+   {
+    "tick": 32,
+    "agent": "light",
+    "from": "slow",
+    "to": "stop",
+    "guard": "reached_own_stop_distance",
+    "priority": 5
+   },
+   {
+    "tick": 35,
+    "agent": "dark",
+    "from": "slow",
+    "to": "stop",
+    "guard": "reached_own_stop_distance",
+    "priority": 5
+   },
+   {
+    "tick": 40,
+    "agent": "child",
+    "from": "approach",
+    "to": "touch",
+    "guard": "hand_at_edge",
+    "priority": 3
+   },
+   {
+    "tick": 41,
+    "agent": "light",
+    "from": "stop",
+    "to": "cross",
+    "guard": "goal_cross_and_lens_open",
+    "priority": 2
+   },
+   {
+    "tick": 53,
+    "agent": "dark",
+    "from": "stop",
+    "to": "walk",
+    "guard": "goal_edge_far_and_latency_over",
+    "priority": 3
+   },
+   {
+    "tick": 63,
+    "agent": "dark",
+    "from": "walk",
+    "to": "slow",
+    "guard": "near_edge",
+    "priority": 4
+   },
+   {
+    "tick": 64,
+    "agent": "dark",
+    "from": "slow",
+    "to": "stop",
+    "guard": "reached_own_stop_distance",
+    "priority": 5
+   },
+   {
+    "tick": 80,
+    "agent": "light",
+    "from": "cross",
+    "to": "stop",
+    "guard": "through_and_clear",
+    "priority": 6
+   },
+   {
+    "tick": 100,
+    "agent": "child",
+    "from": "touch",
+    "to": "refuse",
+    "guard": "command_rejected",
+    "priority": 1
+   },
+   {
+    "tick": 100,
+    "agent": "light",
+    "from": "stop",
+    "to": "turn",
+    "guard": "goal_onward",
+    "priority": 1
+   },
+   {
+    "tick": 104,
+    "agent": "child",
+    "from": "refuse",
+    "to": "look_back",
+    "guard": "refusal_held",
+    "priority": 4
+   },
+   {
+    "tick": 104,
+    "agent": "light",
+    "from": "turn",
+    "to": "walk",
+    "guard": "turn_done",
+    "priority": 7
+   },
+   {
+    "tick": 164,
+    "agent": "light",
+    "from": "walk",
+    "to": "stop",
+    "guard": "onward_spent",
+    "priority": 8
+   }
+  ],
+  "all_have_guard": "pass",
+  "choices_random": "no random number is drawn anywhere in 02_runtime.py (structurally verified: the module imports no random source)",
+  "refusal_in_the_body": {
+   "dark": {
+    "stop": [
+     {
+      "agent": "dark",
+      "from": "slow",
+      "guard": "reached_own_stop_distance",
+      "kind": "transition",
+      "lens_open": true,
+      "priority": 5,
+      "reads": {
+       "distance_to_edge": 69.938,
+       "goal": "edge",
+       "held": 7,
+       "side": "disc",
+       "stop_d": 70.0
+      },
+      "tick": 35,
+      "to": "stop"
+     },
+     {
+      "agent": "dark",
+      "from": "slow",
+      "guard": "reached_own_stop_distance",
+      "kind": "transition",
+      "lens_open": true,
+      "priority": 5,
+      "reads": {
+       "distance_to_edge": 2.938,
+       "goal": "edge",
+       "held": 1,
+       "side": "disc",
+       "stop_d": 6.0
+      },
+      "tick": 64,
+      "to": "stop"
+     }
+    ],
+    "body_consequence": [
+     {
+      "agent": "dark",
+      "cause": "at the edge; partner has vanished into the lens; she does not enter",
+      "clip": "woman.step_back",
+      "kind": "body_consequence",
+      "poses": 6,
+      "px_per_pose": -7.0,
+      "tick": 68
+     }
+    ],
+    "x_by_tick": {
+     "33": 302.0,
+     "38": 306.0,
+     "39": 306.0,
+     "41": 306.0,
+     "44": 306.0,
+     "60": 370.0,
+     "99": 348.0,
+     "101": 348.0,
+     "167": 348.0
+    },
+    "px_moved_back": 42.0,
+    "second_whistle": "rejected at tick 100; x and state identical at ticks 99 and 101: pass",
+    "evidence": "measured (trace); that it reads as a decision: perceptually judged from frames, by the maker only"
+   },
+   "child": "touch -> refuse (4 held poses) -> look_back: head turns to the camera from tick 104, hand stays on the edge (perceptually judged from frames, by the maker only)"
+  }
+ },
+ "B25": {
+  "inputs": [
+   {
+    "name": "lens_open",
+    "tick": 0,
+    "type": "boolean",
+    "value": true
+   },
+   {
+    "name": "whistle",
+    "tick": 12,
+    "type": "trigger",
+    "value": "W1"
+   },
+   {
+    "name": "whistle",
+    "tick": 100,
+    "type": "trigger",
+    "value": "W2"
+   }
+  ],
+  "number_input": "distance_to_edge (per agent, measured from the world each tick; in the tick rows)",
+  "replay_byte_identical": "pass",
+  "sha256_trace": "b3ef6f1a690eaf16d4ba5a9aab4de23ed5fb4860bb4e1b673d209ba715201069",
+  "sha256_replay": "b3ef6f1a690eaf16d4ba5a9aab4de23ed5fb4860bb4e1b673d209ba715201069",
+  "bytes": 132208,
+  "alt_schedule": [
+   {
+    "name": "lens_open",
+    "tick": 0,
+    "type": "boolean",
+    "value": false
+   },
+   {
+    "name": "whistle",
+    "tick": 18,
+    "type": "trigger",
+    "value": "W1"
+   },
+   {
+    "name": "lens_open",
+    "tick": 60,
+    "type": "boolean",
+    "value": true
+   },
+   {
+    "name": "whistle",
+    "tick": 72,
+    "type": "trigger",
+    "value": "W2"
+   },
+   {
+    "name": "whistle",
+    "tick": 140,
+    "type": "trigger",
+    "value": "W3"
+   }
+  ],
+  "alt_trace_differs": "pass",
+  "alt_sha256": "5cdcf2d38a9a6c16714b9867a504a827acfb6a3ca79e55842412260ccef0a505",
+  "alt_final_states": {
+   "child": "touch",
+   "light": "stop",
+   "dark": "stop"
+  },
+  "alt_no_dead_end": "pass",
+  "filmed_no_dead_end": "pass",
+  "clips_used": [
+   "child.approach",
+   "child.hold_touch",
+   "child.look_hold",
+   "child.reach",
+   "child.refuse_hold",
+   "child.turn_head",
+   "child.watch",
+   "woman.stand",
+   "woman.step_back",
+   "woman.turn",
+   "woman.walk_cycle",
+   "woman.walk_cycle@half"
+  ],
+  "evidence": "measured",
+  "not_enacted": "touch input, hit areas, mobile acceptance: a film has no player"
+ },
+ "S153": {
+  "profile1": {
+   "profile": "profile1",
+   "utilities": [
+    {
+     "dark": {
+      "cross_alone": 0.3,
+      "cross_together": 0.7,
+      "stay": 0.9
+     },
+     "light": {
+      "cross_alone": 0.9,
+      "cross_together": 1.4,
+      "stay": 0.2
+     }
+    }
+   ],
+   "consents": [
+    "light"
+   ],
+   "declines": [
+    {
+     "agent": "dark",
+     "prefers": "stay"
+    }
+   ],
+   "joint_actions": [],
+   "crossed": [
+    "light"
+   ],
+   "conflict": [
+    {
+     "declined": [
+      "dark"
+     ],
+     "note": "kept, not resolved: no agreement is scripted",
+     "wanted_joint": [
+      "light"
+     ]
+    }
+   ]
+  },
+  "profile2": {
+   "profile": "profile2",
+   "utilities": [
+    {
+     "dark": {
+      "cross_alone": 0.8,
+      "cross_together": 1.4,
+      "stay": 0.3
+     },
+     "light": {
+      "cross_alone": 0.9,
+      "cross_together": 1.4,
+      "stay": 0.2
+     }
+    }
+   ],
+   "consents": [
+    "light",
+    "dark"
+   ],
+   "declines": [],
+   "joint_actions": [
+    {
+     "action": "cross_together",
+     "consents": [
+      "dark",
+      "light"
+     ],
+     "kind": "joint_action",
+     "participants": [
+      "light",
+      "dark"
+     ],
+     "tick": 36
+    }
+   ],
+   "crossed": [
+    "dark",
+    "light"
+   ],
+   "conflict": []
+  },
+  "only_difference_between_profiles": {
+   "light": {},
+   "dark": {
+    "curiosity": [
+     0.3,
+     0.8
+    ],
+    "company": [
+     0.4,
+     0.6
+    ],
+    "attachment": [
+     0.9,
+     0.3
+    ]
+   }
+  },
+  "profile1_verdict": "pass",
+  "profile2_verdict": "pass",
+  "joint_actions_logged_in_sweep": 36,
+  "joint_actions_without_both_consents": 0,
+  "forced_joint_action_with_one_consent": {
+   "executed": false,
+   "log": {
+    "tick": 0,
+    "kind": "joint_action_refused",
+    "action": "cross_together",
+    "participants": [
+     "light",
+     "dark"
+    ],
+    "consents": [
+     "light"
+    ],
+    "reason": "missing consent"
+   }
+  },
+  "verdict": "pass",
+  "evidence": "measured",
+  "note": "profile 2 is run and traced (trace_profile2.json), not filmed"
+ },
+ "S097": {
+  "word_sha256": "c890693f1cf84ee24959ba9236ec0fa5945a367f78e4bffc075acce14d91fdff",
+  "samples": 144000,
+  "utterances": [
+   {
+    "audio_sha256": "c890693f1cf84ee24959ba9236ec0fa5945a367f78e4bffc075acce14d91fdff",
+    "id": "W1",
+    "kind": "utterance",
+    "sent_to": [
+     "disc",
+     "ring"
+    ],
+    "tick": 12,
+    "word": "whistle"
+   },
+   {
+    "audio_sha256": "c890693f1cf84ee24959ba9236ec0fa5945a367f78e4bffc075acce14d91fdff",
+    "id": "W2",
+    "kind": "utterance",
+    "sent_to": [
+     "disc",
+     "ring"
+    ],
+    "tick": 100,
+    "word": "whistle"
+   }
+  ],
+  "both_soundings_in_stem_sha256": [
+   "c890693f1cf84ee24959ba9236ec0fa5945a367f78e4bffc075acce14d91fdff",
+   "c890693f1cf84ee24959ba9236ec0fa5945a367f78e4bffc075acce14d91fdff"
+  ],
+  "same_samples_both_times": "pass",
+  "accepted": [
+   {
+    "tick": 12,
+    "hearer": "child",
+    "interpreter": "disc",
+    "meaning": "come_to_the_edge",
+    "state_delta": {
+     "goal": [
+      null,
+      "edge"
+     ]
+    }
+   },
+   {
+    "tick": 12,
+    "hearer": "light",
+    "interpreter": "disc",
+    "meaning": "come_to_the_edge",
+    "state_delta": {
+     "goal": [
+      null,
+      "edge"
+     ]
+    }
+   },
+   {
+    "tick": 12,
+    "hearer": "dark",
+    "interpreter": "disc",
+    "meaning": "come_to_the_edge",
+    "state_delta": {
+     "goal": [
+      null,
+      "edge"
+     ]
+    }
+   },
+   {
+    "tick": 100,
+    "hearer": "light",
+    "interpreter": "ring",
+    "meaning": "go_on",
+    "state_delta": {
+     "goal": [
+      null,
+      "onward"
+     ]
+    }
+   }
+  ],
+  "rejected": [
+   {
+    "tick": 100,
+    "hearer": "child",
+    "interpreter": "disc",
+    "reason": "unavailable: already at the edge (hand on it)",
+    "hash_unchanged": true
+   },
+   {
+    "tick": 100,
+    "hearer": "dark",
+    "interpreter": "disc",
+    "reason": "unavailable: she has already come as near the edge as she will (her own stop distance); nothing further can be come to on this side",
+    "hash_unchanged": true
+   }
+  ],
+  "rejected_leave_world_hash_unchanged": "pass",
+  "fork_same_agent_same_word_two_sides": {
+   "disc": {
+    "side": "disc",
+    "interpreter": "disc",
+    "meaning": "come_to_the_edge",
+    "state_delta": {
+     "goal": [
+      null,
+      "edge"
+     ]
+    }
+   },
+   "ring": {
+    "side": "ring",
+    "interpreter": "ring",
+    "meaning": "go_on",
+    "state_delta": {
+     "goal": [
+      null,
+      "onward"
+     ]
+    }
+   },
+   "deltas_differ": "pass"
+  },
+  "out_of_domain": {
+   "case": "hearer inside the lens",
+   "log": {
+    "tick": 1,
+    "kind": "not_heard",
+    "hearer": "light",
+    "side": "lens",
+    "utterance": "T",
+    "reason": "a body in the lens is not shown and not heard, and hears nothing"
+   }
+  },
+  "note": "the world hash is taken over all world data including the machines' states, immediately before and after the interpreter handles the word. The child's look back is a later transition of the child's own machine, on its own guard (command_rejected), not a mutation made by the command.",
+  "evidence": "measured"
+ },
+ "stage": {
+  "frames_decoded": 336,
+  "lens_pixels_tested": 58810,
+  "frames_with_lens_pixel_off_paper_by_more_than_16": 0,
+  "worst_lens_deviation": 5,
+  "body_pixels_drawn_in_lens_before_encoding": 0,
+  "matte_px_that_fell_in_lens_and_were_withheld": 199910,
+  "ring_interior_max_dark_fraction": 0.0342,
+  "frames_with_midgrey_block_over_6x6_in_ring_interior": 0,
+  "footsteps_in_lens": {
+   "events": 8,
+   "audible": 0
+  },
+  "format": {
+   "video": [
+    [
+     "h264",
+     960,
+     960,
+     "24/1"
+    ]
+   ],
+   "audio": [
+    "aac"
+   ],
+   "duration": "14.000000",
+   "bytes": 484044
+  },
+  "verdict": "pass",
+  "evidence": "measured"
+ },
+ "matte_continuity": {
+  "child_layer_area_min_max": [
+   33337,
+   43601
+  ],
+  "child_worst_drop_between_consecutive_source_frames": 0.0469,
+  "child_worst_drop_between_consecutive_film_poses": 0.0692,
+  "child_worst_drop_in_pixels_drawn_on_stage_between_poses": 0.0631,
+  "women_worst_drop_between_consecutive_source_frames": {
+   "dark": 0.1393,
+   "light": 0.1577
+  },
+  "limit": 0.25,
+  "verdict": "pass",
+  "evidence": "measured",
+  "note": "women are small in the source (about 95-130 px tall) and their legs open and close; their area is reported, not gated"
+ },
+ "otherwise_profile2": {
+  "file": "otherwise-profile2.mp4",
+  "frames_decoded": 96,
+  "frames_with_lens_pixel_off_paper": 0,
+  "body_pixels_drawn_in_lens_before_encoding": 0,
+  "verdict": "pass",
+  "evidence": "measured",
+  "what": "ticks 26-74 of trace_profile2.json: both women consent and both go into the lens"
+ }
+}

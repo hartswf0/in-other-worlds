@@ -1,0 +1,63 @@
+{
+ "scion": "S217",
+ "written_before_sweep": true,
+ "what": "outcome classes the maker expected for a body launched high in the disc, swept over ring turn angle and launch speed",
+ "honesty_note": "P5, P7 and P8 were reasoned out by the maker while writing the simulation and before any run; they are listed because they were foreseen. Not listed and not expected: a body that never leaves the frame within 12 s; any sequence not matched by P1-P8.",
+ "sweep_declared": {
+  "theta_deg": "0..355 step 5",
+  "launch_speed_px_s": "150..450 step 25",
+  "launch_point": [
+   255,
+   250
+  ],
+  "launch_direction_deg": -33,
+  "g_px_s2": 300,
+  "tmax_s": 12
+ },
+ "classes": [
+  {
+   "id": "P1",
+   "name": "falls short",
+   "rule": "region sequence has no L: the body never reaches the lens"
+  },
+  {
+   "id": "P2",
+   "name": "through and down",
+   "rule": "D L R P..., at most 2 ring-to-paper crossings, one lens transit, leaves by the bottom edge"
+  },
+  {
+   "id": "P3",
+   "name": "through and out another side",
+   "rule": "as P2 but leaves by the right, top or left edge"
+  },
+  {
+   "id": "P4",
+   "name": "thrown back",
+   "rule": "D L R L D...: the ring's law sends it back through the lens into the disc; it then leaves without a further lens transit"
+  },
+  {
+   "id": "P5",
+   "name": "rides the line",
+   "rule": "3 or more ring-to-paper crossings: ring law and field law oppose across the ring's line"
+  },
+  {
+   "id": "P6",
+   "name": "misses the ring",
+   "rule": "D L D...: crosses a corner of the lens and comes back into the disc without entering the ring"
+  },
+  {
+   "id": "P7",
+   "name": "falls back into the disc from the field",
+   "rule": "after the ring, on paper, it re-enters the disc from outside (sequence contains P D), one lens transit only"
+  },
+  {
+   "id": "P8",
+   "name": "comes round again",
+   "rule": "more than one lens transit after a re-entry of the disc from the field (contains P D ... L)"
+  }
+ ],
+ "outside_label": "OUTSIDE",
+ "sha256_of_content": "fbffde1aaa3089f67d2a8e8e1a90d7fa0457b276fbb86ffd6893a021fa6101af",
+ "written_unix": 1796373598.7914186,
+ "written_utc": "2026-12-04T08:39:58Z"
+}

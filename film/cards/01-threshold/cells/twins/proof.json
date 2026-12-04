@@ -1,0 +1,391 @@
+{
+ "S054_first_frames_identical": {
+  "evidence": "measured",
+  "max_abs_difference": 0,
+  "also_vs_snapshot_frame": 0,
+  "sha_equal": true,
+  "passed": true
+ },
+ "S054_action_lists_identical": {
+  "evidence": "structurally verified",
+  "n_frames": 132,
+  "passed": true
+ },
+ "S054_blind_judge": {
+  "evidence": "measured",
+  "rows": [
+   {
+    "label_revealed_after_judging": "A_first",
+    "answer": "cannot tell",
+    "expected": "cannot tell",
+    "correct": true
+   },
+   {
+    "label_revealed_after_judging": "B_last",
+    "answer": true,
+    "expected": true,
+    "correct": true
+   },
+   {
+    "label_revealed_after_judging": "A_last",
+    "answer": false,
+    "expected": false,
+    "correct": true
+   },
+   {
+    "label_revealed_after_judging": "B_first",
+    "answer": "cannot tell",
+    "expected": "cannot tell",
+    "correct": true
+   }
+  ],
+  "sweep": {
+   "A": {
+    "frames_judged": 44,
+    "first_frame_judge_can_tell": 39,
+    "first_overlap_frame_in_trace": 39,
+    "wrong_answers_at": []
+   },
+   "B": {
+    "frames_judged": 44,
+    "first_frame_judge_can_tell": 39,
+    "first_overlap_frame_in_trace": 39,
+    "wrong_answers_at": []
+   }
+  },
+  "passed": true
+ },
+ "S054_lens_luminance": {
+  "evidence": "measured",
+  "end_A": 33.6,
+  "end_B": 243.81,
+  "lens_px": 59707,
+  "end_B_lens_interior_pixel_min": 234,
+  "lens_interior_distinct_colours_max_over_all_B_frames": 1,
+  "B_frames_checked": 87,
+  "end_B_lens_interior_distinct_colours": 1,
+  "passed": true
+ },
+ "B45_occlusion": {
+  "evidence": "structurally verified",
+  "frames_checked": 336,
+  "dag_edges": {
+   "ring_in_front=false": [
+    [
+     "paper",
+     "ring"
+    ],
+    [
+     "paper",
+     "disc"
+    ],
+    [
+     "paper",
+     "boy_contour"
+    ],
+    [
+     "paper",
+     "man"
+    ],
+    [
+     "disc",
+     "boy_photo"
+    ],
+    [
+     "disc",
+     "man"
+    ],
+    [
+     "ring",
+     "boy_photo"
+    ],
+    [
+     "boy_photo",
+     "man"
+    ],
+    [
+     "boy_contour",
+     "boy_photo"
+    ],
+    [
+     "ring",
+     "disc"
+    ],
+    [
+     "boy_contour",
+     "disc"
+    ]
+   ],
+   "ring_in_front=true": [
+    [
+     "paper",
+     "ring"
+    ],
+    [
+     "paper",
+     "disc"
+    ],
+    [
+     "paper",
+     "boy_contour"
+    ],
+    [
+     "paper",
+     "man"
+    ],
+    [
+     "disc",
+     "boy_photo"
+    ],
+    [
+     "disc",
+     "man"
+    ],
+    [
+     "ring",
+     "boy_photo"
+    ],
+    [
+     "boy_photo",
+     "man"
+    ],
+    [
+     "boy_contour",
+     "boy_photo"
+    ],
+    [
+     "disc",
+     "ring"
+    ],
+    [
+     "disc",
+     "lost_edge"
+    ],
+    [
+     "disc",
+     "boy_contour"
+    ],
+    [
+     "ring",
+     "lost_edge"
+    ]
+   ]
+  },
+  "order_false": [
+   "paper",
+   "ring",
+   "boy_contour",
+   "disc",
+   "boy_photo",
+   "man"
+  ],
+  "order_true": [
+   "paper",
+   "disc",
+   "ring",
+   "boy_contour",
+   "lost_edge",
+   "boy_photo",
+   "man"
+  ],
+  "cycle": "none (Kahn sort completes for both switch values)",
+  "alpha": "asserted finite and in [0,1] for every layer of every composited frame in 03_render.py",
+  "max_A_B_difference_outside_overlap": 0,
+  "failures": [],
+  "passed": true
+ },
+ "B114_disc_zero_transform": {
+  "evidence": "measured",
+  "fit_frame0": [
+   407.586,
+   404.117,
+   228.924
+  ],
+  "max_deviation_over_336_frames_px": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "declared": [
+   407.6,
+   404.1,
+   228.9
+  ],
+  "disc_layer_hashes": 1,
+  "passed": true
+ },
+ "B114_ring_steps": {
+  "evidence": "structurally verified",
+  "steps_per_run": 13,
+  "steps": [
+   [
+    24,
+    -4.51,
+    "SLIDE"
+   ],
+   [
+    27,
+    -19.01,
+    "SLIDE"
+   ],
+   [
+    33,
+    -25.0,
+    "SLIDE"
+   ],
+   [
+    39,
+    -18.61,
+    "SLIDE"
+   ],
+   [
+    45,
+    -22.39,
+    "SLIDE"
+   ],
+   [
+    51,
+    -25.0,
+    "SLIDE"
+   ],
+   [
+    57,
+    -18.61,
+    "SLIDE"
+   ],
+   [
+    63,
+    -22.39,
+    "SLIDE"
+   ],
+   [
+    69,
+    -25.0,
+    "SLIDE"
+   ],
+   [
+    75,
+    -18.61,
+    "SLIDE"
+   ],
+   [
+    81,
+    -22.39,
+    "SLIDE"
+   ],
+   [
+    87,
+    -25.0,
+    "SLIDE"
+   ],
+   [
+    93,
+    -32.18,
+    "SNAP"
+   ]
+  ],
+  "min_frames_between_steps": 3,
+  "tick": "every 3rd frame = 8 poses/s; no interpolated in-betweens exist in the renderer",
+  "final_ring_cx": 621.3,
+  "violations": [],
+  "passed": true
+ },
+ "B114_planted_support": {
+  "evidence": "measured",
+  "where": "on the placed matte layer, not on the composite (inside the lens the boy is not drawn)",
+  "max_error_body_lengths": 0.0108,
+  "limit": 0.04,
+  "body_length_px": 217.0,
+  "note": "near-tautological: placement pins the support point; the test only bounds estimator and rounding error",
+  "passed": true
+ },
+ "B114_perceptual": {
+  "evidence": "perceptually judged (from frames, by the maker, not independent)",
+  "note": "see proof.md"
+ },
+ "S091_consistency_probe": {
+  "evidence": "structurally verified",
+  "P1_same_snapshot": true,
+  "P2_events_before_first_contact_identical": true,
+  "P2b_frames_before_first_contact_identical": true,
+  "P3_first_contact_at_same_time": true,
+  "P4_lens_open_mutually_exclusive": true,
+  "P5_no_frame_of_A_has_lens_open": true,
+  "P6_every_frame_of_B_from_contact_has_lens_open": true,
+  "P7_histories_never_reconverge": true,
+  "P8_action_identical_all_the_way": true,
+  "P9_both_branches_kept_in_film": true,
+  "counts": {
+   "events_before_contact": 7,
+   "events_A": 33,
+   "events_B": 34
+  },
+  "passed": true
+ },
+ "sound_silence_12_frames": {
+  "evidence": "measured",
+  "pcm_max_abs_in_window": 0,
+  "pcm_rms_half_second_before": 2394.2,
+  "encoded_rms_in_window_inner_8_frames": 0.0,
+  "encoded_rms_half_second_before": 1665.6,
+  "window_frames": [
+   243,
+   255
+  ],
+  "passed": true
+ },
+ "sound_events": {
+  "evidence": "structurally verified",
+  "counts": {
+   "prelude": {
+    "footfall": 13
+   },
+   "A": {
+    "footfall": 13,
+    "scrape": 12,
+    "stop": 1
+   },
+   "B": {
+    "footfall": 7,
+    "scrape": 12,
+    "footfall(silent)": 6,
+    "stop(silent)": 1
+   }
+  }
+ },
+ "file": {
+  "evidence": "measured",
+  "programs": [],
+  "streams": [
+   {
+    "codec_name": "h264",
+    "width": 960,
+    "height": 960,
+    "r_frame_rate": "24/1",
+    "nb_frames": "336"
+   },
+   {
+    "codec_name": "aac",
+    "sample_rate": "48000",
+    "r_frame_rate": "0/0",
+    "nb_frames": "658"
+   }
+  ],
+  "format": {
+   "duration": "14.000000",
+   "size": "880544"
+  }
+ },
+ "encoded_first_frames": {
+  "evidence": "measured",
+  "max_abs_difference_after_h264": 58,
+  "mean_abs_difference": 0.0585,
+  "note": "the identity claim is made before encoding; this is what survives H.264"
+ },
+ "mattes": {
+  "evidence": "measured",
+  "distinct_boy_mattes_on_screen": 49,
+  "boy_mattes_cut": 53,
+  "method": "cv2.grabCut per frame, hand-set seed guide; no SAM model installed"
+ }
+}

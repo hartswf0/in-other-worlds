@@ -1,0 +1,118 @@
+{
+ "cell": "twins",
+ "card": "01 The Threshold",
+ "scene": "0:12-0:26 THE SAME PUSH, TWICE",
+ "foraged": [
+  {
+   "id": "46874a7c-ade8-50d9-bc08-229951262a4b",
+   "title": "Let Yourself Go (1940)",
+   "year": 1940,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/let-yourself-go-d27b607b?clip=46874a7c-ade8-50d9-bc08-229951262a4b",
+   "start": 435.235,
+   "end": 446.113,
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/46874a7c-ade8-50d9-bc08-229951262a4b.mp4",
+   "local_sha256": "0befa10117285e5c2879c2b2af86b18129717832fd5c2ddf9b70bfc546443142",
+   "what_it_shows": "a boy in a striped shirt and knickers, back to us, slides tall wall panels sideways; clip frames 141-253 (4.70-8.44 s into the clip) used",
+   "used_as": "picture: the boy who walks in and pushes the ring (53 mattes cut, 49 on screen). sound: 0.5 s of the optical track's quietest stretch (8.0-8.5 s into the clip), looped at RMS 0.012, as the bed"
+  },
+  {
+   "id": "9199c819-2497-569f-80c0-9e096b58e8af",
+   "title": "Door to Heaven, The (1941)",
+   "year": 1941,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/door-to-heaven-the?clip=9199c819-2497-569f-80c0-9e096b58e8af",
+   "start": 359.292,
+   "end": 380.647,
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/9199c819-2497-569f-80c0-9e096b58e8af.mp4",
+   "local_sha256": "bb6157407f62a6394f216cbe096535f591d6db64feeb25f3abf3d19956263688",
+   "what_it_shows": "a man in hat and dark coat, back to us, at a white door; one frame at 2.0 s into the clip",
+   "used_as": "the man from cell knock, far left, one held pose in every frame. STAND-IN: the knock cell's hinged puppet did not exist when this cell was built; the editor should replace layers/man/man_held.png with that puppet's held pose"
+  }
+ ],
+ "handmade": [
+  {
+   "what": "paper field, black disc, ring line, the disc's lost edge",
+   "how": "analytic circles drawn in numpy with 1 px antialiasing; colours and geometry from ref/geometry.json (measured from the plate)"
+  },
+  {
+   "what": "the lens",
+   "how": "not drawn: disc alpha multiplied by (1 - disc x ring interior) when ring_in_front is true"
+  },
+  {
+   "what": "the boy's contour inside the ring",
+   "how": "morphological outline (dilate minus erode, 5 px ellipse) of that frame's GrabCut matte, drawn in the card's black, clipped to the ring interior outside the disc"
+  },
+  {
+   "what": "footfalls",
+   "how": "90 ms decaying 92 Hz sine plus low-passed noise (numpy, seed 1940), one per new plant"
+  },
+  {
+   "what": "scrape per ring step",
+   "how": "115 ms high-passed noise with fast attack and 37 Hz flutter; amplitude grows with the step length"
+  },
+  {
+   "what": "dull stop (run A only)",
+   "how": "260 ms decaying 62 Hz sine plus low-passed noise"
+  },
+  {
+   "what": "12 frames of silence (run B)",
+   "how": "samples set to zero from the first frame of overlap"
+  }
+ ],
+ "derivation": [
+  {
+   "step": 1,
+   "from": "clips (local cache)",
+   "op": "ffmpeg decode: all 327 frames of 46874a7c to PNG; 9199c819 at 4 fps to PNG; 46874a7c audio to 48 kHz mono WAV",
+   "to": "sources/twins/boy/, sources/twins/man/, sources/twins/boy.wav"
+  },
+  {
+   "step": 2,
+   "from": "sources/twins/boy/f0141..f0253",
+   "op": "build/01_matte_boy.py: Lanczos x2.4, cv2.grabCut (mask init, 5 iterations) seeded from a body guide set by hand on 10 keyframes and interpolated; largest component; close/open; 3 px Gaussian on the matte edge. Rect-only GrabCut was tried first and failed (wall and shirt share greys). No SAM model is installed.",
+   "to": "layers/boy/b####.png (RGBA), m####.png (matte), index.json"
+  },
+  {
+   "step": 3,
+   "from": "sources/twins/man/f0009.png",
+   "op": "build/02_matte_man.py: cv2.grabCut seeded by a hand-set hat ellipse and coat polygon; Lanczos x1.5",
+   "to": "layers/man/man_held.png"
+  },
+  {
+   "step": 4,
+   "from": "layers + geometry",
+   "op": "build/03_render.py: prelude and two runs simulated from one snapshot (unilateral hand-rim contact, declared strides, 8/12 poses per second); cut-outs area-resampled x0.5 and translated by whole pixels only; composited through the occlusion DAG; no blur, grain, toning or easing",
+   "to": "sources/twins/frames-render/f0000..f0335.png, trace.json"
+  },
+  {
+   "step": 5,
+   "from": "trace events + boy.wav",
+   "op": "build/03_render.py: synthesised events placed at their frame times over the foraged bed; silence window zeroed",
+   "to": "build/sound.wav"
+  },
+  {
+   "step": 6,
+   "from": "frames + sound",
+   "op": "ffmpeg libx264 crf 15 yuv420p 24 fps, AAC 128k",
+   "to": "clip.mp4 (copy: scene.mp4)"
+  },
+  {
+   "step": 7,
+   "from": "trace.json, frames",
+   "op": "build/05_fork_history.py, build/06_tests.py (calls build/04_judge.py)",
+   "to": "fork.json, twin_pair.json, judge_output.json, proof.json, failure-gallery/, sheet.jpg"
+  }
+ ],
+ "outputs": {
+  "clip.mp4": "27c0debc40163a9964adca89c083dfeec0ead7abb0aa8a22f7e497cf7ebc7ebc",
+  "trace.json": "6f25507f91940a61fa6a78286baf16169565638a79a3f2c0cc737c87be108807",
+  "fork.json": "be8b7e3473d5d93c084a2b06fc267d92f195247e26f5f35f1a5760c04cf57bb5",
+  "twin_pair.json": "29c44d37d249b316769cf375f87313229123aaa6ef35266be763b25ea1fbcbff",
+  "judge_output.json": "abc98286ebba8ba4414896e25e6f74d10248dc4db9c752c7c29a7443649515b1",
+  "proof.json": "7b41bcde03e365e00ab26251698c2f3dda04454c827c47dad501abce947e7a6f"
+ },
+ "not_used": "no generated imagery, no text-to-speech, no filters; nothing downloaded from the network (both clips come from the local archive cache)"
+}

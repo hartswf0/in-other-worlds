@@ -1,0 +1,68 @@
+=== S224 contract test run ===
+method knock(man, {"point_deg": 97.0, "profile": "fist"})
+  precondition : actor.region=='paper' and boundary exists and rim point within reach
+  state before : dcd8314c588ea20a
+  state after  : 70b1fbb62f811cca
+  state delta  : {'actor.knocks': '+1', 'actor.pose': 'contact pose', 'disc': 'unchanged'}
+  result       : stopped_at_edge
+  failure result declared: 'precondition_failed' | 'out_of_reach' | 'blocked_at_windup' (no state change)
+method enter(man, {"region": "disc"})
+  precondition : boundary.open or not boundary.enforced
+  state before : 70b1fbb62f811cca
+  state after  : 70b1fbb62f811cca
+  state delta  : {}
+  result       : refused
+  failure result declared: 'refused' (no state change)
+method knock(man, {"point_deg": 0.0, "profile": "fist"})
+  precondition : actor.region=='paper' and boundary exists and rim point within reach
+  state before : 70b1fbb62f811cca
+  state after  : 70b1fbb62f811cca
+  state delta  : None
+  result       : out_of_reach
+  failure result declared: 'precondition_failed' | 'out_of_reach' | 'blocked_at_windup' (no state change)
+method knock(man, {"point_deg": 97.0, "profile": "fist"})
+  precondition : actor.region=='paper' and boundary exists and rim point within reach
+  state before : e8dfde6ce83844c6
+  state after  : 25a10bfdfe1117dd
+  state delta  : {'actor.knocks': '+1', 'actor.pose': 'contact pose', 'disc': 'unchanged'}
+  result       : passed
+  failure result declared: 'precondition_failed' | 'out_of_reach' | 'blocked_at_windup' (no state change)
+method enter(man, {"region": "disc"})
+  precondition : boundary.open or not boundary.enforced
+  state before : 25a10bfdfe1117dd
+  state after  : 16905b015b1b855c
+  state delta  : {'actor.region': 'disc'}
+  result       : entered
+  failure result declared: 'refused' (no state change)
+method enter(man, {"region": "ring"})
+  precondition : boundary.open or not boundary.enforced
+  state before : 70b1fbb62f811cca
+  state after  : e58e5c7bb54ac3a3
+  state delta  : {'actor.region': 'ring'}
+  result       : entered
+  failure result declared: 'refused' (no state change)
+=== tests ===
+PASS S224 | enter(man, disc) returns 'refused' | "refused"
+PASS S224 | world-state hash unchanged by the refused enter | {"before": "70b1fbb62f811cca50ec993424ccdcb88c757490a3623bfc6f3b863ef43c2768", "after": "70b1fbb62f811cca50ec993424ccdcb88c757490a3623bfc6f3b863ef43c2768"}
+PASS S224 | knock changes actor state only; disc mask hash unchanged | {"state_changed": true, "disc_sha_before": "e6dfead7055d75e58a36e4db95ac5483197ca74e93188b40146570c11324be61", "disc_sha_after": "e6dfead7055d75e58a36e4db95ac5483197ca74e93188b40146570c11324be61"}
+PASS S224 | knock negative path: rim point out of reach fails with no state change | "out_of_reach"
+PASS S224 | control world (disc.enforced=False): same knock passes and the hand is inside the disc; enter succeeds | {"knock": "passed", "forearm_px_inside_disc": {"forearm@wide": 7749, "forearm@close": 37547}, "enter": "entered"}
+PASS S224 | enter(man, ring) on a fork succeeds and changes state (positive path) | "entered"
+PASS S224 | film run: three knocks stopped_at_edge and enter(disc) refused, recorded in trace.json | ["stopped_at_edge", "stopped_at_edge", "stopped_at_edge", "refused"]
+PASS S224 | disc mask bit-identical in first and last rendered frame of the cell (pixels < 64 inside the disc; and all disc pixels equal) | {"mask_px_first": 164258, "mask_px_last": 164258, "differing_mask_px": 0, "differing_rgb_px_in_disc": 0}
+PASS S237 | enforced-boundary encounters in the atlas (>= 3), each with a preserved failed traversal | {"count": 4, "collision_points": [[354, 628], [390, 634], [453, 629], [199, 499]], "failed_traversals_preserved": 4}
+PASS S237 | forearm/fist matte intersect disc mask = 0 px in every exposure, at the stage raster and at the raster of the camera in use | {"max_px": 0, "exposures": 144}
+PASS S237 | whole body matte intersect disc mask = 0 px in every exposure | {"max_px": 0}
+PASS S237 | depicted-boundary encounter: matte crosses the ring line with > 0 px on both sides | {"steps_with_px_on_both_sides": 13, "example": {"step": 6, "tip": [760.0, 575.0], "forearm_px_outside_ring": 39183, "forearm_px_on_line": 425, "forearm_px_inside_ring": 2904, "refused": false, "mid_grey_px_inside_ring_in_render": 
+PASS S237 | atlas distinguishes enforced from depicted | {"enforced": 4, "depicted": 1}
+PASS B2 | joint gap at neck, shoulder, elbow in every exposure (pin as carried by parent vs by child) | {"max_gap_px": 0.0}
+PASS B2 | no limb detaches: union of the four mattes is one connected component in every exposure | {"component_counts_seen": [1]}
+PASS B2 | support point at the frame bottom fixed in every exposure | {"points_seen": [[30.0, 960.0]]}
+PASS B2 | joint-angle limits respected in every exposure | {"limits_deg": {"torso": [-8, 8], "neck": [-28, 28], "elev": [-25, 185], "flex": [-155, 5]}, "violations": [], "exposures_at_a_limit": 0}
+PASS B2 | exposure sheet: 144 exposures at 12 poses/s; longest run of consecutive distinct hinged poses (bar B4 needs >= 24) | {"longest_run": 25, "distinct_poses": 89}
+PASS B2 | fist and flat hand are different silhouettes in the knock poses (replacement profiles) | {"fist_e33": {"area": 31240, "solidity": 0.829, "elongation": 1.36}, "flat_e82": {"area": 42526, "solidity": 0.784, "elongation": 2.65}}
+PASS format | scene.mp4 container | {"video": "h264", "size": [960, 960], "fps": "24/1", "frames": "288", "audio": "aac", "duration_s": 12.0, "bytes": 448708}
+PASS S237 | decoded mp4: brightest pixel inside the disc (eroded 4 px) over all frames; a body in the disc would be grey >= 40 | {"frames": 288, "max_luma": 28}
+PASS S224 | decoded mp4: disc mask IoU first vs last frame | {"iou": 0.9999573869689351}
+PASS format | transitions: camera changes are single-frame hard cuts | {"cut_frames": [94, 134], "mean_abs_diff_at_cuts": [83.96972330729167, 72.58635959201389]}
+PASS sound | decoded audio: level in 80 ms after each knock frame vs the bed in a hold (0.2-0.6 s) | {"bed_dbfs": -49.6, "knock1": -22.6, "knock2": -18.4, "slap3": -23.6, "listening_hold_8.3-9.2s": -49.4}

@@ -1,0 +1,979 @@
+{
+ "card": "01 The Threshold",
+ "film": "film.mp4",
+ "film_sha256": "cdb2165972fbd187727f72d23144420e925e01586fb793c5d4d346cbe5fc9816",
+ "format": {
+  "width": 960,
+  "height": 960,
+  "r_frame_rate": "24/1",
+  "vcodec": "h264",
+  "acodec": "aac",
+  "nb_frames": 1462,
+  "duration_s": 60.916667,
+  "bytes": 2800614,
+  "pix_fmt": "yuv420p"
+ },
+ "labels": [
+  "measured",
+  "structurally verified",
+  "perceptually judged",
+  "unknown"
+ ],
+ "note": "Nothing was played in real time with sound. Picture claims are from decoded frames; sound claims are level measurements.",
+ "proofs": [
+  {
+   "id": "FORMAT",
+   "scion": "S273",
+   "claim": "960x960, 24 fps, H.264 + AAC, 40-75 s, under 8 MB",
+   "evidence": {
+    "width": 960,
+    "height": 960,
+    "r_frame_rate": "24/1",
+    "vcodec": "h264",
+    "acodec": "aac",
+    "nb_frames": 1462,
+    "duration_s": 60.916667,
+    "bytes": 2800614,
+    "pix_fmt": "yuv420p"
+   },
+   "result": "pass",
+   "label": "measured"
+  },
+  {
+   "id": "B3-lens",
+   "scion": "S273/B45",
+   "claim": "lens holdout: in every decoded frame where the traces say the lens is open, every pixel of the lens interior (eroded 4 px) is within 16 per channel of paper",
+   "evidence": {
+    "lens_open_frames_tested": 990,
+    "failing_frames": [],
+    "n_fail": 0,
+    "worst_channel_deviation": 11.0,
+    "lens_interior": "bounded by the inner side of the ring line and the inner side of the kept disc-edge line (4 px), then eroded 4 px",
+    "lens_geometry": "disc \u2229 ring interior with the ring centre read per frame from the cell trace (twins ring_cx, law render.ring_cx incl. drift; else registered)"
+   },
+   "result": "pass",
+   "label": "measured"
+  },
+  {
+   "id": "B3-ring",
+   "scion": "S273/B45",
+   "claim": "ring interior (outside the disc) holds line only: at most 12 percent darker than 128 and no mid-grey block larger than 6x6, in every wide frame",
+   "evidence": {
+    "frames_tested": 1462,
+    "n_fail": 0,
+    "failing_frames": [],
+    "worst_dark_fraction": 0.055150674568150294,
+    "not_tested": "cell knock close station (film frames 94-133): the ring is off screen there"
+   },
+   "result": "pass",
+   "label": "measured"
+  },
+  {
+   "id": "DISC-rim",
+   "scion": "S273/B114",
+   "claim": "disc invariance, every wide frame: on the left arc (160-200 deg) the band just inside the rim is black and the band just outside is paper (within 16)",
+   "evidence": {
+    "frames_ok": 1424,
+    "frames_not_ok": 38,
+    "first_not_ok": [
+     624,
+     625,
+     626,
+     627,
+     628,
+     629,
+     630,
+     631,
+     632,
+     633,
+     634,
+     635
+    ],
+    "note": "frames not ok are frames where a figure stands across that arc (cell call: the women enter over the left rim); the arc itself is not altered by any renderer"
+   },
+   "result": "pass with exceptions listed",
+   "label": "measured"
+  },
+  {
+   "id": "B5",
+   "scion": "S273",
+   "claim": "final hold beside the card: fitted circles within 8 px of ref/geometry.json, paper and black within 12 of plate samples, lens is paper, disc mask IoU > 0.995 first frame vs final hold",
+   "evidence": {
+    "disc_fit": [
+     407.54945017386564,
+     404.1395940147382,
+     228.3918661507521
+    ],
+    "disc_geometry": [
+     407.6,
+     404.1,
+     228.9
+    ],
+    "ring_fit": [
+     621.3534820789433,
+     397.07819170565915,
+     216.65805902861456
+    ],
+    "ring_geometry": [
+     621.3,
+     397.1,
+     216.7
+    ],
+    "paper_sample": [
+     249.0,
+     241.0,
+     230.0
+    ],
+    "black_sample": [
+     26.0,
+     26.0,
+     23.0
+    ],
+    "lens_sample": [
+     249.0,
+     241.0,
+     230.0
+    ],
+    "disc_mask_iou_first_vs_final_on_the_disc_outside_the_ring": 0.9999287299680303,
+    "first_frame_disc_vs_geometry_iou": 0.9984467056203773,
+    "note": "the final hold has the lens held out of the disc, so the IoU is taken on the part of the disc outside the ring (the crescent); the first frame against the geometric disc is given as well"
+   },
+   "result": "pass",
+   "label": "measured"
+  },
+  {
+   "id": "B5-card",
+   "scion": "S198",
+   "claim": "registration against the plate crop itself (not against geometry.json): dark/light transitions along card row 148, plate vs final hold",
+   "evidence": {
+    "plate_row148_transitions_in_stage_px": [
+     179.7,
+     445.1,
+     614.1,
+     619.4,
+     836.6,
+     839.3
+    ],
+    "film_final_hold_transitions_px": [
+     179,
+     407,
+     633,
+     637,
+     837,
+     840
+    ],
+    "finding": "outer edges of disc and ring agree within a few px; the lens on the plate is narrower than the geometric overlap of the two fitted circles (its left edge lies about 30 px further right and the kept disc edge about 15 px further left at stage scale). ref/geometry.json is the frozen bar and the film follows it; the difference is in the frozen geometry, not introduced by the cut."
+   },
+   "result": "recorded (discrepancy with the plate inside the lens)",
+   "label": "measured"
+  },
+  {
+   "id": "B2",
+   "scion": "S091/S054",
+   "claim": "the push goes two ways from one frame: first frames of run A (film frame 288) and run B (456) differ by mean abs < 2.0 after decoding and 0 before encoding; pose lists identical; overlap luminance end of A < 45, end of B > 230; joined by a hard cut",
+   "evidence": {
+    "decoded_mean_abs_diff": 0.04282913773148148,
+    "decoded_max_abs_diff": 54,
+    "pre_encode_max_abs_diff": 0,
+    "boy_pose_op_contact_ring_lists_identical_168_frames": true,
+    "man_pose_lists_identical_in_A_and_B": true,
+    "overlap_mean_luminance_end_A_frame_455": 25.997549842250116,
+    "overlap_mean_luminance_end_B_frame_623": 241.88907162515943,
+    "mean_abs_diff_across_the_cut_455_456": 5.475330222800926,
+    "both_branches_kept_in_the_cut": "run A film frames 288-455, run B 456-623; film_trace.json push.frames keeps both histories (r1 re-staging; the cell twins fork.json keeps the first staging)",
+    "boy_px_inside_ring_or_disc_max_any_frame": 0
+   },
+   "result": "pass",
+   "label": "measured"
+  },
+  {
+   "id": "B1-type",
+   "scion": "S273",
+   "claim": "no type before the end card",
+   "evidence": {
+    "measure": "per frame, the smaller of two fractions: header type pixels that are dark, and wordmark/sentence type pixels (x > 330) that are dark; type on screen makes both near 1, a body or the close-station disc covers at most one",
+    "max_fraction_of_the_card_type_pixels_that_are_dark_in_any_frame_before_the_last_2_s_of_the_coda": 0.0,
+    "frame_of_max": 0,
+    "same_fraction_last_48_frames_of_coda": 0.0,
+    "same_fraction_end_card_min": 0.7997333407402039,
+    "structural": "build/film.py applies the type matte only to the end card (frames END0 to NF-1, see film_trace.json frame_map); no cell renderer draws text, arrows or labels (their critics report none)"
+   },
+   "result": "pass",
+   "label": "measured (type pixels) + structurally verified (no text drawn by any renderer)"
+  },
+  {
+   "id": "A2",
+   "scion": "S273",
+   "claim": "every transition is a hard cut: no run of three or more frames is a linear blend of its neighbours",
+   "evidence": {
+    "frames_that_fit_a_blend_of_neighbours": [],
+    "runs_of_three": [],
+    "declared_cuts_mean_abs_luma_step_on_120px_thumbs": {
+     "288": 0.017083333805203438,
+     "456": 5.410416603088379,
+     "624": 9.376388549804688,
+     "960": 4.315625190734863,
+     "1198": 0.7830555438995361,
+     "1366": 23.089374542236328
+    },
+    "note": "single frames that fit a blend are stepped animation frames between two close poses, not dissolves; film.py computes no blend frame"
+   },
+   "result": "pass",
+   "label": "measured"
+  },
+  {
+   "id": "A1",
+   "scion": "S273",
+   "claim": "the lens is silent: mix RMS falls by at least 12 dB in the 12 frames after the lens opens and during each body transit, against the half second before",
+   "evidence": [
+    {
+     "window": "lens opens (push run B)",
+     "film_frames": [
+      472,
+      484
+     ],
+     "rms_db_inside": -140.0,
+     "rms_db_half_second_before": -41.43751694953316,
+     "drop_db": 98.56248305046684
+    },
+    {
+     "window": "light woman in the lens (call)",
+     "film_frames": [
+      708,
+      780
+     ],
+     "rms_db_inside": -140.0,
+     "rms_db_half_second_before": -22.792611409585135,
+     "drop_db": 117.20738859041487,
+     "r1": "the mix is gated to silence while a body is in the lens (film_trace.json lens_silence_gates_film_frames); the whistle is cut off as she goes in"
+    },
+    {
+     "window": "diver in the lens (law)",
+     "film_frames": [
+      996,
+      1012
+     ],
+     "rms_db_inside": -140.0,
+     "rms_db_half_second_before": -43.564755459609856,
+     "drop_db": 96.43524454039014
+    },
+    {
+     "window": "diver in the lens (law)",
+     "film_frames": [
+      1142,
+      1158
+     ],
+     "rms_db_inside": -140.0,
+     "rms_db_half_second_before": -43.68909196392263,
+     "drop_db": 96.31090803607736
+    }
+   ],
+   "result": "pass",
+   "label": "measured (levels of the decoded AAC track; not listened to)"
+  },
+  {
+   "id": "A3",
+   "scion": "B2",
+   "claim": "the acting reads small at 240 px: the stopped fist, the woman who stops, the child who looks back",
+   "evidence": {
+    "strips": [
+     "frames-check/strip_fist.jpg",
+     "frames-check/strip_woman_stop.jpg",
+     "frames-check/strip_child_look.jpg"
+    ],
+    "judgement": "see assembly.md; judged from the strips by the editor, who knows the film (not blind)"
+   },
+   "result": "see judgement",
+   "label": "perceptually judged (from frames, by the editor)"
+  },
+  {
+   "id": "A4",
+   "scion": "S274",
+   "claim": "the four cells are four operations with different state types",
+   "evidence": {
+    "state_types": {
+     "knock": "collision records (boundary atlas) + mechanic contract calls",
+     "twins": "twin pair and branch record (snapshot, sections A/B, actions; fork.json)",
+     "call": "agent charts, typed inputs, practice with consents (events, ticks)",
+     "law": "force law per region + option space"
+    },
+    "top_level_keys": {
+     "knock": [
+      "atlas",
+      "cell",
+      "contract_calls",
+      "control_run",
+      "disc_mask_sha256_final",
+      "disc_mask_sha256_initial",
+      "enter_call",
+      "exposure_sheet",
+      "moves_rejected",
+      "rig",
+      "sound",
+      "stage",
+      "state_type",
+      "world_hash_final",
+      "world_hash_initial",
+      "world_version"
+     ],
+     "twins": [
+      "actions",
+      "body_length_px",
+      "cell",
+      "first_overlap_frame",
+      "fps",
+      "frames",
+      "geometry",
+      "sections",
+      "silence",
+      "size",
+      "snapshot",
+      "sound_bed",
+      "sound_events",
+      "timebase"
+     ],
+     "call": [
+      "cell",
+      "charts",
+      "events",
+      "inputs",
+      "interpreters",
+      "number_input",
+      "practice",
+      "profile",
+      "ticks",
+      "ticks_total",
+      "time_base",
+      "word"
+     ],
+     "law": [
+      "branches",
+      "car_launch",
+      "cell",
+      "fps",
+      "frames",
+      "launch",
+      "laws",
+      "n_frames",
+      "rule_changes",
+      "scene_graph",
+      "state_type"
+     ]
+    }
+   },
+   "result": "pass",
+   "label": "structurally verified"
+  },
+  {
+   "id": "B29",
+   "scion": "B29 GrabCut",
+   "claim": "audit of every cell matte: components, detached debris, alpha softness",
+   "evidence": {
+    "file": "matte_audit.json",
+    "summary": {
+     "cells/knock/layers": {
+      "layers": 10,
+      "with_more_than_one_component": 0,
+      "debris_px_max": 0,
+      "debris_px_mean": 0.0,
+      "pale_edge_fraction_mean (shows as halo on black)": 0.0,
+      "dark_edge_fraction_mean (shows as fringe on paper)": 0.0,
+      "soft_alpha_fraction_mean": 0.09193641511060609,
+      "worst_debris": "cells/knock/layers/fore_fist.png"
+     },
+     "cells/twins/layers/boy": {
+      "layers": 53,
+      "with_more_than_one_component": 0,
+      "debris_px_max": 0,
+      "debris_px_mean": 0.0,
+      "pale_edge_fraction_mean (shows as halo on black)": 0.010383423407249206,
+      "dark_edge_fraction_mean (shows as fringe on paper)": 0.14386268002711922,
+      "soft_alpha_fraction_mean": 0.08181298699133543,
+      "worst_debris": "cells/twins/layers/boy/b0141.png"
+     },
+     "cells/twins/layers/man": {
+      "layers": 1,
+      "with_more_than_one_component": 0,
+      "debris_px_max": 0,
+      "debris_px_mean": 0.0,
+      "pale_edge_fraction_mean (shows as halo on black)": 0.0,
+      "dark_edge_fraction_mean (shows as fringe on paper)": 0.0,
+      "soft_alpha_fraction_mean": 0.0759152273700501,
+      "worst_debris": "cells/twins/layers/man/man_held.png"
+     },
+     "cells/call/layers/child": {
+      "layers": 154,
+      "with_more_than_one_component": 21,
+      "debris_px_max": 9016,
+      "debris_px_mean": 272.2792207792208,
+      "pale_edge_fraction_mean (shows as halo on black)": 0.05147019449513973,
+      "dark_edge_fraction_mean (shows as fringe on paper)": 0.01776860319812313,
+      "soft_alpha_fraction_mean": 0.03872887630740933,
+      "worst_debris": "cells/call/layers/child/c0035.png"
+     },
+     "cells/call/layers/dark": {
+      "layers": 75,
+      "with_more_than_one_component": 0,
+      "debris_px_max": 0,
+      "debris_px_mean": 0.0,
+      "pale_edge_fraction_mean (shows as halo on black)": 0.0,
+      "dark_edge_fraction_mean (shows as fringe on paper)": 0.02101511698990937,
+      "soft_alpha_fraction_mean": 0.11699134339954,
+      "worst_debris": "cells/call/layers/dark/d0096.png"
+     },
+     "cells/call/layers/light": {
+      "layers": 75,
+      "with_more_than_one_component": 2,
+      "debris_px_max": 231,
+      "debris_px_mean": 6.0,
+      "pale_edge_fraction_mean (shows as halo on black)": 0.0,
+      "dark_edge_fraction_mean (shows as fringe on paper)": 0.008718866619350263,
+      "soft_alpha_fraction_mean": 0.09537896716269482,
+      "worst_debris": "cells/call/layers/light/l0120.png"
+     },
+     "cells/law/layers/boy": {
+      "layers": 15,
+      "with_more_than_one_component": 0,
+      "debris_px_max": 0,
+      "debris_px_mean": 0.0,
+      "pale_edge_fraction_mean (shows as halo on black)": 0.015945798122044816,
+      "dark_edge_fraction_mean (shows as fringe on paper)": 0.1213374705129704,
+      "soft_alpha_fraction_mean": 0.08224804497415186,
+      "worst_debris": "cells/law/layers/boy/b0165.png"
+     },
+     "cells/law/layers/car": {
+      "layers": 1,
+      "with_more_than_one_component": 0,
+      "debris_px_max": 0,
+      "debris_px_mean": 0.0,
+      "pale_edge_fraction_mean (shows as halo on black)": 0.0,
+      "dark_edge_fraction_mean (shows as fringe on paper)": 0.0,
+      "soft_alpha_fraction_mean": 0.0,
+      "worst_debris": "cells/law/layers/car/car.png"
+     },
+     "cells/law/layers/diver": {
+      "layers": 47,
+      "with_more_than_one_component": 0,
+      "debris_px_max": 0,
+      "debris_px_mean": 0.0,
+      "pale_edge_fraction_mean (shows as halo on black)": 0.7297060809260386,
+      "dark_edge_fraction_mean (shows as fringe on paper)": 0.0006836686071805922,
+      "soft_alpha_fraction_mean": 0.0,
+      "worst_debris": "cells/law/layers/diver/d0312.png"
+     }
+    },
+    "method_per_cell": {
+     "knock": "Bolas 29 GrabCut run for real; Bolas 30 SAM 2 not installed and not used; Bolas 31 alpha matting is a 3x3 Gaussian feather of the binary matte, not a learned or closed-form matting",
+     "twins": "cv2.grabCut with hand-set seeds (see the cell ledger derivation)",
+     "call": "cv2.grabCut seeded by thresholds, hand-placed head ellipses and hand-placed figure rectangles (keyframed, interpolated). No SAM model is installed; none was used.",
+     "law": "cv2.grabCut with hand-set seeds (see the cell ledger derivation)"
+    }
+   },
+   "result": "audited; debris and edge figures recorded, nothing re-cut by the editor",
+   "label": "measured"
+  },
+  {
+   "id": "B31",
+   "scion": "B31 Alpha Matting",
+   "claim": "edge check of the cut-outs against paper and black: share of edge-band pixels that are near-white (halo on the black disc) or near-black (fringe on paper)",
+   "evidence": {
+    "file": "matte_audit.json",
+    "not_done": "no matting solver (closed-form / KNN / trimap refinement) was run by any cell or by the editor; mattes are GrabCut masks with edge softening only"
+   },
+   "result": "edge check run; alpha matting proper NOT run",
+   "label": "measured"
+  },
+  {
+   "id": "B30",
+   "scion": "B30 SAM 2",
+   "claim": "SAM 2 is not installed and was not used",
+   "evidence": {
+    "import_sam2": false,
+    "error": "ModuleNotFoundError(\"No module named 'sam2'\")",
+    "used_instead": "cv2.grabCut with hand-placed seeds and polygon corrections"
+   },
+   "result": "not enacted (declared)",
+   "label": "measured"
+  },
+  {
+   "id": "B54/S183",
+   "scion": "B54 Provenance Graph, S183 Derivation Ledger",
+   "claim": "every figure and every foraged sound traces to an archive shot with page URL and source times; every other element to a generator in this folder",
+   "evidence": {
+    "file": "ledger.json",
+    "archive_shots": 6,
+    "foraged_elements": 7,
+    "handmade_elements": 5,
+    "elements_without_source_node": [],
+    "source_id_found_in_cell_ledgers": {
+     "9199c819": [
+      "knock",
+      "twins",
+      "call"
+     ],
+     "46874a7c": [
+      "knock",
+      "twins",
+      "law"
+     ],
+     "cd47717f": [
+      "call"
+     ],
+     "03ee79a6": [
+      "call"
+     ],
+     "a11ba534": [
+      "call"
+     ],
+     "55c605ed": [
+      "law"
+     ]
+    },
+    "local_files_exist": true,
+    "limit": "the element table in build/proofs.py is written by the editor from the cell ledgers; per-film rights status is not established: only a corpus-level statement by the archive is in the cache"
+   },
+   "result": "pass",
+   "label": "structurally verified"
+  },
+  {
+   "id": "B4/B6",
+   "scion": "S273",
+   "claim": "each cell has trace.json and proof.json produced by code kept in its folder; frames driven by the trace; what was not run is written down",
+   "evidence": {
+    "knock": {
+     "trace.json": true,
+     "proof.json": true,
+     "build_scripts": [
+      "01_cut.py",
+      "02_film.py",
+      "03_proof.py",
+      "world.py"
+     ],
+     "proof_entries": 24,
+     "mentions_fail_or_not_done": true
+    },
+    "twins": {
+     "trace.json": true,
+     "proof.json": true,
+     "build_scripts": [
+      "01_matte_boy.py",
+      "02_matte_man.py",
+      "03_render.py",
+      "04_judge.py",
+      "05_fork_history.py",
+      "06_tests.py"
+     ],
+     "proof_entries": 0,
+     "mentions_fail_or_not_done": true
+    },
+    "call": {
+     "trace.json": true,
+     "proof.json": true,
+     "build_scripts": [
+      "01_matte.py",
+      "02_runtime.py",
+      "03_render.py",
+      "04_tests.py"
+     ],
+     "proof_entries": 0,
+     "mentions_fail_or_not_done": false
+    },
+    "law": {
+     "trace.json": true,
+     "proof.json": true,
+     "build_scripts": [
+      "01_matte_diver.py",
+      "01b_matte_car_boy.py",
+      "02_prior.py",
+      "03_sweep.py",
+      "04_render.py",
+      "05_tests.py",
+      "sim.py"
+     ],
+     "proof_entries": 21,
+     "mentions_fail_or_not_done": true
+    },
+    "distinct_pose_runs (from the cell reports and ledgers)": {
+     "knock": "89 distinct poses, longest run of consecutive distinct poses 25 (hinged joints)",
+     "twins": "r1 push: 20 distinct boy mattes on screen, longest run of consecutive distinct poses 40 (film_trace.json push); cell twins itself: 53 mattes, 49 distinct",
+     "call": "child: frame-by-frame source mattes with a contact constraint; women: walk cycles",
+     "law": "46 frame-by-frame diver mattes, 39 distinct drawn"
+    },
+    "film_frames_from_cell_pre_encode_frames": {
+     "call": 1.3745511429398147,
+     "law": 1.3832038483796296
+    },
+    "limit": "the editor did not re-run the cells' build scripts; it read their outputs and compared their pre-encode frames with their scene.mp4 (mean abs difference per sampled frame, above)"
+   },
+   "result": "pass",
+   "label": "structurally verified"
+  },
+  {
+   "id": "S215",
+   "scion": "S215 Chain of Reference",
+   "claim": "each final frame range leads back to a trace and the code that rendered it",
+   "evidence": {
+    "chain": [
+     {
+      "film_frames": [
+       0,
+       288
+      ],
+      "timecode": [
+       "0:00.00",
+       "0:12.00"
+      ],
+      "segment": "knock",
+      "picture_from": "build/film.py: stage() + puppet: lead-in poses from cells/knock/trace.json exposure_sheet 8-32, contact pose from World.knock() at 118 deg, recoil poses by ik; branch B choreography (three sets of three raps at one point, listening holds, no flat hand)",
+      "trace": "cells/knock/trace.json exposure_sheet (poses) + film_trace.json segments[knock].man_poses (recoil poses added)",
+      "trace_sha256": "96cd038d605373258657d95805f4c9c8a13dea520db7a0d2bd7ede21485c55c2",
+      "local_frame": "exposure = film_frame // 2",
+      "man": "film_trace.json man_poses (144 exposures) -> World.move()/knock() in cells/knock/build/world.py"
+     },
+     {
+      "film_frames": [
+       288,
+       624
+      ],
+      "timecode": [
+       "0:12.00",
+       "0:26.00"
+      ],
+      "segment": "twins",
+      "picture_from": "build/push.py simulation (film_trace.json push.frames) + boy mattes cells/twins/layers/boy + stage(); puppet composited",
+      "trace": "film_trace.json push.frames (build/push.py); mattes from cells/twins/layers/boy",
+      "trace_sha256": "4419adb3c554aa1ca4f43f01d9e1a45a3db2c4ec24ae8e69ae145bfcab83af22",
+      "local_frame": "film_frame - 288",
+      "man": "film_trace.json man_poses (168 exposures) -> World.move()/knock() in cells/knock/build/world.py"
+     },
+     {
+      "film_frames": [
+       624,
+       960
+      ],
+      "timecode": [
+       "0:26.00",
+       "0:40.00"
+      ],
+      "segment": "call",
+      "picture_from": "sources/call/frames-render/f%04d.png (branch re-run of the runtime: the dark woman follows to the edge), written by cells/call/build/03_render.py from cells/call/trace.json; puppet composited",
+      "trace": "cells/call/trace.json",
+      "trace_sha256": "b3ef6f1a690eaf16d4ba5a9aab4de23ed5fb4860bb4e1b673d209ba715201069",
+      "local_frame": "film_frame - 624",
+      "man": "film_trace.json man_poses (168 exposures) -> World.move()/knock() in cells/knock/build/world.py"
+     },
+     {
+      "film_frames": [
+       960,
+       1198
+      ],
+      "timecode": [
+       "0:40.00",
+       "0:49.92"
+      ],
+      "segment": "law",
+      "picture_from": "sources/law/frames-render/f%04d.png (branch re-render with the ring mark), cell frames 0-237 only, written by cells/law/build/04_render.py; puppet composited",
+      "trace": "cells/law/trace.json",
+      "trace_sha256": "f7e553a1e3fc0980ab982043dcd59f209773bfa10807d49c490274f6ef452117",
+      "local_frame": "film_frame - 960",
+      "man": "film_trace.json man_poses (119 exposures) -> World.move()/knock() in cells/knock/build/world.py"
+     },
+     {
+      "film_frames": [
+       1198,
+       1366
+      ],
+      "timecode": [
+       "0:49.92",
+       "0:56.92"
+      ],
+      "segment": "coda",
+      "picture_from": "build/film.py stage() registered + puppet from World.knock()/World.move()",
+      "trace": "film_trace.json (segments[coda].man_poses, man.knock_call)",
+      "trace_sha256": "4419adb3c554aa1ca4f43f01d9e1a45a3db2c4ec24ae8e69ae145bfcab83af22",
+      "man": "film_trace.json man_poses (84 exposures) -> World.move()/knock() in cells/knock/build/world.py"
+     },
+     {
+      "film_frames": [
+       1366,
+       1462
+      ],
+      "timecode": [
+       "0:56.92",
+       "1:00.92"
+      ],
+      "segment": "endcard",
+      "picture_from": "build/film.py stage() registered + type taken from the plate crop ref/card.png (FORAGED from the project plate V057, not handmade): its darkness, Lanczos-enlarged, is the matte",
+      "trace": "film_trace.json (segments[endcard].man_poses, man.knock_call)",
+      "trace_sha256": "4419adb3c554aa1ca4f43f01d9e1a45a3db2c4ec24ae8e69ae145bfcab83af22",
+      "man": "absent"
+     }
+    ],
+    "pre_encode_sha256_of_all_frames": "4983f164e2cb453ae40b6c78e4b82145514c06417bd224293e6379d70f9e847a"
+   },
+   "result": "pass",
+   "label": "structurally verified"
+  },
+  {
+   "id": "S198",
+   "scion": "S198 Discriminating Experiment Engine",
+   "claim": "a reader given only frames 0-1391 (last six seconds removed) answers the reader questions; answers compared with the intended reading",
+   "evidence": {
+    "reader": "a script in build/proofs.py working on 120x120 grey thumbnails of the decoded frames; it reads no trace, plan or geometry",
+    "answers": {
+     "Q2 one action twice": {
+      "first_time_starts_frame": 70,
+      "second_time_starts_frame": 132,
+      "same_for_frames": 58,
+      "ends_compared_at": [
+       131,
+       193
+      ],
+      "end_difference_region_centroid_px": [
+       257.1087420042644,
+       655.1471215351812
+      ],
+      "end_difference_px_at_120": 469,
+      "mean_luma_in_that_region_first_end": 207.8677978515625,
+      "mean_luma_in_that_region_second_end": 93.42857360839844
+     },
+     "Q3 a part nothing occupies": {
+      "exists": false,
+      "area_px_at_full_size": 0,
+      "centroid_px": null,
+      "frames_looked_at": [
+       290,
+       1392
+      ],
+      "darkest_value_ever_seen_there": null,
+      "what happens to things that go into it": "not answered by this reader (it does not track bodies)"
+     },
+     "Q4 left vs right": {
+      "mean_mid_grey_px_per_frame_inside_the_black_left_part": 50.24368686868687,
+      "mean_mid_grey_px_per_frame_in_the_outlined_right_part": 7.957070707070707,
+      "reading": "grey photographic area appears inside the black shape; on the outlined side only thin dark line appears (counted as mid-grey blocks of at least 16x16 px at full size)"
+     },
+     "Q1 the large man": {
+      "how_the_figure_is_found": "the grey shape joined to the left or lower-left frame edge; its moving part is what is not there in 70 percent of frames",
+      "figure_px_deep_inside_the_black_shape_max_over_frames": 128,
+      "frames_left_out_because_the_view_is_closer": 700,
+      "times_its_moving_part_comes_to_the_black_edge (within 20 px)": 12,
+      "frames_at_the_edge": 200,
+      "first_frames_of_those_times": [
+       70,
+       76,
+       82,
+       132,
+       138,
+       144,
+       200,
+       208,
+       216,
+       1260,
+       1266,
+       1272
+      ],
+      "reading": "unclear"
+     },
+     "Q5 who declines": "not answerable by this reader",
+     "Q6 something falls twice": "not answerable by this reader",
+     "Q7 one sentence": "not answerable by this reader"
+    },
+    "compared_with_intended_reading": {
+     "one action twice with two results": true,
+     "someone is refused (reaches the edge, never inside)": false,
+     "a place that nothing occupies": false,
+     "photograph on the black side, outline on the other": true,
+     "who declines; the two falls; the sentence": "unknown (not read by the script)"
+    },
+    "hypotheses": "H1 the film shows the same action from the same frame with two different ends; H0 it does not (no exact return of a frame followed by the same motion). The test could have failed: no return, or equal ends.",
+    "limit": "this is a measuring reader, not a person or a model reading pictures: it can find a returning frame, an untouched region and a figure kept out, but not what anyone wants or declines. A blind human or model reader was NOT run in this step; questions 5-7 and the perceptual half of B1 are left to the review stage.",
+    "r0_independent_readers": {
+     "what": "two blind readers were run on checkpoint r0 by the review stage (frames and level measurements only; nothing played in real time)",
+     "result": "both read the man as refused, the empty overlap, photograph vs outline, the child who stays; both read the push as the ring sliding and carrying a figure, not as a person pushing, and did not see the woman stop",
+     "consequence": "r1 re-staged the push and the knock; r1 readers read the push but read the knock as an open hand held out, asking. Branch B re-stages the knock, the stop and the ring turn; no blind reader has been run on branch B (unknown)"
+    },
+    "r1_caveat": "in r1 the frame returns at film frame 456 after 168 frames; the script reader may lock onto another returning frame; its answer is recorded as found"
+   },
+   "result": "partly answered: 2 of 4 measurable items agree with the intended reading; 3 questions unknown",
+   "label": "measured (script reader); perceptual reading unknown"
+  },
+  {
+   "id": "B1",
+   "scion": "S198/S273",
+   "claim": "the sentence is enacted, not captioned",
+   "evidence": {
+    "no_type": "see B1-type",
+    "blind_reader": "see S198: script reader only"
+   },
+   "result": "type half: pass; blind-reader half: unknown until an independent reader is run",
+   "label": "measured + unknown"
+  },
+  {
+   "id": "S274",
+   "scion": "S274 Swarm System Instruction Foundry",
+   "claim": "the instruction given to each cell and what it returned are recorded",
+   "evidence": {
+    "knock": {
+     "instruction": {
+      "source": "plan.json cells[knock] (task, scions, proof) plus the rules for everyone",
+      "sha256_of_instruction_json": "18355c0117fc581089920e0d0129f0053a89ca9e236647a2f7e4de79c22b4895",
+      "scions": [
+       "B2",
+       "S237",
+       "S224"
+      ],
+      "time": [
+       0,
+       12
+      ]
+     },
+     "returned": {
+      "clip.mp4": "4e8406c40311ef30920a121dfb375d1b5cf71c894415f0a30ad4552abd5321d9",
+      "ledger.json": "222167fd30ce5b9201a8ceda014493fea297d02adb20a9493b1c82577ea3528b",
+      "notes.md": "a5bb48e8a0a518b460a5556698fea9ce3d3c7393b63fe1875ba5023d38ae2ddd",
+      "probe_sheet.jpg": "d21780c924926c72323506fa935d43e873918f1d336d91b879367c6cc1182d0a",
+      "proof.json": "0ef8e5e369c146700ed1859d823c85ea57e68ca3799dad7a3b39b27811db8a26",
+      "proof.md": "8cf559637d5576cdad244a14a324d3d5cd1fe38df41396299c679e542649c1e2",
+      "scene.mp4": "4e8406c40311ef30920a121dfb375d1b5cf71c894415f0a30ad4552abd5321d9",
+      "sheet.jpg": "9152c57682d50cf51bb2e3c5299f76c7803df1457bb429b07debe7e42008ea79",
+      "silhouette_strip.jpg": "774d4bcec7607191914e9a0c502ae4a14efc0ac2f0f01ce333b190a8c8fc4e3a",
+      "test_run.txt": "d4a9797d540a03ffa4bc2fcf948490ccc5a54888cb5a8cf8b2d330a8eb812df6",
+      "trace.json": "96cd038d605373258657d95805f4c9c8a13dea520db7a0d2bd7ede21485c55c2"
+     },
+     "verdict_received": "critic: pass, with weaknesses (slab-like fist in knock 1; bed pulses every 0.69 s; soft close station)"
+    },
+    "twins": {
+     "instruction": {
+      "source": "plan.json cells[twins] (task, scions, proof) plus the rules for everyone",
+      "sha256_of_instruction_json": "c512c58b29c271844fa4021ff1e34ddf43097f547c15e7996d41fe251c01d806",
+      "scions": [
+       "B45",
+       "B114",
+       "S054",
+       "S091"
+      ],
+      "time": [
+       12,
+       26
+      ]
+     },
+     "returned": {
+      "clip.mp4": "27c0debc40163a9964adca89c083dfeec0ead7abb0aa8a22f7e497cf7ebc7ebc",
+      "fork.json": "be8b7e3473d5d93c084a2b06fc267d92f195247e26f5f35f1a5760c04cf57bb5",
+      "judge_output.json": "abc98286ebba8ba4414896e25e6f74d10248dc4db9c752c7c29a7443649515b1",
+      "ledger.json": "a4de88db5981d1be3637813b424f625277dcca5682fc187c9bd4d155dedf8d9f",
+      "notes.md": "d57f8208a5db747a90457df4c2c515f475592a69f3374c1c47cbed7eddb65b7b",
+      "proof.json": "7b41bcde03e365e00ab26251698c2f3dda04454c827c47dad501abce947e7a6f",
+      "proof.md": "2e4b3d221a1925eade8b95d1b0ff9552e7d6bf8aaff425bd4ce17a527d8e5e08",
+      "scene.mp4": "27c0debc40163a9964adca89c083dfeec0ead7abb0aa8a22f7e497cf7ebc7ebc",
+      "sheet.jpg": "51b46940fd72c52e0b527fa161fb11b7e73e71bb922b20050880fd1c29ad1631",
+      "trace.json": "6f25507f91940a61fa6a78286baf16169565638a79a3f2c0cc737c87be108807",
+      "twin_pair.json": "29c44d37d249b316769cf375f87313229123aaa6ef35266be763b25ea1fbcbff"
+     },
+     "verdict_received": "critic: pass, with weaknesses (empty last hold of run B; small rough contour; stand-in man still) - r1: the film does not use the cell frames; the push is re-staged by build/push.py from the cell mattes after the film review of r0 (boy held out of the disc, as the cell maker proposed in amendments.md)"
+    },
+    "call": {
+     "instruction": {
+      "source": "plan.json cells[call] (task, scions, proof) plus the rules for everyone",
+      "sha256_of_instruction_json": "1e600af6663683181b4fb7c86839c9117fb3990833ed6e7e96754be24de19b4e",
+      "scions": [
+       "B48",
+       "B25",
+       "S153",
+       "S097"
+      ],
+      "time": [
+       26,
+       40
+      ]
+     },
+     "returned": {
+      "clip-r0.mp4": "b2549298d5c387a69edb0f4c766427e5fdca0d8332dbc9507cc4031bc1968f24",
+      "clip.mp4": "eb7d33104ad6c9c959efa5600a3c81f67c19bba6a9207a333d3c942e2256487c",
+      "ledger.json": "779cca9e29bcfccf1b3e7ce0ae7becc9281f0e69d96575b9b262d7843fff89ff",
+      "notes.md": "d2207fa63e01c47bef2d17697176a0c9e8f2b80c5f7148a506409d1002011066",
+      "otherwise-profile2.mp4": "d63f4a0efcb25db721f30841740e548706ab773165810b03ae0e5a1c5fa9a6c3",
+      "proof.json": "b0032039aed238bbcbc44e1d9c0ec074d39c5695766f5dcdd51a8f04c22d39b0",
+      "proof.md": "7176da2a8a348f380a0be899ae576311e84f369627f45c348a24d3acd72292b1",
+      "render_log.json": "dd1d403bb7b831f8b004dfb24127d253432bd4722d35902071e875957e00f9dc",
+      "render_log_profile2.json": "9a1c5b602f81f2450256996f8266d6457c945f3cbf34b6f3fa09f5386246f084",
+      "scene.mp4": "eb7d33104ad6c9c959efa5600a3c81f67c19bba6a9207a333d3c942e2256487c",
+      "sheet.jpg": "eed2cf2c43a34f7b45906c1fbf30bac453003b2d00425f699ec6f46fea15133e",
+      "sound_events.json": "bd74bd66d9c65a75007cc331d4ac232a9a35529f218493eda502623bb09643fa",
+      "sound_events_profile2.json": "89a400241d8ef3362794d9fe39a7f964f89d87fa932389dff2b07d2c41e75909",
+      "trace.json": "b3ef6f1a690eaf16d4ba5a9aab4de23ed5fb4860bb4e1b673d209ba715201069",
+      "trace_alt.json": "5cdcf2d38a9a6c16714b9867a504a827acfb6a3ca79e55842412260ccef0a505",
+      "trace_profile2.json": "51859216bd946861b07a01814dabe181a629e641fb26150dfabe227b07430d34"
+     },
+     "verdict_received": "critic of r0: FAIL (child matte collapse, door scraps, tiny women, held knocker, wording). Repair r1 delivered and used here; no critic verdict on r1 was given to the editor"
+    },
+    "law": {
+     "instruction": {
+      "source": "plan.json cells[law] (task, scions, proof) plus the rules for everyone",
+      "sha256_of_instruction_json": "c5b29e7c72d3e84b5335f563ee9e7b57cf4468830becd9df06b97c7bac7a2d0a",
+      "scions": [
+       "B5",
+       "S084",
+       "S239",
+       "S217"
+      ],
+      "time": [
+       40,
+       54
+      ]
+     },
+     "returned": {
+      "clip.mp4": "60ac8070eb4204b9f03398076214afb1429f88e1add40684b80da54ade75f5a5",
+      "discovery.json": "8219737bb49bd398e9fb12024314acba8f486d51745ab101fec3573c53c91b38",
+      "ledger.json": "cca8b5ceff592758a8545f1b3b2c49dc8876d48651d380161e621f3fa1f5cce8",
+      "notes.md": "c0b467be6c5cb4c13f2410c9fa84724e0836ba8c9b3f525d5596851d790e434b",
+      "prior_option_space.json": "e0ecbf10f2920413a1bbdd5d0f8902822e5f78d4925a7aa2239aafb709d28b1b",
+      "proof.json": "d212b328a0ed81e6abedd55af7fa01dd9edc36f2c2c2edf4dfa0181b052faaaa",
+      "proof.md": "8aedfdc79ec4b4018cba6907f497a09bde05e881f407b229ceaba8367ca8bbaa",
+      "scene.mp4": "60ac8070eb4204b9f03398076214afb1429f88e1add40684b80da54ade75f5a5",
+      "sheet.jpg": "0cd43160e09b25753d9b41ac946e51d7ea13f3bdfb0d1887ffca0d3821f72ada",
+      "sweep_log.json": "b82a6f4d44f438165820e2c5ae6ecc0bb3fe9e74d3dcc6428c8d91bda00fd6c4",
+      "trace.json": "f7e553a1e3fc0980ab982043dcd59f209773bfa10807d49c490274f6ef452117"
+     },
+     "verdict_received": "critic: pass, no failures listed"
+    }
+   },
+   "result": "recorded; the editor wrote no new system instructions and ran no cell agents (the foundry's authoring and test loop was not enacted here)",
+   "label": "structurally verified"
+  },
+  {
+   "id": "B45",
+   "scion": "B45 Occlusion Compositing",
+   "claim": "film-wide layer order: the man is the front layer on the paper field and never overlaps disc, ring interior or lens; lens holdout asserted on the decoded file (B3-lens)",
+   "evidence": {
+    "man_matte_px_inside_disc_max": 0,
+    "px_under_the_man_that_were_not_paper": {
+     "call": 0,
+     "law": 0
+    },
+    "note": "branch B: the car is not in the film; contact shadows are not used (the card has none)"
+   },
+   "result": "pass",
+   "label": "measured"
+  },
+  {
+   "id": "B2-Reiniger",
+   "scion": "B2 Reiniger",
+   "claim": "the knock (re-rendered wide with recoil) and the coda use the cell knock puppet: joints closed, every pose committed through the collider, contact pose computed by knock()",
+   "evidence": {
+    "man_distinct_poses_whole_film": 42,
+    "man_joint_gap_px_max": 1.6077746776921858e-13,
+    "man_moves_rejected": 0,
+    "coda_contact_pose_vs_cell_knock_trace_e33_max_deg": 5.3214702973036765e-05,
+    "enter(man,disc)": "refused",
+    "disc_mask_sha256_equals_cell_knock": true,
+    "knock_result": "stopped_at_edge",
+    "gap_to_boundary_px": 1.32634514755253,
+    "not_done": "no backlit silhouette film, no operator page"
+   },
+   "result": "pass",
+   "label": "measured"
+  }
+ ]
+}

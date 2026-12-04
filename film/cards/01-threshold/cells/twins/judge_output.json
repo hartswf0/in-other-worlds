@@ -1,0 +1,70 @@
+{
+ "judge": "build/04_judge.py",
+ "input": "image paths only, opaque file names",
+ "rows": [
+  {
+   "frame": "1e258724a5.png",
+   "ring_cx_estimate": 899.0,
+   "ring_fit": 1.0,
+   "centre_distance": 491.4,
+   "overlap_px": 0,
+   "answer": "cannot tell",
+   "why": "the two shapes do not overlap: no pixel carries their order",
+   "label_revealed_after_judging": "A_first",
+   "expected": "cannot tell",
+   "correct": true
+  },
+  {
+   "frame": "2362c12858.png",
+   "ring_cx_estimate": 620.0,
+   "ring_fit": 1.0,
+   "centre_distance": 212.5,
+   "overlap_px": 59280,
+   "overlap_mean_luminance": 244.0,
+   "answer": true,
+   "why": "overlap is paper: the outlined circle is in front",
+   "label_revealed_after_judging": "B_last",
+   "expected": true,
+   "correct": true
+  },
+  {
+   "frame": "2e49936b64.png",
+   "ring_cx_estimate": 620.0,
+   "ring_fit": 1.0,
+   "centre_distance": 212.5,
+   "overlap_px": 59280,
+   "overlap_mean_luminance": 33.6,
+   "answer": false,
+   "why": "overlap is black: the disc is in front",
+   "label_revealed_after_judging": "A_last",
+   "expected": false,
+   "correct": true
+  },
+  {
+   "frame": "c7e213cac4.png",
+   "ring_cx_estimate": 899.0,
+   "ring_fit": 1.0,
+   "centre_distance": 491.4,
+   "overlap_px": 0,
+   "answer": "cannot tell",
+   "why": "the two shapes do not overlap: no pixel carries their order",
+   "label_revealed_after_judging": "B_first",
+   "expected": "cannot tell",
+   "correct": true
+  }
+ ],
+ "sweep_every_3rd_frame": {
+  "A": {
+   "frames_judged": 44,
+   "first_frame_judge_can_tell": 39,
+   "first_overlap_frame_in_trace": 39,
+   "wrong_answers_at": []
+  },
+  "B": {
+   "frames_judged": 44,
+   "first_frame_judge_can_tell": 39,
+   "first_overlap_frame_in_trace": 39,
+   "wrong_answers_at": []
+  }
+ }
+}

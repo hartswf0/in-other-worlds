@@ -1,0 +1,6534 @@
+{
+ "cell": "call",
+ "charts": {
+  "child": {
+   "initial": "watch",
+   "states": [
+    "watch",
+    "approach",
+    "touch",
+    "look_back",
+    "refuse"
+   ],
+   "transitions": [
+    {
+     "from": "approach",
+     "guard": "lens_closed",
+     "priority": 0,
+     "to": "watch"
+    },
+    {
+     "from": "touch",
+     "guard": "lens_closed",
+     "priority": 0,
+     "to": "watch"
+    },
+    {
+     "from": "watch",
+     "guard": "command_rejected",
+     "priority": 1,
+     "to": "refuse"
+    },
+    {
+     "from": "touch",
+     "guard": "command_rejected",
+     "priority": 1,
+     "to": "refuse"
+    },
+    {
+     "from": "watch",
+     "guard": "goal_edge_and_lens_open",
+     "priority": 2,
+     "to": "approach"
+    },
+    {
+     "from": "approach",
+     "guard": "hand_at_edge",
+     "priority": 3,
+     "to": "touch"
+    },
+    {
+     "from": "refuse",
+     "guard": "refusal_held",
+     "priority": 4,
+     "to": "look_back"
+    },
+    {
+     "from": "look_back",
+     "guard": "look_spent_and_touching",
+     "priority": 5,
+     "to": "touch"
+    },
+    {
+     "from": "look_back",
+     "guard": "look_spent_not_touching",
+     "priority": 5,
+     "to": "watch"
+    }
+   ]
+  },
+  "dark": {
+   "initial": "stop",
+   "states": [
+    "walk",
+    "slow",
+    "stop",
+    "cross",
+    "turn"
+   ],
+   "transitions": [
+    {
+     "from": "walk",
+     "guard": "lens_closed_on_disc",
+     "priority": 0,
+     "to": "stop"
+    },
+    {
+     "from": "slow",
+     "guard": "lens_closed_on_disc",
+     "priority": 0,
+     "to": "stop"
+    },
+    {
+     "from": "stop",
+     "guard": "goal_onward",
+     "priority": 1,
+     "to": "turn"
+    },
+    {
+     "from": "stop",
+     "guard": "goal_cross_and_lens_open",
+     "priority": 2,
+     "to": "cross"
+    },
+    {
+     "from": "stop",
+     "guard": "goal_edge_far_and_latency_over",
+     "priority": 3,
+     "to": "walk"
+    },
+    {
+     "from": "walk",
+     "guard": "near_edge",
+     "priority": 4,
+     "to": "slow"
+    },
+    {
+     "from": "slow",
+     "guard": "reached_own_stop_distance",
+     "priority": 5,
+     "to": "stop"
+    },
+    {
+     "from": "cross",
+     "guard": "through_and_clear",
+     "priority": 6,
+     "to": "stop"
+    },
+    {
+     "from": "turn",
+     "guard": "turn_done",
+     "priority": 7,
+     "to": "walk"
+    },
+    {
+     "from": "walk",
+     "guard": "onward_spent",
+     "priority": 8,
+     "to": "stop"
+    }
+   ]
+  },
+  "light": {
+   "initial": "stop",
+   "states": [
+    "walk",
+    "slow",
+    "stop",
+    "cross",
+    "turn"
+   ],
+   "transitions": [
+    {
+     "from": "walk",
+     "guard": "lens_closed_on_disc",
+     "priority": 0,
+     "to": "stop"
+    },
+    {
+     "from": "slow",
+     "guard": "lens_closed_on_disc",
+     "priority": 0,
+     "to": "stop"
+    },
+    {
+     "from": "stop",
+     "guard": "goal_onward",
+     "priority": 1,
+     "to": "turn"
+    },
+    {
+     "from": "stop",
+     "guard": "goal_cross_and_lens_open",
+     "priority": 2,
+     "to": "cross"
+    },
+    {
+     "from": "stop",
+     "guard": "goal_edge_far_and_latency_over",
+     "priority": 3,
+     "to": "walk"
+    },
+    {
+     "from": "walk",
+     "guard": "near_edge",
+     "priority": 4,
+     "to": "slow"
+    },
+    {
+     "from": "slow",
+     "guard": "reached_own_stop_distance",
+     "priority": 5,
+     "to": "stop"
+    },
+    {
+     "from": "cross",
+     "guard": "through_and_clear",
+     "priority": 6,
+     "to": "stop"
+    },
+    {
+     "from": "turn",
+     "guard": "turn_done",
+     "priority": 7,
+     "to": "walk"
+    },
+    {
+     "from": "walk",
+     "guard": "onward_spent",
+     "priority": 8,
+     "to": "stop"
+    }
+   ]
+  }
+ },
+ "events": [
+  {
+   "kind": "input",
+   "name": "lens_open",
+   "tick": 0,
+   "type": "boolean",
+   "value": true
+  },
+  {
+   "kind": "input",
+   "name": "whistle",
+   "tick": 12,
+   "type": "trigger",
+   "value": "W1"
+  },
+  {
+   "audio_sha256": "c890693f1cf84ee24959ba9236ec0fa5945a367f78e4bffc075acce14d91fdff",
+   "id": "W1",
+   "kind": "utterance",
+   "sent_to": [
+    "disc",
+    "ring"
+   ],
+   "tick": 12,
+   "word": "whistle"
+  },
+  {
+   "hearer": "child",
+   "interpreter": "disc",
+   "kind": "command_accepted",
+   "meaning": "come_to_the_edge",
+   "state_delta": {
+    "goal": [
+     null,
+     "edge"
+    ]
+   },
+   "tick": 12,
+   "utterance": "W1",
+   "world_hash_after": "7fe2e7d591b4f5c78fe5db3a646ceef75a50c7e548923f4b0122823df5ca8753",
+   "world_hash_before": "e529e0fbeb6328c070d981884f9b4e84d08405fd40f3769cbadd7331003e27fd"
+  },
+  {
+   "hearer": "light",
+   "interpreter": "disc",
+   "kind": "command_accepted",
+   "meaning": "come_to_the_edge",
+   "state_delta": {
+    "goal": [
+     null,
+     "edge"
+    ]
+   },
+   "tick": 12,
+   "utterance": "W1",
+   "world_hash_after": "3bbabdf781add14516cccbbb0a87cf8fcd6a201211ce99e7b3a90ed538e12ff6",
+   "world_hash_before": "7fe2e7d591b4f5c78fe5db3a646ceef75a50c7e548923f4b0122823df5ca8753"
+  },
+  {
+   "hearer": "dark",
+   "interpreter": "disc",
+   "kind": "command_accepted",
+   "meaning": "come_to_the_edge",
+   "state_delta": {
+    "goal": [
+     null,
+     "edge"
+    ]
+   },
+   "tick": 12,
+   "utterance": "W1",
+   "world_hash_after": "76313dc273a9c7d943c8bafd14528b56a2b463459317fc9f3f381d6a95c69219",
+   "world_hash_before": "3bbabdf781add14516cccbbb0a87cf8fcd6a201211ce99e7b3a90ed538e12ff6"
+  },
+  {
+   "agent": "child",
+   "from": "watch",
+   "guard": "goal_edge_and_lens_open",
+   "kind": "transition",
+   "lens_open": true,
+   "priority": 2,
+   "reads": {
+    "distance_to_edge": 55.0,
+    "goal": "edge",
+    "held": 12,
+    "side": "disc"
+   },
+   "tick": 12,
+   "to": "approach"
+  },
+  {
+   "agent": "light",
+   "from": "stop",
+   "guard": "goal_edge_far_and_latency_over",
+   "kind": "transition",
+   "lens_open": true,
+   "priority": 3,
+   "reads": {
+    "distance_to_edge": 113.938,
+    "goal": "edge",
+    "held": 15,
+    "side": "disc",
+    "stop_d": 12.0
+   },
+   "tick": 15,
+   "to": "walk"
+  },
+  {
+   "agent": "dark",
+   "from": "stop",
+   "guard": "goal_edge_far_and_latency_over",
+   "kind": "transition",
+   "lens_open": true,
+   "priority": 3,
+   "reads": {
+    "distance_to_edge": 185.938,
+    "goal": "edge",
+    "held": 17,
+    "side": "disc",
+    "stop_d": 70.0
+   },
+   "tick": 17,
+   "to": "walk"
+  },
+  {
+   "agent": "light",
+   "from": "walk",
+   "guard": "near_edge",
+   "kind": "transition",
+   "lens_open": true,
+   "priority": 4,
+   "reads": {
+    "distance_to_edge": 41.938,
+    "goal": "edge",
+    "held": 9,
+    "side": "disc",
+    "stop_d": 12.0
+   },
+   "tick": 24,
+   "to": "slow"
+  },
+  {
+   "agent": "dark",
+   "from": "walk",
+   "guard": "near_edge",
+   "kind": "transition",
+   "lens_open": true,
+   "priority": 4,
+   "reads": {
+    "distance_to_edge": 97.938,
+    "goal": "edge",
+    "held": 11,
+    "side": "disc",
+    "stop_d": 70.0
+   },
+   "tick": 28,
+   "to": "slow"
+  },
+  {
+   "agent": "light",
+   "from": "slow",
+   "guard": "reached_own_stop_distance",
+   "kind": "transition",
+   "lens_open": true,
+   "priority": 5,
+   "reads": {
+    "distance_to_edge": 9.938,
+    "goal": "edge",
+    "held": 8,
+    "side": "disc",
+    "stop_d": 12.0
+   },
+   "tick": 32,
+   "to": "stop"
+  },
+  {
+   "agent": "dark",
+   "from": "slow",
+   "guard": "reached_own_stop_distance",
+   "kind": "transition",
+   "lens_open": true,
+   "priority": 5,
+   "reads": {
+    "distance_to_edge": 69.938,
+    "goal": "edge",
+    "held": 7,
+    "side": "disc",
+    "stop_d": 70.0
+   },
+   "tick": 35,
+   "to": "stop"
+  },
+  {
+   "joint_action": "cross_together(light,dark)",
+   "kind": "practice_proposed",
+   "practice": "cross_together",
+   "preconditions": [
+    "lens_open",
+    "both at the edge on the disc side",
+    "both standing"
+   ],
+   "profile": "profile2",
+   "roles": {
+    "partner": "dark",
+    "proposer": "light"
+   },
+   "tick": 36,
+   "utilities": {
+    "dark": {
+     "cross_alone": 0.8,
+     "cross_together": 1.4,
+     "stay": 0.3
+    },
+    "light": {
+     "cross_alone": 0.9,
+     "cross_together": 1.4,
+     "stay": 0.2
+    }
+   }
+  },
+  {
+   "agent": "light",
+   "choice": "cross_together",
+   "kind": "consent",
+   "practice": "cross_together",
+   "tick": 36,
+   "utility": 1.4
+  },
+  {
+   "agent": "dark",
+   "choice": "cross_together",
+   "kind": "consent",
+   "practice": "cross_together",
+   "tick": 36,
+   "utility": 1.4
+  },
+  {
+   "action": "cross_together",
+   "consents": [
+    "dark",
+    "light"
+   ],
+   "kind": "joint_action",
+   "participants": [
+    "light",
+    "dark"
+   ],
+   "tick": 36
+  },
+  {
+   "agent": "light",
+   "from": "stop",
+   "guard": "goal_cross_and_lens_open",
+   "kind": "transition",
+   "lens_open": true,
+   "priority": 2,
+   "reads": {
+    "distance_to_edge": 9.938,
+    "goal": "cross",
+    "held": 4,
+    "side": "disc",
+    "stop_d": 12.0
+   },
+   "tick": 36,
+   "to": "cross"
+  },
+  {
+   "agent": "dark",
+   "from": "stop",
+   "guard": "goal_cross_and_lens_open",
+   "kind": "transition",
+   "lens_open": true,
+   "priority": 2,
+   "reads": {
+    "distance_to_edge": 69.938,
+    "goal": "cross",
+    "held": 1,
+    "side": "disc",
+    "stop_d": 70.0
+   },
+   "tick": 36,
+   "to": "cross"
+  },
+  {
+   "agent": "child",
+   "from": "approach",
+   "guard": "hand_at_edge",
+   "kind": "transition",
+   "lens_open": true,
+   "priority": 3,
+   "reads": {
+    "distance_to_edge": 0.0,
+    "goal": "edge",
+    "held": 28,
+    "side": "disc"
+   },
+   "tick": 40,
+   "to": "touch"
+  },
+  {
+   "agent": "light",
+   "from": "cross",
+   "guard": "through_and_clear",
+   "kind": "transition",
+   "lens_open": true,
+   "priority": 6,
+   "reads": {
+    "distance_to_edge": 0.0,
+    "goal": "cross",
+    "held": 39,
+    "side": "ring",
+    "stop_d": 12.0
+   },
+   "tick": 75,
+   "to": "stop"
+  },
+  {
+   "agent": "dark",
+   "from": "cross",
+   "guard": "through_and_clear",
+   "kind": "transition",
+   "lens_open": true,
+   "priority": 6,
+   "reads": {
+    "distance_to_edge": 0.0,
+    "goal": "cross",
+    "held": 47,
+    "side": "ring",
+    "stop_d": 70.0
+   },
+   "tick": 83,
+   "to": "stop"
+  },
+  {
+   "kind": "input",
+   "name": "whistle",
+   "tick": 100,
+   "type": "trigger",
+   "value": "W2"
+  },
+  {
+   "audio_sha256": "c890693f1cf84ee24959ba9236ec0fa5945a367f78e4bffc075acce14d91fdff",
+   "id": "W2",
+   "kind": "utterance",
+   "sent_to": [
+    "disc",
+    "ring"
+   ],
+   "tick": 100,
+   "word": "whistle"
+  },
+  {
+   "hearer": "child",
+   "interpreter": "disc",
+   "kind": "command_rejected",
+   "meaning": "come_to_the_edge",
+   "reason": "unavailable: already at the edge (hand on it)",
+   "state_delta": {},
+   "tick": 100,
+   "utterance": "W2",
+   "world_hash_after": "e65be1dbec7e38d77c9353c1ea754a7005af790f242e67b3cdbb7b5c5c919e10",
+   "world_hash_before": "e65be1dbec7e38d77c9353c1ea754a7005af790f242e67b3cdbb7b5c5c919e10"
+  },
+  {
+   "hearer": "light",
+   "interpreter": "ring",
+   "kind": "command_accepted",
+   "meaning": "go_on",
+   "state_delta": {
+    "goal": [
+     null,
+     "onward"
+    ]
+   },
+   "tick": 100,
+   "utterance": "W2",
+   "world_hash_after": "597cf67aec8a71169a3dbf56f1f173cde08595e2c287585cd0e52ba16b75e8af",
+   "world_hash_before": "e65be1dbec7e38d77c9353c1ea754a7005af790f242e67b3cdbb7b5c5c919e10"
+  },
+  {
+   "hearer": "dark",
+   "interpreter": "ring",
+   "kind": "command_accepted",
+   "meaning": "go_on",
+   "state_delta": {
+    "goal": [
+     null,
+     "onward"
+    ]
+   },
+   "tick": 100,
+   "utterance": "W2",
+   "world_hash_after": "78e01851399a846ce490a4343ea3e65c5331a147db715e4bd21d6c3b29b00f3c",
+   "world_hash_before": "597cf67aec8a71169a3dbf56f1f173cde08595e2c287585cd0e52ba16b75e8af"
+  },
+  {
+   "agent": "child",
+   "from": "touch",
+   "guard": "command_rejected",
+   "kind": "transition",
+   "lens_open": true,
+   "priority": 1,
+   "reads": {
+    "distance_to_edge": 0.0,
+    "goal": null,
+    "held": 60,
+    "side": "disc"
+   },
+   "tick": 100,
+   "to": "refuse"
+  },
+  {
+   "agent": "light",
+   "from": "stop",
+   "guard": "goal_onward",
+   "kind": "transition",
+   "lens_open": true,
+   "priority": 1,
+   "reads": {
+    "distance_to_edge": 0.0,
+    "goal": "onward",
+    "held": 25,
+    "side": "ring",
+    "stop_d": 12.0
+   },
+   "tick": 100,
+   "to": "turn"
+  },
+  {
+   "agent": "dark",
+   "from": "stop",
+   "guard": "goal_onward",
+   "kind": "transition",
+   "lens_open": true,
+   "priority": 1,
+   "reads": {
+    "distance_to_edge": 0.0,
+    "goal": "onward",
+    "held": 17,
+    "side": "ring",
+    "stop_d": 70.0
+   },
+   "tick": 100,
+   "to": "turn"
+  },
+  {
+   "agent": "child",
+   "from": "refuse",
+   "guard": "refusal_held",
+   "kind": "transition",
+   "lens_open": true,
+   "priority": 4,
+   "reads": {
+    "distance_to_edge": 0.0,
+    "goal": null,
+    "held": 4,
+    "side": "disc"
+   },
+   "tick": 104,
+   "to": "look_back"
+  },
+  {
+   "agent": "light",
+   "from": "turn",
+   "guard": "turn_done",
+   "kind": "transition",
+   "lens_open": true,
+   "priority": 7,
+   "reads": {
+    "distance_to_edge": 0.0,
+    "goal": "onward",
+    "held": 4,
+    "side": "ring",
+    "stop_d": 12.0
+   },
+   "tick": 104,
+   "to": "walk"
+  },
+  {
+   "agent": "dark",
+   "from": "turn",
+   "guard": "turn_done",
+   "kind": "transition",
+   "lens_open": true,
+   "priority": 7,
+   "reads": {
+    "distance_to_edge": 0.0,
+    "goal": "onward",
+    "held": 4,
+    "side": "ring",
+    "stop_d": 70.0
+   },
+   "tick": 104,
+   "to": "walk"
+  },
+  {
+   "agent": "light",
+   "from": "walk",
+   "guard": "onward_spent",
+   "kind": "transition",
+   "lens_open": true,
+   "priority": 8,
+   "reads": {
+    "distance_to_edge": 0.0,
+    "goal": "onward",
+    "held": 60,
+    "side": "ring",
+    "stop_d": 12.0
+   },
+   "tick": 164,
+   "to": "stop"
+  },
+  {
+   "agent": "dark",
+   "from": "walk",
+   "guard": "onward_spent",
+   "kind": "transition",
+   "lens_open": true,
+   "priority": 8,
+   "reads": {
+    "distance_to_edge": 0.0,
+    "goal": "onward",
+    "held": 60,
+    "side": "ring",
+    "stop_d": 70.0
+   },
+   "tick": 164,
+   "to": "stop"
+  }
+ ],
+ "inputs": [
+  {
+   "name": "lens_open",
+   "tick": 0,
+   "type": "boolean",
+   "value": true
+  },
+  {
+   "name": "whistle",
+   "tick": 12,
+   "type": "trigger",
+   "value": "W1"
+  },
+  {
+   "name": "whistle",
+   "tick": 100,
+   "type": "trigger",
+   "value": "W2"
+  }
+ ],
+ "interpreters": {
+  "disc": {
+   "contract": "requires: hearer on the disc side, the lens open (there is an edge), hearer not already at it. effect: goal := edge",
+   "means": "come_to_the_edge"
+  },
+  "ring": {
+   "contract": "requires: hearer on the ring side and standing. effect: goal := onward",
+   "means": "go_on"
+  }
+ },
+ "number_input": "distance_to_edge (per agent, measured from the world each tick; in the tick rows)",
+ "practice": {
+  "id": "cross_together",
+  "joint_action": "cross_together(light,dark)",
+  "options": {
+   "cross_alone": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "cross_together": [
+    1.0,
+    1.0,
+    0.0
+   ],
+   "stay": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "roles": [
+   "proposer",
+   "partner"
+  ],
+  "utilities_profile": {
+   "dark": {
+    "attachment": 0.3,
+    "company": 0.6,
+    "curiosity": 0.8
+   },
+   "light": {
+    "attachment": 0.2,
+    "company": 0.5,
+    "curiosity": 0.9
+   }
+  }
+ },
+ "profile": "profile2",
+ "ticks": [
+  {
+   "child": {
+    "clip": "child.watch",
+    "frame": 1.0,
+    "side": "disc",
+    "state": "watch",
+    "touching": false
+   },
+   "dark": {
+    "clip": "woman.stand",
+    "distance_to_edge": 185.938,
+    "heading": "edge",
+    "phase": 7.0,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "stop",
+    "x": 190.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.stand",
+    "distance_to_edge": 113.938,
+    "heading": "edge",
+    "phase": 0.0,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "stop",
+    "x": 262.0,
+    "y": 385.0
+   },
+   "tick": 0,
+   "world_hash": "b486571d738cf8b74b8a142c6a8886f2638aacdfb731a3fa57576ca7ef66518a"
+  },
+  {
+   "child": {
+    "clip": "child.watch",
+    "frame": 1.0,
+    "side": "disc",
+    "state": "watch",
+    "touching": false
+   },
+   "dark": {
+    "clip": "woman.stand",
+    "distance_to_edge": 185.938,
+    "heading": "edge",
+    "phase": 7.0,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "stop",
+    "x": 190.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.stand",
+    "distance_to_edge": 113.938,
+    "heading": "edge",
+    "phase": 0.0,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "stop",
+    "x": 262.0,
+    "y": 385.0
+   },
+   "tick": 1,
+   "world_hash": "2561f49cf3c419deaf556f00deb7970d250fdc109ba81f4c4ef7cbc847430882"
+  },
+  {
+   "child": {
+    "clip": "child.watch",
+    "frame": 1.0,
+    "side": "disc",
+    "state": "watch",
+    "touching": false
+   },
+   "dark": {
+    "clip": "woman.stand",
+    "distance_to_edge": 185.938,
+    "heading": "edge",
+    "phase": 7.0,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "stop",
+    "x": 190.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.stand",
+    "distance_to_edge": 113.938,
+    "heading": "edge",
+    "phase": 0.0,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "stop",
+    "x": 262.0,
+    "y": 385.0
+   },
+   "tick": 2,
+   "world_hash": "3e701e6587a367ef1bb33b612e8bb1903612dcce80e026eb56a651bb7d5b0710"
+  },
+  {
+   "child": {
+    "clip": "child.watch",
+    "frame": 1.0,
+    "side": "disc",
+    "state": "watch",
+    "touching": false
+   },
+   "dark": {
+    "clip": "woman.stand",
+    "distance_to_edge": 185.938,
+    "heading": "edge",
+    "phase": 7.0,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "stop",
+    "x": 190.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.stand",
+    "distance_to_edge": 113.938,
+    "heading": "edge",
+    "phase": 0.0,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "stop",
+    "x": 262.0,
+    "y": 385.0
+   },
+   "tick": 3,
+   "world_hash": "1872510e668113b8e7e4c47016f8c896b7c7c8ed05497c0149fe3974441552e9"
+  },
+  {
+   "child": {
+    "clip": "child.watch",
+    "frame": 1.0,
+    "side": "disc",
+    "state": "watch",
+    "touching": false
+   },
+   "dark": {
+    "clip": "woman.stand",
+    "distance_to_edge": 185.938,
+    "heading": "edge",
+    "phase": 7.0,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "stop",
+    "x": 190.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.stand",
+    "distance_to_edge": 113.938,
+    "heading": "edge",
+    "phase": 0.0,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "stop",
+    "x": 262.0,
+    "y": 385.0
+   },
+   "tick": 4,
+   "world_hash": "ef14e2b252162887ee7d7d4edd2f8584d5b98efef7b941b9ece98b1841fafc54"
+  },
+  {
+   "child": {
+    "clip": "child.watch",
+    "frame": 1.0,
+    "side": "disc",
+    "state": "watch",
+    "touching": false
+   },
+   "dark": {
+    "clip": "woman.stand",
+    "distance_to_edge": 185.938,
+    "heading": "edge",
+    "phase": 7.0,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "stop",
+    "x": 190.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.stand",
+    "distance_to_edge": 113.938,
+    "heading": "edge",
+    "phase": 0.0,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "stop",
+    "x": 262.0,
+    "y": 385.0
+   },
+   "tick": 5,
+   "world_hash": "a9230895c7e49c53ac2143fc6d525ad31a7671f2cebb627648fc4440b03dd085"
+  },
+  {
+   "child": {
+    "clip": "child.watch",
+    "frame": 1.0,
+    "side": "disc",
+    "state": "watch",
+    "touching": false
+   },
+   "dark": {
+    "clip": "woman.stand",
+    "distance_to_edge": 185.938,
+    "heading": "edge",
+    "phase": 7.0,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "stop",
+    "x": 190.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.stand",
+    "distance_to_edge": 113.938,
+    "heading": "edge",
+    "phase": 0.0,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "stop",
+    "x": 262.0,
+    "y": 385.0
+   },
+   "tick": 6,
+   "world_hash": "3f73c4ee8a45649c42537b8f5b83029996ad4b8b56e67841247f7556b98c904f"
+  },
+  {
+   "child": {
+    "clip": "child.watch",
+    "frame": 1.0,
+    "side": "disc",
+    "state": "watch",
+    "touching": false
+   },
+   "dark": {
+    "clip": "woman.stand",
+    "distance_to_edge": 185.938,
+    "heading": "edge",
+    "phase": 7.0,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "stop",
+    "x": 190.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.stand",
+    "distance_to_edge": 113.938,
+    "heading": "edge",
+    "phase": 0.0,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "stop",
+    "x": 262.0,
+    "y": 385.0
+   },
+   "tick": 7,
+   "world_hash": "29871ae81f6806730061891f1ec079e6942d1de21601d15542c07d789b391cc6"
+  },
+  {
+   "child": {
+    "clip": "child.watch",
+    "frame": 1.0,
+    "side": "disc",
+    "state": "watch",
+    "touching": false
+   },
+   "dark": {
+    "clip": "woman.stand",
+    "distance_to_edge": 185.938,
+    "heading": "edge",
+    "phase": 7.0,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "stop",
+    "x": 190.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.stand",
+    "distance_to_edge": 113.938,
+    "heading": "edge",
+    "phase": 0.0,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "stop",
+    "x": 262.0,
+    "y": 385.0
+   },
+   "tick": 8,
+   "world_hash": "d40f662e9715fd80c7986f479807740116badd482cab5d63f08ff7fb47021e54"
+  },
+  {
+   "child": {
+    "clip": "child.watch",
+    "frame": 1.0,
+    "side": "disc",
+    "state": "watch",
+    "touching": false
+   },
+   "dark": {
+    "clip": "woman.stand",
+    "distance_to_edge": 185.938,
+    "heading": "edge",
+    "phase": 7.0,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "stop",
+    "x": 190.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.stand",
+    "distance_to_edge": 113.938,
+    "heading": "edge",
+    "phase": 0.0,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "stop",
+    "x": 262.0,
+    "y": 385.0
+   },
+   "tick": 9,
+   "world_hash": "f05daa60a0abae7190c744baa41a96fcf1b5d4d9589ea850ca1c1a727c86453d"
+  },
+  {
+   "child": {
+    "clip": "child.watch",
+    "frame": 1.0,
+    "side": "disc",
+    "state": "watch",
+    "touching": false
+   },
+   "dark": {
+    "clip": "woman.stand",
+    "distance_to_edge": 185.938,
+    "heading": "edge",
+    "phase": 7.0,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "stop",
+    "x": 190.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.stand",
+    "distance_to_edge": 113.938,
+    "heading": "edge",
+    "phase": 0.0,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "stop",
+    "x": 262.0,
+    "y": 385.0
+   },
+   "tick": 10,
+   "world_hash": "d0931a42546241b9d860461bce3a1a2d6b131e4156423c85615280085b42a653"
+  },
+  {
+   "child": {
+    "clip": "child.watch",
+    "frame": 1.0,
+    "side": "disc",
+    "state": "watch",
+    "touching": false
+   },
+   "dark": {
+    "clip": "woman.stand",
+    "distance_to_edge": 185.938,
+    "heading": "edge",
+    "phase": 7.0,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "stop",
+    "x": 190.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.stand",
+    "distance_to_edge": 113.938,
+    "heading": "edge",
+    "phase": 0.0,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "stop",
+    "x": 262.0,
+    "y": 385.0
+   },
+   "tick": 11,
+   "world_hash": "e529e0fbeb6328c070d981884f9b4e84d08405fd40f3769cbadd7331003e27fd"
+  },
+  {
+   "child": {
+    "clip": "child.approach",
+    "frame": 3.0,
+    "side": "disc",
+    "state": "approach",
+    "touching": false
+   },
+   "dark": {
+    "clip": "woman.stand",
+    "distance_to_edge": 185.938,
+    "heading": "edge",
+    "phase": 7.0,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "stop",
+    "x": 190.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.stand",
+    "distance_to_edge": 113.938,
+    "heading": "edge",
+    "phase": 0.0,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "stop",
+    "x": 262.0,
+    "y": 385.0
+   },
+   "tick": 12,
+   "world_hash": "a509586371a025e4cbcb3be6d719e7a86f7aff59a8f129b65a76ca68dbdae245"
+  },
+  {
+   "child": {
+    "clip": "child.approach",
+    "frame": 5.0,
+    "side": "disc",
+    "state": "approach",
+    "touching": false
+   },
+   "dark": {
+    "clip": "woman.stand",
+    "distance_to_edge": 185.938,
+    "heading": "edge",
+    "phase": 7.0,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "stop",
+    "x": 190.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.stand",
+    "distance_to_edge": 113.938,
+    "heading": "edge",
+    "phase": 0.0,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "stop",
+    "x": 262.0,
+    "y": 385.0
+   },
+   "tick": 13,
+   "world_hash": "209e47c3ae065a950dbd5868f63fb2798969b7eb019b3f00ed064a82f3521365"
+  },
+  {
+   "child": {
+    "clip": "child.approach",
+    "frame": 7.0,
+    "side": "disc",
+    "state": "approach",
+    "touching": false
+   },
+   "dark": {
+    "clip": "woman.stand",
+    "distance_to_edge": 185.938,
+    "heading": "edge",
+    "phase": 7.0,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "stop",
+    "x": 190.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.stand",
+    "distance_to_edge": 113.938,
+    "heading": "edge",
+    "phase": 0.0,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "stop",
+    "x": 262.0,
+    "y": 385.0
+   },
+   "tick": 14,
+   "world_hash": "6415d59c4dd70aa49f03e2a5e125b9cb482b9c084e451a3427f71613ef3218a8"
+  },
+  {
+   "child": {
+    "clip": "child.approach",
+    "frame": 9.0,
+    "side": "disc",
+    "state": "approach",
+    "touching": false
+   },
+   "dark": {
+    "clip": "woman.stand",
+    "distance_to_edge": 185.938,
+    "heading": "edge",
+    "phase": 7.0,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "stop",
+    "x": 190.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 105.938,
+    "heading": "edge",
+    "phase": 1.0,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "walk",
+    "x": 270.0,
+    "y": 385.0
+   },
+   "tick": 15,
+   "world_hash": "82792f216611a7b35f98f3da192962fa7a8eb7cf3547dd087edd8eff289e25f3"
+  },
+  {
+   "child": {
+    "clip": "child.approach",
+    "frame": 11.0,
+    "side": "disc",
+    "state": "approach",
+    "touching": false
+   },
+   "dark": {
+    "clip": "woman.stand",
+    "distance_to_edge": 185.938,
+    "heading": "edge",
+    "phase": 7.0,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "stop",
+    "x": 190.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 97.938,
+    "heading": "edge",
+    "phase": 2.0,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "walk",
+    "x": 278.0,
+    "y": 385.0
+   },
+   "tick": 16,
+   "world_hash": "aa625070557c2a3b1a59fa77ceed5d5c044cde995cc7bb29448fb7b1e4a9bb23"
+  },
+  {
+   "child": {
+    "clip": "child.approach",
+    "frame": 13.0,
+    "side": "disc",
+    "state": "approach",
+    "touching": false
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 177.938,
+    "heading": "edge",
+    "phase": 8.0,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "walk",
+    "x": 198.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 89.938,
+    "heading": "edge",
+    "phase": 3.0,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "walk",
+    "x": 286.0,
+    "y": 385.0
+   },
+   "tick": 17,
+   "world_hash": "6e2683ab4cd5e3b6be37032a731bf8126c8d1d6d6ed444691a6f20e41b76b8e3"
+  },
+  {
+   "child": {
+    "clip": "child.approach",
+    "frame": 15.0,
+    "side": "disc",
+    "state": "approach",
+    "touching": false
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 169.938,
+    "heading": "edge",
+    "phase": 9.0,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "walk",
+    "x": 206.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 81.938,
+    "heading": "edge",
+    "phase": 4.0,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "walk",
+    "x": 294.0,
+    "y": 385.0
+   },
+   "tick": 18,
+   "world_hash": "04042a0bd622ca31a97af639b0408973de9fcb14d4c7c7e03f98a6dfa4e8c4b2"
+  },
+  {
+   "child": {
+    "clip": "child.approach",
+    "frame": 17.0,
+    "side": "disc",
+    "state": "approach",
+    "touching": false
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 161.938,
+    "heading": "edge",
+    "phase": 10.0,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "walk",
+    "x": 214.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 73.938,
+    "heading": "edge",
+    "phase": 5.0,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "walk",
+    "x": 302.0,
+    "y": 385.0
+   },
+   "tick": 19,
+   "world_hash": "c08f6d54a3aeb5e2a4a1a2f07211c7bbc331443c733add20073ce5612c713f46"
+  },
+  {
+   "child": {
+    "clip": "child.approach",
+    "frame": 19.0,
+    "side": "disc",
+    "state": "approach",
+    "touching": false
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 153.938,
+    "heading": "edge",
+    "phase": 11.0,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "walk",
+    "x": 222.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 65.938,
+    "heading": "edge",
+    "phase": 6.0,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "walk",
+    "x": 310.0,
+    "y": 385.0
+   },
+   "tick": 20,
+   "world_hash": "74fb06b4bd928199711ce689c27e636df5bd62cf4e7b28ff453b607c05125aa9"
+  },
+  {
+   "child": {
+    "clip": "child.approach",
+    "frame": 21.0,
+    "side": "disc",
+    "state": "approach",
+    "touching": false
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 145.938,
+    "heading": "edge",
+    "phase": 12.0,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "walk",
+    "x": 230.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 57.938,
+    "heading": "edge",
+    "phase": 7.0,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "walk",
+    "x": 318.0,
+    "y": 385.0
+   },
+   "tick": 21,
+   "world_hash": "0cbbf1abe0a9258acb34eb751c006977a470583f70e886ec79dfafb17262990e"
+  },
+  {
+   "child": {
+    "clip": "child.approach",
+    "frame": 23.0,
+    "side": "disc",
+    "state": "approach",
+    "touching": false
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 137.938,
+    "heading": "edge",
+    "phase": 13.0,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "walk",
+    "x": 238.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 49.938,
+    "heading": "edge",
+    "phase": 8.0,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "walk",
+    "x": 326.0,
+    "y": 385.0
+   },
+   "tick": 22,
+   "world_hash": "6bdc5ff99ece8648da9ee35b7873eaebd5393aad7c033df966ae02ed879e963e"
+  },
+  {
+   "child": {
+    "clip": "child.approach",
+    "frame": 25.0,
+    "side": "disc",
+    "state": "approach",
+    "touching": false
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 129.938,
+    "heading": "edge",
+    "phase": 14.0,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "walk",
+    "x": 246.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 41.938,
+    "heading": "edge",
+    "phase": 9.0,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "walk",
+    "x": 334.0,
+    "y": 385.0
+   },
+   "tick": 23,
+   "world_hash": "93439e836edea3bbe832639a8f5847bf61d927b71323a528ca76a72d34ade89f"
+  },
+  {
+   "child": {
+    "clip": "child.approach",
+    "frame": 27.0,
+    "side": "disc",
+    "state": "approach",
+    "touching": false
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 121.938,
+    "heading": "edge",
+    "phase": 15.0,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "walk",
+    "x": 254.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle@half",
+    "distance_to_edge": 37.938,
+    "heading": "edge",
+    "phase": 9.5,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "slow",
+    "x": 338.0,
+    "y": 385.0
+   },
+   "tick": 24,
+   "world_hash": "db11dc2adc55a7e9739fb89f9969b97f5d204790c9a8051428b0cb33d6ed8172"
+  },
+  {
+   "child": {
+    "clip": "child.approach",
+    "frame": 29.0,
+    "side": "disc",
+    "state": "approach",
+    "touching": false
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 113.938,
+    "heading": "edge",
+    "phase": 16.0,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "walk",
+    "x": 262.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle@half",
+    "distance_to_edge": 33.938,
+    "heading": "edge",
+    "phase": 10.0,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "slow",
+    "x": 342.0,
+    "y": 385.0
+   },
+   "tick": 25,
+   "world_hash": "453e86a7e4ec21f0313115f9e731763d5ede09529a3be3509160660b93eab31f"
+  },
+  {
+   "child": {
+    "clip": "child.approach",
+    "frame": 31.0,
+    "side": "disc",
+    "state": "approach",
+    "touching": false
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 105.938,
+    "heading": "edge",
+    "phase": 17.0,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "walk",
+    "x": 270.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle@half",
+    "distance_to_edge": 29.938,
+    "heading": "edge",
+    "phase": 10.5,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "slow",
+    "x": 346.0,
+    "y": 385.0
+   },
+   "tick": 26,
+   "world_hash": "3de6c09edb450b2c8e239dad007ecd511e3e979d961d01d985675e9adaf2a709"
+  },
+  {
+   "child": {
+    "clip": "child.approach",
+    "frame": 33.0,
+    "side": "disc",
+    "state": "approach",
+    "touching": false
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 97.938,
+    "heading": "edge",
+    "phase": 18.0,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "walk",
+    "x": 278.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle@half",
+    "distance_to_edge": 25.938,
+    "heading": "edge",
+    "phase": 11.0,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "slow",
+    "x": 350.0,
+    "y": 385.0
+   },
+   "tick": 27,
+   "world_hash": "dfff78c0505357f6225c1a96308d53177b8b5d3fedccb7a4b9d6fb87e41cce7a"
+  },
+  {
+   "child": {
+    "clip": "child.approach",
+    "frame": 35.0,
+    "side": "disc",
+    "state": "approach",
+    "touching": false
+   },
+   "dark": {
+    "clip": "woman.walk_cycle@half",
+    "distance_to_edge": 93.938,
+    "heading": "edge",
+    "phase": 18.5,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "slow",
+    "x": 282.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle@half",
+    "distance_to_edge": 21.938,
+    "heading": "edge",
+    "phase": 11.5,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "slow",
+    "x": 354.0,
+    "y": 385.0
+   },
+   "tick": 28,
+   "world_hash": "52892685c142ea878704d492e1a0254dc8343ff535a5d73896bb4ab2fa389632"
+  },
+  {
+   "child": {
+    "clip": "child.approach",
+    "frame": 37.0,
+    "side": "disc",
+    "state": "approach",
+    "touching": false
+   },
+   "dark": {
+    "clip": "woman.walk_cycle@half",
+    "distance_to_edge": 89.938,
+    "heading": "edge",
+    "phase": 19.0,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "slow",
+    "x": 286.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle@half",
+    "distance_to_edge": 17.938,
+    "heading": "edge",
+    "phase": 12.0,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "slow",
+    "x": 358.0,
+    "y": 385.0
+   },
+   "tick": 29,
+   "world_hash": "acdd3b3f57ea5744971a2d52f9b21b16d7bb7929a2513bb233bdf17deeaf22b1"
+  },
+  {
+   "child": {
+    "clip": "child.approach",
+    "frame": 39.0,
+    "side": "disc",
+    "state": "approach",
+    "touching": false
+   },
+   "dark": {
+    "clip": "woman.walk_cycle@half",
+    "distance_to_edge": 85.938,
+    "heading": "edge",
+    "phase": 19.5,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "slow",
+    "x": 290.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle@half",
+    "distance_to_edge": 13.938,
+    "heading": "edge",
+    "phase": 12.5,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "slow",
+    "x": 362.0,
+    "y": 385.0
+   },
+   "tick": 30,
+   "world_hash": "e2b8949628eff8cea5b15884adb30df82eaf4382f85ee7d592ac7eaa8148de94"
+  },
+  {
+   "child": {
+    "clip": "child.approach",
+    "frame": 41.0,
+    "side": "disc",
+    "state": "approach",
+    "touching": false
+   },
+   "dark": {
+    "clip": "woman.walk_cycle@half",
+    "distance_to_edge": 81.938,
+    "heading": "edge",
+    "phase": 20.0,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "slow",
+    "x": 294.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle@half",
+    "distance_to_edge": 9.938,
+    "heading": "edge",
+    "phase": 13.0,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "slow",
+    "x": 366.0,
+    "y": 385.0
+   },
+   "tick": 31,
+   "world_hash": "0b4c5294cd23a155d7336e17d8e0e42e52fa455509fde1f1597b99e0a2f97f3c"
+  },
+  {
+   "child": {
+    "clip": "child.approach",
+    "frame": 43.0,
+    "side": "disc",
+    "state": "approach",
+    "touching": false
+   },
+   "dark": {
+    "clip": "woman.walk_cycle@half",
+    "distance_to_edge": 77.938,
+    "heading": "edge",
+    "phase": 20.5,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "slow",
+    "x": 298.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.stand",
+    "distance_to_edge": 9.938,
+    "heading": "edge",
+    "phase": 13.0,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "stop",
+    "x": 366.0,
+    "y": 385.0
+   },
+   "tick": 32,
+   "world_hash": "a80bbb659855be8c6bf6d9f27abfc37462801dccc83354127b0465c3dddac5ed"
+  },
+  {
+   "child": {
+    "clip": "child.reach",
+    "frame": 45.0,
+    "side": "disc",
+    "state": "approach",
+    "touching": false
+   },
+   "dark": {
+    "clip": "woman.walk_cycle@half",
+    "distance_to_edge": 73.938,
+    "heading": "edge",
+    "phase": 21.0,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "slow",
+    "x": 302.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.stand",
+    "distance_to_edge": 9.938,
+    "heading": "edge",
+    "phase": 13.0,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "stop",
+    "x": 366.0,
+    "y": 385.0
+   },
+   "tick": 33,
+   "world_hash": "5602a49a992a0978ce18e2d46577a340f240d8a56a30388b149812a26e747ce5"
+  },
+  {
+   "child": {
+    "clip": "child.reach",
+    "frame": 47.0,
+    "side": "disc",
+    "state": "approach",
+    "touching": false
+   },
+   "dark": {
+    "clip": "woman.walk_cycle@half",
+    "distance_to_edge": 69.938,
+    "heading": "edge",
+    "phase": 21.5,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "slow",
+    "x": 306.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.stand",
+    "distance_to_edge": 9.938,
+    "heading": "edge",
+    "phase": 13.0,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "stop",
+    "x": 366.0,
+    "y": 385.0
+   },
+   "tick": 34,
+   "world_hash": "48544734d7019ca942d78c51ad3c03ac5193d51fb002a24049bb017b8821cd4a"
+  },
+  {
+   "child": {
+    "clip": "child.reach",
+    "frame": 49.0,
+    "side": "disc",
+    "state": "approach",
+    "touching": false
+   },
+   "dark": {
+    "clip": "woman.stand",
+    "distance_to_edge": 69.938,
+    "heading": "edge",
+    "phase": 21.5,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "stop",
+    "x": 306.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.stand",
+    "distance_to_edge": 9.938,
+    "heading": "edge",
+    "phase": 13.0,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "stop",
+    "x": 366.0,
+    "y": 385.0
+   },
+   "tick": 35,
+   "world_hash": "377dd4ea6b33819f517ca80d166f1d8ad99f9ef59181f14388e176f3b84cd513"
+  },
+  {
+   "child": {
+    "clip": "child.reach",
+    "frame": 51.0,
+    "side": "disc",
+    "state": "approach",
+    "touching": false
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 61.938,
+    "heading": "edge",
+    "phase": 22.5,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "cross",
+    "x": 314.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 1.938,
+    "heading": "edge",
+    "phase": 14.0,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "cross",
+    "x": 374.0,
+    "y": 385.0
+   },
+   "tick": 36,
+   "world_hash": "2b6d49f900721557dd69d4ecd43bb7745edfc5273912de5b9029143484638373"
+  },
+  {
+   "child": {
+    "clip": "child.reach",
+    "frame": 53.0,
+    "side": "disc",
+    "state": "approach",
+    "touching": false
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 53.938,
+    "heading": "edge",
+    "phase": 23.5,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "cross",
+    "x": 322.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 15.0,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 382.0,
+    "y": 385.0
+   },
+   "tick": 37,
+   "world_hash": "108493b3821e53c5712515ae71e2d3bed5c5f3c4f8d84cce5bcb92c15a5436cf"
+  },
+  {
+   "child": {
+    "clip": "child.reach",
+    "frame": 55.0,
+    "side": "disc",
+    "state": "approach",
+    "touching": false
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 45.938,
+    "heading": "edge",
+    "phase": 24.5,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "cross",
+    "x": 330.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 16.0,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 390.0,
+    "y": 385.0
+   },
+   "tick": 38,
+   "world_hash": "b656a9a6ea897ddfa3fc2ef640b83456adc2b48cd7dea2ebd11fd98f85d668e0"
+  },
+  {
+   "child": {
+    "clip": "child.reach",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "approach",
+    "touching": false
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 37.938,
+    "heading": "edge",
+    "phase": 25.5,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "cross",
+    "x": 338.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 17.0,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 398.0,
+    "y": 385.0
+   },
+   "tick": 39,
+   "world_hash": "6ec23c96163ed395e250dc6f704a274b2a5236c5b7ba2274b096aa33a425b69d"
+  },
+  {
+   "child": {
+    "clip": "child.hold_touch",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "touch",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 29.938,
+    "heading": "edge",
+    "phase": 26.5,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "cross",
+    "x": 346.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 18.0,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 406.0,
+    "y": 385.0
+   },
+   "tick": 40,
+   "world_hash": "71aeac6d594c078eb4edbfefc7041dd6b6aa1a8e867973c34d9d19c39e637579"
+  },
+  {
+   "child": {
+    "clip": "child.hold_touch",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "touch",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 21.938,
+    "heading": "edge",
+    "phase": 27.5,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "cross",
+    "x": 354.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 19.0,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 414.0,
+    "y": 385.0
+   },
+   "tick": 41,
+   "world_hash": "ad5dc1f48815e9233f132652b06c9e1fd6b2a646dcb2097bff36f58f3c1e26d5"
+  },
+  {
+   "child": {
+    "clip": "child.hold_touch",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "touch",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 13.938,
+    "heading": "edge",
+    "phase": 28.5,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "cross",
+    "x": 362.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 20.0,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 422.0,
+    "y": 385.0
+   },
+   "tick": 42,
+   "world_hash": "0a7d24c4b40c27ee340896cded184632d862afe468ade0e23991b7e5e46382d4"
+  },
+  {
+   "child": {
+    "clip": "child.hold_touch",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "touch",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 5.938,
+    "heading": "edge",
+    "phase": 29.5,
+    "scale": 1.0,
+    "side": "disc",
+    "state": "cross",
+    "x": 370.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 21.0,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 430.0,
+    "y": 385.0
+   },
+   "tick": 43,
+   "world_hash": "d82c3d926656a19237fe74ba8101f7dedec9dda1a91247438a0f7d99acfaf9fa"
+  },
+  {
+   "child": {
+    "clip": "child.hold_touch",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "touch",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 30.5,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 378.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 22.0,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 438.0,
+    "y": 385.0
+   },
+   "tick": 44,
+   "world_hash": "4cc9d11e871f8f8b3ae70894d2d3726890e49f6030fd2ce97cb1a6323d33e573"
+  },
+  {
+   "child": {
+    "clip": "child.hold_touch",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "touch",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 31.5,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 386.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 23.0,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 446.0,
+    "y": 385.0
+   },
+   "tick": 45,
+   "world_hash": "cad90f33ee54c7ca06385366aca05796ff3114b951c02806b401d8a0c4a61346"
+  },
+  {
+   "child": {
+    "clip": "child.hold_touch",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "touch",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 32.5,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 394.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 24.0,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 454.0,
+    "y": 385.0
+   },
+   "tick": 46,
+   "world_hash": "86aedb7c5d9867f425f8ef66817bcb8b69789a07da3e851d82d296eccfc88d50"
+  },
+  {
+   "child": {
+    "clip": "child.hold_touch",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "touch",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 33.5,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 402.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 25.0,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 462.0,
+    "y": 385.0
+   },
+   "tick": 47,
+   "world_hash": "d7a0598a53030ccc0ac5a726b1483039c26dd777ae68f49a327880eb64236add"
+  },
+  {
+   "child": {
+    "clip": "child.hold_touch",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "touch",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 34.5,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 410.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 26.0,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 470.0,
+    "y": 385.0
+   },
+   "tick": 48,
+   "world_hash": "3aaf1a04cb9d3f1c3b5c931c52d38fa33e0f0cdc7c34eecb11970068dd4c7bbc"
+  },
+  {
+   "child": {
+    "clip": "child.hold_touch",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "touch",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 35.5,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 418.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 27.0,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 478.0,
+    "y": 385.0
+   },
+   "tick": 49,
+   "world_hash": "b420c16bb43fc1b6fe82b531518799a3253a4e596e9b1329e6fe76445a7d2d06"
+  },
+  {
+   "child": {
+    "clip": "child.hold_touch",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "touch",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 36.5,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 426.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 28.0,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 486.0,
+    "y": 385.0
+   },
+   "tick": 50,
+   "world_hash": "218308b65de9de29ccd8039b1481fe566f20556757f69bd4732ac6f87f840d9d"
+  },
+  {
+   "child": {
+    "clip": "child.hold_touch",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "touch",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 37.5,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 434.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 29.0,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 494.0,
+    "y": 385.0
+   },
+   "tick": 51,
+   "world_hash": "1c13f6ffaec10a17636651d60badb73a91768ae15a9761f4459d5cbcf36d15bb"
+  },
+  {
+   "child": {
+    "clip": "child.hold_touch",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "touch",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 38.5,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 442.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 30.0,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 502.0,
+    "y": 385.0
+   },
+   "tick": 52,
+   "world_hash": "5d70226e4614babee67d8c469a4513a2be1ab8d431b180e9bdc219a5da722e78"
+  },
+  {
+   "child": {
+    "clip": "child.hold_touch",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "touch",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 39.5,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 450.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 31.0,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 510.0,
+    "y": 385.0
+   },
+   "tick": 53,
+   "world_hash": "b8449cbc65060a8773a87713a092f0b176e7131b73f43423a6ac84084e45f5b2"
+  },
+  {
+   "child": {
+    "clip": "child.hold_touch",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "touch",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 40.5,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 458.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 32.0,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 518.0,
+    "y": 385.0
+   },
+   "tick": 54,
+   "world_hash": "424c7eb0dfdc2266fa56ddcf639977fe8d0e5e7d8be1f229fa28ec17ca8499cd"
+  },
+  {
+   "child": {
+    "clip": "child.hold_touch",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "touch",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 41.5,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 466.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 33.0,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 526.0,
+    "y": 385.0
+   },
+   "tick": 55,
+   "world_hash": "492e4952f110981d2589051c2c71494d5e65f38587ad041aad6daa27ebc3f16c"
+  },
+  {
+   "child": {
+    "clip": "child.hold_touch",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "touch",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 42.5,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 474.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 34.0,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 534.0,
+    "y": 385.0
+   },
+   "tick": 56,
+   "world_hash": "44290f590d1b70fb3da9a72ac03d48fc1da2a5aa11dcf213a6f5dc3b84e7cc9e"
+  },
+  {
+   "child": {
+    "clip": "child.hold_touch",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "touch",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 43.5,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 482.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 35.0,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 542.0,
+    "y": 385.0
+   },
+   "tick": 57,
+   "world_hash": "afc90fad6013a12839a5dbfafb4e889450114a7413dd25ca739439bf9c77da13"
+  },
+  {
+   "child": {
+    "clip": "child.hold_touch",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "touch",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 44.5,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 490.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 36.0,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 550.0,
+    "y": 385.0
+   },
+   "tick": 58,
+   "world_hash": "f46bbe1168ceee696520646866b8c3da421a5b5f1e9239968d5add78d5f974a0"
+  },
+  {
+   "child": {
+    "clip": "child.hold_touch",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "touch",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 45.5,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 498.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 37.0,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 558.0,
+    "y": 385.0
+   },
+   "tick": 59,
+   "world_hash": "a5bfead6ed92cef36d6d6c7006713caae9d8db1e4cdfd6059d3239d93ba98926"
+  },
+  {
+   "child": {
+    "clip": "child.hold_touch",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "touch",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 46.5,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 506.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 38.0,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 566.0,
+    "y": 385.0
+   },
+   "tick": 60,
+   "world_hash": "17a7ed4dcc6cd7677f56903fb7a3aea8c25200a7478ea9a12cb1775682977b8f"
+  },
+  {
+   "child": {
+    "clip": "child.hold_touch",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "touch",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 47.5,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 514.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 39.0,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 574.0,
+    "y": 385.0
+   },
+   "tick": 61,
+   "world_hash": "44be31b9ebf188da806166c9bd225629b2227480b643947cbf0a968401e8a144"
+  },
+  {
+   "child": {
+    "clip": "child.hold_touch",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "touch",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 48.5,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 522.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 40.0,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 582.0,
+    "y": 385.0
+   },
+   "tick": 62,
+   "world_hash": "551614319041857fce1c3bf036aa47996cfef6c045f3a891a0edf735a3b418a9"
+  },
+  {
+   "child": {
+    "clip": "child.hold_touch",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "touch",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 49.5,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 530.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 41.0,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 590.0,
+    "y": 385.0
+   },
+   "tick": 63,
+   "world_hash": "b48ae9a34d86a63f0350d2326f5bc36ead3329783ce11b743197b226f143eb43"
+  },
+  {
+   "child": {
+    "clip": "child.hold_touch",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "touch",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 50.5,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 538.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 42.0,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 598.0,
+    "y": 385.0
+   },
+   "tick": 64,
+   "world_hash": "6c8cc42ccf5e6fd9a324e1f9a7d9df52ad2e71e9b233a42c06c85ea878c6a2c4"
+  },
+  {
+   "child": {
+    "clip": "child.hold_touch",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "touch",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 51.5,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 546.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 43.0,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 606.0,
+    "y": 385.0
+   },
+   "tick": 65,
+   "world_hash": "ef1055ad690c31b41b9e6e6c68d20442320e7aa34e29aa1b50dd99664ee4e048"
+  },
+  {
+   "child": {
+    "clip": "child.hold_touch",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "touch",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 52.5,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 554.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 44.0,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 614.0,
+    "y": 385.0
+   },
+   "tick": 66,
+   "world_hash": "4b214d7b938719c72d91f2fb69c220a1165d4b2db04bfdfbe4d2f9d0e05b5d25"
+  },
+  {
+   "child": {
+    "clip": "child.hold_touch",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "touch",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 53.5,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 562.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 45.0,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 622.0,
+    "y": 385.0
+   },
+   "tick": 67,
+   "world_hash": "5db1024ed2f7da3c6a03e6d00aec82c64777dea82f912901e3751dca941372c6"
+  },
+  {
+   "child": {
+    "clip": "child.hold_touch",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "touch",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 54.5,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 570.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 46.0,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 630.0,
+    "y": 385.0
+   },
+   "tick": 68,
+   "world_hash": "d048d5fa9cdfff730947618e5da9d28980285a4713c76133a79c0bdccb7d902d"
+  },
+  {
+   "child": {
+    "clip": "child.hold_touch",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "touch",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 55.5,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 578.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 47.0,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 638.0,
+    "y": 385.0
+   },
+   "tick": 69,
+   "world_hash": "803c2e42e618518b9e6580b4bface00c1d53bfedabe3cd12eca119b06ac1ee2d"
+  },
+  {
+   "child": {
+    "clip": "child.hold_touch",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "touch",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 56.5,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 586.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 48.0,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 646.0,
+    "y": 385.0
+   },
+   "tick": 70,
+   "world_hash": "6d1ed3bc2f8cdca3361bf0a620984877baa08d5dd14326e5c89c9237ca4ac27a"
+  },
+  {
+   "child": {
+    "clip": "child.hold_touch",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "touch",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 57.5,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 594.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 49.0,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 654.0,
+    "y": 385.0
+   },
+   "tick": 71,
+   "world_hash": "97a844fa03e906b64a44905f6d4af97c9bcc5bba20aa2a5087c0b0e7b2462f50"
+  },
+  {
+   "child": {
+    "clip": "child.hold_touch",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "touch",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 58.5,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 602.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 50.0,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 662.0,
+    "y": 385.0
+   },
+   "tick": 72,
+   "world_hash": "cbf946624efc34b5616fc7615fba9fd04353be96da9795ded30c6e3d84fc67c5"
+  },
+  {
+   "child": {
+    "clip": "child.hold_touch",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "touch",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 59.5,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 610.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 51.0,
+    "scale": 1.0,
+    "side": "ring",
+    "state": "cross",
+    "x": 670.0,
+    "y": 385.0
+   },
+   "tick": 73,
+   "world_hash": "cbf3c7451a237fd8efe78272440c8b5419fc8eefd8e91acca807577e97fefbf8"
+  },
+  {
+   "child": {
+    "clip": "child.hold_touch",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "touch",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 60.5,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 618.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 52.0,
+    "scale": 1.0,
+    "side": "ring",
+    "state": "cross",
+    "x": 678.0,
+    "y": 385.0
+   },
+   "tick": 74,
+   "world_hash": "08a8942d78352bcfdaa33d1e06cddb5ac193845ba2e08bb74ec73ffae6765f65"
+  },
+  {
+   "child": {
+    "clip": "child.hold_touch",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "touch",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 61.5,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 626.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.stand",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 52.0,
+    "scale": 1.0,
+    "side": "ring",
+    "state": "stop",
+    "x": 678.0,
+    "y": 385.0
+   },
+   "tick": 75,
+   "world_hash": "531693196f08f2045a4b7d6cb78d9d63847ddd4a453977e95d842b5a8498b0d2"
+  },
+  {
+   "child": {
+    "clip": "child.hold_touch",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "touch",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 62.5,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 634.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.stand",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 52.0,
+    "scale": 1.0,
+    "side": "ring",
+    "state": "stop",
+    "x": 678.0,
+    "y": 385.0
+   },
+   "tick": 76,
+   "world_hash": "a98722aa021f72c76e0e2028b1d6ca00c011cdb474f6b1988eb2db963a7d4879"
+  },
+  {
+   "child": {
+    "clip": "child.hold_touch",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "touch",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 63.5,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 642.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.stand",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 52.0,
+    "scale": 1.0,
+    "side": "ring",
+    "state": "stop",
+    "x": 678.0,
+    "y": 385.0
+   },
+   "tick": 77,
+   "world_hash": "8e50f69e3169330eaa3a548f1ad2e2183d34c23f4295043efce1e9f8ca9b1de7"
+  },
+  {
+   "child": {
+    "clip": "child.hold_touch",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "touch",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 64.5,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 650.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.stand",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 52.0,
+    "scale": 1.0,
+    "side": "ring",
+    "state": "stop",
+    "x": 678.0,
+    "y": 385.0
+   },
+   "tick": 78,
+   "world_hash": "adba82791e41f568158757596137efd5ce48bea780789526c29406649052cbaa"
+  },
+  {
+   "child": {
+    "clip": "child.hold_touch",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "touch",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 65.5,
+    "scale": 1.0,
+    "side": "lens",
+    "state": "cross",
+    "x": 658.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.stand",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 52.0,
+    "scale": 1.0,
+    "side": "ring",
+    "state": "stop",
+    "x": 678.0,
+    "y": 385.0
+   },
+   "tick": 79,
+   "world_hash": "01a1b1746bcda2b49d07d79b8022fe56730862b097a73d07caa9855db0e873dd"
+  },
+  {
+   "child": {
+    "clip": "child.hold_touch",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "touch",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 66.5,
+    "scale": 1.0,
+    "side": "ring",
+    "state": "cross",
+    "x": 666.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.stand",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 52.0,
+    "scale": 1.0,
+    "side": "ring",
+    "state": "stop",
+    "x": 678.0,
+    "y": 385.0
+   },
+   "tick": 80,
+   "world_hash": "dbba78270a1911ccf61f25f1cd7b8ba8684caba01f434c9a965486b2e3ab0ef3"
+  },
+  {
+   "child": {
+    "clip": "child.hold_touch",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "touch",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 67.5,
+    "scale": 1.0,
+    "side": "ring",
+    "state": "cross",
+    "x": 674.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.stand",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 52.0,
+    "scale": 1.0,
+    "side": "ring",
+    "state": "stop",
+    "x": 678.0,
+    "y": 385.0
+   },
+   "tick": 81,
+   "world_hash": "bf613333a4ade2c3dc3b16b4e00bd1a15489f18a0a8bac00bccd04ec46101881"
+  },
+  {
+   "child": {
+    "clip": "child.hold_touch",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "touch",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 68.5,
+    "scale": 1.0,
+    "side": "ring",
+    "state": "cross",
+    "x": 682.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.stand",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 52.0,
+    "scale": 1.0,
+    "side": "ring",
+    "state": "stop",
+    "x": 678.0,
+    "y": 385.0
+   },
+   "tick": 82,
+   "world_hash": "9b3c730a4de3ce88b199aedd9cfc88bbf486203a541a68eb5b0b50b25fcc6266"
+  },
+  {
+   "child": {
+    "clip": "child.hold_touch",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "touch",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.stand",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 68.5,
+    "scale": 1.0,
+    "side": "ring",
+    "state": "stop",
+    "x": 682.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.stand",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 52.0,
+    "scale": 1.0,
+    "side": "ring",
+    "state": "stop",
+    "x": 678.0,
+    "y": 385.0
+   },
+   "tick": 83,
+   "world_hash": "60729555772545053ec2dc22583c820924389e25eff5b1cff11130ec35827214"
+  },
+  {
+   "child": {
+    "clip": "child.hold_touch",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "touch",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.stand",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 68.5,
+    "scale": 1.0,
+    "side": "ring",
+    "state": "stop",
+    "x": 682.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.stand",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 52.0,
+    "scale": 1.0,
+    "side": "ring",
+    "state": "stop",
+    "x": 678.0,
+    "y": 385.0
+   },
+   "tick": 84,
+   "world_hash": "9746468e80d65b304136cdea304933ab58d9e0563f9f6ec505b8bd339e5509f9"
+  },
+  {
+   "child": {
+    "clip": "child.hold_touch",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "touch",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.stand",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 68.5,
+    "scale": 1.0,
+    "side": "ring",
+    "state": "stop",
+    "x": 682.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.stand",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 52.0,
+    "scale": 1.0,
+    "side": "ring",
+    "state": "stop",
+    "x": 678.0,
+    "y": 385.0
+   },
+   "tick": 85,
+   "world_hash": "ed9b4fc32fd4c72054534d0df50f2a971a7efe74a2ec398ecc52c8c0113ecde2"
+  },
+  {
+   "child": {
+    "clip": "child.hold_touch",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "touch",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.stand",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 68.5,
+    "scale": 1.0,
+    "side": "ring",
+    "state": "stop",
+    "x": 682.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.stand",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 52.0,
+    "scale": 1.0,
+    "side": "ring",
+    "state": "stop",
+    "x": 678.0,
+    "y": 385.0
+   },
+   "tick": 86,
+   "world_hash": "e8a64040d51329aa8c80f89925b11669225c2bf01b73cc060700128ae30967e6"
+  },
+  {
+   "child": {
+    "clip": "child.hold_touch",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "touch",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.stand",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 68.5,
+    "scale": 1.0,
+    "side": "ring",
+    "state": "stop",
+    "x": 682.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.stand",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 52.0,
+    "scale": 1.0,
+    "side": "ring",
+    "state": "stop",
+    "x": 678.0,
+    "y": 385.0
+   },
+   "tick": 87,
+   "world_hash": "6cc827c4b9e8cd3499f5d45252a75f7af807d15535a9126bd81a3111c7207f28"
+  },
+  {
+   "child": {
+    "clip": "child.hold_touch",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "touch",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.stand",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 68.5,
+    "scale": 1.0,
+    "side": "ring",
+    "state": "stop",
+    "x": 682.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.stand",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 52.0,
+    "scale": 1.0,
+    "side": "ring",
+    "state": "stop",
+    "x": 678.0,
+    "y": 385.0
+   },
+   "tick": 88,
+   "world_hash": "75ab6c98272fd86b2de7c14da5455550f4478a49b2944e9485b629736075a5e2"
+  },
+  {
+   "child": {
+    "clip": "child.hold_touch",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "touch",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.stand",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 68.5,
+    "scale": 1.0,
+    "side": "ring",
+    "state": "stop",
+    "x": 682.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.stand",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 52.0,
+    "scale": 1.0,
+    "side": "ring",
+    "state": "stop",
+    "x": 678.0,
+    "y": 385.0
+   },
+   "tick": 89,
+   "world_hash": "6c91b600e9a9194fcdc2c893cad421f4f225ecc9b6503771a2acafbde7ee26ff"
+  },
+  {
+   "child": {
+    "clip": "child.hold_touch",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "touch",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.stand",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 68.5,
+    "scale": 1.0,
+    "side": "ring",
+    "state": "stop",
+    "x": 682.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.stand",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 52.0,
+    "scale": 1.0,
+    "side": "ring",
+    "state": "stop",
+    "x": 678.0,
+    "y": 385.0
+   },
+   "tick": 90,
+   "world_hash": "2cd56e8baf2c181f92ee5c3a8586fd139c33c6929bddcad1af460336562a56e8"
+  },
+  {
+   "child": {
+    "clip": "child.hold_touch",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "touch",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.stand",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 68.5,
+    "scale": 1.0,
+    "side": "ring",
+    "state": "stop",
+    "x": 682.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.stand",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 52.0,
+    "scale": 1.0,
+    "side": "ring",
+    "state": "stop",
+    "x": 678.0,
+    "y": 385.0
+   },
+   "tick": 91,
+   "world_hash": "becc68f1bcc519a50855c3d033d765b5a0c9b4ea1298a245417dec615329af9b"
+  },
+  {
+   "child": {
+    "clip": "child.hold_touch",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "touch",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.stand",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 68.5,
+    "scale": 1.0,
+    "side": "ring",
+    "state": "stop",
+    "x": 682.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.stand",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 52.0,
+    "scale": 1.0,
+    "side": "ring",
+    "state": "stop",
+    "x": 678.0,
+    "y": 385.0
+   },
+   "tick": 92,
+   "world_hash": "9cadbeb7aae152345adbe619ceff09bdb5843917cba239db6b2eb8a4b8ad473e"
+  },
+  {
+   "child": {
+    "clip": "child.hold_touch",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "touch",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.stand",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 68.5,
+    "scale": 1.0,
+    "side": "ring",
+    "state": "stop",
+    "x": 682.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.stand",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 52.0,
+    "scale": 1.0,
+    "side": "ring",
+    "state": "stop",
+    "x": 678.0,
+    "y": 385.0
+   },
+   "tick": 93,
+   "world_hash": "f2056416d8ee27a912fdbdd9a6c057f406b2ff714239862edc8385ffe935ccb5"
+  },
+  {
+   "child": {
+    "clip": "child.hold_touch",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "touch",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.stand",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 68.5,
+    "scale": 1.0,
+    "side": "ring",
+    "state": "stop",
+    "x": 682.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.stand",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 52.0,
+    "scale": 1.0,
+    "side": "ring",
+    "state": "stop",
+    "x": 678.0,
+    "y": 385.0
+   },
+   "tick": 94,
+   "world_hash": "963be154eb3ed4ac20c413b132ba8b7d2c3261a402f7767631dd182bcd3519cf"
+  },
+  {
+   "child": {
+    "clip": "child.hold_touch",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "touch",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.stand",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 68.5,
+    "scale": 1.0,
+    "side": "ring",
+    "state": "stop",
+    "x": 682.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.stand",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 52.0,
+    "scale": 1.0,
+    "side": "ring",
+    "state": "stop",
+    "x": 678.0,
+    "y": 385.0
+   },
+   "tick": 95,
+   "world_hash": "3eb15646432d8d0c527530eb6e9f8db578d198378eb780761872c947f91d8bd7"
+  },
+  {
+   "child": {
+    "clip": "child.hold_touch",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "touch",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.stand",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 68.5,
+    "scale": 1.0,
+    "side": "ring",
+    "state": "stop",
+    "x": 682.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.stand",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 52.0,
+    "scale": 1.0,
+    "side": "ring",
+    "state": "stop",
+    "x": 678.0,
+    "y": 385.0
+   },
+   "tick": 96,
+   "world_hash": "35c908bac6afdcc73ecc67db348e3ced47f886d518d57017941070498d3bfa86"
+  },
+  {
+   "child": {
+    "clip": "child.hold_touch",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "touch",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.stand",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 68.5,
+    "scale": 1.0,
+    "side": "ring",
+    "state": "stop",
+    "x": 682.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.stand",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 52.0,
+    "scale": 1.0,
+    "side": "ring",
+    "state": "stop",
+    "x": 678.0,
+    "y": 385.0
+   },
+   "tick": 97,
+   "world_hash": "52b5e5443b96686d1fd6b89e1f3ef8bf3d0e11e47a08779cae9fdf83dfd44d8b"
+  },
+  {
+   "child": {
+    "clip": "child.hold_touch",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "touch",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.stand",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 68.5,
+    "scale": 1.0,
+    "side": "ring",
+    "state": "stop",
+    "x": 682.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.stand",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 52.0,
+    "scale": 1.0,
+    "side": "ring",
+    "state": "stop",
+    "x": 678.0,
+    "y": 385.0
+   },
+   "tick": 98,
+   "world_hash": "3e671de88724190464ec4e013b44dc7e8d3c9cdd5ce6b9ec1bdf7d8a8c4f2e4f"
+  },
+  {
+   "child": {
+    "clip": "child.hold_touch",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "touch",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.stand",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 68.5,
+    "scale": 1.0,
+    "side": "ring",
+    "state": "stop",
+    "x": 682.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.stand",
+    "distance_to_edge": 0.0,
+    "heading": "edge",
+    "phase": 52.0,
+    "scale": 1.0,
+    "side": "ring",
+    "state": "stop",
+    "x": 678.0,
+    "y": 385.0
+   },
+   "tick": 99,
+   "world_hash": "e65be1dbec7e38d77c9353c1ea754a7005af790f242e67b3cdbb7b5c5c919e10"
+  },
+  {
+   "child": {
+    "clip": "child.refuse_hold",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "refuse",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.turn",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 68.5,
+    "scale": 1.0,
+    "side": "ring",
+    "state": "turn",
+    "x": 682.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.turn",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 52.0,
+    "scale": 1.0,
+    "side": "ring",
+    "state": "turn",
+    "x": 678.0,
+    "y": 385.0
+   },
+   "tick": 100,
+   "world_hash": "6a02032fc0537850b9f0a28a78b354bb202d971b05fb6d8a574ce0ceee00004f"
+  },
+  {
+   "child": {
+    "clip": "child.refuse_hold",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "refuse",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.turn",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 68.5,
+    "scale": 1.0,
+    "side": "ring",
+    "state": "turn",
+    "x": 682.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.turn",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 52.0,
+    "scale": 1.0,
+    "side": "ring",
+    "state": "turn",
+    "x": 678.0,
+    "y": 385.0
+   },
+   "tick": 101,
+   "world_hash": "6785f57f0c338abab1df7a328c531b40bda407a7ebbf54da5fd8dafaa543cb8c"
+  },
+  {
+   "child": {
+    "clip": "child.refuse_hold",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "refuse",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.turn",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 68.5,
+    "scale": 1.0,
+    "side": "ring",
+    "state": "turn",
+    "x": 682.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.turn",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 52.0,
+    "scale": 1.0,
+    "side": "ring",
+    "state": "turn",
+    "x": 678.0,
+    "y": 385.0
+   },
+   "tick": 102,
+   "world_hash": "c3d6a563cfaa35fffeb305a6ae298585442b1cadf54cbf7942cc26aabe6e8213"
+  },
+  {
+   "child": {
+    "clip": "child.refuse_hold",
+    "frame": 56.0,
+    "side": "disc",
+    "state": "refuse",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.turn",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 68.5,
+    "scale": 1.0,
+    "side": "ring",
+    "state": "turn",
+    "x": 682.0,
+    "y": 385.0
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.turn",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 52.0,
+    "scale": 1.0,
+    "side": "ring",
+    "state": "turn",
+    "x": 678.0,
+    "y": 385.0
+   },
+   "tick": 103,
+   "world_hash": "5f63394e1de15e13ead6bbc02bc14ddfca57bf863a83fd3e896430227f226e82"
+  },
+  {
+   "child": {
+    "clip": "child.turn_head",
+    "frame": 58.5,
+    "side": "disc",
+    "state": "look_back",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 69.5,
+    "scale": 0.991,
+    "side": "ring",
+    "state": "walk",
+    "x": 683.353,
+    "y": 383.29
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 53.0,
+    "scale": 0.991,
+    "side": "ring",
+    "state": "walk",
+    "x": 679.413,
+    "y": 383.339
+   },
+   "tick": 104,
+   "world_hash": "e475a84db88432e9784d1e63fbd95f7255cde0772038cc765e0f8829d82db316"
+  },
+  {
+   "child": {
+    "clip": "child.turn_head",
+    "frame": 61.0,
+    "side": "disc",
+    "state": "look_back",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 70.5,
+    "scale": 0.98208,
+    "side": "ring",
+    "state": "walk",
+    "x": 684.693,
+    "y": 381.595
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 54.0,
+    "scale": 0.98208,
+    "side": "ring",
+    "state": "walk",
+    "x": 680.813,
+    "y": 381.693
+   },
+   "tick": 105,
+   "world_hash": "585140774c610f0c54b816342d3f8ff3de40b9968cb675481b2e81d0be9b61eb"
+  },
+  {
+   "child": {
+    "clip": "child.turn_head",
+    "frame": 63.5,
+    "side": "disc",
+    "state": "look_back",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 71.5,
+    "scale": 0.97324,
+    "side": "ring",
+    "state": "walk",
+    "x": 686.021,
+    "y": 379.916
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 55.0,
+    "scale": 0.97324,
+    "side": "ring",
+    "state": "walk",
+    "x": 682.2,
+    "y": 380.062
+   },
+   "tick": 106,
+   "world_hash": "72fe354f421862efe2dd474e40955c861d3e715fe9041e871f64bbcf01895c1c"
+  },
+  {
+   "child": {
+    "clip": "child.turn_head",
+    "frame": 66.0,
+    "side": "disc",
+    "state": "look_back",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 72.5,
+    "scale": 0.96448,
+    "side": "ring",
+    "state": "walk",
+    "x": 687.337,
+    "y": 378.252
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 56.0,
+    "scale": 0.96448,
+    "side": "ring",
+    "state": "walk",
+    "x": 683.575,
+    "y": 378.446
+   },
+   "tick": 107,
+   "world_hash": "35b3adcf4b8ba02704c141be5a1d8fd50d7a02fe4f5bb093382b901cb6b04452"
+  },
+  {
+   "child": {
+    "clip": "child.turn_head",
+    "frame": 68.5,
+    "side": "disc",
+    "state": "look_back",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 73.5,
+    "scale": 0.9558,
+    "side": "ring",
+    "state": "walk",
+    "x": 688.642,
+    "y": 376.603
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 57.0,
+    "scale": 0.9558,
+    "side": "ring",
+    "state": "walk",
+    "x": 684.938,
+    "y": 376.844
+   },
+   "tick": 108,
+   "world_hash": "50eed9c54fa0af0b707f7ec13eadfe4371c70f27f6afac1da73cbcc9f726d7c1"
+  },
+  {
+   "child": {
+    "clip": "child.turn_head",
+    "frame": 71.0,
+    "side": "disc",
+    "state": "look_back",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 74.5,
+    "scale": 0.9472,
+    "side": "ring",
+    "state": "walk",
+    "x": 689.935,
+    "y": 374.969
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 58.0,
+    "scale": 0.9472,
+    "side": "ring",
+    "state": "walk",
+    "x": 686.288,
+    "y": 375.257
+   },
+   "tick": 109,
+   "world_hash": "79c745bdc2f63edc7a10c12a62a6364df93c65e44a9b38e6619f1aa64a534f39"
+  },
+  {
+   "child": {
+    "clip": "child.turn_head",
+    "frame": 73.5,
+    "side": "disc",
+    "state": "look_back",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 75.5,
+    "scale": 0.93868,
+    "side": "ring",
+    "state": "walk",
+    "x": 691.216,
+    "y": 373.349
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 59.0,
+    "scale": 0.93868,
+    "side": "ring",
+    "state": "walk",
+    "x": 687.626,
+    "y": 373.684
+   },
+   "tick": 110,
+   "world_hash": "e2e17d2b92012b7c765cde7b05887ddc242016642a929bb443a81eee40fd8ec5"
+  },
+  {
+   "child": {
+    "clip": "child.turn_head",
+    "frame": 76.0,
+    "side": "disc",
+    "state": "look_back",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 76.5,
+    "scale": 0.93023,
+    "side": "ring",
+    "state": "walk",
+    "x": 692.486,
+    "y": 371.744
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 60.0,
+    "scale": 0.93023,
+    "side": "ring",
+    "state": "walk",
+    "x": 688.952,
+    "y": 372.125
+   },
+   "tick": 111,
+   "world_hash": "6eee2034e0f3b26ef3489779541a192cccac5ac5b3e83a0c42f53ff420c74038"
+  },
+  {
+   "child": {
+    "clip": "child.turn_head",
+    "frame": 78.5,
+    "side": "disc",
+    "state": "look_back",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 77.5,
+    "scale": 0.92186,
+    "side": "ring",
+    "state": "walk",
+    "x": 693.744,
+    "y": 370.153
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 61.0,
+    "scale": 0.92186,
+    "side": "ring",
+    "state": "walk",
+    "x": 690.266,
+    "y": 370.58
+   },
+   "tick": 112,
+   "world_hash": "76b2584871013932670ca0a4a2d0507917ba5aba21724f847fdb1480729dce4f"
+  },
+  {
+   "child": {
+    "clip": "child.turn_head",
+    "frame": 81.0,
+    "side": "disc",
+    "state": "look_back",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 78.5,
+    "scale": 0.91356,
+    "side": "ring",
+    "state": "walk",
+    "x": 694.991,
+    "y": 368.577
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 62.0,
+    "scale": 0.91356,
+    "side": "ring",
+    "state": "walk",
+    "x": 691.568,
+    "y": 369.049
+   },
+   "tick": 113,
+   "world_hash": "ea3b7af18654b99905bfca980f4192398f4ab7efed73dde14575bf299ce58842"
+  },
+  {
+   "child": {
+    "clip": "child.turn_head",
+    "frame": 83.5,
+    "side": "disc",
+    "state": "look_back",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 79.5,
+    "scale": 0.90534,
+    "side": "ring",
+    "state": "walk",
+    "x": 696.227,
+    "y": 367.015
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 63.0,
+    "scale": 0.90534,
+    "side": "ring",
+    "state": "walk",
+    "x": 692.859,
+    "y": 367.532
+   },
+   "tick": 114,
+   "world_hash": "e01b48fcfc482cbf264a9d4e60cedaa49265f5dedce9c5184769a2ee12073666"
+  },
+  {
+   "child": {
+    "clip": "child.turn_head",
+    "frame": 86.0,
+    "side": "disc",
+    "state": "look_back",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 80.5,
+    "scale": 0.89719,
+    "side": "ring",
+    "state": "walk",
+    "x": 697.452,
+    "y": 365.467
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 64.0,
+    "scale": 0.89719,
+    "side": "ring",
+    "state": "walk",
+    "x": 694.138,
+    "y": 366.029
+   },
+   "tick": 115,
+   "world_hash": "bcd5c7129dc73be2e32dec33311c45b07cd187111eb6e2cfcde071a81ed1c7b5"
+  },
+  {
+   "child": {
+    "clip": "child.turn_head",
+    "frame": 88.5,
+    "side": "disc",
+    "state": "look_back",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 81.5,
+    "scale": 0.88912,
+    "side": "ring",
+    "state": "walk",
+    "x": 698.666,
+    "y": 363.933
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 65.0,
+    "scale": 0.88912,
+    "side": "ring",
+    "state": "walk",
+    "x": 695.406,
+    "y": 364.539
+   },
+   "tick": 116,
+   "world_hash": "67a9eba7495522bec170b6f8767f9abac25863af2173d54bbfd62dd173fa18fd"
+  },
+  {
+   "child": {
+    "clip": "child.turn_head",
+    "frame": 91.0,
+    "side": "disc",
+    "state": "look_back",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 82.5,
+    "scale": 0.88112,
+    "side": "ring",
+    "state": "walk",
+    "x": 699.869,
+    "y": 362.413
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 66.0,
+    "scale": 0.88112,
+    "side": "ring",
+    "state": "walk",
+    "x": 696.662,
+    "y": 363.063
+   },
+   "tick": 117,
+   "world_hash": "4a8a86045ea6d3d534c9bc887da3683fe92155da0c88829c6ebca9ad066654aa"
+  },
+  {
+   "child": {
+    "clip": "child.turn_head",
+    "frame": 93.5,
+    "side": "disc",
+    "state": "look_back",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 83.5,
+    "scale": 0.87319,
+    "side": "ring",
+    "state": "walk",
+    "x": 701.061,
+    "y": 360.906
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 67.0,
+    "scale": 0.87319,
+    "side": "ring",
+    "state": "walk",
+    "x": 697.907,
+    "y": 361.6
+   },
+   "tick": 118,
+   "world_hash": "70e340f83e2ac0f1eca845fe762ef5a4ca40d762bb46373116d35e0296f4a7f6"
+  },
+  {
+   "child": {
+    "clip": "child.turn_head",
+    "frame": 96.0,
+    "side": "disc",
+    "state": "look_back",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 84.5,
+    "scale": 0.86533,
+    "side": "ring",
+    "state": "walk",
+    "x": 702.242,
+    "y": 359.413
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 68.0,
+    "scale": 0.86533,
+    "side": "ring",
+    "state": "walk",
+    "x": 699.141,
+    "y": 360.15
+   },
+   "tick": 119,
+   "world_hash": "9f5b4a4a962ff38f839c21775c1c9cc6d63f0073a147af43998fcd1ad86a484f"
+  },
+  {
+   "child": {
+    "clip": "child.turn_head",
+    "frame": 98.5,
+    "side": "disc",
+    "state": "look_back",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 85.5,
+    "scale": 0.85754,
+    "side": "ring",
+    "state": "walk",
+    "x": 703.412,
+    "y": 357.933
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 69.0,
+    "scale": 0.85754,
+    "side": "ring",
+    "state": "walk",
+    "x": 700.363,
+    "y": 358.713
+   },
+   "tick": 120,
+   "world_hash": "7a4ca8a61de1b9c3767ce9e801a6cb397238cbcb9b283d65e8ccdf4c1735e2cd"
+  },
+  {
+   "child": {
+    "clip": "child.turn_head",
+    "frame": 101.0,
+    "side": "disc",
+    "state": "look_back",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 86.5,
+    "scale": 0.84982,
+    "side": "ring",
+    "state": "walk",
+    "x": 704.572,
+    "y": 356.467
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 70.0,
+    "scale": 0.84982,
+    "side": "ring",
+    "state": "walk",
+    "x": 701.574,
+    "y": 357.289
+   },
+   "tick": 121,
+   "world_hash": "dd08c51c9f69507774cc33c954d45ec5840d3ec462e6a81238c3978b51211ad9"
+  },
+  {
+   "child": {
+    "clip": "child.turn_head",
+    "frame": 103.5,
+    "side": "disc",
+    "state": "look_back",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 87.5,
+    "scale": 0.84217,
+    "side": "ring",
+    "state": "walk",
+    "x": 705.721,
+    "y": 355.014
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 71.0,
+    "scale": 0.84217,
+    "side": "ring",
+    "state": "walk",
+    "x": 702.775,
+    "y": 355.878
+   },
+   "tick": 122,
+   "world_hash": "df75f803b4f6a26b948048bf07ee29c5bc313d65a5b3a064399b267754abc224"
+  },
+  {
+   "child": {
+    "clip": "child.turn_head",
+    "frame": 106.0,
+    "side": "disc",
+    "state": "look_back",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 88.5,
+    "scale": 0.83459,
+    "side": "ring",
+    "state": "walk",
+    "x": 706.86,
+    "y": 353.574
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 72.0,
+    "scale": 0.83459,
+    "side": "ring",
+    "state": "walk",
+    "x": 703.965,
+    "y": 354.48
+   },
+   "tick": 123,
+   "world_hash": "0843529023f7d4f22249e57962de52b9da4c8bce1e3da02f8d9871ecf6e00d07"
+  },
+  {
+   "child": {
+    "clip": "child.turn_head",
+    "frame": 108.5,
+    "side": "disc",
+    "state": "look_back",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 89.5,
+    "scale": 0.82708,
+    "side": "ring",
+    "state": "walk",
+    "x": 707.989,
+    "y": 352.147
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 73.0,
+    "scale": 0.82708,
+    "side": "ring",
+    "state": "walk",
+    "x": 705.144,
+    "y": 353.094
+   },
+   "tick": 124,
+   "world_hash": "86e5b7b012acf52a324ca3b18838eade95267256742c81b57dd79536ee7d9eb5"
+  },
+  {
+   "child": {
+    "clip": "child.turn_head",
+    "frame": 111.0,
+    "side": "disc",
+    "state": "look_back",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 90.5,
+    "scale": 0.81964,
+    "side": "ring",
+    "state": "walk",
+    "x": 709.108,
+    "y": 350.733
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 74.0,
+    "scale": 0.81964,
+    "side": "ring",
+    "state": "walk",
+    "x": 706.312,
+    "y": 351.721
+   },
+   "tick": 125,
+   "world_hash": "5c7415245bcd5e8bd0c8644f66a1f087dbfae819b2e1edd04022cf0fb9f9903a"
+  },
+  {
+   "child": {
+    "clip": "child.turn_head",
+    "frame": 113.5,
+    "side": "disc",
+    "state": "look_back",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 91.5,
+    "scale": 0.81226,
+    "side": "ring",
+    "state": "walk",
+    "x": 710.217,
+    "y": 349.331
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 75.0,
+    "scale": 0.81226,
+    "side": "ring",
+    "state": "walk",
+    "x": 707.47,
+    "y": 350.36
+   },
+   "tick": 126,
+   "world_hash": "d8936e04ac028c9d70275d48e18ddecfd798e13520210e2637f65d6fe003b3bb"
+  },
+  {
+   "child": {
+    "clip": "child.turn_head",
+    "frame": 116.0,
+    "side": "disc",
+    "state": "look_back",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 92.5,
+    "scale": 0.80495,
+    "side": "ring",
+    "state": "walk",
+    "x": 711.316,
+    "y": 347.942
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 76.0,
+    "scale": 0.80495,
+    "side": "ring",
+    "state": "walk",
+    "x": 708.617,
+    "y": 349.011
+   },
+   "tick": 127,
+   "world_hash": "7bdef0a0fa891150ed479de64a555fd81496dfec380d5b7422964912e5c83e15"
+  },
+  {
+   "child": {
+    "clip": "child.turn_head",
+    "frame": 118.5,
+    "side": "disc",
+    "state": "look_back",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 93.5,
+    "scale": 0.79771,
+    "side": "ring",
+    "state": "walk",
+    "x": 712.405,
+    "y": 346.566
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 77.0,
+    "scale": 0.79771,
+    "side": "ring",
+    "state": "walk",
+    "x": 709.754,
+    "y": 347.674
+   },
+   "tick": 128,
+   "world_hash": "438b69ee4f313e1caef05cb098239bb688879fba0d3f9750139d60305e604b64"
+  },
+  {
+   "child": {
+    "clip": "child.turn_head",
+    "frame": 121.0,
+    "side": "disc",
+    "state": "look_back",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 94.5,
+    "scale": 0.79053,
+    "side": "ring",
+    "state": "walk",
+    "x": 713.484,
+    "y": 345.202
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 78.0,
+    "scale": 0.79053,
+    "side": "ring",
+    "state": "walk",
+    "x": 710.881,
+    "y": 346.349
+   },
+   "tick": 129,
+   "world_hash": "55f4f9a6007c22a3155e50a7849bce58b5ec8a7532b740cf8abb39d6b9839f0d"
+  },
+  {
+   "child": {
+    "clip": "child.turn_head",
+    "frame": 123.5,
+    "side": "disc",
+    "state": "look_back",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 95.5,
+    "scale": 0.78342,
+    "side": "ring",
+    "state": "walk",
+    "x": 714.553,
+    "y": 343.85
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 79.0,
+    "scale": 0.78342,
+    "side": "ring",
+    "state": "walk",
+    "x": 711.998,
+    "y": 345.036
+   },
+   "tick": 130,
+   "world_hash": "08f743bea2a2cb19b1510689639f24c593283bca44eb15522197867510678cb1"
+  },
+  {
+   "child": {
+    "clip": "child.turn_head",
+    "frame": 126.0,
+    "side": "disc",
+    "state": "look_back",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 96.5,
+    "scale": 0.77637,
+    "side": "ring",
+    "state": "walk",
+    "x": 715.613,
+    "y": 342.51
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 80.0,
+    "scale": 0.77637,
+    "side": "ring",
+    "state": "walk",
+    "x": 713.105,
+    "y": 343.735
+   },
+   "tick": 131,
+   "world_hash": "651d4a0d723af8bb0172beaf22f246c6025d190af7908bf511efec973f823de3"
+  },
+  {
+   "child": {
+    "clip": "child.turn_head",
+    "frame": 128.5,
+    "side": "disc",
+    "state": "look_back",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 97.5,
+    "scale": 0.76938,
+    "side": "ring",
+    "state": "walk",
+    "x": 716.663,
+    "y": 341.182
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 81.0,
+    "scale": 0.76938,
+    "side": "ring",
+    "state": "walk",
+    "x": 714.202,
+    "y": 342.446
+   },
+   "tick": 132,
+   "world_hash": "541c040b8ffd45b7a08a5e41bcda5be2ddd5a80565e2a423d008ddfee72dafa8"
+  },
+  {
+   "child": {
+    "clip": "child.turn_head",
+    "frame": 131.0,
+    "side": "disc",
+    "state": "look_back",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 98.5,
+    "scale": 0.76246,
+    "side": "ring",
+    "state": "walk",
+    "x": 717.704,
+    "y": 339.866
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 82.0,
+    "scale": 0.76246,
+    "side": "ring",
+    "state": "walk",
+    "x": 715.289,
+    "y": 341.168
+   },
+   "tick": 133,
+   "world_hash": "0d2314114c0047240c9baffc23a88405ddb886ba0d0421bd5108e225a5067490"
+  },
+  {
+   "child": {
+    "clip": "child.turn_head",
+    "frame": 133.5,
+    "side": "disc",
+    "state": "look_back",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 99.5,
+    "scale": 0.7556,
+    "side": "ring",
+    "state": "walk",
+    "x": 718.735,
+    "y": 338.562
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 83.0,
+    "scale": 0.7556,
+    "side": "ring",
+    "state": "walk",
+    "x": 716.366,
+    "y": 339.902
+   },
+   "tick": 134,
+   "world_hash": "b9bdbc6e5402330f76f919ac324db55d7d04dd9e9ae6551f199ad8531322ef3c"
+  },
+  {
+   "child": {
+    "clip": "child.turn_head",
+    "frame": 136.0,
+    "side": "disc",
+    "state": "look_back",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 100.5,
+    "scale": 0.7488,
+    "side": "ring",
+    "state": "walk",
+    "x": 719.757,
+    "y": 337.27
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 84.0,
+    "scale": 0.7488,
+    "side": "ring",
+    "state": "walk",
+    "x": 717.433,
+    "y": 338.647
+   },
+   "tick": 135,
+   "world_hash": "274a74ca0f2e21654d58535768014eb3a1877c53d73b3d9b9bff5463f2e711f9"
+  },
+  {
+   "child": {
+    "clip": "child.turn_head",
+    "frame": 138.5,
+    "side": "disc",
+    "state": "look_back",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 101.5,
+    "scale": 0.74206,
+    "side": "ring",
+    "state": "walk",
+    "x": 720.77,
+    "y": 335.99
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 85.0,
+    "scale": 0.74206,
+    "side": "ring",
+    "state": "walk",
+    "x": 718.491,
+    "y": 337.404
+   },
+   "tick": 136,
+   "world_hash": "24c82553822dd275262c67551a0bfa70877d7305c1321fed95490ab97a5ac930"
+  },
+  {
+   "child": {
+    "clip": "child.turn_head",
+    "frame": 141.0,
+    "side": "disc",
+    "state": "look_back",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 102.5,
+    "scale": 0.73538,
+    "side": "ring",
+    "state": "walk",
+    "x": 721.774,
+    "y": 334.721
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 86.0,
+    "scale": 0.73538,
+    "side": "ring",
+    "state": "walk",
+    "x": 719.539,
+    "y": 336.172
+   },
+   "tick": 137,
+   "world_hash": "5380178217efb937f506489cb475e2ec5f168e0cb8db2549cddb023e0a620485"
+  },
+  {
+   "child": {
+    "clip": "child.turn_head",
+    "frame": 143.5,
+    "side": "disc",
+    "state": "look_back",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 103.5,
+    "scale": 0.72876,
+    "side": "ring",
+    "state": "walk",
+    "x": 722.769,
+    "y": 333.464
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 87.0,
+    "scale": 0.72876,
+    "side": "ring",
+    "state": "walk",
+    "x": 720.578,
+    "y": 334.951
+   },
+   "tick": 138,
+   "world_hash": "820729c0b787b421fa81af8ff5cce407f5416fabcf15f73e09fdcf1b44672326"
+  },
+  {
+   "child": {
+    "clip": "child.turn_head",
+    "frame": 146.0,
+    "side": "disc",
+    "state": "look_back",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 104.5,
+    "scale": 0.7222,
+    "side": "ring",
+    "state": "walk",
+    "x": 723.755,
+    "y": 332.218
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 88.0,
+    "scale": 0.7222,
+    "side": "ring",
+    "state": "walk",
+    "x": 721.608,
+    "y": 333.741
+   },
+   "tick": 139,
+   "world_hash": "d712d8f1a2964f24fcb9333e20cd1ad1306fe63917a4598118b34f1f218b8ce0"
+  },
+  {
+   "child": {
+    "clip": "child.turn_head",
+    "frame": 148.5,
+    "side": "disc",
+    "state": "look_back",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 105.5,
+    "scale": 0.7157,
+    "side": "ring",
+    "state": "walk",
+    "x": 724.732,
+    "y": 330.983
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 89.0,
+    "scale": 0.7157,
+    "side": "ring",
+    "state": "walk",
+    "x": 722.628,
+    "y": 332.542
+   },
+   "tick": 140,
+   "world_hash": "0a494cafbda473ba9414cd966cb24c1db6b5d82c4939d0bea0031ff5830d9780"
+  },
+  {
+   "child": {
+    "clip": "child.look_hold",
+    "frame": 150.0,
+    "side": "disc",
+    "state": "look_back",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 106.5,
+    "scale": 0.70926,
+    "side": "ring",
+    "state": "walk",
+    "x": 725.7,
+    "y": 329.759
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 90.0,
+    "scale": 0.70926,
+    "side": "ring",
+    "state": "walk",
+    "x": 723.639,
+    "y": 331.354
+   },
+   "tick": 141,
+   "world_hash": "197cfa275f68fb0c5f396090ddc0a473d5eb7d1cc9d496e2dea2acb83cf0f19c"
+  },
+  {
+   "child": {
+    "clip": "child.look_hold",
+    "frame": 150.0,
+    "side": "disc",
+    "state": "look_back",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 107.5,
+    "scale": 0.70288,
+    "side": "ring",
+    "state": "walk",
+    "x": 726.659,
+    "y": 328.546
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 91.0,
+    "scale": 0.70288,
+    "side": "ring",
+    "state": "walk",
+    "x": 724.641,
+    "y": 330.176
+   },
+   "tick": 142,
+   "world_hash": "908e30ca4adc15e199bcab6574b7762d87e3edfdd070737a5a2b440fc8238982"
+  },
+  {
+   "child": {
+    "clip": "child.look_hold",
+    "frame": 150.0,
+    "side": "disc",
+    "state": "look_back",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 108.5,
+    "scale": 0.69655,
+    "side": "ring",
+    "state": "walk",
+    "x": 727.61,
+    "y": 327.344
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 92.0,
+    "scale": 0.69655,
+    "side": "ring",
+    "state": "walk",
+    "x": 725.634,
+    "y": 329.009
+   },
+   "tick": 143,
+   "world_hash": "d382ba1ef13732ba5b6b93e330160830405b145f6d7c1e4ed8dc6fa96ada63dc"
+  },
+  {
+   "child": {
+    "clip": "child.look_hold",
+    "frame": 150.0,
+    "side": "disc",
+    "state": "look_back",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 109.5,
+    "scale": 0.69028,
+    "side": "ring",
+    "state": "walk",
+    "x": 728.552,
+    "y": 326.153
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 93.0,
+    "scale": 0.69028,
+    "side": "ring",
+    "state": "walk",
+    "x": 726.618,
+    "y": 327.852
+   },
+   "tick": 144,
+   "world_hash": "5347752639b7b59ad55b539e59845220e1bf74cd8dcc54f610bb2e8de09b6685"
+  },
+  {
+   "child": {
+    "clip": "child.look_hold",
+    "frame": 150.0,
+    "side": "disc",
+    "state": "look_back",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 110.5,
+    "scale": 0.68407,
+    "side": "ring",
+    "state": "walk",
+    "x": 729.486,
+    "y": 324.973
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 94.0,
+    "scale": 0.68407,
+    "side": "ring",
+    "state": "walk",
+    "x": 727.593,
+    "y": 326.706
+   },
+   "tick": 145,
+   "world_hash": "9b218eaccc73f44bef0fd48fc4048ae501b6274d0f9a200df1a4c37a08ce50d8"
+  },
+  {
+   "child": {
+    "clip": "child.look_hold",
+    "frame": 150.0,
+    "side": "disc",
+    "state": "look_back",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 111.5,
+    "scale": 0.67791,
+    "side": "ring",
+    "state": "walk",
+    "x": 730.411,
+    "y": 323.803
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 95.0,
+    "scale": 0.67791,
+    "side": "ring",
+    "state": "walk",
+    "x": 728.559,
+    "y": 325.57
+   },
+   "tick": 146,
+   "world_hash": "bdb07155e0acf3be43d652ff2880cdff23b185f3596b7bf81320b4b1f1a393bc"
+  },
+  {
+   "child": {
+    "clip": "child.look_hold",
+    "frame": 150.0,
+    "side": "disc",
+    "state": "look_back",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 112.5,
+    "scale": 0.67181,
+    "side": "ring",
+    "state": "walk",
+    "x": 731.328,
+    "y": 322.644
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 96.0,
+    "scale": 0.67181,
+    "side": "ring",
+    "state": "walk",
+    "x": 729.517,
+    "y": 324.444
+   },
+   "tick": 147,
+   "world_hash": "7ff523360999a8ac65ef07c134d6605906376c2a321d9dee4905550849d14dd8"
+  },
+  {
+   "child": {
+    "clip": "child.look_hold",
+    "frame": 150.0,
+    "side": "disc",
+    "state": "look_back",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 113.5,
+    "scale": 0.66576,
+    "side": "ring",
+    "state": "walk",
+    "x": 732.236,
+    "y": 321.495
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 97.0,
+    "scale": 0.66576,
+    "side": "ring",
+    "state": "walk",
+    "x": 730.466,
+    "y": 323.328
+   },
+   "tick": 148,
+   "world_hash": "63640949176cea1f272182573801ba8b9864f04637f6f11c704b28a4fac7bbd7"
+  },
+  {
+   "child": {
+    "clip": "child.look_hold",
+    "frame": 150.0,
+    "side": "disc",
+    "state": "look_back",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 114.5,
+    "scale": 0.65977,
+    "side": "ring",
+    "state": "walk",
+    "x": 733.136,
+    "y": 320.357
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 98.0,
+    "scale": 0.65977,
+    "side": "ring",
+    "state": "walk",
+    "x": 731.407,
+    "y": 322.223
+   },
+   "tick": 149,
+   "world_hash": "6ed5c91e11cb8e2490c67895e3e202aab91148f28769adf66e6103740421df9d"
+  },
+  {
+   "child": {
+    "clip": "child.look_hold",
+    "frame": 150.0,
+    "side": "disc",
+    "state": "look_back",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 115.5,
+    "scale": 0.65383,
+    "side": "ring",
+    "state": "walk",
+    "x": 734.028,
+    "y": 319.229
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 99.0,
+    "scale": 0.65383,
+    "side": "ring",
+    "state": "walk",
+    "x": 732.339,
+    "y": 321.127
+   },
+   "tick": 150,
+   "world_hash": "95f3b5a885eca7ba4fe30a4a7acf18190cabfb8df3ff9337f125f295a270152e"
+  },
+  {
+   "child": {
+    "clip": "child.look_hold",
+    "frame": 150.0,
+    "side": "disc",
+    "state": "look_back",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 116.5,
+    "scale": 0.64795,
+    "side": "ring",
+    "state": "walk",
+    "x": 734.912,
+    "y": 318.111
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 100.0,
+    "scale": 0.64795,
+    "side": "ring",
+    "state": "walk",
+    "x": 733.263,
+    "y": 320.041
+   },
+   "tick": 151,
+   "world_hash": "e861a7e9817106e418adf33810ffd10c3dd588ad5d0af18441018069ae46d2fa"
+  },
+  {
+   "child": {
+    "clip": "child.look_hold",
+    "frame": 150.0,
+    "side": "disc",
+    "state": "look_back",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 117.5,
+    "scale": 0.64212,
+    "side": "ring",
+    "state": "walk",
+    "x": 734.912,
+    "y": 318.111
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 101.0,
+    "scale": 0.64212,
+    "side": "ring",
+    "state": "walk",
+    "x": 734.179,
+    "y": 318.965
+   },
+   "tick": 152,
+   "world_hash": "3aadcd9e3c6aaee9cd00d0d758b57618dfe4735da6662236419925f7d1f54baa"
+  },
+  {
+   "child": {
+    "clip": "child.look_hold",
+    "frame": 150.0,
+    "side": "disc",
+    "state": "look_back",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 118.5,
+    "scale": 0.63634,
+    "side": "ring",
+    "state": "walk",
+    "x": 734.912,
+    "y": 318.111
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 102.0,
+    "scale": 0.63634,
+    "side": "ring",
+    "state": "walk",
+    "x": 735.0,
+    "y": 318.0
+   },
+   "tick": 153,
+   "world_hash": "616281557c2be55605a13fd56210776401a37a25b0279cb581cc07fa11f082a1"
+  },
+  {
+   "child": {
+    "clip": "child.look_hold",
+    "frame": 150.0,
+    "side": "disc",
+    "state": "look_back",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 119.5,
+    "scale": 0.63061,
+    "side": "ring",
+    "state": "walk",
+    "x": 734.912,
+    "y": 318.111
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 103.0,
+    "scale": 0.63061,
+    "side": "ring",
+    "state": "walk",
+    "x": 735.0,
+    "y": 318.0
+   },
+   "tick": 154,
+   "world_hash": "951cdf9ec385c79eda386690f05e40c1af4cf5ce428112fb51d3c913b76b7391"
+  },
+  {
+   "child": {
+    "clip": "child.look_hold",
+    "frame": 150.0,
+    "side": "disc",
+    "state": "look_back",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 120.5,
+    "scale": 0.62493,
+    "side": "ring",
+    "state": "walk",
+    "x": 734.912,
+    "y": 318.111
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 104.0,
+    "scale": 0.62493,
+    "side": "ring",
+    "state": "walk",
+    "x": 735.0,
+    "y": 318.0
+   },
+   "tick": 155,
+   "world_hash": "31a10bea0f0039326fc82c2add798f2c5c53598eb4e9150089a82ae94af25d6e"
+  },
+  {
+   "child": {
+    "clip": "child.look_hold",
+    "frame": 150.0,
+    "side": "disc",
+    "state": "look_back",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 121.5,
+    "scale": 0.61931,
+    "side": "ring",
+    "state": "walk",
+    "x": 734.912,
+    "y": 318.111
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 105.0,
+    "scale": 0.61931,
+    "side": "ring",
+    "state": "walk",
+    "x": 735.0,
+    "y": 318.0
+   },
+   "tick": 156,
+   "world_hash": "df9d05b73bb41822bc4e514c30068113c8748157ce59ebf05d9e3e1c8e7671da"
+  },
+  {
+   "child": {
+    "clip": "child.look_hold",
+    "frame": 150.0,
+    "side": "disc",
+    "state": "look_back",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 122.5,
+    "scale": 0.61374,
+    "side": "ring",
+    "state": "walk",
+    "x": 734.912,
+    "y": 318.111
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 106.0,
+    "scale": 0.61374,
+    "side": "ring",
+    "state": "walk",
+    "x": 735.0,
+    "y": 318.0
+   },
+   "tick": 157,
+   "world_hash": "44c6f9ce119dfa44f20feebf45a1720f9b5f2e129d1d4063e4e6f76c5da01a12"
+  },
+  {
+   "child": {
+    "clip": "child.look_hold",
+    "frame": 150.0,
+    "side": "disc",
+    "state": "look_back",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 123.5,
+    "scale": 0.60822,
+    "side": "ring",
+    "state": "walk",
+    "x": 734.912,
+    "y": 318.111
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 107.0,
+    "scale": 0.60822,
+    "side": "ring",
+    "state": "walk",
+    "x": 735.0,
+    "y": 318.0
+   },
+   "tick": 158,
+   "world_hash": "e811a38866faece65fda42488f297828fa22e80f9764b666443ce2c312520ad6"
+  },
+  {
+   "child": {
+    "clip": "child.look_hold",
+    "frame": 150.0,
+    "side": "disc",
+    "state": "look_back",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 124.5,
+    "scale": 0.60275,
+    "side": "ring",
+    "state": "walk",
+    "x": 734.912,
+    "y": 318.111
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 108.0,
+    "scale": 0.60275,
+    "side": "ring",
+    "state": "walk",
+    "x": 735.0,
+    "y": 318.0
+   },
+   "tick": 159,
+   "world_hash": "7a4c4049a50d13c015765ad63490897d5f074f2b7a2d0dc6151edbded4d47abf"
+  },
+  {
+   "child": {
+    "clip": "child.look_hold",
+    "frame": 150.0,
+    "side": "disc",
+    "state": "look_back",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 125.5,
+    "scale": 0.59733,
+    "side": "ring",
+    "state": "walk",
+    "x": 734.912,
+    "y": 318.111
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 109.0,
+    "scale": 0.59733,
+    "side": "ring",
+    "state": "walk",
+    "x": 735.0,
+    "y": 318.0
+   },
+   "tick": 160,
+   "world_hash": "bb7811222c5f6f248e365e4b7afcd479ae661915ff3d0d393ad39cd627e489ee"
+  },
+  {
+   "child": {
+    "clip": "child.look_hold",
+    "frame": 150.0,
+    "side": "disc",
+    "state": "look_back",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 126.5,
+    "scale": 0.59195,
+    "side": "ring",
+    "state": "walk",
+    "x": 734.912,
+    "y": 318.111
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 110.0,
+    "scale": 0.59195,
+    "side": "ring",
+    "state": "walk",
+    "x": 735.0,
+    "y": 318.0
+   },
+   "tick": 161,
+   "world_hash": "48fef575c8b3ac2189ab0ed29d63ae7bfcda1e7a5a60cacc82694a9c7a5c3f2f"
+  },
+  {
+   "child": {
+    "clip": "child.look_hold",
+    "frame": 150.0,
+    "side": "disc",
+    "state": "look_back",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 127.5,
+    "scale": 0.58662,
+    "side": "ring",
+    "state": "walk",
+    "x": 734.912,
+    "y": 318.111
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 111.0,
+    "scale": 0.58662,
+    "side": "ring",
+    "state": "walk",
+    "x": 735.0,
+    "y": 318.0
+   },
+   "tick": 162,
+   "world_hash": "4ed2d02cba13ed31d35aae7950bbf20a936941096408c6e7b625873f4b6b8991"
+  },
+  {
+   "child": {
+    "clip": "child.look_hold",
+    "frame": 150.0,
+    "side": "disc",
+    "state": "look_back",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 128.5,
+    "scale": 0.58134,
+    "side": "ring",
+    "state": "walk",
+    "x": 734.912,
+    "y": 318.111
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.walk_cycle",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 112.0,
+    "scale": 0.58134,
+    "side": "ring",
+    "state": "walk",
+    "x": 735.0,
+    "y": 318.0
+   },
+   "tick": 163,
+   "world_hash": "26dc7a889fbb0f3fc48722e747397d98c60fd5ca61acd77e5b77988360c65632"
+  },
+  {
+   "child": {
+    "clip": "child.look_hold",
+    "frame": 150.0,
+    "side": "disc",
+    "state": "look_back",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.stand",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 128.5,
+    "scale": 0.58134,
+    "side": "ring",
+    "state": "stop",
+    "x": 734.912,
+    "y": 318.111
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.stand",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 112.0,
+    "scale": 0.58134,
+    "side": "ring",
+    "state": "stop",
+    "x": 735.0,
+    "y": 318.0
+   },
+   "tick": 164,
+   "world_hash": "a97ede967c0b4fe0761ccc5298de1673bc773fdecb6872a1c158a98b1710f801"
+  },
+  {
+   "child": {
+    "clip": "child.look_hold",
+    "frame": 150.0,
+    "side": "disc",
+    "state": "look_back",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.stand",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 128.5,
+    "scale": 0.58134,
+    "side": "ring",
+    "state": "stop",
+    "x": 734.912,
+    "y": 318.111
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.stand",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 112.0,
+    "scale": 0.58134,
+    "side": "ring",
+    "state": "stop",
+    "x": 735.0,
+    "y": 318.0
+   },
+   "tick": 165,
+   "world_hash": "bc643093410366815e494086c54d621441a287c9f3d525515577f576d922237c"
+  },
+  {
+   "child": {
+    "clip": "child.look_hold",
+    "frame": 150.0,
+    "side": "disc",
+    "state": "look_back",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.stand",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 128.5,
+    "scale": 0.58134,
+    "side": "ring",
+    "state": "stop",
+    "x": 734.912,
+    "y": 318.111
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.stand",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 112.0,
+    "scale": 0.58134,
+    "side": "ring",
+    "state": "stop",
+    "x": 735.0,
+    "y": 318.0
+   },
+   "tick": 166,
+   "world_hash": "e4550f24027e9bf2ddedbcbeb8aca930e06fc179a4318331b2710b240cd39851"
+  },
+  {
+   "child": {
+    "clip": "child.look_hold",
+    "frame": 150.0,
+    "side": "disc",
+    "state": "look_back",
+    "touching": true
+   },
+   "dark": {
+    "clip": "woman.stand",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 128.5,
+    "scale": 0.58134,
+    "side": "ring",
+    "state": "stop",
+    "x": 734.912,
+    "y": 318.111
+   },
+   "lens_open": true,
+   "light": {
+    "clip": "woman.stand",
+    "distance_to_edge": 0.0,
+    "heading": "onward",
+    "phase": 112.0,
+    "scale": 0.58134,
+    "side": "ring",
+    "state": "stop",
+    "x": 735.0,
+    "y": 318.0
+   },
+   "tick": 167,
+   "world_hash": "96e6801f73e864c25e4b0c94c40095d3426a5c1d584afe7b69c84fce2e2332fc"
+  }
+ ],
+ "ticks_total": 168,
+ "time_base": "12 ticks per second; 2 film frames per tick",
+ "word": {
+  "audio_sha256": "c890693f1cf84ee24959ba9236ec0fa5945a367f78e4bffc075acce14d91fdff",
+  "name": "whistle"
+ }
+}

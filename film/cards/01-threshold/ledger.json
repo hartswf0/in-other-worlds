@@ -1,0 +1,922 @@
+{
+ "card": "01 The Threshold",
+ "graph": {
+  "nodes": [
+   {
+    "id": "src:9199c819",
+    "type": "archive shot",
+    "title": "Door to Heaven, The (1941)",
+    "source_url": "https://www.movingimagearchive.com/sources/door-to-heaven-the?clip=9199c819-2497-569f-80c0-9e096b58e8af",
+    "start": 359.292,
+    "end": 380.647,
+    "license": "rights status of this film not established; the archive describes its corpus as largely public domain (corpus-level statement only; no per-film listing in the cache; not re-checked at source: the request to the archive site was refused by the network proxy)",
+    "local_file_exists": true,
+    "local_sha256": "bb6157407f62a6394f216cbe096535f591d6db64feeb25f3abf3d19956263688"
+   },
+   {
+    "id": "src:46874a7c",
+    "type": "archive shot",
+    "title": "Let Yourself Go (1940)",
+    "source_url": "https://www.movingimagearchive.com/sources/let-yourself-go-d27b607b?clip=46874a7c-ade8-50d9-bc08-229951262a4b",
+    "start": 435.235,
+    "end": 446.113,
+    "license": "rights status of this film not established; the archive describes its corpus as largely public domain (corpus-level statement only; no per-film listing in the cache; not re-checked at source: the request to the archive site was refused by the network proxy)",
+    "local_file_exists": true,
+    "local_sha256": "0befa10117285e5c2879c2b2af86b18129717832fd5c2ddf9b70bfc546443142"
+   },
+   {
+    "id": "src:cd47717f",
+    "type": "archive shot",
+    "title": "[Amateur films: Ivan Besse collection: Britton, South Dakota 1938-39] (Part I) (1938)",
+    "source_url": "https://www.movingimagearchive.com/sources/amateur-films-ivan-besse-collection-britton-south-dakota-1938-39-part-i-24dfd9e6?clip=cd47717f-5187-5c9f-a94b-4336c872ccf6",
+    "start": 90.324,
+    "end": 95.462,
+    "license": "rights status of this film not established; the archive describes its corpus as largely public domain (corpus-level statement only; no per-film listing in the cache; not re-checked at source: the request to the archive site was refused by the network proxy)",
+    "local_file_exists": true,
+    "local_sha256": "7700a9dcdbbf4eb36c10dc8d5d2f5888110dd7f1df7bfc3d6c2e093557849aec"
+   },
+   {
+    "id": "src:03ee79a6",
+    "type": "archive shot",
+    "title": "Brooklyn Goes to San Francisco (1947)",
+    "source_url": "https://www.movingimagearchive.com/sources/brooklyn-goes-to-san-francisco-d98ccfcb?clip=03ee79a6-21b5-5f6d-a237-1ee4ebaee4a1",
+    "start": 66.967,
+    "end": 75.375,
+    "license": "rights status of this film not established; the archive describes its corpus as largely public domain (corpus-level statement only; no per-film listing in the cache; not re-checked at source: the request to the archive site was refused by the network proxy)",
+    "local_file_exists": true,
+    "local_sha256": "89d28575ad75d3aaa3e370c6a8d7efdfebca721e9e81823ab7bbba5298a9cb9f"
+   },
+   {
+    "id": "src:a11ba534",
+    "type": "archive shot",
+    "title": "Valley Town (1940)",
+    "source_url": "https://www.movingimagearchive.com/sources/valley-town-9978c98d?clip=a11ba534-ceca-5859-a69f-9d622f30c4e7",
+    "start": 1130.3,
+    "end": 1133.97,
+    "license": "rights status of this film not established; the archive describes its corpus as largely public domain (corpus-level statement only; no per-film listing in the cache; not re-checked at source: the request to the archive site was refused by the network proxy)",
+    "local_file_exists": true,
+    "local_sha256": "3b6bc5c86b2d0b36b368fbf0065b7937c8de7925fbb519c8f82bc8903cb87bc9"
+   },
+   {
+    "id": "src:55c605ed",
+    "type": "archive shot",
+    "title": "Century of Progress Exposition: Wings of a Century (1933)",
+    "source_url": "https://www.movingimagearchive.com/sources/century-of-progress-exposition-wings-of-a-century-95835f19?clip=55c605ed-9ddd-563f-89b4-acf69aaed8f6",
+    "start": 490.057,
+    "end": 519.786,
+    "license": "rights status of this film not established; the archive describes its corpus as largely public domain (corpus-level statement only; no per-film listing in the cache; not re-checked at source: the request to the archive site was refused by the network proxy)",
+    "local_file_exists": true,
+    "local_sha256": "f89209ccf40c9961cdb7b9285eb035d35654e9ee8e773dc46be0720d7fd87000"
+   },
+   {
+    "id": "el:man",
+    "type": "foraged element",
+    "what": "the man (hinged puppet: torso, head, upper arm, forearm with fist; the flat-hand piece exists in the cell but is in no pose of this branch)",
+    "matte_method": "cv2.grabCut from hand polygons, clip frames 78, 326, 341 (plus polygon cuts for torso edge, flat hand, upper arm)",
+    "transforms": "scale 2.2, rotation about pins, bilinear; no toning",
+    "on_screen_or_audible": "knock 0-288; twins, call, law, coda 288-1366 (re-posed by build/film.py through World.move/knock)",
+    "code": "cells/knock/build/01_cut.py, world.py; build/film.py"
+   },
+   {
+    "id": "el:boy",
+    "type": "foraged element",
+    "what": "the boy (photograph on paper in the push; contour inside the ring in cell law)",
+    "matte_method": "cv2.grabCut per frame from 10 hand-set body guides, source frames 141-253 (53 mattes)",
+    "transforms": "x1.2, integer translation; contour = dilate-erode of the matte",
+    "on_screen_or_audible": "twins 288-624; law 960-1198 (contour only, 15 mattes, rotated with the ring)",
+    "code": "cells/twins/build/01_matte_boy.py; build/push.py (r1 staging: x1.73 of source, photograph only, outside the ring); cells/law/build/04_render.py"
+   },
+   {
+    "id": "el:bed",
+    "type": "foraged element",
+    "what": "optical-track hiss bed",
+    "matte_method": "none (sound)",
+    "transforms": "knock: clip 8.00-8.75 s looped with 60 ms crossfades at -46 dBFS; push: 0.5 s from 8.0 s looped; gain only",
+    "on_screen_or_audible": "knock 0-288, push 288-624, coda and end card 1198-1462",
+    "code": "build/film.py (recipe of cells/knock/build/02_film.py), build/push.py make_sound()"
+   },
+   {
+    "id": "el:child",
+    "type": "foraged element",
+    "what": "the child",
+    "matte_method": "cv2.grabCut with hand-placed seeds, frame by frame; door strip masked at matte time",
+    "transforms": "mirrored left-right, x1.15",
+    "on_screen_or_audible": "call 624-960",
+    "code": "cells/call/build/01_matte.py, 03_render.py"
+   },
+   {
+    "id": "el:women",
+    "type": "foraged element",
+    "what": "the two women (light dress, dark dress)",
+    "matte_method": "cv2.grabCut with hand-placed figure rectangles; 2 px scissor margin",
+    "transforms": "enlarged to 184 px tall; walk frames looped, half rate, reversed for the step back; contour inside the ring",
+    "on_screen_or_audible": "call 624-960",
+    "code": "cells/call/build/01_matte.py, 03_render.py"
+   },
+   {
+    "id": "el:whistle",
+    "type": "foraged element",
+    "what": "steam whistle (sound only), twice, same samples",
+    "matte_method": "none (sound)",
+    "transforms": "first 3.0 s of the clip, placed at call ticks 12 and 100",
+    "on_screen_or_audible": "call 624-960",
+    "code": "cells/call/build/03_render.py"
+   },
+   {
+    "id": "el:diver",
+    "type": "foraged element",
+    "what": "the diver in a scrap of sky",
+    "matte_method": "cv2.grabCut frame by frame, clip frames 312-447 (46 mattes, 39 drawn)",
+    "transforms": "Lanczos x2.2 enlargement at matte time; translation along the simulated trajectory; contour inside the ring",
+    "on_screen_or_audible": "law 960-1198",
+    "code": "cells/law/build/01_matte_diver.py, 04_render.py"
+   },
+   {
+    "id": "hm:mark",
+    "type": "handmade element",
+    "what": "the bar on the ring line that turns with the ring (cell law only)",
+    "generator": "analytic bar in cells/law/build/04_render.py composite(), angle = -20 + theta",
+    "seed": "no seed"
+   },
+   {
+    "id": "hm:stage",
+    "type": "handmade element",
+    "what": "paper, black disc, ring line, lens holdout, kept disc edge",
+    "generator": "analytic circles from ref/geometry.json (each renderer; build/film.py stage())",
+    "seed": "no seed"
+   },
+   {
+    "id": "hm:knocks",
+    "type": "handmade element",
+    "what": "dead knocks, slap",
+    "generator": "noise burst through damped resonators 88/171 Hz (slap 122/260 Hz): cells/knock/build/02_film.py seed 1941; added knocks build/film.py seed 190141",
+    "seed": "seeds 1941, 190141"
+   },
+   {
+    "id": "hm:cloth",
+    "type": "handmade element",
+    "what": "cloth swish",
+    "generator": "band-limited noise 500-3200 Hz per pose change (cell knock; coda in build/film.py)",
+    "seed": "seeds 1941, 190141"
+   },
+   {
+    "id": "hm:steps",
+    "type": "handmade element",
+    "what": "footfalls, scrapes, stop, hand pat, air",
+    "generator": "synthesised in build/push.py (footfall, slip, scrape, stop; seed 1940), cells/call/build/03_render.py, cells/law/build/04_render.py (see each cell ledger handmade list)",
+    "seed": "per cell ledger"
+   },
+   {
+    "id": "film.mp4",
+    "type": "final file",
+    "sha256": "cdb2165972fbd187727f72d23144420e925e01586fb793c5d4d346cbe5fc9816"
+   },
+   {
+    "id": "src:plate-V057",
+    "type": "project plate (foraged; NOT handmade; provenance unknown)",
+    "file": "field-atlas/media/V057.webp -> ref/card.png (crop (2,2)-(362,360))",
+    "ref_card_sha256": "7fa30e2c8dc7dc64229c769f17a6bb614fdc041bbe84b3cbbae55f680557b12f",
+    "provenance": "the sign-system plate this film is made for. field-atlas/catalogue.json records its original only as a messaging-app image file; no author, licence or statement of how it was made is recorded. It is therefore unknown whether it is free to reuse and unknown whether it is generated imagery. Evidence label: unknown."
+   },
+   {
+    "id": "el:type",
+    "type": "foraged element",
+    "what": "end-card type: header, wordmark and sentence (the plate's own glyph shapes)",
+    "matte_method": "darkness of the plate crop -> alpha (no segmentation)",
+    "transforms": "ref/card.png rows 10-40 and 230-340, Lanczos x2.68, drawn in the stage black",
+    "on_screen_or_audible": "end card (last 96 frames); also the right half of side-by-side.jpg",
+    "code": "build/film.py"
+   }
+  ],
+  "edges": [
+   [
+    "src:9199c819",
+    "el:man",
+    "cut from"
+   ],
+   [
+    "el:man",
+    "film.mp4",
+    "appears in"
+   ],
+   [
+    "src:46874a7c",
+    "el:boy",
+    "cut from"
+   ],
+   [
+    "el:boy",
+    "film.mp4",
+    "appears in"
+   ],
+   [
+    "src:46874a7c",
+    "el:bed",
+    "cut from"
+   ],
+   [
+    "el:bed",
+    "film.mp4",
+    "appears in"
+   ],
+   [
+    "src:cd47717f",
+    "el:child",
+    "cut from"
+   ],
+   [
+    "el:child",
+    "film.mp4",
+    "appears in"
+   ],
+   [
+    "src:03ee79a6",
+    "el:women",
+    "cut from"
+   ],
+   [
+    "el:women",
+    "film.mp4",
+    "appears in"
+   ],
+   [
+    "src:a11ba534",
+    "el:whistle",
+    "cut from"
+   ],
+   [
+    "el:whistle",
+    "film.mp4",
+    "appears in"
+   ],
+   [
+    "src:55c605ed",
+    "el:diver",
+    "cut from"
+   ],
+   [
+    "el:diver",
+    "film.mp4",
+    "appears in"
+   ],
+   [
+    "hm:mark",
+    "film.mp4",
+    "appears in"
+   ],
+   [
+    "hm:stage",
+    "film.mp4",
+    "appears in"
+   ],
+   [
+    "hm:knocks",
+    "film.mp4",
+    "appears in"
+   ],
+   [
+    "hm:cloth",
+    "film.mp4",
+    "appears in"
+   ],
+   [
+    "hm:steps",
+    "film.mp4",
+    "appears in"
+   ],
+   [
+    "src:plate-V057",
+    "el:type",
+    "cut from"
+   ],
+   [
+    "el:type",
+    "film.mp4",
+    "appears in"
+   ]
+  ]
+ },
+ "cell_ledgers": {
+  "knock": {
+   "cell": "knock",
+   "foraged": [
+    {
+     "id": "9199c819-2497-569f-80c0-9e096b58e8af",
+     "title": "Door to Heaven, The (1941)",
+     "year": 1941,
+     "author": "via movingimagearchive.com",
+     "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+     "source_url": "https://www.movingimagearchive.com/sources/door-to-heaven-the?clip=9199c819-2497-569f-80c0-9e096b58e8af",
+     "start": 359.292,
+     "end": 380.647,
+     "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/9199c819-2497-569f-80c0-9e096b58e8af.mp4",
+     "what_it_shows": "a man in hat and coat, back to camera, hammers with fist and flat hand on a white door that stays shut (640x480, silent)",
+     "used_as": "the knocker: five cut pieces (torso, hat-and-head, upper arm, forearm-with-fist, forearm-with-flat-hand) from three frames",
+     "frames_used": [
+      {
+       "piece": "torso",
+       "clip_frame": 326,
+       "clip_time_s": 10.878,
+       "film_time_s": 370.17,
+       "matte_method": "grabcut right/top, polygon on left edge (dark on dark)"
+      },
+      {
+       "piece": "head",
+       "clip_frame": 326,
+       "clip_time_s": 10.878,
+       "film_time_s": 370.17,
+       "matte_method": "grabcut"
+      },
+      {
+       "piece": "upper",
+       "clip_frame": 341,
+       "clip_time_s": 11.378,
+       "film_time_s": 370.67,
+       "matte_method": "polygon (GrabCut result rejected: 0.90 of polygon area)"
+      },
+      {
+       "piece": "fore_fist",
+       "clip_frame": 341,
+       "clip_time_s": 11.378,
+       "film_time_s": 370.67,
+       "matte_method": "grabcut, pale door sliver removed by grey threshold 105"
+      },
+      {
+       "piece": "fore_flat",
+       "clip_frame": 78,
+       "clip_time_s": 2.603,
+       "film_time_s": 361.895,
+       "matte_method": "grabcut on sleeve, polygon on hand (pale on pale)"
+      }
+     ]
+    },
+    {
+     "id": "46874a7c-ade8-50d9-bc08-229951262a4b",
+     "title": "Let Yourself Go (1940)",
+     "year": 1940,
+     "author": "via movingimagearchive.com",
+     "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+     "source_url": "https://www.movingimagearchive.com/sources/let-yourself-go-d27b607b?clip=46874a7c-ade8-50d9-bc08-229951262a4b",
+     "start": 435.235,
+     "end": 446.113,
+     "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/46874a7c-ade8-50d9-bc08-229951262a4b.mp4",
+     "what_it_shows": "sound only is used: 0.75 s of the optical track between spoken phrases (clip 8.00-8.75 s, film 443.235-443.985 s), level about -52 dBFS",
+     "used_as": "hiss bed under the whole cell, looped with 60 ms crossfades, placed at -46 dBFS RMS (gain only, no filtering)"
+    }
+   ],
+   "handmade": [
+    {
+     "what": "paper field, black disc, ring line",
+     "how": "drawn in code (cv2.circle, 3x supersampled) from ref/geometry.json: paper (251,243,234), black (28,28,26), disc (407.6,404.1) r 228.9, ring apart (900,397.1) r 216.7, 4 px"
+    },
+    {
+     "what": "hinged puppet rig",
+     "how": "build/world.py: pins neck/shoulder/elbow, limits, two-bone solver, support point pinned at (30,960); puppet scale 2.2 from source pixels, bilinear, no sharpening or toning"
+    },
+    {
+     "what": "exposure sheet",
+     "how": "build/02_film.py: 144 exposures at 12 poses/s, each shown for 2 frames at 24 fps; contact poses come from the collider, not from keyframes"
+    },
+    {
+     "what": "two dead knocks and one flat-hand slap",
+     "how": "numpy: 4 ms (slap 14 ms) decaying white-noise burst convolved with damped resonators (88 Hz tau 30 ms + 171 Hz tau 14 ms; slap 122/260 Hz) plus the raw burst as attack; seed 1941"
+    },
+    {
+     "what": "cloth movement",
+     "how": "numpy: white noise band-limited 500-3200 Hz by FFT mask, one 90 ms swish per pose change, level proportional to joint travel in the trace"
+    },
+    {
+     "what": "contour line inside the ring (off-screen probe only)",
+     "how": "cv2.findContours on the frame's matte, drawn 4 px black, clipped to the ring interior"
+    }
+   ],
+   "derivation": [
+    "archive clip 9199c819 -> ffmpeg select frames 78, 326, 341 (PNG, sources/knock/frames-src/)",
+    "frame -> hand polygon + cv2.grabCut (mask init) + hand corrections listed per piece in layers/rig.json -> layers/<piece>.png (RGBA, source resolution, source greys) and <piece>_matte.png",
+    "pieces + pins -> world.transforms(pose) -> cv2.warpAffine (bilinear, premultiplied alpha) at the camera raster -> composite head, torso, upper arm, forearm over the handmade stage",
+    "World.knock / World.enter / lean stepping executed -> contact poses and refusals -> exposure sheet -> World.move validates every pose -> frames -> libx264 crf 16",
+    "close station (exposures 47-66): same world re-rendered from source pixels with camera centre (425,700) zoom 2.2; not an enlargement of the wide frame",
+    "archive clip 46874a7c -> ffmpeg mono 48 kHz wav -> samples 8.00-8.75 s -> crossfade loop -> gain -> mix with handmade sounds -> AAC 128k"
+   ],
+   "segmentation_note": "Bolas 29 GrabCut run for real; Bolas 30 SAM 2 not installed and not used; Bolas 31 alpha matting is a 3x3 Gaussian feather of the binary matte, not a learned or closed-form matting",
+   "layers_for_editor": [
+    "layers/torso.png",
+    "layers/head.png",
+    "layers/upper.png",
+    "layers/fore_fist.png",
+    "layers/fore_flat.png",
+    "layers/*_matte.png",
+    "layers/rig.json",
+    "layers/man_rest_e000.png",
+    "layers/man_knock1_e033.png",
+    "layers/man_knock3_e082.png",
+    "layers/man_lean_e100.png",
+    "layers/man_hold_e143.png (960x960 RGBA, wide station, straight alpha)"
+   ]
+  },
+  "twins": {
+   "cell": "twins",
+   "card": "01 The Threshold",
+   "scene": "0:12-0:26 THE SAME PUSH, TWICE",
+   "foraged": [
+    {
+     "id": "46874a7c-ade8-50d9-bc08-229951262a4b",
+     "title": "Let Yourself Go (1940)",
+     "year": 1940,
+     "author": "via movingimagearchive.com",
+     "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+     "source_url": "https://www.movingimagearchive.com/sources/let-yourself-go-d27b607b?clip=46874a7c-ade8-50d9-bc08-229951262a4b",
+     "start": 435.235,
+     "end": 446.113,
+     "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/46874a7c-ade8-50d9-bc08-229951262a4b.mp4",
+     "local_sha256": "0befa10117285e5c2879c2b2af86b18129717832fd5c2ddf9b70bfc546443142",
+     "what_it_shows": "a boy in a striped shirt and knickers, back to us, slides tall wall panels sideways; clip frames 141-253 (4.70-8.44 s into the clip) used",
+     "used_as": "picture: the boy who walks in and pushes the ring (53 mattes cut, 49 on screen). sound: 0.5 s of the optical track's quietest stretch (8.0-8.5 s into the clip), looped at RMS 0.012, as the bed"
+    },
+    {
+     "id": "9199c819-2497-569f-80c0-9e096b58e8af",
+     "title": "Door to Heaven, The (1941)",
+     "year": 1941,
+     "author": "via movingimagearchive.com",
+     "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+     "source_url": "https://www.movingimagearchive.com/sources/door-to-heaven-the?clip=9199c819-2497-569f-80c0-9e096b58e8af",
+     "start": 359.292,
+     "end": 380.647,
+     "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/9199c819-2497-569f-80c0-9e096b58e8af.mp4",
+     "local_sha256": "bb6157407f62a6394f216cbe096535f591d6db64feeb25f3abf3d19956263688",
+     "what_it_shows": "a man in hat and dark coat, back to us, at a white door; one frame at 2.0 s into the clip",
+     "used_as": "the man from cell knock, far left, one held pose in every frame. STAND-IN: the knock cell's hinged puppet did not exist when this cell was built; the editor should replace layers/man/man_held.png with that puppet's held pose"
+    }
+   ],
+   "handmade": [
+    {
+     "what": "paper field, black disc, ring line, the disc's lost edge",
+     "how": "analytic circles drawn in numpy with 1 px antialiasing; colours and geometry from ref/geometry.json (measured from the plate)"
+    },
+    {
+     "what": "the lens",
+     "how": "not drawn: disc alpha multiplied by (1 - disc x ring interior) when ring_in_front is true"
+    },
+    {
+     "what": "the boy's contour inside the ring",
+     "how": "morphological outline (dilate minus erode, 5 px ellipse) of that frame's GrabCut matte, drawn in the card's black, clipped to the ring interior outside the disc"
+    },
+    {
+     "what": "footfalls",
+     "how": "90 ms decaying 92 Hz sine plus low-passed noise (numpy, seed 1940), one per new plant"
+    },
+    {
+     "what": "scrape per ring step",
+     "how": "115 ms high-passed noise with fast attack and 37 Hz flutter; amplitude grows with the step length"
+    },
+    {
+     "what": "dull stop (run A only)",
+     "how": "260 ms decaying 62 Hz sine plus low-passed noise"
+    },
+    {
+     "what": "12 frames of silence (run B)",
+     "how": "samples set to zero from the first frame of overlap"
+    }
+   ],
+   "derivation": [
+    {
+     "step": 1,
+     "from": "clips (local cache)",
+     "op": "ffmpeg decode: all 327 frames of 46874a7c to PNG; 9199c819 at 4 fps to PNG; 46874a7c audio to 48 kHz mono WAV",
+     "to": "sources/twins/boy/, sources/twins/man/, sources/twins/boy.wav"
+    },
+    {
+     "step": 2,
+     "from": "sources/twins/boy/f0141..f0253",
+     "op": "build/01_matte_boy.py: Lanczos x2.4, cv2.grabCut (mask init, 5 iterations) seeded from a body guide set by hand on 10 keyframes and interpolated; largest component; close/open; 3 px Gaussian on the matte edge. Rect-only GrabCut was tried first and failed (wall and shirt share greys). No SAM model is installed.",
+     "to": "layers/boy/b####.png (RGBA), m####.png (matte), index.json"
+    },
+    {
+     "step": 3,
+     "from": "sources/twins/man/f0009.png",
+     "op": "build/02_matte_man.py: cv2.grabCut seeded by a hand-set hat ellipse and coat polygon; Lanczos x1.5",
+     "to": "layers/man/man_held.png"
+    },
+    {
+     "step": 4,
+     "from": "layers + geometry",
+     "op": "build/03_render.py: prelude and two runs simulated from one snapshot (unilateral hand-rim contact, declared strides, 8/12 poses per second); cut-outs area-resampled x0.5 and translated by whole pixels only; composited through the occlusion DAG; no blur, grain, toning or easing",
+     "to": "sources/twins/frames-render/f0000..f0335.png, trace.json"
+    },
+    {
+     "step": 5,
+     "from": "trace events + boy.wav",
+     "op": "build/03_render.py: synthesised events placed at their frame times over the foraged bed; silence window zeroed",
+     "to": "build/sound.wav"
+    },
+    {
+     "step": 6,
+     "from": "frames + sound",
+     "op": "ffmpeg libx264 crf 15 yuv420p 24 fps, AAC 128k",
+     "to": "clip.mp4 (copy: scene.mp4)"
+    },
+    {
+     "step": 7,
+     "from": "trace.json, frames",
+     "op": "build/05_fork_history.py, build/06_tests.py (calls build/04_judge.py)",
+     "to": "fork.json, twin_pair.json, judge_output.json, proof.json, failure-gallery/, sheet.jpg"
+    }
+   ],
+   "outputs": {
+    "clip.mp4": "27c0debc40163a9964adca89c083dfeec0ead7abb0aa8a22f7e497cf7ebc7ebc",
+    "trace.json": "6f25507f91940a61fa6a78286baf16169565638a79a3f2c0cc737c87be108807",
+    "fork.json": "be8b7e3473d5d93c084a2b06fc267d92f195247e26f5f35f1a5760c04cf57bb5",
+    "twin_pair.json": "29c44d37d249b316769cf375f87313229123aaa6ef35266be763b25ea1fbcbff",
+    "judge_output.json": "abc98286ebba8ba4414896e25e6f74d10248dc4db9c752c7c29a7443649515b1",
+    "proof.json": "7b41bcde03e365e00ab26251698c2f3dda04454c827c47dad501abce947e7a6f"
+   },
+   "not_used": "no generated imagery, no text-to-speech, no filters; nothing downloaded from the network (both clips come from the local archive cache)"
+  },
+  "call": {
+   "cell": "call",
+   "segmentation": "cv2.grabCut seeded by thresholds, hand-placed head ellipses and hand-placed figure rectangles (keyframed, interpolated). No SAM model is installed; none was used.",
+   "foraged": [
+    {
+     "id": "cd47717f-5187-5c9f-a94b-4336c872ccf6",
+     "title": "[Amateur films: Ivan Besse collection: Britton, South Dakota 1938-39] (Part I)",
+     "year": 1938,
+     "author": "via movingimagearchive.com",
+     "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+     "source_url": "https://www.movingimagearchive.com/sources/amateur-films-ivan-besse-collection-britton-south-dakota-1938-39-part-i-24dfd9e6?clip=cd47717f-5187-5c9f-a94b-4336c872ccf6",
+     "start": 90.324,
+     "end": 95.462,
+     "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/cd47717f-5187-5c9f-a94b-4336c872ccf6.mp4",
+     "sha256": "7700a9dcdbbf4eb36c10dc8d5d2f5888110dd7f1df7bfc3d6c2e093557849aec",
+     "what_it_shows": "a small child at a black door: walks to it, puts a hand up on it, turns the head and looks at the camera, hand flat on the door",
+     "used_as": "the child in the disc (picture only; 154 frames cut, frames 1-150 used; mirrored left-right)"
+    },
+    {
+     "id": "03ee79a6-21b5-5f6d-a237-1ee4ebaee4a1",
+     "title": "Brooklyn Goes to San Francisco",
+     "year": 1947,
+     "author": "via movingimagearchive.com",
+     "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+     "source_url": "https://www.movingimagearchive.com/sources/brooklyn-goes-to-san-francisco-d98ccfcb?clip=03ee79a6-21b5-5f6d-a237-1ee4ebaee4a1",
+     "start": 66.967,
+     "end": 75.375,
+     "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/03ee79a6-21b5-5f6d-a237-1ee4ebaee4a1.mp4",
+     "sha256": "89d28575ad75d3aaa3e370c6a8d7efdfebca721e9e81823ab7bbba5298a9cb9f",
+     "what_it_shows": "two women seen from behind on a sunlit pavement, one in a dark dress, one in a light dress holding her hat, walking away and drifting apart",
+     "used_as": "the two women (picture only; source frames 96-170 cut as two separate figures; walk cycles looped from frames {\"dark\": {\"err\": 0.3696180582046509, \"start\": 96, \"end\": 131}, \"light\": {\"err\": 0.368507444858551, \"start\": 106, \"end\": 129}}; the dark woman's step back is her own cycle frames played in reverse order for 5 poses)"
+    },
+    {
+     "id": "a11ba534-ceca-5859-a69f-9d622f30c4e7",
+     "title": "Valley Town",
+     "year": 1940,
+     "author": "via movingimagearchive.com",
+     "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+     "source_url": "https://www.movingimagearchive.com/sources/valley-town-9978c98d?clip=a11ba534-ceca-5859-a69f-9d622f30c4e7",
+     "start": 1130.3,
+     "end": 1133.97,
+     "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/a11ba534-ceca-5859-a69f-9d622f30c4e7.mp4",
+     "sha256": "3b6bc5c86b2d0b36b368fbf0065b7937c8de7925fbb519c8f82bc8903cb87bc9",
+     "what_it_shows": "a steam whistle on a factory roof (optical sound)",
+     "used_as": "sound only: the first 3.0 s of the track, mono 48 kHz, sounded twice from the same samples (build/whistle_word.pcm, sha256 c890693f1cf84ee24959ba9236ec0fa5945a367f78e4bffc075acce14d91fdff); picture not used"
+    }
+   ],
+   "handmade": [
+    {
+     "what": "paper field, black disc, ring line, lost edge of the disc, lens",
+     "how": "computed in build/03_render.py from ref/geometry.json; the lens is disc AND ring-interior with the black held out, nothing is drawn in it"
+    },
+    {
+     "what": "contour of the light-dressed woman inside the ring",
+     "how": "outline of that frame's matte (dilate minus erode, 5 px ellipse), black, drawn only inside the ring and outside the disc"
+    },
+    {
+     "what": "footsteps and one hand pat",
+     "how": "numpy: noise burst (RandomState 1938) through a damped two-pole resonator (150 Hz dark, 210 Hz light) plus a click; ring-side steps are shorter, quieter and have the low part removed; steps while the foot is in the lens are logged and not synthesised (sound_events.json)"
+    },
+    {
+     "what": "who goes and who stays",
+     "how": "build/02_runtime.py: three state machines, the practice, the two interpreters; trace.json drives every frame"
+    },
+    {
+     "what": "spare take otherwise-profile2.mp4 (4.0 s)",
+     "how": "the same runtime, layers, whistle samples and renderer, run with utility profile 2 (only the dark woman's three weights changed); ticks 26-74; both women go into the lens. Not part of clip.mp4."
+    }
+   ],
+   "derivation": [
+    "clip mp4 -> ffmpeg -> PNG frames in sources/call/{child,women}/ (untouched)",
+    "child: x3 cubic enlargement -> hand-placed boxes over the static lit parts of the door marked certain background (DOOR in 01_matte.py, one box keyframed by frame number; inside the head ellipse only paper-white pixels are treated as door) -> seeds (lit clothes; lit arm on the door side; hand-placed head ellipse, 14 keys; a neck zone) with head and body both kept by rule -> cv2.grabCut -> close, small opening, components touching the seeds -> alpha edge softened 1.2 px -> layers/child/cNNNN.png at x1.6, MIRRORED left-right so that the hand reaches toward the lens",
+    "r1 change to the child cut: r0 kept only what was connected to the head ellipse and lost the body or the head in source frames 23-29 and 32-35; r0 trimmed door scraps at render time by one rule. r1 keeps head and body by rule and masks the door at matte time; the render-time trim is removed.",
+    "women: x3 cubic enlargement -> dark woman: dark core in her hand-placed rectangle + legs darker than the pavement -> grabCut; light woman: dress highlights, hat, shoes, centre of her rectangle as seeds, dark woman and the cast shadow beside her feet held out -> grabCut -> each dilated by 2 source px (a scissor margin of pavement) -> r1: below the hem only shoe/leg columns kept -> layers/dark, layers/light, each normalised to 150 px rectangle height",
+    "render: child x1.15 of source, translated so the hand tip sits on the lens edge (contact constraint), clipped by the disc; women x(184/150)*scale (an enlargement of about 1.4-1.9x over the source figure, bilinear), translated to the runtime's foot point (feet at y=385); no rotation, warping, grading or toning. Retiming: stepped poses at 12/s; half-rate cycle while slowing; reverse order for the 5-pose step back",
+    "per pixel: outside the ring circle -> photograph; inside ring and outside disc -> contour; lens -> nothing",
+    "whistle: ffmpeg -ac 1 -ar 48000 -> first 144000 samples -> placed at ticks 12 and 100 -> one fixed gain 3.2 in the mix (same for both)",
+    "frames (2 per tick, 336) + build/sound.wav -> ffmpeg libx264 crf 17 yuv420p + aac 128k -> clip.mp4 = scene.mp4",
+    "clip-r0.mp4 is the first version, kept unchanged (failed by the critic)"
+   ],
+   "layers": {
+    "child": "layers/child/c0001..c0154.png + index.json (crop box, hand point, head ellipse)",
+    "dark": "layers/dark/d0096..d0170.png + index.json",
+    "light": "layers/light/l0096..l0170.png + index.json",
+    "all": "RGBA PNG, straight alpha"
+   },
+   "outputs": {
+    "clip.mp4": "5ced4645d9aab45bdbf887ce9f29a6af37b5d50e1ba4508c3a94102da9c827ab",
+    "scene.mp4": "5ced4645d9aab45bdbf887ce9f29a6af37b5d50e1ba4508c3a94102da9c827ab",
+    "clip-r0.mp4": "b2549298d5c387a69edb0f4c766427e5fdca0d8332dbc9507cc4031bc1968f24",
+    "otherwise-profile2.mp4": "1a17ce715960e8ef9fa7ef60a9b6c2f9ae4becd12a4894b7b9d81f8eef87ffee",
+    "trace.json": "c52ae31dec4cae662d722cf70de9288752170695922065bca7fb76eccfadaa77",
+    "trace_alt.json": "6abfe1701190ab32b16bfcb52488f2fc3dffe6929471a73dc5174ebe00aeb59b",
+    "trace_profile2.json": "4d87111591a471860865642132f7325b27be6cab73f8ad0a362b385eef88103e",
+    "proof.json": "41d5ec2a3250feb2783d8098e30031a5576d9bfd0eb1169b5631a3391bc3fd18"
+   },
+   "optional_not_in_clip": [
+    {
+     "id": "9199c819-2497-569f-80c0-9e096b58e8af",
+     "title": "Door to Heaven, The",
+     "year": 1941,
+     "author": "via movingimagearchive.com",
+     "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+     "source_url": "https://www.movingimagearchive.com/sources/door-to-heaven-the?clip=9199c819-2497-569f-80c0-9e096b58e8af",
+     "start": 359.292,
+     "end": 380.647,
+     "local_path": "../twins/layers/man/man_held.png (cut by cell twins; read, not modified)",
+     "what_it_shows": "a man in hat and coat, back to us",
+     "used_as": "NOT in clip.mp4 since repair r1. Only drawn if build/03_render.py is run with --man (a held still cut by cell twins); the choice is the editor's.",
+     "sha256_of_layer_read": "0146111f39aab6454e129dd3a13238544a05281846c8f918892afebca58ff3b5"
+    }
+   ],
+   "repair_r1": [
+    "child mattes re-seeded (frames 23-35) and gated by a continuity test",
+    "door scraps masked at matte time",
+    "women 184 px (were 115), start further left, walk about 100 px; child lowered and x1.15",
+    "dark woman: 5-pose step back when the other goes",
+    "knocker out by default",
+    "guard renamed reached_own_stop_distance (stop_d logged)",
+    "profile 2 filmed as a spare 4 s take"
+   ]
+  },
+  "law": {
+   "cell": "law",
+   "card": "01 The Threshold",
+   "scene": "0:40-0:54 FALLING OTHERWISE",
+   "foraged": [
+    {
+     "id": "55c605ed-9ddd-563f-89b4-acf69aaed8f6",
+     "title": "Century of Progress Exposition: Wings of a Century (1933)",
+     "year": 1933,
+     "author": "via movingimagearchive.com",
+     "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+     "source_url": "https://www.movingimagearchive.com/sources/century-of-progress-exposition-wings-of-a-century-95835f19?clip=55c605ed-9ddd-563f-89b4-acf69aaed8f6",
+     "start": 490.057,
+     "end": 519.786,
+     "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/55c605ed-9ddd-563f-89b4-acf69aaed8f6.mp4",
+     "local_sha256": "f89209ccf40c9961cdb7b9285eb035d35654e9ee8e773dc46be0720d7fd87000",
+     "what_it_shows": "a man climbs a tall mast and dives; clip frames 312-447 (10.38-14.88 s into the clip): the body dark against sky and cloud, turning from head-up to flat to head-down",
+     "used_as": "picture: the diver, 46 frame-by-frame cut-outs (sky scrap + tight body matte), 39 distinct drawn in the film. Its silent track is not used"
+    },
+    {
+     "id": "46874a7c-ade8-50d9-bc08-229951262a4b",
+     "title": "Let Yourself Go (1940)",
+     "year": 1940,
+     "author": "via movingimagearchive.com",
+     "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+     "source_url": "https://www.movingimagearchive.com/sources/let-yourself-go-d27b607b?clip=46874a7c-ade8-50d9-bc08-229951262a4b",
+     "start": 435.235,
+     "end": 446.113,
+     "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/46874a7c-ade8-50d9-bc08-229951262a4b.mp4",
+     "local_sha256": "0befa10117285e5c2879c2b2af86b18129717832fd5c2ddf9b70bfc546443142",
+     "what_it_shows": "a boy in a striped shirt, back to us, arm out, sliding wall panels; clip frames 165-193",
+     "used_as": "picture: the boy, contour only (15 mattes, the GrabCut mattes cut by cell twins, copied to layers/boy). Sound not used"
+    },
+    {
+     "id": "6eb03e7f-b5eb-5366-9aca-ffebedfae20e",
+     "title": "Formations (1936)",
+     "year": 1936,
+     "author": "via movingimagearchive.com",
+     "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+     "source_url": "https://www.movingimagearchive.com/sources/formations-59719c02?clip=6eb03e7f-b5eb-5366-9aca-ffebedfae20e",
+     "start": 394.761,
+     "end": 408.575,
+     "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/6eb03e7f-b5eb-5366-9aca-ffebedfae20e.mp4",
+     "local_sha256": "c11246b3ffcd7a4e548ef1ab3f64e6391562a8297322a30c58006e11ff14d409",
+     "what_it_shows": "model cars at a crossroads seen from above; clip frame 60 (1.97 s): one dark car on the pale road",
+     "used_as": "picture: the second body for the transfer test (one cut-out with a scrap of road, laid on its side by a quarter turn). Sound not used"
+    }
+   ],
+   "handmade": [
+    {
+     "what": "paper, black disc, ring line, the disc's lost edge",
+     "how": "analytic circles in numpy, 1 px antialias, geometry and colours from ref/geometry.json"
+    },
+    {
+     "what": "the lens",
+     "how": "not drawn: disc alpha x (1 - disc x ring interior); every body layer is held out of it"
+    },
+    {
+     "what": "contours of diver, car and boy inside the ring",
+     "how": "dilate minus erode (5 px ellipse) of that frame's matte, card black, clipped to ring interior outside the disc"
+    },
+    {
+     "what": "the falls",
+     "how": "build/sim.py, velocity Verlet at 240 Hz, constant acceleration per region; positions sampled at 12 per second (diver) and 8 per second (car)"
+    },
+    {
+     "what": "the boy's turn",
+     "how": "his matte is turned rigidly about the ring centre by the same matrix that turns the ring's law; 10 degrees per ring step, 8 steps a second, only on frames where he makes a walking pose"
+    },
+    {
+     "what": "camera drift",
+     "how": "c(t) triangular 0-6-0 px per unit depth, stepped every 3 frames; plane shift = c*z (disc 0, body 0.5, ring 2)"
+    },
+    {
+     "what": "air",
+     "how": "white noise band-passed 350-2600 Hz (numpy FFT, seed 1933), gain = depth level (disc 0.40, field 0.65, ring 1.0) x speed/700, zero while the body is in the lens"
+    },
+    {
+     "what": "scrape",
+     "how": "115 ms band-passed noise 1.5-6.5 kHz with 37 Hz flutter at each ring step, only while any of the boy is drawn"
+    }
+   ],
+   "derivation": [
+    {
+     "step": 1,
+     "from": "clips (local cache)",
+     "op": "ffmpeg decode of every frame to PNG",
+     "to": "sources/law/diver (891), sources/law/car (415)"
+    },
+    {
+     "step": 2,
+     "from": "sources/law/diver/f0312..f0450 step 3",
+     "op": "build/01_matte_diver.py: track darkest compact blob; Lanczos x2.2; cv2.grabCut mask-init 5 iterations; keep main components; jagged seeded polygon scrap per frame. No SAM model installed; GrabCut only",
+     "to": "layers/diver/d####.png (RGBA scrap), m####.png (body matte), index.json"
+    },
+    {
+     "step": 3,
+     "from": "sources/law/car/f0060.png; cells/twins/layers/boy",
+     "op": "build/01b_matte_car_boy.py: grabCut rect-init x3.0 for the car; copy of 15 boy mattes",
+     "to": "layers/car, layers/boy"
+    },
+    {
+     "step": 4,
+     "from": "nothing run yet",
+     "op": "build/02_prior.py writes outcome classes with hash and time",
+     "to": "prior_option_space.json"
+    },
+    {
+     "step": 5,
+     "from": "build/sim.py",
+     "op": "build/03_sweep.py: 936 runs classified",
+     "to": "sweep_log.json"
+    },
+    {
+     "step": 6,
+     "from": "layers + sim",
+     "op": "build/04_render.py: schedule (boy act -> theta), three simulated branches, multiplane composite, sound; --control renders the visualization-only twin",
+     "to": "sources/law/frames-render, trace.json, build/sound.wav, clip.mp4 (= scene.mp4), control/"
+    },
+    {
+     "step": 7,
+     "from": "all of the above",
+     "op": "build/05_tests.py",
+     "to": "proof.json, discovery.json, build/tests_output.txt"
+    }
+   ],
+   "transforms_on_foraged_pixels": "translate (integer px) and uniform enlargement only for diver; car also a quarter turn and x0.8; the boy's matte (not his photograph) is rotated; no toning, sharpening or filters"
+  }
+ },
+ "editor_additions": {
+  "man re-staged": "branch B: the knock (0-12 s) is re-choreographed by build/film.py: lead-in from the knock cell exposure sheet, then three sets of three raps at one rim point (118 deg) with recoil and listening holds; no flat hand. He stands through the push, call and law, and raps three times more in the coda, listens, drops his arm. The stand-in still of cell twins is not in the film; cells/twins/ledger.json still describes that stand-in and the walk-in staging, neither of which is in the film.",
+  "branch B cells": "cells/call and cells/law here are branch copies re-run (dark woman follows to the edge; ring mark); the car of cell law is not in the film (the film leaves the cell at its frame 238)",
+  "push re-staged (r1)": "build/push.py replaces the frames of cell twins: same boy mattes, new simulation (the boy outside the ring, ring moved by a matte collider, held out of ring, lens and disc); trace in film_trace.json push",
+  "lens silence (r1)": "mix gated to silence while a body is in the lens in cells call and law: film frames [[708, 780], [990, 1020], [1136, 1164]]",
+  "sound": {
+   "file": "sources/film/sound.wav",
+   "sha256": "1bd9d043777258f67d787d8c910f8e5b4353d5378e488fbf99c22adba9328630",
+   "peak": 0.8582725817452197,
+   "parts": [
+    "build/film.py (knock: bed + knocks + cloth)",
+    "build/push.py make_sound()",
+    "cells/call/build/sound.wav",
+    "cells/law/build/sound.wav"
+   ],
+   "added": [
+    {
+     "what": "knock",
+     "segment": "knock",
+     "film_frame": 70,
+     "rim_deg": 118.0,
+     "peak": 0.5,
+     "sound": "dead knock (handmade)",
+     "t": 2.9166666666666665
+    },
+    {
+     "what": "knock",
+     "segment": "knock",
+     "film_frame": 76,
+     "rim_deg": 118.0,
+     "peak": 0.45,
+     "sound": "dead knock (handmade)",
+     "t": 3.1666666666666665
+    },
+    {
+     "what": "knock",
+     "segment": "knock",
+     "film_frame": 82,
+     "rim_deg": 118.0,
+     "peak": 0.45,
+     "sound": "dead knock (handmade)",
+     "t": 3.4166666666666665
+    },
+    {
+     "what": "knock",
+     "segment": "knock",
+     "film_frame": 132,
+     "rim_deg": 118.0,
+     "peak": 0.55,
+     "sound": "dead knock (handmade)",
+     "t": 5.5
+    },
+    {
+     "what": "knock",
+     "segment": "knock",
+     "film_frame": 138,
+     "rim_deg": 118.0,
+     "peak": 0.49500000000000005,
+     "sound": "dead knock (handmade)",
+     "t": 5.75
+    },
+    {
+     "what": "knock",
+     "segment": "knock",
+     "film_frame": 144,
+     "rim_deg": 118.0,
+     "peak": 0.49500000000000005,
+     "sound": "dead knock (handmade)",
+     "t": 6.0
+    },
+    {
+     "what": "knock",
+     "segment": "knock",
+     "film_frame": 200,
+     "rim_deg": 118.0,
+     "peak": 0.7,
+     "sound": "dead knock (handmade)",
+     "t": 8.333333333333334
+    },
+    {
+     "what": "knock",
+     "segment": "knock",
+     "film_frame": 208,
+     "rim_deg": 118.0,
+     "peak": 0.63,
+     "sound": "dead knock (handmade)",
+     "t": 8.666666666666666
+    },
+    {
+     "what": "knock",
+     "segment": "knock",
+     "film_frame": 216,
+     "rim_deg": 118.0,
+     "peak": 0.63,
+     "sound": "dead knock (handmade)",
+     "t": 9.0
+    },
+    {
+     "what": "knock",
+     "segment": "coda",
+     "film_frame": 1260,
+     "rim_deg": 118.0,
+     "peak": 0.55,
+     "sound": "dead knock (handmade)",
+     "t": 52.5
+    },
+    {
+     "what": "knock",
+     "segment": "coda",
+     "film_frame": 1266,
+     "rim_deg": 118.0,
+     "peak": 0.49500000000000005,
+     "sound": "dead knock (handmade)",
+     "t": 52.75
+    },
+    {
+     "what": "knock",
+     "segment": "coda",
+     "film_frame": 1272,
+     "rim_deg": 118.0,
+     "peak": 0.49500000000000005,
+     "sound": "dead knock (handmade)",
+     "t": 53.0
+    }
+   ],
+   "cloth": "band-limited noise 500-3200 Hz, 90 ms per pose change, knock and coda",
+   "bed": "sources/knock/src/46874a7c.wav 8.00-8.75 s looped, -46 dBFS, film frames 0-288 and CODA0-end (0.5 s fade at the very end)",
+   "seed": 190141
+  },
+  "end card": "FORAGED from the project plate (src:plate-V057), not handmade; provenance unknown"
+ },
+ "not_used": [
+  "bb5ffe06 The Electric House (1922): reserve, not used",
+  "cells/call/otherwise-profile2.mp4: spare take, not in the film"
+ ],
+ "segmentation": "cv2.grabCut and hand-corrected cv2 masks throughout. No SAM model is installed; none was used. No alpha-matting solver was run."
+}

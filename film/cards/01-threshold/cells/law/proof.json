@@ -1,0 +1,308 @@
+{
+ "cell": "law",
+ "tests": [
+  {
+   "scion": "S084",
+   "test": "simulated disc-side fall vs closed-form parabola, 13 launch speeds, whole disc-side segment",
+   "result": {
+    "max_error_px": 0.0
+   },
+   "pass": true,
+   "evidence": "measured"
+  },
+  {
+   "scion": "S084",
+   "test": "ring law vector = disc law turned by the logged angle (acceleration recovered from trajectory by finite differences)",
+   "result": [
+    {
+     "branch": "A_fixed_rule",
+     "logged_turn_deg": 0.0,
+     "measured_law_angle_deg": 0.0,
+     "err_deg": 0.0
+    },
+    {
+     "branch": "B_alternative_rule",
+     "logged_turn_deg": 90.0,
+     "measured_law_angle_deg": 90.0,
+     "err_deg": 0.0
+    },
+    {
+     "branch": "C_transfer_second_body",
+     "logged_turn_deg": 220.0,
+     "measured_law_angle_deg": 220.0,
+     "err_deg": 0.0
+    }
+   ],
+   "pass": true,
+   "evidence": "measured"
+  },
+  {
+   "scion": "S084",
+   "test": "controllable render changes with angle; visualization-only control does not; both kept in control/",
+   "result": {
+    "controllable_changes_with_angle": true,
+    "n_controllable_frames_differing": 6,
+    "visualization_only_changes_with_angle": false
+   },
+   "pass": true,
+   "evidence": "measured"
+  },
+  {
+   "scion": "S239",
+   "test": "fixed-rule and alternative-rule branches start from identical launch state and identical source frames",
+   "result": {
+    "launch_state_equal": true,
+    "pose_list_equal_over_frames": 78,
+    "disc_side_frames_compared": 24,
+    "max_abs_pixel_diff_x<400": 0
+   },
+   "pass": true,
+   "evidence": "measured"
+  },
+  {
+   "scion": "S239",
+   "test": "bar not altered: plan.json untouched by this cell (mtime earlier than prior_option_space.json; this cell wrote nothing outside cells/law and sources/law)",
+   "result": {
+    "plan_sha256": "a8c33ac062142726c66ee2edacc673291a1b93232f7cda2f061c579013f9d3b6",
+    "plan_mtime_unix": 1796372095.3190844,
+    "before_cell_start": true
+   },
+   "pass": true,
+   "evidence": "structurally verified"
+  },
+  {
+   "scion": "S239",
+   "test": "every change of the ring law falls on a frame where the boy acts (trace.json); A precedes the act, B follows it; both branches are in clip.mp4",
+   "result": {
+    "law_change_frames": 22,
+    "all_on_boy_act": true,
+    "A_then_act_then_B": true
+   },
+   "pass": true,
+   "evidence": "structurally verified"
+  },
+  {
+   "scion": "S217",
+   "test": "prior_option_space.json written and hashed before the sweep",
+   "result": {
+    "prior_written_utc": "2026-12-04T08:39:58Z",
+    "sweep_started_utc": "2026-12-04T08:40:14Z",
+    "hash_in_sweep_log_matches": true
+   },
+   "pass": true,
+   "evidence": "measured"
+  },
+  {
+   "scion": "S217",
+   "test": "every swept run classified",
+   "result": {
+    "n_runs": 936,
+    "counts": {
+     "P6": 72,
+     "P2": 233,
+     "P3": 214,
+     "P1": 338,
+     "OUTSIDE": 36,
+     "P7": 6,
+     "P4": 36,
+     "P8": 1
+    }
+   },
+   "pass": true,
+   "evidence": "structurally verified"
+  },
+  {
+   "scion": "S217",
+   "test": "outcome outside the precommitted classes recorded as a proposal with preconditions; transfer test with a second body",
+   "result": {
+    "outside_runs": 36,
+    "transfer_sequence": "PRLDP",
+    "transfer_pass": true,
+    "filmed_frames": [
+     280,
+     333
+    ]
+   },
+   "pass": true,
+   "evidence": "structurally verified"
+  },
+  {
+   "scion": "B5",
+   "test": "parallax per plane proportional to declared depth (measured on rendered frames 51 vs 0, c=6)",
+   "result": {
+    "disc z0 shift_px": 0.0,
+    "lens paper z1 centroid shift_px (rendered)": 5.97,
+    "ring z2 shift_px": 12.0,
+    "expected": [
+     0,
+     6.0,
+     12.0
+    ],
+    "note": "the lens plane carries nothing; its shift is read from the centroid of the paper opening, which is the overlap of the planes either side"
+   },
+   "pass": true,
+   "evidence": "measured"
+  },
+  {
+   "scion": "B5",
+   "test": "near/far order persists through the drift: ring in front of disc (lens open) in every frame",
+   "result": {
+    "frames": 336,
+    "min_lens_area": 58827.0,
+    "max_lens_area": 63438.4
+   },
+   "pass": true,
+   "evidence": "measured"
+  },
+  {
+   "scion": "B5",
+   "test": "body absent behind the lens plane >= 4 frames and found displaced by its velocity (A_fixed_rule)",
+   "result": {
+    "absent_frames": 4,
+    "first_last": [
+     42,
+     45
+    ],
+    "displacement_px": [
+     57.7,
+     32.9
+    ],
+    "velocity_x_time_px": [
+     57.7,
+     32.9
+    ],
+    "error_px": 0.0,
+    "note": "last-seen velocity times elapsed time; the body still falls under the disc law for the moments between last sight and the lens edge, hence a small error"
+   },
+   "pass": true,
+   "evidence": "measured"
+  },
+  {
+   "scion": "B5",
+   "test": "body absent behind the lens plane >= 4 frames and found displaced by its velocity (B_alternative_rule)",
+   "result": {
+    "absent_frames": 4,
+    "first_last": [
+     188,
+     191
+    ],
+    "displacement_px": [
+     57.7,
+     32.9
+    ],
+    "velocity_x_time_px": [
+     57.7,
+     32.9
+    ],
+    "error_px": 0.0,
+    "note": "last-seen velocity times elapsed time; the body still falls under the disc law for the moments between last sight and the lens edge, hence a small error"
+   },
+   "pass": true,
+   "evidence": "measured"
+  },
+  {
+   "scion": "B5",
+   "test": "body absent behind the lens plane >= 4 frames and found displaced by its velocity (C_transfer_second_body)",
+   "result": {
+    "absent_frames": 6,
+    "first_last": [
+     307,
+     312
+    ],
+    "displacement_px": [
+     -168.6,
+     11.3
+    ],
+    "velocity_x_time_px": [
+     -167.7,
+     12.3
+    ],
+    "error_px": 1.4,
+    "note": "last-seen velocity times elapsed time; the body still falls under the disc law for the moments between last sight and the lens edge, hence a small error"
+   },
+   "pass": true,
+   "evidence": "measured"
+  },
+  {
+   "scion": "B5",
+   "test": "camera back in registration at the last frame",
+   "result": {
+    "ring_edge_offset_px": 0.0,
+    "cam_c_last": 0.0,
+    "ring_cx_last": 621.3
+   },
+   "pass": true,
+   "evidence": "measured"
+  },
+  {
+   "scion": "B5",
+   "test": "whether the loss and finding reads as an event",
+   "result": "From sheet.jpg and frames 34-52, 180-200, 300-316: the scrap is eaten by the lens edge, nothing for about 0.4-0.6 s, then a line figure starts at the far edge further along the same path. It reads as going behind something. With the boy contour close by in branch A the reappearance is crowded.",
+   "pass": true,
+   "evidence": "perceptually judged (from frames)"
+  },
+  {
+   "scion": "stage",
+   "test": "reserved absence: lens interior (eroded) within 16 of paper in every decoded frame; ring interior holds line only",
+   "result": {
+    "frames_failing_lens": 0,
+    "max_fraction_ring_interior_darker_than_128": 0.055
+   },
+   "pass": true,
+   "evidence": "measured"
+  },
+  {
+   "scion": "sound",
+   "test": "silence while a body is in the lens (wav samples)",
+   "result": {
+    "rms_in_lens": 0.0,
+    "rms_air_elsewhere": 0.0414,
+    "lens_frames": 41
+   },
+   "pass": true,
+   "evidence": "measured"
+  },
+  {
+   "scion": "format",
+   "test": "960x960, 24 fps, H.264 + AAC",
+   "result": {
+    "streams": [
+     [
+      "h264",
+      960,
+      "24/1"
+     ],
+     [
+      "aac",
+      null,
+      "0/0"
+     ]
+    ],
+    "duration": "14.000000",
+    "size": "467438"
+   },
+   "pass": true,
+   "evidence": "measured"
+  },
+  {
+   "scion": "material",
+   "test": "distinct diver mattes drawn on screen (frame-by-frame cut)",
+   "result": {
+    "distinct_drawn": 39,
+    "consecutive_in_branch_A": 42
+   },
+   "pass": true,
+   "evidence": "measured"
+  },
+  {
+   "scion": "stage",
+   "test": "boy contour pixels outside the ring interior (should be none drawn)",
+   "result": {
+    "max_boy_matte_px_outside_ring": 8.8
+   },
+   "pass": true,
+   "evidence": "measured"
+  }
+ ],
+ "all_pass": true
+}

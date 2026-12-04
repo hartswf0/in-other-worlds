@@ -1,0 +1,6077 @@
+{
+ "cell": "knock",
+ "state_type": "collision records (boundary atlas) + mechanic contract calls",
+ "world_version": "threshold-stage/knock-1",
+ "stage": {
+  "disc": {
+   "c": [
+    407.6,
+    404.1
+   ],
+   "r": 228.9
+  },
+  "ring_apart": {
+   "c": [
+    900.0,
+    397.1
+   ],
+   "r": 216.7,
+   "stroke": 4
+  },
+  "cameras": {
+   "wide": {
+    "c": [
+     480.0,
+     480.0
+    ],
+    "z": 1.0
+   },
+   "close": {
+    "c": [
+     425.0,
+     700.0
+    ],
+    "z": 2.2
+   }
+  },
+  "puppet_scale": 2.2,
+  "support_point_world": [
+   30.0,
+   960.0
+  ]
+ },
+ "rig": {
+  "L_upper_px": 158.53744037292896,
+  "L_forearm_px": {
+   "fist": 195.50314575474226,
+   "flat": 333.0366946749262
+  },
+  "limits_deg": {
+   "torso": [
+    -8,
+    8
+   ],
+   "neck": [
+    -28,
+    28
+   ],
+   "elev": [
+    -25,
+    185
+   ],
+   "flex": [
+    -155,
+    5
+   ]
+  },
+  "pins": {
+   "neck": [
+    "torso",
+    [
+     314,
+     234
+    ],
+    "head",
+    [
+     314,
+     232
+    ]
+   ],
+   "shoulder": [
+    "torso",
+    [
+     378,
+     292
+    ],
+    "upper",
+    [
+     306,
+     278
+    ]
+   ],
+   "elbow_fist": [
+    "upper",
+    [
+     378,
+     281
+    ],
+    "fore_fist",
+    [
+     378,
+     281
+    ]
+   ],
+   "elbow_flat": [
+    "upper",
+    [
+     378,
+     281
+    ],
+    "fore_flat",
+    [
+     468,
+     278
+    ]
+   ]
+  }
+ },
+ "world_hash_initial": "dcd8314c588ea20a7a7dd93a4e3effbc3ee9e38b67b2ed84bb77312cfc1ff4cf",
+ "world_hash_final": "90daabb78b7ea5f1be9428307864288e1c0eac875de84cbafe284937423b7fdb",
+ "disc_mask_sha256_initial": "e6dfead7055d75e58a36e4db95ac5483197ca74e93188b40146570c11324be61",
+ "disc_mask_sha256_final": "e6dfead7055d75e58a36e4db95ac5483197ca74e93188b40146570c11324be61",
+ "contract_calls": [
+  {
+   "method": "knock",
+   "actor": "man",
+   "boundary": "disc",
+   "argument": {
+    "point_deg": 118.0,
+    "profile": "fist"
+   },
+   "precondition": "actor.region=='paper' and boundary exists and rim point within reach",
+   "state_before": "dcd8314c588ea20a7a7dd93a4e3effbc3ee9e38b67b2ed84bb77312cfc1ff4cf",
+   "result": "stopped_at_edge",
+   "rim_point": [
+    300.1379592783096,
+    606.2067040054084
+   ],
+   "windup_point": [
+    248.49608737186162,
+    703.3309392198903
+   ],
+   "intent_point": [
+    328.30625304546305,
+    553.2298484338728
+   ],
+   "contact_pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": 52.255046265182784,
+    "flex": -140.40605321470298,
+    "profile": "fist"
+   },
+   "contact_tip": [
+    286.9927555203047,
+    630.9292366054583
+   ],
+   "travelled_px": 82.0,
+   "collision_point": [
+    354,
+    628
+   ],
+   "gap_to_boundary_px": 1.32634514755253,
+   "overlap_px_at_contact": {
+    "upper@wide": 0,
+    "forearm@wide": 0,
+    "upper@close": 0,
+    "forearm@close": 0
+   },
+   "state_delta": {
+    "actor.knocks": "+1",
+    "actor.pose": "contact pose",
+    "disc": "unchanged"
+   },
+   "state_after": "3ecd353ee0e121303015545bacf6b38e134c8b7f61e74ddb94b731a0f55abf68"
+  },
+  {
+   "method": "knock",
+   "actor": "man",
+   "boundary": "disc",
+   "argument": {
+    "point_deg": 97.0,
+    "profile": "fist"
+   },
+   "precondition": "actor.region=='paper' and boundary exists and rim point within reach",
+   "state_before": "3ecd353ee0e121303015545bacf6b38e134c8b7f61e74ddb94b731a0f55abf68",
+   "result": "stopped_at_edge",
+   "rim_point": [
+    379.70410729456177,
+    631.2938141106987
+   ],
+   "windup_point": [
+    368.12651967107274,
+    725.5856985166242
+   ],
+   "intent_point": [
+    387.0162678988706,
+    571.7410450122194
+   ],
+   "contact_pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": 49.95574619618296,
+    "flex": -114.3304074897271,
+    "profile": "fist"
+   },
+   "contact_tip": [
+    378.72915254732055,
+    639.2341833238293
+   ],
+   "travelled_px": 87.0,
+   "collision_point": [
+    390,
+    634
+   ],
+   "gap_to_boundary_px": 1.6727000318988132,
+   "overlap_px_at_contact": {
+    "upper@wide": 0,
+    "forearm@wide": 0,
+    "upper@close": 0,
+    "forearm@close": 0
+   },
+   "state_delta": {
+    "actor.knocks": "+1",
+    "actor.pose": "contact pose",
+    "disc": "unchanged"
+   },
+   "state_after": "34015b5411c801c01e054c52b346632efd5e83e4f681a31953517c2b7fba816d"
+  },
+  {
+   "method": "knock",
+   "actor": "man",
+   "boundary": "disc",
+   "argument": {
+    "point_deg": 64.0,
+    "profile": "flat"
+   },
+   "precondition": "actor.region=='paper' and boundary exists and rim point within reach",
+   "state_before": "34015b5411c801c01e054c52b346632efd5e83e4f681a31953517c2b7fba816d",
+   "result": "stopped_at_edge",
+   "rim_point": [
+    507.9431555000199,
+    609.8339571978794
+   ],
+   "windup_point": [
+    578.0825389862723,
+    753.641004605746
+   ],
+   "intent_point": [
+    481.6408866926752,
+    555.9063144199293
+   ],
+   "contact_pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": 23.3720734802406,
+    "flex": -97.33690518917089,
+    "profile": "flat"
+   },
+   "contact_tip": [
+    553.0953836192949,
+    702.4097439666936
+   ],
+   "travelled_px": 57.0,
+   "collision_point": [
+    453,
+    629
+   ],
+   "gap_to_boundary_px": 0.5366361329419078,
+   "overlap_px_at_contact": {
+    "upper@wide": 0,
+    "forearm@wide": 0,
+    "upper@close": 0,
+    "forearm@close": 0
+   },
+   "state_delta": {
+    "actor.knocks": "+1",
+    "actor.pose": "contact pose",
+    "disc": "unchanged"
+   },
+   "state_after": "ca51fe3cb3fc47dbb421d4a45dcc8bb499081de7f17ef115c1b25eb585d8ca28"
+  },
+  {
+   "method": "enter",
+   "actor": "man",
+   "argument": {
+    "region": "disc"
+   },
+   "precondition": "boundary.open or not boundary.enforced",
+   "state_before": "ca51fe3cb3fc47dbb421d4a45dcc8bb499081de7f17ef115c1b25eb585d8ca28",
+   "result": "refused",
+   "state_delta": {},
+   "state_after": "ca51fe3cb3fc47dbb421d4a45dcc8bb499081de7f17ef115c1b25eb585d8ca28"
+  }
+ ],
+ "enter_call": {
+  "method": "enter",
+  "actor": "man",
+  "argument": {
+   "region": "disc"
+  },
+  "precondition": "boundary.open or not boundary.enforced",
+  "state_before": "ca51fe3cb3fc47dbb421d4a45dcc8bb499081de7f17ef115c1b25eb585d8ca28",
+  "result": "refused",
+  "state_delta": {},
+  "state_after": "ca51fe3cb3fc47dbb421d4a45dcc8bb499081de7f17ef115c1b25eb585d8ca28"
+ },
+ "atlas": [
+  {
+   "id": "ENC-1",
+   "world_version": "threshold-stage/knock-1",
+   "boundary": "disc",
+   "boundary_hypothesis": "the black edge is a door: a knock or a push gets a hand through",
+   "action": "knock at rim 118.0 deg with fist; hand driven 82 px toward a point 60 px inside",
+   "collision_point": [
+    354,
+    628
+   ],
+   "camera": "wide",
+   "exposure": 33,
+   "frame": 66,
+   "recorded_outcome": "enforced: stopped at the edge, 0 px inside",
+   "gap_to_boundary_px": 1.32634514755253,
+   "failed_traversal": {
+    "step_px": 83.0,
+    "attempted_tip": [
+     287.46222708309057,
+     630.0462890125993
+    ],
+    "would_overlap_px": {
+     "upper@wide": 0,
+     "forearm@wide": 0,
+     "upper@close": 0,
+     "forearm@close": 1
+    },
+    "overlap_centroid": null,
+    "pose": {
+     "torso": 0.5,
+     "neck": 5.0,
+     "elev": 52.68654874309314,
+     "flex": -140.05433423154514,
+     "profile": "fist"
+    }
+   },
+   "kind": "enforced"
+  },
+  {
+   "id": "ENC-2",
+   "world_version": "threshold-stage/knock-1",
+   "boundary": "disc",
+   "boundary_hypothesis": "the black edge is a door: a knock or a push gets a hand through",
+   "action": "knock at rim 97.0 deg with fist; hand driven 87 px toward a point 60 px inside",
+   "collision_point": [
+    390,
+    634
+   ],
+   "camera": "close",
+   "exposure": 52,
+   "frame": 104,
+   "recorded_outcome": "enforced: stopped at the edge, 0 px inside",
+   "gap_to_boundary_px": 1.6727000318988132,
+   "failed_traversal": {
+    "step_px": 88.0,
+    "attempted_tip": [
+     378.8510218907257,
+     638.2416371721879
+    ],
+    "would_overlap_px": {
+     "upper@wide": 0,
+     "forearm@wide": 1,
+     "upper@close": 0,
+     "forearm@close": 0
+    },
+    "overlap_centroid": [
+     389.0,
+     632.0
+    ],
+    "pose": {
+     "torso": 0.5,
+     "neck": 5.0,
+     "elev": 50.347025166280446,
+     "flex": -114.11579192676638,
+     "profile": "fist"
+    }
+   },
+   "kind": "enforced"
+  },
+  {
+   "id": "ENC-3",
+   "world_version": "threshold-stage/knock-1",
+   "boundary": "disc",
+   "boundary_hypothesis": "the black edge is a door: a knock or a push gets a hand through",
+   "action": "knock at rim 64.0 deg with flat; hand driven 57 px toward a point 60 px inside",
+   "collision_point": [
+    453,
+    629
+   ],
+   "camera": "wide",
+   "exposure": 82,
+   "frame": 164,
+   "recorded_outcome": "enforced: stopped at the edge, 0 px inside",
+   "gap_to_boundary_px": 0.5366361329419078,
+   "failed_traversal": {
+    "step_px": 58.0,
+    "attempted_tip": [
+     552.6570124725058,
+     701.5109499203944
+    ],
+    "would_overlap_px": {
+     "upper@wide": 0,
+     "forearm@wide": 3,
+     "upper@close": 0,
+     "forearm@close": 9
+    },
+    "overlap_centroid": [
+     453.0,
+     628.3333333333334
+    ],
+    "pose": {
+     "torso": 0.5,
+     "neck": 5.0,
+     "elev": 23.39937121615992,
+     "flex": -97.48284056071388,
+     "profile": "flat"
+    }
+   },
+   "kind": "enforced"
+  },
+  {
+   "id": "ENC-4",
+   "world_version": "threshold-stage/knock-1",
+   "boundary": "disc",
+   "boundary_hypothesis": "leaning in, the head can be put against or into the black",
+   "action": "lean head to the edge (torso then neck advanced in 0.1/0.25 degree steps)",
+   "collision_point": [
+    199,
+    499
+   ],
+   "camera": "wide",
+   "exposure": 97,
+   "frame": 194,
+   "recorded_outcome": "enforced: head stopped at the edge",
+   "gap_to_boundary_px": 0.2723587171891211,
+   "failed_traversal": {
+    "torso": {
+     "attempted": {
+      "torso": 1.0,
+      "neck": 15.0
+     },
+     "would_overlap_px": {
+      "head@wide": 2,
+      "torso@wide": 0,
+      "upper@wide": 0,
+      "forearm@wide": 0,
+      "head@close": 0,
+      "torso@close": 0,
+      "upper@close": 0,
+      "forearm@close": 0
+     },
+     "overlap_centroid": [
+      199.0,
+      497.5
+     ]
+    },
+    "neck": null
+   },
+   "clamped": {
+    "torso": 0.9,
+    "neck": 15.0
+   },
+   "kind": "enforced"
+  },
+  {
+   "id": "ENC-5",
+   "world_version": "threshold-stage/knock-1 (forked, off-screen)",
+   "boundary": "ring line",
+   "boundary_hypothesis": "the ring line stops a hand as the disc edge does",
+   "action": "flat hand swept from outside the ring across its line in 13 steps",
+   "collision_point": null,
+   "camera": "wide (off-screen test render, frames-probe/)",
+   "recorded_outcome": "depicted, not enforced: the matte lies on both sides of the line; nothing refused",
+   "kind": "depicted",
+   "steps": [
+    {
+     "step": 0,
+     "tip": [
+      690.0,
+      650.0
+     ],
+     "forearm_px_outside_ring": 38628,
+     "forearm_px_on_line": 462,
+     "forearm_px_inside_ring": 3457,
+     "refused": false,
+     "mid_grey_px_inside_ring_in_render": 62
+    },
+    {
+     "step": 1,
+     "tip": [
+      701.7,
+      637.5
+     ],
+     "forearm_px_outside_ring": 37433,
+     "forearm_px_on_line": 424,
+     "forearm_px_inside_ring": 4656,
+     "refused": false,
+     "mid_grey_px_inside_ring_in_render": 56
+    },
+    {
+     "step": 2,
+     "tip": [
+      713.3,
+      625.0
+     ],
+     "forearm_px_outside_ring": 37228,
+     "forearm_px_on_line": 397,
+     "forearm_px_inside_ring": 4888,
+     "refused": false,
+     "mid_grey_px_inside_ring_in_render": 54
+    },
+    {
+     "step": 3,
+     "tip": [
+      725.0,
+      612.5
+     ],
+     "forearm_px_outside_ring": 37495,
+     "forearm_px_on_line": 392,
+     "forearm_px_inside_ring": 4623,
+     "refused": false,
+     "mid_grey_px_inside_ring_in_render": 53
+    },
+    {
+     "step": 4,
+     "tip": [
+      736.7,
+      600.0
+     ],
+     "forearm_px_outside_ring": 37999,
+     "forearm_px_on_line": 401,
+     "forearm_px_inside_ring": 4109,
+     "refused": false,
+     "mid_grey_px_inside_ring_in_render": 52
+    },
+    {
+     "step": 5,
+     "tip": [
+      748.3,
+      587.5
+     ],
+     "forearm_px_outside_ring": 38618,
+     "forearm_px_on_line": 398,
+     "forearm_px_inside_ring": 3490,
+     "refused": false,
+     "mid_grey_px_inside_ring_in_render": 48
+    },
+    {
+     "step": 6,
+     "tip": [
+      760.0,
+      575.0
+     ],
+     "forearm_px_outside_ring": 39183,
+     "forearm_px_on_line": 425,
+     "forearm_px_inside_ring": 2904,
+     "refused": false,
+     "mid_grey_px_inside_ring_in_render": 49
+    },
+    {
+     "step": 7,
+     "tip": [
+      771.7,
+      562.5
+     ],
+     "forearm_px_outside_ring": 39713,
+     "forearm_px_on_line": 426,
+     "forearm_px_inside_ring": 2365,
+     "refused": false,
+     "mid_grey_px_inside_ring_in_render": 48
+    },
+    {
+     "step": 8,
+     "tip": [
+      783.3,
+      550.0
+     ],
+     "forearm_px_outside_ring": 37860,
+     "forearm_px_on_line": 395,
+     "forearm_px_inside_ring": 4266,
+     "refused": false,
+     "mid_grey_px_inside_ring_in_render": 51
+    },
+    {
+     "step": 9,
+     "tip": [
+      795.0,
+      537.5
+     ],
+     "forearm_px_outside_ring": 37243,
+     "forearm_px_on_line": 412,
+     "forearm_px_inside_ring": 4847,
+     "refused": false,
+     "mid_grey_px_inside_ring_in_render": 54
+    },
+    {
+     "step": 10,
+     "tip": [
+      806.7,
+      525.0
+     ],
+     "forearm_px_outside_ring": 36106,
+     "forearm_px_on_line": 423,
+     "forearm_px_inside_ring": 5995,
+     "refused": false,
+     "mid_grey_px_inside_ring_in_render": 56
+    },
+    {
+     "step": 11,
+     "tip": [
+      818.3,
+      512.5
+     ],
+     "forearm_px_outside_ring": 34334,
+     "forearm_px_on_line": 419,
+     "forearm_px_inside_ring": 7770,
+     "refused": false,
+     "mid_grey_px_inside_ring_in_render": 58
+    },
+    {
+     "step": 12,
+     "tip": [
+      830.0,
+      500.0
+     ],
+     "forearm_px_outside_ring": 32490,
+     "forearm_px_on_line": 539,
+     "forearm_px_inside_ring": 9493,
+     "refused": false,
+     "mid_grey_px_inside_ring_in_render": 57
+    }
+   ]
+  }
+ ],
+ "moves_rejected": [],
+ "exposure_sheet": [
+  {
+   "e": 0,
+   "frames": [
+    0,
+    1
+   ],
+   "t": 0.0,
+   "camera": "wide",
+   "act": "stands; attends",
+   "pose": {
+    "torso": -2.0,
+    "neck": -9.0,
+    "elev": -4,
+    "flex": -10,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 13689
+  },
+  {
+   "e": 1,
+   "frames": [
+    2,
+    3
+   ],
+   "t": 0.0833,
+   "camera": "wide",
+   "act": "stands; attends",
+   "pose": {
+    "torso": -2.0,
+    "neck": -9.0,
+    "elev": -4,
+    "flex": -10,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 13689
+  },
+  {
+   "e": 2,
+   "frames": [
+    4,
+    5
+   ],
+   "t": 0.1667,
+   "camera": "wide",
+   "act": "stands; attends",
+   "pose": {
+    "torso": -2.0,
+    "neck": -9.0,
+    "elev": -4,
+    "flex": -10,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 13689
+  },
+  {
+   "e": 3,
+   "frames": [
+    6,
+    7
+   ],
+   "t": 0.25,
+   "camera": "wide",
+   "act": "stands; attends",
+   "pose": {
+    "torso": -2.0,
+    "neck": -9.0,
+    "elev": -4,
+    "flex": -10,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 13689
+  },
+  {
+   "e": 4,
+   "frames": [
+    8,
+    9
+   ],
+   "t": 0.3333,
+   "camera": "wide",
+   "act": "stands; attends",
+   "pose": {
+    "torso": -2.0,
+    "neck": -9.0,
+    "elev": -4,
+    "flex": -10,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 13689
+  },
+  {
+   "e": 5,
+   "frames": [
+    10,
+    11
+   ],
+   "t": 0.4167,
+   "camera": "wide",
+   "act": "stands; attends",
+   "pose": {
+    "torso": -2.0,
+    "neck": -9.0,
+    "elev": -4,
+    "flex": -10,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 13689
+  },
+  {
+   "e": 6,
+   "frames": [
+    12,
+    13
+   ],
+   "t": 0.5,
+   "camera": "wide",
+   "act": "stands; attends",
+   "pose": {
+    "torso": -2.0,
+    "neck": -9.0,
+    "elev": -4,
+    "flex": -10,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 13689
+  },
+  {
+   "e": 7,
+   "frames": [
+    14,
+    15
+   ],
+   "t": 0.5833,
+   "camera": "wide",
+   "act": "stands; attends",
+   "pose": {
+    "torso": -2.0,
+    "neck": -9.0,
+    "elev": -4,
+    "flex": -10,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 13689
+  },
+  {
+   "e": 8,
+   "frames": [
+    16,
+    17
+   ],
+   "t": 0.6667,
+   "camera": "wide",
+   "act": "head lifts to the black edge",
+   "pose": {
+    "torso": -2.0,
+    "neck": -9.0,
+    "elev": -4,
+    "flex": -10,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 13689
+  },
+  {
+   "e": 9,
+   "frames": [
+    18,
+    19
+   ],
+   "t": 0.75,
+   "camera": "wide",
+   "act": "head lifts to the black edge",
+   "pose": {
+    "torso": -1.893,
+    "neck": -8.398,
+    "elev": -4,
+    "flex": -10,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 13663
+  },
+  {
+   "e": 10,
+   "frames": [
+    20,
+    21
+   ],
+   "t": 0.8333,
+   "camera": "wide",
+   "act": "head lifts to the black edge",
+   "pose": {
+    "torso": -1.609,
+    "neck": -6.812,
+    "elev": -4,
+    "flex": -10,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 13599
+  },
+  {
+   "e": 11,
+   "frames": [
+    22,
+    23
+   ],
+   "t": 0.9167,
+   "camera": "wide",
+   "act": "head lifts to the black edge",
+   "pose": {
+    "torso": -1.209,
+    "neck": -4.57,
+    "elev": -4,
+    "flex": -10,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 13514
+  },
+  {
+   "e": 12,
+   "frames": [
+    24,
+    25
+   ],
+   "t": 1.0,
+   "camera": "wide",
+   "act": "head lifts to the black edge",
+   "pose": {
+    "torso": -0.75,
+    "neck": -2.0,
+    "elev": -4,
+    "flex": -10,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 13417
+  },
+  {
+   "e": 13,
+   "frames": [
+    26,
+    27
+   ],
+   "t": 1.0833,
+   "camera": "wide",
+   "act": "head lifts to the black edge",
+   "pose": {
+    "torso": -0.291,
+    "neck": 0.57,
+    "elev": -4,
+    "flex": -10,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 13317
+  },
+  {
+   "e": 14,
+   "frames": [
+    28,
+    29
+   ],
+   "t": 1.1667,
+   "camera": "wide",
+   "act": "anticipation: arm drops back",
+   "pose": {
+    "torso": 0.109,
+    "neck": 2.812,
+    "elev": -5.815,
+    "flex": -8.704,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 13408
+  },
+  {
+   "e": 15,
+   "frames": [
+    30,
+    31
+   ],
+   "t": 1.25,
+   "camera": "wide",
+   "act": "anticipation: arm drops back",
+   "pose": {
+    "torso": 0.393,
+    "neck": 4.398,
+    "elev": -9.185,
+    "flex": -6.296,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 13782
+  },
+  {
+   "e": 16,
+   "frames": [
+    32,
+    33
+   ],
+   "t": 1.3333,
+   "camera": "wide",
+   "act": "anticipation: arm drops back",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": -11.0,
+    "flex": -5.0,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 14066
+  },
+  {
+   "e": 17,
+   "frames": [
+    34,
+    35
+   ],
+   "t": 1.4167,
+   "camera": "wide",
+   "act": "raises fist",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": -22.797,
+    "flex": -29.016,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 14308
+  },
+  {
+   "e": 18,
+   "frames": [
+    36,
+    37
+   ],
+   "t": 1.5,
+   "camera": "wide",
+   "act": "raises fist",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": -25,
+    "flex": -54.763,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 17528
+  },
+  {
+   "e": 19,
+   "frames": [
+    38,
+    39
+   ],
+   "t": 1.5833,
+   "camera": "wide",
+   "act": "raises fist",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": -25,
+    "flex": -77.478,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 22525
+  },
+  {
+   "e": 20,
+   "frames": [
+    40,
+    41
+   ],
+   "t": 1.6667,
+   "camera": "wide",
+   "act": "raises fist",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": -25,
+    "flex": -96.933,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 27427
+  },
+  {
+   "e": 21,
+   "frames": [
+    42,
+    43
+   ],
+   "t": 1.75,
+   "camera": "wide",
+   "act": "raises fist",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": -25,
+    "flex": -113.489,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 31005
+  },
+  {
+   "e": 22,
+   "frames": [
+    44,
+    45
+   ],
+   "t": 1.8333,
+   "camera": "wide",
+   "act": "raises fist",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": -25,
+    "flex": -127.926,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 31227
+  },
+  {
+   "e": 23,
+   "frames": [
+    46,
+    47
+   ],
+   "t": 1.9167,
+   "camera": "wide",
+   "act": "raises fist",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": -25,
+    "flex": -140.976,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 31234
+  },
+  {
+   "e": 24,
+   "frames": [
+    48,
+    49
+   ],
+   "t": 2.0,
+   "camera": "wide",
+   "act": "raises fist",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": -25,
+    "flex": -152.741,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 31228
+  },
+  {
+   "e": 25,
+   "frames": [
+    50,
+    51
+   ],
+   "t": 2.0833,
+   "camera": "wide",
+   "act": "raises fist",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": -25,
+    "flex": -155,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 31234
+  },
+  {
+   "e": 26,
+   "frames": [
+    52,
+    53
+   ],
+   "t": 2.1667,
+   "camera": "wide",
+   "act": "raises fist",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": -23.922,
+    "flex": -155,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 31228
+  },
+  {
+   "e": 27,
+   "frames": [
+    54,
+    55
+   ],
+   "t": 2.25,
+   "camera": "wide",
+   "act": "raises fist",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": -17.786,
+    "flex": -155,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 31240
+  },
+  {
+   "e": 28,
+   "frames": [
+    56,
+    57
+   ],
+   "t": 2.3333,
+   "camera": "wide",
+   "act": "wind-up",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": -20.932,
+    "flex": -155,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 31231
+  },
+  {
+   "e": 29,
+   "frames": [
+    58,
+    59
+   ],
+   "t": 2.4167,
+   "camera": "wide",
+   "act": "wind-up",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": -25,
+    "flex": -155,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 31234
+  },
+  {
+   "e": 30,
+   "frames": [
+    60,
+    61
+   ],
+   "t": 2.5,
+   "camera": "wide",
+   "act": "wind-up",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": -25,
+    "flex": -155,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 31234
+  },
+  {
+   "e": 31,
+   "frames": [
+    62,
+    63
+   ],
+   "t": 2.5833,
+   "camera": "wide",
+   "act": "wind-up",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": -25,
+    "flex": -155,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 31234
+  },
+  {
+   "e": 32,
+   "frames": [
+    64,
+    65
+   ],
+   "t": 2.6667,
+   "camera": "wide",
+   "act": "strike",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": 29.509,
+    "flex": -154.801,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 31228
+  },
+  {
+   "e": 33,
+   "frames": [
+    66,
+    67
+   ],
+   "t": 2.75,
+   "camera": "wide",
+   "act": "KNOCK 1: stopped at the edge",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": 52.255,
+    "flex": -140.406,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 31239
+  },
+  {
+   "e": 34,
+   "frames": [
+    68,
+    69
+   ],
+   "t": 2.8333,
+   "camera": "wide",
+   "act": "holds on the edge",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": 52.255,
+    "flex": -140.406,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 31239
+  },
+  {
+   "e": 35,
+   "frames": [
+    70,
+    71
+   ],
+   "t": 2.9167,
+   "camera": "wide",
+   "act": "holds on the edge",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": 52.255,
+    "flex": -140.406,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 31239
+  },
+  {
+   "e": 36,
+   "frames": [
+    72,
+    73
+   ],
+   "t": 3.0,
+   "camera": "wide",
+   "act": "holds on the edge",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": 52.255,
+    "flex": -140.406,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 31239
+  },
+  {
+   "e": 37,
+   "frames": [
+    74,
+    75
+   ],
+   "t": 3.0833,
+   "camera": "wide",
+   "act": "holds on the edge",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": 52.255,
+    "flex": -140.406,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 31239
+  },
+  {
+   "e": 38,
+   "frames": [
+    76,
+    77
+   ],
+   "t": 3.1667,
+   "camera": "wide",
+   "act": "holds on the edge",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": 52.255,
+    "flex": -140.406,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 31239
+  },
+  {
+   "e": 39,
+   "frames": [
+    78,
+    79
+   ],
+   "t": 3.25,
+   "camera": "wide",
+   "act": "holds on the edge",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": 52.255,
+    "flex": -140.406,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 31239
+  },
+  {
+   "e": 40,
+   "frames": [
+    80,
+    81
+   ],
+   "t": 3.3333,
+   "camera": "wide",
+   "act": "holds on the edge",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": 52.255,
+    "flex": -140.406,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 31239
+  },
+  {
+   "e": 41,
+   "frames": [
+    82,
+    83
+   ],
+   "t": 3.4167,
+   "camera": "wide",
+   "act": "draws back to another place",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": 47.729,
+    "flex": -140.722,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 31229
+  },
+  {
+   "e": 42,
+   "frames": [
+    84,
+    85
+   ],
+   "t": 3.5,
+   "camera": "wide",
+   "act": "draws back to another place",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": 37.36,
+    "flex": -140.425,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 31246
+  },
+  {
+   "e": 43,
+   "frames": [
+    86,
+    87
+   ],
+   "t": 3.5833,
+   "camera": "wide",
+   "act": "draws back to another place",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": 26.685,
+    "flex": -137.801,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 31233
+  },
+  {
+   "e": 44,
+   "frames": [
+    88,
+    89
+   ],
+   "t": 3.6667,
+   "camera": "wide",
+   "act": "draws back to another place",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": 19.568,
+    "flex": -132.982,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 31234
+  },
+  {
+   "e": 45,
+   "frames": [
+    90,
+    91
+   ],
+   "t": 3.75,
+   "camera": "wide",
+   "act": "draws back to another place",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": 16.294,
+    "flex": -128.066,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 31232
+  },
+  {
+   "e": 46,
+   "frames": [
+    92,
+    93
+   ],
+   "t": 3.8333,
+   "camera": "wide",
+   "act": "draws back to another place",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": 15.445,
+    "flex": -125.851,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 31237
+  },
+  {
+   "e": 47,
+   "frames": [
+    94,
+    95
+   ],
+   "t": 3.9167,
+   "camera": "close",
+   "act": "wind-up (close station)",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": 14.857,
+    "flex": -125.914,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 31227
+  },
+  {
+   "e": 48,
+   "frames": [
+    96,
+    97
+   ],
+   "t": 4.0,
+   "camera": "close",
+   "act": "wind-up (close station)",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": 13.574,
+    "flex": -126.032,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 31234
+  },
+  {
+   "e": 49,
+   "frames": [
+    98,
+    99
+   ],
+   "t": 4.0833,
+   "camera": "close",
+   "act": "wind-up (close station)",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": 12.307,
+    "flex": -126.124,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 31231
+  },
+  {
+   "e": 50,
+   "frames": [
+    100,
+    101
+   ],
+   "t": 4.1667,
+   "camera": "close",
+   "act": "wind-up (close station)",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": 11.737,
+    "flex": -126.157,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 31234
+  },
+  {
+   "e": 51,
+   "frames": [
+    102,
+    103
+   ],
+   "t": 4.25,
+   "camera": "close",
+   "act": "strike",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": 32.535,
+    "flex": -121.983,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 31227
+  },
+  {
+   "e": 52,
+   "frames": [
+    104,
+    105
+   ],
+   "t": 4.3333,
+   "camera": "close",
+   "act": "KNOCK 2: stopped at the edge",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": 49.956,
+    "flex": -114.33,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 31232
+  },
+  {
+   "e": 53,
+   "frames": [
+    106,
+    107
+   ],
+   "t": 4.4167,
+   "camera": "close",
+   "act": "holds on the edge",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": 49.956,
+    "flex": -114.33,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 31232
+  },
+  {
+   "e": 54,
+   "frames": [
+    108,
+    109
+   ],
+   "t": 4.5,
+   "camera": "close",
+   "act": "holds on the edge",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": 49.956,
+    "flex": -114.33,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 31232
+  },
+  {
+   "e": 55,
+   "frames": [
+    110,
+    111
+   ],
+   "t": 4.5833,
+   "camera": "close",
+   "act": "holds on the edge",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": 49.956,
+    "flex": -114.33,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 31232
+  },
+  {
+   "e": 56,
+   "frames": [
+    112,
+    113
+   ],
+   "t": 4.6667,
+   "camera": "close",
+   "act": "holds on the edge",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": 49.956,
+    "flex": -114.33,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 31232
+  },
+  {
+   "e": 57,
+   "frames": [
+    114,
+    115
+   ],
+   "t": 4.75,
+   "camera": "close",
+   "act": "holds on the edge",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": 49.956,
+    "flex": -114.33,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 31232
+  },
+  {
+   "e": 58,
+   "frames": [
+    116,
+    117
+   ],
+   "t": 4.8333,
+   "camera": "close",
+   "act": "holds on the edge",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": 49.956,
+    "flex": -114.33,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 31232
+  },
+  {
+   "e": 59,
+   "frames": [
+    118,
+    119
+   ],
+   "t": 4.9167,
+   "camera": "close",
+   "act": "holds on the edge",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": 49.956,
+    "flex": -114.33,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 31232
+  },
+  {
+   "e": 60,
+   "frames": [
+    120,
+    121
+   ],
+   "t": 5.0,
+   "camera": "close",
+   "act": "holds on the edge",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": 49.956,
+    "flex": -114.33,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 31232
+  },
+  {
+   "e": 61,
+   "frames": [
+    122,
+    123
+   ],
+   "t": 5.0833,
+   "camera": "close",
+   "act": "holds on the edge",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": 49.956,
+    "flex": -114.33,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 31232
+  },
+  {
+   "e": 62,
+   "frames": [
+    124,
+    125
+   ],
+   "t": 5.1667,
+   "camera": "close",
+   "act": "holds on the edge",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": 49.956,
+    "flex": -114.33,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 31232
+  },
+  {
+   "e": 63,
+   "frames": [
+    126,
+    127
+   ],
+   "t": 5.25,
+   "camera": "close",
+   "act": "eases the fist off",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": 49.098,
+    "flex": -114.794,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 31228
+  },
+  {
+   "e": 64,
+   "frames": [
+    128,
+    129
+   ],
+   "t": 5.3333,
+   "camera": "close",
+   "act": "eases the fist off",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": 47.204,
+    "flex": -115.786,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 31232
+  },
+  {
+   "e": 65,
+   "frames": [
+    130,
+    131
+   ],
+   "t": 5.4167,
+   "camera": "close",
+   "act": "eases the fist off",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": 45.3,
+    "flex": -116.738,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 31233
+  },
+  {
+   "e": 66,
+   "frames": [
+    132,
+    133
+   ],
+   "t": 5.5,
+   "camera": "close",
+   "act": "eases the fist off",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": 44.432,
+    "flex": -117.157,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 31225
+  },
+  {
+   "e": 67,
+   "frames": [
+    134,
+    135
+   ],
+   "t": 5.5833,
+   "camera": "wide",
+   "act": "draws the arm down",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": 29.144,
+    "flex": -121.928,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 31228
+  },
+  {
+   "e": 68,
+   "frames": [
+    136,
+    137
+   ],
+   "t": 5.6667,
+   "camera": "wide",
+   "act": "draws the arm down",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": 4.837,
+    "flex": -121.921,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 31233
+  },
+  {
+   "e": 69,
+   "frames": [
+    138,
+    139
+   ],
+   "t": 5.75,
+   "camera": "wide",
+   "act": "draws the arm down",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": -3.765,
+    "flex": -117.143,
+    "profile": "fist"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 31227
+  },
+  {
+   "e": 70,
+   "frames": [
+    140,
+    141
+   ],
+   "t": 5.8333,
+   "camera": "wide",
+   "act": "opens the hand (replacement profile)",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": -25,
+    "flex": -131.334,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 42489
+  },
+  {
+   "e": 71,
+   "frames": [
+    142,
+    143
+   ],
+   "t": 5.9167,
+   "camera": "wide",
+   "act": "reaches with the flat hand",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": -22.477,
+    "flex": -129.497,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 42500
+  },
+  {
+   "e": 72,
+   "frames": [
+    144,
+    145
+   ],
+   "t": 6.0,
+   "camera": "wide",
+   "act": "reaches with the flat hand",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": -16.139,
+    "flex": -124.688,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 42524
+  },
+  {
+   "e": 73,
+   "frames": [
+    146,
+    147
+   ],
+   "t": 6.0833,
+   "camera": "wide",
+   "act": "reaches with the flat hand",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": -7.801,
+    "flex": -117.91,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 42512
+  },
+  {
+   "e": 74,
+   "frames": [
+    148,
+    149
+   ],
+   "t": 6.1667,
+   "camera": "wide",
+   "act": "reaches with the flat hand",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": 1.107,
+    "flex": -110.061,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 42520
+  },
+  {
+   "e": 75,
+   "frames": [
+    150,
+    151
+   ],
+   "t": 6.25,
+   "camera": "wide",
+   "act": "reaches with the flat hand",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": 9.555,
+    "flex": -102.011,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 42532
+  },
+  {
+   "e": 76,
+   "frames": [
+    152,
+    153
+   ],
+   "t": 6.3333,
+   "camera": "wide",
+   "act": "reaches with the flat hand",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": 16.709,
+    "flex": -94.724,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 42512
+  },
+  {
+   "e": 77,
+   "frames": [
+    154,
+    155
+   ],
+   "t": 6.4167,
+   "camera": "wide",
+   "act": "reaches with the flat hand",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": 21.721,
+    "flex": -89.362,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 42517
+  },
+  {
+   "e": 78,
+   "frames": [
+    156,
+    157
+   ],
+   "t": 6.5,
+   "camera": "wide",
+   "act": "reaches with the flat hand",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": 23.623,
+    "flex": -87.273,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 42506
+  },
+  {
+   "e": 79,
+   "frames": [
+    158,
+    159
+   ],
+   "t": 6.5833,
+   "camera": "wide",
+   "act": "wind-up",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": 23.813,
+    "flex": -86.222,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 42509
+  },
+  {
+   "e": 80,
+   "frames": [
+    160,
+    161
+   ],
+   "t": 6.6667,
+   "camera": "wide",
+   "act": "wind-up",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": 24.031,
+    "flex": -85.143,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 42509
+  },
+  {
+   "e": 81,
+   "frames": [
+    162,
+    163
+   ],
+   "t": 6.75,
+   "camera": "wide",
+   "act": "slap",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": 23.065,
+    "flex": -92.445,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 42519
+  },
+  {
+   "e": 82,
+   "frames": [
+    164,
+    165
+   ],
+   "t": 6.8333,
+   "camera": "wide",
+   "act": "KNOCK 3: flat hand stopped at the edge",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": 23.372,
+    "flex": -97.337,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 42525
+  },
+  {
+   "e": 83,
+   "frames": [
+    166,
+    167
+   ],
+   "t": 6.9167,
+   "camera": "wide",
+   "act": "hand stays on the edge",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": 23.372,
+    "flex": -97.337,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 42525
+  },
+  {
+   "e": 84,
+   "frames": [
+    168,
+    169
+   ],
+   "t": 7.0,
+   "camera": "wide",
+   "act": "hand stays on the edge",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": 23.372,
+    "flex": -97.337,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 42525
+  },
+  {
+   "e": 85,
+   "frames": [
+    170,
+    171
+   ],
+   "t": 7.0833,
+   "camera": "wide",
+   "act": "hand stays on the edge",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": 23.372,
+    "flex": -97.337,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 42525
+  },
+  {
+   "e": 86,
+   "frames": [
+    172,
+    173
+   ],
+   "t": 7.1667,
+   "camera": "wide",
+   "act": "hand stays on the edge",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": 23.372,
+    "flex": -97.337,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 42525
+  },
+  {
+   "e": 87,
+   "frames": [
+    174,
+    175
+   ],
+   "t": 7.25,
+   "camera": "wide",
+   "act": "hand stays on the edge",
+   "pose": {
+    "torso": 0.5,
+    "neck": 5.0,
+    "elev": 23.372,
+    "flex": -97.337,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 42525
+  },
+  {
+   "e": 88,
+   "frames": [
+    176,
+    177
+   ],
+   "t": 7.3333,
+   "camera": "wide",
+   "act": "leans his head to it",
+   "pose": {
+    "torso": 0.511,
+    "neck": 5.28,
+    "elev": 23.375,
+    "flex": -97.354,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 42524
+  },
+  {
+   "e": 89,
+   "frames": [
+    178,
+    179
+   ],
+   "t": 7.4167,
+   "camera": "wide",
+   "act": "leans his head to it",
+   "pose": {
+    "torso": 0.542,
+    "neck": 6.04,
+    "elev": 23.383,
+    "flex": -97.399,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 42517
+  },
+  {
+   "e": 90,
+   "frames": [
+    180,
+    181
+   ],
+   "t": 7.5,
+   "camera": "wide",
+   "act": "leans his head to it",
+   "pose": {
+    "torso": 0.586,
+    "neck": 7.16,
+    "elev": 23.395,
+    "flex": -97.467,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 42514
+  },
+  {
+   "e": 91,
+   "frames": [
+    182,
+    183
+   ],
+   "t": 7.5833,
+   "camera": "wide",
+   "act": "leans his head to it",
+   "pose": {
+    "torso": 0.641,
+    "neck": 8.52,
+    "elev": 23.409,
+    "flex": -97.548,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 42512
+  },
+  {
+   "e": 92,
+   "frames": [
+    184,
+    185
+   ],
+   "t": 7.6667,
+   "camera": "wide",
+   "act": "leans his head to it",
+   "pose": {
+    "torso": 0.7,
+    "neck": 10.0,
+    "elev": 23.425,
+    "flex": -97.637,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 42507
+  },
+  {
+   "e": 93,
+   "frames": [
+    186,
+    187
+   ],
+   "t": 7.75,
+   "camera": "wide",
+   "act": "leans his head to it",
+   "pose": {
+    "torso": 0.759,
+    "neck": 11.48,
+    "elev": 23.441,
+    "flex": -97.725,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 42510
+  },
+  {
+   "e": 94,
+   "frames": [
+    188,
+    189
+   ],
+   "t": 7.8333,
+   "camera": "wide",
+   "act": "leans his head to it",
+   "pose": {
+    "torso": 0.814,
+    "neck": 12.84,
+    "elev": 23.455,
+    "flex": -97.806,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 42508
+  },
+  {
+   "e": 95,
+   "frames": [
+    190,
+    191
+   ],
+   "t": 7.9167,
+   "camera": "wide",
+   "act": "leans his head to it",
+   "pose": {
+    "torso": 0.858,
+    "neck": 13.96,
+    "elev": 23.468,
+    "flex": -97.873,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 42512
+  },
+  {
+   "e": 96,
+   "frames": [
+    192,
+    193
+   ],
+   "t": 8.0,
+   "camera": "wide",
+   "act": "leans his head to it",
+   "pose": {
+    "torso": 0.889,
+    "neck": 14.72,
+    "elev": 23.476,
+    "flex": -97.918,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 42511
+  },
+  {
+   "e": 97,
+   "frames": [
+    194,
+    195
+   ],
+   "t": 8.0833,
+   "camera": "wide",
+   "act": "leans his head to it",
+   "pose": {
+    "torso": 0.9,
+    "neck": 15.0,
+    "elev": 23.479,
+    "flex": -97.935,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 42518
+  },
+  {
+   "e": 98,
+   "frames": [
+    196,
+    197
+   ],
+   "t": 8.1667,
+   "camera": "wide",
+   "act": "listens; nothing",
+   "pose": {
+    "torso": 0.9,
+    "neck": 15.0,
+    "elev": 23.479,
+    "flex": -97.935,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 42518
+  },
+  {
+   "e": 99,
+   "frames": [
+    198,
+    199
+   ],
+   "t": 8.25,
+   "camera": "wide",
+   "act": "listens; nothing",
+   "pose": {
+    "torso": 0.9,
+    "neck": 15.0,
+    "elev": 23.479,
+    "flex": -97.935,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 42518
+  },
+  {
+   "e": 100,
+   "frames": [
+    200,
+    201
+   ],
+   "t": 8.3333,
+   "camera": "wide",
+   "act": "listens; nothing",
+   "pose": {
+    "torso": 0.9,
+    "neck": 15.0,
+    "elev": 23.479,
+    "flex": -97.935,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 42518
+  },
+  {
+   "e": 101,
+   "frames": [
+    202,
+    203
+   ],
+   "t": 8.4167,
+   "camera": "wide",
+   "act": "listens; nothing",
+   "pose": {
+    "torso": 0.9,
+    "neck": 15.0,
+    "elev": 23.479,
+    "flex": -97.935,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 42518
+  },
+  {
+   "e": 102,
+   "frames": [
+    204,
+    205
+   ],
+   "t": 8.5,
+   "camera": "wide",
+   "act": "listens; nothing",
+   "pose": {
+    "torso": 0.9,
+    "neck": 15.0,
+    "elev": 23.479,
+    "flex": -97.935,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 42518
+  },
+  {
+   "e": 103,
+   "frames": [
+    206,
+    207
+   ],
+   "t": 8.5833,
+   "camera": "wide",
+   "act": "listens; nothing",
+   "pose": {
+    "torso": 0.9,
+    "neck": 15.0,
+    "elev": 23.479,
+    "flex": -97.935,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 42518
+  },
+  {
+   "e": 104,
+   "frames": [
+    208,
+    209
+   ],
+   "t": 8.6667,
+   "camera": "wide",
+   "act": "listens; nothing",
+   "pose": {
+    "torso": 0.9,
+    "neck": 15.0,
+    "elev": 23.479,
+    "flex": -97.935,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 42518
+  },
+  {
+   "e": 105,
+   "frames": [
+    210,
+    211
+   ],
+   "t": 8.75,
+   "camera": "wide",
+   "act": "listens; nothing",
+   "pose": {
+    "torso": 0.9,
+    "neck": 15.0,
+    "elev": 23.479,
+    "flex": -97.935,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 42518
+  },
+  {
+   "e": 106,
+   "frames": [
+    212,
+    213
+   ],
+   "t": 8.8333,
+   "camera": "wide",
+   "act": "listens; nothing",
+   "pose": {
+    "torso": 0.9,
+    "neck": 15.0,
+    "elev": 23.479,
+    "flex": -97.935,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 42518
+  },
+  {
+   "e": 107,
+   "frames": [
+    214,
+    215
+   ],
+   "t": 8.9167,
+   "camera": "wide",
+   "act": "listens; nothing",
+   "pose": {
+    "torso": 0.9,
+    "neck": 15.0,
+    "elev": 23.479,
+    "flex": -97.935,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 42518
+  },
+  {
+   "e": 108,
+   "frames": [
+    216,
+    217
+   ],
+   "t": 9.0,
+   "camera": "wide",
+   "act": "listens; nothing",
+   "pose": {
+    "torso": 0.9,
+    "neck": 15.0,
+    "elev": 23.479,
+    "flex": -97.935,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 42518
+  },
+  {
+   "e": 109,
+   "frames": [
+    218,
+    219
+   ],
+   "t": 9.0833,
+   "camera": "wide",
+   "act": "listens; nothing",
+   "pose": {
+    "torso": 0.9,
+    "neck": 15.0,
+    "elev": 23.479,
+    "flex": -97.935,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 42518
+  },
+  {
+   "e": 110,
+   "frames": [
+    220,
+    221
+   ],
+   "t": 9.1667,
+   "camera": "wide",
+   "act": "listens; nothing",
+   "pose": {
+    "torso": 0.9,
+    "neck": 15.0,
+    "elev": 23.479,
+    "flex": -97.935,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 42518
+  },
+  {
+   "e": 111,
+   "frames": [
+    222,
+    223
+   ],
+   "t": 9.25,
+   "camera": "wide",
+   "act": "listens; nothing",
+   "pose": {
+    "torso": 0.9,
+    "neck": 15.0,
+    "elev": 23.479,
+    "flex": -97.935,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 42518
+  },
+  {
+   "e": 112,
+   "frames": [
+    224,
+    225
+   ],
+   "t": 9.3333,
+   "camera": "wide",
+   "act": "listens; nothing",
+   "pose": {
+    "torso": 0.9,
+    "neck": 15.0,
+    "elev": 23.479,
+    "flex": -97.935,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 42518
+  },
+  {
+   "e": 113,
+   "frames": [
+    226,
+    227
+   ],
+   "t": 9.4167,
+   "camera": "wide",
+   "act": "head comes away",
+   "pose": {
+    "torso": 0.759,
+    "neck": 13.889,
+    "elev": 23.441,
+    "flex": -97.725,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 42510
+  },
+  {
+   "e": 114,
+   "frames": [
+    228,
+    229
+   ],
+   "t": 9.5,
+   "camera": "wide",
+   "act": "head comes away",
+   "pose": {
+    "torso": 0.407,
+    "neck": 11.111,
+    "elev": 23.348,
+    "flex": -97.197,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 42516
+  },
+  {
+   "e": 115,
+   "frames": [
+    230,
+    231
+   ],
+   "t": 9.5833,
+   "camera": "wide",
+   "act": "head comes away",
+   "pose": {
+    "torso": -0.05,
+    "neck": 7.5,
+    "elev": 23.214,
+    "flex": -96.353,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 42517
+  },
+  {
+   "e": 116,
+   "frames": [
+    232,
+    233
+   ],
+   "t": 9.6667,
+   "camera": "wide",
+   "act": "head comes away",
+   "pose": {
+    "torso": -0.507,
+    "neck": 3.889,
+    "elev": 23.096,
+    "flex": -95.495,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 42511
+  },
+  {
+   "e": 117,
+   "frames": [
+    234,
+    235
+   ],
+   "t": 9.75,
+   "camera": "wide",
+   "act": "head comes away",
+   "pose": {
+    "torso": -0.859,
+    "neck": 1.111,
+    "elev": 23.029,
+    "flex": -94.943,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 42511
+  },
+  {
+   "e": 118,
+   "frames": [
+    236,
+    237
+   ],
+   "t": 9.8333,
+   "camera": "wide",
+   "act": "head comes away",
+   "pose": {
+    "torso": -1.0,
+    "neck": 0.0,
+    "elev": 23.004,
+    "flex": -94.721,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 42517
+  },
+  {
+   "e": 119,
+   "frames": [
+    238,
+    239
+   ],
+   "t": 9.9167,
+   "camera": "wide",
+   "act": "hand comes off",
+   "pose": {
+    "torso": -1.0,
+    "neck": 0.0,
+    "elev": 22.887,
+    "flex": -93.128,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 42512
+  },
+  {
+   "e": 120,
+   "frames": [
+    240,
+    241
+   ],
+   "t": 10.0,
+   "camera": "wide",
+   "act": "hand comes off",
+   "pose": {
+    "torso": -1.0,
+    "neck": 0.0,
+    "elev": 23.011,
+    "flex": -89.194,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 42512
+  },
+  {
+   "e": 121,
+   "frames": [
+    242,
+    243
+   ],
+   "t": 10.0833,
+   "camera": "wide",
+   "act": "hand comes off",
+   "pose": {
+    "torso": -1.0,
+    "neck": 0.0,
+    "elev": 23.299,
+    "flex": -86.855,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 42516
+  },
+  {
+   "e": 122,
+   "frames": [
+    244,
+    245
+   ],
+   "t": 10.1667,
+   "camera": "wide",
+   "act": "arm falls",
+   "pose": {
+    "torso": -1.0,
+    "neck": 0.0,
+    "elev": 18.918,
+    "flex": -90.349,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 42487
+  },
+  {
+   "e": 123,
+   "frames": [
+    246,
+    247
+   ],
+   "t": 10.25,
+   "camera": "wide",
+   "act": "arm falls",
+   "pose": {
+    "torso": -1.0,
+    "neck": 0.0,
+    "elev": 5.945,
+    "flex": -99.725,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 42520
+  },
+  {
+   "e": 124,
+   "frames": [
+    248,
+    249
+   ],
+   "t": 10.3333,
+   "camera": "wide",
+   "act": "arm falls",
+   "pose": {
+    "torso": -1.0,
+    "neck": 0.0,
+    "elev": -15.169,
+    "flex": -111.929,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 42519
+  },
+  {
+   "e": 125,
+   "frames": [
+    250,
+    251
+   ],
+   "t": 10.4167,
+   "camera": "wide",
+   "act": "arm falls",
+   "pose": {
+    "torso": -1.0,
+    "neck": 0.0,
+    "elev": -25,
+    "flex": -121.293,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 42517
+  },
+  {
+   "e": 126,
+   "frames": [
+    252,
+    253
+   ],
+   "t": 10.5,
+   "camera": "wide",
+   "act": "arm falls",
+   "pose": {
+    "torso": -1.0,
+    "neck": 0.0,
+    "elev": -25,
+    "flex": -117.801,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 42516
+  },
+  {
+   "e": 127,
+   "frames": [
+    254,
+    255
+   ],
+   "t": 10.5833,
+   "camera": "wide",
+   "act": "arm falls",
+   "pose": {
+    "torso": -1.0,
+    "neck": 0.0,
+    "elev": -25,
+    "flex": -91.944,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 36988
+  },
+  {
+   "e": 128,
+   "frames": [
+    256,
+    257
+   ],
+   "t": 10.6667,
+   "camera": "wide",
+   "act": "arm falls",
+   "pose": {
+    "torso": -1.0,
+    "neck": 0.0,
+    "elev": -14.714,
+    "flex": -5.529,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 16044
+  },
+  {
+   "e": 129,
+   "frames": [
+    258,
+    259
+   ],
+   "t": 10.75,
+   "camera": "wide",
+   "act": "settles",
+   "pose": {
+    "torso": -1.0,
+    "neck": 0.0,
+    "elev": -10.667,
+    "flex": -4.296,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 15799
+  },
+  {
+   "e": 130,
+   "frames": [
+    260,
+    261
+   ],
+   "t": 10.8333,
+   "camera": "wide",
+   "act": "settles",
+   "pose": {
+    "torso": -1.0,
+    "neck": 0.0,
+    "elev": -6.333,
+    "flex": -6.704,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 15668
+  },
+  {
+   "e": 131,
+   "frames": [
+    262,
+    263
+   ],
+   "t": 10.9167,
+   "camera": "wide",
+   "act": "settles",
+   "pose": {
+    "torso": -1.0,
+    "neck": 0.0,
+    "elev": -4.0,
+    "flex": -8.0,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 15688
+  },
+  {
+   "e": 132,
+   "frames": [
+    264,
+    265
+   ],
+   "t": 11.0,
+   "camera": "wide",
+   "act": "head sinks",
+   "pose": {
+    "torso": -1.156,
+    "neck": -1.144,
+    "elev": -4,
+    "flex": -8,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 15733
+  },
+  {
+   "e": 133,
+   "frames": [
+    266,
+    267
+   ],
+   "t": 11.0833,
+   "camera": "wide",
+   "act": "head sinks",
+   "pose": {
+    "torso": -1.5,
+    "neck": -3.872,
+    "elev": -4,
+    "flex": -8,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 15844
+  },
+  {
+   "e": 134,
+   "frames": [
+    268,
+    269
+   ],
+   "t": 11.1667,
+   "camera": "wide",
+   "act": "head sinks",
+   "pose": {
+    "torso": -1.844,
+    "neck": -7.128,
+    "elev": -4,
+    "flex": -8,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 15955
+  },
+  {
+   "e": 135,
+   "frames": [
+    270,
+    271
+   ],
+   "t": 11.25,
+   "camera": "wide",
+   "act": "head sinks",
+   "pose": {
+    "torso": -2.0,
+    "neck": -9.856,
+    "elev": -4,
+    "flex": -8,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 16008
+  },
+  {
+   "e": 136,
+   "frames": [
+    272,
+    273
+   ],
+   "t": 11.3333,
+   "camera": "wide",
+   "act": "head sinks",
+   "pose": {
+    "torso": -2.0,
+    "neck": -11.0,
+    "elev": -4,
+    "flex": -8,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 16008
+  },
+  {
+   "e": 137,
+   "frames": [
+    274,
+    275
+   ],
+   "t": 11.4167,
+   "camera": "wide",
+   "act": "holds",
+   "pose": {
+    "torso": -2.0,
+    "neck": -11.0,
+    "elev": -4,
+    "flex": -8,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 16008
+  },
+  {
+   "e": 138,
+   "frames": [
+    276,
+    277
+   ],
+   "t": 11.5,
+   "camera": "wide",
+   "act": "holds",
+   "pose": {
+    "torso": -2.0,
+    "neck": -11.0,
+    "elev": -4,
+    "flex": -8,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 16008
+  },
+  {
+   "e": 139,
+   "frames": [
+    278,
+    279
+   ],
+   "t": 11.5833,
+   "camera": "wide",
+   "act": "holds",
+   "pose": {
+    "torso": -2.0,
+    "neck": -11.0,
+    "elev": -4,
+    "flex": -8,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 16008
+  },
+  {
+   "e": 140,
+   "frames": [
+    280,
+    281
+   ],
+   "t": 11.6667,
+   "camera": "wide",
+   "act": "holds",
+   "pose": {
+    "torso": -2.0,
+    "neck": -11.0,
+    "elev": -4,
+    "flex": -8,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 16008
+  },
+  {
+   "e": 141,
+   "frames": [
+    282,
+    283
+   ],
+   "t": 11.75,
+   "camera": "wide",
+   "act": "holds",
+   "pose": {
+    "torso": -2.0,
+    "neck": -11.0,
+    "elev": -4,
+    "flex": -8,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 16008
+  },
+  {
+   "e": 142,
+   "frames": [
+    284,
+    285
+   ],
+   "t": 11.8333,
+   "camera": "wide",
+   "act": "holds",
+   "pose": {
+    "torso": -2.0,
+    "neck": -11.0,
+    "elev": -4,
+    "flex": -8,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 16008
+  },
+  {
+   "e": 143,
+   "frames": [
+    286,
+    287
+   ],
+   "t": 11.9167,
+   "camera": "wide",
+   "act": "holds",
+   "pose": {
+    "torso": -2.0,
+    "neck": -11.0,
+    "elev": -4,
+    "flex": -8,
+    "profile": "flat"
+   },
+   "move": "ok",
+   "forearm_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "body_matte_in_disc_px": {
+    "wide": 0,
+    "camera_raster": 0
+   },
+   "joint_gap_px": {
+    "neck": 0.0,
+    "shoulder": 0.0,
+    "elbow": 0.0
+   },
+   "support_point": [
+    30.0,
+    960.0
+   ],
+   "matte_components": 1,
+   "forearm_matte_px_wide": 16008
+  }
+ ],
+ "sound": {
+  "sample_rate": 48000,
+  "events": [
+   {
+    "sound": "dead knock",
+    "frame": 66,
+    "t": 2.75,
+    "peak": 0.5
+   },
+   {
+    "sound": "dead knock",
+    "frame": 104,
+    "t": 4.333333333333333,
+    "peak": 0.62
+   },
+   {
+    "sound": "flat-hand slap",
+    "frame": 164,
+    "t": 6.833333333333333,
+    "peak": 0.42
+   }
+  ],
+  "hiss_bed": {
+   "source": "46874a7c",
+   "source_clip_s": [
+    8.0,
+    8.75
+   ],
+   "source_rms": 0.0030702530468498077,
+   "placed_rms_dbfs": -46,
+   "loop_crossfade_s": 0.06
+  },
+  "cloth": "band-limited noise 500-3200 Hz, one 90 ms swish per pose change, level from joint travel in the trace",
+  "mix_peak": 0.61641821907729
+ },
+ "control_run": {
+  "world": "fork with disc.enforced=False",
+  "knock": {
+   "method": "knock",
+   "actor": "man",
+   "boundary": "disc",
+   "argument": {
+    "point_deg": 97.0,
+    "profile": "fist"
+   },
+   "precondition": "actor.region=='paper' and boundary exists and rim point within reach",
+   "state_before": "e8dfde6ce83844c6bdd38f7457b1550a1ba7a16b33cad9439f2f5b4629f020ce",
+   "result": "passed",
+   "rim_point": [
+    379.70410729456177,
+    631.2938141106987
+   ],
+   "windup_point": [
+    368.12651967107274,
+    725.5856985166242
+   ],
+   "intent_point": [
+    387.0162678988706,
+    571.7410450122194
+   ],
+   "contact_tip": [
+    387.0162678988706,
+    571.7410450122193
+   ],
+   "travelled_px": 155.0,
+   "collision_point": [
+    397,
+    565
+   ],
+   "gap_to_boundary_px": -67.65121705885656,
+   "overlap_px_at_contact": {
+    "upper@wide": 0,
+    "forearm@wide": 7749,
+    "upper@close": 0,
+    "forearm@close": 37547
+   },
+   "failed_traversal": null,
+   "state_delta": {
+    "actor.knocks": "+1",
+    "actor.pose": "contact pose",
+    "disc": "unchanged"
+   },
+   "state_after": "25a10bfdfe1117dd827cfe2913bc14b4c032fc148942b889e9f3a65f93c8b342"
+  },
+  "forearm_px_inside_disc": {
+   "forearm@wide": 7749,
+   "forearm@close": 37547
+  },
+  "enter": {
+   "method": "enter",
+   "actor": "man",
+   "argument": {
+    "region": "disc"
+   },
+   "precondition": "boundary.open or not boundary.enforced",
+   "state_before": "25a10bfdfe1117dd827cfe2913bc14b4c032fc148942b889e9f3a65f93c8b342",
+   "result": "entered",
+   "state_delta": {
+    "actor.region": "disc"
+   },
+   "state_after": "16905b015b1b855ce2bb5b41e8d7757f53d50010a1c30d44d16be2787ec59483"
+  },
+  "frame": "sources/knock/frames-probe/control_unenforced_disc.png"
+ }
+}
