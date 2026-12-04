@@ -1,74 +1,73 @@
-"""Backbone records for card 08 (S183 Derivation Ledger, B54 Provenance Graph, S215 Chain of Reference, S274, S198).
+"""Backbone records for card 08, repair r1 (S183 Derivation Ledger, B54 Provenance Graph, S215 Chain of Reference, S274, S198).
 Rerun after build/film.py and build/bar.py: python3 -B build/backbone.py -> ledger.json, credits.json, chain.json, briefs.json, s198.json"""
-import os, sys, json, hashlib
-HERE = os.path.dirname(os.path.abspath(__file__)); CARD = os.path.dirname(HERE); sys.path.insert(0, HERE)
-import film as F
+import os, json, hashlib
+HERE = os.path.dirname(os.path.abspath(__file__)); CARD = os.path.dirname(HERE)
 J = lambda p: json.load(open(os.path.join(CARD, p))); W = lambda p, d: json.dump(d, open(os.path.join(CARD, p), 'w'), indent=1)
 sha = lambda p: hashlib.sha256(open(os.path.join(CARD, p), 'rb').read()).hexdigest()[:16]
-LIC = 'Rights as listed by movingimagearchive.com (largely public domain); not independently verified'
-bed = dict(id='acefc60e-aea6-533e-ab80-73a1daef5766', title='The Unique Contribution (Part II)', year=1959, author='via movingimagearchive.com', license=LIC,
-           source_url='https://www.movingimagearchive.com/sources/unique-contribution-the-part-ii-625b9677?clip=acefc60e-aea6-533e-ab80-73a1daef5766', start=120.787, end=134.087,
-           used_as='sound only: the steady noise of its track (no speech or music events in the spectrogram, perceptually judged) as the bed under film 0-13.3 s', derivation=['ffmpeg decode to 48 kHz mono', 'clip seconds 0-13.3', 'one gain (+11.6 dB), then the master gain 0.85', 'no filter', '50 ms in, 0.3 s out'], added_by='editor')
-cells = {c: J('cells/%s/ledger.json' % c) for c in ('room', 'reach', 'drift', 'approach')}
-ledger = dict(card='08 The Elsewhere', revision='r0', evidence='structurally verified: merged by build/backbone.py from the four cell ledgers, which are kept whole below; editor additions listed first',
-    segmentation='B29 cv2.grabCut was run by the cells. B30 SAM 2 was NOT run: no SAM model is installed. B31: the cells use feathered edges, not a closed-form matting solve. The editor cut nothing new: the film is assembled from the cells\' rendered frames.',
-    editor=dict(foraged=[bed], handmade=[dict(what='ending frames 1248-1343', how='build/film.py end_frame(): stage.card_type(stage.wall(CARD, 1.5, dot_world())); the type is the plate crop\'s own ink (stage.card_type)'),
-        dict(what='220 Hz tone carried over the cut at 40.0 s (1.2 s)', how='build/film.py sound(): numpy sine, level and phase from cells/drift/handoff.json'),
-        dict(what='220 Hz tone 52.0-56.0 s, ending with the last frame', how='build/film.py sound(): numpy sine, level and phase fitted to the approach sine\'s last 80 ms, held 2 s, raised-cosine to zero over 2 s'),
-        dict(what='4 ms ramps at each cell\'s sound edges; master gain 0.85', how='build/film.py sound()'),
-        dict(what='control segments', how='build/film.py control_shelf(), control_gravity(); not part of the film')],
-        derivation=['cells\' raw frames (sources/<cell>/, PNG) piped unchanged to libx264 crf 16 yuv420p', 'cells\' wavs summed with the editor\'s bed and tones, AAC 128k']),
-    cells=cells, files={p: sha(p) for p in ('film.mp4', 'poster.jpg', 'build/film.py', 'build/bar.py', 'stage.py', 'plan.json')})
-W('ledger.json', ledger)
-# credits: every foraged item on screen or audible, one line per use
-cr = []
-for c, L in cells.items():
-    for f in L['foraged']:
-        cr.append(dict(title='%s (%s)' % (f['title'], f.get('year') or 'year not listed'), author=f.get('author', 'via movingimagearchive.com'), license=f.get('license', LIC), source_url=f.get('source_url'),
-                       start=f.get('start'), end=f.get('end'), used_as=f.get('used_as'), cell=c))
-cr.append(dict(title='The Unique Contribution (Part II) (1959)', author=bed['author'], license=LIC, source_url=bed['source_url'], start=bed['start'], end=bed['end'], used_as=bed['used_as'], cell='editor'))
-W('credits.json', dict(card='08 The Elsewhere', note='Every foraged item on screen or audible. Licence strings are the archive cache\'s listing; none was independently verified. Clip 46cd8d58 (plan reserve) and the sound of 46874a7c are not used.', credits=cr))
-# chain of reference: each film segment -> element -> source frame or code
-def fo(c, k): return [x for x in cells[c]['foraged'] if x.get('id', '').startswith(k)]
-chain = [
- dict(film_frames=[0, 311], element='boy (cut-out)', kind='FORAGED', ref='Let Yourself Go (1940) clip 46874a7c frames 164-244', via=['cells/room/build/cut.py (hand keyframes + cv2.grabCut band)', 'cells/room/layers/boy', 'cells/room/build/render.py', 'sources/room/render/NNNN.png', 'build/film.py'], per_frame='cells/room/stations.json timeline[f].src'),
- dict(film_frames=[0, 311], element='bookshelf', kind='FORAGED', ref='same clip, frame 262, tiled twice', via=['cells/room/layers/shelf.png', 'render.py']),
- dict(film_frames=[0, 311], element='wall, cover, seam, rail, slot ticks', kind='HANDMADE', ref='stage.py wall(); cells/room/build/render.py draw_frame(); motion cells/room/build/engine.py'),
- dict(film_frames=[312, 412], element='toddler (cut-out)', kind='FORAGED', ref='Ivan Besse amateur film (1938) clip cd47717f frames 24-149', via=['cells/reach/build/cut.py, cut2.py', 'cells/reach/layers/toddler', 'render.py'], per_frame='cells/reach/s208_probe.json per_frame.toddler[].src'),
- dict(film_frames=[413, 444], element='print of hand in pan', kind='FORAGED', ref='Victory Gardens clip 4f70731f frames 172-211, crop x170-320 y60-210', via=['cells/reach/build/render.py']),
- dict(film_frames=[445, 599], element='hand with seed; pan (cut-outs)', kind='FORAGED', ref='Victory Gardens clip 4f70731f frames 16-57 (hand), 13-42 (pan)', via=['cells/reach/layers/hand, pan', 'render.py tilted plane, cut at the rim'], per_frame='cells/reach/b44_scene.json'),
- dict(film_frames=[312, 647], element='wall and bare opening', kind='HANDMADE', ref='stage.py wall()'),
- dict(film_frames=[648, 695], element='print of a boy\'s eyes', kind='FORAGED', ref='A Place to Live (1948) clip 3f308fbb source frames 50-109', per_frame='cells/drift/framelog.json[f].src'),
- dict(film_frames=[798, 822], element='girl (cut-out)', kind='FORAGED', ref='Duck and Cover (1951) clip 6389c954 frames 113-137', via=['cells/drift/build/cut.py', 'layers/girl_mattes.npz'], per_frame='cells/drift/framelog.json'),
- dict(film_frames=[924, 959], element='man and girl (cut-out)', kind='FORAGED', ref='Duck and Cover (1951) clip 6389c954 frames 200-235', via=['cells/drift/build/cut.py', 'layers/man_mattes.npz'], per_frame='cells/drift/framelog.json'),
- dict(film_frames=[696, 923], element='wall, opening, ochre dot', kind='HANDMADE', ref='stage.py wall(); cells/drift/build/path.py (oscillators and carrier)', per_frame='cells/drift/framelog.json[f].world'),
- dict(film_frames=[960, 1247], element='row and woman (cut-outs)', kind='FORAGED', ref='Winter in Den Haag (1922) clip 3d19d212 frames 49-72', via=['cells/approach/build/cut.py', 'layers/row, woman', 'scene.py']),
- dict(film_frames=[960, 1247], element='boy, back view (cut-out)', kind='FORAGED', ref='Let Yourself Go (1940) clip 46874a7c frames 96-119', via=['cells/approach/layers/boy']),
- dict(film_frames=[960, 1247], element='wall, dot, parked cover, rail stub, three paper sheets, camera', kind='HANDMADE', ref='stage.py; cells/approach/build/scene.py, camera.py', per_frame='cells/approach/camera.json poses'),
- dict(film_frames=[1248, 1343], element='wall, opening, dot', kind='HANDMADE', ref='stage.py wall(CARD)'),
- dict(film_frames=[1248, 1343], element='type: 08 THE ELSEWHERE / in other worlds / A place for the possible.', kind='FORAGED from the plate', ref='ref/card.png (crop of field-atlas/media/V057.webp x730-1091 y366-727) through stage.card_type'),
- dict(film_s=[0, 13.3], element='sound bed', kind='FORAGED', ref='The Unique Contribution (Part II) (1959) clip acefc60e clip s 0-13.3, unfiltered'),
- dict(film_s=[0, 13], element='room tone, rumble, scrape, knock, clicks, soft stop', kind='HANDMADE', ref='cells/room/build/render.py sound(), driven by engine.py'),
- dict(film_s=[13, 27], element='sound bed', kind='FORAGED, filtered', ref='Under Western Stars clip 233bd201 clip s 1.5-15.5, cut above 350 Hz'),
- dict(film_s=[13, 27], element='palm slaps, seed ticks', kind='HANDMADE', ref='cells/reach/build/sound.py'),
- dict(film_s=[27, 40], element='sound bed', kind='FORAGED, filtered', ref='Under Western Stars clip 233bd201 clip s 40-53, cut above 350 Hz'),
- dict(film_s=[29.5, 41.2], element='220 and 330 Hz tones', kind='HANDMADE', ref='cells/drift/build/sound.py; tail build/film.py'),
- dict(film_s=[40, 49.25], element='sound bed', kind='FORAGED, filtered', ref='Under Western Stars clip 233bd201 clip s 16.5-28.5, cut above 350 Hz, stepping down'),
- dict(film_s=[40, 56], element='rising sine 110-220 Hz, paper rustles, held 220 Hz', kind='HANDMADE', ref='cells/approach/build/sound.py; build/film.py'),
+C = J('cuts.json'); S = C['segments']; AU = 'via movingimagearchive.com'
+BASE = 'Not independently verified. The local archive cache carries no rights field and movingimagearchive.com could not be reached from this session. '
+PD = lambda ident: BASE + 'archive.org lists an item of the same title and year (%s) with a public-domain mark; title match only, not proven to be the same transfer.' % ident
+UNK = BASE + 'No matching item was found elsewhere: rights unknown.'
+U = lambda slug, cid: 'https://www.movingimagearchive.com/sources/%s?clip=%s' % (slug, cid)
+t = lambda f: round(f / 24.0, 2)
+cr = [
+ dict(title='Let Yourself Go (1940)', author=AU, license=PD('LetYours1940, Prelinger'), source_url=U('let-yourself-go-d27b607b', '46874a7c-ade8-50d9-bc08-229951262a4b'), start=440.71, end=443.98,
+      used_as='picture only: the boy who pushes the cover and the shelf (source frames 164-244, cut out frame by frame), and the bookshelf (frame 262, one crop tiled twice); film 0-%.2f s' % t(S['room'][1])),
+ dict(title='[Amateur films: Ivan Besse collection: Britton, South Dakota 1938-39] (Part I) (1938)', author=AU, license=PD('sIvanBes1938_2, Prelinger'), source_url=U('amateur-films-ivan-besse-collection-britton-south-dakota-1938-39-part-i-24dfd9e6', 'cd47717f-5187-5c9f-a94b-4336c872ccf6'), start=91.19, end=94.70,
+      used_as='picture only: the toddler who reaches up the wall and looks round (source frames 26-130, cut-outs from cells/reach/layers/toddler); film %.2f-%.2f s' % (t(S['reach'][0]), t(S['reach'][0] + 84))),
+ dict(title='Garden Wise (Pt 2) (year not listed)', author=AU, license=UNK, source_url=U('garden-wise-pt-2-c8178a79', '67cff112-72dc-5615-8856-9680d4cc2789'), start=152.09, end=153.15,
+      used_as='picture only: the bare arm with a handful of earth (source frames 57-88, cut out frame by frame by build/hand.py); film %.2f-%.2f s' % (t(S['reach'][0] + 84), t(S['reach'][0] + 256))),
+ dict(title='A Place to Live (1948)', author=AU, license=PD('PlacetoL1948, Prelinger'), source_url=U('place-to-live-a-7f791137', '3f308fbb-c04f-53e9-974c-c55ad23a1adc'), start=259.99, end=261.96,
+      used_as='picture only: a boy\'s lowered eyes lifting, as a rectangular print; film %.2f-%.2f s' % (t(S['drift'][0]), t(S['drift'][0] + 48))),
+ dict(title='Duck and Cover (1951)', author=AU, license=PD('DuckandC1951, Prelinger; a US Federal Civil Defense Administration film'), source_url=U('duck-and-cover', '6389c954-c738-5c4a-b0a6-32f01aec4232'), start=275.29, end=280.41,
+      used_as='picture only: the girl looking up (275.29-276.33, mirrored left to right) and the man who points (278.91-280.41), cut-outs; film %.2f-%.2f and %.2f-%.2f s' % (t(S['drift'][0] + 174), t(S['drift'][0] + 199), t(S['drift'][0] + 300), t(S['drift'][1]))),
+ dict(title='Winter in Den haag / IJs in Den Haag (1922)', author=AU, license=UNK + ' A film of 1922.', source_url=U('winter-in-den-haag-ijs-in-den-haag', '3d19d212-9c63-5a8b-934c-6d5befdbc491'), start=246.12, end=247.04,
+      used_as='picture only: the row of people and the woman seen from behind (source frames 49-72, cut-outs); film %.2f-%.2f s' % (t(S['approach'][0]), t(S['approach'][0] + 140))),
+ dict(title='The Unique Contribution (Part II) (1959)', author=AU, license=PD('UniqueCo1959_2'), source_url=U('unique-contribution-the-part-ii-625b9677', 'acefc60e-aea6-533e-ab80-73a1daef5766'), start=120.79, end=138.79,
+      used_as='sound only, cut above 350 Hz: clip seconds 0-13.43 under film 0-%.2f s and clip seconds 14-18 under film 52-56 s' % t(S['room'][1])),
+ dict(title='Under Western Stars (year not listed)', author=AU, license=PD('UnderWesternStars, 1938'), source_url=U('under-western-stars', '233bd201-4769-5637-9c20-462a82689d3c'), start=1973.88, end=2025.38,
+      used_as='sound only, cut above 350 Hz, no stretch used twice: clip seconds 1.5-14.2 (film %.2f-%.2f s), 28.6-29.65 (the added second at %.2f s), 40-53 (drift), 16.5-28.5 (approach)' % (t(S['reach'][0]), t(S['reach'][1]), t(S['drift'][0] + 48))),
+ dict(title='In Other Worlds sign plate V057, card 08 "The Elsewhere"', author='maker not recorded (supplied file; field-atlas/catalogue.json gives no maker, method or licence)', license='Unknown: the project\'s own plate, supplied without a rights statement. Whether the plate is drawn, typeset or generated is not recorded and cannot be confirmed here.',
+      source_url='field-atlas/media/V057.webp (crop x730-1091, y366-727 = ref/card.png)', start=None, end=None,
+      used_as='the type in the last shot (film 52-56 s: "08 THE ELSEWHERE / in other worlds / A place for the possible."), taken pixel for pixel from the crop by stage.card_type; the same crop is the reference image on index.html; palette and geometry are measured from it'),
 ]
-W('chain.json', dict(card='08', evidence='structurally verified from the build scripts and per-frame logs; the editor did not re-derive each cut-out pixel (cells/reach/s039_verify.json reports 0 altered pixels for its cut-outs)',
-                     law='B54/S215: each link names the file or code that carries the reference one step; raw frames live in sources/ (git-ignored) and are remade by the cells\' build scripts', chain=chain))
+W('credits.json', dict(card='08 The Elsewhere', revision='r1', note='Every foraged item on screen or audible. No licence here is independently verified; each string says what evidence exists. Start and end are the seconds of the source film actually used. Victory Gardens (r0) is no longer used. The sound of the picture clips is not used.', credits=cr))
+cells = {c: J('cells/%s/ledger.json' % c) for c in ('room', 'reach', 'drift', 'approach')}
+ledger = dict(card='08 The Elsewhere', revision='r1', evidence='structurally verified: written by build/backbone.py; the four cell ledgers are kept whole below as the cells wrote them (they describe the cells\' own clips, including material the r1 film no longer uses: reach\'s hand, pan, seed and print; approach\'s boy and paper sheets)',
+    segmentation='B29 cv2.grabCut: run by the cells and, in r1, by the editor (build/hand.py: 37 frames of the arm, skin seed + convex hull over the hand + grabCut, largest component). B30 SAM 2 was NOT run: no SAM model is installed. B31: 1 px feather on the alpha only; no closed-form matting solve.',
+    editor=dict(foraged=cr, handmade=[
+        dict(what='reach segment (toddler shot, arm shots, bare opening)', how='build/film.py reach(): stage.wall + cut-outs pasted with Lanczos scaling; the arm is not drawn where it lies over the uncovered opening', record='editor/reach_log.json'),
+        dict(what='boy\'s six-pose return from the shelf (18 frames)', how='build/film.py room() calling cells/room/build/render.draw_frame', record='editor/room_return.json'),
+        dict(what='drift stage frames with the dot at one radius; 24 added empty frames', how='build/film.py drift() from cells/drift/framelog.json'),
+        dict(what='approach without sheets or boy', how='build/film.py approach() calling cells/approach/build/scene.render with SHEETS emptied and the boy standee removed', record='editor/approach_r1.json'),
+        dict(what='ending frames', how='stage.wall(CARD, 1.5, dot) + stage.card_type (type pixels: the plate, credited as foraged)'),
+        dict(what='sound: 0.375 s of room noise, two palm slaps, rising sine 110-220 Hz, 220 Hz carried over the cut and held to the end', how='build/film.py sound(), numpy'),
+        dict(what='per-frame stage states', how='editor/states.json, used by build/bar.py'),
+        dict(what='control segments (S198)', how='build/film_r0.py control_shelf(), control_gravity(); r0 renders, not part of the film')],
+        derivation=['raw frames piped to libx264 crf 16 yuv420p (sources/film/picture.mp4), muxed with AAC 128k']),
+    cells=cells, files={p: sha(p) for p in ('film.mp4', 'poster.jpg', 'build/film.py', 'build/hand.py', 'build/bar.py', 'stage.py', 'plan.json', 'editor/hand_masks.npz')})
+W('ledger.json', ledger)
+R, D, A, E = S['reach'][0], S['drift'][0], S['approach'][0], S['ending'][0]
+chain = [
+ dict(film_frames=[0, S['room'][1] - 1], element='boy (cut-out)', kind='FORAGED', ref='Let Yourself Go (1940) clip 46874a7c frames 164-244', via=['cells/room/build/cut.py', 'cells/room/layers/boy', 'cells/room/build/render.py', 'build/film.py room()']),
+ dict(film_frames=[0, S['room'][1] - 1], element='bookshelf', kind='FORAGED', ref='same clip, frame 262, tiled twice', via=['cells/room/layers/shelf.png']),
+ dict(film_frames=[0, S['room'][1] - 1], element='wall, cover, seam, rail, slot ticks', kind='HANDMADE', ref='stage.py wall(); cells/room/build/render.py draw_frame(); engine.py'),
+ dict(film_frames=[R, R + 83], element='toddler (cut-out)', kind='FORAGED', ref='Ivan Besse amateur film (1938) clip cd47717f frames 26-130', via=['cells/reach/build/cut.py, cut2.py', 'cells/reach/layers/toddler', 'build/film.py reach()'], per_frame='editor/reach_log.json frames[].src'),
+ dict(film_frames=[R + 84, R + 255], element='arm with a handful of earth (cut-out)', kind='FORAGED', ref='Garden Wise (Pt 2) clip 67cff112 frames 57-88', via=['build/hand.py', 'editor/hand_masks.npz', 'build/film.py reach() draw()'], per_frame='editor/reach_log.json frames[].src'),
+ dict(film_frames=[R, D - 1], element='wall and bare opening', kind='HANDMADE', ref='stage.py wall() via build/film.py clean_wall()'),
+ dict(film_frames=[D, D + 47], element='print of a boy\'s eyes', kind='FORAGED', ref='A Place to Live (1948) clip 3f308fbb source frames 50-109', via=['cells/drift/build/render.py'], per_frame='cells/drift/framelog.json'),
+ dict(film_frames=[D + 174, D + 198], element='girl (cut-out, mirrored)', kind='FORAGED', ref='Duck and Cover (1951) clip 6389c954 frames 113-137', via=['cells/drift/build/cut.py', 'layers/girl_mattes.npz', 'build/film.py drift()']),
+ dict(film_frames=[D + 300, D + 335], element='man and girl (cut-out)', kind='FORAGED', ref='Duck and Cover (1951) clip 6389c954 frames 200-235', via=['cells/drift/build/cut.py', 'layers/man_mattes.npz']),
+ dict(film_frames=[D + 48, D + 299], element='wall, opening, ochre dot', kind='HANDMADE', ref='stage.py wall(); cells/drift/build/path.py (positions); radius stage.DOT_R_WORLD', per_frame='editor/states.json'),
+ dict(film_frames=[A, E - 1], element='row and woman (cut-outs)', kind='FORAGED', ref='Winter in Den Haag (1922) clip 3d19d212 frames 49-72', via=['cells/approach/build/cut.py', 'layers/row, woman', 'scene.py']),
+ dict(film_frames=[A, E - 1], element='wall, dot, parked cover, rail stub, camera', kind='HANDMADE', ref='stage.py; cells/approach/build/scene.py, camera.json'),
+ dict(film_frames=[E, C['frames'] - 1], element='wall, opening, dot', kind='HANDMADE', ref='stage.py wall(CARD)'),
+ dict(film_frames=[E, C['frames'] - 1], element='type', kind='FORAGED (the plate)', ref='ref/card.png, crop of field-atlas/media/V057.webp, through stage.card_type; credited in credits.json'),
+] + [dict(film_s=b['film_s'], element='sound bed', kind='FORAGED, cut above 350 Hz', ref='clip %s, clip seconds %s' % (b['clip'], b['clip_s'])) for b in C['sound']['beds']] + [dict(element=h, kind='HANDMADE sound', ref='build/film.py sound(); cells/room/build/render.py sound(); cells/drift/build/sound.py') for h in C['sound']['handmade']] + [
+ dict(film_s=[t(A), 56.0], element='rising sine 110-220 Hz, 220 Hz carried and held', kind='HANDMADE sound', ref='build/film.py sound()')]
+W('chain.json', dict(card='08', revision='r1', evidence='structurally verified from the build scripts and per-frame logs', law='B54/S215: each link names the file or code that carries the reference one step; raw frames live in sources/ (git-ignored) and are remade by the build scripts', chain=chain))
 P = J('plan.json')
-W('briefs.json', dict(note='S274: the cell briefs exactly as the director issued them in plan.json (frozen); kept unedited. Repairs and departures are in amendments.md and each cell\'s proof.md.', cells=P['cells'], editor_task=P['editor_task'], not_enacted=P['not_enacted']))
-key = J('controls/key.json')['key']
-W('s198.json', dict(scion='S198 Discriminating Experiment Engine', status='controls built; the blind comparison itself was NOT run (the editor has no way to start fresh readers)', evidence='structurally verified (files exist, frames looked at as stills); reading outcome unknown',
-  experiments=[
-   dict(id='E1 shelf', claim='the cover opens because the shelf was moved', pair=['controls/pair_room_X.mp4', 'controls/pair_room_Y.mp4'], manipulation='shot 3 (the four shelf pushes) left out and shots 4-5 re-rendered from cells/room engine.simulate(leave_shelf); everything else identical',
-        question='In each clip, does the round cover open? If the two differ, what is different beforehand?', prediction_if_cause_reads='readers say it opens only in the clip where the boy moves the shelf', prediction_if_not='readers describe both as a boy pushing at a wall, or cannot say why one opens',
-        measured=dict(film_end_shutter=1.5, control_max_shutter=0.0263), reading_result='unknown'),
-   dict(id='E2 gravity', claim='the dot does not behave as things in the room do', pair=['controls/pair_drift_X.mp4', 'controls/pair_drift_Y.mp4'], manipulation='same first frame and place for the dot; then free fall at 980 cm/s2 (1 world px = 1 cm), restitution 0.3, at rest at the bottom of the opening; faces unchanged',
-        question='What does the yellow dot do in each clip? In which do the people\'s looks fit what it does?', prediction_if_cause_reads='readers say one dot drops and lies still and the other floats and climbs, and that the upward looks and the pointing fit only the second', prediction_if_not='readers do not distinguish the clips or call both a dot moving in a circle',
-        measured='controls/gravity_track.json', reading_result='unknown')],
-  key_file='controls/key.json (not to be shown to readers)', key_summary={k: v['what'] for k, v in key.items()},
-  limits='the controls are the two changed segments (13 s each), silent, 480 px, not the whole film; the approach and ending were not re-rendered with a fallen dot'))
-print('ok', len(cr), 'credits', len(chain), 'links')
+W('briefs.json', dict(note='S274: the cell briefs exactly as the director issued them in plan.json (frozen); kept unedited. Repairs and departures are in amendments.md, each cell\'s proof.md and assembly.md.', cells=P['cells'], editor_task=P['editor_task'], not_enacted=P['not_enacted']))
+s = J('s198.json'); s['status'] = 'controls built at r0 and kept; the blind comparison itself was NOT run (the editor has no way to start fresh readers)'
+s['r1_note'] = 'The control pairs are the r0 segments. The room pair matches r1 except for the boy\'s six-pose return. The drift pair still shows the r0 dot (growing radius, 12 empty frames), not the r1 dot.'
+W('s198.json', s); print('ok', len(cr), 'credits', len(chain), 'links')

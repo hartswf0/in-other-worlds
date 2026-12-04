@@ -1,55 +1,131 @@
 {
  "card": "08 The Elsewhere",
- "revision": "r0",
- "evidence": "structurally verified: merged by build/backbone.py from the four cell ledgers, which are kept whole below; editor additions listed first",
- "segmentation": "B29 cv2.grabCut was run by the cells. B30 SAM 2 was NOT run: no SAM model is installed. B31: the cells use feathered edges, not a closed-form matting solve. The editor cut nothing new: the film is assembled from the cells' rendered frames.",
+ "revision": "r1",
+ "evidence": "structurally verified: written by build/backbone.py; the four cell ledgers are kept whole below as the cells wrote them (they describe the cells' own clips, including material the r1 film no longer uses: reach's hand, pan, seed and print; approach's boy and paper sheets)",
+ "segmentation": "B29 cv2.grabCut: run by the cells and, in r1, by the editor (build/hand.py: 37 frames of the arm, skin seed + convex hull over the hand + grabCut, largest component). B30 SAM 2 was NOT run: no SAM model is installed. B31: 1 px feather on the alpha only; no closed-form matting solve.",
  "editor": {
   "foraged": [
    {
-    "id": "acefc60e-aea6-533e-ab80-73a1daef5766",
-    "title": "The Unique Contribution (Part II)",
-    "year": 1959,
+    "title": "Let Yourself Go (1940)",
     "author": "via movingimagearchive.com",
-    "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+    "license": "Not independently verified. The local archive cache carries no rights field and movingimagearchive.com could not be reached from this session. archive.org lists an item of the same title and year (LetYours1940, Prelinger) with a public-domain mark; title match only, not proven to be the same transfer.",
+    "source_url": "https://www.movingimagearchive.com/sources/let-yourself-go-d27b607b?clip=46874a7c-ade8-50d9-bc08-229951262a4b",
+    "start": 440.71,
+    "end": 443.98,
+    "used_as": "picture only: the boy who pushes the cover and the shelf (source frames 164-244, cut out frame by frame), and the bookshelf (frame 262, one crop tiled twice); film 0-13.38 s"
+   },
+   {
+    "title": "[Amateur films: Ivan Besse collection: Britton, South Dakota 1938-39] (Part I) (1938)",
+    "author": "via movingimagearchive.com",
+    "license": "Not independently verified. The local archive cache carries no rights field and movingimagearchive.com could not be reached from this session. archive.org lists an item of the same title and year (sIvanBes1938_2, Prelinger) with a public-domain mark; title match only, not proven to be the same transfer.",
+    "source_url": "https://www.movingimagearchive.com/sources/amateur-films-ivan-besse-collection-britton-south-dakota-1938-39-part-i-24dfd9e6?clip=cd47717f-5187-5c9f-a94b-4336c872ccf6",
+    "start": 91.19,
+    "end": 94.7,
+    "used_as": "picture only: the toddler who reaches up the wall and looks round (source frames 26-130, cut-outs from cells/reach/layers/toddler); film 13.38-16.88 s"
+   },
+   {
+    "title": "Garden Wise (Pt 2) (year not listed)",
+    "author": "via movingimagearchive.com",
+    "license": "Not independently verified. The local archive cache carries no rights field and movingimagearchive.com could not be reached from this session. No matching item was found elsewhere: rights unknown.",
+    "source_url": "https://www.movingimagearchive.com/sources/garden-wise-pt-2-c8178a79?clip=67cff112-72dc-5615-8856-9680d4cc2789",
+    "start": 152.09,
+    "end": 153.15,
+    "used_as": "picture only: the bare arm with a handful of earth (source frames 57-88, cut out frame by frame by build/hand.py); film 16.88-24.04 s"
+   },
+   {
+    "title": "A Place to Live (1948)",
+    "author": "via movingimagearchive.com",
+    "license": "Not independently verified. The local archive cache carries no rights field and movingimagearchive.com could not be reached from this session. archive.org lists an item of the same title and year (PlacetoL1948, Prelinger) with a public-domain mark; title match only, not proven to be the same transfer.",
+    "source_url": "https://www.movingimagearchive.com/sources/place-to-live-a-7f791137?clip=3f308fbb-c04f-53e9-974c-c55ad23a1adc",
+    "start": 259.99,
+    "end": 261.96,
+    "used_as": "picture only: a boy's lowered eyes lifting, as a rectangular print; film 26.00-28.00 s"
+   },
+   {
+    "title": "Duck and Cover (1951)",
+    "author": "via movingimagearchive.com",
+    "license": "Not independently verified. The local archive cache carries no rights field and movingimagearchive.com could not be reached from this session. archive.org lists an item of the same title and year (DuckandC1951, Prelinger; a US Federal Civil Defense Administration film) with a public-domain mark; title match only, not proven to be the same transfer.",
+    "source_url": "https://www.movingimagearchive.com/sources/duck-and-cover?clip=6389c954-c738-5c4a-b0a6-32f01aec4232",
+    "start": 275.29,
+    "end": 280.41,
+    "used_as": "picture only: the girl looking up (275.29-276.33, mirrored left to right) and the man who points (278.91-280.41), cut-outs; film 33.25-34.29 and 38.50-40.00 s"
+   },
+   {
+    "title": "Winter in Den haag / IJs in Den Haag (1922)",
+    "author": "via movingimagearchive.com",
+    "license": "Not independently verified. The local archive cache carries no rights field and movingimagearchive.com could not be reached from this session. No matching item was found elsewhere: rights unknown. A film of 1922.",
+    "source_url": "https://www.movingimagearchive.com/sources/winter-in-den-haag-ijs-in-den-haag?clip=3d19d212-9c63-5a8b-934c-6d5befdbc491",
+    "start": 246.12,
+    "end": 247.04,
+    "used_as": "picture only: the row of people and the woman seen from behind (source frames 49-72, cut-outs); film 40.00-45.83 s"
+   },
+   {
+    "title": "The Unique Contribution (Part II) (1959)",
+    "author": "via movingimagearchive.com",
+    "license": "Not independently verified. The local archive cache carries no rights field and movingimagearchive.com could not be reached from this session. archive.org lists an item of the same title and year (UniqueCo1959_2) with a public-domain mark; title match only, not proven to be the same transfer.",
     "source_url": "https://www.movingimagearchive.com/sources/unique-contribution-the-part-ii-625b9677?clip=acefc60e-aea6-533e-ab80-73a1daef5766",
-    "start": 120.787,
-    "end": 134.087,
-    "used_as": "sound only: the steady noise of its track (no speech or music events in the spectrogram, perceptually judged) as the bed under film 0-13.3 s",
-    "derivation": [
-     "ffmpeg decode to 48 kHz mono",
-     "clip seconds 0-13.3",
-     "one gain (+11.6 dB), then the master gain 0.85",
-     "no filter",
-     "50 ms in, 0.3 s out"
-    ],
-    "added_by": "editor"
+    "start": 120.79,
+    "end": 138.79,
+    "used_as": "sound only, cut above 350 Hz: clip seconds 0-13.43 under film 0-13.38 s and clip seconds 14-18 under film 52-56 s"
+   },
+   {
+    "title": "Under Western Stars (year not listed)",
+    "author": "via movingimagearchive.com",
+    "license": "Not independently verified. The local archive cache carries no rights field and movingimagearchive.com could not be reached from this session. archive.org lists an item of the same title and year (UnderWesternStars, 1938) with a public-domain mark; title match only, not proven to be the same transfer.",
+    "source_url": "https://www.movingimagearchive.com/sources/under-western-stars?clip=233bd201-4769-5637-9c20-462a82689d3c",
+    "start": 1973.88,
+    "end": 2025.38,
+    "used_as": "sound only, cut above 350 Hz, no stretch used twice: clip seconds 1.5-14.2 (film 13.38-26.00 s), 28.6-29.65 (the added second at 28.00 s), 40-53 (drift), 16.5-28.5 (approach)"
+   },
+   {
+    "title": "In Other Worlds sign plate V057, card 08 \"The Elsewhere\"",
+    "author": "maker not recorded (supplied file; field-atlas/catalogue.json gives no maker, method or licence)",
+    "license": "Unknown: the project's own plate, supplied without a rights statement. Whether the plate is drawn, typeset or generated is not recorded and cannot be confirmed here.",
+    "source_url": "field-atlas/media/V057.webp (crop x730-1091, y366-727 = ref/card.png)",
+    "start": null,
+    "end": null,
+    "used_as": "the type in the last shot (film 52-56 s: \"08 THE ELSEWHERE / in other worlds / A place for the possible.\"), taken pixel for pixel from the crop by stage.card_type; the same crop is the reference image on index.html; palette and geometry are measured from it"
    }
   ],
   "handmade": [
    {
-    "what": "ending frames 1248-1343",
-    "how": "build/film.py end_frame(): stage.card_type(stage.wall(CARD, 1.5, dot_world())); the type is the plate crop's own ink (stage.card_type)"
+    "what": "reach segment (toddler shot, arm shots, bare opening)",
+    "how": "build/film.py reach(): stage.wall + cut-outs pasted with Lanczos scaling; the arm is not drawn where it lies over the uncovered opening",
+    "record": "editor/reach_log.json"
    },
    {
-    "what": "220 Hz tone carried over the cut at 40.0 s (1.2 s)",
-    "how": "build/film.py sound(): numpy sine, level and phase from cells/drift/handoff.json"
+    "what": "boy's six-pose return from the shelf (18 frames)",
+    "how": "build/film.py room() calling cells/room/build/render.draw_frame",
+    "record": "editor/room_return.json"
    },
    {
-    "what": "220 Hz tone 52.0-56.0 s, ending with the last frame",
-    "how": "build/film.py sound(): numpy sine, level and phase fitted to the approach sine's last 80 ms, held 2 s, raised-cosine to zero over 2 s"
+    "what": "drift stage frames with the dot at one radius; 24 added empty frames",
+    "how": "build/film.py drift() from cells/drift/framelog.json"
    },
    {
-    "what": "4 ms ramps at each cell's sound edges; master gain 0.85",
-    "how": "build/film.py sound()"
+    "what": "approach without sheets or boy",
+    "how": "build/film.py approach() calling cells/approach/build/scene.render with SHEETS emptied and the boy standee removed",
+    "record": "editor/approach_r1.json"
    },
    {
-    "what": "control segments",
-    "how": "build/film.py control_shelf(), control_gravity(); not part of the film"
+    "what": "ending frames",
+    "how": "stage.wall(CARD, 1.5, dot) + stage.card_type (type pixels: the plate, credited as foraged)"
+   },
+   {
+    "what": "sound: 0.375 s of room noise, two palm slaps, rising sine 110-220 Hz, 220 Hz carried over the cut and held to the end",
+    "how": "build/film.py sound(), numpy"
+   },
+   {
+    "what": "per-frame stage states",
+    "how": "editor/states.json, used by build/bar.py"
+   },
+   {
+    "what": "control segments (S198)",
+    "how": "build/film_r0.py control_shelf(), control_gravity(); r0 renders, not part of the film"
    }
   ],
   "derivation": [
-   "cells' raw frames (sources/<cell>/, PNG) piped unchanged to libx264 crf 16 yuv420p",
-   "cells' wavs summed with the editor's bed and tones, AAC 128k"
+   "raw frames piped to libx264 crf 16 yuv420p (sources/film/picture.mp4), muxed with AAC 128k"
   ]
  },
  "cells": {
@@ -618,11 +694,13 @@
   }
  },
  "files": {
-  "film.mp4": "f4086f184921a96d",
-  "poster.jpg": "fa5586fd043085a5",
-  "build/film.py": "2e5f847e0de488d6",
-  "build/bar.py": "9f602a45ccc4bfb9",
+  "film.mp4": "6ac1e93766807eb1",
+  "poster.jpg": "b6a63d6958df6e14",
+  "build/film.py": "cde8567115c53d24",
+  "build/hand.py": "cf895cbacc0d99c2",
+  "build/bar.py": "1754ba503489cbb2",
   "stage.py": "76d35a7f6ddbab8c",
-  "plan.json": "84b2754ddfb461ee"
+  "plan.json": "84b2754ddfb461ee",
+  "editor/hand_masks.npz": "06ffcdef85113445"
  }
 }
