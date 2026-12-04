@@ -5,5 +5,5 @@ set -e; cd "$(dirname "$0")"
 node score.js > score.json
 python3 audio.py score.json /tmp/two-worlds.wav
 node render.js film /tmp/two-worlds-silent.mp4
-ffmpeg -y -loglevel error -i /tmp/two-worlds-silent.mp4 -i /tmp/two-worlds.wav -c:v copy -c:a aac -b:a 160k -movflags +faststart ../film.mp4
+ffmpeg -y -loglevel error -i /tmp/two-worlds-silent.mp4 -i /tmp/two-worlds.wav -c:v libx264 -pix_fmt yuv420p -crf 25 -preset slow -c:a aac -b:a 160k -movflags +faststart ../film.mp4
 node check.js > ../invariants.json

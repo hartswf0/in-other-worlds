@@ -9,19 +9,19 @@ mmss = lambda t: '%d:%02d' % (t // 60, t % 60)
 BOLAS = 'https://hartswf0.github.io/bolas/paeleo/scion/operator.html#s'
 
 SHOTS = [
- ('seed', 0, [11], 'SEED', 'The ring drawing as it was sent. The frame pushes into its dark seed until the seed is the first disc.', 2.0),
- ('c01', S['c01']['m0'], [12], 'SPLIT', 'An opening starts inside the black disc and grows past its edge. Lands on card 01.', 11.6),
- ('c02', S['c02']['m0'], [13], 'MEET', 'Both discs take a colour. Where they overlap stays paper. Lands on card 02.', 18.6),
+ ('seed', 0, [11], 'SEED', 'The ring drawing, redrawn as live line: four contours are drawn round a dark seed, and the camera goes in until the seed is the first disc.', 2.0),
+ ('c01', S['c01']['m0'], [12], 'SPLIT', 'An opening starts inside the black disc and grows past its edge. Comes to rest at the pose measured on card 01.', 11.6),
+ ('c02', S['c02']['m0'], [13], 'MEET', 'Both discs take a colour. Where they overlap stays paper. Comes to rest at the pose measured on card 02.', 18.6),
  ('third', S['earth']['in0'], [4], 'THIRD', 'The overlap fills with the earth from the masthead poster: the third world.', 21.8),
- ('c03', S['c03']['m0'], [14], 'NEST', 'The overlap opens into the inside of the other world and the third world is carried in it. Lands on card 03, with the earth kept over the print.', 28.4),
- ('c05', S['c05']['m0'], [16], 'ECHO', 'The inner world shuts and the discs fan out as outlines of one world. Lands on card 05.', 35.6),
- ('c06', S['c06']['m0'], [12], 'JOIN', 'The outlines close back into one green world; a neck holds the two. Lands on card 06.', 42.4),
- ('c07', S['c07']['m0'], [13], 'TRACE', 'The green world thins to the lines it left over the ochre one. Lands on card 07.', 49.2),
- ('c08', S['c08']['m0'], [14], 'HOLE', 'A ground grows out from behind and the lines give way to a round opening in it. Lands on card 08.', 56.0),
- ('worlds', S['worlds']['zoom0'], [8, 7, 6, 2, 3], 'ENTER · ORBIT', 'The opening turns dark and the frame goes through it. Ten worlds cut from five references bloom from the disc and turn on two rings at 3 : 2; a line lights each time an inner and an outer world line up.', 64.6),
- ('c10', S['worlds']['exit0'], [16], 'RELATE', 'Every world goes out to one line and gathers into four places; the dark shrinks to that line. Lands on card 10.', 77.6),
- ('hex', S['hex']['m0'], [18], 'FACET', 'The line takes six sides in place, and the photographs fade in under it. The disc sits in the side left open; the quotation printed under the hexagon appears.', 85.0),
- ('title', S['title']['m0'], [17], 'NAME', 'The disc travels to the title and becomes the O of WORLDS.', 92.6),
+ ('c03', S['c03']['m0'], [14], 'NEST', 'The overlap opens into the inside of the other world and the third world is carried in it. Comes to rest at the pose measured on card 03; the earth keeps turning inside.', 28.4),
+ ('c05', S['c05']['m0'], [16], 'ECHO', 'The inner world shuts and the discs fan out as four versions of one world, each holding a different world from the references; they stay through the caption. Comes to rest at the pose measured on card 05.', 35.6),
+ ('c06', S['c06']['m0'], [12], 'JOIN', 'The four versions close back into one green world; a neck holds the two. Comes to rest at the pose measured on card 06.', 42.4),
+ ('c07', S['c07']['m0'], [13], 'TRACE', 'The green world thins to the lines it left over the ochre one. Comes to rest at the pose measured on card 07.', 49.2),
+ ('c08', S['c08']['m0'], [14], 'HOLE', 'A ground grows out from behind and the lines give way to a round opening in it. Comes to rest at the pose measured on card 08.', 56.0),
+ ('worlds', S['worlds']['zoom0'], [8, 7, 6, 2, 3], 'ENTER · ORBIT', 'The opening turns dark and the frame goes through it. Ten worlds cut from five references bloom from the disc and turn on two rings at 3 : 2 while the plane of the orbits tilts until we look straight down on it; each time an inner and an outer world line up a line lights and a ring goes out from the disc.', 64.6),
+ ('c10', S['worlds']['exit0'], [16], 'RELATE', 'Four worlds gather into four places on one line; the six with no place leave by their orbits; the dark closes. Comes to rest at the pose measured on card 10.', 77.6),
+ ('hex', S['hex']['m0'], [18], 'FACET', 'The line takes six sides in place. Five sides fill with worlds that had no place on the line; the disc sits in the sixth, left open. The quotation from the reference is set under it.', 85.0),
+ ('title', S['title']['m0'], [17], 'NAME', 'The disc travels to the title and becomes the O of WORLDS; it reddens and its edge tears.', 92.6),
 ]
 REFS = {1: 'Phone capture of two rows of botanical and silhouette logos', 2: '08 Interface vision: bubbles', 3: '03 Fluid emblem', 4: '02 Masthead poster with the earth',
         5: '05 Iconographic system and 07 composite poster', 6: '04 Wave-interference topography', 7: '05 Orbital system', 8: '07 Layered earth-systems network',
@@ -39,7 +39,7 @@ for i, (key, t, refs, rule, text, st) in enumerate(SHOTS, 1):
 reflist = ''.join('<li class="%s"><a href="refs/r%02d.webp">%02d</a> %s <b>%s</b></li>' % ('u' if n in used else 'n', n, n, e(REFS[n]), 'used' if n in used else 'not used') for n in range(1, 21))
 I = inv
 checks = [
- ('Register', 'When each card’s printed figure fades in, every disc is at the pose measured on that card.', 'worst error %.4f px over %d cards' % (max(c['worst_px'] for c in I['I1_register']['cards'].values()), len(I['I1_register']['cards'])), all(c['ok'] for c in I['I1_register']['cards'].values())),
+ ('Register', 'At each card’s landing, every disc’s rest pose is the pose measured on that card (the discs then drift a few pixels round it so nothing is frozen).', 'worst error %.4f px over %d cards' % (max(c['worst_px'] for c in I['I1_register']['cards'].values()), len(I['I1_register']['cards'])), all(c['ok'] for c in I['I1_register']['cards'].values())),
  ('3 : 2', 'The inner ring turns %.1f times while the outer turns %.0f; an inner and an outer world line up exactly at six moments and at no other time.' % (I['I2_three_to_two']['inner_turns'], I['I2_three_to_two']['outer_turns']), 'ratio %.2f · %d alignments, 2 pairs each · %d stray' % (I['I2_three_to_two']['ratio'], len(I['I2_three_to_two']['alignments']), I['I2_three_to_two']['alignments_away_from_the_six']), I['I2_three_to_two']['ok']),
  ('One world', 'The protagonist disc is opaque, on screen and never smaller than a readable dot from the seed to the title.', '%d frames · smallest radius %.0f px' % (I['I3_one_world']['frames'], I['I3_one_world']['smallest_radius_px']), I['I3_one_world']['ok']),
  ('Finite', 'Every disc has a finite position and size on every frame.', '%d frames · %d bad' % (I['I4_finite']['frames'], I['I4_finite']['bad_states']), I['I4_finite']['ok']),
@@ -79,7 +79,7 @@ code{font:13.5px ui-monospace,Consolas,monospace;background:#1d1c1a12;padding:1p
 <main class="wrap">
 <p class="kick">A film from twenty references · %(dur)d seconds · picture and sound made in code</p>
 <h1>Two worlds make a <i>third</i></h1>
-<p class="lede">One disc is followed from the seed of a ring drawing to the O of WORLDS. On the way it is split, met, nested, echoed, joined, traced and holed, landing each time in register on one of the eight printed cards you sent, and once it goes through the opening into the dark where ten of your worlds turn round it.</p>
+<p class="lede">One disc is followed from the seed of a ring drawing to the O of WORLDS. On the way it is split, met, nested, echoed, joined, traced and holed, coming to rest each time in the arrangement measured on one of the eight printed cards you sent, and once it goes through the opening into the dark where ten of your worlds turn round it.</p>
 <video controls playsinline preload="metadata" poster="stills/poster.jpg" src="film.mp4"></video>
 <p style="font-size:14px;color:#6b655c">960 × 960, 24 frames a second, stereo. <a href="film.mp4">Open the file</a>.</p>
 <div class="status"><dl>
@@ -95,10 +95,11 @@ code{font:13.5px ui-monospace,Consolas,monospace;background:#1d1c1a12;padding:1p
 
 <h2>What is real and what is drawn</h2>
 <ul class="plain">
-<li><b>Real pixels:</b> every heading and line of text on the eight cards, the printed figure each card ends on, the ring drawing, the earth, the ten worlds, the hexagon with its quotation, and the title. Nothing in the film is typeset by me.</li>
-<li><b>Drawn by code:</b> the moving discs, the square, the neck of the bridge, the orbit lines and the alignment lines. Their colours were sampled from the cards and their landing positions were measured on the cards.</li>
-<li><b>Not in the cards:</b> the order of events between landings, the earth appearing in the overlap and staying over card 03, the passage through the opening, and the disc ending as the red O are my staging. Cards 04 and 09 were not among the crops, so the film goes from 03 to 05 and from 08 to 10 without them.</li>
-<li><b>One substitution:</b> reference 17 cuts the S off WORLDS, so the title is taken from the plate that crop came from (V023 in this site’s atlas), enlarged twice. It is soft for that reason.</li>
+<li><b>Taken from the references as pixels:</b> the earth and the ten worlds (cut as discs from references 2, 3, 4, 6, 7 and 8). Nothing else in the film is a scan.</li>
+<li><b>Taken from the references as measurements and words:</b> where every disc comes to rest on each card, the cards’ colours, their names and their lines, the Marx quotation, the hexagon with one side left open, and the title with a red O. All of this is redrawn as live line and set in type by the film (Bitstream Charter and Inter), so it is sharp at any size; it is no longer the cards’ own printing.</li>
+<li><b>Drawn by code:</b> the discs and their shadows, the square, the neck of the bridge, the opening contours, the stars, the orbit and alignment lines, the hexagon, the paper grain.</li>
+<li><b>Not in the cards:</b> the order of events between landings, the earth in the overlap, the worlds inside THE VARIATION, the passage through the opening, the worlds filling the hexagon, and the disc ending as the red O are my staging. Cards 04 and 09 were not among the crops; the card numbers are left off.</li>
+<li><b>Why the scans went:</b> up to revision 3 each card’s printed figure and type faded in over the drawing. An independent reviewer found that this softened the frame at every card and doubled outlines, so from revision 5 the cards are redrawn instead.</li>
 </ul>
 <h3>The twenty references</h3>
 <ul class="refs">%(reflist)s</ul>
@@ -123,8 +124,9 @@ code{font:13.5px ui-monospace,Consolas,monospace;background:#1d1c1a12;padding:1p
 <ul class="plain">
 <li>The reviewer looked at frames and at pictures of the sound. Nobody has listened to the soundtrack: neither the reviewer nor I can hear. It is built from sines, decays and filtered noise, and its events are placed from the same score as the picture.</li>
 <li>No person has watched this film yet. The verdict above is one automated reviewer’s reading of frames.</li>
-<li>Positions were measured from colour masks on phone-size crops, to about three pixels. The moment a printed figure fades in over the drawn one, a small shift is visible on some cards.</li>
-<li>The source figures are slightly irregular (the outline on card 01 is not a true circle; card 05’s lines taper). The drawn discs are regular, so they match the print only at the landings.</li>
+<li>Positions were measured from colour masks on phone-size crops, to about three pixels.</li>
+<li>The world pictures are small crops of the references and are soft when enlarged, most visibly inside THE VARIATION.</li>
+<li>The source figures are slightly irregular (the outline on card 01 is not a true circle; card 05’s lines taper). The drawn discs are regular.</li>
 <li>%(nun)d of the twenty references are not in the film; they are marked above.</li>
 <li>The names attached to some references (Nagai, Kusama, Whitney and the rest) are lineages on the source sheets and prompts, not endorsements.</li>
 </ul>
