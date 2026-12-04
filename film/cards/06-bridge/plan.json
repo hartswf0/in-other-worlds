@@ -1,0 +1,254 @@
+{
+ "card": {
+  "number": "06",
+  "name": "The Bridge",
+  "sentence": "Between what is and what could be.",
+  "plate": "field-atlas/media/V057.webp",
+  "ref": "ref/card.png",
+  "counterpart": "ref/card-b.png (V059 has no Bridge; nearest is 09 The Transformation, 'One world, many forms.')",
+  "geometry": "ref/geometry.json",
+  "stage": "stage.py"
+ },
+ "frozen": "Written by the director on 2026-12-04. Fixed, together with stage.py and ref/geometry.json. Makers propose changes in amendments.md and keep working to this bar.",
+ "thesis": "A photographed man stands at the cut edge of what is; across a gap a draughtsman's hand has a drawn house. The hand unravels the house into a span laid across the gap: two drawn edges with bare paper between. The man puts his real shoe on the drawn line; it gives and he pulls back. The hand hauls the span taut and both lines draw in toward each other at the middle. He takes the same step again and the line carries him. He crosses on the top line with the paper under it still empty, dips once at the waist when the pull eases, is caught, and steps off. What is left is two discs and a span that only holds under tension from both sides: the card. The span is a simulated band whose state decides what the foot does, not a picture of a bridge.",
+ "marks": [
+  "76 Turn a picture of a thing into the use of the thing",
+  "55 Turn a written stroke into a step someone can take",
+  "78 Notice where an image promises an action it cannot support",
+  "52 Put an invented support in place and let real weight rest on it",
+  "71 Bring the same thing back after conditions have changed",
+  "60 Find the one joint everything depends on, and move it",
+  "62 Hold a place open without filling it",
+  "80 Leave a difference standing instead of resolving it"
+ ],
+ "otherwise": "Whether a drawn line bears a real foot. At rest a line that is only a picture, a slack cord and a taut span look alike; the foot tells them apart. The first step meets the span slack: the line goes down under the shoe continuously for about a second and the foot is pulled back to the bank. The same step from the same source frames, after the hand has hauled the span taut, holds. A viewer sees it could go otherwise because it does, with the same shoe on the same line, and again at the waist when the pull eases and the walker dips before the hand hauls again. The outcome is computed from the band's tension in each frame, not chosen by the editor.",
+ "defining_beat": "The second step (cell D, about 39 to 42 s): in close-up, a shoe at least 320 px wide comes down on the same ink line that dropped away under it in cell C (about 25 to 31 s). The line deflects a little and stops, the heel settles, and the other foot leaves the bank.",
+ "aesthetic": "A draughtsman's table, not a disc-and-cutout tableau. Paper (251,244,232), green (25,61,52), ochre (188,139,42), ink (28,27,21), sampled by median from ref/card.png. Flat cut-paper discs and one ink line about 2 card px wide made in code; photographic cut-outs (shoes, cuffs, children, a hand) in their own greys laid on the paper like prints on a board. No tint, halftone, grain, shadow or gradient; Lanczos scaling only. The camera cuts between the card's own framing and close work at 6 to 8 times that scale. Cuts only, no dissolves. Type once, in the last shot, in the card's positions.",
+ "stage_contract": {
+  "world_units": "pixels of ref/card.png",
+  "wide_shot": "the card's own framing: stage.WIDE",
+  "span_states": {
+   "none": "no lines",
+   "SLACK": "stage.SLACK_TOP / SLACK_BOT, end of cell B, start and end of C, start of D",
+   "CARD": "stage.TOP / BOT, end of D and the editor's ending"
+  },
+  "band_interface": "cells/step/band.py: Band(tension in [0,1]).step(load_x, load_force) -> (top, bot) world polylines; tension 0 gives SLACK, tension 1 gives CARD within 2.5 world px RMS",
+  "feet": "cells/bank/feet/: RGBA cut-out frames from f97abd9f with per-frame sole-contact and ankle points; SHOE_LEN 18 world px; floor at FLOOR_Y",
+  "reserved_absence_check": "stage.neck_interior_mask(top, bot, shot) with that frame's own line curves"
+ },
+ "timeline_s": {
+  "bank": [
+   0,
+   11
+  ],
+  "proposal": [
+   11,
+   22
+  ],
+  "step": [
+   22,
+   35
+  ],
+  "haul": [
+   35,
+   49
+  ],
+  "ending": [
+   49,
+   58
+  ]
+ },
+ "footage": [
+  {
+   "id": "f97abd9f-8945-512b-adb5-dbf462ac3a40",
+   "title": "Speech: Platform Posture and Appearance (1949)",
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/speech-platform-posture-and-appearance-0c43e4ba?clip=f97abd9f-8945-512b-adb5-dbf462ac3a40",
+   "start": 437.638,
+   "end": 447.681,
+   "used_as": "the feet: two black shoes and cuffs, cut out frame by frame; the walker"
+  },
+  {
+   "id": "0f8a091e-f966-5adb-831a-d3ad8f0eea94",
+   "title": "Health: Your Posture (1953)",
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/health-your-posture?clip=0f8a091e-f966-5adb-831a-d3ad8f0eea94",
+   "start": 347.28,
+   "end": 401.334,
+   "used_as": "the world that is: children walking a fallen log (clip 32 to 37 s) as an unmodified fragment; clothesline (24 to 32 s) and jungle gym (12 to 18 s) in reserve"
+  },
+  {
+   "id": "3a48bbc4-5fc6-51e8-9958-22c51ab9e758",
+   "title": "Fundo in Chile (1949)",
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/fundo-in-chile-1112adf6?clip=3a48bbc4-5fc6-51e8-9958-22c51ab9e758",
+   "start": 752.519,
+   "end": 765.732,
+   "used_as": "the proposal: hand with pencil on a drawn house plan (clip 8 to 13 s); the house elevation is traced from it as the key contour"
+  },
+  {
+   "id": "c3c494ef-dcb3-5ef5-8705-a1dd1b3bce5b",
+   "title": "Caught Mapping (1940)",
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/caught-mapping-acde4511?clip=c3c494ef-dcb3-5ef5-8705-a1dd1b3bce5b",
+   "start": 254.388,
+   "end": 260.46,
+   "used_as": "the hand drawing a line, then lifting and moving right: the haul"
+  }
+ ],
+ "cell_deliverables": "cells/<name>/scene.mp4 (960x960, 24 fps, AAC sound), build.py, ledger.json (every element: source id, timecode, transform chain, licence, evidence label), proof.json (the measured proof below), frames-proof/ (silent, textless frame run for the cause test, git-ignored). Under 10 MB committed per cell.",
+ "cells": [
+  {
+   "name": "bank",
+   "interval_s": [
+    0,
+    11
+   ],
+   "scions": [
+    "B53",
+    "S073",
+    "S215"
+   ],
+   "task": "The green bank and the edge of what is. B53 Atlanta Civic Footage: play the log-crossing fragment of Health: Your Posture (clip 32 to 37 s) for 3 s as an unmodified print laid on the green disc, with its own sound, source timecode and rights state kept in the ledger; the cut-out feet then meet the footage's world only at its edge. S073 Capture to Interaction: from the Platform Posture clip, recover the floor line and the per-frame sole-contact points (the capture), then author one new interaction onto it, the cut edge of the bank at stage.CHORD_X where the floor stops; cut the two shoes and cuffs out of at least 96 source frames (cv2.grabCut plus matte refinement; SAM 2 is not installed) and deliver them as the shared feet set. Animate: the feet walk to the edge and stop, the leading foot reaches past the edge over bare paper, finds no contact, hangs, and returns; weight goes back on the heel. S215 Chain of Reference: for the feet, write the chain clip, frame, grabCut mask, matte, cut-out, contact points, placed puppet, with what each step preserves, adds and discards, and hashes at every link. End on WIDE with no span.",
+   "proof": "B53: the unmodified archive segment is distinguishable from the new animation (the fragment's pixels equal the source frames after scaling, measured by frame difference under 4 mean abs levels), with accurate source timecode and no fabricated attribution. S073: reconstruction and authored interaction are tested separately: sole-contact height predicted by the recovered floor matches held-out frames (not used in the fit) within 2 source px, and the ledger marks the bank edge as an added asset, not recovered; with the edge collider removed the same reach trace lands on floor, with it the foot finds nothing, both traces saved. S215: every cut-out frame traces back to a source frame hash through recorded inputs and outputs, losses recorded, no invented transformation; a verifier script walks the chain and passes."
+  },
+  {
+   "name": "proposal",
+   "interval_s": [
+    11,
+    22
+   ],
+   "scions": [
+    "B7",
+    "S022",
+    "S062"
+   ],
+   "task": "The ochre bank and the span being thrown. Cut the draughtsman's hand and pencil out of Fundo in Chile and Caught Mapping (at least 24 distinct frames, at least a third of the frame wide in close-up). Trace the house elevation from the Fundo plan frame as a key contour drawing. B7 Foldes Drawn Metamorphosis: key contours house, opened house, long closed outline, slack span, with explicit point correspondences, in-between fields, pacing and at least one hand-authored intervention frame where interpolation looks bad; 132 drawn frames; the house stays recognisable for the first third; the outline pays out leftward from the pencil and lands on the green flat's two corners in stage.SLACK_TOP / SLACK_BOT. S022 Form Transformation Atlas: fit at least three different correspondences or interpolation rules between the figurative outline (house) and the geometric one (two parallel edges), render the whole intermediate family for each as an atlas sheet, choose one on stated grounds and keep the others. S062 Score to Habitat: treat the card's sentence and mark as the score; write score clauses, then three span candidates (rigid plank, single cord, two-edge band) each as a small spatial contract with every design choice traced to a clause or marked as invention; the film uses the two-edge band and the ledger says why. Where the house was there is only ochre paper afterwards; nothing is drawn between the two edges.",
+   "proof": "B7: the transformation reads in greyscale; no unintended topological flips (the outline stays one simple closed curve in every frame, checked numerically for self-intersection); the house is recognised at the planned early frames and the span at the planned late frames by a reader shown frames without text; hand-authored exception frames are listed. S022: endpoints match (first frame equals the traced house within 1 px, last equals SLACK within 1 world px) and the intermediate topology of every candidate family is inspectable in the atlas; no claim that any is the original CTG algorithm. S062: each design choice of the chosen span is traceable to a score clause or labelled invention, and the two rejected candidates are kept with their contracts."
+  },
+  {
+   "name": "step",
+   "interval_s": [
+    22,
+    35
+   ],
+   "scions": [
+    "B33",
+    "S260",
+    "S212",
+    "S001"
+   ],
+   "task": "The first step, which fails. Build band.py, the shared span simulation: two edge chains between the bank anchors and the ochre anchors, with a tension parameter and a foot load, gravity, damping; at tension 0 it rests in SLACK. S260 Executable World Hypothesis: write three programs for the same resting line that render identically at rest: H1 picture (no collider: the foot passes through and the line does not move), H2 slack cord (sags without limit under load), H3 band under tension (deflects and holds, stiffness rising with tension). S212 Representation Intervention Bench: the intervention is one foot load at one place; predict each hypothesis's effect before running, run, record predicted effect, actual trace and discrepancy. S001 Counterfactual Game Forge: one scripted player (the foot-target trace from the same source frames) plays all three worlds from the same snapshot; keep the complete traces of all three including the takes not shown. B33 IK Contact and Reach: a two-bone leg (hip off-frame, knee, ankle) drives the cut-out shoe and cuff onto the simulated top line: world-space target on the line, joint limits, planted-foot lock for the bank foot, contact states reach, touch, bear, sink, release, recoil, each changing band state. On screen: the world in force is the band at tension 0. The shoe (at least 320 px wide) comes down, the line goes down under it continuously, the trailing heel lifts, the shoe sinks at least 12 world px, the foot is pulled back, the line swings and settles slack. The bottom line is never touched and the paper between the lines stays empty. End on WIDE in SLACK with the hand at the ochre end.",
+   "proof": "S260/S212: the three hypotheses match at rest (curves within 0.5 world px) and diverge under the same intervention with distinguishable traces (H1 line displacement under 0.5 px and foot passes below the line; H2 foot descent unbounded within the window; H3 bounded deflection); predictions written to proof.json before the runs with timestamps; rivals preserved. S001: the same input trace is replayed on all three from one snapshot and all takes, shown or not, are saved; the ledger states which rules are invented (all three; none is recovered from footage). B33: planted bank foot drifts under 1.5 screen px while locked; knee bends in the intended direction in every frame; reach residual (ankle to target) under 2 screen px at contact; the line moves only after contact and its displacement follows the foot with no single-frame change above 15 percent of the total; the act reads with sound off in the silent frame run."
+  },
+  {
+   "name": "haul",
+   "interval_s": [
+    35,
+    49
+   ],
+   "scions": [
+    "B9",
+    "B35",
+    "S240",
+    "S234"
+   ],
+   "task": "The haul, the second step and the crossing. The hand closes on the span's end and hauls it in to the right (use the hand's real rightward move in Caught Mapping); tension rises from 0 to 1; the lines rise, straighten and draw in at the middle to the card's curve without touching. Then the same step as cell C, same source frames, now holds; the walker crosses on the top line; at the waist the pull eases (tension falls to about 0.5 for about a second), he dips, the hand hauls, he comes up, walks on and steps off onto the ochre bank; the hand lets go and the span keeps the CARD shape. S234 Operative Description Lab: realise the one description 'draw the span taut until it holds' by three production paths and compare what each lets you do next: (a) the band simulation, (b) B9 ARAP: the SLACK span as a triangulated paper strip with handles at its ends and waist, energy-minimised, (c) B35 MLS: the same control points under affine, similarity and rigid moving-least-squares maps. All three can reach the card's outline; load each with the foot; only (a) responds. The film uses (a) for the span. B9 ARAP is used on screen for the hand cut-out: wrist, knuckle and pencil handles bend the photographed hand into grip and haul poses with the nails and pencil protected. B35 MLS is used on screen for the cuff and trouser cloth of the walking leg following the IK ankle. S240 Plan Action Difference Engine: write the plan as steps before building (draw span, step, cross); log the actual run from the simulation (step, sink, recoil, haul, neck, step, hold, dip, haul, arrive) with situation, observation, action, exception and outcome per event; mark which actions depended on circumstances absent from the plan. Keep the paper between the lines empty in every frame; the walker's shoes stay above the top line.",
+   "proof": "B9: no inverted triangles in any frame; protected features (nails, pencil) keep their shape (local area change under 10 percent); silhouettes hold frame by frame. B35: landmark error under 1.5 px at the handles; no temporal jitter (handle trajectories smoothed, second difference bounded); the three families compared on matched points and the one used named with the reason. S234: the same description is realised through the three paths, each reaches the CARD outline (RMS to stage.TOP/BOT reported for each), and the editable consequence is tested: under the same foot load only the simulation's line changes; recorded as numbers, with the actual production path of the on-screen span stated. S240: plan steps and logged actions are separate records, the log comes from simulation events not prose, and every deviation is classed as adaptation with its cause. Scene: foot deflection in the taut step is at most one third of the slack step in cell C for the same load; tension and line shape change continuously; the waist gap never falls below 3 world px; neck interior empty in every frame."
+  }
+ ],
+ "editor_scions": [
+  "B29",
+  "B31",
+  "B54",
+  "S183",
+  "S215",
+  "S273",
+  "S274",
+  "S198"
+ ],
+ "editor_task": "Assemble the four scenes in order with hard cuts only, at the timeline in this plan (58 s). Build the ending (49 to 58 s): WIDE in the card's framing with the feet on the ochre bank and the hand; the feet walk off right and the hand is drawn off right in frame-by-frame moves, nothing fades; cut to the card's type in the card's positions; hold two discs, two lines and paper for 4 s. Reconcile the shared feet set and band between cells so the same shoe and the same line appear throughout. Keep sound continuous and real: each clip's own sound under its own footage first, the band tone synthesised from the simulation's tension, footfalls on contact frames; no half-second below -50 dBFS until the final frame. B29 GrabCut and B31 Alpha Matting: audit and where needed redo the cut-outs' edges (cuffs on pale floor, fingers) and report matte error on spot-checked frames; B30 SAM 2 is not installed and is not used. B54 Provenance Graph and S183 Derivation Ledger: one film-level ledger from source clip hashes to final frames, acyclic, with every element's source, timecode, transforms, licence and evidence label, validated by script. S215 Chain of Reference: the film-level chain for the two actors (feet, hand) and the span, recording what each transformation preserves, adds and discards. S273 Constraint Proof Studio: test rule compliance (the measured bar) separately from unprompted recognition (silent, textless run shown to fresh readers with the reader questions), with a control variant in which the first step holds, to check that readers notice the difference. S198 Discriminating Experiment Engine: preregister in experiments.json, before the reader run, what answers would count against the film. S274 Swarm System Instruction Foundry: write the short instruction given to each reader and critic and keep them with the results. Encode 960x960, 24 fps, H.264 and AAC, under 8 MB.",
+ "not_enacted": [
+  "B30 SAM 2 (backbone): no SAM model is installed; segmentation is cv2.grabCut with hand-set rectangles and scribbles, refined by matting, and is labelled so in every ledger.",
+  "S073 in full: there is no camera-pose recovery, radiance field or mesh; what is enacted is its split between a recovered support (floor line and contact points fitted from frames, tested on held-out frames) and an authored interaction (the bank edge), in 2D.",
+  "S062 in full: no physical construction and no professional checks; enacted only as score clauses to three candidate spatial contracts with traceable choices.",
+  "S001 in full: there is no interactive player; the 'player' is one scripted foot trace replayed on three rule hypotheses, with all takes kept."
+ ],
+ "acceptance": [
+  {
+   "id": "B1",
+   "kind": "blocking",
+   "evidence": "perceptually judged",
+   "text": "The sentence is enacted, not captioned. No type, numeral or label appears before the final card shot. Shown the film silent, at least two of three fresh readers say unprompted that someone on the left tries to get across to the right on something a hand drew or laid, that the first try gives way and the feet go back, and that after the hand pulls it the same thing holds and the feet get across."
+  },
+  {
+   "id": "B2",
+   "kind": "blocking",
+   "evidence": "measured",
+   "text": "Something could go otherwise and is seen to. The same foot-target trace from the same source frames is applied to the span slack (cell C) and taut (cell D); the outcomes differ because of the band's tension, logged per frame. In the slack step the shoe sinks at least 12 world px and the recoil is on screen for at least 1.5 s; in the taut step the deflection under the same load is at most one third of that. The line moves only after contact, follows the foot continuously (no single-frame change above 15 percent of the total), and during both steps the shoe is at least 320 px wide."
+  },
+  {
+   "id": "B3",
+   "kind": "blocking",
+   "evidence": "measured",
+   "text": "The reserved absence stays empty. In every frame in which both lines exist, the interior mask computed from that frame's own curves (stage.neck_interior_mask) has at most 0.5 percent of pixels more than 18 RGB levels from paper; the two lines never touch (gap at least 3 world px); the discs never touch, overlap or move; the green flat stays straight; nothing is ever drawn, placed or shaded between the lines, including under the walker."
+  },
+  {
+   "id": "B4",
+   "kind": "blocking",
+   "evidence": "structurally verified",
+   "text": "The material is real and is cut and animated. Every picture and sound element is in the ledger as FORAGED (source id, timecode, licence, transform chain) or HANDMADE (the script that made it); no generated imagery, no text-to-speech, no tint, halftone or grain filter. The feet use at least 48 distinct cut-out source frames and the hand at least 24; no loop repeats fewer than 24 distinct frames; all shot changes are cuts (no frame is a blend of two shots); footage stays photographic and the span stays drawn throughout."
+  },
+  {
+   "id": "B5",
+   "kind": "blocking",
+   "evidence": "measured",
+   "text": "It holds beside the card. The final shot holds at least 2 s in the card's framing with nothing on screen but the two discs, the two lines, paper and the card's type in the card's positions; disc centres and radii within 1.5 world px of ref/geometry.json, both line curves within 1.5 world px RMS of stage.TOP and stage.BOT, colours within 12 RGB levels of the sampled paper, green, ochre and ink."
+  },
+  {
+   "id": "B6",
+   "kind": "blocking",
+   "evidence": "measured",
+   "text": "Format and life. 960x960, 24 fps, H.264 and AAC, 40 to 75 s, under 8 MB; at least six changes of shot scale between the card's framing and close work; no shot held as a fixed wide tableau for more than 5 s except the final card; sound continuous (no half-second window below -50 dBFS before the last frame) and made of clip sound and sound synthesised from the simulation; committed folder under 50 MB."
+  },
+  {
+   "id": "A1",
+   "kind": "advisory",
+   "evidence": "measured",
+   "text": "The necked curve is the simulation's own response to the haul: at tension 1 the band's lines are within 2.5 world px RMS of the card's curves before any correction, and the residual is reported."
+  },
+  {
+   "id": "A2",
+   "kind": "advisory",
+   "evidence": "perceptually judged",
+   "text": "The dip at the waist reads as the hand nearly losing him and saving him: readers connect the hand's haul to the line coming back up."
+  },
+  {
+   "id": "A3",
+   "kind": "advisory",
+   "evidence": "perceptually judged",
+   "text": "The opening archive fragment reads as a document (children really crossing a log) and is not mistaken for part of the animation; a reader can say what the children are doing."
+  },
+  {
+   "id": "A4",
+   "kind": "advisory",
+   "evidence": "perceptually judged",
+   "text": "The drawn house is named as a house by a reader before it comes undone, and its loss is noticed: a reader says the house was used up or is gone."
+  }
+ ],
+ "reader_questions": [
+  "What is on the left side and what is on the right side at the start, and what is between them?",
+  "Something comes to span the space between. Where does it come from, who or what makes it, and what is it made of?",
+  "Describe the first time someone tries to use it. What does the body do, and what happens to the thing?",
+  "What changes before the next try, and who or what changes it?",
+  "Does anyone get across? From which side to which side? Was there a moment on the way when it nearly went wrong?",
+  "What was on the right side at first that is not there at the end?",
+  "At the end, what is in the space between the two lines?",
+  "Name one moment where things could have gone differently, and say what you saw that told you so."
+ ],
+ "intended_reading": "Left: a real man's feet (and, first, real children crossing a log) on a green disc with a flat cut edge; right: a hand with a pencil and a small drawn house on an ochre disc; between them bare paper. The hand unravels its drawn house into a long two-edged outline and lays it across the gap; it is a drawing, made by the hand out of the house. First try: the man puts his shoe on the top line, the line sags away under his weight, and he pulls his foot back to the bank. Then the hand hauls the outline tight and its two lines draw in toward each other in the middle. He steps again and it holds; he walks across from the green side to the ochre side on the top line; halfway the line dips and the hand pulls again and he comes up. The house is gone from the right side: it became the span. At the end the space between the two lines is empty paper, as it was the whole time. It could have gone differently at the first step (it did: the line gave) and at the middle of the crossing (the dip)."
+}

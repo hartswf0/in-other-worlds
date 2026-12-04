@@ -1,0 +1,105 @@
+{
+ "frozen": "written by 01_measure_contract.py before 02_render.py runs; 02 refuses to run if the sha256 does not match",
+ "pool_source_frames": [
+  15,
+  166
+ ],
+ "final_matte_frame": 166,
+ "final_rule": "last source frame in which the pool matte does not touch the 1942 frame border (x<=7 or x>=312)",
+ "scale_rule": "final pool bounding-box width = 2 x cup-1 foot half-width (ring B radius) from cells/lift/state/strata.json",
+ "squash_rule": "one affine: y scaled so the final pool bbox height/width equals ring 1 bbox height/width (shared squash)",
+ "centre_rule": "centre of the final pool bounding box placed on the cup-2 foot centre = ring-1 centre + miss vector (state/miss.json), length unaltered, direction rotated once to the card direction",
+ "ring1_centre_sheet": [
+  1559.0,
+  1507.0
+ ],
+ "ring1_bbox_wh": [
+  496.0,
+  182.2999267578125
+ ],
+ "miss_vector_sheet_measured": [
+  -21.298823529411763,
+  4.96
+ ],
+ "miss_length_sheet": 21.868733016272895,
+ "rotation_deg": -332.4204977017799,
+ "cup2_centre_sheet": [
+  1537.825001722089,
+  1501.5354843153777
+ ],
+ "final_pool_bbox_source": [
+  8,
+  33,
+  306,
+  205
+ ],
+ "pool_centre_source": [
+  157.0,
+  119.0
+ ],
+ "s": 1.6588628762541806,
+ "q": 0.6352283947951932,
+ "affine_source_to_sheet": [
+  [
+   1.6588628762541806,
+   0,
+   1277.3835301501827
+  ],
+  [
+   0,
+   1.0537568020682804,
+   1376.1384248692523
+  ]
+ ],
+ "impact_point_source": [
+  159.1980198019802,
+  90.0
+ ],
+ "cutout_rule": "hand, beaker and stream are upright objects: uniform scale s, no squash, anchored so the impact point lands on the affine image of the impact point",
+ "stock": {
+  "id": "loc:2002724864/ppmsca.02577",
+  "file_sha256": "9cd4544bcd09c5ae94a4e0bad5458f672019e2cba505c2ec6d07b934ce135fa1",
+  "crop_xyxy": [
+   986,
+   70,
+   1008,
+   730
+  ],
+  "crop_what": "the plain right-hand margin of the sheet, outside the watermark border; the watermarked calendar carries numerals and words and is not used (no type on screen)",
+  "piecing": "the 22 px margin strip is laid side by side 30 times, strip i starting at scan row 70+(i*97 mod 330), 330 rows long: a 660x330 pieced sheet with a seam every 22 px",
+  "sheet_anchor": "pieced sheet centred on the cup-2 centre, 1 scan px = 1 sheet px",
+  "ink_rgb": [
+   188,
+   136,
+   46
+  ],
+  "ink_rule": "printed colour = ink x (scan luminance / mean strip luminance), gain 1, clipped"
+ },
+ "line_px_sheet": 9,
+ "paper": [
+  249,
+  241,
+  230
+ ],
+ "black": [
+  29,
+  22,
+  7
+ ],
+ "ring_point_deepest_under_final_pool": {
+  "pt": [
+   1314.5999755859375,
+   1518.0
+  ],
+  "depth": 20.473664149581758
+ },
+ "ring_point_farthest_outside_final_pool": {
+  "pt": [
+   1796.0,
+   1554.5
+  ],
+  "dist": 30.130617049772386
+ },
+ "ring_points_outside_final_pool": 184,
+ "ring_points_total": 274
+}

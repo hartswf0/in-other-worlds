@@ -1,0 +1,19 @@
+{
+ "scion": "S198 Discriminating Experiment Engine",
+ "frozen": "written before any measurement of cup or foot positions in the POTTERY clip; only the director's contact sheet description had been read",
+ "question": "Where does the second cup come down relative to where the first cup stood, in wheel-stabilised source pixels (320x240 source)?",
+ "quantity": "d = Euclidean distance between cup-1 foot centre (median over its resting frames before the lift) and cup-2 foot centre (median over its resting frames after the set-down), both expressed in the wheel-head frame (wheel-head ellipse centre subtracted per frame)",
+ "threshold_source_px": 2.0,
+ "rivals": [
+  {"id": "H-hit", "claim": "d < 2.0 source px", "on_screen": "after the forward set-down the cup foot covers ring 1 completely; no line is visible in shot (b) end or shot (c); the two outcomes look the same; an amendment is filed and no crescent is drawn"},
+  {"id": "H-miss", "claim": "d >= 2.0 source px", "on_screen": "after the forward set-down a crescent of ring 1 shows beside the cup foot on the side opposite the displacement; its widest gap on screen equals d times the fixed shot scale, not enlarged"}
+ ],
+ "controls": [
+  "noise floor: frame-to-frame scatter (std) of the cup-1 foot centre over its own resting frames in the same wheel frame; d must exceed 3x this scatter to count as a miss rather than measurement noise, otherwise the outcome is INCONCLUSIVE",
+  "stabilisation check: wheel-head centre scatter over the measured frames is reported; if the wheel head cannot be located to better than 1 px the outcome is INCONCLUSIVE",
+  "the reversed run is the fixed control for registration: its error must be exactly 0 px by construction (same frames)"
+ ],
+ "falsifiers": {"H-hit": "d >= 2.0 px and d > 3x noise", "H-miss": "d < 2.0 px"},
+ "filing": "outcome will be filed in state/miss.json as confirm/refute for each rival, or inconclusive; the criterion will not be changed after measuring",
+ "maker_guess": "H-miss (a hand rarely re-seats a cup to within 2 px at this scale), stated so that being wrong is visible"
+}

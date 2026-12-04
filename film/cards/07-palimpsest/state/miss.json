@@ -1,0 +1,53 @@
+{
+ "quantity": "distance between median resting foot centres of cup 1 (frames 60-238) and cup 2 (frames 352-488), bench-stabilised source px (320x240)",
+ "cup1_median": [
+  111.19,
+  166.62
+ ],
+ "cup2_median": [
+  110.46,
+  166.79
+ ],
+ "miss_vector_source_px": [
+  -0.73,
+  0.17
+ ],
+ "miss_source_px": 0.75,
+ "threshold_source_px": 2.0,
+ "noise_std_cup1_rest_px": 1.75,
+ "cup1_std_xy": [
+  1.59,
+  0.74
+ ],
+ "cup2_std_xy": [
+  1.86,
+  0.88
+ ],
+ "outcome": "H-hit",
+ "H_hit": "confirm (d < 2.0 px by the frozen criterion)",
+ "H_miss": "refute (d < 2.0 px)",
+ "caveat": "d is also below the scatter of the foot centre at rest (the cup is carried round on the turning wheel and its foot centre wanders about +-3 px in x), so the placement cannot be told apart from the first; no miss is staged and no crescent is drawn by hand",
+ "exploratory_not_preregistered": {
+  "what": "cup-2 foot centre in its first resting frames (352-364) minus cup-1 foot centre in its last resting frames (222-238)",
+  "vector": [
+   2.55,
+   -1.03
+  ],
+  "length": 2.75,
+  "local_scatter": [
+   [
+    0.27,
+    0.46
+   ],
+   [
+    0.17,
+    0.42
+   ]
+  ],
+  "status": "seen in the data before being stated; counts for nothing as a test; offered to the director in amendments.md"
+ },
+ "stabilisation": "fixed bench (tray) template, sub-pixel; wheel head itself too low in contrast to locate to 1 px, so the bench the wheel stands on is used; x scatter 0.04 px, y scatter 0.65 px (gate weave), corrected",
+ "predictions_sha256": "6127dda6555aef4d2fe31fef075cd26f166850da55ce416fce557497caf6feb1",
+ "predictions_mtime": 1796407796.4666119,
+ "evidence": "measured"
+}

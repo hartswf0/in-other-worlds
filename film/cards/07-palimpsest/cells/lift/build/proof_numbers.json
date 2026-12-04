@@ -1,0 +1,552 @@
+{
+ "strata_validation": {
+  "errors": [],
+  "control_with_injected_cycle": [
+   "cycle"
+  ]
+ },
+ "s126": {
+  "features": [
+   {
+    "cutout": "woman (all poses)",
+    "feature": "exposure drift of the print (fade-up at the head of the shot)",
+    "type": "historical, photochemical/optical",
+    "source_frames": [
+     14,
+     30,
+     44,
+     78,
+     150,
+     220,
+     244,
+     268
+    ],
+    "measured": {
+     "14": 43.5,
+     "30": 48.9,
+     "44": 53.2,
+     "78": 60.5,
+     "150": 81.8,
+     "220": 83.2,
+     "244": 79.7,
+     "268": 72.8
+    },
+    "unit": "mean grey of backdrop patch x20-150,y20-60",
+    "kept": "yes: greys of the cut-out are the source greys, no normalisation"
+   },
+   {
+    "cutout": "woman, cup",
+    "feature": "vignette (corner fall-off of the 1926 print)",
+    "type": "historical, optical",
+    "source_frames": [
+     "14",
+     "44",
+     "150",
+     "244",
+     "268"
+    ],
+    "measured": {
+     "14": {
+      "backdrop_mean_top_left": 43.5,
+      "corner_tl": 76.1,
+      "top_mid": 41.4,
+      "corner_tr": 73.3
+     },
+     "44": {
+      "backdrop_mean_top_left": 53.2,
+      "corner_tl": 88.5,
+      "top_mid": 51.6,
+      "corner_tr": 81.5
+     },
+     "150": {
+      "backdrop_mean_top_left": 81.8,
+      "corner_tl": 114.2,
+      "top_mid": 80.5,
+      "corner_tr": 107.6
+     },
+     "244": {
+      "backdrop_mean_top_left": 79.7,
+      "corner_tl": 112.8,
+      "top_mid": 77.8,
+      "corner_tr": 105.2
+     },
+     "268": {
+      "backdrop_mean_top_left": 72.8,
+      "corner_tl": 106.6,
+      "top_mid": 71.8,
+      "corner_tr": 99.6
+     }
+    },
+    "kept": "yes inside the mattes; the vignetted backdrop itself is cut away, so on screen it survives only as the grey gradient across the figure"
+   },
+   {
+    "cutout": "woman, cup",
+    "feature": "gate weave (frame-to-frame registration jitter)",
+    "type": "historical, mechanical (or transfer): cannot be told apart here",
+    "source_frames": [
+     18,
+     254
+    ],
+    "measured": {
+     "n": 119,
+     "std_px": [
+      0.39,
+      0.481
+     ],
+     "min_px": [
+      -0.908,
+      -1.734
+     ],
+     "max_px": [
+      0.498,
+      0.167
+     ],
+     "method": "phase correlation of the static tray region against source frame 150, responses > 0.5 only"
+    },
+    "kept": "yes: cut-outs are placed at raw frame coordinates, not stabilised; contour lines are fixed on the sheet, so the weave shows as the cut-out moving against the line"
+   },
+   {
+    "cutout": "woman",
+    "feature": "single-frame specks (dirt/sparkle)",
+    "type": "historical or transfer artefact: unknown which",
+    "source_frames": [
+     16,
+     36,
+     42,
+     56,
+     58,
+     60,
+     62,
+     64,
+     66,
+     68,
+     70,
+     74,
+     76,
+     78,
+     238,
+     246,
+     248,
+     250,
+     258
+    ],
+    "measured": {
+     "count": 88,
+     "items_k_x_y_area": [
+      [
+       16,
+       92,
+       145,
+       3
+      ],
+      [
+       36,
+       114,
+       156,
+       2
+      ],
+      [
+       42,
+       65,
+       208,
+       1
+      ],
+      [
+       56,
+       50,
+       94,
+       1
+      ],
+      [
+       56,
+       54,
+       95,
+       1
+      ],
+      [
+       56,
+       55,
+       97,
+       1
+      ],
+      [
+       56,
+       234,
+       101,
+       1
+      ],
+      [
+       58,
+       54,
+       95,
+       2
+      ],
+      [
+       58,
+       238,
+       107,
+       4
+      ],
+      [
+       58,
+       243,
+       109,
+       1
+      ],
+      [
+       58,
+       245,
+       110,
+       1
+      ],
+      [
+       58,
+       247,
+       111,
+       2
+      ],
+      [
+       58,
+       273,
+       115,
+       4
+      ],
+      [
+       58,
+       281,
+       115,
+       4
+      ],
+      [
+       60,
+       71,
+       87,
+       1
+      ],
+      [
+       60,
+       74,
+       88,
+       1
+      ],
+      [
+       60,
+       87,
+       97,
+       8
+      ],
+      [
+       60,
+       96,
+       100,
+       5
+      ],
+      [
+       60,
+       235,
+       110,
+       4
+      ],
+      [
+       60,
+       241,
+       112,
+       1
+      ],
+      [
+       60,
+       243,
+       113,
+       5
+      ],
+      [
+       60,
+       249,
+       115,
+       2
+      ],
+      [
+       60,
+       254,
+       116,
+       3
+      ],
+      [
+       60,
+       259,
+       117,
+       3
+      ],
+      [
+       60,
+       265,
+       118,
+       2
+      ],
+      [
+       60,
+       269,
+       118,
+       4
+      ],
+      [
+       60,
+       274,
+       118,
+       3
+      ],
+      [
+       62,
+       262,
+       122,
+       3
+      ],
+      [
+       64,
+       249,
+       125,
+       1
+      ],
+      [
+       64,
+       252,
+       125,
+       1
+      ],
+      [
+       64,
+       254,
+       126,
+       2
+      ],
+      [
+       64,
+       257,
+       126,
+       3
+      ],
+      [
+       64,
+       263,
+       127,
+       10
+      ],
+      [
+       64,
+       198,
+       137,
+       1
+      ],
+      [
+       64,
+       201,
+       148,
+       4
+      ],
+      [
+       66,
+       118,
+       76,
+       1
+      ],
+      [
+       66,
+       221,
+       122,
+       7
+      ],
+      [
+       66,
+       226,
+       125,
+       9
+      ],
+      [
+       66,
+       216,
+       127,
+       5
+      ],
+      [
+       66,
+       233,
+       128,
+       2
+      ]
+     ]
+    },
+    "kept": "yes, untouched"
+   },
+   {
+    "cutout": "cup",
+    "feature": "single-frame specks",
+    "type": "as above",
+    "source_frames": [],
+    "measured": {
+     "count": 0
+    },
+    "kept": "yes, untouched"
+   },
+   {
+    "cutout": "all",
+    "feature": "frame doubling of the 59.94 fps transfer (every film frame appears twice)",
+    "type": "transfer feature, not 1926",
+    "source_frames": [
+     0,
+     489
+    ],
+    "measured": "229 of 489 successive-frame differences exceed 0.5 grey levels",
+    "kept": "only even frames used"
+   },
+   {
+    "cutout": "all",
+    "feature": "codec softness / 320x240 resolution",
+    "type": "transfer feature",
+    "measured": "unknown how much of the softness is the print",
+    "kept": "yes; Lanczos enlargement only, no sharpening"
+   }
+  ],
+  "sheet_diff": {
+   "frames": 264,
+   "non_paper_px_outside_mattes_and_lines": 0,
+   "checked_px": 177847820
+  },
+  "introduced_defects": 0,
+  "not_done": "edge lettering and sprocket holes are not in the 320x240 transfer and are not shown; no grain, scratch or flicker is synthesised"
+ },
+ "b52": {
+  "substitute_first_frames": [
+   6,
+   8,
+   10,
+   12,
+   14,
+   16,
+   18,
+   20,
+   22,
+   24,
+   26,
+   28,
+   30,
+   32,
+   34,
+   42,
+   44,
+   46,
+   48,
+   50,
+   52,
+   54,
+   56,
+   58,
+   60,
+   62,
+   64,
+   66,
+   68,
+   70,
+   72,
+   74,
+   84,
+   86,
+   88,
+   90,
+   92,
+   94,
+   96,
+   98,
+   100,
+   102,
+   104,
+   106,
+   108,
+   110,
+   112,
+   114,
+   116,
+   118,
+   120,
+   122,
+   124,
+   126,
+   128,
+   130,
+   132,
+   134,
+   136,
+   138,
+   140,
+   142,
+   144,
+   146,
+   148,
+   150,
+   152,
+   154,
+   156,
+   158,
+   160,
+   162,
+   164,
+   166,
+   168,
+   170,
+   172,
+   174,
+   176,
+   178,
+   180,
+   182,
+   184,
+   186,
+   188,
+   190,
+   192
+  ],
+  "slide_frames": [
+   [
+    198,
+    209
+   ]
+  ],
+  "holds_3_or_more_frames": [
+   [
+    0,
+    5,
+    14
+   ],
+   [
+    34,
+    41,
+    44
+   ],
+   [
+    74,
+    83,
+    78
+   ],
+   [
+    192,
+    197,
+    268
+   ],
+   [
+    210,
+    215,
+    268
+   ],
+   [
+    216,
+    263,
+    268
+   ]
+  ],
+  "distinct_poses_by_shot": {
+   "1": 33,
+   "2": 36,
+   "3": 19,
+   "4": 1
+  }
+ }
+}

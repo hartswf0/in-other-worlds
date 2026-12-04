@@ -1,0 +1,75 @@
+{
+ "cell": "lift",
+ "frames": [
+  0,
+  263
+ ],
+ "foraged": [
+  {
+   "id": "163bcd54-60f8-5249-82bc-90869592c7fe",
+   "title": "POTTERY, ca. 1926",
+   "year": "ca. 1926",
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/pottery-ca-1926-f631757e?clip=163bcd54-60f8-5249-82bc-90869592c7fe",
+   "start": 541.642,
+   "end": 549.816,
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/163bcd54-60f8-5249-82bc-90869592c7fe.mp4",
+   "what_it_shows": "woman with headband at a banding wheel sets a cup on it, bends and works, lifts it away; bare wheel",
+   "used_as": "all picture: woman cut-outs (source frames 14-268, even frames), cup cut-outs (44-244), wheel contour (272-290), ring 1 (44-244). Its audio track is digital silence and is not used."
+  },
+  {
+   "id": "b3ef2f32-ea89-5744-8940-c804848c95e0",
+   "title": "Command Performance (1942)",
+   "year": 1942,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/command-performance-66691535?clip=b3ef2f32-ea89-5744-8940-c804848c95e0",
+   "start": 103.003,
+   "end": 114.003,
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/b3ef2f32-ea89-5744-8940-c804848c95e0.mp4",
+   "what_it_shows": "record-plant room sound (picture not used here)",
+   "used_as": "room bed, clip 0-11 s, unprocessed, gain 1.0"
+  },
+  {
+   "id": "45ace48f-9af9-53bf-97d5-2abb14585282",
+   "title": "Hotel and Restaurant Workers (year not given by the archive)",
+   "year": null,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/hotel-and-restaurant-workers-ca5dd410?clip=45ace48f-9af9-53bf-97d5-2abb14585282",
+   "start": 452.252,
+   "end": 455.556,
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/45ace48f-9af9-53bf-97d5-2abb14585282.mp4",
+   "what_it_shows": "unknown: sound only used; index tags it \"sound\", speech band 0.275",
+   "used_as": "two 0.32 s transients cut at measured high-band onsets: [{\"event\": \"set-down\", \"screen_frame\": 26, \"time_s\": 1.083, \"source_clip\": \"45ace48f-9af9-53bf-97d5-2abb14585282.mp4\", \"source_t_s\": 0.805, \"dur_s\": 0.32, \"rise_ratio\": 2.8684915009244802}, {\"event\": \"lift\", \"screen_frame\": 178, \"time_s\": 7.417, \"source_clip\": \"45ace48f-9af9-53bf-97d5-2abb14585282.mp4\", \"source_t_s\": 1.445, \"dur_s\": 0.32, \"rise_ratio\": 2.8223135469155416}]"
+  }
+ ],
+ "handmade": [
+  {
+   "what": "paper sheet",
+   "how": "flat fill (249,241,230) in code; nothing else is ever put on it outside mattes and lines"
+  },
+  {
+   "what": "wheel contour line",
+   "how": "cv2.polylines of the GrabCut wheel-head matte contour (median plate of source frames 272-290), black (29,22,7), 5 px medium / 7-9 px close"
+  },
+  {
+   "what": "ring 1 line",
+   "how": "cv2.polylines of the cup-1 foot contour: half-level threshold matte of the median resting plate (frames 44-244), 8x cubic upsample, lower arc measured, upper arc point-reflected (inferred)"
+  },
+  {
+   "what": "staging/timing",
+   "how": "04_render.py timeline: replacement poses on twos, holds, one rigid slide; hard cuts only"
+  }
+ ],
+ "derivation": [
+  "clip mp4 -> ffmpeg -vsync 0 -> 490 PNG (sources/lift/src); even frames only (transfer doubles each frame)",
+  "02_segment.py: per frame cv2.grabCut (mask-initialised; seeds: exposure-relative brightness, bare-wheel plate difference, quadratic vignette model for dark hair) -> label map woman / cup (sources/lift/seg). No SAM model installed.",
+  "03_measure_contours.py: wheel matte, foot matte, contours, gate weave, vignette, specks -> build/measured.json",
+  "04_render.py: source greys enlarged with Lanczos (no sharpening, no stabilisation), mattes enlarged cubic + blur and thresholded to a hard edge, composited on paper; lines last -> sources/lift/frames-lift, layers/, build/timeline.json",
+  "05_sound_encode.py: bed + 2 transients -> wav (sources) -> clip.mp4 (H.264 crf 18, AAC 128k)",
+  "06_state_proof.py: state/strata.json + validator, build/proof_numbers.json, strips"
+ ],
+ "not_used": "no generated imagery, no text-to-speech, no synthesised sound, no grain/scratch/vignette filter"
+}

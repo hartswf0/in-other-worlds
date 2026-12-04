@@ -1,0 +1,64 @@
+{
+ "cell": "put-back",
+ "frames": [
+  264,
+  575
+ ],
+ "foraged": [
+  {
+   "id": "163bcd54-60f8-5249-82bc-90869592c7fe",
+   "title": "POTTERY",
+   "year": "ca. 1926",
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/pottery-ca-1926-f631757e?clip=163bcd54-60f8-5249-82bc-90869592c7fe",
+   "start": 541.642,
+   "end": 549.816,
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/163bcd54-60f8-5249-82bc-90869592c7fe.mp4",
+   "what_it_shows": "a woman at a banding wheel sets a cup down, works on it, lifts it away (clip frames 190-258), reaches to a tray (288-318) and sets the next cup down (320-352); 320x240, 490 frames of which every second is a duplicate; silent",
+   "used_as": "all picture: cup, hand and arm cut-outs; ring 1 and wheel contour are measured from its mattes. Clip frames 259-287 are not used (the camera reframes and they cannot be registered to the bench)."
+  },
+  {
+   "id": "b3ef2f32-ea89-5744-8940-c804848c95e0",
+   "title": "Command Performance",
+   "year": 1942,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/command-performance-66691535?clip=b3ef2f32-ea89-5744-8940-c804848c95e0",
+   "start": 103.003,
+   "end": 120.954,
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/b3ef2f32-ea89-5744-8940-c804848c95e0.mp4",
+   "what_it_shows": "record-pressing shop; room sound and a lid impact at about 14.0 s",
+   "used_as": "sound only: clip 0.5-13.5 s forward as the room bed; a 0.31 s excerpt at 14.0 s (the press-lid impact) laid in three times as set-down / lift / set-down transients. It is not the cup's own sound; the pottery clip has none."
+  }
+ ],
+ "handmade": [
+  {
+   "what": "paper sheet",
+   "how": "flat colour (249,241,230) sampled from the plate; no texture"
+  },
+  {
+   "what": "ring 1 line",
+   "how": "black (29,22,7) inner stroke of a polygon: front arc = lower boundary of the cup-1 foot matte (per-pixel minimum alpha over resting frames 190-236, at 0.5), back arc = point reflection of the front arc (inferred; hidden by the foot in the source); corners cut by Chaikin subdivision; no ellipse fitted. state/geometry.json"
+  },
+  {
+   "what": "wheel contour line",
+   "how": "black polyline along the contour of the wheel-head matte (threshold on the blurred bare-wheel median of frames 290-310, convex hull, corner cutting); +-3 source px; paper inside"
+  },
+  {
+   "what": "cut-out edges",
+   "how": "difference matte against an empty-bench plate built from the footage; alpha upsampled and hardened to a 1-2 px cut edge"
+  }
+ ],
+ "derivation": [
+  "clip mp4 -> ffmpeg -> 490 PNG frames (sources/put-back/frames-src)",
+  "bench registration: tray template, sub-pixel, per frame (state/stabilisation.json) -> stabilised frames",
+  "per-frame exposure gain and offset from wall and tray reference patches (state/exposure.json)",
+  "plate: 10th percentile of the dark stretch (frames 288-356) capped at 78; bare wheel head = minimum over frames 288-316; static tray and bowl forced to background",
+  "trimap by thresholds 8 / 20 grey levels above the plate; alpha linear between; foreground F=(I-(1-a)B)/a; specks, wheel sheen and tray corner removed (build/matte.py)",
+  "ring 1 and wheel contour measured from mattes (build/render.py -> state/geometry.json)",
+  "render: paper, lines, cut-out premultiplied over, 960x960; window AB = source x 40-175, y 62-197 (7.1x); window C = 50 source px around the ring (19.2x) (state/render_log.json, one sha256 per output frame)",
+  "sound bed + transients (build/sound.py, state/sound.json) -> ffmpeg libx264 + aac -> clip.mp4"
+ ],
+ "not_used": "no generated imagery, no text-to-speech, no SAM model (none installed; cv2/numpy difference matting instead of GrabCut because the cup-on-wheel contrast is about 40 grey levels and GrabCut was not needed)"
+}

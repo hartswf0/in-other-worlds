@@ -1,0 +1,157 @@
+{
+ "S049": {
+  "strip_source_frames": [
+   190,
+   192,
+   194,
+   196,
+   198,
+   200,
+   202,
+   204,
+   206,
+   208,
+   210,
+   212,
+   214,
+   216,
+   218,
+   220,
+   222,
+   224,
+   226,
+   228,
+   230,
+   232,
+   234,
+   236,
+   238,
+   240,
+   242,
+   244,
+   246,
+   248,
+   250,
+   252,
+   254,
+   256,
+   258
+  ],
+  "count_reversed": 70,
+  "count_forward": 70,
+  "distinct_frames": 35,
+  "count_preserved": true,
+  "order_exactly_reversed": true,
+  "hashes_equal_from_render_log": true,
+  "hashes_equal_rehashed_from_png": true,
+  "evidence": "measured"
+ },
+ "S198": {
+  "predictions_sha256": "6127dda6555aef4d2fe31fef075cd26f166850da55ce416fce557497caf6feb1",
+  "predictions_mtime": 1796407796.4666119,
+  "miss_mtime": 1796408557.8648555,
+  "predictions_earlier": true,
+  "sha_matches_frozen_file": true,
+  "outcome": "H-hit",
+  "d": 0.75
+ },
+ "S043": {
+  "reversed_outcome": {
+   "registration_error_px": 0.0,
+   "how": "same frames as the lift, so the cup is where it was: zero by construction and by hash",
+   "frames": [
+    12,
+    83
+   ],
+   "line_px_total": 577,
+   "max_visible": 151,
+   "frames_with_any_line": 6,
+   "longest_run_no_line": 56,
+   "after_landing": {
+    "frames": [
+     34,
+     83
+    ],
+    "longest_run_no_line": 40
+   }
+  },
+  "forward_outcome": {
+   "registration_error_px": 0.75,
+   "registration_error_screen_px_AB": 5.3,
+   "registration_error_screen_px_C": 14.4,
+   "at_rest_b": {
+    "frames": [
+     224,
+     227
+    ],
+    "line_px_total": 577,
+    "max_visible": 0,
+    "frames_with_any_line": 0,
+    "longest_run_no_line": 4
+   },
+   "close_shot_c": {
+    "frames": [
+     228,
+     311
+    ],
+    "line_px_total": 3060,
+    "max_visible": 28,
+    "frames_with_any_line": 4,
+    "longest_run_no_line": 72
+   }
+  },
+  "kept_apart": "two records, no combined score",
+  "evidence": "measured"
+ },
+ "B31": {
+  "stress_frames": [
+   {
+    "src": 236,
+    "paper": {
+     "edge_px": 7432,
+     "max_overshoot_levels": -2.0482330322265625,
+     "max_chroma_levels": 18.618743896484375,
+     "ground_chroma": 19
+    },
+    "black": {
+     "edge_px": 7432,
+     "max_overshoot_levels": -0.8145236968994141,
+     "max_chroma_levels": 21.558544158935547,
+     "ground_chroma": 22
+    }
+   },
+   {
+    "src": 330,
+    "paper": {
+     "edge_px": 9657,
+     "max_overshoot_levels": -1.94488525390625,
+     "max_chroma_levels": 18.615646362304688,
+     "ground_chroma": 19
+    },
+    "black": {
+     "edge_px": 9657,
+     "max_overshoot_levels": -0.8163337707519531,
+     "max_chroma_levels": 21.55496597290039,
+     "ground_chroma": 22
+    }
+   },
+   {
+    "src": 352,
+    "paper": {
+     "edge_px": 6160,
+     "max_overshoot_levels": -2.10797119140625,
+     "max_chroma_levels": 18.61492919921875,
+     "ground_chroma": 19
+    },
+    "black": {
+     "edge_px": 6160,
+     "max_overshoot_levels": -0.9929409027099609,
+     "max_chroma_levels": 21.554119110107422,
+     "ground_chroma": 22
+    }
+   }
+  ],
+  "test": "an edge pixel is a halo if it is lighter or darker than both its foreground colour and the ground, or more coloured than the ground",
+  "evidence": "measured; the look of the edge is perceptually judged from layers/stress_*.png"
+ }
+}

@@ -1,0 +1,170 @@
+{
+ "schema": "cell-ledger/1",
+ "cell": "cover",
+ "film_frames": [
+  576,
+  839
+ ],
+ "note": "\"claims\" are assertions made by the maker and are not tool output. \"logged\" entries are summaries of build/events.jsonl, which the build scripts wrote as they ran; proof_numbers.json S183_graph validates that log.",
+ "foraged": [
+  {
+   "kind": "claim",
+   "id": "b3ef2f32-ea89-5744-8940-c804848c95e0",
+   "title": "Command Performance (1942)",
+   "year": 1942,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/command-performance-66691535?clip=b3ef2f32-ea89-5744-8940-c804848c95e0",
+   "start": 103.003,
+   "end": 120.954,
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/b3ef2f32-ea89-5744-8940-c804848c95e0.mp4",
+   "sha256": "08c2f86d8eebd54cd1baf9f90bcc2f756c164f12663edf5bd2594f7fce3ae13b",
+   "what_it_shows": "a hand tips a metal beaker over a bright disc with a centre pin; dark lacquer falls in a stream and spreads into a round pool (clip frames 0-192 used; the pool is whole in frame for frames 15-166)",
+   "used_as": "(1) photographic cut-outs of beaker, fingers and falling stream, source frames 0-192; (2) the MOTION and OUTLINE of the ochre cover: 152 pool mattes, source frames 15-166, every one used, none interpolated; (3) sound: the clip audio 0-11 s"
+  },
+  {
+   "kind": "claim",
+   "id": "loc:2002724864",
+   "title": "[Blank sheet of stationery with elaborate watermark for the French papermakers Canson & Montgolfier, including an 1883 calendar surrounded by a decorative border. Border includes a balloon in flight, a coat of arms, and filigree]",
+   "year": "1883",
+   "author": "Canson & Montgolfier (papermaker)",
+   "license": "No known restrictions on publication.",
+   "rights_advisory_field": null,
+   "rights_text_verbatim": "No known restrictions on publication.",
+   "source_url": "https://www.loc.gov/pictures/item/2002724864/",
+   "handle": "https://hdl.loc.gov/loc.pnp/ppmsca.02577",
+   "file_url": "https://tile.loc.gov/storage-services/service/pnp/ppmsca/02500/02577v.jpg",
+   "call_number": "LOT 13416, no. 48 [P&P]",
+   "reproduction_number": "LC-DIG-ppmsca-02577 (digital file from original item)",
+   "collection": "Tissandier Collection",
+   "title_note": "Title devised by Library staff.",
+   "retrieved": "2026-12-04, User-Agent film-research/1.0",
+   "local_path": "/home/user/in-other-worlds/film/cards/07-palimpsest/sources/cover/loc/02577v.jpg",
+   "sha256": "9cd4544bcd09c5ae94a4e0bad5458f672019e2cba505c2ec6d07b934ce135fa1",
+   "start": null,
+   "end": null,
+   "crop_xyxy": [
+    986,
+    70,
+    1008,
+    730
+   ],
+   "what_it_shows": "a blank sheet of 1883 stationery, photographed by the Library; only its plain right margin (22 x 660 scan px) is used",
+   "used_as": "MATERIAL of the ochre cover: the surface texture of the paper. Sourced object. It has no motion of its own in the film and nothing is claimed about what was ever written or poured on it."
+  },
+  {
+   "kind": "claim",
+   "id": "cells/lift/state/strata.json",
+   "title": "ring 1 and wheel contours (cell lift, from POTTERY ca. 1926 clip 163bcd54)",
+   "author": "cell lift",
+   "license": "as that cell's ledger",
+   "source_url": "see cells/lift/ledger.json",
+   "start": null,
+   "end": null,
+   "local_path": "cells/lift/state/strata.json",
+   "sha256": "5085f50dc4f2b97ab65db4f8255e252305b66bdcec6b736308db025862025323",
+   "what_it_shows": "contexts C1 wheel contour and C3 ring 1 in sheet px",
+   "used_as": "the lines already on the sheet; not altered, not moved"
+  }
+ ],
+ "handmade": [
+  {
+   "what": "paper sheet",
+   "how": "flat (249,241,230) fill in code"
+  },
+  {
+   "what": "black lines",
+   "how": "cv2.polylines of the strata contours, 9 sheet px, (29,22,7)"
+  },
+  {
+   "what": "ochre ink",
+   "how": "plate ochre (188,136,46) multiplied by the scan margin's luminance relative to its mean; gain 1. The colour is NOT the 1883 paper's (which is grey-buff, mean about (155,171,179) BGR); the colour is invented, the mottle is sourced"
+  },
+  {
+   "what": "pieced stock",
+   "how": "the 22 px margin strip laid side by side 30 times with staggered starts; the seams every 22 px are the maker's"
+  },
+  {
+   "what": "staging",
+   "how": "placement, scale and squash of the pool by build/contract.json (frozen before rendering); 6-frame slide-in of the beaker at the start (not in the footage); shot B and shot C both run source frames 126-166 (the same interval at the two ends of the ring); timing on ones and twos with a 9-frame hold; all per frame in build/timeline.json"
+  }
+ ],
+ "sourced_vs_invented": {
+  "sourced_object": [
+   "1883 sheet margin (texture)",
+   "1942 beaker, fingers, stream (pixels)"
+  ],
+  "sourced_motion": [
+   "outline of the pool in each of 152 frames, 1942"
+  ],
+  "invented": [
+   "that this lacquer was poured on this sheet over this ring: a staged fiction",
+   "ochre colour",
+   "strip piecing",
+   "slide-in",
+   "squash to the bench view"
+  ],
+  "historical_caption": "none written; the Library's devised title is quoted only here, never on screen"
+ },
+ "derivation_steps": [
+  {
+   "step": 1,
+   "name": "source frame",
+   "tool": "ffmpeg -vsync 0 (run in shell before the logger existed: claim; the frame files it produced are hashed in every later logged event)"
+  },
+  {
+   "step": 2,
+   "name": "sample",
+   "tool": "common.pool_matte: gaussian 5x5, grey < 88 (< 60 inside the beaker's pre-pour shadow), hole fill, horizontal opening 33 px to sever the stream, geodesic regrowth",
+   "logged": "sample_threshold_contour x152"
+  },
+  {
+   "step": 3,
+   "name": "encoding",
+   "tool": "cv2.findContours + approxPolyDP eps 0.6 -> polygon in source px",
+   "logged": "encode_polygon x152"
+  },
+  {
+   "step": 4,
+   "name": "transform",
+   "tool": "one affine from contract.json (s=1.6589, squash q=0.6352) to sheet px; then the shot window",
+   "logged": "freeze_contract x1"
+  },
+  {
+   "step": 5,
+   "name": "print",
+   "tool": "fillPoly mask at 2x, pieced inked stock copied through the mask, opaque; lines first, cover over them, cut-outs last; area downsample to 960",
+   "logged": "print_frame x264"
+  },
+  {
+   "step": 6,
+   "name": "encode",
+   "tool": "ffmpeg libx264 crf 17 + aac 128k",
+   "logged": "encode x1"
+  }
+ ],
+ "logged": {
+  "event_log": "build/events.jsonl",
+  "events": 765,
+  "by_activity": {
+   "bare_disc_plate": 1,
+   "cutout_diff_grabcut": 193,
+   "encode": 1,
+   "encode_polygon": 152,
+   "freeze_contract": 1,
+   "ink_stock": 1,
+   "print_frame": 264,
+   "sample_threshold_contour": 152
+  }
+ },
+ "not_logged_by_tools": [
+  "the curl downloads from loc.gov (only the resulting file hash is recorded)",
+  "ffmpeg frame extraction and its decoder version",
+  "what libx264 does to the printed frames (the mp4 is hashed, its decoded frames are not compared)",
+  "the choice of clip, of stock and of every threshold: human/maker decisions, recorded as claims"
+ ],
+ "output": {
+  "clip": "clip.mp4",
+  "sha256": "9753dcf1002935ac6bc337a9062c3a115eea071b901d75fb39a4b622f3b980c9"
+ }
+}
