@@ -1,0 +1,304 @@
+{
+ "card": {
+  "number": "08",
+  "name": "The Elsewhere",
+  "sentence": "A place for the possible.",
+  "plate": "field-atlas/media/V057.webp",
+  "ref": "ref/card.png",
+  "counterpart": "ref/card-b.png (V059 has no Elsewhere; its card 08 is Alternate Gravity, 'What is up, what is down, can change.' A neighbour by slot only, not merged.)",
+  "geometry": "ref/geometry.json",
+  "stage": "stage.py"
+ },
+ "frozen": "Written by the director on 2026-12-04. Fixed, together with stage.py and ref/geometry.json. Makers propose changes in amendments.md and keep working to this bar.",
+ "thesis": "A room has a green wall at its far end with a round place in it that is shut and in use. People clear it and slide the cover off. What is behind is the one part of the film where nothing was recorded, and the film keeps it so: a child cannot reach it, a grown hand that goes in is cut off at the wall and comes back empty, and the only thing ever seen in there is a handmade ochre dot that does not fall as things in the room fall. Everyone turns to look. The camera goes up the room as far as the wall, the recorded world leaves the frame behind it, and it stops, because past the wall there is no footage to stand on. What is left is the card. The opening is a rule the renderer enforces (the law of the elsewhere in stage.py), and the people and the camera run into it.",
+ "marks": [
+  "62 Hold a place open without filling it",
+  "84 Set a few temporary limits and make a place out of them",
+  "90 Give an address to something that is not there",
+  "78 Notice where an image promises an action it cannot support",
+  "79 Keep the outline of what did not come across",
+  "80 Leave a difference standing instead of resolving it"
+ ],
+ "otherwise": "Three things, each caused by a body or a law that is on screen. (1) Whether the place opens: the boy's push moves the shutter a few pixels and it stops against the shelf standing in its path; after he has pushed the shelf away the same push, from the same source frames, rolls it open. The outcome is computed from the occupancy of the rail, and a control render without the shelf removed stays shut. (2) Who can reach it: a toddler reaches up the same wall and his fingertips stop a body-length short of the rim; a grown hand reaches and goes through. Same wall, different bodies, different result, measured. (3) What becomes of the thing put in: in the room, pushed things stop and settle downward; in the opening the dot does not fall. It travels down to where a fallen thing would lie, back past where it was left, and is at a third place when the film ends. A viewer sees it could be otherwise because the dot visibly goes to the other places first.",
+ "defining_beat": "Cell B, about 20.5 to 25 s. After a close-up in which a hand takes one seed from a pan (hand and pan at least a third of the frame), the hand carries the seed to the round opening and reaches in. The fingers and the seed are cut off at the wall plane as they pass it, the cut advancing with the reach for at least one second; the hand then withdraws whole, open and empty, and the opening is bare paper. A toddler has just reached up the same wall and fallen short.",
+ "aesthetic": "A long plain room on paper, seen in elevation and in depth, like an architect's model being worked. Paper (250,242,231), green (30,78,67), ochre (194,144,47), ink (21,19,12), sampled from ref/card.png. Handmade parts are flat and hard-edged with no shadow, gradient, grain or tint and move as a model moves: rigid slides, stepped poses at about 8 a second, snaps, holds. Photographic cut-outs keep their own greys (the hand its own colour) and move as they were filmed. Depth is multiplane depth: planes at stated distances scaled by stage.scale, with tracing-paper sheets between that the camera passes. The only thing that moves smoothly and without weight is the dot. Cuts only. Shot scale alternates between the room, the wall and close work on hands and faces. Type once, in the last four seconds, in the card's positions. Not the disc-and-cutout tableau of cards 01 and 02: the mark is not on screen until people make it.",
+ "stage_contract": {
+  "world": "x, y are pixels of ref/card.png on the wall plane; d is distance in front of the wall (room d > 0, wall d = 0, elsewhere d < 0). scale = F / (D - d).",
+  "law_of_the_elsewhere": "Nothing foraged is ever drawn at d < 0. Inside the uncovered opening, at d <= 0, only paper and the one handmade ochre dot are ever drawn. No standee may overlap the uncovered opening on screen from any station.",
+  "stations": {
+   "CARD": "cam(180.5,180.5,1000): the card's own framing; last frames",
+   "WIDE_ROOM": "cam(180.5,180.5,2600): start of cell D",
+   "AT_WALL": "cam(150,215,1300): medium work at the wall; cells may define closer stations and must list them in cells/<name>/stations.json",
+   "D_MIN": "1000: no camera nearer the wall"
+  },
+  "shutter": "0 shut, 1.0 clear (190 px left), 1.5 parked outside the CARD framing. Cell A ends at 1.5.",
+  "dot": "lives on the plane d = -120; stage.dot_world() is its final world position, stage.DOT_R_WORLD its final radius",
+  "floor": "world y = 310 at every depth; depths 8 to 60 for work at the wall, 1050 to 2000 for the watchers in cell D",
+  "absence_check": "stage.absence_report(frame, cam, shutter, dot) -> not_paper_px, which must be 0",
+  "handoffs": {
+   "A_to_B": "shutter 1.5, opening empty, boy clear of the opening",
+   "B_to_C": "cells/reach/handoff.json: wall-plane point and frame at which the seed crossed, and three candidate fates (stays where left; falls; rises)",
+   "C_to_D": "cells/drift/handoff.json: dot at stage.dot_world() within 0.5 world px, speed under 0.5 screen px per frame, residual oscillator state"
+  }
+ },
+ "timeline_s": {
+  "room": [
+   0,
+   13
+  ],
+  "reach": [
+   13,
+   27
+  ],
+  "drift": [
+   27,
+   40
+  ],
+  "approach": [
+   40,
+   52
+  ],
+  "ending": [
+   52,
+   56
+  ]
+ },
+ "footage": [
+  {
+   "id": "46874a7c-ade8-50d9-bc08-229951262a4b",
+   "title": "Let Yourself Go (1940)",
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/let-yourself-go-d27b607b?clip=46874a7c-ade8-50d9-bc08-229951262a4b",
+   "start": 435.235,
+   "end": 446.113,
+   "used_as": "the boy, seen from behind, pushing sliding wall panels (clip 0 to 8.2 s): the opener in cell A and a watcher in cell D; sofa, cushions and bookshelf (8.7 to 10.5 s) as modules; clip sound if free of speech"
+  },
+  {
+   "id": "cd47717f-5187-5c9f-a94b-4336c872ccf6",
+   "title": "[Amateur films: Ivan Besse collection: Britton, South Dakota 1938-39] (Part I) (1938)",
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/amateur-films-ivan-besse-collection-britton-south-dakota-1938-39-part-i-24dfd9e6?clip=cd47717f-5187-5c9f-a94b-4336c872ccf6",
+   "start": 90.324,
+   "end": 95.462,
+   "used_as": "the toddler who reaches up the wall and cannot reach, then turns to the camera (cell B)"
+  },
+  {
+   "id": "4f70731f-824b-526d-b904-039c22f196dd",
+   "title": "Victory Gardens (year not listed)",
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/victory-gardens-8a7331f3?clip=4f70731f-824b-526d-b904-039c22f196dd",
+   "start": 355.889,
+   "end": 373.807,
+   "used_as": "the hand taking a seed from a tin pan (clip 0 to 9.4 s): the reach in cell B; picture only, the audio is music"
+  },
+  {
+   "id": "3f308fbb-c04f-53e9-974c-c55ad23a1adc",
+   "title": "A Place to Live (1948)",
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/place-to-live-a-7f791137?clip=3f308fbb-c04f-53e9-974c-c55ad23a1adc",
+   "start": 258.325,
+   "end": 265.265,
+   "used_as": "a boy's lowered eyes lifting (clip 0.6 to 4.7 s), laid as a rectangular print (cell C); picture only"
+  },
+  {
+   "id": "6389c954-c738-5c4a-b0a6-32f01aec4232",
+   "title": "Duck and Cover (1951)",
+   "author": "via movingimagearchive.com",
+   "license": "Public domain (US Federal Civil Defense Administration film), as listed by movingimagearchive.com; not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/duck-and-cover?clip=6389c954-c738-5c4a-b0a6-32f01aec4232",
+   "start": 270.583,
+   "end": 297.292,
+   "used_as": "a girl looks up (clip 4.2 to 5.6 s); a man points up and to the right (8.5 to 9.9 s): the faces that follow the dot (cell C)"
+  },
+  {
+   "id": "3d19d212-9c63-5a8b-934c-6d5befdbc491",
+   "title": "Winter in Den haag / IJs in Den Haag (1922)",
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/winter-in-den-haag-ijs-in-den-haag?clip=3d19d212-9c63-5a8b-934c-6d5befdbc491",
+   "start": 244.16,
+   "end": 247.04,
+   "used_as": "a row of men in hats and coats seen from behind, watching: the watchers in cell D"
+  },
+  {
+   "id": "46cd8d58-7326-58f5-b21f-175669cccac1",
+   "title": "Amateur Film Children Playing Near Hudson (year not listed)",
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/amateur-film-children-playing-near-hudson-0b4764b8?clip=46cd8d58-7326-58f5-b21f-175669cccac1",
+   "start": 337.638,
+   "end": 344.378,
+   "used_as": "reserve module: two wicker chairs seen from behind (cell A)"
+  },
+  {
+   "id": "233bd201-4769-5637-9c20-462a82689d3c",
+   "title": "Under Western Stars (year not listed)",
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/under-western-stars?clip=233bd201-4769-5637-9c20-462a82689d3c",
+   "start": 1972.38,
+   "end": 2025.38,
+   "used_as": "reserve: room ambience, only after a spectrogram shows no speech or music"
+  }
+ ],
+ "acceptance": [
+  {
+   "id": "B1",
+   "kind": "blocking",
+   "evidence": "perceptually judged",
+   "text": "The sentence is enacted, not captioned. Shown the film silent with the last four seconds removed (so no type at all), at least two of three fresh readers say unprompted (a) that a boy clears something out of the way and slides a round cover open, (b) that a hand puts something small into the round opening and the part of the hand inside cannot be seen, and (c) that the people stay outside and nothing is in the opening but one yellow dot. No type, label, arrow or diagram appears before 52 s."
+  },
+  {
+   "id": "B2",
+   "kind": "blocking",
+   "evidence": "measured",
+   "text": "Something could go otherwise and is seen to. (i) The boy's first push moves the shutter less than 8 world px and it returns; the same source frames after the shelf is moved carry it to 1.5; cells/room keeps the occupancy log and a control render in which the shelf is not moved and the third push also fails. (ii) The toddler's highest fingertip is at least 60 world px below the opening's lower rim; the hand's fingertips pass the wall plane by at least 15 world px inside the opening. (iii) The dot comes within 12 world px of at least two other addresses, one in the lower third of the opening, before it reaches the card's, and is never at rest before 38 s. A blind reader names at least one of the three as something that might have gone differently."
+  },
+  {
+   "id": "B3",
+   "kind": "blocking",
+   "evidence": "measured",
+   "text": "The reserved absence stays empty. For every frame from the first frame in which any of the opening is uncovered to the last frame of the film, stage.absence_report gives not_paper_px = 0 for the uncovered opening: no photograph, standee, shadow, line, texture or type, and never more than one dot. No foraged pixel is drawn at d < 0; the hand's cut edge lies on the wall plane in every frame of the reach. No camera station has D < 1000. Nothing in the film shows where the seed went, what is behind the wall, or anything holding the dot up."
+  },
+  {
+   "id": "B4",
+   "kind": "blocking",
+   "evidence": "structurally verified",
+   "text": "The material is real, cut and animated. Every element on screen and on the soundtrack is in ledger.json as FORAGED (film, archive page, start, end, licence, transform) or HANDMADE (the code that made it). Cut-outs are made frame by frame with cv2.grabCut and matting (no SAM model is installed, and the ledger says so); every opaque cut-out pixel maps back to a source-frame pixel. Each cell contains at least one sequence of 24 or more consecutive distinct source frames of a body acting, no sequence loops fewer than 24 distinct frames, and no shot is a held still for more than 2 s except the last. No generated imagery, no text-to-speech, no tint, grain, blur or other filter. Every shot change is a cut."
+  },
+  {
+   "id": "B5",
+   "kind": "blocking",
+   "evidence": "measured",
+   "text": "It holds beside the card. The last frame, compared with ref/card.png scaled to 960, has a mean absolute difference of 6 or less per channel; the dot's centre is within 1 card px and its radius within 0.5 card px of ref/geometry.json; the square, opening, dot and type are in the card's positions and colours; in the last four seconds nothing else is in the frame (shutter parked out of frame, no figure, no paper sheet)."
+  },
+  {
+   "id": "B6",
+   "kind": "blocking",
+   "evidence": "perceptually judged",
+   "text": "Causes read at a scale a stranger can name. The boy's hands on the shutter edge, the hand with the pan and seed, and the toddler's reach each fill at least a third of the frame height in a shot of 2 s or more. The world follows the body: the shutter's position follows the boy's tracked hand through the spring and damper with a lag of at least one frame and no jump of more than 12 screen px between frames at the wall station; no state changes inside a cut. In a silent textless frame run of each cell, a fresh reader names the act (pushes, is blocked, moves the shelf, slides it open; reaches and cannot; takes a seed, puts it in, comes back empty; looks up; points)."
+  },
+  {
+   "id": "A1",
+   "kind": "advisory",
+   "evidence": "measured",
+   "text": "Sound is continuous and real: no gap over 0.5 s below -50 dB, no speech-band formant structure from clip narration, no stretch of 1 s or more occurring twice, foraged room sound under the handmade shutter, tones and rise. Labelled measured from spectrogram and autocorrelation, never heard."
+  },
+  {
+   "id": "A2",
+   "kind": "advisory",
+   "evidence": "measured",
+   "text": "At least 14 shots at three or more scales; no shot longer than 5 s except the 12 s approach; the approach's camera distance falls monotonically from 2600 to 1000 with no frame-to-frame step above 1.5 percent."
+  },
+  {
+   "id": "A3",
+   "kind": "advisory",
+   "evidence": "measured",
+   "text": "Format: 960 x 960, 24 fps, H.264 and AAC, 54 to 60 s, under 8 MB; committed folder under 50 MB with no wav, duplicate or branch copy."
+  },
+  {
+   "id": "A4",
+   "kind": "advisory",
+   "evidence": "measured",
+   "text": "The dot's 3:2 relation is measurable in the picture (two spectral peaks in its x and y tracks in a ratio of 1.5 within 3 percent) and in the sound (two tones a fifth apart), and the two are in step."
+  }
+ ],
+ "reader_questions": [
+  "Say what happens in the film, in order, in your own words.",
+  "At the start, who does what to the round shape? Does it work the first time? If not, what changes before it does?",
+  "In the middle, more than one body tries something at the round opening. Who or what tries, and how does each try end?",
+  "List everything you see inside the round opening over the whole film.",
+  "Where does the small yellow dot first appear, and how does it move? Does it behave like the other things in the film?",
+  "What do the people do once the dot is there?",
+  "In the last long shot, where does the camera go, what happens to the people, and where does it stop?",
+  "Was there anything in the film that might have turned out differently? What makes you think so?",
+  "If this film stood for one short sentence, what would the sentence be?"
+ ],
+ "intended_reading": "At the end of a room there is a wall with a round place in it that is closed off and cluttered. A boy tries to slide the round cover aside; a shelf is in the way and it will not go; he pushes the shelf off and the same push opens it. Behind is blank. A very small child reaches up toward it and cannot reach, and looks back at us. A grown hand takes a seed from a pan and puts it through: the fingers disappear at the wall and come back with nothing. For a moment the opening is empty. Then a small yellow dot is in there. It does not fall the way things in the room would; it drifts down, back, and up to one side, and a boy's eyes lift, a girl looks up, a man points. The camera then travels up the room past everyone's backs, through hanging paper, until the people are gone from the frame and only the wall, the open round place and the dot are left, and it stops there. Nobody goes in, nothing is shown of what is inside, and nobody finds out whether the dot is the seed. The place is kept open: a place for something that has not happened yet. Sentence a reader might give: a place kept empty for what might be; you can put something in but you cannot see what becomes of it.",
+ "cells": [
+  {
+   "name": "room",
+   "time_s": [
+    0,
+    13
+   ],
+   "scions": [
+    "B114",
+    "B41",
+    "S203",
+    "S061"
+   ],
+   "task": "Make the first 13 s: the shut wall with a use standing in front of it, the blocked push, the shelf pushed away, the same push opening the place. B114 Niu Lai: build the room as a typed primitive scene (wall slab, round shutter on a rail with slots, modules as rigid cut-outs with parent transforms) using only SLIDE, SNAP, HOLD and STARE at about 8 pose updates a second shown at 24 fps, camera locked within each shot, three stations (medium-wide, medium on the boy at 500 px or taller, close on hands and shutter edge), and end on a held pose of one full second. S061 House of Dust: recover four lists from the foraged library (use of the room, module, inhabitant, slot against the wall), keep the sampling procedure and seed, enumerate all scores, and build only the one selected; the trace says which scores were enumerated and never built. S203 Fun Palace: run the room as a reconfiguration engine with typed modules, rail slots, occupancy and an interlock (the shutter cannot enter an occupied slot); the boy's pushes are activity requests; log every request, conflict and resulting configuration, and run the alternative policy (shelf not moved) in isolation as a control strip. B41 Secondary Dynamics: the shutter and the shelf are masses on a spring and damper driven by the boy's hand position tracked in clip 46874a7c (0 to 8.2 s, cut out frame by frame with GrabCut and matting); the response starts after the hand, the first push ends in a contact and rebound against the shelf, the open shutter coasts to 1.5, overshoots once and settles. Handmade rumble and knock follow the simulated speed and contact. End state: shutter 1.5, opening empty, boy standing clear of the opening. Write cells/room/ledger.json, stations.json and a silent textless frame run for a fresh reader.",
+   "proof": "B114: at 240 px the wall, shutter and shelf are legible and the barrier is understood before it moves (a fresh reader of a silent frame run says the round cover is blocked by the shelf); every transform finite, every part keeps its parent, camera locked per shot, the boy's planted feet within 0.04 body lengths of their floor contact, and the final hold reads as attention, not a freeze. B41: shutter motion begins at least one frame after the hand's; all kinetic energy is below 1 percent of peak within 2 s of the hands stopping; shutter and shelf never interpenetrate (minimum gap 0 or more in every frame); a split strip compares two damping presets. S203: the log shows zero module collisions, the blocked request names the shelf's id, and the control run without the shelf move ends with shutter under 0.05. S061: lists, seed and sampling trace are saved; the number of enumerated scores and the single built score are stated; no unbuilt score is described as existing. Stage: absence_report not_paper_px = 0 for every frame once any opening is uncovered."
+  },
+  {
+   "name": "reach",
+   "time_s": [
+    13,
+    27
+   ],
+   "scions": [
+    "B44",
+    "S208",
+    "S038",
+    "S039"
+   ],
+   "task": "Make 13 to 27 s: two bodies try the opening. S208 Affordance Probe: write, before rendering, the vision-only judgment (the opening looks reachable) and then test it with two actors given typed records (agent geometry in world px, ability, relation to the rim, proposed affordance 'can put something through', action, result measured from the rendered frames): the toddler from cd47717f (0.5 to 5.0 s), standing on the floor line under the wall, whose reach stops on the bare wall below the green and who then turns to us; and the grown hand from 4f70731f (0 to 9.4 s), first in a close-up taking one seed from the pan (hand and pan at least a third of the frame), then carried to the opening. B44 Multiplane Parallax: stage both on planes at stated depths under a slow lateral camera glide; the reaching hand is a plane tilted in depth whose far end passes d = 0, and the stage law cuts it at the wall plane, so the cut edge stays on the wall under the glide; uniform scaling only, no stretching. S038 Negative Instance Bench: run typed queries on every rendered frame (seed, hand inside opening, anything foraged inside opening, dot) with positive, absent and ambiguous results kept apart; frames where the seed is partly cut are ambiguous, not forced; include one deliberately wrong control frame (hand not cut) that the bench must flag. S039 Occluded Object Foundry: for every cut-out keep source mask, visible surface and missing region (toddler's legs below the source frame, the arm beyond the frame edge) and complete none of them (hide the truncation below the frame or leave a straight cut); for the seed past the wall write three candidate fates (stays where left, falls, rises) to handoff.json and draw none. End with the hand withdrawn, open and empty, and two seconds of the bare opening. Sound: room, a palm on the wall, seeds in tin; nothing when the seed is let go.",
+   "proof": "S208: each affordance claim has a named actor and a measured outcome: toddler's highest fingertip at least 60 world px below the lower rim (fails); hand's fingertips at least 15 world px past the wall plane inside the opening (passes), with the vision-only judgment recorded first and shown wrong for one actor. B44: during the glide the measured screen displacement of each plane matches stage.scale for its depth within 2 percent, near planes moving more than far; the hand's cut edge moves with the wall plane, not with the hand's near end; occlusion order is the depth order in every frame. S038: 'anything foraged inside the opening' is absent in every frame (0 false positives accepted), 'seed' is positive before the wall and absent after, ambiguous frames are listed, misses and false positives reported separately, and the control frame is flagged. S039: every opaque cut-out pixel maps to a source pixel (no inpainted or invented surface), missing regions are recorded per cut-out, and three candidate fates are written without one being chosen. Silent textless run: a fresh reader says a small child reaches and cannot reach, and a hand puts a seed into the hole and comes back without it. Stage: absence_report not_paper_px = 0 in every frame."
+  },
+  {
+   "name": "drift",
+   "time_s": [
+    27,
+    40
+   ],
+   "scions": [
+    "B6",
+    "S119",
+    "S252"
+   ],
+   "task": "Make 27 to 40 s: the dot, and the faces that follow it. B6 Whitney Harmonic Motion: the dot's path is an oscillator bank, two components in a 3:2 frequency relation with stated phases and a decaying envelope, starting at the handoff point where the seed crossed (first seen no sooner than 24 frames after the last seed pixel, at seed size), going down to the lower third of the opening, back through its start, swelling to full radius, and arriving at stage.dot_world() at 38 to 40 s with the residual motion written to handoff.json. Two handmade sine tones a fifth apart are driven by the same oscillators (sparse, then beating, then one tone). S119 Library of Babel: give the opening a finite address book (dot-sized cells whose discs lie wholly inside the ellipse; state the boundary rule), verify the address-to-position mapping is a bijection, and compare three traversals on bounded samples (raster, seeded random, the harmonic path) by addresses visited, revisits, path length and time to the card's address; the film uses the harmonic one and the notes say plainly that listing the addresses tells nothing about where the seed is. S252 Unresolved Interactive Fiction: keep an identity graph for 'is the dot the seed' (candidate identities, dated evidence from frames, contradictions in colour, size, timing and motion law, confidence) and leave it unresolved; enforce the consequence that no frame joins seed and dot (no morph, no dissolve, a gap of at least 24 frames); and build a small text world, labelled generic and not attributed to any historical project, whose states are this film's (shut, blocked, clear, empty, dot) and whose command transcript reaches every shot's state in order and refuses the wrong order. Cut-ins, each a separate shot on bare paper with no wall in frame: the boy's eyes lifting (3f308fbb, as a rectangular print), the girl looking up and the man pointing up and right (6389c954, cut out frame by frame, faces at least a third of the frame).",
+   "proof": "B6: the 3:2 relation is measured in the dot's x and y tracks (two spectral peaks in a ratio of 1.5 within 3 percent) and matches the two tones; no frame-to-frame step of the dot exceeds 6 screen px at the wall station; the progression goes sparse, dense, release; the dot never touches the rim (clearance at least 2 world px). S119: the mapping is verified one-to-one with no collisions over all addresses; the three traversals' figures are tabled from actual runs; the harmonic path passes within 12 world px of at least two addresses other than the card's, one in the lower third. S252: the identity record ends 'unresolved' with at least three listed contradictions; a frame check finds no frame containing both seed and dot pixels and none blending them; the text-world transcript runs to the end state and refuses 'push shutter' while the shelf is in place; the file header says generic probe, no historical attribution. Silent textless run: a fresh reader says the dot floats or wanders rather than falls, and that the faces are looking at it. Stage: absence_report not_paper_px = 0 in every frame with the dot excepted, and exactly one dot."
+  },
+  {
+   "name": "approach",
+   "time_s": [
+    40,
+    52
+   ],
+   "scions": [
+    "B5",
+    "S125",
+    "S124",
+    "S010"
+   ],
+   "task": "Make 40 to 52 s: one unbroken move from stage.WIDE_ROOM to stage.CARD. S124 Nonhuman Camera Engine: the camera is a program (pose, path, time), kept separate from the rendered frames and from the montage; it travels straight down a clear aisle between the watchers, with collision and clearance checked against every standee and sheet, and a second trajectory family (an arc) rendered as a rejected alternative. B5 Norstein: build the room as glass-plane layers at stated z: watchers seen from behind to both sides of the aisle between d = 1050 and 2000 (the boy from 46874a7c; the row of men in hats from 3d19d212, at least 24 distinct frames, never looped shorter), and three handmade tracing-paper sheets hanging across the room at three depths with torn edges and partial cover, so the far wall and dot are pale at the start and each sheet passed leaves them clearer; the veil is depth-dependent, not a uniform overlay, and no blur is used. The parked shutter leaves the frame last. S125 Duration and Attention Lab: hold the move for the prescribed 12 s with sparse logged events (each sheet passed, each group of watchers leaving, arrival), one handmade sine rising through the whole move, room sound thinning as each group leaves; measure the move on the rendered frames and render a control with a hidden cut at 46 s to show where a break would be detected. S010 Movie Map Navigator: write map.json for the whole film from every cell's stations.json: nodes are camera stations with the footage evidence each view rests on, edges are the cuts and this one move, and inaccessible edges are explicit (through the opening, any reverse angle from behind the wall, the fronts of people recorded only from behind); test connectivity and that no shot uses an inaccessible edge. End on stage.CARD exactly, with no type.",
+   "proof": "B5: near and far relations persist through the move; parallax respects depth (each plane's measured scale matches stage.scale within 2 percent in sampled frames); the veil on the wall decreases stepwise at the frames where sheets are passed and differs across the frame where a sheet only partly covers; the watchers' silhouettes are readable as people with their backs to us at the start (a fresh reader says so). S125: duration 12 s plus or minus 2 frames; camera distance measured from the wall's on-screen width falls monotonically from 2600 to 1000 with no step above 1.5 percent in the film and a detectable step at the hidden cut in the control; event times in the log match the frames. S124: camera program, raw frames and montage are separate files; path continuous; clearance from every standee positive at all times; the rejected arc is kept. S010: every node lists its footage evidence; every transition used in the film is an edge in map.json; the graph is connected; the inaccessible edges are listed and no frame of the film is rendered from D < 1000 or from d < 0. Last frame equals stage.wall(CARD, 1.5, dot_world()) within 1 grey level; absence_report not_paper_px = 0 in every frame."
+  }
+ ],
+ "editor_scions": [
+  "B29 GrabCut",
+  "B30 SAM 2 (not installed: GrabCut and cv2 used instead, stated in the ledger)",
+  "B31 Alpha Matting",
+  "B54 Provenance Graph",
+  "S183 Derivation Ledger",
+  "S215 Chain of Reference",
+  "S273 Constraint Proof Studio",
+  "S274 Swarm System Instruction Foundry",
+  "S198 Discriminating Experiment Engine"
+ ],
+ "editor_task": "Assemble the four cells in order with cuts only, checking each handoff state (shutter 1.5 and empty opening into B; seed crossing point into C; dot position and residual motion into D). Add the ending, 52 to 56 s: the same CARD frame with stage.card_type, held four seconds, the tone ending with the last frame. Lay one continuous soundtrack: foraged room sound first (checked by spectrogram for speech and music, never a 1 s stretch twice), the cells' handmade shutter, tones and rise over it, no gap. Backbone: merge cell ledgers into ledger.json and credits.json (S183, B54), write chain.json linking every on-screen element to source frame or code (S215), run the frozen bar as scripts and record measured results per condition (S273), keep the cell briefs as issued (S274), and run two discriminating controls for blind comparison (S198): the film with the dot falling under room gravity and coming to rest at the bottom, and the film with the shelf never moved. Encode 960 x 960, 24 fps, H.264 and AAC, under 8 MB; write poster.jpg and index.html. Evidence labels on every claim; nothing is called watched or heard.",
+ "not_enacted": [
+  "B30 SAM 2: no SAM model is installed. Segmentation is cv2.grabCut with hand-set rectangles and scribbles and frame-by-frame correction; the ledger says so.",
+  "S252 Unresolved Interactive Fiction Site, historical part: resolving the identity of 'AIDreams' is not attempted (no archive search is run for it and nothing is attributed to it). Its operative rule (do not merge identities without evidence; quarantine the unresolved; build only labelled generic probes) is run on the film's own unresolved identity, seed and dot, and on a generic text world.",
+  "S039 Occluded Object Foundry, 3D part: no 3D mesh or completion model is run. What is enacted is its separation of observed from proposed surfaces and its refusal to collapse several candidate completions into one fact, on 2D cut-outs and on the seed's fate.",
+  "S119 Combinatorial Library Navigator: Borges's text space is not built. Its address mapping, bijection check and comparison of traversals are run on a finite address book of the opening.",
+  "S124 and S125: no reconstruction of La Region Centrale or Wavelength and no claim of equivalent experience; a programmed camera path and a measured sustained move with a rising sine are built for this film only.",
+  "S203 Fun Palace: the unbuilt project and its drawings are not reconstructed; a bounded reconfiguration with an interlock is simulated for this room.",
+  "S061 House of Dust: the 1967-68 lists and program are not recovered; new lists are drawn from the foraged library and the sampling is traced."
+ ]
+}

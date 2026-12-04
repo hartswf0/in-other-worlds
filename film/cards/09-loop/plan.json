@@ -1,0 +1,315 @@
+{
+ "card": {
+  "number": "09",
+  "name": "The Loop",
+  "sentence": "A world that returns differently.",
+  "plate": "field-atlas/media/V057.webp",
+  "ref": "ref/card.png",
+  "geometry": "ref/geometry.json",
+  "counterpart": "The computed brief says none by this name in V059. The plate shows one: V059 card 03 / THE LOOP, 'A world becomes another.' Cropped to ref/card-b.png and used only as a second reading (a band that turns over once). The film is made to V057 card 09 and uses neither ochre nor green."
+ },
+ "frozen": "Written by the director on 2026-12-04. Fixed. Makers propose changes in amendments.md and keep working to this bar.",
+ "format": {
+  "size": [
+   960,
+   960
+  ],
+  "fps": 24,
+  "duration_s": 60,
+  "frames": 1440,
+  "codec": "H.264 + AAC",
+  "max_bytes": 8000000
+ },
+ "thesis": "One line is laid on one sheet of paper by whatever is touching it and moving: a hand with a pencil, a record needle, a skate, a spider. Each time the line gets back to a place it has already been, it either drops into its own old track and goes round the same way again, or meets its track at an angle and goes across. The pencil pulls the first ring shut and so makes a rut. The needle is stuck in the rut, and every identical lap is duller than the last, until a hammer blow knocks it out on the far side. The skate carries the line round the other way and comes back to the ring it left: once it is swung into the rut again, once it changes foot and cuts straight across. Then the finished figure is broken, and the piece that comes back is not the piece that was lost. What is left on the sheet at the end is the card's mark, and the film has shown why it is thick where it is thick, thin where it is thin, and crossed where it is crossed.",
+ "marks": [
+  "71 Bring the same thing back after conditions have changed",
+  "65 Reach the end of a line, turn, and write back across a different field",
+  "72 Make one small turn that reorganises both sides",
+  "67 Turn the same form until it is a new figure",
+  "64 Change one instance in a series so that everything after it reads differently",
+  "62 Hold a place open without filling it",
+  "50 Act so that the action leaves a mark that outlasts it",
+  "51 Read what was done from what is left"
+ ],
+ "otherwise": "What happens at the meeting point X, where the line comes back onto itself. Two outcomes exist there and both are put on screen in the same framing, twice. (1) Cell 2, getting out of the first ring: the hammer hand's first blow is too soft, the needle shudders, drops back into the groove and goes round again in the dark; the second blow lands and the needle goes straight on across the groove wall onto bare paper. (2) Cell 3, coming back to X after the second round: with the swerve switched off the skate is caught by the old track and swung round the same loop again, and the lamp falls; on the next arrival the other foot comes down, the blade meets the old line steeply, crosses it with a jolt and goes on. The rule that decides is one rule, computed and not placed: a nib meeting an old track at less than the capture angle falls in; at more it crosses. The viewer sees it could go otherwise because it does go the other way first. (3) Cell 4: a glass rod presses the finished line; twice it springs back, the third time it parts. Whether the mended span lands on the old path is decided by the spring net and the growth rule, and it does not.",
+ "defining_beat": "Cell 3, about 0:32 to 0:39 (frames 768-935). Close travelling shot: one 1922 skate, boot and blade at least a third of the frame wide, laying the line behind its blade. The old line of the first ring slides into frame ahead of it. (a) First arrival at X: the blade meets the old track at a shallow angle, the heel swings, and it is carried round the old way; cut wide, the lamp drops, the same sound comes round again. At least 48 frames. (b) Second arrival, same close framing: the second boot comes down across the first (the crossed-feet frames of the 1922 footage), the blade meets the old line steeply and rides across it; the frame jolts, the laces and coat hem swing on, and behind the blade there is now an X with paper on all four sides. Cut wide: two loops, both empty. Silent and textless, a stranger must be able to say: the first time it went round the old way again, the second time it changed foot and went straight across its own line.",
+ "aesthetic": "Own style: a tracing sheet. One cream paper sheet (250,242,231) and one black line (30,29,24), nothing else of the plate's palette: no ochre, no green, no red, no type. The line is calligraphic like the card's: its width comes from a nib model (heavy where the nib is slow or bearing down, a hairline where it is quick or light), never from a drawn outline. Bodies are photographic cut-outs kept in their own greys and grain (1922 skates, a 1940 hand with a pencil, a 1942 hammer hand and cutter, a 1958 record player, a 1956 spider and glass rod, the last in its own brown print colour). They are large, they ride on the line or reach in from outside it, and they are cut frame by frame with visible paper edges. The camera is what varies: close travelling shots in which the nib stays still in frame and the paper slides under it, so that the old line arrives as a thing met; then hard cuts to the whole sheet. In cell 2 the sheet itself turns like a turntable. The only lighting is one lamp over the sheet whose level is the adaptive instrument's output: it falls when a lap repeats and comes up when something new happens. No dissolves, no drop shadows, no glow, no translucent blends, no grading of footage to match. Hard cuts only. It should look like something written by people passing over it, not like a diagram of a curve.",
+ "stage_contract": {
+  "sheet": "one virtual sheet, 2880x2880 sheet px; the card-scale view maps ref/geometry.json frame_960 x3; all ink lives in sheet coordinates in state/line.json and no cell may delete or redraw another cell's ink except through the logged break in cell 4",
+  "line_score": "state/line.json is an append-only list of ink samples {i, cell, frame, x, y, width, heading, nib_id, contact:true}. Ink exists only where a nib was in contact on that frame. The same file is the only source for the picture of the line and for the handmade tone (S020).",
+  "figure": "left loop first (cells 1-2), right loop second and of the opposite hand (cell 3). Path family: two oscillators, ratio 1:1 for the ring and 1:2 for the eight, fitted so that the final figure's bounding box and crossing match ref/geometry.json within 5 percent. The loop interiors are whatever the nib leaves; they are not masked to shape.",
+  "X": "the meeting point, sheet position fixed once by cell 1 as the place where the pencil's stroke starts. Every later cell reads it from state/x.json.",
+  "capture_rule": "one function used by cells 2, 3 and the editor: when a nib arrives at an existing track, angle between headings below theta_c means capture (it follows the old track), above means cross. theta_c is frozen in state/capture.json by cell 2 before cell 3 starts. Nobody places an outcome by hand.",
+  "nib": "width = f(speed, pressure) with a spring-damper lag between target and nib (cell 3 owns the model, cell 1 uses it with pencil parameters). Parameters frozen per nib in state/nibs.json.",
+  "lamp": "one scalar per frame in state/lamp.json, 0.45 to 1.0, written only by the adaptive mapping (cell 2 owns it; cells 3 and 4 call it). It scales the brightness of the whole stage. It is the only brightness change in the film.",
+  "absence": "from the frame a loop closes, whenever that whole loop is in view its interior is bare paper: no cut-out, no footage, no line. Real record footage is never registered into the ring; it may appear only as its own full-frame shot.",
+  "handover": "each cell ends on a hard cut and writes state/handover_<cell>.json (nib position, heading, lamp, last ink index). The next cell starts from it."
+ },
+ "footage": [
+  {
+   "id": "c3c494ef-dcb3-5ef5-8705-a1dd1b3bce5b",
+   "title": "Caught Mapping (1940)",
+   "page": "https://www.movingimagearchive.com/sources/caught-mapping-acde4511?clip=c3c494ef-dcb3-5ef5-8705-a1dd1b3bce5b",
+   "src_span": [
+    254.4,
+    260.5
+   ],
+   "what": "a hand with a pencil drawing on a sheet, hand about half the frame, 320x240, speech on the track",
+   "for": "cell 1 pencil hand"
+  },
+  {
+   "id": "b3ef2f32-ea89-5744-8940-c804848c95e0",
+   "title": "Command Performance (1942)",
+   "page": "https://www.movingimagearchive.com/sources/command-performance-66691535?clip=b3ef2f32-ea89-5744-8940-c804848c95e0",
+   "src_span": [
+    103.0,
+    121.0
+   ],
+   "what": "record manufacture: a turning black disc, a hand bringing a hammer down on its centre, a cutter head riding the surface; sound",
+   "for": "cell 2 hammer hand, cutter/needle, sound"
+  },
+  {
+   "id": "11bb2e14-0ce1-55e5-af10-8b4aeb36d9c1",
+   "title": "Have I Told You Lately That I Love You? (1958)",
+   "page": "https://www.movingimagearchive.com/sources/have-i-told-you-lately-that-i-love-you-0e6a48dc?clip=11bb2e14-0ce1-55e5-af10-8b4aeb36d9c1",
+   "src_span": [
+    438.1,
+    458.2
+   ],
+   "what": "a hand at a record player, then a close turntable with a record turning and bright label marks that can be timed",
+   "for": "cell 2 clock (measured revolution), full-frame record shots, hand"
+  },
+  {
+   "id": "f1c85218-f24c-5b8c-ab06-6279bd4a2c43",
+   "title": "Winter in Den Haag / IJs in Den Haag (1922)",
+   "page": "https://www.movingimagearchive.com/sources/winter-in-den-haag-ijs-in-den-haag?clip=f1c85218-f24c-5b8c-ab06-6279bd4a2c43",
+   "src_span": [
+    54.7,
+    70.2
+   ],
+   "what": "four pairs of skates close on ice, 1440x1080, silent: strap-on skates, a wooden Dutch skate, laced figure boots with one foot crossing behind the other, a speed skate",
+   "for": "cell 3 skate nib, change of foot"
+  },
+  {
+   "id": "b9bbcf68-2f2a-504d-820d-f7053de9821f",
+   "title": "Spider Engineers (1956)",
+   "page": "https://www.movingimagearchive.com/sources/spider-engineers-009137b7?clip=b9bbcf68-2f2a-504d-820d-f7053de9821f",
+   "src_span": [
+    282.6,
+    295.5
+   ],
+   "what": "a glass rod with a droplet pressing the threads of a web, close, 640x480",
+   "for": "cell 4 rod, measured thread spring-back"
+  },
+  {
+   "id": "8a8be5c4-8f70-54bc-a26c-af72609fd628",
+   "title": "Spider Engineers (1956)",
+   "page": "https://www.movingimagearchive.com/sources/spider-engineers-009137b7?clip=8a8be5c4-8f70-54bc-a26c-af72609fd628",
+   "src_span": [
+    557.0,
+    581.5
+   ],
+   "what": "a spider large in frame on its thread, walking and hanging",
+   "for": "cell 4 spider"
+  },
+  {
+   "id": "6022db06-27a3-55ab-a513-03d450c8e5d7",
+   "title": "Surviving Forced Landings (2008)",
+   "page": "https://www.movingimagearchive.com/sources/surviving-forced-landings-f7b25485?clip=6022db06-27a3-55ab-a513-03d450c8e5d7",
+   "src_span": [
+    2377.2,
+    2381.6
+   ],
+   "what": "an arm with a marker at a flip chart on which a hand-drawn ring does not meet its own start; reference only for how a real drawn ring fails to close; colour video, rights least certain",
+   "for": "reference, not for the cut unless cell 1 proposes it in amendments.md"
+  }
+ ],
+ "footage_note": "All chosen by looking at frames (sources/sheets/all_*.jpg, strips_*.jpg, close_*.jpg). Credit each as {title and year, author: 'via movingimagearchive.com', license: best-supported status or 'Rights as listed by movingimagearchive.com (largely public domain); not independently verified', source_url: page, start, end, used_as}. Makers may forage further in the cache (and Library of Congress for early skating films) but choose by looking, and record every candidate rejected.",
+ "cells": [
+  {
+   "name": "round",
+   "frames": [
+    0,
+    263
+   ],
+   "seconds": [
+    0,
+    11
+   ],
+   "scions": [
+    "B23",
+    "S216",
+    "S020"
+   ],
+   "task": "The pencil draws the first ring and pulls it shut. Open on the 1940 hand and pencil from Caught Mapping, cut out frame by frame (GrabCut plus alpha matte) and large on bare paper, pencil point down at X. B23 Spine Runtime: build a real rig from the cut-out: bones heel-of-hand, hand, pencil; slot order (pencil under thumb, over fingers); two-bone IK to the pencil point with a measured reach limit, so the planted hand can draw only an arc and must lift and re-plant to go on; action clips draw / lift-and-replant / hesitate, mixed through a transition table; runtime skeleton JSON saved. The point is driven open-loop round the ring through the shared nib model, so it arrives back near X with whatever error the lag and the re-plants leave; that miss is measured, not chosen. Close shot as the point comes round to its own first dot: it is off; the hand hesitates, then drags the point over into the dot. That last swerve is the kink of the ring at X, and it is the rut. End on a hard cut with the ring closed, the hand gone, the interior bare. S216 Work To Be Made: from one saved checkpoint render two branches of the closing, fixed-goal (the ring forced exactly through X, no lag) and artifact-led (the miss kept and corrected in view); log creative intent, checkpoint, discovered problem, proposed change, approval, revised intent in s216_log.json; an independent look at both frame runs decides which is used, and the other is kept as the control. S020 Common Source Score: write the line-score compiler the whole film uses: from state/line.json render both the ink and a handmade pencil tone (level from width, pitch from the ring oscillator), and measure picture-to-sound offset after encoding. Bed: the clip's own track where it is not explanatory speech, otherwise other foraged cache sound.",
+   "proof": "B23: bone lengths constant within 1 px over the scene and pencil point within 2 px of its IK target (measured); no clip transition pops more than 6 px in one frame; a silent textless run of the closing reads as a hand drawing a ring and pulling it shut (perceptually judged by someone who did not build it). S216: both branches exist as frame runs from the same checkpoint hash, the log records the decision before the cell is assembled, and nothing in plan.json was rewritten to fit. S020: every ink sample has exactly one audio sample range; measured image-to-sound offset at three cue points is one frame or less after the final encode; a second, independent mapping of the same score is kept for comparison."
+  },
+  {
+   "name": "stuck",
+   "frames": [
+    264,
+    599
+   ],
+   "seconds": [
+    11,
+    25
+   ],
+   "scions": [
+    "B47",
+    "S015",
+    "S128"
+   ],
+   "task": "The ring is a record groove and the needle cannot leave it. Hard cut: the sheet now turns like a turntable under a needle or cutter head cut out of the 1942/1958 footage, large; X comes round under it once a revolution with a tick. Real record footage appears only as its own full-frame shots (at least 24 frames each), never inside the ring. S128 Clock Synchronized Cinema: the clock is the real record: measure the revolution period from the label marks in the 1958 turntable shot (and the 1942 disc), turn the sheet at that measured period, and put every cut in the cell on a revolution boundary; keep a register with, for each shot, represented phase, screen time and source time kept separate, and any gap left visible. S015 Adaptive Performance Instrument: build the adaptive mapping the whole film uses: input is the lap's event sequence (ticks, groove sound, ink), output is the lamp level, the tone level and the ink the nib gives. A lap that repeats earlier laps raises the thresholds, so each identical lap is measurably darker, quieter and leaves no more ink; novelty brings it back. Log every mapping change; cap drift. Show at least three laps, each newly rendered, each duller. The foraged bed never drops out. B47 Sound-to-Action: the hammer hand from the 1942 footage (cut frame by frame, at least a third of the frame) acts on what is on the soundtrack: it comes in on the tick of the third identical lap, holds through the dull lap, strikes on the next tick. First blow soft: the needle shudders and falls back into the groove (seen, at least 24 frames, lamp still down). Second blow hard: the needle goes straight on across the groove wall at X onto bare paper; lamp and sound come up. The capture angle theta_c is derived here from the two blows and frozen in state/capture.json. End on a hard cut with the needle travelling on open paper.",
+   "proof": "S128: measured revolution period stated with its error; every cut in the cell within one frame of a revolution boundary (measured against the register); the register lists represented phase, screen time and source separately for every shot. S015: the same three-lap input is run through a fixed mapping and the adaptive one; the fixed control stays level, the adaptive one falls lap by lap (lamp, tone level and ink per lap reported as numbers) and recovers within 12 frames of the escape; every mapping change is in the log. B47: each gesture accent (entry, soft blow, hard blow) within 2 frames of its audio onset (measured from the rendered track); one expressive hold of at least 12 frames; in a silent textless run a stranger says the first blow failed and the second freed it, and that it got darker each time round (perceptually judged)."
+  },
+  {
+   "name": "cross",
+   "frames": [
+    600,
+    959
+   ],
+   "seconds": [
+    25,
+    40
+   ],
+   "scions": [
+    "B6",
+    "B41",
+    "S266",
+    "S020"
+   ],
+   "task": "The skate carries the line round the other way, comes back to X, and crosses. The defining beat. Hard cut on the handover: the nib is now a 1922 skate, boot and blade cut frame by frame from the footage and at least a third of the frame wide in the close shots, with the frame travelling with the blade so that the paper and the old line slide under it. B6 Whitney Harmonic Motion: the path is an oscillator bank, not a spline: the ring was ratio 1:1; the blow changed the ratio to 1:2 with a stated phase, which is what makes the second loop turn the other way; event envelopes shape each stroke; the oscillator state is saved per frame. B41 Secondary Dynamics: the nib is a mass on a spring and damper pulled by the oscillator target; its lag makes the line swell on the turns and run to a hairline on the straights; laces, strap ends and the coat hem are spring links driven by the boot's measured acceleration, and they settle. S266 Audiovisual Creature Score: the skater is the creature and the score is its strokes: each push is one event that makes both a body pulse and a sound onset. The controlled exception is the change of foot at X. Switch off: at X the blade meets the old track below theta_c, is captured and carried round the old loop again (shown, at least 48 frames; the adaptive lamp falls). Switch on: the second boot comes down across the first, the blade meets the old line above theta_c and crosses with a jolt; the mark behind it is a plain X. Cut wide after the crossing: two loops, both bare. Nothing differs between the two passes except the switch. S020: the tone of the second loop comes from the same score through cell 1's compiler; with ratio 1:2 the two loops stand an octave apart.",
+   "proof": "B6: frequency ratio, phase and closure error reported; the rendered path's bounding-box aspect and crossing position within 5 percent of ref/geometry.json (measured); the development from ring to eight is perceptible in a frame run (perceptually judged). B41: the same scene with the secondary links off is kept for comparison; line width max/min at least 2 and correlated with nib speed; every spring link settles to under 1 px within 24 frames of a stop, no continuous wiggle (measured). S266: matched pair on the identical stroke score with the exception off and on; every push onset within 2 frames of its sound onset; the only differing input is the switch, and the measured difference is the meeting angle and the path after X. Silent and textless, a stranger says: first it went round the old way again, then it changed foot and went straight across its own line (perceptually judged). S020: measured pitch ratio of the two loops' tones 2.0 within 3 percent; offset one frame or less."
+  },
+  {
+   "name": "mend",
+   "frames": [
+    960,
+    1271
+   ],
+   "seconds": [
+    40,
+    53
+   ],
+   "scions": [
+    "B13",
+    "S111",
+    "S160",
+    "S162",
+    "S206"
+   ],
+   "task": "The finished figure is broken and comes back differently. The skate has lifted off; the line lies alone. The glass rod from the 1956 web footage, cut frame by frame and large, presses the line. S111 Stability Seeking Machine: the line near the rod is a chain of masses and springs with a stated stability criterion; two presses, each displaced and each recovering inside bounds (seen: it gives and springs back); the third takes it past its limit and it parts where the strain is greatest, a place the simulation finds and nobody picks. Compare the simulated recovery with the real thread's spring-back measured in the rod footage. B13 Willett Secondary Motion: the two loose ends recoil and hang as spring-damper links; so do the spider's legs and its trailing thread. The 1956 spider, cut frame by frame and large, comes along the line to the break and crosses the gap paying out one thread. S160 Cellular Rule Exploratory and S162 Self Repair Image System: the thread becomes line by a local rule on a cell grid: ink spreads from the two old ends along the new thread until the span carries. The engine is first checked against exact known patterns with synchronous updates; the growth rule is constructed, not trained, and is tested on damage it was not tuned on and for long-run stability. The mended span is where the rule and the spider leave it: thinner than the old line and not on the old path, so the loop it closes is no longer the mirror of the other. S206 Self Maintaining Organization Probe: state the working definition, then run the same break with the spider taken away: does the line renew itself? Report what happens, including a negative result. End on a hard cut with the spider leaving the line.",
+   "proof": "S111: displacement and recovery curves for the three presses; two recover within the stated bound, the third fails explicitly; break position reported as the strain maximum; simulated versus measured real-thread recovery time compared, with the mismatch stated. B13: ablation with the links off kept; ends settle to under 1 px within 36 frames (measured); the recoil reads as a line under tension letting go (perceptually judged). S160: blinker and glider reproduced exactly for 8 generations with synchronous semantics before any changed rule is used; rule changes and finite-boundary effects labelled. S162: regrowth reconnects the gap in the film case and in at least three unseen damage cases, and the result is stable for 200 further steps; target-image match is not used as the test; mean distance between the mended span and the lost span reported and greater than the line width. S206: definition written; paired run with and without the spider; the finding is stated whichever way it falls and nothing in the film is called self-producing unless the run supports it."
+  }
+ ],
+ "coda": {
+  "frames": [
+   1272,
+   1439
+  ],
+  "seconds": [
+   53,
+   60
+  ],
+  "owner": "editor",
+  "what": "hard cut to the whole sheet at card scale: the film's own line, as laid, with the mended span in it; the last body leaves the frame in the first 48 frames; at least 72 frames of line and paper only; lamp at full; the two tones an octave apart die away over a foraged bed. No type."
+ },
+ "editor_scions": [
+  "B29 GrabCut",
+  "B30 SAM 2 (not installed: GrabCut/cv2 used, said so in the ledger)",
+  "B31 Alpha Matting",
+  "B54 Provenance Graph",
+  "S183 Derivation Ledger",
+  "S215 Chain of Reference",
+  "S273 Constraint Proof Studio",
+  "S274 Swarm System Instruction Foundry",
+  "S198 Discriminating Experiment Engine",
+  "S128 (film-wide cut register, extending cell 2's)",
+  "S015 (the lamp across cells 3, 4 and the coda, using cell 2's mapping unchanged)"
+ ],
+ "editor_task": "Assemble the four cells and the coda on hard cuts only, from the cells' own frames and the single state/line.json; never redraw the line. Before assembly, run each cause as a silent textless frame run past someone who did not build it (soft blow / hard blow; captured / crossed; springs back / parts; mended elsewhere) and send back any that does not read. Check the handovers: nib position, heading, lamp and ink index continuous across every cut. Run the capture rule over the whole film and confirm no outcome contradicts it. Extend cell 2's cut register to the whole film (shot scale, represented time, source) and confirm no framing is held more than 6 seconds and no cycle has fewer than 24 distinct frames. Mix: foraged bed continuous under everything, the handmade tone from the common score on top, no gap over half a second below -50 dBFS, no blocks of plain noise or bare sine glides standing in for sound. Backbone: every matte logged with its method (GrabCut and alpha matting; no SAM model is installed), a provenance graph and derivation ledger from source frame to final pixel and sample, chain of reference from card measurement to final frame, the constraint proofs as numbers, one discriminating experiment (S198) on the film's weakest causal claim with a control, credits.json, and a side-by-side of the last frame with ref/card.png. Measure the final frame against ref/geometry.json. Encode 960x960, 24 fps, H.264 + AAC, under 8 MB; keep the committed folder under 50 MB; stage only this card's folder.",
+ "not_enacted": [
+  "B30 SAM 2: no SAM model is installed. All segmentation is cv2.grabCut plus alpha matting, frame by frame, and the ledger says so.",
+  "B47 Sound-to-Action, in part: there is no dialogue, so phoneme timing and viseme sprites are not enacted. Only audio events, gesture accents, expressive holds and sonic perspective are run.",
+  "B23 Spine Runtime, in part: no game engine or Spine runtime is used. The rig is a JSON skeleton with a small Python runtime (bones, slots, two-bone IK, clip mixing); mesh skinning and an atlas are not enacted.",
+  "S128 Clock Synchronized Cinema, in part: the lineage's wall-clock alignment over 24 hours is not enacted. The external clock here is the measured revolution of a real record; that substitution is declared, and the film-wide register is kept.",
+  "S015 Adaptive Performance Instrument, in part: there is no live performer. Fixed and adaptive mappings are compared on identical recorded input, as the instruction's own first proof asks; nothing is claimed about a performer's experience.",
+  "S162 Self Repair Image System, in part: no neural rule is trained. The local growth rule is constructed by hand and tested on unseen damage and for persistence; the claim is limited to that.",
+  "S206 Self Maintaining Organization Probe: run as a probe only. The film's line is laid and mended from outside (a hand, a needle, a blade, a spider), so the expected finding is that it is externally maintained, not self-producing. The paired run is still made and its result reported as it falls.",
+  "S111 Stability Seeking Machine, in part: there is no physical homeostat to compare with. The comparison required by its acceptance priority is made against the real web thread's spring-back measured in the 1956 footage; multi-unit uniselector search is not enacted, only bounded recovery and explicit failure of one coupled chain.",
+  "S216 Work To Be Made, in part: the primary text (Souriau, pp. 219-240) is not retrieved here. Only the fixed-goal versus artifact-led comparison with a recoverable log is run."
+ ],
+ "acceptance": [
+  {
+   "id": "B1",
+   "kind": "blocking",
+   "evidence": "perceptually judged",
+   "text": "The sentence is enacted, not captioned. There is no type, title, subtitle or explanatory speech anywhere in the film (structurally verified from the layer list and the audio ledger). Shown the film silent, a reader who has not seen the card says in their own words that something came back to a place it had already been and did something different there the second time (went across its own line instead of round the same way again), and names at least three of: a hand with a pencil, a record or its needle, a hammer, a skate, a glass rod, a spider."
+  },
+  {
+   "id": "B2",
+   "kind": "blocking",
+   "evidence": "perceptually judged",
+   "text": "Something could go otherwise and is seen to, twice, at the same place and in the same framing. Shown frames 264-959 only, silent, a fresh reader can say (a) the first blow did not free the needle and the second did, (b) the first time back at the crossing the skate was carried round the old way and the second time it crossed, and (c) what the body did differently each time (hit harder; changed foot). In those frames the deciding object (hammer hand, needle, skate) is at least one third of the frame wide (measured from its matte), each failed outcome lasts at least 24 frames, and no state change happens in fewer than 6 frames with the body out of contact."
+  },
+  {
+   "id": "B3",
+   "kind": "blocking",
+   "evidence": "measured",
+   "text": "The reserved absences stay empty. In every frame where a closed loop is whole in view, its interior is at least 98 percent paper pixels and contains no pixel from any photographic layer (measured from the layer masks). Record footage is never registered into the ring. The crossing is a plain X with no gap and no over-and-under break. The last 72 frames or more contain only the line and paper."
+  },
+  {
+   "id": "B4",
+   "kind": "blocking",
+   "evidence": "structurally verified",
+   "text": "Material is real, genuinely cut and animated. Every body is a frame-by-frame GrabCut and alpha-matte cut-out from credited footage with at least 24 distinct mattes per sequence, and no cycle anywhere repeats fewer than 24 distinct frames (frame-difference test). Every ink sample in state/line.json has a nib id and a contact frame, and the line on screen is rendered only from that file. Sound is continuous: no stretch longer than 0.5 s below -50 dBFS, a foraged bed throughout, the handmade tone derived from the line score (measured). No generated imagery, no text-to-speech, no filter faking a look; the ledger and credits are complete."
+  },
+  {
+   "id": "B5",
+   "kind": "blocking",
+   "evidence": "measured",
+   "text": "It holds beside the card. The final held frame is one connected black stroke with exactly one self-crossing and exactly two enclosed regions of bare paper; the two loop areas are within a ratio of 0.75 to 1.33; stroke width max/min is at least 2; the bounding-box aspect is within 15 percent of the card's 2.03; paper and black are within 12 RGB units of (250,242,231) and (30,29,24). The stroke is the film's own line (same ink indices as laid in cells 1-4), not a redrawn figure. A side-by-side with ref/card.png is judged from frames by someone who did not build it."
+  },
+  {
+   "id": "B6",
+   "kind": "blocking",
+   "evidence": "structurally verified",
+   "text": "Four different operations, each run. Each cell's proof artifacts exist with their controls and numbers: fixed-goal branch (S216), fixed versus adaptive mapping (S015), exception off versus on (S266), links off versus on (B41, B13), unseen damage and spider-removed run (S162, S206), cut register (S128), common score offsets (S020). The capture rule is one function with one frozen theta_c and no on-screen outcome contradicts it. What could not be run is written down in not_enacted and in the ledger."
+  },
+  {
+   "id": "A1",
+   "kind": "advisory",
+   "evidence": "measured",
+   "text": "The weight of the final stroke falls roughly as on the card: heavy on the outer left and outer right and on the lower-left to upper-right pass, a hairline on the upper-left to lower-right pass through the crossing."
+  },
+  {
+   "id": "A2",
+   "kind": "advisory",
+   "evidence": "measured",
+   "text": "Shot scale varies: no framing held longer than 6 s; at least eight hard cuts between close travelling shots and the whole sheet; every cut in cell 2 within one frame of a measured revolution boundary."
+  },
+  {
+   "id": "A3",
+   "kind": "advisory",
+   "evidence": "measured",
+   "text": "The two loops are heard as well as seen: the handmade tones of the first and second loop stand at a frequency ratio of 2.0 within 3 percent, and picture-to-sound offset at the blows, the crossing and the break is one frame or less after encoding."
+  },
+  {
+   "id": "A4",
+   "kind": "advisory",
+   "evidence": "measured",
+   "text": "Delivery: 960x960, 24 fps, H.264 + AAC, 40 to 75 s, under 8 MB; committed folder under 50 MB with no duplicate wavs or branch copies."
+  }
+ ],
+ "reader_questions": [
+  "Describe what happens in the film, in order, in a few sentences.",
+  "What objects and bodies do you see? Name each one as plainly as you can.",
+  "Is there a moment where something is tried and does not work, and is then tried again? What was different the second time?",
+  "Something comes back to a place it has been before, more than once. What happens there each time?",
+  "Does the picture ever get darker or duller? What is going on when it does, and what ends it?",
+  "Something gets broken. What breaks it, how many tries does it take, and is the thing the same afterwards?",
+  "Describe the last image. What is in it, and what parts of it are empty?",
+  "If the film were one short sentence, what would the sentence be?"
+ ],
+ "intended_reading": "A hand draws a ring with a pencil and has to drag the line sideways to make it meet its own beginning. The ring turns out to be a record groove: a needle goes round it again and again, the same tick comes round each time, and every lap the light and the sound sink. A hand with a hammer taps the record, too softly, and the needle drops back in; it hits again, hard, and the needle jumps the groove and runs out across clean paper. Now the thing drawing the line is an ice skate. It swings round the opposite way and comes back to the ring. The first time it is caught in the old track and carried round again, and the light sinks again; the next time the skater changes foot and the blade cuts straight across the old line, leaving an X. There are now two loops with nothing in them. A glass rod presses the line: twice it springs back, the third time it snaps. A spider walks to the break and joins it with a thread that grows into line, thinner and by a different route. The film ends on a single black line shaped like a lying-down eight on blank paper, thick in some places and thin in others, with both loops empty. One sentence: it keeps coming back to the same place, and it only gets anywhere when it comes back differently."
+}

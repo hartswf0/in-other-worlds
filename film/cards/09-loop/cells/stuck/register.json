@@ -1,0 +1,155 @@
+{
+ "clock": {
+  "shot": "1958 turntable, source frames 515-604 (90 frames at 29.97 fps)",
+  "period_source_frames": 58.836810833933434,
+  "period_error_source_frames_1sd_pixel_subsets": 0.07399733074195722,
+  "autocorr_at_peak": 0.2001418942944523,
+  "period_s": 1.963190218015797,
+  "period_error_s": 0.0024690467381367105,
+  "rpm": 30.56249947121385,
+  "period_film_frames_24fps": 47.11656523237913,
+  "period_error_film_frames": 0.05925712171528105,
+  "second_shot": {
+   "frames": "446-511 (66 frames, too short for a lag of 58)",
+   "peak_lag": 29.621782696417664,
+   "autocorr": 0.23714294334760724,
+   "reading": "half-period (two-fold pattern on the label/spindle); 2x = 59.2"
+  },
+  "weak_points": "label marks in this shot are mostly fixed highlights; periodicity comes from faint moving surface marks; autocorrelation at the peak is low (0.20). Only 1.5 revolutions fit in the shot. 1942 disc: no mark on the lacquer could be timed (not measured).",
+  "evidence": "measured"
+ },
+ "period_film_frames": 47.11656523237913,
+ "tick_phase_rev": 0.08,
+ "shots": [
+  {
+   "shot": "S0",
+   "kind": "real record, full frame (1958)",
+   "screen_frames_cell": [
+    0,
+    46
+   ],
+   "screen_frames_film": [
+    264,
+    310
+   ],
+   "screen_time_s": [
+    0.0,
+    1.958
+   ],
+   "represented_phase_rev": [
+    0,
+    0.998
+   ],
+   "cut_in_boundary_exact_frame": 0.0,
+   "cut_in_error_frames": 0.0,
+   "source": {
+    "clip": "11bb2e14",
+    "source_frames": [
+     515,
+     572
+    ],
+    "source_time_s": [
+     455.25,
+     457.16
+    ],
+    "note": "one measured revolution shown at source speed"
+   }
+  },
+  {
+   "shot": "S1",
+   "kind": "whole ring turning under needle, wide",
+   "screen_frames_cell": [
+    47,
+    187
+   ],
+   "screen_frames_film": [
+    311,
+    451
+   ],
+   "screen_time_s": [
+    1.958,
+    7.833
+   ],
+   "represented_phase_rev": [
+    1,
+    3.99
+   ],
+   "cut_in_boundary_exact_frame": 47.12,
+   "cut_in_error_frames": -0.12,
+   "source": {
+    "clip": null,
+    "note": "handmade sheet; represented time = turntable phase; needle arm from 71e98a2b loop frames (f mod 40); hammer from b3ef2f32 source frames per build pose table"
+   }
+  },
+  {
+   "shot": "S2",
+   "kind": "needle medium, hand enters and holds",
+   "screen_frames_cell": [
+    188,
+    235
+   ],
+   "screen_frames_film": [
+    452,
+    499
+   ],
+   "screen_time_s": [
+    7.833,
+    9.833
+   ],
+   "represented_phase_rev": [
+    4,
+    5.009
+   ],
+   "cut_in_boundary_exact_frame": 188.47,
+   "cut_in_error_frames": -0.47,
+   "source": {
+    "clip": null,
+    "note": "handmade sheet; represented time = turntable phase; needle arm from 71e98a2b loop frames (f mod 40); hammer from b3ef2f32 source frames per build pose table"
+   }
+  },
+  {
+   "shot": "S3",
+   "kind": "needle close, two blows, escape",
+   "screen_frames_cell": [
+    236,
+    335
+   ],
+   "screen_frames_film": [
+    500,
+    599
+   ],
+   "screen_time_s": [
+    9.833,
+    14.0
+   ],
+   "represented_phase_rev": [
+    5,
+    7.131
+   ],
+   "cut_in_boundary_exact_frame": 235.58,
+   "cut_in_error_frames": 0.42,
+   "source": {
+    "clip": null,
+    "note": "handmade sheet; represented time = turntable phase; needle arm from 71e98a2b loop frames (f mod 40); hammer from b3ef2f32 source frames per build pose table"
+   }
+  }
+ ],
+ "gaps": [
+  {
+   "what": "cell end",
+   "frame": 336,
+   "exact_boundary": 329.82,
+   "error_frames": 6.18,
+   "note": "the cell end is fixed by plan.json at film frame 599/600; it is 6.2 frames after revolution boundary 7. Left visible, not hidden."
+  },
+  {
+   "what": "source time of sheet shots",
+   "note": "the sheet shots have no source time; only represented phase"
+  },
+  {
+   "what": "revolutions not covered by real footage",
+   "note": "revs 1-7 are represented by the handmade sheet; only rev 0-1 is real record footage"
+  }
+ ],
+ "max_cut_error_frames": 0.47
+}

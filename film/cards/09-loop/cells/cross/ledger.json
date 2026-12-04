@@ -1,0 +1,101 @@
+{
+ "cell": "cross",
+ "film_frames": [
+  600,
+  959
+ ],
+ "foraged": [
+  {
+   "id": "f1c85218-f24c-5b8c-ab06-6279bd4a2c43",
+   "title": "Winter in Den Haag / IJs in Den Haag",
+   "year": 1922,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/winter-in-den-haag-ijs-in-den-haag?clip=f1c85218-f24c-5b8c-ab06-6279bd4a2c43",
+   "start": 54.68,
+   "end": 70.16,
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/f1c85218-f24c-5b8c-ab06-6279bd4a2c43.mp4",
+   "what_it_shows": "four pairs of skates close on ice, silent, 1440x1080, 25 fps, 387 frames. Clip frames 334-387: one dark boot on a long speed-skate blade, side view, standing nearly still. Clip frames 250-331: two laced figure boots, one crossed behind the other, standing nearly still. The feet do not push or step in either shot.",
+   "used_as": "skate cut-out (clip frames 345-387, 43 mattes, with its trouser cuff as a separate layer); second boot and skirt hem (clip frames 250-331, 82 mattes each); the crossed angle of the two blades in frame 290 (29.2 deg, read off a gridded frame) is the change-of-foot angle used by the simulation"
+  },
+  {
+   "id": "b3ef2f32-ea89-5744-8940-c804848c95e0",
+   "title": "Command Performance",
+   "year": 1942,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/command-performance-66691535?clip=b3ef2f32-ea89-5744-8940-c804848c95e0",
+   "start": 103.4,
+   "end": 118.4,
+   "local_path": "sources/stuck/b3.wav (extracted by cell stuck; git-ignored)",
+   "what_it_shows": "the clip's own soundtrack (factory room sound and narration-free machine noise as used by cell 2)",
+   "used_as": "continuous sound bed under the whole cell, 0.4-15.4 s of the clip audio, at about -26 dBFS RMS. NOT inspected for speech by this maker: cell 2 chose it; nobody here can listen"
+  }
+ ],
+ "rejected": [
+  {
+   "what": "clip frames 1-108 of the same film (strap-on skates from above; a real step of one foot behind the other at frames 12-25)",
+   "why": "the only real change of foot in the clip, but seen from above at small scale and not readable as a skate; not used"
+  },
+  {
+   "what": "clip frames 109-249 (wooden Dutch skates)",
+   "why": "static, held up or standing; not used"
+  },
+  {
+   "what": "foraged blade sound",
+   "why": "not searched for in the time available; the scrape is handmade from the stroke score (stated in proof.md)"
+  }
+ ],
+ "handmade": [
+  {
+   "what": "the line",
+   "how": "ink samples from build/sim.py (oscillator target -> sprung nib -> width), stamped as discs and quads into a 2880x2880 sheet mask in build/render.py; line_cross.json is the only source of this cell's line"
+  },
+  {
+   "what": "paper",
+   "how": "flat (250,242,231) with a fixed low-contrast noise field attached to the sheet (numpy RandomState(9), blurred) so that travel over bare paper is visible"
+  },
+  {
+   "what": "motion of the cut-outs",
+   "how": "the footage is nearly still, so every movement of the boots is puppet animation computed per frame: yaw from nib heading minus camera heading, dip and tilt from the push envelope, descent of the second boot over 10 frames, lift-off; cuff and hem are spring links (sim.py)"
+  },
+  {
+   "what": "tone",
+   "how": "cells/round/build/score.py render_tone (mapping A) on line_cross.json with nib f0 = 220 Hz x frequency ratio 2"
+  },
+  {
+   "what": "scrape",
+   "how": "the sheet's tooth table (score._grain) read at the blade's speed, shaped by the same push envelope that dips the boot"
+  },
+  {
+   "what": "knock and tick",
+   "how": "two damped handmade clicks at the change of foot (film frame 880) and at the crossing (film frame 884)"
+  },
+  {
+   "what": "lamp",
+   "how": "cell 2's adaptive mapping with its constants from state/lamp.json: h += 0.006367 per frame while the nib is on old track, h *= 0.72 per frame otherwise; lamp = 0.45+0.55(1-h)"
+  }
+ ],
+ "segmentation": {
+  "method": "cv2.grabCut initialised from hand-drawn polygons (sure foreground eroded 5 px, probable foreground region), 4 iterations per frame, every frame cut separately; then a local matte in a 7 px band (grey distance between local ice and local body means). No SAM model is installed; B30 was not run.",
+  "per_frame_log": "layers/mattes.json",
+  "full_sequences": "sources/cross/layers/ (git-ignored; regenerate with build/cut.py)",
+  "kept_in_cell": "every 6th matte of each layer in layers/",
+  "known_faults": "the speed-skate blade is grey on grey ice: its outline comes mostly from the hand polygon, and GrabCut kept a wedge of ice between sole and blade; the rear boot is removed from the second-boot layer by a fixed polygon, not by segmentation; the hem is a rectangle-ish piece of skirt whose right and top edges are the film frame edge"
+ },
+ "derivation": [
+  "clip f1c85218 -> ffmpeg select frames 250-387, scale 720x540 -> sources/cross/full/f_NNNN.png",
+  "full frames -> build/cut.py (GrabCut + matte) -> sources/cross/layers/{skate,cuff,boot2,hem}/NNNN.png (RGBA)",
+  "state/x.json, state/capture.json, state/handover_stuck.json, state/lamp.json, ref/geometry.json -> build/sim.py -> per-frame state (oscillator_state.json) and ink (line_cross.json)",
+  "state/line.json + cells/stuck/line_stuck.json + line_cross.json -> sheet mask -> per-frame view (close: rotated to the low-passed heading, 1.25 screen px per sheet px, nib fixed at screen (640,620); wide: 1/3) -> cut-outs composited with alpha -> x lamp -> sources/cross/frames-cross/NNNN.png",
+  "line_cross.json -> score.render_tone -> tone stem; push envelope -> scrape stem; + bed + clicks -> sources/cross/cross_mix.wav",
+  "frames + wav -> ffmpeg libx264 crf 21 yuv420p + aac 128k -> clip.mp4",
+  "controls: sim.run(links=False) -> control_links_off.mp4; sim.run(switch_second=False) -> sources/cross/frames-switch-off -> third row of pair_sheet.jpg"
+ ],
+ "files": {
+  "clip.mp4": "351f095191c6d2ee62808a5c80711d92bc4d70415104e2c20eb23862d8153311",
+  "line_cross.json": "515230d8dedb867f0ee52456afb2103a1f7a7a92170fe42fd695a025cd1dc604",
+  "oscillator_state.json": "73ba9d36b35c02ca62047a92b3d76b1df289e7346eabdace889e1af3d21bc2c7",
+  "control_links_off.mp4": "33c4720bae46d10b815d8cf01f1f709e635539dfd48962a5163c9d4b6e647ec1"
+ }
+}

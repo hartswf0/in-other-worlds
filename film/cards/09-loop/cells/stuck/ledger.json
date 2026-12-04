@@ -1,0 +1,111 @@
+{
+ "cell": "stuck",
+ "film_frames": [
+  264,
+  599
+ ],
+ "segmentation": "cv2.grabCut + Gaussian-feathered alpha, frame by frame. No SAM model is installed (B30 not run).",
+ "foraged": [
+  {
+   "id": "11bb2e14-0ce1-55e5-af10-8b4aeb36d9c1",
+   "title": "Have I Told You Lately That I Love You?",
+   "year": 1958,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/have-i-told-you-lately-that-i-love-you-0e6a48dc?clip=11bb2e14-0ce1-55e5-af10-8b4aeb36d9c1",
+   "start": 438.071,
+   "end": 458.225,
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/11bb2e14-0ce1-55e5-af10-8b4aeb36d9c1.mp4",
+   "what_it_shows": "a record turning on a player, close, with highlights and faint surface marks",
+   "used_as": [
+    "full-frame shot S0, clip frames 515-573 (source 455.25-457.19 s), cropped square, 47 film frames",
+    "the clock: revolution period measured on clip frames 515-604",
+    "sound: one measured revolution of its own track (clip 17.18-19.15 s) repeated as the groove; clip 2.0-4.1 s as the sound after the escape"
+   ]
+  },
+  {
+   "id": "b3ef2f32-ea89-5744-8940-c804848c95e0",
+   "title": "Command Performance",
+   "year": 1942,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/command-performance-66691535?clip=b3ef2f32-ea89-5744-8940-c804848c95e0",
+   "start": 103.003,
+   "end": 120.954,
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/b3ef2f32-ea89-5744-8940-c804848c95e0.mp4",
+   "what_it_shows": "record manufacture: lacquer poured on a disc; a hand bringing a hammer down several times on a punch at the centre of a disc; a press lid",
+   "used_as": [
+    "hammer hand cut-out, clip frames 264-295 (source 111.8-112.8 s), 31 distinct mattes in layers/hammer",
+    "sound bed: clip 2.0-16.0 s, continuous under the whole cell (content not auditioned: unknown whether it carries narration)"
+   ]
+  },
+  {
+   "id": "71e98a2b-3b6f-5ca4-a025-e15ba7dc4ba7",
+   "title": "Back of the Mike",
+   "year": 1938,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/back-of-the-mike?clip=71e98a2b-3b6f-5ca4-a025-e15ba7dc4ba7",
+   "start": 279.646,
+   "end": 282.649,
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/wygwyl/tempest/71e98a2b-3b6f-5ca4-a025-e15ba7dc4ba7.mp4",
+   "what_it_shows": "a transcription turntable with a pickup arm resting on a turning disc (silent loop, 40 frames, 240x180)",
+   "used_as": [
+    "pickup arm (the needle) cut-out, 40 mattes in layers/arm; added by amendment because neither planned clip shows a needle or cutter head"
+   ]
+  }
+ ],
+ "rejected": [
+  "1958 hand-held object at the record player (clip frames 250-380): a microphone or handset, not a pickup",
+  "1942 lacquer stream and spindle: not a needle",
+  "Living Stereo (1958) loop: red colour print, outside the palette",
+  "Fashion's Favorite (1940) stills: no moving frames"
+ ],
+ "handmade": [
+  {
+   "what": "paper sheet and its tooth",
+   "how": "flat (250,242,231) plus blurred Gaussian noise of about +-3 levels, in sheet coordinates so it turns with the sheet"
+  },
+  {
+   "what": "the ring (stand-in for cell 1's ring)",
+   "how": "provisional ring from ref/geometry.json (state/x.json absent at build time); drawn as stamped nib segments with a width profile and a kink at X. To be replaced by cell 1's ink when state/line.json exists."
+  },
+  {
+   "what": "ink laid in this cell",
+   "how": "stamped segment per frame under the nib; on the ring the added width is the instrument's ink output; after the escape width = clip(96-1.25*speed,22,92). Samples in line_stuck.json."
+  },
+  {
+   "what": "turntable / camera",
+   "how": "affine per frame: nib anchor fixed in frame, heading up, sheet rotates at the measured period; after the escape the heading stops turning and the paper slides straight"
+  },
+  {
+   "what": "needle dynamics",
+   "how": "lateral damped spring in the groove with a wall; blows add lateral speed proportional to measured hammer-head speed"
+  },
+  {
+   "what": "lamp",
+   "how": "whole frame multiplied by the instrument output"
+  },
+  {
+   "what": "tone",
+   "how": "220 Hz with four partials, amplitude from the line width under the nib and the instrument tone level"
+  },
+  {
+   "what": "tick and two knocks",
+   "how": "synthesized damped clicks/thuds (sine plus noise burst with exponential decay); knock level from blow. Not foraged: the 1942 strike sound was not isolated."
+  }
+ ],
+ "derivation": [
+  "clip mp4 -> ffmpeg PNG frames (sources/stuck/b3, bb, arm) and 48 kHz mono wav",
+  "build/measure_clock.py: bb frames 515-604 -> detrended pixel autocorrelation -> period -> clock.json",
+  "build/cut_hammer.py: temporal median plate -> difference seed touching left edge -> grabCut -> alpha -> layers/hammer/*.png + track.json (head positions)",
+  "build/cut_arm.py: polygon seed -> grabCut -> alpha -> layers/arm/*.png",
+  "build/render.py: register -> needle dynamics and capture angle -> instrument (adaptive and fixed) -> frames (sources/stuck/frames-stuck) -> mix wav -> clip.mp4; then onsets and levels measured from the decoded clip; writes state/lamp.json, state/capture.json, state/handover_stuck.json, register.json, instrument.json, b47.json, line_stuck.json"
+ ],
+ "not_done": [
+  "B30 SAM 2 not installed",
+  "no phonemes or visemes (no dialogue)",
+  "the foraged audio was never auditioned; its content is unknown",
+  "hard blow is the real raise (frames 286-289) run backwards: a reordering of real frames"
+ ]
+}

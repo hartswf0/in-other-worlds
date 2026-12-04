@@ -1,0 +1,96 @@
+{
+ "cell": "round",
+ "card": "09 The Loop",
+ "frames": [
+  0,
+  263
+ ],
+ "foraged": [
+  {
+   "id": "c3c494ef-dcb3-5ef5-8705-a1dd1b3bce5b",
+   "title": "Caught Mapping (1940)",
+   "year": 1940,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/caught-mapping-acde4511?clip=c3c494ef-dcb3-5ef5-8705-a1dd1b3bce5b",
+   "start": 254.388,
+   "end": 258.26,
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/c3c494ef-dcb3-5ef5-8705-a1dd1b3bce5b.mp4",
+   "what_it_shows": "a right hand holding a pencil, point on a printed map sheet, 320x240, 29.97 fps; clip frames 1-116 are the drawing pose, 117-182 a lifted pointing pose (not used)",
+   "used_as": "picture only: the hand-and-pencil cut-out (116 mattes), split into four rig attachments. Its sound track is narration and is NOT used."
+  },
+  {
+   "id": "e3bb83b5-32cd-56ae-a49f-b377cc6853f2",
+   "title": "Going Steady? (1951)",
+   "year": 1951,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/going-steady?clip=e3bb83b5-32cd-56ae-a49f-b377cc6853f2",
+   "start": 594.057,
+   "end": 605.057,
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/e3bb83b5-32cd-56ae-a49f-b377cc6853f2.mp4",
+   "what_it_shows": "picture not used. Sound: chosen from the cache index by numbers only (kind 'sound', spectral flatness 0.47, speech-band share 0.25, silence 0.04); what it is by ear is UNKNOWN to the maker, who cannot listen",
+   "used_as": "sound bed under the whole cell, 11 s from 3 s into the clip, mono, set to -30 dBFS RMS. Chosen because the 1940 clip's own track is explanatory speech."
+  }
+ ],
+ "rejected": [
+  {
+   "what": "Caught Mapping clip frames 117-182 (lifted pose)",
+   "why": "different hand pose and landmarks; would need stretched attachments to sit on the same bones"
+  },
+  {
+   "what": "Caught Mapping sound track",
+   "why": "speech (index: kind speech); the plan forbids explanatory speech"
+  },
+  {
+   "what": "Surviving Forced Landings (2008) 6022db",
+   "why": "reference only in the plan; ring already drawn when the clip begins"
+  }
+ ],
+ "handmade": [
+  {
+   "what": "paper",
+   "how": "flat fill (250,242,231), sampled from ref/card.png by the director"
+  },
+  {
+   "what": "the line",
+   "how": "build/score.py render_ink: discs and quads from state/line.json samples (x,y,width), colour (30,29,24), 2x supersampled. Width from the nib model in build/perform.py (speed and pressure). No outline is drawn."
+  },
+  {
+   "what": "rig",
+   "how": "build/rig.py: three bones, four slots, two-bone analytic IK with joint limits, root turn at each plant; skeleton.json"
+  },
+  {
+   "what": "performance",
+   "how": "build/perform.py: ring oscillator velocity -> target -> critically damped spring -> nib, clamped to the rig's reach; clips dot/draw/lift_replant/hesitate/drag/hold/withdraw"
+  },
+  {
+   "what": "pencil tone (mapping A, in the film)",
+   "how": "build/score.py render_tone: six harmonics, pitch 220 Hz rising to 246.9 Hz at the far side of the ring from the oscillator phase, level from line width; scratch from a fixed grain table read along the line at the nib's speed; a grain burst where each stroke starts"
+  },
+  {
+   "what": "mapping B (not in the film; tone_mapping_B.m4a)",
+   "how": "build/score.py render_tone_b: pulse train, rate from heading, pulse width from line width"
+  }
+ ],
+ "derivation": [
+  "clip mp4 -> ffmpeg -> 182 PNG frames (sources/round/src)",
+  "frames 1-116 -> build/cut.py: luminance-seeded mask -> cv2.grabCut (4 iterations, GC_INIT_WITH_MASK) -> largest component holding the grip, holes filled -> alpha in the edge band from local foreground/background means (I-B).(F-B)/|F-B|^2 -> RGBA 320x240 (sources/round/cut; every 4th copied to layers/hand). No SAM model is installed; none was used.",
+  "landmarks: pencil point and grip read off frame 40, tracked with pyramidal Lucas-Kanade, 5-frame median (layers/hand/landmarks.json)",
+  "RGBA frame -> four attachments by geometry about the pencil axis (heel; fingers below the axis; pencil; index/thumb above the axis) -> cv2.warpAffine (uniform scale 4.27 x view scale, rotation, translation; cubic) per slot in slot order -> composited over the ink",
+  "build/perform.py -> ink samples -> state/line.json (cell 'round', i 0-511) -> render_ink (picture) and render_tone (sound), same file",
+  "frames + (bed + tone A) -> ffmpeg libx264 crf 19 yuv420p, AAC 128k -> clip.mp4 (960x960, 24 fps, 264 frames, 11.0 s, 1495795 bytes)"
+ ],
+ "state_written": [
+  "state/line.json (this cell's 512 samples; other cells' samples kept)",
+  "state/x.json",
+  "state/nibs.json (pencil)",
+  "state/handover_round.json"
+ ],
+ "not_run": [
+  "B30 SAM 2: not installed",
+  "Spine engine, mesh skinning, atlas: not used",
+  "independent look at the two branches and at the silent closing run: not done by this cell"
+ ],
+ "checkpoint_sha256": "e2674c9792c19bbd7e63970c69a877fcbfa46aa86e56c6eb38b2850f2fe125e9"
+}

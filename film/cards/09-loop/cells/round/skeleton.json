@@ -1,0 +1,115 @@
+{
+ "skeleton": {
+  "name": "hand-1940",
+  "units": "sheet px",
+  "source": "Caught Mapping (1940) clip c3c494ef, frames 1-116",
+  "scale_from_source_px": 4.27
+ },
+ "bones": [
+  {
+   "name": "heel",
+   "parent": null,
+   "length": 251.3140776001217,
+   "rest_rotation": -1.7415315382701795,
+   "root_rotation_psi": "set at each plant, within +-50 degrees, turned during lift_replant only"
+  },
+  {
+   "name": "hand",
+   "parent": "heel",
+   "length": 418.46,
+   "rest_rotation": 3.141592653589793,
+   "limit": [
+    2.6878070480712672,
+    3.595378259108319
+   ]
+  },
+  {
+   "name": "pencil",
+   "parent": "hand",
+   "length": 182.41447996252927,
+   "rest_relative": -0.3587706702705722,
+   "limit_relative": [
+    -1.1441688336680205,
+    -0.06206469743153614
+   ]
+  }
+ ],
+ "slots": [
+  {
+   "name": "heel",
+   "bone": "heel",
+   "attachment": "seq:heel"
+  },
+  {
+   "name": "fingers",
+   "bone": "hand",
+   "attachment": "seq:hand_below_pencil_axis"
+  },
+  {
+   "name": "pencil",
+   "bone": "pencil",
+   "attachment": "seq:pencil"
+  },
+  {
+   "name": "thumb",
+   "bone": "hand",
+   "attachment": "seq:hand_above_pencil_axis (index finger and thumb web in this footage)"
+  }
+ ],
+ "ik": [
+  {
+   "name": "point",
+   "bones": [
+    "hand",
+    "pencil"
+   ],
+   "target": "nib",
+   "bend": 1
+  }
+ ],
+ "attachments": {
+  "sequence": "source frames 1..116, ping-pong, one source frame per film frame",
+  "anchors": "heel: G_f+(108,58) -> heel origin; hand: G_f -> grip; pencil: T_f -> point, rotated by bone angle minus its own source angle"
+ },
+ "animations": {
+  "dot": {
+   "frames": 18,
+   "what": "point comes down on X and bears down"
+  },
+  "draw": {
+   "frames": "until reach strain or phase 2pi",
+   "what": "target driven by the ring oscillator's velocity; nib follows through the spring"
+  },
+  "lift_replant": {
+   "frames": 12,
+   "what": "point lifts, heel slides to a new plant, point returns to the end of the line"
+  },
+  "hesitate": {
+   "frames": 16,
+   "what": "point lifts a little, leans toward the first dot, comes back down"
+  },
+  "drag": {
+   "frames": "12+",
+   "what": "point pulled across into the first dot, bearing down"
+  },
+  "hold": {
+   "frames": 5,
+   "what": "point rests in the dot"
+  },
+  "withdraw": {
+   "frames": 18,
+   "what": "lift and leave to the right"
+  }
+ },
+ "transitions": {
+  "dot>draw": 3,
+  "draw>lift_replant": 3,
+  "lift_replant>draw": 3,
+  "draw>hesitate": 3,
+  "hesitate>drag": 3,
+  "drag>hold": 2,
+  "hold>withdraw": 3,
+  "hesitate>lift_replant": 3,
+  "lift_replant>drag": 3
+ }
+}

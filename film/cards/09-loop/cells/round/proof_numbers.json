@@ -1,0 +1,309 @@
+{
+ "B23": {
+  "bone_len_range_px": {
+   "heel": [
+    251.31343956385737,
+    251.31460085698964
+   ],
+   "hand": [
+    418.4599999999998,
+    418.46000000000015
+   ],
+   "pencil": [
+    182.41447996252913,
+    182.4144799625294
+   ]
+  },
+  "bone_len_max_dev_px": 0.0011612931322702025,
+  "tip_to_ik_target_px": {
+   "contact_frames_max": 5.084229945850415e-13,
+   "all_frames_max": 5.084229945850415e-13,
+   "frames_over_2px": []
+  },
+  "workspace": {
+   "reach_min": 521.1118781321447,
+   "reach_max": 600.6298341442946,
+   "span_x": 229.46851416360192,
+   "span_y": 618.9310844989575,
+   "note": "measured on the rig: distances wrist->point over the whole joint-limit grid, sheet px"
+  },
+  "ink_vs_point_px_max": 0.006746983713333079,
+  "transition_pop": {
+   "definition": "distance between each joint (heel plant, wrist, grip, point) on the first frame of the incoming clip and where the last per-frame motion of the outgoing clip would have carried it, in screen px at the shot scale",
+   "max_px": 7.165573868237111,
+   "worst_by_transition": {
+    "draw>lift_replant": {
+     "px": 7.165573868237111,
+     "frame": 60,
+     "joint": "G"
+    },
+    "lift_replant>draw": {
+     "px": 4.882283444032799,
+     "frame": 159,
+     "joint": "W"
+    },
+    "lift_replant>drag": {
+     "px": 2.2081565919606887,
+     "frame": 217,
+     "joint": "W"
+    },
+    "hesitate>lift_replant": {
+     "px": 0.5949144250010978,
+     "frame": 205,
+     "joint": "tip"
+    },
+    "draw>hesitate": {
+     "px": 0.32870473888633694,
+     "frame": 189,
+     "joint": "tip"
+    },
+    "drag>hold": {
+     "px": 0.2577768222175432,
+     "frame": 235,
+     "joint": "tip"
+    },
+    "hold>withdraw": {
+     "px": 0.16855655579063986,
+     "frame": 240,
+     "joint": "P"
+    },
+    "dot>draw": {
+     "px": 0.12948985977591437,
+     "frame": 17,
+     "joint": "G"
+    }
+   },
+   "limit": 6.0,
+   "passed": false
+  },
+  "largest_in_clip_acceleration": {
+   "px": 58.73054443609802,
+   "frame": 153,
+   "joint": "W",
+   "clip": "lift_replant",
+   "note": "authored motion inside a clip (the hand swinging to its next plant), not a transition pop; reported so it can be disputed"
+  },
+  "clips": [
+   "dot",
+   "drag",
+   "draw",
+   "gone",
+   "hesitate",
+   "hold",
+   "lift_replant",
+   "withdraw"
+  ],
+  "transitions": [
+   {
+    "frame": 18,
+    "mix": 3,
+    "transition": "dot>draw"
+   },
+   {
+    "frame": 34,
+    "mix": 3,
+    "transition": "draw>lift_replant"
+   },
+   {
+    "frame": 46,
+    "mix": 3,
+    "transition": "lift_replant>draw"
+   },
+   {
+    "frame": 61,
+    "mix": 3,
+    "transition": "draw>lift_replant"
+   },
+   {
+    "frame": 73,
+    "mix": 3,
+    "transition": "lift_replant>draw"
+   },
+   {
+    "frame": 88,
+    "mix": 3,
+    "transition": "draw>lift_replant"
+   },
+   {
+    "frame": 100,
+    "mix": 3,
+    "transition": "lift_replant>draw"
+   },
+   {
+    "frame": 121,
+    "mix": 3,
+    "transition": "draw>lift_replant"
+   },
+   {
+    "frame": 133,
+    "mix": 3,
+    "transition": "lift_replant>draw"
+   },
+   {
+    "frame": 148,
+    "mix": 3,
+    "transition": "draw>lift_replant"
+   },
+   {
+    "frame": 160,
+    "mix": 3,
+    "transition": "lift_replant>draw"
+   },
+   {
+    "frame": 176,
+    "mix": 3,
+    "transition": "draw>lift_replant"
+   },
+   {
+    "frame": 188,
+    "mix": 3,
+    "transition": "lift_replant>draw"
+   },
+   {
+    "frame": 190,
+    "transition": "draw>hesitate",
+    "mix": 3
+   },
+   {
+    "frame": 206,
+    "transition": "hesitate>lift_replant",
+    "mix": 3
+   },
+   {
+    "frame": 218,
+    "transition": "lift_replant>drag",
+    "mix": 3
+   },
+   {
+    "frame": 236,
+    "transition": "drag>hold",
+    "mix": 2
+   },
+   {
+    "frame": 241,
+    "transition": "hold>withdraw",
+    "mix": 3
+   },
+   {
+    "frame": 259,
+    "transition": "withdraw>gone",
+    "mix": 0
+   }
+  ],
+  "hand_width_px_close": {
+   "min": 512,
+   "median": 576.0
+  },
+  "hand_width_px_wide": 458.0
+ },
+ "S020": {
+  "ranges": {
+   "samples": 512,
+   "ranges": 512,
+   "empty_or_duplicate": 0
+  },
+  "offsets_after_encode": [
+   {
+    "cue": "point meets paper (first ink)",
+    "ink_index": 0,
+    "frame": 8,
+    "audio_sample": 16000,
+    "audio_lag_samples": 0,
+    "picture_frame_found": 8,
+    "picture_lag_frames": 0,
+    "image_to_sound_offset_frames": 0.0
+   },
+   {
+    "cue": "line resumes after the first re-plant",
+    "ink_index": 104,
+    "frame": 46,
+    "audio_sample": 92000,
+    "audio_lag_samples": 0,
+    "picture_frame_found": 46,
+    "picture_lag_frames": 0,
+    "image_to_sound_offset_frames": 0.0
+   },
+   {
+    "cue": "drag into the dot begins",
+    "ink_index": 440,
+    "frame": 218,
+    "audio_sample": 436000,
+    "audio_lag_samples": 0,
+    "picture_frame_found": 218,
+    "picture_lag_frames": 0,
+    "image_to_sound_offset_frames": 0.0
+   }
+  ],
+  "max_abs_offset_frames": 0.0,
+  "tone_rms_contact_vs_lifted": [
+   0.09418686769985837,
+   0.0006411032818580823
+  ],
+  "mapping_A_vs_B": {
+   "envelope_correlation": 0.9976672930245073,
+   "note": "same score, two mappings: A pitch from oscillator phase and level from width; B pulse rate from heading and pulse width from line width"
+  },
+  "pitch_hz": {
+   "start": 220.0,
+   "far_side": 246.94134065265902,
+   "end": 220.0000000001399
+  }
+ },
+ "delivery": {
+  "programs": [],
+  "streams": [
+   {
+    "codec_name": "h264",
+    "width": 960,
+    "height": 960,
+    "r_frame_rate": "24/1",
+    "duration": "11.000000",
+    "nb_frames": "264"
+   },
+   {
+    "codec_name": "aac",
+    "sample_rate": "48000",
+    "r_frame_rate": "0/0",
+    "duration": "11.000000",
+    "nb_frames": "517"
+   }
+  ],
+  "format": {
+   "duration": "11.000000",
+   "size": "1495795"
+  }
+ },
+ "sound": {
+  "longest_below_minus50dBFS_s": 0.1,
+  "rms_db_min": -50.96984424001738,
+  "rms_db_median": -24.536802672804882,
+  "rms_db_max": -16.43296385757516
+ },
+ "B3": {
+  "closing_wide_frames": [
+   241,
+   263
+  ],
+  "enclosed_regions": 1,
+  "interior_px": 94134,
+  "other_enclosed_px": [],
+  "max_photographic_px_inside": 0,
+  "min_paper_fraction": 1.0,
+  "hand_gone_from": 259,
+  "frames_line_and_paper_only": 5,
+  "frames_with_no_hand_pixel_at_end": 12,
+  "frames_with_photographic_px_inside": []
+ },
+ "B4": {
+  "distinct_source_mattes_used": 116,
+  "identical_consecutive_frames_before_hand_gone": 5,
+  "min_frame_diff_before_hand_gone": 0.0
+ },
+ "line": {
+  "samples": 512,
+  "width_min": 40.7,
+  "width_max": 110.0,
+  "ratio": 2.7027027027027026,
+  "strokes": 8
+ }
+}
