@@ -11,7 +11,10 @@ import sim, score
 # r1: no constant is overridden here; sim.py reads build/params.json and this file uses sim as it stands.
 NF = 360; F0 = 600; SR = 48000; SPF = 2000
 PAPER = np.array([231, 242, 250], np.float32); BLACK = np.array([24, 29, 30], np.float32)   # BGR, from ref/card.png
-SHOTS = [(0, 50, 'close'), (50, 96, 'wide'), (96, 170, 'close'), (170, 236, 'wide'), (236, 312, 'close'), (312, 360, 'wide')]
+SHOTS = [(0, 50, 'close'), (50, 96, 'wide'), (96, 104, 'close'), (104, 150, 'junction'), (150, 170, 'close'), (170, 236, 'wide'), (236, 258, 'close'), (258, 312, 'junction'), (312, 360, 'wide')]
+# r2 (editor): both returns to the junction are shown in ONE sheet-fixed framing ('junction'): the camera does not follow the boot, so the boot is seen to arrive,
+# and either bend onto the old track (first return) or change foot and go across (second return). The second foot is the first boot's cut-out mirrored (one pair), not the other 1922 boot.
+ZJ = 0.8; JC = np.array([1560.0, 1080.0]); JM = np.hstack([ZJ * np.eye(2), (np.array([480.0, 480.0]) - ZJ * JC).reshape(2, 1)]); SJ = 0.75
 WIDE_M = np.array([[1 / 3, 0, -62.0], [0, 1 / 3, 0.0]]); SHIFT_M = np.array([[1.0, 0, -62.0], [0, 1.0, 0.0]])   # wide shots: the whole sheet at 1/3, moved 62 px left so the skate is whole in frame at the far side of the second loop
 WS = 0.62      # scale of the cut-outs in the wide shots (layer px -> frame px): the skate is about 300 px long
 def shot_of(f): return [s for s in SHOTS if s[0] <= f < s[1]][0]
@@ -79,6 +82,10 @@ def render(r, outdir=None, write=None, links_label=''):
             M = aff(R, p, anc)
             mk = cv2.warpAffine(mask, M, (960, 960), flags=cv2.INTER_LINEAR)
             tw = cv2.warpAffine(TOOTH, M, (960, 960), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+        elif kind == 'junction':
+            M = JM; anc = JM[:, :2] @ p + JM[:, 2]
+            mk = cv2.warpAffine(mask, JM, (960, 960), flags=cv2.INTER_AREA)
+            tw = cv2.warpAffine(TOOTH, JM, (960, 960), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
         else:
             M = WIDE_M; anc = p / 3 + WIDE_M[:, 2]
             mk = cv2.warpAffine(cv2.resize(mask, (960, 960), interpolation=cv2.INTER_AREA), SHIFT_M, (960, 960))
@@ -86,7 +93,24 @@ def render(r, outdir=None, write=None, links_label=''):
         a = (mk.astype(np.float32) / 255)[..., None]
         fr = (PAPER + tw[..., None] * 0.22) * (1 - a) + BLACK * a
         e = q['env']; show1 = True; show2 = False
-        if kind == 'close':
+        if kind == 'junction':
+            def boot(pos, hdg, side, wd, f_, lifted=0.0, dip=0.0):
+                hv = np.array([math.cos(hdg), math.sin(hdg)]); nv = side * np.array([hv[1], -hv[0]])
+                Lw = SJ * np.array([[-hv[0], -nv[0]], [-hv[1], -nv[1]]])
+                Ms = aff(Lw, TAIL + np.array([0, 6.0]), JM[:, :2] @ pos + JM[:, 2] + nv * (wd * ZJ / 2 + 4.0 + lifted - 5.0 * dip))
+                over(fr, pp(SK, f_), Ms, cover)
+                Lc = Ms[:, :2] @ rotm(q['cuff']); Mc = aff(Lc, CUFF_PIV, Ms[:, :2] @ (CUFF_PIV + CUFF_OFF) + Ms[:, 2]); over(fr, pp(CU, f_), Mc, cover)
+            if fc is None or f < fc:
+                boot(p, h, 1.0, q['width'], f, dip=e)
+                if fc is not None and f >= fc - 10:                      # the other foot comes down beside the line, already turned by the foot angle
+                    s_ = (f - (fc - 10)) / 10.0; q2 = rows[fc]
+                    boot(np.array([q2['x'], q2['y']]), rows[fc - 1]['heading'] + math.radians(sim.FOOT_ANGLE_DEG), -1.0, q2['width'], f + 7, lifted=380.0 * (1 - s_) ** 2); show2 = True
+            else:
+                t = f - fc + 1; qo = rows[fc - 1]
+                if t < 18: boot(np.array([qo['x'], qo['y']]), qo['heading'], 1.0, qo['width'], fc - 1, lifted=5.0 * t + 2.4 * t * t)   # the first foot lifts off while the second is down: both in frame
+                else: show1 = False
+                boot(p, h, -1.0, q['width'], f + 7, dip=e); show2 = True
+        elif kind == 'close':
             yaw = max(-0.7, min(0.7, sim.angdiff(h if (fc is None or f < fc) else h_old, cam)))
             off1 = np.array([0.0, 7.0 * e])
             if fc is not None and f >= fc + 1: t = f - fc; off1 = off1 + np.array([10.0 * t, 5.0 * t + 2.6 * t * t]); show1 = t < 16   # r2 (editor): the first foot lifts away slowly while the second is down, so both boots are in frame together for 15 frames   # the first foot is taken straight out of frame, off the junction
@@ -118,7 +142,8 @@ def render(r, outdir=None, write=None, links_label=''):
             away = nv * 34.0 * max(0, f - lift + 1) if lift is not None else 0.0
             Mb = aff(Lw, TAIL2 + np.array([0, 4.0]), anc + nv * (q['width'] / 6 + 8.0) + away)
             Lh = Mb[:, :2] @ rotm(q['hem']); Mh = aff(Lh, HEM_PIV, Mb[:, :2] @ (HEM_PIV + HEM_OFF) + Mb[:, 2])
-            over(fr, pp(B2, f), Mb, cover); show2 = True   # r2 (editor): the hem flap is no longer drawn; it read as a detached square of cloth
+            Mb = aff(Lw, TAIL + np.array([0, 6.0]), anc + nv * (q['width'] / 6 + 9.0) + away)
+            over(fr, pp(SK, f + 7), Mb, cover); Lc = Mb[:, :2] @ rotm(q['cuff']); Mc = aff(Lc, CUFF_PIV, Mb[:, :2] @ (CUFF_PIV + CUFF_OFF) + Mb[:, 2]); over(fr, pp(CU, f + 7), Mc, cover); show2 = True   # r2 (editor): same boot, mirrored; no hem
         fr = fr * q['lamp']
         xs = np.nonzero(cover.max(0) > 0.5)[0]
         meas.append(dict(f=f, film=f + F0, shot=kind, body_width_px=int(xs.max() - xs.min() + 1) if len(xs) else 0, lamp=round(q['lamp'], 4), boot1=bool(show1 and kind == 'close'), boot2=show2))
