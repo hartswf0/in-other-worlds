@@ -1,26 +1,24 @@
 {
  "scion": "S198 Discriminating Experiment Engine",
- "written": "2026-12-04T20:03:28.288433Z",
- "status": "PREREGISTERED; READER RUN NOT YET EXECUTED (the editor has no independent readers; frame runs and instructions are ready in readers/)",
+ "written": "2026-12-04T20:32:05.799473Z",
+ "status": "PREREGISTERED FOR CHECKPOINT r1 BEFORE ANY READER HAS SEEN r1. The editor has no independent readers and has not answered the questions itself; frame runs and instructions are ready in readers/.",
  "material": {
   "run_A": {
-   "what": "the film, silent, no type (frames to 1295, every 12th frame, in order, unlabelled 6x6 sheets read left to right, top to bottom)",
-   "sheets": [
-    "readers/run_A_1.jpg",
-    "readers/run_A_2.jpg",
-    "readers/run_A_3.jpg"
-   ],
-   "frames": 108
+   "what": "the r1 film, silent, no type (every 12th frame up to the cut to the card, in order, unlabelled 6x6 sheets read left to right, top to bottom)",
+   "sheets": "readers/run_A_*.jpg"
   },
   "run_B": {
-   "what": "control variant: the first try holds (step cell removed; cell haul entered at its frame 70, so there is no failed step and no haul before the step)",
-   "sheets": [
-    "readers/run_B_1.jpg",
-    "readers/run_B_2.jpg",
-    "readers/run_B_3.jpg"
-   ],
-   "frames": 77,
+   "what": "control variant: the first try holds (the slack step, its WIDE and the haul shot are left out; the taut step is shown from the walker stepping up; everything after is the same frames)",
+   "sheets": "readers/run_B_*.jpg",
    "log": "build/control_log.json"
+  },
+  "strip_haul": {
+   "what": "the haul shot alone, every 4th frame (the reviewer's 33-42 s test)",
+   "sheet": "readers/strip_haul.jpg"
+  },
+  "strip_steps": {
+   "what": "the two steps side by side, same take frames, slack above taut",
+   "sheet": "readers/strip_steps.jpg"
   }
  },
  "design": "three fresh readers per run, each sees one run only, answers the eight reader questions of plan.json unprompted, with readers/reader-instruction.md and nothing else",
@@ -36,14 +34,17 @@
  ],
  "counts_against_the_film": [
   "B1 fails if fewer than two of three run-A readers say, unprompted, all of: someone on the left tries to cross to the right on something a hand drew or laid; the first try gives way and the feet go back; after the hand pulls it holds and the feet get across",
-  "any run-A reader who says the line moved by itself, or that the shoe floats above a line that sags on its own (the step critic's finding)",
-  "any run-A reader who describes the walker as a different person or different legs after 35 s (the trouser prints differ between cells)",
-  "run-A readers who cannot say what changed between the two tries, or who credit the change to the walker and not the hand",
+  "shown the haul strip alone, a reader says the hand \"touched\", \"redrew\" or \"reworked\" the lines and does not say it pulled, hauled, drew tight or tightened them",
+  "shown the two-step strip, a reader does not say it is the same step with a different outcome (for example says the second foot does something different, or stands on a different thing)",
+  "any run-A reader who says the line moved by itself, or that the shoe floats above a line that sags on its own",
+  "any run-A reader who describes the walker as a different person or different legs in different parts",
+  "run-A readers who credit the change between the tries to the walker and not the hand",
   "run-B readers who nevertheless report a first failed try: then the reading does not come from the picture",
-  "run-A and run-B answers to questions 3, 4 and 8 that cannot be told apart by a blind sorter: then the failed step is not seen",
+  "run-A and run-B answers to questions 3, 4 and 8 that cannot be told apart by a blind sorter",
+  "A2: no run-A reader connects the nib travelling back to the line going down, or the second pull to the line coming up",
   "A4: no run-A reader names a house before it comes undone, or none notices it is gone",
-  "A2: no run-A reader connects the dip to the hand",
-  "any reader who says the space between the lines held something"
+  "any reader who says the space between the lines held something",
+  "any reader who takes the bridle on the ochre disc (the V the nib pulls) for a third thing between the banks, or asks where it went at the end and finds no answer"
  ],
  "would_support": [
   "two of three run-A readers give the three B1 statements unprompted AND no run-B reader reports a failed first try"
@@ -58,5 +59,10 @@
   "At the end, what is in the space between the two lines?",
   "Name one moment where things could have gone differently, and say what you saw that told you so."
  ],
- "results": null
+ "results": null,
+ "r0": {
+  "written": "2026-12-04T20:03:28.288433Z",
+  "status": "run by the independent review of checkpoint r0 (two blind readers); see readers/results.md",
+  "outcome": "both readers reported a first try that sags and is withdrawn, and a crossing left to right; neither said the hand PULLED the span tight (they wrote \"reworks\", \"re-sets\", \"touch\"); both saw the dip only in every-frame strips. Counts against the film under items 4 and 8 of the r0 list."
+ }
 }

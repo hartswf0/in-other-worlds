@@ -30,8 +30,8 @@ SR_HZ = 44100; SPF = SR_HZ / 24.0; CLIPS = '/home/user/hartswf0/cineosis-lab/lab
 SHOES = CLIPS + 'f97abd9f-8945-512b-adb5-dbf462ac3a40.mp4'; CM = CLIPS + 'c3c494ef-dcb3-5ef5-8705-a1dd1b3bce5b.mp4'
 CONTROL = '--control' in sys.argv
 RUN = json.load(open(os.path.join(HERE, 'span_run.json')))
-SHOTS = dict(T=dict(cx=199.0, cy=143.0, zoom=2.7), D=dict(cx=188.0, cy=136.0, zoom=6.0), E=dict(cx=211.0, cy=130.0, zoom=4.2),
-             G=dict(cx=211.0, cy=130.0, zoom=4.2), H=dict(cx=225.0, cy=143.0, zoom=2.4))
+SHOTS = dict(T=dict(cx=196.0, cy=143.0, zoom=2.9), D=dict(cx=188.0, cy=136.0, zoom=6.0), E=dict(cx=211.0, cy=130.0, zoom=4.2),
+             G=dict(cx=211.0, cy=130.0, zoom=4.2), H=dict(cx=232.0, cy=143.0, zoom=2.4))
 S2_A, S2_B = 62, 190                                       # frames of the tension-1 take shown (reach, touch, bear)
 CARD_LW = 2.8                                              # the plate's line weight, measured on the crop (about 22 px at 8x)
 def sha(p): return hashlib.sha256(open(p, 'rb').read()).hexdigest()
@@ -101,8 +101,10 @@ _mw0 = HR.lib.meshwarp; _cloth = {}
 def meshwarp2(tex, Vs, Vd, T, size):
     w = _mw0(tex, Vs, Vd, T, size)
     if tex is _cloth.get('pm'):                             # the trouser print again further up the shin, under the first, so the leg goes on out of frame (as cell step lays its cuff)
-        top = Vd[Vs[:, 1] < Vs[:, 1].min() + 6].mean(0); bot = Vd[Vs[:, 1] > Vs[:, 1].max() - 6].mean(0); sh = (top - bot) * 0.86
-        w2 = _mw0(_cloth['full'], Vs, Vd + sh, T, size); w = w + w2 * (1 - w[:, :, 3:] / 255.0)
+        top = Vd[Vs[:, 1] < Vs[:, 1].min() + 6].mean(0); bot = Vd[Vs[:, 1] > Vs[:, 1].max() - 6].mean(0); sh = (top - bot) * 0.78
+        for j in (1, 2, 3, 4):
+            if (Vd + sh * j)[:, 1].max() < 0: break
+            w2 = _mw0(_cloth['full'], Vs, Vd + sh * j, T, size); w = w + w2 * (1 - w[:, :, 3:] / 255.0)
     return w
 def setup_haul():
     HR.CELL = os.path.join(SRC, 'haulcell'); os.makedirs(os.path.join(HR.CELL, 'layers'), exist_ok=True)   # cloth_print() writes its layer here, not into the cell
@@ -161,7 +163,10 @@ def card_image(with_type=True):
     T = np.array(st.TOP); B = np.array(st.BOT); yt = np.interp(wx, T[:, 0], T[:, 1]); yb = np.interp(wx, B[:, 0], B[:, 1])
     fl = (np.hypot(wx - st.GC[0], wy - st.GC[1]) <= st.GR) & (wx >= st.CHORD_X - 0.3) & ((wy < yt) | (wy > yb)); a[fl] = st.GREEN
     im = Image.fromarray(a); d = ImageDraw.Draw(im); wd = int(round(CARD_LW * z))
-    for pl in (st.TOP, st.BOT): d.line([((x - st.WIDE['cx']) * z + st.W * k / 2, (y - st.WIDE['cy']) * z + st.H * k / 2) for x, y in pl], fill=st.INK, width=wd, joint='curve')
+    for pl in (st.TOP, st.BOT):                               # each line runs 3 world px on along its end tangents, under the discs, so it meets both rims cleanly (no butt ends)
+        q = np.array(pl); e0 = q[0] - 3.0 * (q[1] - q[0]) / np.hypot(*(q[1] - q[0])); e1 = q[-1] + 3.0 * (q[-1] - q[-2]) / np.hypot(*(q[-1] - q[-2]))
+        d.line([((x - st.WIDE['cx']) * z + st.W * k / 2, (y - st.WIDE['cy']) * z + st.H * k / 2) for x, y in [e0] + pl + [e1]], fill=st.INK, width=wd, joint='curve')
+    a = np.asarray(im).copy(); a[(np.hypot(wx - st.GC[0], wy - st.GC[1]) <= st.GR) & (wx < st.CHORD_X)] = st.GREEN; a[np.hypot(wx - st.OC[0], wy - st.OC[1]) <= st.OR_] = st.OCHRE; im = Image.fromarray(a)
     base = np.asarray(im.resize((st.W, st.H), Image.LANCZOS))[:, :, ::-1].astype(np.float32)
     if not with_type: return np.clip(base + 0.5, 0, 255).astype(np.uint8), int(fl.sum() / k / k)
     A = type_layer(); ink = np.array(st.INK[::-1], np.float32)
@@ -268,7 +273,7 @@ if __name__ == '__main__':
     for i, ((im, info), f) in enumerate(zip(haul_segment(EF, cl, len(X)), EF)):
         if f['shot'] != pshot: cuts.append(n0[0])
         pshot = f['shot']; emit(im, 'ending', info); track.append(dict(seg='ending', pull=X[-1]['pull'], tipv=0.0, contacts=[0.9 if i < 60 else 0.5] if i in ec else []))
-    cuts.append(n0[0]); st.base = _base0; card, flare_px = card_image(not CONTROL); cv2.imwrite(os.path.join(SRC, 'card_type.png'), card); cardlog = b3(card, st.TOP, st.BOT, st.WIDE, CARD_LW)
+    cuts.append(n0[0]); st.base = _base0; card, flare_px = card_image(not CONTROL); cv2.imwrite(os.path.join(SRC, 'card_type.png' if not CONTROL else 'card_notype.png'), card); cardlog = b3(card, st.TOP, st.BOT, st.WIDE, CARD_LW)
     begin('card', 'editor: stage discs and curves, plate line weight and flare, the card\'s own type cut from ref/card.png')
     for j in range(96): emit(card, 'card', dict(b3=cardlog) if j == 0 else None); track.append(dict(seg='card', pull=X[-1]['pull'], tipv=0.0, contacts=[]))
     segs[-1]['n_frames'] = n0[0] - segs[-1]['first_frame']; ff.stdin.close(); ff.wait(); total = n0[0]

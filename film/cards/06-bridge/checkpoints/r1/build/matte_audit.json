@@ -1,0 +1,135 @@
+{
+ "method": "B29: cv2.grabCut (5 iterations) on the source frame, seeded sure-foreground = delivered matte eroded 3 px, sure-background = outside the matte dilated 7 px, the band between left to grabCut. B31: the delivered soft alpha is compared with the re-cut in that band. B30 SAM 2 is not installed and was not used. No ground-truth matte exists; these are agreement figures between two cuts, not error against truth.",
+ "feet": [
+  {
+   "shoe": "R",
+   "source_frame": 5,
+   "iou_delivered_vs_recut": 0.8476,
+   "band_mean_abs_alpha_diff": 0.1976,
+   "band_px": 3557,
+   "rgb_mean_abs_diff_cutout_vs_decoded_source": 0.0,
+   "soft_edge_px": 231,
+   "soft_edge_mean_luma": 86.8,
+   "surround_median_luma": 146.0
+  },
+  {
+   "shoe": "R",
+   "source_frame": 40,
+   "iou_delivered_vs_recut": 0.9126,
+   "band_mean_abs_alpha_diff": 0.1123,
+   "band_px": 3487,
+   "rgb_mean_abs_diff_cutout_vs_decoded_source": 0.0,
+   "soft_edge_px": 250,
+   "soft_edge_mean_luma": 82.9,
+   "surround_median_luma": 137.0
+  },
+  {
+   "shoe": "R",
+   "source_frame": 85,
+   "iou_delivered_vs_recut": 0.84,
+   "band_mean_abs_alpha_diff": 0.1979,
+   "band_px": 3641,
+   "rgb_mean_abs_diff_cutout_vs_decoded_source": 0.0,
+   "soft_edge_px": 263,
+   "soft_edge_mean_luma": 83.3,
+   "surround_median_luma": 143.0
+  },
+  {
+   "shoe": "R",
+   "source_frame": 110,
+   "iou_delivered_vs_recut": 0.8713,
+   "band_mean_abs_alpha_diff": 0.1577,
+   "band_px": 3606,
+   "rgb_mean_abs_diff_cutout_vs_decoded_source": 0.0,
+   "soft_edge_px": 265,
+   "soft_edge_mean_luma": 82.3,
+   "surround_median_luma": 142.0
+  },
+  {
+   "shoe": "R",
+   "source_frame": 131,
+   "iou_delivered_vs_recut": 0.9041,
+   "band_mean_abs_alpha_diff": 0.1254,
+   "band_px": 3681,
+   "rgb_mean_abs_diff_cutout_vs_decoded_source": 0.0,
+   "soft_edge_px": 251,
+   "soft_edge_mean_luma": 88.7,
+   "surround_median_luma": 143.0
+  },
+  {
+   "shoe": "R",
+   "source_frame": 160,
+   "iou_delivered_vs_recut": 0.9033,
+   "band_mean_abs_alpha_diff": 0.1258,
+   "band_px": 3536,
+   "rgb_mean_abs_diff_cutout_vs_decoded_source": 0.0,
+   "soft_edge_px": 267,
+   "soft_edge_mean_luma": 89.6,
+   "surround_median_luma": 142.0
+  },
+  {
+   "shoe": "R",
+   "source_frame": 185,
+   "iou_delivered_vs_recut": 0.9196,
+   "band_mean_abs_alpha_diff": 0.0987,
+   "band_px": 3584,
+   "rgb_mean_abs_diff_cutout_vs_decoded_source": 0.0,
+   "soft_edge_px": 296,
+   "soft_edge_mean_luma": 77.1,
+   "surround_median_luma": 147.0
+  }
+ ],
+ "hand": [
+  {
+   "source_frame": 20,
+   "iou_delivered_vs_recut": 0.9506,
+   "band_mean_abs_alpha_diff": 0.1872,
+   "band_px": 6541,
+   "rgb_mean_abs_diff_cutout_vs_decoded_source": 0.0,
+   "soft_edge_px": 861,
+   "matte_px_on_frame_top_row": 72,
+   "matte_px_on_frame_right_col": 205
+  },
+  {
+   "source_frame": 60,
+   "iou_delivered_vs_recut": 0.9753,
+   "band_mean_abs_alpha_diff": 0.1057,
+   "band_px": 6324,
+   "rgb_mean_abs_diff_cutout_vs_decoded_source": 0.0,
+   "soft_edge_px": 825,
+   "matte_px_on_frame_top_row": 76,
+   "matte_px_on_frame_right_col": 205
+  },
+  {
+   "source_frame": 110,
+   "iou_delivered_vs_recut": 0.9493,
+   "band_mean_abs_alpha_diff": 0.1879,
+   "band_px": 6521,
+   "rgb_mean_abs_diff_cutout_vs_decoded_source": 0.0,
+   "soft_edge_px": 822,
+   "matte_px_on_frame_top_row": 78,
+   "matte_px_on_frame_right_col": 205
+  },
+  {
+   "source_frame": 118,
+   "iou_delivered_vs_recut": 0.9552,
+   "band_mean_abs_alpha_diff": 0.1673,
+   "band_px": 6108,
+   "rgb_mean_abs_diff_cutout_vs_decoded_source": 0.0,
+   "soft_edge_px": 819,
+   "matte_px_on_frame_top_row": 78,
+   "matte_px_on_frame_right_col": 205
+  },
+  {
+   "source_frame": 150,
+   "iou_delivered_vs_recut": 0.964,
+   "band_mean_abs_alpha_diff": 0.1244,
+   "band_px": 6292,
+   "rgb_mean_abs_diff_cutout_vs_decoded_source": 0.0,
+   "soft_edge_px": 857,
+   "matte_px_on_frame_top_row": 112,
+   "matte_px_on_frame_right_col": 172
+  }
+ ],
+ "redone": "none: the editor re-cut the spot frames for comparison only and did not replace any delivered cut-out; the straight source-frame edges of the hand (top row, right column) and of the trouser print are handled by cell haul's handmade torn edge and by framing, not by matting"
+}

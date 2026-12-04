@@ -1,5 +1,5 @@
 {
- "scion": "S215 Chain of Reference (film level)",
+ "scion": "S215 Chain of Reference (film level, repair r1)",
  "label": "structurally verified where a hash or script is cited; the preserve/add/discard entries are the editor's account of each script",
  "feet": [
   {
@@ -13,41 +13,41 @@
    "link": "frame",
    "preserves": "pixels of one instant",
    "adds": "nothing",
-   "discards": "motion between frames; the clip is later played at 24 fps (slower)",
+   "discards": "motion between frames; prints are later shown at 24 fps",
    "ref": "cells/bank/chain.json"
   },
   {
    "link": "grabCut mask + edge matte",
    "preserves": "shoe body pixels unchanged (audit: 0.0 mean abs RGB difference to the decoded frame)",
-   "adds": "an alpha edge that is a judgement; a 0.42 world px paper margin in cell A",
-   "discards": "the speaker's body above the ankle, the floor, the left shoe (cut-outs failed; both legs wear the right shoe)",
+   "adds": "an alpha edge that is a judgement (a hand-written 1 px alpha ramp, not closed-form matting); a 0.42 world px paper margin in the bank close shots",
+   "discards": "the speaker's body above the ankle, the floor; in the haul renderer both legs wear the right shoe",
    "ref": "build/matte_audit.json"
   },
   {
-   "link": "contact points and floor",
-   "preserves": "where the sole met the floor in the source",
-   "adds": "a fitted floor line",
+   "link": "contact points, floor, sole profile",
+   "preserves": "where the sole met the floor in the source; the measured underside of the shoe",
+   "adds": "a fitted floor line; a convex hull",
    "discards": "held-out frames with raised heels (cells/bank/proof.md)",
-   "ref": "cells/bank/feet/feet.json"
+   "ref": "cells/bank/feet/feet.json, cells/step/layers/sole_profile.json"
   },
   {
-   "link": "trouser print",
-   "preserves": "one frame of trouser cloth (130/131)",
-   "adds": "a polygon cut, a torn top (haul), creases laid twice (step); three different treatments across cells, not reconciled",
-   "discards": "the cloth's own motion",
-   "ref": "cells/*/layers"
+   "link": "trouser prints",
+   "preserves": "trouser cloth of frames 130/131",
+   "adds": "polygon cuts; laid again up the shin so the leg leaves the frame (step renderer: 2 prints; haul renderer: up to 5, torn seam on the first); a paper margin in the bank close shots only",
+   "discards": "the cloth's own motion; the knee",
+   "ref": "cells/step/layers, cells/haul/build/render.py, build/film.py meshwarp2"
   },
   {
    "link": "placed puppet",
    "preserves": "the cut-out, unredrawn",
-   "adds": "position from the simulated line (step, haul), IK shin, settle; in the ending a gait copied from cell haul's swing",
+   "adds": "pose from the band (rigid sole in both steps; line height in the crossing), two-bone IK, an authored weight shift in the WIDEs, an authored gait on the ochre bank",
    "discards": "the original floor and direction of walk",
-   "ref": "cells/haul/build/render.py, build/ending.py"
+   "ref": "cells/step/play.py, build/span.py, build/film.py"
   },
   {
    "link": "film frame",
    "preserves": "photographic greys against flat paper",
-   "adds": "H.264 loss twice",
+   "adds": "H.264 loss (twice for the three cell scenes, once for the editor's frames)",
    "discards": "nothing further",
    "ref": "FILM"
   }
@@ -75,17 +75,17 @@
    "ref": "cells/proposal/build/render.py"
   },
   {
-   "link": "ARAP rig (haul, ending)",
-   "preserves": "pencil and nail areas within 2.4 percent",
-   "adds": "a lean that stands for the pull (the footage has no rightward pull); torn top edge; in the ending an authored exit to the right",
-   "discards": "true knuckle positions (up to 1.49 source px)",
-   "ref": "cells/haul/build/render.py"
+   "link": "ARAP rig (haul shot, crossing, ending)",
+   "preserves": "pencil and nail areas (protected triangles)",
+   "adds": "the nib pinned to an authored path: down the ochre rim, to the middle of the end wall, 18 world px right and back; a lean that stands with the pull; torn top edge; framing that keeps the print's straight right edge off screen",
+   "discards": "true knuckle positions; the footage has no rightward pull",
+   "ref": "cells/haul/build/render.py, build/span.py"
   },
   {
    "link": "film frame",
    "preserves": "photographic greys",
-   "adds": "H.264 loss twice",
-   "discards": "the hand in cell step's WIDE is laid as in proposal r0 (untilted): the same hand appears in two orientations",
+   "adds": "H.264 loss",
+   "discards": "the hand is no longer shown in any WIDE",
    "ref": "FILM"
   }
  ],
@@ -94,14 +94,14 @@
    "link": "plate mark",
    "preserves": "the two measured curves, the anchors, the gap",
    "adds": "nothing",
-   "discards": "line weight variation at the waist",
+   "discards": "line weight variation",
    "ref": "ref/geometry.json"
   },
   {
    "link": "stage.SLACK / stage.TOP, BOT",
    "preserves": "anchors and card curves (quartic fit)",
    "adds": "the SLACK state (invented: 9 px belly)",
-   "discards": "3 px sampling steps",
+   "discards": "3 px sampling steps; the flare at the chord corners",
    "ref": "stage.py"
   },
   {
@@ -112,18 +112,25 @@
    "ref": "cells/proposal/build/morph.json"
   },
   {
-   "link": "band simulation (step: BAND-C r1; haul: BAND-D, a copy of r0)",
-   "preserves": "SLACK at tension 0 and CARD within 2.5 px at tension 1",
-   "adds": "tension, load, sole collider; all constants invented and hand-tuned",
-   "discards": "nothing of the card; the two cells do not run the same program",
-   "ref": "cells/step/band.py, cells/haul/build/band.py"
+   "link": "band simulation (ONE program: cells/step/band.py r1 via build/oneband.py)",
+   "preserves": "SLACK at tension 0 and CARD at tension 1 (0.18 px RMS after the haul)",
+   "adds": "tension, load, sole collider, a list of foot loads; all constants invented and hand-tuned",
+   "discards": "nothing of the card",
+   "ref": "build/oneband.py, build/span_run.json"
   },
   {
-   "link": "ending",
-   "preserves": "the last simulated state, then stage.TOP/BOT exactly",
-   "adds": "nothing",
-   "discards": "the 0.024 px residual",
-   "ref": "build/ending.py"
+   "link": "end wall and bridle on the ochre disc",
+   "preserves": "the proposal's end wall (ink that drew back into the corners) as the thing the hand takes hold of",
+   "adds": "two ink segments from the anchors to the nib, which lengthen with the pull and draw back into the corners at the let-go",
+   "discards": "any account of why the tension stays when the ink is gone",
+   "ref": "build/span.py tails()"
+  },
+  {
+   "link": "end mark",
+   "preserves": "stage.TOP/BOT exactly",
+   "adds": "the plate's line weight (2.8 world px) and the green flare at the chord corners",
+   "discards": "the 0.04 px residual of the last simulated state",
+   "ref": "build/film.py card_image()"
   }
  ]
 }
