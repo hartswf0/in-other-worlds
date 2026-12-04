@@ -63,7 +63,7 @@
     var xy = function (q) { return { x: q.x, y: q.y, rx: q.rx, ry: q.ry }; };
     /* SEED -> 01 THE THRESHOLD.  rule SPLIT: an opening starts inside the black disc and grows past its edge */
     p = POSE.c01;
-    set('O', S.seed.out0, { x: p.O.x, y: p.O.y, rx: p.O.rx, ry: p.O.ry, c: BLACK, fa: 0, sa: 0, sw: 0 }); set('O', S.seed.end, { fa: 1 });
+    set('O', S.seed.end - 0.3, { x: p.O.x, y: p.O.y, rx: p.O.rx, ry: p.O.ry, c: BLACK, fa: 0, sa: 0, sw: 0 }); set('O', S.seed.end - 0.1, { fa: 1 });
     set('G', S.seed.end, { x: p.O.x + 40, y: p.O.y, rx: 0, ry: 0, c: PAPER, fa: 1, sa: 1, sw: 6 });
     ['P1', 'P2', 'P3', 'SQ', 'D1', 'D2', 'D3'].forEach(function (a) { set(a, 0, { x: 0, y: 0, rx: 0, ry: 0, c: PAPER, fa: 0, sa: 0, sw: 6 }); });
     set('fx', 0, { lens: 1, earth: 0, p2earth: 0, neck: 0, hexm: 0 });
@@ -117,8 +117,8 @@
     /* HEXAGON.  rule FACET: the line takes six sides; the world sits in the side left open */
     c = S.hex; holdAll(c.m0);
     ['D1', 'D2', 'D3'].forEach(function (a) { set(a, c.m0 + 0.9, { rx: 0, ry: 0 }); });
-    set('G', c.in0 - 0.5, { x: HX + H.cx, y: HY + H.cy, rx: H.R, ry: H.R }); hold('fx', c.in0 - 0.6, ['hexm']); set('fx', c.in0 + 0.2, { hexm: 1 });
-    hold('G', c.m1, ['sa']); set('G', c.m1 + 0.7, { sa: 0 });
+    set('G', c.in0 - 0.5, { x: HX + H.cx, y: HY + H.cy, rx: H.R * 1.035, ry: H.R }); hold('fx', c.in0 - 0.6, ['hexm']); set('fx', c.in0 + 0.2, { hexm: 1 });
+    hold('G', c.in0 + 0.3, ['sa']); set('G', c.m1, { sa: 0 });
     hold('O', c.in0 - 0.3); set('O', c.m1, { x: HX + H.fx, y: HY + H.fy, rx: 36, ry: 36 });
     /* TITLE.  rule NAME: the world goes to the word and becomes its O */
     c = S.title; holdAll(c.m0); set('O', c.m1, { x: T.x0 + T.ox, y: TY + T.oy, rx: T.r, ry: T.r }); hold('O', c.m1, ['c']); set('O', c.red1, { c: RED }); hold('O', c.red1, ['fa']); set('O', c.show1, { fa: 0 });
@@ -127,7 +127,7 @@
   /* ---------- the ten worlds ---------- */
   var WORLDS = A.worlds.map(function (w, i) { return { name: w.name, ring: i < 4 ? 0 : 1, i: i < 4 ? i : i - 4, order: i }; });
   var W_IN = Math.PI / 4, W_OUT = Math.PI / 6, PH_OUT = 0.3, PH_IN = 0.3 - Math.PI / 12;   // 3 : 2, first alignment 1 s in
-  var R_IN = 215, R_OUT = 400, KY = 0.62, SZ_IN = 46, SZ_OUT = 58;
+  var R_IN = 190, R_OUT = 365, KY = 0.62, SZ_IN = 46, SZ_OUT = 58;
   function theta(w, tau) { return w.ring === 0 ? PH_IN + w.i * Math.PI / 2 + W_IN * tau : PH_OUT + w.i * Math.PI / 3 + W_OUT * tau; }
   /* turning coasts to a stop over about 0.6 s once the settling starts */
   function coast(tau) { var te = S.worlds.exit0 - S.worlds.t0; return tau < te ? tau : te + 0.6 * (1 - Math.exp(-(tau - te) / 0.6)); }
@@ -145,7 +145,7 @@
     var tg = TARGETS[w.name], th0 = theta(w, coast(tau)), th = th0 + Math.atan2(Math.sin(tg.ang - th0), Math.cos(tg.ang - th0)) * e2;
     var d = Math.sin(th0), ky = lerp(KY, 1, e1), ring = POSE.c10.G;
     var cx = lerp(WC.x, ring.x, e1), cy = lerp(WC.y, ring.y, e1), R = lerp(w.ring === 0 ? R_IN : R_OUT, ring.rx, e1) * g;
-    var cam = 22 * Math.sin(2 * Math.PI * tau / c.span) * (1 - e1);
+    var cam = 12 * Math.sin(2 * Math.PI * tau / c.span) * (1 - e1);
     var x = cx + R * Math.cos(th) + cam * (1 + 0.6 * d), y = cy + R * ky * Math.sin(th);
     var r = lerp((w.ring === 0 ? SZ_IN : SZ_OUT) * (1 + 0.12 * d * (1 - e1)) * g, tg.q.rx, e2);
     return { x: x, y: y, r: r, d: tg.name === 'O' && e2 > 0.3 ? -1 : d, th: th0, flat: ease((e2 - 0.25) / 0.6), col: tg.col, g: g, e: e, target: tg.name };
@@ -157,7 +157,7 @@
     if (s.rx <= 0.3) return;
     if (n === 'SQ') { if (s.fa > 0.003) { ctx.fillStyle = rgb(s.c, s.fa); ctx.fillRect(s.x - s.rx, s.y - s.ry, s.rx * 2, s.ry * 2); } return; }
     if (n === 'G' && s.hexm > 0.001) {   // the line takes six sides: radius eased from the circle to the hexagon with a vertex at the top
-      ctx.beginPath(); for (var i = 0; i <= 180; i++) { var th = -Math.PI / 2 + i * Math.PI / 90, loc = ((i * 2) % 60) * Math.PI / 180 - Math.PI / 6, rr = lerp(s.rx, s.rx * Math.cos(Math.PI / 6) / Math.cos(loc), s.hexm); ctx[i ? 'lineTo' : 'moveTo'](s.x + rr * Math.cos(th), s.y + rr * Math.sin(th)); }
+      ctx.beginPath(); for (var i = 0; i <= 180; i++) { var th = -Math.PI / 2 + i * Math.PI / 90, loc = ((i * 2) % 60) * Math.PI / 180 - Math.PI / 6, rr = lerp(s.rx, s.rx * Math.cos(Math.PI / 6) / Math.cos(loc), s.hexm); ctx[i ? 'lineTo' : 'moveTo'](s.x + rr * Math.cos(th), s.y + rr * s.ry / s.rx * Math.sin(th)); }
     } else ell(ctx, s);
     if (s.fa > 0.003) { ctx.fillStyle = rgb(s.c, s.fa); ctx.fill(); }
     if (s.sa > 0.003 && s.sw > 0) { ctx.lineWidth = s.sw; ctx.strokeStyle = rgb(BLACK, s.sa); ctx.stroke(); }
@@ -173,9 +173,9 @@
     return { head: ramp(t, c.a0 - 1.3, c.a0 - 0.5) * out, art: ramp(t, c.a0, c.a0 + 0.45) * out, title: ramp(t, c.a0 + 0.3, c.a0 + 1.1) * out, tag: ramp(t, c.a0 + 1.1, c.a0 + 1.9) * out };
   }
   function paperAt(t) {
-    var a = ramp(t, S.seed.out0, S.seed.end), c = [lerp(A.seed.paper[0], PAPER[0], a), lerp(A.seed.paper[1], PAPER[1], a), lerp(A.seed.paper[2], PAPER[2], a)];
+    var a = ramp(t, S.seed.end - 0.1, S.seed.end + 0.5), c = [lerp(A.seed.paper[0], PAPER[0], a), lerp(A.seed.paper[1], PAPER[1], a), lerp(A.seed.paper[2], PAPER[2], a)];
     var h = ramp(t, S.hex.in0 - 0.4, S.hex.m1) * (1 - ramp(t, S.hex.out0, S.hex.out1)), tt = ramp(t, S.title.in0 - 0.3, S.title.in1);
-    for (var i = 0; i < 3; i++) { c[i] = lerp(c[i], H.paper[i], h); c[i] = lerp(c[i], T.paper[i], tt); }
+    for (var i = 0; i < 3; i++) c[i] = lerp(c[i], T.paper[i], tt);
     return c;
   }
 
@@ -184,11 +184,11 @@
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.fillStyle = rgb(paper); ctx.fillRect(0, 0, F, F);
 
     /* the seed drawing, pushed into until its seed is the first disc */
-    if (t < S.seed.end) {
+    if (t < S.seed.end + 0.5) {
       var sd = A.seed, e = ramp(t, S.seed.zoom0, S.seed.end), p0 = { x: sd.x * sd.s, y: sd.y * sd.s }, p1 = POSE.c01.O;
-      var z = lerp(1, p1.rx / (sd.rx * sd.s) * 0.92, e), px = lerp(p0.x, p1.x, e), py = lerp(p0.y, p1.y, e);
+      var z = lerp(1, p1.rx / (sd.ry * sd.s) * 0.97, e), px = lerp(p0.x, p1.x, e), py = lerp(p0.y, p1.y, e);
       ctx.save(); ctx.translate(px, py); ctx.scale(z, z); ctx.translate(-p0.x, -p0.y);
-      ctx.globalAlpha = ramp(t, S.seed.in0, S.seed.in1) * (1 - ramp(t, S.seed.out0, S.seed.end)); ctx.drawImage(img.seed, 0, 0, F, F); ctx.restore(); ctx.globalAlpha = 1;
+      ctx.globalAlpha = ramp(t, S.seed.in0, S.seed.in1) * (1 - ramp(t, S.seed.end - 0.1, S.seed.end + 0.5)); ctx.drawImage(img.seed, 0, 0, F, F); ctx.restore(); ctx.globalAlpha = 1;
     }
 
     /* hexagon and title plates sit under the discs */

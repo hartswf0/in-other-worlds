@@ -38,7 +38,7 @@ for k, c in CARDS.items():
 
 # the opening drawing (reference 11, upper study) as a square
 im = R(11); sq = im.crop((0, 0, 741, 741)); sq.resize((F, F), Image.LANCZOS).save(out + '/assets/seed.jpg', quality=93)
-meta['seed'] = dict(ref=11, s=F / 741, x=386, y=272, rx=52, ry=62, paper=[247, 238, 223])
+meta['seed'] = dict(ref=11, s=F / 741, x=373, y=290, rx=52, ry=62, paper=[247, 238, 223])
 
 def feather(im, px):
     w, h = im.size; m = Image.new('L', (w, h), 0); ImageDraw.Draw(m).rectangle((px, px, w - px, h - px), fill=255)
@@ -47,6 +47,8 @@ def feather(im, px):
 # the hexagon and its quotation (reference 18), stray crop edge at the left removed
 im = R(18).crop((112, 0, 1079, 1221)); s = 0.74
 bd = np.asarray(im); hp = [int(v) for v in np.median(np.concatenate([bd[:60, :].reshape(-1, 3), bd[400:700, :40].reshape(-1, 3), bd[400:700, -40:].reshape(-1, 3)]), 0)]
+# bring the crop's greyer paper to the film's paper so no ground shift or paste edge shows (a per-channel gain; the photographs warm very slightly)
+im = Image.fromarray(np.clip(bd.astype(float) * (np.array([250, 242, 231]) / np.array(hp)), 0, 255).astype('uint8'))
 hx = feather(im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS), 60); hx.save(out + '/assets/hex.png')
 meta['hex'] = dict(ref=18, s=s, w=hx.width, h=hx.height, cx=(506 - 112) * s, cy=351 * s, R=337 * s, fx=(737 - 112) * s, fy=346 * s,
                    split=round(740 * s), paper=hp)
