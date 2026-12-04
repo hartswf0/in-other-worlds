@@ -13,14 +13,14 @@ SHOTS = [
  ('c01', S['c01']['m0'], [12], 'SPLIT', 'An opening starts inside the black disc and grows past its edge. Lands on card 01.', 11.6),
  ('c02', S['c02']['m0'], [13], 'MEET', 'Both discs take a colour. Where they overlap stays paper. Lands on card 02.', 18.6),
  ('third', S['earth']['in0'], [4], 'THIRD', 'The overlap fills with the earth from the masthead poster: the third world.', 21.8),
- ('c03', S['c03']['m0'], [14], 'NEST', 'The other world closes round; the third world is carried inside. Lands on card 03.', 28.4),
+ ('c03', S['c03']['m0'], [14], 'NEST', 'The overlap opens into the inside of the other world and the third world is carried in it. Lands on card 03, with the earth kept over the print.', 28.4),
  ('c05', S['c05']['m0'], [16], 'ECHO', 'The inner world shuts and the discs fan out as outlines of one world. Lands on card 05.', 35.6),
  ('c06', S['c06']['m0'], [12], 'JOIN', 'The outlines close back into one green world; a neck holds the two. Lands on card 06.', 42.4),
  ('c07', S['c07']['m0'], [13], 'TRACE', 'The green world thins to the lines it left over the ochre one. Lands on card 07.', 49.2),
- ('c08', S['c08']['m0'], [14], 'HOLE', 'A ground arrives and the line becomes a round opening in it. Lands on card 08.', 56.0),
- ('worlds', S['worlds']['zoom0'], [8, 7, 6, 2], 'ENTER · ORBIT', 'Through the opening into the dark. Ten worlds cut from four references bloom from the disc and turn on two rings at 3 : 2; a line lights each time an inner and an outer world line up.', 64.6),
- ('c10', S['worlds']['exit0'], [16], 'RELATE', 'The dark shrinks to a disc, then to a line; three worlds stay on it as dots. Lands on card 10.', 77.6),
- ('hex', S['hex']['m0'], [18], 'FACET', 'The line takes six sides. The disc sits in the side left open, and the quotation printed under the hexagon appears.', 85.0),
+ ('c08', S['c08']['m0'], [14], 'HOLE', 'A ground grows out from behind and the lines give way to a round opening in it. Lands on card 08.', 56.0),
+ ('worlds', S['worlds']['zoom0'], [8, 7, 6, 2, 3], 'ENTER · ORBIT', 'The opening turns dark and the frame goes through it. Ten worlds cut from five references bloom from the disc and turn on two rings at 3 : 2; a line lights each time an inner and an outer world line up.', 64.6),
+ ('c10', S['worlds']['exit0'], [16], 'RELATE', 'Every world goes out to one line and gathers into four places; the dark shrinks to that line. Lands on card 10.', 77.6),
+ ('hex', S['hex']['m0'], [18], 'FACET', 'The line takes six sides in place, and the photographs fade in under it. The disc sits in the side left open; the quotation printed under the hexagon appears.', 85.0),
  ('title', S['title']['m0'], [17], 'NAME', 'The disc travels to the title and becomes the O of WORLDS.', 92.6),
 ]
 REFS = {1: 'Phone capture of two rows of botanical and silhouette logos', 2: '08 Interface vision: bubbles', 3: '03 Fluid emblem', 4: '02 Masthead poster with the earth',
@@ -97,7 +97,7 @@ code{font:13.5px ui-monospace,Consolas,monospace;background:#1d1c1a12;padding:1p
 <ul class="plain">
 <li><b>Real pixels:</b> every heading and line of text on the eight cards, the printed figure each card ends on, the ring drawing, the earth, the ten worlds, the hexagon with its quotation, and the title. Nothing in the film is typeset by me.</li>
 <li><b>Drawn by code:</b> the moving discs, the square, the neck of the bridge, the orbit lines and the alignment lines. Their colours were sampled from the cards and their landing positions were measured on the cards.</li>
-<li><b>Not in the cards:</b> the order of events between landings, the earth appearing in the overlap, the passage through the opening, and the disc ending as the red O are my staging. Cards 04 and 09 were not among the crops, so the film goes from 03 to 05 and from 08 to 10 without them.</li>
+<li><b>Not in the cards:</b> the order of events between landings, the earth appearing in the overlap and staying over card 03, the passage through the opening, and the disc ending as the red O are my staging. Cards 04 and 09 were not among the crops, so the film goes from 03 to 05 and from 08 to 10 without them.</li>
 <li><b>One substitution:</b> reference 17 cuts the S off WORLDS, so the title is taken from the plate that crop came from (V023 in this site’s atlas), enlarged twice. It is soft for that reason.</li>
 </ul>
 <h3>The twenty references</h3>

@@ -45,10 +45,11 @@ def feather(im, px):
     m = m.filter(ImageFilter.GaussianBlur(px / 2)); im = im.convert('RGBA'); im.putalpha(m); return im
 
 # the hexagon and its quotation (reference 18), stray crop edge at the left removed
-im = R(18).crop((112, 0, 1079, 1221)); s = 0.80
-hx = feather(im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS), 26); hx.save(out + '/assets/hex.png')
+im = R(18).crop((112, 0, 1079, 1221)); s = 0.74
+bd = np.asarray(im); hp = [int(v) for v in np.median(np.concatenate([bd[:60, :].reshape(-1, 3), bd[400:700, :40].reshape(-1, 3), bd[400:700, -40:].reshape(-1, 3)]), 0)]
+hx = feather(im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS), 60); hx.save(out + '/assets/hex.png')
 meta['hex'] = dict(ref=18, s=s, w=hx.width, h=hx.height, cx=(506 - 112) * s, cy=351 * s, R=337 * s, fx=(737 - 112) * s, fy=346 * s,
-                   split=round(740 * s), paper=[240, 238, 233])
+                   split=round(740 * s), paper=hp)
 
 # the title with the torn red O: reference 17 cuts the S off, so the whole title is taken from the
 # plate it was cropped from (field-atlas/media/V023.webp), enlarged twice
@@ -61,9 +62,9 @@ R(4).crop((590, 40, 1024, 520)).save(out + '/assets/earth.jpg', quality=92)
 meta['earth'] = dict(ref=4)
 
 # worlds cut as discs with a soft rim: (name, ref, x, y, r)
-WORLDS = [('land', 8, 519, 270, 150), ('giant', 7, 648, 285, 138), ('topography', 6, 270, 300, 208), ('spiral', 2, 536, 362, 150),
-          ('atmosphere', 8, 115, 285, 108), ('ocean', 8, 300, 285, 116), ('interior', 8, 735, 285, 114), ('ice', 8, 925, 285, 106),
-          ('moon', 7, 215, 285, 78), ('arches', 2, 850, 385, 150)]
+WORLDS = [('land', 8, 520, 270, 100), ('giant', 7, 630, 290, 88), ('topography', 6, 300, 300, 150), ('spiral', 2, 536, 362, 120),
+          ('atmosphere', 8, 95, 285, 78), ('ocean', 8, 298, 290, 68), ('interior', 8, 742, 290, 64), ('ice', 8, 935, 285, 84),
+          ('swirl', 3, 730, 395, 100), ('arches', 2, 850, 390, 120)]
 for name, n, x, y, r in WORLDS:
     im = R(n).crop((x - r, y - r, x + r, y + r)).resize((360, 360), Image.LANCZOS)
     m = Image.new('L', (720, 720), 0); ImageDraw.Draw(m).ellipse((8, 8, 712, 712), fill=255)
