@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><canvas id="c" width="960" height="960"></canvas>
+<script src="../assets/assets.js"></script><script src="film.js"></script>
+<script>
+var IMG={},names=['seed','hex','title','earth'].concat(IOW_FILM.ORDER,IOW_FILM_ASSETS.worlds.map(function(w){return 'w_'+w.name}));
+window.READY=Promise.all(names.map(function(n){return new Promise(function(ok,no){var i=new Image();i.onload=function(){IMG[n]=i;ok()};i.onerror=no;
+ i.src='../assets/'+n+(/^(c\d|seed|earth)/.test(n)?'.jpg':'.png')})}));
+var ctx=document.getElementById('c').getContext('2d');
+window.FRAME=function(t,q){IOW_FILM.draw(ctx,t,IMG);return document.getElementById('c').toDataURL('image/jpeg',q||0.93)};
+</script>
