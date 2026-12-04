@@ -122,7 +122,7 @@ def cut(ml, ids):
         g = im.convert("RGBA"); top = np.zeros((H, W), np.uint8)
         for p in pieces:
             if p["depth"] == 0:
-                a = np.asarray(Image.open(os.path.join(d, "%03d.webp" % p["i"])).split()[3]); sl = top[p["y"]:p["y"] + p["h"], p["x"]:p["x"] + p["w"]]; np.maximum(sl, a, out=sl)
+                a = np.asarray(Image.open(os.path.join(d, "%03d.webp" % p["i"])).convert("RGBA").split()[3]); sl = top[p["y"]:p["y"] + p["h"], p["x"]:p["x"] + p["w"]]; np.maximum(sl, a, out=sl)
         g.putalpha(Image.fromarray(np.where(top >= 250, 0, 255).astype(np.uint8))); g.save(os.path.join(d, "ground.webp"), "WEBP", quality=80, method=4)
         json.dump({"id": v, "w": W, "h": H, "covered": round(float(cover.mean()), 3), "first_pass_edges": weak, "pieces": pieces}, open(os.path.join(CUT, v + ".json"), "w"))
         print(v, len(pieces), "pieces, covered %.0f%%, depth %d, first-pass edges %d" % (100 * cover.mean(), max(p["depth"] for p in pieces), weak))
@@ -184,7 +184,7 @@ def atoms():
         d = json.load(open(os.path.join(CUT, f))); v = d["id"]; A = {}; kinds = {}
         for p in d["pieces"]:
             if p["edge"] != "keyed from ground" or p["kids"] and p["w"] * p["h"] > 90000 or p["w"] * p["h"] > 160000: continue
-            a = np.asarray(Image.open(os.path.join(CUT, v, "%03d.webp" % p["i"])).split()[3]) > 110; L = []
+            a = np.asarray(Image.open(os.path.join(CUT, v, "%03d.webp" % p["i"])).convert("RGBA").split()[3]) > 110; L = []
             for px in comps(a):
                 if len(px) < 6: continue
                 k, box, n = atom_kind(px); L.append([k] + box + [n]); kinds[k] = kinds.get(k, 0) + 1
