@@ -1,7 +1,7 @@
 {
  "card": "04 The Open World",
  "film": "film.mp4",
- "film_sha256": "2bd3ad935a5dbb418255f54aaedcd2c91f91f986738f7d679f0a8ac72383b1d0",
+ "film_sha256": "d5288714228ab46c5e906e776cb34229d6078d891fa85ad56865dc2b939ce097",
  "format": {
   "video": "h264",
   "audio": "aac",
@@ -10,10 +10,10 @@
    960
   ],
   "fps": "24/1",
-  "frames": 1263,
-  "duration_s": 52.625,
-  "bytes": 6567676,
-  "sha256": "2bd3ad935a5dbb418255f54aaedcd2c91f91f986738f7d679f0a8ac72383b1d0"
+  "frames": 1150,
+  "duration_s": 47.916667,
+  "bytes": 6363743,
+  "sha256": "d5288714228ab46c5e906e776cb34229d6078d891fa85ad56865dc2b939ce097"
  },
  "labels": "measured / structurally verified / perceptually judged (from frames) / unknown. Nothing was watched in real time or heard.",
  "blocking": [
@@ -21,7 +21,7 @@
    "id": "B1",
    "rule_test": {
     "what": "no text before the end card",
-    "result": "structurally verified: film.py draws type only in segment Z2 (film frames 1209-1262); the cells put no type on screen (cell critics, from frames)",
+    "result": "structurally verified: film.py draws type only in segment Z2 (film frames 1078-1149); the cells put no type on screen (cell critics, from frames)",
     "met": true
    },
    "reading_test": {
@@ -118,10 +118,10 @@
     "result": {
      "final_3s": {
       "frames": [
-       1191,
-       1262
+       1078,
+       1149
       ],
-      "inside_ring_nonpaper_share_max": 0.0012507473018470155,
+      "inside_ring_nonpaper_share_max": 0.00133727698939618,
       "equatorial_band_full_frame_width_nonpaper_share_max": 0.0,
       "green_pixels_in_band_max": 0,
       "limit": 0.005,
@@ -134,7 +134,7 @@
       "G5_plan_pixels_neither_paper_nor_green_max": 0,
       "G5_left_gap_rect_nonpaper_share_max": 0.0,
       "G1": "NOT MET while the boy is in shot: he stands in front of the opening he is making (cell 5 proof: up to 9.8% of it). Carried from the cell, not re-measured here.",
-      "met": "in part: met from the cut to the empty opening (film frame 978) to the end; not met during G1"
+      "met": "in part: met from the cut to the empty opening (film frame 933) to the end; not met during G1"
      },
      "plates_in_first_opening": "NOT MET: in cell 4 photographed background travels with the visitors inside the opening (a rectangle of street behind the girls, a slab of door beside the youth, a post and door above the toddler). It leaves with them; the opening is bare paper again after each."
     },
@@ -146,7 +146,7 @@
     "met": null
    },
    "controls": "cell 4 import rule rejected the deliberately unmatted rectangle (cells/c4-another-comes-in/layers/BAD-unmatted-plate); the editor's audit flags it too: {'negative_control_files': [], 'flagged': []}",
-   "verdict": "NOT MET in full: final 3 s met; second gap met from film frame 978 on; background residue in the first opening during cell 4"
+   "verdict": "NOT MET in full: final 3 s met; second gap met from film frame 933 on; background residue in the first opening during cell 4"
   },
   {
    "id": "B4",
@@ -159,84 +159,161 @@
      "hard_cuts": [
       {
        "into": "P2",
-       "film_frame": 36,
+       "film_frame": 24,
        "diff_before": 0.0,
-       "diff_at_cut": 58.8,
-       "diff_after": 0.01
+       "diff_at_cut": 36.68,
+       "diff_after": 0.3
       },
       {
        "into": "K",
-       "film_frame": 72,
-       "diff_before": 0.0,
-       "diff_at_cut": 125.91,
+       "film_frame": 64,
+       "diff_before": 5.96,
+       "diff_at_cut": 95.4,
        "diff_after": 1.21
       },
       {
-       "into": "H",
-       "film_frame": 336,
+       "into": "X1",
+       "film_frame": 328,
        "diff_before": 0.0,
-       "diff_at_cut": 156.88,
-       "diff_after": 0.54
+       "diff_at_cut": 78.88,
+       "diff_after": 6.19
       },
       {
-       "into": "S",
-       "film_frame": 566,
-       "diff_before": 1.54,
-       "diff_at_cut": 43.96,
-       "diff_after": 3.26
+       "into": "H1",
+       "film_frame": 376,
+       "diff_before": 4.55,
+       "diff_at_cut": 162.84,
+       "diff_after": 0.14
       },
       {
-       "into": "E",
-       "film_frame": 660,
+       "into": "H2",
+       "film_frame": 428,
+       "diff_before": 0.3,
+       "diff_at_cut": 5.41,
+       "diff_after": 2.25
+      },
+      {
+       "into": "H3",
+       "film_frame": 472,
+       "diff_before": 2.36,
+       "diff_at_cut": 4.69,
+       "diff_after": 0.24
+      },
+      {
+       "into": "H4",
+       "film_frame": 502,
+       "diff_before": 25.19,
+       "diff_at_cut": 3.47,
+       "diff_after": 2.53
+      },
+      {
+       "into": "H5",
+       "film_frame": 548,
+       "diff_before": 55.48,
+       "diff_at_cut": 34.13,
+       "diff_after": 2.63
+      },
+      {
+       "into": "S1",
+       "film_frame": 592,
+       "diff_before": 1.4,
+       "diff_at_cut": 74.3,
+       "diff_after": 2.03
+      },
+      {
+       "into": "O",
+       "film_frame": 607,
+       "diff_before": 1.21,
+       "diff_at_cut": 133.88,
+       "diff_after": 6.7
+      },
+      {
+       "into": "S2",
+       "film_frame": 642,
+       "diff_before": 2.01,
+       "diff_at_cut": 149.84,
+       "diff_after": 1.43
+      },
+      {
+       "into": "X2",
+       "film_frame": 671,
        "diff_before": 1.28,
-       "diff_at_cut": 31.95,
+       "diff_at_cut": 92.87,
+       "diff_after": 1.58
+      },
+      {
+       "into": "E0",
+       "film_frame": 701,
+       "diff_before": 0.0,
+       "diff_at_cut": 94.72,
+       "diff_after": 0.01
+      },
+      {
+       "into": "E1",
+       "film_frame": 713,
+       "diff_before": 0.0,
+       "diff_at_cut": 21.64,
+       "diff_after": 2.52
+      },
+      {
+       "into": "E2",
+       "film_frame": 737,
+       "diff_before": 2.52,
+       "diff_at_cut": 26.07,
+       "diff_after": 2.77
+      },
+      {
+       "into": "E3",
+       "film_frame": 778,
+       "diff_before": 4.75,
+       "diff_at_cut": 94.63,
+       "diff_after": 2.03
+      },
+      {
+       "into": "E4",
+       "film_frame": 806,
+       "diff_before": 3.01,
+       "diff_at_cut": 80.95,
        "diff_after": 0.0
       },
       {
        "into": "G1",
-       "film_frame": 875,
+       "film_frame": 830,
        "diff_before": 0.0,
-       "diff_at_cut": 134.12,
+       "diff_at_cut": 134.54,
        "diff_after": 0.69
       },
       {
        "into": "G2",
-       "film_frame": 978,
+       "film_frame": 933,
        "diff_before": 0.4,
        "diff_at_cut": 60.0,
        "diff_after": 0.0
       },
       {
        "into": "G3",
-       "film_frame": 1008,
+       "film_frame": 963,
        "diff_before": 0.0,
        "diff_at_cut": 52.52,
        "diff_after": 0.04
       },
       {
-       "into": "G4",
-       "film_frame": 1069,
-       "diff_before": 0.0,
-       "diff_at_cut": 52.32,
-       "diff_after": 2.7
-      },
-      {
        "into": "G5",
-       "film_frame": 1155,
+       "film_frame": 1024,
        "diff_before": 0.0,
-       "diff_at_cut": 44.41,
-       "diff_after": 0.01
+       "diff_at_cut": 0.0,
+       "diff_after": 0.0
       },
       {
        "into": "Z1",
-       "film_frame": 1179,
+       "film_frame": 1048,
        "diff_before": 0.0,
-       "diff_at_cut": 29.22,
+       "diff_at_cut": 29.23,
        "diff_after": 0.0
       },
       {
        "into": "Z2",
-       "film_frame": 1209,
+       "film_frame": 1078,
        "diff_before": 0.01,
        "diff_at_cut": 7.01,
        "diff_after": 0.01
@@ -260,7 +337,7 @@
    "rule_test": {
     "what": "IoU 0.90 or more with the card ring, gaps on the same band, colours within 12, three lines of type and nothing else",
     "result": {
-     "iou_ring_last_frame_vs_card": 0.9656,
+     "iou_ring_last_frame_vs_card": 0.9653,
      "registration": "the end ring (shots Z1, Z2 only) was fitted to the card by build/fitring.py (12 numbers, coordinate descent on this same IoU), so this figure is partly true by construction",
      "iou_of_the_unfitted_ring_py_ring_used_everywhere_else": 0.8403378656777916,
      "gap_rows_film_px": [
@@ -273,24 +350,24 @@
      ],
      "colours_last_frame": {
       "paper": [
-       249.0,
+       250.0,
        241.0,
        233.0
       ],
       "green": [
        25.0,
-       65.0,
+       64.0,
        56.0
       ],
       "type_ink_darkest_decile_median": [
-       23.0,
-       21.0,
+       24.0,
+       22.0,
        14.0
       ]
      },
      "max_channel_deviation_from_sampled": {
       "paper": 2.0,
-      "green": 1.0,
+      "green": 2.0,
       "type_ink": 1.0
      },
      "type_line_bands_outside_ring_rows": 3,
@@ -333,58 +410,43 @@
    "still_runs": [
     [
      0,
-     35,
-     1.5
-    ],
-    [
-     48,
-     71,
+     23,
      1.0
     ],
     [
-     660,
-     677,
-     0.75
-    ],
-    [
-     852,
-     874,
-     0.96
-    ],
-    [
-     978,
-     1007,
-     1.25
-    ],
-    [
-     1008,
-     1020,
-     0.54
-    ],
-    [
-     1056,
-     1068,
-     0.54
-    ],
-    [
-     1155,
-     1178,
+     806,
+     829,
      1.0
     ],
     [
-     1179,
-     1208,
+     933,
+     962,
      1.25
     ],
     [
-     1209,
-     1226,
+     963,
+     975,
+     0.54
+    ],
+    [
+     1011,
+     1047,
+     1.54
+    ],
+    [
+     1048,
+     1077,
+     1.25
+    ],
+    [
+     1078,
+     1095,
      0.75
     ],
     [
-     1227,
-     1262,
-     1.5
+     1096,
+     1143,
+     2.0
     ]
    ]
   },
@@ -397,165 +459,237 @@
      960
     ],
     "fps": "24/1",
-    "frames": 1263,
-    "duration_s": 52.625,
-    "bytes": 6567676,
-    "sha256": "2bd3ad935a5dbb418255f54aaedcd2c91f91f986738f7d679f0a8ac72383b1d0"
+    "frames": 1150,
+    "duration_s": 47.916667,
+    "bytes": 6363743,
+    "sha256": "d5288714228ab46c5e906e776cb34229d6078d891fa85ad56865dc2b939ce097"
    },
-   "target_62_s": "not reached: 52.6 s (cells 3 and 4 came in short and nothing was padded)",
+   "target_62_s": "not reached: 47.9 s (cells 3 and 4 came in short and nothing was padded)",
    "longest_digital_silence_s": 0.0,
-   "min_100ms_dbfs": -50.3,
+   "min_100ms_dbfs": -50.6,
    "level_steps_at_cuts_db": {
-    "P2": -19.4,
-    "K": 1.0,
-    "H": 13.6,
-    "S": 8.6,
-    "E": -8.9,
-    "G1": -1.0,
-    "G2": 2.7,
+    "P2": -2.5,
+    "K": -4.4,
+    "X1": 10.3,
+    "H1": 0.3,
+    "H2": 0.7,
+    "H3": -13.2,
+    "H4": 7.0,
+    "H5": -3.6,
+    "S1": 8.6,
+    "O": 2.9,
+    "S2": 0.8,
+    "X2": -8.3,
+    "E0": 3.8,
+    "E1": 4.4,
+    "E2": 8.1,
+    "E3": -8.7,
+    "E4": -1.6,
+    "G1": -1.1,
+    "G2": 2.6,
     "G3": -1.3,
-    "G4": -1.5,
-    "G5": 3.7,
-    "Z1": -0.6,
-    "Z2": -2.1
+    "G5": 1.4,
+    "Z1": -1.6,
+    "Z2": -0.9
    },
-   "met": "format met; the bed is real clip sound and never digitally silent, but it steps by up to 19.4 dB at cuts between cells"
+   "met": "format met; the bed is real clip sound and never digitally silent, but it steps by up to 13.2 dB at cuts between cells"
   },
   "A3": "perceptually judged by the editor from the film sheet, not by a fresh critic: grey 1941, black 1937, grey 1940, brown-grey 1951, colour 1949, white amateur 1938, colour El: ungraded",
   "A4": "not judged: no fresh critic"
  },
  "sound": {
-  "peak_dbfs": -1.08,
+  "peak_dbfs": -0.99,
   "full_scale_samples": 0,
-  "rms_dbfs_whole": -20.8,
-  "min_100ms_rms_dbfs_before_final_fade": -50.3,
+  "rms_dbfs_whole": -21.0,
+  "min_100ms_rms_dbfs_before_final_fade": -50.6,
   "longest_stretch_below_-60dBFS_s": 0.0,
   "per_second_rms_dbfs": [
    -29.5,
    -31.1,
-   -25.9,
-   -24.3,
+   -25.8,
+   -22.4,
+   -33.3,
+   -24.9,
    -25.4,
-   -32.9,
-   -22.5,
-   -30.1,
-   -29.1,
+   -31.0,
    -26.9,
-   -39.6,
-   -30.8,
-   -26.0,
-   -27.7,
-   -28.6,
-   -25.2,
-   -24.1,
-   -31.2,
-   -18.8,
-   -20.8,
-   -22.2,
-   -22.0,
-   -21.7,
-   -18.5,
-   -17.5,
-   -15.8,
-   -15.1,
-   -18.8,
-   -27.3,
-   -27.3,
-   -21.7,
-   -17.1,
-   -24.1,
-   -27.3,
-   -27.3,
-   -27.3,
+   -29.0,
+   -45.4,
+   -28.8,
    -25.0,
-   -18.0,
-   -20.3,
-   -15.0,
-   -19.2,
-   -18.7,
-   -19.0,
-   -19.4,
-   -19.0,
-   -19.1,
-   -18.7,
+   -27.1,
+   -24.3,
+   -28.5,
+   -26.0,
+   -22.6,
+   -22.0,
+   -23.1,
+   -27.7,
    -18.9,
-   -19.3,
-   -19.5,
+   -21.4,
+   -21.8,
+   -20.1,
+   -16.0,
+   -15.2,
+   -16.8,
+   -25.2,
+   -26.6,
+   -23.2,
+   -18.4,
+   -20.2,
+   -27.1,
+   -27.2,
+   -18.9,
+   -18.8,
+   -15.1,
+   -19.4,
+   -18.6,
+   -19.2,
+   -19.4,
    -18.2,
-   -19.1
+   -19.7,
+   -19.1,
+   -18.5,
+   -18.9
   ],
   "level_step_at_each_picture_cut": [
    {
     "into": "P2",
-    "db_before": -27.2,
-    "db_after": -46.7,
-    "step_db": -19.4
+    "db_before": -27.3,
+    "db_after": -29.8,
+    "step_db": -2.5
    },
    {
     "into": "K",
-    "db_before": -29.2,
+    "db_before": -23.8,
     "db_after": -28.2,
-    "step_db": 1.0
+    "step_db": -4.4
    },
    {
-    "into": "H",
-    "db_before": -36.2,
-    "db_after": -22.6,
-    "step_db": 13.6
+    "into": "X1",
+    "db_before": -36.3,
+    "db_after": -26.0,
+    "step_db": 10.3
    },
    {
-    "into": "S",
-    "db_before": -24.6,
-    "db_after": -16.0,
+    "into": "H1",
+    "db_before": -50.0,
+    "db_after": -49.7,
+    "step_db": 0.3
+   },
+   {
+    "into": "H2",
+    "db_before": -23.2,
+    "db_after": -22.5,
+    "step_db": 0.7
+   },
+   {
+    "into": "H3",
+    "db_before": -21.5,
+    "db_after": -34.7,
+    "step_db": -13.2
+   },
+   {
+    "into": "H4",
+    "db_before": -25.4,
+    "db_after": -18.4,
+    "step_db": 7.0
+   },
+   {
+    "into": "H5",
+    "db_before": -21.5,
+    "db_after": -25.1,
+    "step_db": -3.6
+   },
+   {
+    "into": "S1",
+    "db_before": -24.7,
+    "db_after": -16.1,
     "step_db": 8.6
    },
    {
-    "into": "E",
+    "into": "O",
+    "db_before": -17.7,
+    "db_after": -14.8,
+    "step_db": 2.9
+   },
+   {
+    "into": "S2",
+    "db_before": -14.4,
+    "db_after": -13.6,
+    "step_db": 0.8
+   },
+   {
+    "into": "X2",
     "db_before": -18.1,
-    "db_after": -27.0,
-    "step_db": -8.9
+    "db_after": -26.4,
+    "step_db": -8.3
+   },
+   {
+    "into": "E0",
+    "db_before": -29.6,
+    "db_after": -25.7,
+    "step_db": 3.8
+   },
+   {
+    "into": "E1",
+    "db_before": -28.7,
+    "db_after": -24.3,
+    "step_db": 4.4
+   },
+   {
+    "into": "E2",
+    "db_before": -27.1,
+    "db_after": -18.9,
+    "step_db": 8.1
+   },
+   {
+    "into": "E3",
+    "db_before": -19.9,
+    "db_after": -28.6,
+    "step_db": -8.7
+   },
+   {
+    "into": "E4",
+    "db_before": -25.8,
+    "db_after": -27.3,
+    "step_db": -1.6
    },
    {
     "into": "G1",
     "db_before": -27.5,
     "db_after": -28.6,
-    "step_db": -1.0
+    "step_db": -1.1
    },
    {
     "into": "G2",
-    "db_before": -21.2,
+    "db_before": -21.0,
     "db_after": -18.5,
-    "step_db": 2.7
+    "step_db": 2.6
    },
    {
     "into": "G3",
     "db_before": -19.8,
-    "db_after": -21.2,
+    "db_after": -21.1,
     "step_db": -1.3
    },
    {
-    "into": "G4",
-    "db_before": -18.3,
-    "db_after": -19.8,
-    "step_db": -1.5
-   },
-   {
     "into": "G5",
-    "db_before": -20.6,
+    "db_before": -18.3,
     "db_after": -16.9,
-    "step_db": 3.7
+    "step_db": 1.4
    },
    {
     "into": "Z1",
-    "db_before": -18.4,
-    "db_after": -19.1,
-    "step_db": -0.6
+    "db_before": -18.5,
+    "db_after": -20.1,
+    "step_db": -1.6
    },
    {
     "into": "Z2",
-    "db_before": -17.1,
-    "db_after": -19.2,
-    "step_db": -2.1
+    "db_before": -19.9,
+    "db_after": -20.8,
+    "step_db": -0.9
    }
   ],
   "content": "unknown: nobody listened; levels only"
@@ -563,7 +697,7 @@
  "cells": [
   {
    "cell": "c1-knock",
-   "critic_verdict": "FAIL at r1 review as reported to the editor (headless frames, unanswered pounding, matte faults, clipping); the maker reports all six addressed in repair r1; r1 was not re-reviewed",
+   "critic_verdict": "FAIL at the review of the first version (r0) as reported to the editor (headless frames, unanswered pounding, matte faults, clipping); the maker reports all six addressed in repair r1; r1 was not re-reviewed",
    "proof_md": {
     "path": "cells/c1-knock/proof.md",
     "sha256": "f1ea0949e2753e4437c5756bdce3efe2c5a273707ebca4696d3775cf0876fba8"
@@ -886,11 +1020,11 @@
    "artifact": [
     {
      "path": "ledger.json",
-     "sha256": "144deafde428d384dd248077bb8d29e9c69bc1fc4efaaf2e382466e6a96cd343"
+     "sha256": "6bc191001af7aa30fd3979c72b917d5ad1c176d001d0b4f5d4a614dd9105dc3e"
     },
     {
      "path": "build/ledger.py",
-     "sha256": "e6741ba42120df5cde14c2fd34a8ffc6eeb63b5dc3726971e8f411ed66deef5e"
+     "sha256": "dad1b7b6626809cba801d1370a9a12ba9bbf5f7a538e65b0eca6a1ab15e82b42"
     }
    ]
   },
@@ -902,7 +1036,7 @@
    "artifact": [
     {
      "path": "ledger.json",
-     "sha256": "144deafde428d384dd248077bb8d29e9c69bc1fc4efaaf2e382466e6a96cd343"
+     "sha256": "6bc191001af7aa30fd3979c72b917d5ad1c176d001d0b4f5d4a614dd9105dc3e"
     }
    ],
    "open": "transformations not logged are listed in ledger.json not_logged"
@@ -915,7 +1049,7 @@
    "artifact": [
     {
      "path": "chain_of_reference.json",
-     "sha256": "adceeb27823814ac62170e5323ab9ad11991affd50b9e107f4f438573e810a29"
+     "sha256": "b95af178b92f6b6706992befaacc20f69c7207fa912f332306a76108a7d6df95"
     }
    ]
   },
@@ -927,7 +1061,7 @@
    "artifact": [
     {
      "path": "build/measure.json",
-     "sha256": "d75aa0394fa505207ad41b3654de2f3272ea25851d8a51dca88cce6f683e8295"
+     "sha256": "66d85485114d65047438efebcbef2df53ad5c8f469d9eb993df302d438196231"
     }
    ],
    "status": "half enacted: formal compliance tested, perceptual recognition untested"
@@ -940,7 +1074,7 @@
    "artifact": [
     {
      "path": "proofs.json",
-     "sha256": null
+     "sha256": "e41dea1f32b5a4e0017ecfe7b0554c7fd73d7b3540e3107dbb22e3c043634526"
     }
    ],
    "status": "the editor did not re-run the cells' proofs; \"instruction read\" for the cells is their makers' report"
@@ -953,7 +1087,7 @@
    "artifact": [
     {
      "path": "experiments.json",
-     "sha256": "c8991eec940038d0d5339d83e12e99201382ac38c5fc579da21ba2512291e72a"
+     "sha256": "539ce96dac0be633c29a08f48648a12b1a38f58c8a0a1611908d14fc19f5cc20"
     }
    ],
    "status": "preregistered; NOT RUN"
@@ -966,7 +1100,7 @@
   "B29 as extraction by the editor: audit only.",
   "Cell 4 outside shot (the man walks in, Door to Heaven clip 6a336c56): not built; GrabCut returned the door frame, not the man.",
   "Cell 3 blind A/B of measured against authored slide: not run.",
-  "Plan target of 62 s: the film is 52.6 s.",
+  "Plan target of 62 s: the film is 47.9 s.",
   "From plan.json not_enacted, unchanged: live input for B22; tabletop and capture hardware for B11 and B40; Rive runtime for B25; live audience for S005; the historical inquiries of S107, S099, S203, S243, S245, S202, S017, S140, S141."
  ],
  "summary": {
@@ -976,5 +1110,32 @@
   "B4": "not met (mattes)",
   "B5": "measured part met (fitted); judgement owed",
   "B6": "met structurally"
+ },
+ "r1_repairs": {
+  "evidence": "structurally verified from build/edl.json and build/film.py; pictures judged from frames only; nothing watched or heard",
+  "sides": "plan collage shots P2 and X1 (map_frame): the knocker cut-out stands outside the right flank, the row cut-out inside the ring; each is one continuous camera move ending on the framing the next shot cuts to. Inside wide shots of cell 2 have green to the frame edge; outside shots keep paper round the flat. Mixed projection (upright figures on a plan) is declared.",
+  "arms_and_cut": {
+   "rule": "cell 2 gate.py: majority (T=3 of 5) held 12 frames, then cut += gain*tally; holds below majority",
+   "gain_px_per_vote": 3.076923076923077,
+   "gain_is": "authored (set so the cut completes)",
+   "first_cell_frame_with_cut": 188,
+   "cut_px_during_arms_down_shot_H3": [
+    381.54
+   ],
+   "halt_holds": true,
+   "declared": "H3 uses arms-down frames that precede the arms-up frames in the source; the fall of the arms is made by the cut order, not performed. The cell's own top-down slits were painted out and redrawn from y=640 upward. The cell's SHUT control and its measured counts are unchanged."
+  },
+  "first_slide": "cell 3 is used from the grip only (source f98 on: cell frames 36-50 and 65-93); the cell record gives edge within 6 px of the hand on 37 of 37 grip frames. The cell's plan insert is replaced by X2.",
+  "outside_opening": "shot O: the knocker's own frames (u171-205), the panel in front of him removed by a width = 280 px * travel(f)/travel(134) of stream push1, f100-134. He is not seen walking in: NOT BUILT (no footage of him walking was found that could be cut; a slid cut-out was refused).",
+  "cell4": "girls cut at cell frame 41 before the street block enters the matte; youth from cell frame 73 (hole frames dropped); toddler 126-153 in a 1.5x closer framing with the paper above his head restored (the post); threshold seam rows painted over. Residue that remains: dark slab at the youth's left, soft blob of the girls.",
+  "walker": "the overhead walker (r0 G4) is cut; no visitor is seen approaching in the plan view: NOT BUILT.",
+  "sound": "everything above 13.5 kHz removed (the constant tones near 15.7 and 16.5 kHz); 0.5 s fade under a 3 s end card. Content of every bed is unverified: nobody listened.",
+  "not_done": [
+   "fresh readers (S198, S273 reading tests): the editor has no means to call one; experiments.json holds the questions and falsifiers, outcome inconclusive",
+   "hand-traced clean-up of the knocker, boy and youth mattes",
+   "knocker walk-in",
+   "visitor approaching in plan",
+   "rights at source (archive site unreachable)"
+  ]
  }
 }

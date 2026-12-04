@@ -37,7 +37,7 @@ EDL = [
     dict(id='P3', cell='put', kind='store', store='cells/put/frames-render', span=[220, 252], zone=True, note='WIDE: rest'),
     dict(id='R.A', cell='refuse', kind='store', store='cells/refuse/frames-render', span=[0, 68], zone=True, trim_middle=True, note='run A: small into large, drops and rocks'),
     dict(id='R.hold', cell='refuse', kind='store', store='cells/refuse/frames-render', span=[68, 69], repeat=14, zone=True, mute=True, note='the identical start tableau of run B held 14 frames so the reset reads as "again"'),
-    dict(id='R.B', cell='refuse', kind='store', store='cells/refuse/frames-render', span=[68, 192], zone=True, trim_middle=True, note='run B: large onto small, refused, pressed, rolls off'),
+    dict(id='R.B', cell='refuse', kind='refuse_b', span=[68, 192], zone=True, trim_middle=True, note='run B: large onto small, refused, pressed, rolls off; re-rendered here from the stored trace with the black ring\'s paper hollow steadied (refuse_b())'),
     dict(id='R.T1', cell='refuse', kind='store', store='cells/refuse/frames-render', span=[192, 221], note='held-out trial 1 only: mirror into port ring (fits, drops). Trials 2 and 3 cut: record and cup were not nameable'),
     dict(id='T.src', cell='turn', kind='store', store='sources/turn/frames-source', pat='s%04d.png', span=[0, 60], note='source shot: woman cranks a film rewind'),
     dict(id='T.wide', cell='turn', kind='turn', span=[0, 130], zone=True, note='paper WIDE (lossless frames): gentle crank, brake, settle; hard crank begins at tick 118'),
@@ -75,6 +75,32 @@ def house_room(f):
         r = r.resize((int(np.ceil(r.width * s)), int(np.ceil(r.height * s))), Image.LANCZOS); ox = (r.width - rw) // 2; oy = (r.height - rh) // 2
         r = np.asarray(r.crop((ox, oy, ox + rw, oy + rh)))[..., ::-1]; inner[y0:y0 + rh, x0:x1] = r[:, :x1 - x0]
     a = _SM[..., None]; return np.clip(o * (1 - a) + inner * a + 0.5, 0, 255).astype(np.uint8)
+
+# ---------------------------------------------------------------- refuse run B: the black ring's hollow steadied
+_RB = None
+def refuse_b(f):
+    """Cell frame f (68..191) = run B tick f-68, rendered by the cell's own executor (cells/refuse/build/draw.py, nest.display_list) from world/runB.trace.json at the cell's stations.
+    One thing is changed and declared: the position of the black ring's paper hollow. In the cell it is a free pendulum inside the ring and slops from side to side every tick while the hand rams
+    (readers saw strobing). Here, from the grab (tick 18) to the slip (tick 88) its direction from the ring's centre is the law's direction low-pass filtered (first-order, 0.1 per tick), at the
+    full hang length R-r, so it hangs and turns slowly; from tick 88 it turns with the roll (angle += dx / R). This is an editor's steadying, not the law. Ticks 0-17 are the cell's frames unchanged."""
+    global _RB
+    if _RB is None:
+        sys.path.insert(0, os.path.join(CELLS, 'refuse', 'build')); import nest, draw, things as TG
+        tr = json.load(open(os.path.join(CELLS, 'refuse', 'world', 'runB.trace.json'))); L = TG.B['r'] - TG.B['hollow_r']; sv = None; ang = None; px = None; log = []
+        for t, st in enumerate(tr['ticks']):
+            b = st['objects']['black']; h = st['objects']['black.hollow']; v = np.array([h[0] - b[0], h[1] - b[1]], float)
+            if t < 18: sv = v.copy(); px = b[0]; continue
+            if t < 88:
+                sv = sv + 0.1 * (v - sv); ang = math.atan2(sv[1], sv[0])
+            else: ang += (b[0] - px) / TG.B['r']
+            px = b[0]; q = [b[0] + L * math.cos(ang), b[1] + L * math.sin(ang)]; log.append(dict(tick=t, law=[h[0], h[1]], shown=q)); st['objects']['black.hollow'] = q + list(h[2:])
+        fm = {r['frame']: r for r in json.load(open(os.path.join(CELLS, 'refuse', 'edit', 'framemap.json')))}; ST = json.load(open(os.path.join(CELLS, 'refuse', 'edit', 'edl.json')))['stations']
+        _RB = (nest, draw, TG, tr, fm, ST, log)
+    nest, draw, TG, tr, fm, ST, log = _RB; rec = fm[f]; assert rec['run'] == 'B' and rec['tick'] == f - 68
+    store = cv2.imread(os.path.join(CELLS, 'refuse', 'frames-render', '%04d.png' % f))
+    im = draw.render(nest.display_list(tr, TG.THINGS, rec['tick']), draw.view(ST[rec['station']]['k'], ST[rec['station']]['c']), TG.IMAGES)
+    if rec['tick'] < 18: assert np.array_equal(im, store), ('executor does not reproduce the cell frame', f)
+    return im
 
 # ---------------------------------------------------------------- end card
 def rest_figure():
@@ -142,6 +168,7 @@ def build_frames():
         for i in range(*e['span']):
             if e['kind'] == 'store': im = cv2.imread(os.path.join(CARD, e['store'], e.get('pat', '%04d.png') % i)); key = e['cell']
             elif e['kind'] == 'house_room': im = house_room(i); key = 'house_room'
+            elif e['kind'] == 'refuse_b': im = refuse_b(i); key = 'refuse'
             elif e['kind'] == 'turn': im = cv2.imread(os.path.join(SRC, 'turn', 'frames-render', 'p%04d.png' % i) if i < 118 else os.path.join(TMP, 'turn-r1', 'p%04d.png' % i)); key = 'turn_paper'
             if e.get('trim_middle'): im = trim_middle(im, e['cell'], i, trims)
             for _ in range(e.get('repeat', 1)): put(im, key if e['id'] != 'T.src' else 'turn_src', i)
@@ -150,7 +177,7 @@ def build_frames():
     for k, im in enumerate(ef): put(im, 'end', k)
     edl.append(dict(id='E', cell='end', kind='handmade', store='handmade: build/film.py end_frames()', film_frames=[first, n], t=[round(first / FPS, 3), round(n / FPS, 3)], first_type_frame=first + END_FIRST,
                     note='rest figure from world.json, clean and fixed; plate type laid piece by piece on hard steps'))
-    json.dump(dict(fps=FPS, frames=n, duration_s=n / FPS, transitions='hard cuts only', revision='r1', segments=edl, frame_map=fmap, matte_trims=trims, house_screen_matte=SCR, turn_edit=GM.TSC['edits'][GM.TEDIT],
+    json.dump(dict(fps=FPS, frames=n, duration_s=n / FPS, transitions='hard cuts only', revision='r1', segments=edl, frame_map=fmap, matte_trims=trims, refuse_b_hollow=(_RB[6] if _RB else None), house_screen_matte=SCR, turn_edit=GM.TSC['edits'][GM.TEDIT],
                    end_card=dict(geometry=geom, type=rep),
                    inputs={k: sha(os.path.join(CARD, k)) for k in ('cells/put/world.json', 'ref/card.png', 'ref/geometry.json', 'cells/turn/scene.json', 'build/turn_scene_r1.json')},
                    frame_sha256=hashes), open(os.path.join(CARD, 'build', 'edl.json'), 'w'), indent=1)

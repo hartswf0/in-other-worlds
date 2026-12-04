@@ -1,0 +1,282 @@
+{
+ "card": {
+  "number": "07",
+  "name": "The Palimpsest",
+  "sentence": "Every world carries traces of another.",
+  "plate": "field-atlas/media/V057.webp",
+  "ref": "ref/card.png",
+  "geometry": "ref/geometry.json",
+  "counterpart": "none in the second set (V059); ref/card-b.txt says so; no card-b.png"
+ },
+ "frozen": "Written by the director on 2026-12-04. Fixed. Makers propose changes in amendments.md and keep working to this bar.",
+ "format": {
+  "size": [
+   960,
+   960
+  ],
+  "fps": 24,
+  "duration_s": 58,
+  "frames": 1392,
+  "codec": "H.264 + AAC",
+  "max_bytes": 8000000
+ },
+ "thesis": "A woman lifts a cup off a wheel and a ring stays where it stood. For the rest of the film that one ring is on the sheet, and four different things are done to be rid of it: the cup is put back, a cover is poured over it, the cover is looked through, a fresh disc is pressed. Only the first works, and only because the film is run backward. Every disc that comes out of the press at the end has the ring from the pottery bench on it. The sheet is never cleared and never replaced: the film is one surface used five times.",
+ "marks": [
+  "50 Act so that the action leaves a mark that outlasts it",
+  "51 Read what was done from what is left",
+  "58 Keep the alternative visible under the statement that was made",
+  "79 Keep the outline of what did not come across",
+  "62 Hold a place open without filling it",
+  "80 Leave a difference standing instead of resolving it",
+  "49 Make the thing that shapes other things, and keep it apart from what it shapes",
+  "75 Move a fragment over a boundary and build it into what is there"
+ ],
+ "otherwise": "Where the cup comes back down. In cell 2 the lift is run backward: the same frames in reverse order bring the cup down exactly onto its ring, the ring is hidden, and the sheet looks untouched. Then, in the same framing, the woman's own next placement from the 1926 footage is played forward: it lands beside the ring by an offset the makers measure and may not choose, and a crescent of ring shows. The viewer sees the clean outcome and then the one that leaves a trace. Three later attempts could each succeed and are seen to fail in a different way: the poured pool stops short of the crescent (cell 3), the pool turns out not to hide the part it covers (cell 4), and the freshly pressed discs come out with the ring on them (cell 5).",
+ "defining_beat": "Cell 2, about 0:11 to 0:24 (frames 264-575). Close on the wheel: cup, hand and ring fill the frame, the cup foot at least a third of the frame wide. (a) The lift runs backward: the cup comes down out of her hand onto its own ring and covers it completely; at least 24 frames with no line visible anywhere. (b) Hard cut to the same framing, forward: she lifts it, the ring is there, she sets the next cup down, and it lands off the ring. Cut closer: the cup foot and beside it a black crescent with bare paper inside. She bends back to her work without looking at it.",
+ "aesthetic": "Own style: one worked sheet. A single cream paper sheet (249,241,230) in fixed sheet coordinates that is never cleared; cuts change only where on the sheet the camera is and how close. Photographic cut-outs keep their own greys and their own film substrate (the 1926 print's vignette and dirt stay with the 1926 cut-outs, the 1942 print's with the 1942 ones). Every black line (29,22,7; 9 px at card scale, proportionally heavier in close shots) is the measured contour of a matte that really occupied that place in an earlier frame; inside it, paper. Ochre (188,136,46) is used for exactly one thing: the poured cover, cut frame by frame from real paper stock to the footage's own pool matte, and at the end the pressed disc. No green, no red, no type, no translucent blends, no dissolves, no drop shadows faking depth. Motion on ones and twos with holds, cut-out joints visible. It should look like a bench top photographed from above that people keep working on, not like a diagram.",
+ "stage_contract": {
+  "sheet": "one virtual sheet, 2880x2880 sheet px; card-scale view is the central 960 window mapped by ref/geometry.json frame_960; every deposited line and cut-out is stored in sheet coordinates in state/strata.json and no later cell may delete or move an earlier context",
+  "ring_B": "the contour of the first cup's foot matte at rest, circle-fitted only for the final 72 frames; before that it keeps its measured shape",
+  "miss_vector": "measured in cell 2 between cup-1 foot centre and cup-2 foot centre in wheel-stabilised source px; scaled once to sheet px by the factor that makes the cup foot radius equal ring B radius; frozen in state/miss.json before cell 3 starts; its direction is rotated once, by a recorded angle, so that the final frame matches the card's (+31,+8) direction; its length is NOT altered",
+  "disc": "the pool's final matte, centred on the cup-2 foot centre",
+  "ring_A": "the contour of the wheel head matte, rectified to a circle by a recorded homography",
+  "lines": "full black or absent; never alpha-blended; drawn last, over everything, as on the card"
+ },
+ "footage": [
+  {
+   "id": "163bcd54-60f8-5249-82bc-90869592c7fe",
+   "title": "POTTERY, ca. 1926",
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/pottery-ca-1926-f631757e?clip=163bcd54-60f8-5249-82bc-90869592c7fe",
+   "start": 541.642,
+   "end": 549.816,
+   "used_as": "cells 1-2: woman, cup, wheel; set-down, work, lift, bare wheel with ring, second set-down (490 frames, silent)"
+  },
+  {
+   "id": "b3ef2f32-ea89-5744-8940-c804848c95e0",
+   "title": "Command Performance (1942)",
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/command-performance-66691535?clip=b3ef2f32-ea89-5744-8940-c804848c95e0",
+   "start": 103.003,
+   "end": 120.954,
+   "used_as": "cell 3: hand, beaker and lacquer pool spreading on a disc (0-8 s); cell 5: man carrying and closing the press lid (12-18 s); its sound is the room bed"
+  },
+  {
+   "id": "64a0a6c1-363f-5b3b-8c64-641a9ffc9dff",
+   "title": "Photography (1946)",
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/photography-bfe29208?clip=64a0a6c1-363f-5b3b-8c64-641a9ffc9dff",
+   "start": 34.968,
+   "end": 52.453,
+   "used_as": "cell 4: man at the apparatus turning to look; painted mummy case, then its X-ray"
+  },
+  {
+   "id": "circles-still.json",
+   "title": "about 30-40 stills of round objects from the cache, chosen by looking, registered with measure.py",
+   "author": "via movingimagearchive.com",
+   "license": "per item, as above; anything marked copyrighted or non-free is not used",
+   "source_url": "per item page",
+   "used_as": "cell 5: the pressed discs"
+  },
+  {
+   "id": "LoC",
+   "title": "one Library of Congress scan of plain or laid paper / endpaper with 'no known restrictions', chosen by cell 3",
+   "author": "Library of Congress",
+   "license": "public domain / no known restrictions, item-level statement recorded",
+   "source_url": "item permalink",
+   "used_as": "cell 3: stock for the ochre cover (if no item resolves, the stock is handmade in code and that is written down)"
+  }
+ ],
+ "cell_deliverables": "each cell delivers cells/<name>/: build.py (renders its frames from sources/ and state/), scene.mp4 (960x960, 24 fps, its own sound), cause-strip.png (a silent, textless run of its causal frames, tested on a fresh reader before assembly), proof.json (each SCION proof below with evidence label and the numbers), credits.json, and its additions to state/strata.json and ledger.json. No wavs, no branch copies committed.",
+ "cells": [
+  {
+   "name": "lift",
+   "frames": [
+    0,
+    263
+   ],
+   "seconds": [
+    0,
+    11
+   ],
+   "scions": [
+    "B52",
+    "S126",
+    "S184"
+   ],
+   "task": "POTTERY ca. 1926, source 0 to about 5.3 s. Cut the woman (head, both arms), the cup and the wheel head out as separate layers with GrabCut frame by frame (B29; no SAM model is installed) and stage them on the bare sheet as Gilliam cut-outs: pin the wheel, slide the arms, substitute cup poses, shoot on ones and twos with holds (B52: write the craft-to-digital lexicon you actually used). Shots: (1) medium, her face and hands readable, she sets the cup on the wheel and bends to it; (2) close, cup foot at least a third of the frame wide, she works; (3) medium, she lifts the cup away and her arm leaves the frame; (4) close on the sheet: a black ring where the cup stood, alone, at least 36 frames, nobody in frame. The ring is the measured contour of the cup-foot matte over the resting frames, nothing else. S126: the 1926 print's own vignette, gate weave and dirt are measured and kept attached to the cut-outs as typed historical features; no defect is introduced; the sheet itself has none. S184: open state/strata.json with typed contexts (wheel head, cup 1 at rest, ring 1) and relations marked observed or inferred. Sound: the clip is silent; use foraged room sound and foraged transients for set-down and lift, and say which.",
+   "proof": "B52: every mechanic used (pin, slide, substitute, hold) is listed with the frame it occurs on and is observable in the frames; uncertain steps are labelled inference. S126: a table of historical features per cut-out with source frame numbers, and a diff showing zero introduced defects on the bare sheet (paper pixels outside mattes and lines equal the paper colour). S184: strata.json validates: no cycle in the over/under relation, every relation tagged observed or inferred, ring 1 has cup 1 as its only parent. Perceptual: shown shot 4 alone, a fresh reader says a cup or round thing stood there and was taken away."
+  },
+  {
+   "name": "put-back",
+   "frames": [
+    264,
+    575
+   ],
+   "seconds": [
+    11,
+    24
+   ],
+   "scions": [
+    "B31",
+    "S049",
+    "S043",
+    "S198"
+   ],
+   "task": "The defining beat, POTTERY source about 3.8 to 6.5 s, wheel-stabilised. S198 first: before measuring, write predictions.json with two rivals (H-hit: cup 2 lands within 2 source px of cup 1's foot centre, the ring stays hidden; H-miss: it lands further off, a crescent shows) and what each would put on screen; then measure. (a) S049: run the lift frames in reverse order, as a projector fed tail-first; the cup comes down onto ring 1 and covers it exactly; hold at least 24 frames with no line visible. (b) hard cut, same framing, forward: lift, ring, her reach to the tray, the second set-down at its true stabilised source position. (c) cut closer: cup foot and crescent, the crescent at least 90 px at its widest and the foot at least a third of the frame; she bends back to work. S043: render the two outcomes in the identical framing and report them separately (registration error in px for each; whether a line is visible), never as one score. B31: trimap and fractional alpha on the cup rim, her fingers and hairline so that the foot sits against a black line without a halo; premultiplied compositing. Write state/miss.json. If the measured miss is under 2 source px, do not fake one: record H-hit as the outcome and file an amendment.",
+   "proof": "S049: the reversed run is a bijection onto the forward lift frames (frame hashes equal, order exactly reversed, count preserved); measured. S043: two-row table, one row per outcome, with registration error and line-visible yes/no kept apart; the reversed outcome has error 0 px and no visible line for at least 24 frames, the forward outcome has the measured error and a visible crescent. S198: predictions.json has an earlier file time and hash than miss.json, and the outcome is filed as confirm, refute or inconclusive. B31: no coloured or light halo at playback size on cup rim against paper and against black, checked on three stress frames. Perceptual: from the silent strip alone a fresh reader says the cup was put back twice, once on its mark and once beside it."
+  },
+  {
+   "name": "cover",
+   "frames": [
+    576,
+    839
+   ],
+   "seconds": [
+    24,
+    35
+   ],
+   "scions": [
+    "B50",
+    "S021",
+    "S183"
+   ],
+   "task": "Command Performance (1942), source 0 to about 8.5 s: a hand tips a beaker and dark lacquer pours and spreads into a round pool. Stage it on the sheet over the cup-2 position, the ring and its crescent already there. Keep the hand, the beaker and the falling stream photographic (cut out). The pool itself is a derivation (S021): source frame, sample (threshold and contour of the dark pool per frame, all about 200 frames, no interpolation), encoding (the contour polygon), transform (the recorded sheet placement and scale from the stage contract), print (cut the polygon out of ochre paper stock). The stock is one Library of Congress scan with its item permalink and rights statement resolved (B50); the motion is the footage's, the material is sourced, and the ledger says which is which. The pool's placement and final size are fixed by the stage contract before rendering, so where its edge stops against the crescent is not adjusted by eye. Shots: medium with hand and beaker; close on the pool front reaching and swallowing the ring; close on the crescent that it does not reach, paper inside. While the pool covers a stretch of ring, that stretch is hidden: no show-through in this cell. S183: every pool frame has used/generated edges from source frame hash to polygon to printed frame.",
+   "proof": "S021: one printed frame is traced end to end (source frame hash, threshold, polygon vertex count, transform, stock id, output hash) and the table separates variation due to computation (threshold, contour) from variation due to printing (stock, cut). B50: item permalink, rights advisory text and crop coordinates recorded; sourced object and invented motion are distinguished in the ledger; no historical caption invented. S183: the derivation graph for the cell is acyclic, has no node without a source hash, and marks claims apart from logged tool events. Structural: in the last frame of the cell the crescent outside the pool has at least 95 percent pure paper pixels inside it and the ring arc under the pool has zero visible line pixels. Perceptual: a fresh reader says something is being poured over the mark and does not quite cover it."
+  },
+  {
+   "name": "see-through",
+   "frames": [
+    840,
+    1079
+   ],
+   "seconds": [
+    35,
+    45
+   ],
+   "scions": [
+    "B54",
+    "S232",
+    "S121",
+    "S184"
+   ],
+   "task": "Photography (1946). (1) Medium: the man at the apparatus bends to it and turns to look, at least 48 frames, hands and face readable. (2) The painted mummy case, upright, at least a third of the frame; hard cut to its X-ray in the same outline, as the 1946 film has it (if the source joins them with a dissolve, cut on either side of it and say so). (3) Hard cut to the sheet, close on the ochre pool: over about 30 frames the ring arc under the pool comes back in full black, drawn progressively along its length from the uncovered crescent inward, never faded in; then the wheel-head contour likewise. The line that returns is not redrawn by hand: it is rendered by querying state/strata.json for contexts beneath the pool (S184) and rebuilding the shot only from ledger.json sources and operations (B54). The two rings cross without an over/under being given. S232: record the X-ray shot as a dated apparatus with evidence, the query-render as its reconstruction, and the deviations between them (an X-ray passes through matter; this passes through a record of what was laid down). S121: the case/X-ray pair is a quoted fragment with its page and timecodes; the link from it to the sheet is tagged inferred and at least one alternative link is filed. The apparatus narration is not used as sound.",
+   "proof": "B54: the see-through shot is rebuilt from ledger.json alone in a clean directory and matches the delivered frames (hash-equal or max pixel difference reported); no orphan layers; every derivative has parent links. S184: the returned line pixels equal the stored ring-1 and wheel contexts clipped to the pool matte (IoU reported); the A/B crossing is stored as an uncertain relation and at least two compatible orderings are listed. S232: one record with site, date, evidence, operating principle, reconstruction and deviation; no claim that the 1946 machine is modelled. S121: fragment record with provenance; primary fragment and inferred relation are separate fields; one alternative constellation kept. Perceptual: a fresh reader says the mark shows through the cover, and connects it with the X-ray."
+  },
+  {
+   "name": "press",
+   "frames": [
+    1080,
+    1391
+   ],
+   "seconds": [
+    45,
+    58
+   ],
+   "scions": [
+    "B4",
+    "B51",
+    "S120",
+    "S131"
+   ],
+   "task": "Command Performance (1942), source about 12 to 18 s: the man lifts the round lid, carries it and closes the press; then the close shot of the lid with its handle. Shots: (1) medium, the man swings the lid over and down, body large, at least 60 distinct frames; (2) close, the lid lands (real sound from the clip); (3) the run: 30 to 40 foraged stills of round things from circles-still.json, chosen by looking and each nameable (plate, wheel, clock, coin, drum, record), each registered to the disc position with measure.py and cut to its own circle, 2 to 4 frames each with two deliberate holds of at least 18 frames (B4): every one has ring 1 across it in full black at the same sheet position, and the crescent beside it holds paper. The photographs occupy the disc area only. The last print of the run is the plain ochre paper disc. (4) Final 72 frames: the card's mark and nothing else, lines circle-fitted, at the geometry in ref/geometry.json frame_960, with the measured miss length standing. S131: write contract.json before building the run: what every print must preserve (ring 1 at fixed sheet coordinates, full black, paper in the crescent, disc radius) and what may vary (the photograph, its registration residual), with an automated test per clause. S120: build the run in two orders under different relational criteria (by source date; by tonal rhyme), keep both as versioned panels with image ids and adjacencies, choose one and keep the abandoned one. B51: no access to the Academy's Mouris holdings is claimed; work from public description only, mark that boundary, and write how this run differs in composition from Frank Film. Sound: the press room, continuous, a real transient on each hold.",
+   "proof": "B4: 25 to 50 images, exactly two holds, the recurring motif (the ring) present on every image; pulse table with frame counts; perceptual: after one pass through the frames a fresh reader names what recurs. S131: contract.json tests pass on every print (ring pixel set identical across prints, crescent at least 95 percent paper, radius within 2 px), and clauses that are judgements are marked as such. S120: two panel versions on disk with image ids, crops and adjacencies; the abandoned one is kept and named. B51: evidence-boundary statement and differentiation statement present; no claim of having viewed inaccessible holdings; no source film republished. Structural: final frame against ref/card.png mark geometry within 3 percent of frame for the three centres and radii, apart from the miss length, which is the measured one."
+  }
+ ],
+ "editor_scions": [
+  "S183",
+  "S215",
+  "S273",
+  "S274",
+  "S198",
+  "B54",
+  "B29",
+  "B30",
+  "B31"
+ ],
+ "editor_task": "Assemble the five scenes in order with hard cuts only on the one sheet; no dissolves, no fades except a single fade-out of sound at the end. Before assembly, collect each cell's cause-strip and put it, silent and textless, to a fresh reader (S273: rule compliance and unprompted recognition are tested separately; keep the reader records; also cut a control in which ring 1 is removed from every frame after cell 1 and check that readers of the control cannot answer the questions). Keep state/strata.json consistent across cells and refuse a cell that deletes or moves an earlier context. Merge the cells' ledgers into ledger.json (S183) and write the chain of reference for the ring from the 1926 source frames to the final frame, stating what each step preserves, adds and discards (S215). Run the audit: every on-screen layer has a parent in the ledger (B54); every matte lists its method (B29 GrabCut and B31 matting; B30 SAM 2 is not installed and is not claimed). S274: write a short operator record per SCION: instruction version read, what was run, proof artifact, verdict; any SCION only named is listed as not run. S198: file the frozen predictions and outcomes from cell 2 and add one for the whole film (the control cut). Sound: one continuous real room bed from the Command Performance clip under the whole film, foraged transients on acts, no speech, no synthesized tones standing in for a room, no digital silence over 0.5 s. Check: 40-75 s, under 8 MB, no shot looping fewer than 24 distinct frames, the decisive object at least a third of the frame in each cell's key shot, shot scale changes at least every 6 s. Write credits.json and assembly.md with evidence labels; never 'watched' or 'heard'.",
+ "not_enacted": [
+  "B49 Getty & Smithsonian Open-Content Atelier: api.si.edu and www.getty.edu did not answer from this session (curl returned no HTTP status on 2026-12-04) and neither host is on the reachable list. Nothing is taken from them and nothing is credited to them. Its role (a rights-resolved stock for the ochre cover) is done through B50 Library of Congress instead.",
+  "B30 SAM 2 (backbone): no SAM model is installed. All segmentation is cv2.grabCut plus manual seeds and threshold mattes, and is labelled so.",
+  "B51 Academy Mouris Collection is enacted only in part: its research boundary, permissions and differentiation statements. Studying an authorised excerpt of the holdings is not possible here and is not claimed.",
+  "S049 Reversible Cinema Apparatus is enacted as an operating-mode change on a shared strip of frames (forward and tail-first transport with frame bijection). No claim is made about the mechanism or history of Cinematographe serial no. 8.",
+  "S232 Deep Time Apparatus Lab is enacted on one dated shot in the cache (the 1946 X-ray sequence) and one reconstruction; the case chapter in Zielinski was not read in this session and no claim rests on it.",
+  "Independent human viewing: nobody in this swarm can watch in real time with sound. Reader and critic verdicts are from frames and from measured audio only."
+ ],
+ "acceptance": [
+  {
+   "id": "B1",
+   "kind": "blocking",
+   "evidence": "perceptually judged",
+   "text": "The sentence is enacted, not captioned. From the film's frames alone, with no title and no text, a fresh reader says that a mark left when a cup was lifted is still there under or on everything that comes after, including the discs at the end. No on-screen type anywhere."
+  },
+  {
+   "id": "B2",
+   "kind": "blocking",
+   "evidence": "perceptually judged",
+   "text": "Something could go otherwise and is seen to. In cell 2 both outcomes are on screen in the same framing: the cup returned exactly onto its ring with no line visible for at least 24 frames, then the cup set down beside the ring with a crescent showing. A fresh reader, from the silent strip, says the cup was put back twice with different results. The cup foot is at least a third of the frame in the close shot and the woman's hand does the placing in view."
+  },
+  {
+   "id": "B3",
+   "kind": "blocking",
+   "evidence": "measured",
+   "text": "The reserved absences stay empty. In every frame, the area inside ring 1 that is not under the disc or pool, and the area inside the wheel contour that is not under a cut-out, is at least 95 percent paper colour (within 6 levels per channel), apart from cut-outs of hands and tools passing through in cells 1-3. No photograph is ever placed inside a ring's crescent. Lines are full black or absent: no line pixel is alpha-blended against ochre or paper beyond its antialiased edge."
+  },
+  {
+   "id": "B4",
+   "kind": "blocking",
+   "evidence": "structurally verified",
+   "text": "Every trace is real. Each black line on the sheet is the contour of a matte that occupied that sheet position in an earlier frame, recorded in state/strata.json with its parent; the miss vector is the measured one with its length unaltered; no context is deleted or moved after it is laid down. The ledger rebuilds the see-through shot. All picture is foraged footage genuinely cut out and animated (at least one frame-by-frame sequence per cell) or handmade in code; no generated imagery, no text-to-speech, no filter faking a look."
+  },
+  {
+   "id": "B5",
+   "kind": "blocking",
+   "evidence": "perceptually judged",
+   "text": "It holds beside the card. The last 72 frames are the mark and nothing else, clean: large line ring, ochre disc inside it, same-size line ring displaced and crossing both, lines whole across the ochre, paper in the crescent, paper, black and ochre only. Put next to ref/card.png it reads as the same sign, and the film before it reads as how that sign came about."
+  },
+  {
+   "id": "B6",
+   "kind": "blocking",
+   "evidence": "perceptually judged",
+   "text": "Something is at stake until the end. Shown only cells 3-5 (frames 576-1391), a fresh reader can say what is being done to the mark in each (poured over, looked through, pressed again) and that it is still there after each. No shot loops fewer than 24 distinct frames; sound is continuous real room sound with no digital silence over 0.5 s."
+  },
+  {
+   "id": "A1",
+   "kind": "advisory",
+   "evidence": "perceptually judged",
+   "text": "Each cell is a visibly different operation with a different shot grammar (cut-out bench scene; reversal and replay; pour; apparatus and reveal; rapid run), not one mechanic with new pictures."
+  },
+  {
+   "id": "A2",
+   "kind": "advisory",
+   "evidence": "perceptually judged",
+   "text": "Faces and hands are readable in at least one shot of every cell that has a person, and shot scale changes at least every 6 s."
+  },
+  {
+   "id": "A3",
+   "kind": "advisory",
+   "evidence": "measured",
+   "text": "Each source's own film substrate stays with its cut-outs and none is added to the sheet; the film is 40-75 s, under 8 MB, 960x960 at 24 fps; committed folder under 50 MB."
+  },
+  {
+   "id": "A4",
+   "kind": "advisory",
+   "evidence": "structurally verified",
+   "text": "Every cast SCION assigned to a cell has a proof.json entry with numbers and an evidence label, or a written statement that it was not run."
+  }
+ ],
+ "reader_questions": [
+  "In the first ten seconds, what does the woman do, and what is left on the surface when her hand has gone?",
+  "The cup comes back down more than once. What is different between the times, and what can you see on the surface after each?",
+  "Later something is poured. What does it do to what was already on the surface? Is anything left uncovered, and what is inside it?",
+  "After the man looks into his machine, what changes about the poured patch?",
+  "Near the end a man closes a heavy lid and a quick run of round things follows. What do all of them have in common?",
+  "Was there a moment when the surface looked as if nothing had ever happened on it? What made that possible?",
+  "Describe the last image. Where did each of its parts come from in what you saw before?",
+  "In one sentence, what is the film saying?"
+ ],
+ "intended_reading": "A cup is lifted and leaves a ring. Put back exactly, by running time backward, it hides the ring and the surface looks new; put down again in the ordinary way it lands beside the ring, and from then on the ring cannot be lost. A pour covers most of it and leaves a crescent of bare paper outside its edge; a look through the pour finds the rest of it underneath; a press makes disc after disc and every one has the ring on it. The last image is the ring, the disc that missed it, and the edge of the wheel they both stood on. Whatever is made on a surface that has been used before carries what was there, and it goes on into what is made next: every world carries traces of another. The only clean slate in the film is the one made by reversing it."
+}

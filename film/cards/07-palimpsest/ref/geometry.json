@@ -1,0 +1,21 @@
+{
+ "card_crop": {"plate": "field-atlas/media/V057.webp", "box_xyxy": [366, 365, 727, 728], "size": [361, 363]},
+ "evidence": "measured from ref/card.png with PIL/cv2 (colour threshold, HoughCircles, extents read from a 4x zoom); +-2 card px",
+ "mark_card_px": {
+  "A_large_line_ring": {"cx": 171, "cy": 147, "r": 87, "stroke": 2.6, "fill": "none (bare paper inside)"},
+  "ochre_disc": {"cx": 188, "cy": 157, "r": 67, "fill": "ochre, flat, slight paper mottle"},
+  "B_line_ring": {"cx": 219, "cy": 165, "r": 69, "stroke": 2.6, "fill": "none"}
+ },
+ "relations": [
+  "B has the same radius as the ochre disc (69 vs 67) and is displaced from it by about (+31, +8) card px = 0.47 disc radii, right and slightly down: B reads as the disc's own outline standing where the disc is not",
+  "the ochre disc lies inside A and nearly touches A's inner edge at the right and at the bottom",
+  "B crosses A: about a third of B lies outside A, enclosing bare paper",
+  "both black lines are fully visible across the ochre; nothing on this card hides anything else",
+  "where A and B cross, neither line is drawn over the other: their order cannot be read",
+  "no green and no red on this card: paper, black, ochre only"
+ ],
+ "frame_960": {"map": "X = 480 + (x-186)*3.6 ; Y = 480 + (y-146.5)*3.6",
+  "A": {"cx": 426, "cy": 482, "r": 313}, "disc": {"cx": 487, "cy": 518, "r": 241}, "B": {"cx": 599, "cy": 547, "r": 248}, "stroke": 9},
+ "palette_rgb": {"paper": [249, 241, 230], "black": [29, 22, 7], "ochre": [188, 136, 46]},
+ "counterpart_V059": "none by this name; ref/card-b.png is deliberately absent (see ref/card-b.txt)"
+}

@@ -104,21 +104,21 @@ res['B2'] = dict(first_frame_mad_pre_encode=float(np.abs(rdp(PRE, FA0) - rdp(PRE
 im = cv2.imread(os.path.join(DEC, '%05d.png' % (N - 1)))[..., ::-1].astype(np.int16)
 def kasa(P):
     A = np.c_[2 * P[:, 0], 2 * P[:, 1], np.ones(len(P))]; c = np.linalg.lstsq(A, (P.astype(float) ** 2).sum(1), rcond=None)[0]; return float(c[0]), float(c[1]), float(math.sqrt(c[2] + c[0] ** 2 + c[1] ** 2))
-blk = (np.abs(im - BLACKC).max(2) < 40).astype(np.uint8); blk[:150] = 0; blk[650:] = 0; och = (np.abs(im - OCHREC).max(2) < 40).astype(np.uint8)
+blk = (np.abs(im - BLACKC).max(2) < 40).astype(np.uint8); blk[:150] = 0; blk[650:] = 0; lum_ = im.astype(np.float32).mean(2); och = ((lum_ > 65) & (lum_ < 170)).astype(np.uint8); och[:150] = 0; och[650:] = 0   # by lightness: the encode gives a 2-4 px rim beside paper paper chroma, so a colour mask reads the ochre 3 px small
 fit = {}
 for name, mk in (('black', blk), ('ochre', och)):
     cs = cv2.findContours(mk, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_NONE)[0]; c = max(cs, key=len)[:, 0, :]
-    hull = cv2.convexHull(c)[:, 0, :]; fit[name] = kasa(hull)
+    hull = cv2.convexHull(c)[:, 0, :]; up = lambda P: P[P[:, 1] < P[:, 1].min() + 0.6 * (P[:, 1].max() - P[:, 1].min())]; fit[name] = kasa(up(hull))
     filled = np.zeros_like(mk); cv2.drawContours(filled, [hull], -1, 1, -1); inner = (filled > 0) & (mk == 0)
     n, lab, st, _ = cv2.connectedComponentsWithStats(inner.astype(np.uint8)); b = 1 + int(np.argmax(st[1:, 4])); ic = max(cv2.findContours((lab == b).astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0], key=len)[:, 0, :]
-    fit['hollow' if name == 'black' else 'middle'] = kasa(cv2.convexHull(ic)[:, 0, :])
+    fit['hollow' if name == 'black' else 'middle'] = kasa(up(cv2.convexHull(ic)[:, 0, :]))
 exp = dict(black=RB, hollow=RH, ochre=RO, middle=RM)
-core = lambda mk: cv2.erode(mk, np.ones((9, 9), np.uint8)).astype(bool)
+core = lambda mk: cv2.erode(mk, np.ones((13, 13), np.uint8)).astype(bool)
 res['B5'] = dict(frame=N - 1, fitted={k: [round(q, 2) for q in v] for k, v in fit.items()}, radius_error_px={k: round(fit[k][2] - exp[k], 2) for k in exp},
                  bottom_y={k: round(fit[k][1] + fit[k][2], 2) for k in exp}, tangent_y=GEO['stage_px']['tangent_point'][1],
                  black_mean_rgb=[float(q) for q in im[core(blk)].mean(0)], ochre_mean_rgb=[float(q) for q in im[core(och)].mean(0)],
                  black_dev=float(np.abs(im[core(blk)].mean(0) - BLACKC).max()), ochre_dev=float(np.abs(im[core(och)].mean(0) - OCHREC).max()),
-                 note='radii fitted on a 4:2:0 decoded frame; inner circles fitted from the hull of the inner region, +-1 px; "stronger than a held still of the card" is for an independent critic: unknown')
+                 note='radii fitted on a 4:2:0 decoded frame; circles fitted (Kasa) on the upper 60 percent of each hull only, because all four are tangent at the bottom and the rings vanish there; "stronger than a held still of the card" is for an independent critic: unknown')
 res['B5']['measured_pass'] = bool(all(abs(q) <= 2 for q in res['B5']['radius_error_px'].values()) and res['B5']['black_dev'] <= 8 and res['B5']['ochre_dev'] <= 8)
 # type before the end card: structural (no type layer exists before E2 in build/film.py)
 res['type'] = dict(first_type_frame=SEG['E']['first_type_frame'], t=SEG['E']['first_type_frame'] / 24.0, pieces=len(edl['end_card']['type']['pieces']), source='ink coverage of ref/card.png rows %s, enlarged x%.4f' % (GEO['type_rows_card_px'], GEO['stage_px']['scale']))

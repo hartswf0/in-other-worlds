@@ -8,6 +8,8 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE);
 import wall as W, ring as R
 FILM = os.path.join(ROOT, 'film.mp4'); FE = os.path.join(ROOT, 'frames-editor'); os.makedirs(FE, exist_ok=True)
 EDL = json.load(open(os.path.join(HERE, 'edl.json'))); SEG = {s['seg']: s for s in EDL['segments']}
+# r1: the film re-cuts cell 3 (S1 = cell frames 36-50, O = outside shot, S2 = cell frames 65-93); 'S' is an alias whose first frame is where cell frame 0 would fall
+SEG['S'] = {'film_frames': [SEG['S1']['film_frames'][0] - 36, SEG['S2']['film_frames'][1]]}
 G = json.load(open(os.path.join(ROOT, 'ref', 'geometry.json')))
 PAPER = np.array(G['colours_rgb']['paper'], np.float32); GREEN = np.array(G['colours_rgb']['green'], np.float32); INK = np.array(G['colours_rgb']['type_ink'], np.float32)
 SR = 48000; FPS = 24
@@ -133,8 +135,8 @@ M['controls'] = {
                           'blind_A_B_reading': 'not run: owed; key sealed outside the cell'}}
 
 # ---- S198: silent, textless 24-frame runs of each cause, cut from the film; questions and falsifiers fixed here before any reading
-RUNS = {'knock': SEG['K']['film_frames'][0] + 4, 'arms': SEG['H']['film_frames'][0] + (165 - 34), 'slide': SEG['S']['film_frames'][0] + 20,
-        'entry': SEG['E']['film_frames'][0] + 24, 'second_gap': SEG['G1']['film_frames'][0] + 40}
+RUNS = {'knock': SEG['K']['film_frames'][0] + 4, 'arms': SEG['H2']['film_frames'][0] + 6, 'slide': SEG['S1']['film_frames'][0],
+        'entry': SEG['E1']['film_frames'][0], 'second_gap': SEG['G1']['film_frames'][0] + 40}
 PRE = {
  'knock': {'question': 'What is the person doing, to what, and what happens to that thing?', 'counts_for': 'a man hits, slaps, knocks or pounds on a wall or door and it does not open',
            'counts_against': ['it is described as waving, signalling, painting or leaning', 'the green is not named as a wall, door or barrier', 'the wall is said to open or change state', 'the reader mentions flicker or a glitch as the main event']},

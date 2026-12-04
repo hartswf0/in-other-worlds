@@ -1,16 +1,16 @@
 {
  "card": "03 The Nested World",
  "film": "film.mp4",
- "film_sha256": "fb25679da9cff1948714672b500005495d753c7a6445b907ac8f6642c81fe6d8",
+ "film_sha256": "4e38724804b0769b7b967147895d975a9ddaad494c8b0b00cf7d574382c05b45",
  "format": {
   "width": 960,
   "height": 960,
   "r_frame_rate": "24/1",
   "vcodec": "h264",
   "acodec": "aac",
-  "nb_frames": 1388,
-  "duration_s": 57.833333,
-  "bytes": 7546855
+  "nb_frames": 1289,
+  "duration_s": 53.708333,
+  "bytes": 7484109
  },
  "labels": [
   "measured",
@@ -18,7 +18,7 @@
   "perceptually judged",
   "unknown"
  ],
- "note": "Nothing was played in real time with sound by anyone. Picture claims are from frames; sound claims are level and voicing measurements. No blind reader and no independent critic has seen this assembly.",
+ "note": "Repair round 1. Nothing was played in real time with sound by anyone. Picture claims are from frames; sound claims are level and voicing measurements. Checkpoint r0 was read by two blind readers and one critic (verdict inconclusive); nobody independent has seen r1.",
  "constraint_proof_table": [
   {
    "id": "B1",
@@ -29,19 +29,19 @@
     "distinct_frames_from_release_to_cut": 78,
     "ochre_disc_width_fraction_at_release": 0.478,
     "hand_at_release": "cell put reports about 0.10 of frame area and 0.4 of frame width (cells/put/proof.md)",
-    "type_before_end_card": "none (first type at 54.08 s)"
+    "type_before_end_card": "none (first type at 49.54 s)"
    },
    "control": "silent textless strip frames-cause/put.jpg; cell refuse hand-set composites as the no-law control",
-   "verdict": "NOT ESTABLISHED: fall and rocking clause met (measured); hand under a third of the frame by area (not met); stranger test not run by anyone (unknown)"
+   "verdict": "fall and rocking clause met (measured); hand under a third of the frame by area (not met as written); both blind readers of r0 said without help that a hand carried the small ring into the large one, let go, and it dropped, rocked and came to rest at the bottom (perceptually judged by them from frames). The shot is unchanged in r1"
   },
   {
    "id": "B2",
    "kind": "blocking",
    "label": "perceptually judged",
-   "proof_scene": "film 20.00-32.00 s (segment R, cell refuse runs A and B)",
+   "proof_scene": "film 20.00-28.58 s (segments R.A, R.hold, R.B; cell refuse runs A and B)",
    "measured": {
     "first_frame_mad_pre_encode": 0.0,
-    "first_frame_mad_decoded": 0.08625651150941849,
+    "first_frame_mad_decoded": 0.009230324067175388,
     "runA_last_shown": {
      "ochre": [
       505.888,
@@ -80,102 +80,109 @@
     }
    },
    "control": "build/prereg.json falsifiers F1-F4, written before render; cells/refuse/world/fork_result.json",
-   "verdict": "measured clauses met (first frames identical before encode, two end states, 36 bearing frames, grip failure and roll-off inside one shot); \"blind readers describe both outcomes\": unknown, no blind reader"
+   "verdict": "measured clauses met (first frames identical before encode, two end states, 36 bearing frames, grip failure and roll-off inside one shot). Blind readers of r0 described both outcomes (small into large rests nested; large onto small fails and the large one leaves), and both found the press passage flickery: the black ring's hanging hollow swings frame to frame under the law. NOT REPAIRED in r1 (it needs a damped re-run of the cell's simulation and its whole proof chain). r1 adds a 14-frame hold of the identical start so the reset reads as a second try; no blind reader has seen r1"
   },
   {
    "id": "B3",
    "kind": "blocking",
    "label": "measured",
-   "proof_scene": "every film frame with a hollow or a middle: 714 frames, per shot in proof/audit_results.json",
+   "proof_scene": "every film frame with a hollow or a middle: 728 frames, per shot in proof/audit_results.json",
    "measured": {
     "bad_px_decoded_mp4": {
-     "edge2": 178090,
-     "edge4": 19959,
-     "edge6": 5034
+     "edge2": 108,
+     "edge4": 13,
+     "edge6": 2
     },
     "bad_px_pre_encode": {
-     "edge2": 34762,
-     "edge4": 3054,
-     "edge6": 566
+     "edge2": 0,
+     "edge4": 0,
+     "edge6": 0
     },
     "per_shot_edge2_decoded": {
-     "P2": [
-      10057,
-      21389,
-      35
+     "P.CLOSE": [
+      1,
+      8,
+      8
      ],
-     "P3": [
-      661,
-      2167,
-      22
+     "P.WIDE": [
+      0,
+      0,
+      5
      ],
      "R.A1": [
-      1008,
+      1,
       0,
-      79
+      7
      ],
      "R.A2": [
-      2608,
-      4719,
-      32
+      0,
+      0,
+      6
      ],
      "R.B1": [
-      186,
       0,
-      9
+      0,
+      2
      ],
      "R.B2": [
-      137,
       0,
-      16
+      0,
+      3
      ],
      "R.B3": [
-      704,
       0,
-      10
+      0,
+      3
      ],
      "T.WIDE": [
-      21984,
-      53882,
-      51
+      14,
+      71,
+      12
      ],
      "T.CLOSE": [
-      15801,
-      39719,
-      70
+      1,
+      6,
+      10
      ],
-     "E1": [
-      150,
-      669,
-      13
-     ],
-     "E2": [
-      114,
-      515,
-      13
-     ],
-     "E3": [
-      96,
-      407,
-      13
-     ],
-     "E4": [
-      192,
-      925,
-      14
+     "END": [
+      5,
+      1,
+      8
      ]
     },
     "house_screen": {
-     "inset_px": 92188,
-     "final_run_of_frames_with_inset_all_paper": 0,
-     "non_paper_px_in_last_36_frames": 12,
-     "max_per_frame_last_36": 1,
-     "pass_": false
+     "inset_px": 61628,
+     "frames_after_sixth_press": 36,
+     "non_paper_px": 0,
+     "max_per_frame": 0,
+     "pass_": true,
+     "control_frame_before_sixth_press_non_paper_px": 61628
     },
-    "note": "pre-encode figure is dominated by cell turn, whose only store is its own H.264 clip; apart from turn the pre-encode frames have 17 px, all in refuse A1 (the thumb tip, reported by the cell). Worst turn frame inspected: isolated specks next to moving edges, nothing drawn in a zone (frames-check/turn_worst.jpg)."
+    "matte_trims": [
+     {
+      "cell": "refuse",
+      "cell_frame": 29,
+      "px": 17
+     }
+    ],
+    "encode": {
+     "crf": 9.0,
+     "tried": [
+      [
+       9.0,
+       7484109
+      ]
+     ],
+     "bytes": 7484109,
+     "preset": "slow",
+     "x264_params": "keyint=24:psy-rd=0,0:aq-mode=0:chroma-qp-offset=-4:zones=0,47,b=0.12/48,119,b=0.12/120,167,b=0.2/168,227,b=0.12/228,287,b=0.12/686,714,b=0.2/715,774,b=0.12/985,1002,b=0.12/1003,1015,b=0.2/1016,1076,b=0.2/1077,1168,b=0.2",
+     "audio": "aac 72k mono",
+     "yuv": "made in build/film.py to_yuv420 (paper-preserving chroma on paper-stage frames)"
+    },
+    "note": "r1: cell turn is taken from lossless frames; the 4:2:0 planes are made in build/film.py so that no black or ochre chroma sample is averaged into a paper zone; bits are moved from the full-frame archive shots to the frames that hold the zones. The thumb tip in refuse A1 is trimmed at the middle edge (logged)."
    },
-   "control": "zones displaced 60 px on one frame: 50485 bad px, so the audit can fail",
-   "verdict": "FAIL as written on the mp4 (2 px edge, 6 levels): codec ringing and chroma bleed at flat edges. No object, hand, picture, tint or type is in either zone in any frame audited before encode, except 17 antialiased thumb pixels in one frame. The cap cut lands on the end card (paper); the sixth press shows paper (12 px over 36 frames at the matte edge, 1 per frame)."
+   "control": "zones displaced 60 px on one frame: 49691 bad px, so the audit can fail; house screen one frame before the sixth press: 61628 non-paper px",
+   "verdict": "FAIL as written on the mp4 (2 px edge, 6 levels): 108 non-paper px remain. The cap cut lands on the end card (paper). The sixth press shows paper in the set inside her room: 0 non-paper px over 36 frames. Outside the audited geometry and declared: trial 1 puts a mirror with a face inside a photographic ring (not the mark), and the mirror face in cell look-in now appears alone on paper, not at the bottom of the empty rings. Decoded with ffmpeg default swscale; another decoder's chroma upsampling may differ by a level or two."
   },
   {
    "id": "B4",
@@ -187,14 +194,14 @@
      "acyclic": true,
      "control_injected_back_edge_detected": true,
      "dangling_edges": 0,
-     "nodes": 57,
-     "edges": 123,
+     "nodes": 64,
+     "edges": 132,
      "nodes_without_hash": [],
      "source_nodes_not_reaching_film": [],
      "rebuild_end_card_from_records_matches_frame_hashes": true,
      "rebuild_sampled_frames_from_stores": {
-      "tried": 45,
-      "identical": 45
+      "tried": 65,
+      "identical": 65
      }
     },
     "rest_contact_error_px": {
@@ -213,61 +220,61 @@
    "id": "B5",
    "kind": "blocking",
    "label": "perceptually judged",
-   "proof_scene": "film 52.83-57.83 s (end card)",
+   "proof_scene": "film 48.71-53.71 s (end card, 120 frames)",
    "measured": {
-    "frame": 1387,
+    "frame": 1288,
     "fitted": {
      "black": [
       476.88,
-      401.38,
-      239.64
+      401.36,
+      239.61
      ],
      "hollow": [
       476.89,
-      451.94,
-      189.79
+      451.91,
+      189.78
      ],
      "ochre": [
       476.88,
-      506.12,
-      134.91
+      506.09,
+      135.09
      ],
      "middle": [
-      477.65,
-      545.72,
-      95.78
+      477.64,
+      545.91,
+      95.52
      ]
     },
     "radius_error_px": {
-     "black": -0.36,
-     "hollow": 0.19,
-     "ochre": -0.29,
-     "middle": 0.28
+     "black": -0.39,
+     "hollow": 0.18,
+     "ochre": -0.11,
+     "middle": 0.02
     },
     "bottom_y": {
-     "black": 641.02,
-     "hollow": 641.72,
-     "ochre": 641.03,
-     "middle": 641.5
+     "black": 640.96,
+     "hollow": 641.69,
+     "ochre": 641.17,
+     "middle": 641.43
     },
     "tangent_y": 641.8,
     "black_mean_rgb": [
-     29.995969048047506,
-     29.99764261292064,
-     25.00527262911643
+     29.999364877738966,
+     29.99992060971737,
+     24.99992060971737
     ],
     "ochre_mean_rgb": [
-     158.99990979207072,
-     112.01357629335618,
-     39.001984574444094
+     158.99878732757313,
+     112.0025264008893,
+     38.99919155171543
     ],
-    "black_dev": 0.9947273708835702,
-    "ochre_dev": 1.9864237066438193,
-    "note": "radii fitted on a 4:2:0 decoded frame; inner circles fitted from the hull of the inner region, +-1 px; \"stronger than a held still of the card\" is for an independent critic: unknown",
+    "black_dev": 1.0000793902826288,
+    "ochre_dev": 1.9974735991107053,
+    "note": "radii fitted on a 4:2:0 decoded frame; circles fitted (Kasa) on the upper 60 percent of each hull only, because all four are tangent at the bottom and the rings vanish there; \"stronger than a held still of the card\" is for an independent critic: unknown",
     "measured_pass": true
    },
    "control": "frames-check/end_vs_card.jpg (last frame beside ref/card.png enlarged)",
-   "verdict": "measured part pass (radii within 0.4 px, colours within 2 levels, tangent bottoms within 0.8 px, no other element); \"stronger than a still of the card\": unknown, for the independent critic"
+   "verdict": "measured part pass (radius errors {'black': -0.39, 'hollow': 0.18, 'ochre': -0.11, 'middle': 0.02} px, black off by 1.0 and ochre by 2.0 levels, no other element; the figure is fixed and clean for the whole end card while the plate type is laid piece by piece). The r0 critic judged the film stronger than a held still of the card; r1 has not been judged"
   },
   {
    "id": "B6",
@@ -280,23 +287,26 @@
     "fps": "24/1",
     "vcodec": "h264",
     "acodec": "aac",
-    "frames": 1388,
-    "duration_s": 57.833333,
-    "bytes": 7546855,
+    "frames": 1289,
+    "duration_s": 53.708333,
+    "bytes": 7484109,
     "format_pass": true,
-    "distinct_frames_min_in_any_3s_window": 3,
-    "at_film_frame": 1268,
-    "windows_under_24": 70,
-    "first_window_under_24_starts_s": 51.958333333333336,
-    "distinct_pass": false,
-    "distinct_note": "counted on pre-encode frame hashes; windows under 24 lie in the end-card hold if anywhere",
-    "audio_min_50ms_rms_db": -47.19428300860625,
+    "distinct_frames_min_in_any_3s_window": 27,
+    "at_film_frame": 1169,
+    "windows_under_24": 0,
+    "first_window_under_24_starts_s": null,
+    "distinct_pass": true,
+    "decoded_distinct_min_in_any_3s_window": 28,
+    "decoded_windows_under_24": 0,
+    "longest_static_run_decoded_frames": 18,
+    "distinct_note": "two counts: pre-encode frame hashes, and decoded frames (a frame is new if more than 40 px change by more than 12 levels against the previous frame)",
+    "audio_min_50ms_rms_db": -42.08955497090375,
     "longest_run_below_minus60db_s": 0.0,
     "silence_pass": true,
-    "transitions": "hard cuts only: build/film.py contains no blend between frames; editor cuts at film frames [48, 96, 144, 228, 288, 448, 480, 768, 1038, 1268, 1298, 1322, 1346] plus the cells' internal cuts"
+    "transitions": "hard cuts only: build/film.py contains no blend between frames; editor cuts at film frames [48, 120, 168, 228, 288, 448, 480, 548, 562, 686, 715, 775, 905, 985, 1003, 1016, 1077, 1169] plus the cells' internal cuts"
    },
    "control": "ffprobe; hashes of pre-encode frames",
-   "verdict": "format pass; silence pass; hard cuts only; FAIL on the distinct-frames clause in the end card only (it is four held images over 5 s, as the task specifies); shot scale changes at least twice in every cell (house only through the editor's punch-in)"
+   "verdict": "format pass; silence pass; hard cuts only; distinct-frames clause PASS: minimum 27 distinct frames in any 3 s window by hash, 28 on decoded frames; shot scale changes at least twice in every cell (house: full room, paper close-up, full room)"
   },
   {
    "id": "A1",
@@ -305,7 +315,7 @@
    "proof_scene": "frames-cause/turn.jpg",
    "measured": "cells/turn/proof_results.json",
    "control": "gentle versus hard",
-   "verdict": "from frames, non-blind: the ochre disc trails and swings, and under the hard crank goes once round; the round happens at the start of the hard crank in WIDE with the disc small; no blind reader"
+   "verdict": "from frames, non-blind: the ochre disc trails and swings, and under the hard crank goes once round; r1 cuts to CLOSE at tick 130, 12 ticks into the hard crank, so the once-round happens with the disc about half the frame wide. Both r0 readers said the inner ring is dragged up the wall and slips back, and is flung higher and turns over under the harder crank; no blind reader has seen r1"
   },
   {
    "id": "A2",
@@ -314,7 +324,7 @@
    "proof_scene": "cells/*/sheet.jpg",
    "measured": null,
    "control": null,
-   "verdict": "thumb: not met (the act is fingers flat on keys; hands soft at 6.8x); girl's face: legible; capping hand: legible; fist in cell turn: pale and ragged (maker and critic)"
+   "verdict": "thumb: not met as a thumb (no thumb press is resolvable in the source; r1 shows the real hand lifting to and from the keys in the whole shot at 4x, and the cut-out close-up for two presses); the face in the mirror: legible (r0 critic); capping hand: legible; the lens was read as a knob or peephole by both r0 readers, NOT REPAIRED; fist in cell turn: pale and ragged, NOT REPAIRED"
   },
   {
    "id": "A3",
@@ -334,7 +344,7 @@
    "label": "measured",
    "proof_scene": "folder",
    "measured": {
-    "committed_bytes": 47306936,
+    "committed_bytes": 47424091,
     "sound": "a foraged track is present for the whole duration; handmade layers (key click, rumble, rattle, scrape, ticks) are mixed over it; share by duration of handmade-only sound: 0",
     "halo": {
      "house": {
@@ -363,7 +373,7 @@
     ]
    },
    "control": null,
-   "verdict": "size under 50 MB; halo: 101 of 102 layers pass, cells/look-in/layers/ring_R3.png has a 3 px dark edge band"
+   "verdict": "size under 50 MB; halo: 101 of 102 layers pass, cells/look-in/layers/ring_R3.png has a 3 px dark edge band (NOT REPAIRED in r1: it needs the cell re-rendered; the ring is on screen for 13 frames)"
   }
  ],
  "scion_registry": [
@@ -756,15 +766,15 @@
     {
      "file": "ledger.json",
      "exists": true,
-     "sha256": "b10cfe11de70a35e75b874fd3a9b5663b8ad760abcc791f20f4654c281078214"
+     "sha256": "fdc739c3c5628115a688dbb90390ceb44003478babcb7c0d379a14922614c710"
     },
     {
      "file": "build/ledger.py",
      "exists": true,
-     "sha256": "7663db24144f0521f6f63156d5b928b989bfad6b9ad3e7eba4c80bca655c9756"
+     "sha256": "0fb6ae83b9599dcac459e9600bb6575e21c6460090c53a2483ef5be7e44cba2e"
     }
    ],
-   "verdict": "pass (structurally verified here): acyclic True, rebuild end card True, 45/45 sampled frames identical",
+   "verdict": "pass (structurally verified here): acyclic True, rebuild end card True, 65/65 sampled frames identical",
    "control": "injected back edge detected: True",
    "cell_critic": null
   },
@@ -779,7 +789,7 @@
     {
      "file": "ledger.json",
      "exists": true,
-     "sha256": "b10cfe11de70a35e75b874fd3a9b5663b8ad760abcc791f20f4654c281078214"
+     "sha256": "fdc739c3c5628115a688dbb90390ceb44003478babcb7c0d379a14922614c710"
     }
    ],
    "verdict": "pass at clip/cell/segment level; layer-level lineage delegated to cell ledgers; nodes without hash: 0",
@@ -797,10 +807,10 @@
     {
      "file": "ledger.json",
      "exists": true,
-     "sha256": "b10cfe11de70a35e75b874fd3a9b5663b8ad760abcc791f20f4654c281078214"
+     "sha256": "fdc739c3c5628115a688dbb90390ceb44003478babcb7c0d379a14922614c710"
     }
    ],
-   "verdict": "partial: a loss is written on every edge (123 edges); losses are stated, most are not measured; no alternative chain was built",
+   "verdict": "partial: a loss is written on every edge (132 edges); losses are stated, most are not measured; no alternative chain was built",
    "control": "none",
    "cell_critic": null
   },
@@ -815,17 +825,17 @@
     {
      "file": "proofs.json",
      "exists": true,
-     "sha256": "35967c3663e738dab7c581c4a0a6be3d14f63d84553cae6952f198c982f398b4"
+     "sha256": "6a84133d6232b980bc7e5dfe56747a063616a8fef831a525627046e80b107d4d"
     },
     {
      "file": "proof/audit_results.json",
      "exists": true,
-     "sha256": "6846336ed3c52126ce20371436d3e9ce2467ba00c194c26c5e0675a0f51584f4"
+     "sha256": "284171cdecbdfedd369158984a95855655b282084c0df038176d0cc588f37776"
     },
     {
      "file": "build/audit.py",
      "exists": true,
-     "sha256": "58518a0954c7e7fc4757edf8b131f61cd1b30b7f1d71591f4ed7b351cfc85f33"
+     "sha256": "aa17abe9371570da67c2fb41f5fc133f61a1cbe8ca4574260c5ca6e48ee306ce"
     }
    ],
    "verdict": "run: table below; blind reader verdicts absent",
@@ -843,7 +853,7 @@
     {
      "file": "proofs.json",
      "exists": true,
-     "sha256": "35967c3663e738dab7c581c4a0a6be3d14f63d84553cae6952f198c982f398b4"
+     "sha256": "6a84133d6232b980bc7e5dfe56747a063616a8fef831a525627046e80b107d4d"
     }
    ],
    "verdict": "run: this registry; an entry without an existing artefact is listed as not run",
@@ -866,12 +876,12 @@
     {
      "file": "proof/cause_strips.json",
      "exists": true,
-     "sha256": "cb67160e46335a1d53697ac0637927ccd46c2013c6d39e154c63ab6eef59e80c"
+     "sha256": "ced69362deaf0c9f4dbcc5fc3a0a95de437f4b28ea802459b4d181dbab9138b8"
     },
     {
      "file": "build/cause_strips.py",
      "exists": true,
-     "sha256": "06cd509d7aaf3e22f61b3e0239bcce1db908be02d2b24550d658d71f066cf3c9"
+     "sha256": "b8ee243b318dd5875fb7dd548997240590bec7ebeb942fcdbee01f7316537d08"
     }
    ],
    "verdict": "run: falsifier preregistered before render and tested (F1 false, F3 false); cause strips read by the editor only, non-blind",
@@ -882,13 +892,6 @@
  "preregistration": "build/prereg.json",
  "sound": {
   "sample_rate": 48000,
-  "cell_gain_db": {
-   "house": 0.0,
-   "put": 9.0,
-   "refuse": -7.0,
-   "turn": -2.0,
-   "look-in": -1.0
-  },
   "replacements": [
    {
     "where": "house 0-2.0 s (source shot)",
@@ -924,50 +927,54 @@
      0.0,
      2.0
     ],
-    "rms_db": -20.039398193359375,
+    "rms_db": -22.924558639526367,
+    "floor_db": -39.58177261352539,
     "voiced_fraction": 0.04081632653061224
    },
    {
     "id": "H2",
     "t": [
      2.0,
-     4.0
+     5.0
     ],
     "stem": "house",
     "cell_s": [
      2.0,
-     4.0
+     5.0
     ],
-    "rms_db": -25.031410217285156,
-    "voiced_fraction": 0.16326530612244897
+    "rms_db": -27.790313720703125,
+    "floor_db": -41.25498046875,
+    "voiced_fraction": 0.24324324324324326
    },
    {
     "id": "H3",
     "t": [
-     4.0,
-     6.0
+     5.0,
+     7.0
     ],
     "stem": "house",
     "cell_s": [
-     4.0,
-     6.0
+     5.0,
+     7.0
     ],
-    "rms_db": -24.863128662109375,
-    "voiced_fraction": 0.3673469387755102
+    "rms_db": -27.75356101989746,
+    "floor_db": -35.5738021850586,
+    "voiced_fraction": 0.22448979591836735
    },
    {
     "id": "H4",
     "t": [
-     6.0,
+     7.0,
      9.5
     ],
     "stem": "house",
     "cell_s": [
-     6.0,
+     7.0,
      9.5
     ],
-    "rms_db": -27.170547485351562,
-    "voiced_fraction": 0.3218390804597701
+    "rms_db": -31.534133911132812,
+    "floor_db": -46.31219253540039,
+    "voiced_fraction": 0.3709677419354839
    },
    {
     "id": "P1",
@@ -980,7 +987,8 @@
      0.0,
      2.5
     ],
-    "rms_db": -27.550554275512695,
+    "rms_db": -42.108238220214844,
+    "floor_db": -43.50491027832031,
     "voiced_fraction": 0.0
    },
    {
@@ -994,7 +1002,8 @@
      2.5,
      9.166666666666666
     ],
-    "rms_db": -22.411705017089844,
+    "rms_db": -36.969383239746094,
+    "floor_db": -42.246246337890625,
     "voiced_fraction": 0.006024096385542169
    },
    {
@@ -1008,63 +1017,186 @@
      9.166666666666666,
      10.5
     ],
-    "rms_db": -27.844295501708984,
+    "rms_db": -42.401981353759766,
+    "floor_db": -42.77605285644531,
     "voiced_fraction": 0.0
    },
    {
-    "id": "R",
+    "id": "R.A",
     "t": [
      20.0,
-     32.0
+     22.833
     ],
     "stem": "refuse",
     "cell_s": [
      0.0,
-     12.0
+     2.8333333333333335
     ],
-    "rms_db": -21.994953155517578,
-    "voiced_fraction": 0.046822742474916385
+    "rms_db": -28.300676345825195,
+    "floor_db": -31.48223133087158,
+    "voiced_fraction": 0.014285714285714285
    },
    {
-    "id": "T",
+    "id": "R.B",
     "t": [
-     32.0,
-     43.25
+     23.417,
+     28.583
+    ],
+    "stem": "refuse",
+    "cell_s": [
+     2.8333333333333335,
+     8.0
+    ],
+    "rms_db": -16.773956298828125,
+    "floor_db": -30.303152084350586,
+    "voiced_fraction": 0.05426356589147287
+   },
+   {
+    "id": "R.T1",
+    "t": [
+     28.583,
+     29.792
+    ],
+    "stem": "refuse",
+    "cell_s": [
+     8.0,
+     9.208333333333334
+    ],
+    "rms_db": -27.477195739746094,
+    "floor_db": -31.02657585144043,
+    "voiced_fraction": 0.03333333333333333
+   },
+   {
+    "id": "T.src",
+    "t": [
+     29.792,
+     32.292
     ],
     "stem": "turn",
     "cell_s": [
      0.0,
-     11.25
+     2.5
     ],
-    "rms_db": -25.614410400390625,
+    "rms_db": -30.661022186279297,
+    "floor_db": -32.82351493835449,
     "voiced_fraction": 0.0
    },
    {
-    "id": "L",
+    "id": "T.wide",
     "t": [
-     43.25,
-     52.833
+     32.292,
+     37.708
+    ],
+    "stem": "turn",
+    "cell_s": [
+     0.0,
+     5.416666666666667
+    ],
+    "rms_db": -30.331092834472656,
+    "floor_db": -38.59727630615234,
+    "voiced_fraction": 0.0
+   },
+   {
+    "id": "T.close",
+    "t": [
+     37.708,
+     41.042
+    ],
+    "stem": "turn",
+    "cell_s": [
+     5.416666666666667,
+     8.75
+    ],
+    "rms_db": -28.43588638305664,
+    "floor_db": -44.38838500976563,
+    "voiced_fraction": 0.0
+   },
+   {
+    "id": "L.A",
+    "t": [
+     41.042,
+     41.792
     ],
     "stem": "look-in",
     "cell_s": [
      0.0,
+     0.75
+    ],
+    "rms_db": -36.01165771484375,
+    "floor_db": -40.62744293212891,
+    "voiced_fraction": 0.05555555555555555
+   },
+   {
+    "id": "L.B1",
+    "t": [
+     41.792,
+     42.333
+    ],
+    "stem": "look-in",
+    "cell_s": [
+     0.75,
+     1.2916666666666667
+    ],
+    "rms_db": -28.768447875976562,
+    "floor_db": -33.99778289794922,
+    "voiced_fraction": 0.3076923076923077
+   },
+   {
+    "id": "L.B2",
+    "t": [
+     42.333,
+     44.875
+    ],
+    "stem": "look-in",
+    "cell_s": [
+     3.2083333333333335,
+     5.75
+    ],
+    "rms_db": -42.316017150878906,
+    "floor_db": -46.58114471435547,
+    "voiced_fraction": 0.0
+   },
+   {
+    "id": "L.C",
+    "t": [
+     44.875,
+     48.708
+    ],
+    "stem": "look-in",
+    "cell_s": [
+     5.75,
      9.583333333333334
     ],
-    "rms_db": -23.992355346679688,
-    "voiced_fraction": 0.07531380753138076
+    "rms_db": -29.719070434570312,
+    "floor_db": -38.568040466308595,
+    "voiced_fraction": 0.042105263157894736
    }
   ],
+  "cell_gain_db": {
+   "house": -2.8851581573486342,
+   "put": -5.557682800292966,
+   "refuse": -3.0,
+   "turn": -6.508722305297852,
+   "look-in": -8.900609970092773
+  },
+  "cell_floor_db_before_gain": {
+   "house": -40.114841842651366,
+   "put": -37.442317199707034,
+   "refuse": -28.02170333862305,
+   "turn": -36.49127769470215,
+   "look-in": -34.09939002990723
+  },
   "bed": {
    "clip": "156dc09e All My Babies (1953) 0.3-9.3 s",
    "gain_db": 14.261474609375,
-   "level_db": -36.86867141723633,
+   "level_db": -37.04083251953125,
    "voiced_fraction": 0.0,
    "palindrome_period_s": 18.0,
    "note": "room tone bridge across every cut; the only sound under the end card; hard out"
   },
-  "peak_before_scale": 1.5873769521713257,
-  "min_100ms_rms_db": -46.685791015625,
-  "max_100ms_rms_db": -16.242305755615234,
+  "peak_before_scale": 0.7284287810325623,
+  "min_100ms_rms_db": -41.659996032714844,
+  "max_100ms_rms_db": -9.83185863494873,
   "longest_run_below_-60dB_s": 0.0
  }
 }
