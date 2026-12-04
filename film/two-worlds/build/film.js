@@ -28,7 +28,7 @@
 
   /* ---------- schedule (seconds) ---------- */
   var S = {
-    seed: { in0: 0.05, in1: 1.5, zoom0: 2.8, out0: 4.5, end: 5.5 },
+    seed: { in0: 0.05, in1: 1.5, zoom0: 1.7, out0: 4.5, end: 5.5 },
     c01: { m0: 6.6, m1: 9.2 }, c02: { m0: 13.4, m1: 16.0 }, earth: { in0: 20.2, in1: 21.4 },
     c03: { m0: 22.6, m1: 25.6 }, c05: { m0: 29.8, m1: 32.8 }, c06: { m0: 37.0, m1: 39.6 }, c07: { m0: 43.8, m1: 46.4 }, c08: { m0: 50.6, m1: 53.2 },
     worlds: { zoom0: 57.4, zoom1: 59.9, t0: 59.6, span: 12, exit0: 71.1, exit1: 74.1 },
@@ -52,6 +52,7 @@
     }
     return tr[tr.length - 1][1];
   }
+  function colT(a, t) { var tr = TR[a + '.c'], i; if (!tr) return null; for (i = 1; i < tr.length; i++) if (t >= tr[i - 1][0] && t < tr[i][0]) { var x = tr[i - 1][1], y = tr[i][1]; if (x[0] !== y[0] || x[1] !== y[1] || x[2] !== y[2]) return { from: x, to: y, u: ease((t - tr[i - 1][0]) / (tr[i][0] - tr[i - 1][0])) }; return null; } return null; }
   function st(a, t) { return { x: val(a + '.x', t), y: val(a + '.y', t), rx: val(a + '.rx', t), ry: val(a + '.ry', t), c: val(a + '.c', t), fa: val(a + '.fa', t), sa: val(a + '.sa', t), sw: val(a + '.sw', t) }; }
   var ALL = ['SQ', 'G', 'P1', 'P3', 'P2', 'O', 'D1', 'D2', 'D3'];
   var Z = [[0, ['SQ', 'O', 'G', 'P1', 'P3', 'P2']]];
@@ -67,7 +68,7 @@
 
   var T = A.title, H = A.hex, HX = (F - H.w) / 2, HY = 30, TY = 330, WC = { x: 480, y: 480 }, HXC = { x: 480, y: 318, R: 262 };
   (function score() {
-    var p, c, Q = 0.45;   // colours change quickly at the start of a rule, not as a long wash
+    var p, c, Q = 1.0;   // colours change quickly at the start of a rule, not as a long wash
     var xy = function (q) { return { x: q.x, y: q.y, rx: q.rx, ry: q.ry }; };
     /* SEED -> 01 THE THRESHOLD.  rule SPLIT: an opening starts inside the black disc and grows past its edge */
     p = POSE.c01;
@@ -97,8 +98,8 @@
     set('G', c.m0 + Q, { c: PAPER, sa: 1 }); set('G', c.m1, xy(p.G)); set('P1', c.m0 + Q, { sa: 1 }); set('P1', c.m1, xy(p.P1)); set('O', c.m1, p.O); set('cam', c.m1, camFor('c05'));
     /* 06 THE BRIDGE.  rule JOIN: the outlines close into one, a neck holds the two */
     c = S.c06; holdAll(c.m0); p = POSE.c06;
-    set('G', c.m1 - 0.9, { c: PAPER, sa: 1 }); set('G', c.m1 - 0.9 + Q, { c: GREEN, sa: 0 }); set('G', c.m1, xy(p.G)); set('O', c.m1, p.O); set('cam', c.m1, camFor('c06'));
-    ['P1', 'P2', 'P3'].forEach(function (a) { set(a, c.m1, { x: p.G.x, y: p.G.y, rx: p.G.rx, ry: p.G.ry }); hold(a, c.m1 - 0.9, ['sa', 'fa']); set(a, c.m1 - 0.9 + Q, { sa: 0, fa: 0 }); });
+    set('G', c.m1 - 0.9, { c: PAPER, sa: 1 }); set('G', c.m1 - 0.9 + 0.45, { c: GREEN, sa: 0 }); set('G', c.m1, xy(p.G)); set('O', c.m1, p.O); set('cam', c.m1, camFor('c06'));
+    ['P1', 'P2', 'P3'].forEach(function (a) { set(a, c.m1, { x: p.G.x, y: p.G.y, rx: p.G.rx, ry: p.G.ry }); hold(a, c.m1 - 0.9, ['sa', 'fa']); set(a, c.m1 - 0.9 + 0.45, { sa: 0, fa: 0 }); });
     hold('fx', c.m1 - 0.8, ['neck']); set('fx', c.m1, { neck: 1 });
     /* 07 THE PALIMPSEST.  rule TRACE: the other world thins to the lines it left */
     c = S.c07; holdAll(c.m0); Z.push([c.m0, ['SQ', 'P3', 'O', 'G', 'P1', 'P2']]); p = POSE.c07;
@@ -174,6 +175,7 @@
     if ((w = actW('c02', t)) > 0 && (n === 'O' || n === 'G')) s.x += (n === 'O' ? 16 : -16) * w * Math.sin(2 * Math.PI * (t - S.c02.a0) / 3.6);   // the two press together and ease
     if ((w = actW('c03', t)) > 0 && (n === 'O' || n === 'P2')) s.y -= 12 * w * Math.sin(2 * Math.PI * (t - S.c03.a0) / 3.6);   // the inner world rises in its shell
     if ((w = actW('c05', t, 1.9, 1.5)) > 0 && n === 'O') s.x -= (POSE.c05.O.x - POSE.c05.G.x) * 0.86 * w;                          // the world goes back through each version of itself
+    if ((w = actW('c06', t)) > 0 && n === 'O') s.x += 46 * w * (0.5 - 0.5 * Math.cos(4 * Math.PI * (t - S.c06.a0 - 0.2) / 3.4));   // the world pulls away twice; the neck holds
     if ((w = actW('c07', t)) > 0 && (n === 'G' || n === 'P1')) rot(s, POSE.c07.O, (n === 'G' ? 0.2 : -0.26) * w * Math.sin(2 * Math.PI * (t - S.c07.a0) / 3.6));   // the traces turn over the world
     if (n === 'O' && t > S.c08.a0 && t < S.c08.h1) rot(s, POSE.c08.G, 2 * Math.PI * ramp(t, S.c08.a0 + 0.2, S.c08.h1 - 0.1));     // once round the elsewhere
     if ((w = actW('c10', t)) > 0 && (n === 'O' || n === 'D1' || n === 'D2' || n === 'D3')) rot(s, POSE.c10.G, 0.5 * w);            // the four move along their line
@@ -191,13 +193,15 @@
       ctx.fillStyle = rgb(s.c, s.fa); ctx.fillRect(s.x - s.rx, s.y - s.ry, s.rx * 2, s.ry * 2); ctx.shadowColor = 'rgba(0,0,0,0)'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0; ctx.shadowOffsetX = 0; } return; }
     if (n === 'G' && s.hexm > 0.001) {   // the line takes six sides: radius eased from the circle to the hexagon with a vertex at the top
       ctx.beginPath(); for (var i = 0; i <= 180; i++) { var th = -Math.PI / 2 + i * Math.PI / 90, loc = ((i * 2) % 60) * Math.PI / 180 - Math.PI / 6, rr = lerp(s.rx, s.rx * Math.cos(Math.PI / 6) / Math.cos(loc), s.hexm); ctx[i ? 'lineTo' : 'moveTo'](s.x + rr * Math.cos(th), s.y + rr * s.ry / s.rx * Math.sin(th)); }
-    } else if (n === 'O' && s.c[0] > 215 && s.c[1] < 100) { var rg = clamp((s.c[0] - 215) / 20); s = { x: s.x, y: s.y, rx: s.rx * (1 + 0.04 * rg * Math.sin(2.3 * (s.t || 0))), c: s.c, fa: s.fa, sa: s.sa, sw: s.sw, t: s.t }; ctx.beginPath();   // red: the edge tears
+    } else if (n === 'O' && s.c[0] > 215 && s.c[1] < 100) { var rg = clamp((s.c[0] - 215) / 20); s = { x: s.x, y: s.y, rx: s.rx * (1 + 0.09 * rg * Math.sin(2.3 * (s.t || 0))), c: s.c, fa: s.fa, sa: s.sa, sw: s.sw, t: s.t }; ctx.beginPath();   // red: the edge tears
       for (var j2 = 0; j2 <= 240; j2++) { var a2 = j2 * Math.PI / 120, r3 = s.rx * (1 + rg * (0.045 * Math.sin(17 * a2 + 1 + 0.9 * (s.t || 0)) + 0.035 * Math.sin(29 * a2 + 2.2 - 1.3 * (s.t || 0)) + 0.03 * Math.sin(41 * a2 + 0.4 + 0.5 * (s.t || 0)) + 0.02 * Math.sin(7 * a2))); ctx[j2 ? 'lineTo' : 'moveTo'](s.x + r3 * Math.cos(a2), s.y + r3 * Math.sin(a2)); }
     } else ell(ctx, s);
     if (s.fa > 0.003) {
       var dk = clamp((PAPER[1] - s.c[1]) / 60) * clamp((s.c[0] + s.c[1] + s.c[2] - 60) / 60) * s.fa * (s.flat === undefined ? 1 : 1 - s.flat);   // cut paper casts a shadow; paper-coloured openings and the night do not
       if (dk > 0.01 && n !== 'P3') { ctx.shadowColor = 'rgba(70,45,20,' + 0.38 * dk + ')'; ctx.shadowBlur = 26; ctx.shadowOffsetY = 12; ctx.shadowOffsetX = 5; }
-      ctx.fillStyle = rgb(s.c, s.fa); ctx.fill(); ctx.shadowColor = 'rgba(0,0,0,0)'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0; ctx.shadowOffsetX = 0;
+      var ct = s.t !== undefined && (n === 'O' || n === 'G') ? colT(n, s.t) : null;
+      ctx.fillStyle = rgb(ct ? ct.from : s.c, s.fa); ctx.fill(); ctx.shadowColor = 'rgba(0,0,0,0)'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0; ctx.shadowOffsetX = 0;
+      if (ct) { var sd = n === 'O' ? 1 : -1; ctx.save(); ctx.clip(); ctx.beginPath(); ctx.arc(s.x + sd * s.rx, s.y, 2.25 * s.rx * ct.u, 0, 6.2832); ctx.fillStyle = rgb(ct.to, s.fa); ctx.fill(); ctx.restore(); }   // the new colour spreads from the side where the other world is
     }
     if (s.sa > 0.003 && s.sw > 0) { ctx.lineWidth = s.sw; ctx.strokeStyle = rgb(BLACK, s.sa); ctx.stroke(); }
   }
@@ -311,6 +315,8 @@
       if (E > 0.003) { ctx.translate((O.x + G.x) / 2, O.y); ctx.rotate(0.05 * (t - 20)); cover(ctx, img.earth, -O.ry * 1.45, -O.ry * 1.45, O.ry * 2.9, O.ry * 2.9, E * L); }
       ctx.restore();
     }
+    var pw = actW('c07', t, 1.4, 1.0); if (pw > 0.003) { var p1 = live('P1', st('P1', t), t); ctx.save(); ell(ctx, O); ctx.clip(); ell(ctx, p1); ctx.clip(); ctx.fillStyle = rgb(PAPER, 0.62 * pw); ctx.fillRect(-2000, -2000, 5000, 5000);
+      ctx.strokeStyle = rgb(BLACK, 0.5 * pw); ctx.lineWidth = 2; for (var hi = -30; hi < 30; hi++) { ctx.beginPath(); ctx.moveTo(p1.x - 400 + hi * 18, p1.y - 400); ctx.lineTo(p1.x + 400 + hi * 18, p1.y + 400); ctx.stroke(); } ctx.restore(); }
     /* the neck of the bridge */
     var N = val('fx.neck', t);
     if (N > 0.003) {
@@ -322,7 +328,7 @@
       ctx.beginPath(); ctx.moveTo(x1, y1a); ctx.quadraticCurveTo(mx, my - pin + 34, x2, y2a); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(x1, y1b); ctx.quadraticCurveTo(mx, my + pin - 34, x2, y2b); ctx.stroke(); ctx.globalAlpha = 1;
       var bw = actW('c06', t, 0.8, 0.6); if (bw > 0.003) { var bu = 0.5 - 0.5 * Math.cos(2 * Math.PI * ramp(t, S.c06.a0 + 0.3, S.c06.h1 - 0.2)), bxx = lerp(x1 + 6, x2 - 6, bu);   // something crosses, and comes back
-        ctx.beginPath(); ctx.arc(bxx, my, 8.5, 0, 6.2832); ctx.fillStyle = rgb(BLACK, bw); ctx.fill(); }
+        ctx.beginPath(); ctx.arc(bxx, my, 13, 0, 6.2832); ctx.fillStyle = rgb(BLACK, bw); ctx.fill(); }
     }
 
     /* the cards themselves: heading, the printed figure (in register), the two lines */
@@ -338,9 +344,9 @@
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = rgb(BLACK, al.head); ctx.font = 'bold 40px "Bitstream Charter", "Liberation Serif", serif'; ctx.letterSpacing = '11px'; ctx.fillText(cd.name, 485, 70);
       ctx.fillStyle = rgb(BLACK, al.tag); ctx.font = 'italic 50px "Bitstream Charter", "Liberation Serif", serif'; ctx.letterSpacing = '0.5px'; ctx.fillText(cd.line, 480, 872); ctx.letterSpacing = '0px';
     }
-    if (qa > 0.003) { ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = rgb(BLACK, qa); ctx.font = 'italic 38px "Bitstream Charter", "Liberation Serif", serif';
-      ['\u201cThe philosophers have only interpreted', 'the world, in various ways;', 'the point is to change it.\u201d'].forEach(function (ln, li) { ctx.fillText(ln, 480, 668 + 54 * li); });
-      ctx.font = '600 23px Inter, "Liberation Sans", sans-serif'; ctx.letterSpacing = '4px'; ctx.fillStyle = rgb(BLACK, 0.75 * qa); ctx.fillText('KARL MARX  \u00b7  THESES ON FEUERBACH, XI', 482, 866); ctx.letterSpacing = '0px'; }
+    if (qa > 0.003) { ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = rgb(BLACK, qa); ctx.font = 'italic 44px "Bitstream Charter", "Liberation Serif", serif';
+      ['\u201cThe philosophers have only interpreted', 'the world, in various ways;', 'the point is to change it.\u201d'].forEach(function (ln, li) { ctx.fillText(ln, 480, 656 + 60 * li); });
+      ctx.font = '600 23px Inter, "Liberation Sans", sans-serif'; ctx.letterSpacing = '4px'; ctx.fillStyle = rgb(BLACK, 0.75 * qa); ctx.fillStyle = rgb(BLACK, qa); ctx.fillText('KARL MARX  \u00b7  THESES ON FEUERBACH, XI', 482, 872); ctx.letterSpacing = '0px'; }
     /* the title, set live; the world sits where the O of WORLDS would be */
     if (ta > 0.003) { var ox = T.x0 + T.ox, oy = TY + T.oy, fs = T.r * 2 / 0.727; ctx.fillStyle = rgb(BLACK, ta); ctx.font = '900 ' + fs + 'px Inter, "Liberation Sans", sans-serif'; ctx.letterSpacing = '-3px'; ctx.textBaseline = 'alphabetic';
       var wl = ox - T.r - 5 - ctx.measureText('W').width + 3; ctx.textAlign = 'left'; ctx.fillText('W', wl, oy + T.r); ctx.fillText('RLDS', ox + T.r + 5, oy + T.r); ctx.fillText('IN OTHER', wl, oy + T.r - fs * 0.86); ctx.letterSpacing = '0px'; }
