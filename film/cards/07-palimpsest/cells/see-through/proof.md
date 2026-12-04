@@ -1,46 +1,67 @@
-# Cell see-through (frames 840-1079): proof
+# Cell see-through (frames 840-1079): proof, revision r1
 
-Labels: measured / structurally verified / perceptually judged (from frames) / unknown. Nobody here saw this in real time or with sound. Numbers: `build/proof_numbers.json`. Rerun: `build/run.sh`.
+Labels: measured / structurally verified / perceptually judged (from frames) / unknown. Nobody here saw this in real time or with sound. Numbers: `build/proof_numbers.json`. Rerun: `build/run.sh`. First version kept as `clip-r0.mp4`.
 
 ## What is in the clip
 | frames | shot |
 |---|---|
-| 840-905 | Operator at a desk apparatus, Photography (1946) clip frames 302-334 on twos (33 distinct poses, 66 frames); he works the controls, leans, turns to look right. Cut-out on paper. |
-| 906-941 | Painted mummy case in its box, clip 339-366 (28 distinct frames), 529 x 949 px on screen. |
-| 942-971 | Hard cut to its X-ray, clip 410-433 (24 distinct frames), cut with the same matte, same place. The source joins the two with a dissolve (clip 367-409); it is cut out. |
-| 972-1027 | Hard cut to the sheet, tight on the left end of the ochre pool. 12 frames with the cover closed, then over 33 frames (984-1016) the covered arcs of ring 1 come back in black along their own length from the uncovered ends, then held. |
-| 1028-1051 | Whole pool, ring whole across it. |
-| 1052-1079 | Wider: pool, ring, and the wheel contour passing above. |
+| 840-887 | Operator at a desk apparatus, Photography (1946) clip frames 302-325 on twos (24 poses, 48 frames): he works the controls and leans in. Cut-out on paper. |
+| 888-917 | Painted mummy case in its box, clip 339-366 (28 distinct frames), 529 x 949 px, centred. |
+| 918-941 | Hard cut to its X-ray, clip 410-433 (24 distinct frames), same matte, same place. The source's dissolve (clip 367-409) is cut out. |
+| 942-959 | Operator again, clip 326-334 on twos (9 poses): hands on the dials, head turned to look right. |
+| 960-995 | Hard cut to the sheet. Whole ochre cover, centred where the case was, closed for 36 frames. A black arc comes out from under it at lower right and stops at its edge; a sliver of paper lies between. |
+| 996-1049 | Hard cut close on the left end. Closed for 13 more frames; then over 33 frames (1008-1040) the line runs on from both uncovered ends across the ochre, up to 40 sheet px inside the edge; held 9 frames. |
+| 1050-1079 | Hard cut back to the framing of 960: same cover, ring whole across it. Held. |
 
-Sound: Command Performance (1942) room sound 0-10 s unprocessed; three 0.32 s transients from Hotel and Restaurant Workers at measured onsets, on the cuts at 906, 942, 972. No speech used, no synthesis. Longest stretch under -60 dBFS: 0.0 s (measured). What the transients are is unknown.
+Sound: Command Performance (1942) 0-10 s unprocessed; three 0.32 s transients from Hotel and Restaurant Workers at measured onsets on the cuts at 888, 918, 996. No synthesis. Longest stretch under -60 dBFS: 0.0 s (measured). What the transients are: unknown. Whether the bed has a voice in it: unknown here; cell lift reports speech in that clip.
+
+## What changed in r1, against each failure
+| failure | done | result |
+|---|---|---|
+| line traced the rim | The cover is now cell cover's delivered layer and ring 1 is cell lift's r1 ellipse. Offset between them 38.6 sheet px (0.16 ring half-widths), not chosen by this cell. | 53.3 % of the ring is under the cover in one run; line lies up to 40.2 px inside the edge, median 25.7 (measured). Still far from the card's 0.47. |
+| nothing says the ochre covers anything | 36 + 13 closed frames; the uncovered line is cut off exactly at the matte. | line px inside the matte during 960-995: 0; outside: 11,635 (measured). |
+| link to X-ray not in the picture | Operator's look moved to just before the sheet; sheet shown as a pair in one framing (closed, then with ring), centred like the case pair. | structurally verified; whether it reads: not tested. |
+| numpy stock | Replaced by cover's RGBA layer (1883 Canson & Montgolfier margin, LoC, inked in code by cell cover). | ledger step d5 `cover_import`, hash-checked. |
+| operator matte | Flood matte united with a frame-to-frame cv2.grabCut matte, temporal fill over 4 frames, wall picture cut off by one straight cut. | non-paper area per pose 341k-395k px, largest step between poses 5.9 % (was a fall of 25-40 %) (measured, `state/operator_matte.json`). |
+| ring 1 a kinked polygon | Not this cell's doing: lift r1 now stores an ellipse fit. | The upper arc is still inferred. |
+| crescent 94.6 % | Line cut at the matte; zone measured 3 px clear of line and cover edge. | paper fraction 1.000 (build PNG), 0.9998 (clip.mp4), 4,968 px (measured). |
+| R7 "observed" | Now `derived`; R11 also `derived`. R10 stays `staged`. | |
+| fresh reader | **Not run.** This maker has no means to start a separate reader and must not judge its own clip blind. | unknown |
 
 ## B54 Provenance Graph
-- Did: `ledger.json` carries source ids with sha256, every operation with its parameters, parents and outputs; `build/ops.py` is a generic interpreter with no scene constants.
+- Did: `ledger.json` holds sources with sha256, each operation with parameters, parents and outputs; `build/ops.py` + `build/segtest.py` interpret it and hold no scene constants.
 - Test: copy `ledger.json` alone into a fresh temp directory, run every step, compare.
-- Result (measured): 240/240 rebuilt PNG frames hash-equal to the delivered build frames. Against frames decoded from `clip.mp4` (972-1079): max abs difference 111, mean 1.3 (H.264 loss at line edges). No step without resolvable parents; the render's roots are the two clips, cell lift's strata file, and four handmade items. 33 layer files, all indexed to a ledger step (`layers/index.json`).
-- Not done: rights are "as listed by the archive, not independently verified"; under B54 that is an ambiguous permission and is flagged, not resolved. No operator page. The rebuild needs the interpreter as well as the ledger.
+- Result (measured): 240/240 rebuilt PNG frames hash-equal to the delivered build frames. Against frames decoded from `clip.mp4` (960-1079): max abs difference 90, mean 1.2 (H.264). No step without resolvable parents. Roots of the render: the 1946 clip, cell cover's layer, cell lift's strata, and handmade paper, lines, timing. 34 layer files, all indexed to a step.
+- Not done / weak: the rebuild reads two other cells' files by path and hash (cover layer, lift strata); their own derivations are in those cells' ledgers, not replayed here. Archive rights are "as listed, not independently verified": flagged, not resolved. No operator page. The interpreter is needed as well as the ledger.
 
 ## S184 Stratigraphic State Graph
-- Did: appended contexts C4-C8 and relations R6-R11 to cell lift's register without touching C0-C3 (checked equal); `query_beneath` returns line contexts recorded as under C4_pool and clips them to the pool matte; the renderer draws only that.
-- Result (measured): query returns C3_ring1 (467 of 1306 contour points covered, 5 runs). Wheel contour C1: 0 px under the pool. IoU of delivered black pixels inside the pool against an independent rasterisation of the stored contour clipped to the matte: 0.899 tight, 0.964 medium, 0.924 wide (same from clip.mp4 within 0.001). The shortfall is line width and end caps straddling the pool edge. Reveal: 33 distinct states, monotonic.
-- Crossing: R9 stored as `uncertain`, three orderings kept. Observed relations acyclic; 5 compatible linearisations of the core contexts listed.
-- Failed or weak: (a) the stored contours of ring 1 and the wheel do not cross at all in the oblique geometry (nearest approach 485 sheet px), so "the two rings cross without over/under" is not on screen here; it can only happen after cell 5's homography. (b) During the closed hold, 1111 line px lie inside the pool matte: the uncovered line's width spills over the edge. (c) Paper inside ring 1 outside the pool: 94.6 % within 6 levels (build PNG; 94.2 % in the mp4), just under the 95 % bar; the sliver is at most 22 sheet px wide and the misses are edge pixels. (d) Ring 1's upper arc is inferred by cell lift, so the flat top line that returns is an inference returning.
+- Did: appended C4-C8 and R6-R11 to lift's register without touching C0-C3 (checked equal). `query_beneath` returns line contexts recorded under C4_pool, clipped to its matte; the renderer draws only that inside the cover.
+- Result (measured): query returns C3_ring1, 654 of 1226 points, one run. Wheel contour: 0 px under the cover. Delivered black pixels inside the cover against an independent rasterisation of the stored contour clipped to the matte: IoU 0.900 in the whole-cover shot (0.8997 from clip.mp4), 0.824 in the close shot. In the whole-cover shot every delivered line pixel lies inside the expected set (13,824 of 13,824); the shortfall is all width: the delivered line is about 1 px thinner each side than the reference and edge pixels fail the black threshold. Reveal: 33 distinct states, monotonic; line core mid-reveal deviates 0 levels from black (drawn along its length, not faded).
+- Crossing: R9 stored `uncertain`, three orderings kept. Edges acyclic; 32 linearisations of the core contexts are compatible with the observed and derived edges and are listed (that many because lift's r1 register marks few relations observed).
+- Failed: the stored ring-1 and wheel contours do not cross in the oblique geometry (nearest approach 516 sheet px), so "the two rings cross without over/under" is not on screen in this cell. The wheel line is no longer in any of this cell's framings. Most of what returns is lift's inferred upper arc.
 
 ## S232 Deep Time Apparatus Lab
-- Did: `state/apparatus.json`: site, dated apparatus, evidence, operating principle, reconstruction, five deviations. (structurally verified)
-- Limits: the clip shows no X-ray machine; that the operator runs one is an inference from the edit and is written as such. The principle is general knowledge, not from the clip. The 1946 machine is not modelled. Zielinski's chapter was not read.
+- Did: `state/apparatus.json`: site, dated apparatus, evidence, operating principle, reconstruction, seven deviations (two added in r1). (structurally verified)
+- Limits: the clip shows no X-ray set; that the operator runs one is an inference from the 1946 edit, and r1 leans on that inference harder by cutting from his look to the sheet. Principle is general knowledge. The 1946 machine is not modelled. Zielinski not read.
 
 ## S121 Quotation Constellation
-- Did: `state/constellation.json`: fragment FR1 with page, source timecodes, clip and screen frames, hash, alterations; inferred relation L1 in a separate field; two alternative constellations (to put-back, to press) and a counter-reading. (structurally verified)
-- Not done: narration not transcribed, so the fragment's own stated meaning is unknown.
+- Did: `state/constellation.json`: fragment FR1 (page, source timecodes, clip and screen frames, hash, alterations) and inferred relation L1 in separate fields; ALT1 (to put-back), ALT2 (to press) and the counter-reading (recollection versus discovery) kept. (structurally verified)
+- Not done: narration not transcribed, so what the fragment says of itself is unknown.
 
-## Perceptual (judged from frames by the maker, not by a fresh reader)
-The X-ray pair reads. The return of the line reads as "a black outline grows around the left end of the blob", mostly hugging its edge. No fresh reader was run.
+## Perceptual (judged from frames by the maker only)
+Closed: an ochre patch with a black arc coming from under its lower right edge. Open: an oval line the size of the patch, shifted right and down, running across the ochre. The two framings match. Whether a stranger says "the mark shows through the cover" and ties it to the X-ray is unknown.
 
 ## Segmentation
-No SAM. GrabCut with seeds was tried on the operator and rejected (lost the head or kept the wall). Delivered matte is threshold-and-flood (cv2). It keeps a wall picture behind his head in later frames and a chair shadow in early ones.
+No SAM. Operator: threshold-and-flood plus propagated cv2.grabCut. Visible faults: a square block of wall stays behind his shoulder from about frame 870, the straight cut beside his hair is plainly a cut, and the back of the coat is ragged in the first second.
 
-## Proposed amendments (for the editor to copy to ../../amendments.md)
-1. With the measured miss (0.75 source px = 21.9 sheet px) and pool = ring size, pool and ring nearly coincide. The covered arc lies within about 22 px of the pool edge, so the see-through shows an outline around the cover rather than a line across its middle. The card's 0.47-radius offset is not supported by the footage.
-2. Cell cover had not delivered a pool matte when this was built. C4_pool here is this cell's own measurement (Command Performance clip frame 170, the last frame with the whole pool in view) and a handmade ochre stock. To use cover's matte and stock, change step d5/d8 in `build/make_ledger.py` and rerun.
-3. Deliverable names follow the task text (clip.mp4, proof.md, build/), not plan.json (scene.mp4, proof.json).
+## Weak points
+- The see-through is still a code-drawn line on a paper cut-out. No hand, no weight in frames 960-1079.
+- Offset 0.16, so in the whole-cover shot ring and cover read as near-concentric; the closed state already shows an arc of the ring.
+- What could go otherwise (the cover might be opaque) is posed for 49 frames and answered by the film's own rule, not by anything that resists.
+- Sound and picture are not locked; the bed may carry a voice.
+
+## Proposed amendments (for the editor)
+1. Offset between cover and ring is 38.6 sheet px as delivered by cells cover and lift; the card's 0.47 radii is not supported by the footage. Editor's decision.
+2. Check the Command Performance bed by spectrogram (lift's amendment 6) and swap it in `build/sound_encode.py` if it carries speech.
+3. Shot order differs from plan.md: the operator shot is split in two and the sheet is shown closed / close / open.
+4. Deliverable names follow the task text, not plan.json.

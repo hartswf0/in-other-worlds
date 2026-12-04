@@ -1,0 +1,62 @@
+{
+ "scion": "S198 Discriminating Experiment Engine",
+ "written": "2026-12-04T20:03:28.288433Z",
+ "status": "PREREGISTERED; READER RUN NOT YET EXECUTED (the editor has no independent readers; frame runs and instructions are ready in readers/)",
+ "material": {
+  "run_A": {
+   "what": "the film, silent, no type (frames to 1295, every 12th frame, in order, unlabelled 6x6 sheets read left to right, top to bottom)",
+   "sheets": [
+    "readers/run_A_1.jpg",
+    "readers/run_A_2.jpg",
+    "readers/run_A_3.jpg"
+   ],
+   "frames": 108
+  },
+  "run_B": {
+   "what": "control variant: the first try holds (step cell removed; cell haul entered at its frame 70, so there is no failed step and no haul before the step)",
+   "sheets": [
+    "readers/run_B_1.jpg",
+    "readers/run_B_2.jpg",
+    "readers/run_B_3.jpg"
+   ],
+   "frames": 77,
+   "log": "build/control_log.json"
+  }
+ },
+ "design": "three fresh readers per run, each sees one run only, answers the eight reader questions of plan.json unprompted, with readers/reader-instruction.md and nothing else",
+ "hypotheses": [
+  {
+   "id": "H-film",
+   "claim": "readers of run A report a first try that gives way, a hand pulling, and a second try that holds and gets across"
+  },
+  {
+   "id": "H-null",
+   "claim": "readers describe both runs alike (shapes and prints moving), so the failure and the haul carry no meaning"
+  }
+ ],
+ "counts_against_the_film": [
+  "B1 fails if fewer than two of three run-A readers say, unprompted, all of: someone on the left tries to cross to the right on something a hand drew or laid; the first try gives way and the feet go back; after the hand pulls it holds and the feet get across",
+  "any run-A reader who says the line moved by itself, or that the shoe floats above a line that sags on its own (the step critic's finding)",
+  "any run-A reader who describes the walker as a different person or different legs after 35 s (the trouser prints differ between cells)",
+  "run-A readers who cannot say what changed between the two tries, or who credit the change to the walker and not the hand",
+  "run-B readers who nevertheless report a first failed try: then the reading does not come from the picture",
+  "run-A and run-B answers to questions 3, 4 and 8 that cannot be told apart by a blind sorter: then the failed step is not seen",
+  "A4: no run-A reader names a house before it comes undone, or none notices it is gone",
+  "A2: no run-A reader connects the dip to the hand",
+  "any reader who says the space between the lines held something"
+ ],
+ "would_support": [
+  "two of three run-A readers give the three B1 statements unprompted AND no run-B reader reports a failed first try"
+ ],
+ "reader_questions": [
+  "What is on the left side and what is on the right side at the start, and what is between them?",
+  "Something comes to span the space between. Where does it come from, who or what makes it, and what is it made of?",
+  "Describe the first time someone tries to use it. What does the body do, and what happens to the thing?",
+  "What changes before the next try, and who or what changes it?",
+  "Does anyone get across? From which side to which side? Was there a moment on the way when it nearly went wrong?",
+  "What was on the right side at first that is not there at the end?",
+  "At the end, what is in the space between the two lines?",
+  "Name one moment where things could have gone differently, and say what you saw that told you so."
+ ],
+ "results": null
+}

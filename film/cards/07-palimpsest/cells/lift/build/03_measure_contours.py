@@ -43,6 +43,18 @@ low=np.array([[x, np.nonzero(mb[:,x])[0].max()] for x in range(xs.min(),xs.max()
 low=low[low[:,1]>=ymaj]
 ref=np.stack([2*cx-low[:,0],2*ymaj-low[:,1]],1)   # point reflection through the foot centre: INFERRED far side
 ring=np.vstack([low,ref]); ring=(ring+0.5)/up-0.5
+ring_staircase=ring.copy()
+# REPAIR r1: ring 1 = axis-aligned ellipse least-squares fitted to the MEASURED lower arc only (x^2, x, y^2, y terms);
+# the far half of the ellipse is INFERRED (the foot's far edge is hidden by the bowl in every resting frame).
+lo=(low+0.5)/up-0.5; X_,Y_=lo[:,0]-lo[:,0].mean(),lo[:,1]-lo[:,1].mean()
+c_,_,_,_=np.linalg.lstsq(np.stack([X_*X_,X_,Y_*Y_,Y_],1),np.ones(len(lo)),rcond=None)
+A_,B_,C_,D_=c_; ex=-B_/(2*A_); ey=-D_/(2*C_); k_=1+A_*ex*ex+C_*ey*ey; ea=float(np.sqrt(k_/A_)); eb=float(np.sqrt(k_/C_))
+ex+=lo[:,0].mean(); ey+=lo[:,1].mean()
+res=np.abs(((lo[:,0]-ex)/ea)**2+((lo[:,1]-ey)/eb)**2-1)
+th=np.linspace(0,2*np.pi,241)[:-1]; ring=np.stack([ex+ea*np.cos(th),ey+eb*np.sin(th)],1).astype(np.float32)
+ell=dict(cx=float(ex),cy=float(ey),a=ea,b=eb,aspect=eb/ea,n_arc_points=int(len(lo)),arc_x_range=[float(lo[:,0].min()),float(lo[:,0].max())],
+  max_abs_residual=float(res.max()),measured_half='lower (y > cy): fitted to measured foot edge',inferred_half='upper (y < cy): continuation of the fitted ellipse, not seen')
+print('ring ellipse',ell)
 foot={'cx':float((cx+0.5)/up-0.5),'cy':float((ymaj+0.5)/up-0.5),'half_width':float((xs.max()-xs.min())/2/up),'half_depth':float((ybot-ymaj)/up),
       'threshold':Tf,'foot_level':foot_lv,'wheel_level':wheel_lv,'resting_frames':[44,244],'n_frames':len(ks)}
 # --- S126: gate weave (subpixel, tray region, vs frame 150), vignette, dirt
@@ -64,8 +76,8 @@ for k in range(16,268,2):
     sp=[[int(st[i,0]),int(st[i,1]),int(st[i,4])] for i in range(1,n) if st[i,4]<=12]
     if sp: dirt[k]=sp
 json.dump({'wheel_contour_src':wc.round(2).tolist(),'wheel_bbox':[float(wc[:,0].min()),float(wc[:,1].min()),float(wc[:,0].max()),float(wc[:,1].max())],
- 'cup_rest_contour_src':cc.round(2).tolist(),'ring1_src':ring.round(2).tolist(),'foot':foot,
- 'ring1_note':'lower arc = measured bottom contour of the mean resting cup matte below its widest foot row; upper arc = the same arc point-reflected through the foot centre (inferred)',
+ 'cup_rest_contour_src':cc.round(2).tolist(),'ring1_src':ring.round(2).tolist(),'ring1_ellipse':ell,'ring1_staircase_r0':ring_staircase.round(2).tolist(),'foot':foot,
+ 'ring1_note':'axis-aligned ellipse least-squares fitted to the measured lower arc of the foot matte (resting frames 44-244); the upper half is the inferred continuation',
  'gate_weave':{'per_frame_dx_dy_response':weave,'std_px':W.std(0).round(3).tolist(),'range_px':[W.min(0).round(3).tolist(),W.max(0).round(3).tolist()]},
  'vignette':vig,'single_frame_specks':dirt,'specks_frames':len(dirt),'specks_total':sum(len(v) for v in dirt.values())},
  open(os.path.join(CELL,'build','measured.json'),'w'))

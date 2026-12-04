@@ -7,7 +7,7 @@ sys.path.insert(0, KIT); import measure   # the kit's measure.py: cands() = Houg
 IDX = {e['id']: e for e in measure.IDX}
 CS = {}
 for c in json.load(open(os.path.join(KIT, 'circles-still.json'))): CS.setdefault(c['id'], []).append(c)
-D = json.load(open(os.path.join(SRC, 'candD.json'))); C = json.load(open(os.path.join(SRC, 'candC.json'))); B = json.load(open(os.path.join(SRC, 'candB.json')))
+D = json.load(open(os.path.join(HERE, 'candD.json'))); C = json.load(open(os.path.join(HERE, 'candC.json'))); B = json.load(open(os.path.join(HERE, 'candB.json')))
 PICK = [(D, 0, 'cartoon face on a round badge'), (D, 1, 'car seen through a round sight'), (D, 2, 'ship in a periscope'), (D, 3, 'white glare in a round opening'),
  (D, 4, 'clock face'), (D, 5, 'compass dial'), (D, 7, 'diagram of an eyeball'), (D, 8, 'eye, iris and pupil'), (D, 13, 'telephone dial'), (D, 19, 'lens in its mount'),
  (D, 24, 'girl in a round mirror'), (D, 31, 'round field of small white bodies'), (D, 37, 'round field of white grains'), (D, 38, 'round mirror or foil'),
@@ -15,9 +15,12 @@ PICK = [(D, 0, 'cartoon face on a round badge'), (D, 1, 'car seen through a roun
  (D, 74, 'half moon'), (D, 77, 'landscape in a round opening'), (D, 80, 'ant under a lens'), (D, 87, 'duck silhouette on a white disc'),
  (D, 99, 'round pale field with a crack'), (D, 104, 'black dish or lamp base'), (D, 107, 'round cells'), (D, 113, 'bowl'), (D, 12, 'white disc of light'),
  (C, 239, 'gauge dial'), (C, 196, 'tyre'), (B, 65, 'hubcap and tyre')]
+YEAR_DOUBT = {}  # filled below: index years that cannot be right
 R = DISC['r']; out = []; os.makedirs(os.path.join(CELL, 'layers'), exist_ok=True)
 for k, (L, i, name) in enumerate(PICK):
-    id_ = L[i]['id']; e = IDX[id_]; img = cv2.imread(e['media']['still']); H, W = img.shape[:2]
+    id_ = L[i]['id']; e = IDX[id_]
+    if 'JFK' in e['title']: YEAR_DOUBT[id_] = 'the cache index gives %s; the title names an event of 1963, so the index year is wrong and the print is treated as undated' % e.get('year')
+    img = None; img = cv2.imread(e['media']['still']); H, W = img.shape[:2]
     st = L[i] if 'cx' in L[i] else max(CS[id_], key=lambda c: c['sup'])
     cs = measure.cands(img)   # re-measure with measure.py, nearest to the stored circle and of similar radius
     cs = [c for c in cs if abs(c[3] - st['r']) < 0.25 * st['r']] or cs
@@ -33,7 +36,7 @@ for k, (L, i, name) in enumerate(PICK):
     yy, xx = np.mgrid[0:2 * R, 0:2 * R]; al = (np.hypot(xx + .5 - R, yy + .5 - R) <= R).astype(np.uint8) * 255
     pid = 'P%02d' % k; path = os.path.join(CELL, 'layers', f'print_{pid}.png'); cv2.imwrite(path, np.dstack([cut, al]))
     g = cv2.cvtColor(cut, cv2.COLOR_BGR2GRAY)[al > 0]
-    out.append(dict(pid=pid, id=id_, name=name, title=e['title'], year=e.get('year'), source_url=e['page'], start=e.get('start'), end=e.get('end'),
+    out.append(dict(pid=pid, id=id_, name=name, title=e['title'], year=(None if id_ in YEAR_DOUBT else e.get('year')), year_note=YEAR_DOUBT.get(id_), source_url=e['page'], start=e.get('start'), end=e.get('end'),
         local_path=e['media']['still'], sha256=hashlib.sha256(open(e['media']['still'], 'rb').read()).hexdigest()[:16], source_size=[W, H],
         crop_circle_px=[round(cx, 1), round(cy, 1), round(r, 1)], stored_circle_norm=[st['cx'], st['cy'], st['r']], rim_support=round(float(sup), 2), circle_used=used,
         registration_residual_src_px=resid, scale=round(s, 3), mean_grey=round(float(g.mean()), 1), std_grey=round(float(g.std()), 1), layer=os.path.relpath(path, CELL)))

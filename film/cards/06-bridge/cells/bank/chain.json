@@ -1,0 +1,96 @@
+{
+ "scion": "S215 Chain of Reference",
+ "object": "the feet (shoe cut-outs and one trouser print)",
+ "cloth": {
+  "frame": 131,
+  "frame_sha": "aec10d18836e6aa3",
+  "mask_sha": "4b2a44fe58e11ec8",
+  "cut_sha": "e13bd5ec6ce0283b",
+  "link": "frame 131 -> hand-set polygon mask with an arc cut for its top edge (NOT grabCut, no matte: a scissor cut) -> print = frame x mask -> placed by a rigid affine hung from the shoe ankle point",
+  "preserves": "source pixels inside the polygon",
+  "adds": "the polygon (a human decision about where trouser ends), the arc, the lean angle",
+  "discards": "the trouser of all other frames: the cloth does not move as cloth; some floor shadow at the hem is inside the polygon"
+ },
+ "source": {
+  "id": "f97abd9f-8945-512b-adb5-dbf462ac3a40",
+  "path": "/home/user/hartswf0/cineosis-lab/lab/clips/f97abd9f-8945-512b-adb5-dbf462ac3a40.mp4",
+  "sha256": "a58e307b950d201043194bf932223216df42d6afdec2a5828bf0bbe0fb10982b"
+ },
+ "links": [
+  {
+   "step": 1,
+   "name": "clip",
+   "artifact": "the cached mp4",
+   "hash": "sha256 of file",
+   "preserves": "the archive encoding as cached (320x240, 29.97 fps, 301 frames, sound)",
+   "adds": "nothing",
+   "discards": "everything in the 1949 film outside 437.638-447.681 s; the cache has already scaled and re-encoded the print (loss made upstream, size unknown)"
+  },
+  {
+   "step": 2,
+   "name": "frame",
+   "artifact": "sources/bank/shoes/NNNN.png (ffmpeg decode, passthrough)",
+   "hash": "frame_sha",
+   "preserves": "every decoded pixel of one frame",
+   "adds": "nothing",
+   "discards": "time (one instant), sound"
+  },
+  {
+   "step": 3,
+   "name": "grabCut mask",
+   "artifact": "layers/mask/NNNN[LR].png",
+   "hash": "mask_sha",
+   "preserves": "which pixels are shoe body",
+   "adds": "a decision: seeds from grey<50, cv2.grabCut 3 iterations, hole fill, a split column between the two shoes, a trim 46 px (R) / 74 px (L) above the sole",
+   "discards": "the floor, the cast shadows, the trousers and cuffs, the man above the ankle; grey values"
+  },
+  {
+   "step": 4,
+   "name": "matte",
+   "artifact": "layers/matte/NNNN[LR].png",
+   "hash": "matte_sha",
+   "preserves": "the mask everywhere except its 1 px boundary band",
+   "adds": "fractional alpha in that band from alpha=(B-I)/(B-F) with local floor and shoe means",
+   "discards": "nothing further"
+  },
+  {
+   "step": 5,
+   "name": "cut-out",
+   "artifact": "feet/[LR]/NNNN.png (RGBA crop)",
+   "hash": "cut_sha",
+   "preserves": "source pixels unaltered under the matte (verifier re-derives it exactly)",
+   "adds": "nothing",
+   "discards": "everything outside the matte bounding box; the position in the frame (kept in feet.json crop)"
+  },
+  {
+   "step": 6,
+   "name": "contact points",
+   "artifact": "feet/feet.json (low, sole_a, sole_b, ankle, body_bbox)",
+   "hash": "inside feet.json",
+   "preserves": "where the shoe meets the floor in source px",
+   "adds": "the idea that the lowest point is a contact (it is not when the foot is in the air) and a floor height fitted from planted frames",
+   "discards": "the shoe as picture"
+  },
+  {
+   "step": 7,
+   "name": "placed puppet",
+   "artifact": "placed.json (one affine per output frame per shoe)",
+   "hash": "placed_sha",
+   "preserves": "the cut-out pixels up to one Lanczos resample; the source frame order (1 source frame per output frame, 24/29.97 speed)",
+   "adds": "a new place (the green disc), a path (walk, reach), a pitch angle that follows sole height, a scale (107 src px = 18 world px), and the bank edge the source never had",
+   "discards": "the oblique floor; the left shoe as photographed (both legs use right-shoe cut-outs, the trailing leg 45 source frames ahead and 13.5 world px behind); true speed; 12 requested R frames were replaced by a neighbouring accepted frame"
+  },
+  {
+   "step": 8,
+   "name": "margin and settle",
+   "artifact": "placed.json (squash, lean_deg, M_cloth) and build.py put_leg()",
+   "hash": "placed_sha",
+   "preserves": "the placed cut-out",
+   "adds": "a paper-coloured margin 0.42 world px wide round each leg (dilated alpha, handmade); an 11 percent settle about the sole for 8 frames after a computed contact",
+   "discards": "nothing"
+  }
+ ],
+ "consequential_category": "Step 6 turns a silhouette into \"contact\", and step 7 adds \"edge\". Neither is in the footage.",
+ "per_frame": "feet/feet.json holds frame_sha, mask_sha, matte_sha, cut_sha for each of 384 cut-outs; placed.json holds cut_sha and placed_sha for each of 384 placements",
+ "verifier": "build/verify_chain.py"
+}

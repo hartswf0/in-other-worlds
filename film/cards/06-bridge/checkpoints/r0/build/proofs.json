@@ -1,0 +1,197 @@
+{
+ "cuts": {
+  "label": "measured",
+  "editor_joins": [
+   {
+    "frame": 264,
+    "diff_prev": 68.01,
+    "diff_next": 0.32,
+    "diff_to_blend_of_neighbours": 33.95
+   },
+   {
+    "frame": 528,
+    "diff_prev": 92.24,
+    "diff_next": 0.0,
+    "diff_to_blend_of_neighbours": 46.12
+   },
+   {
+    "frame": 840,
+    "diff_prev": 77.82,
+    "diff_next": 1.75,
+    "diff_to_blend_of_neighbours": 39.41
+   },
+   {
+    "frame": 1176,
+    "diff_prev": 37.28,
+    "diff_next": 0.31,
+    "diff_to_blend_of_neighbours": 18.7
+   },
+   {
+    "frame": 1224,
+    "diff_prev": 33.73,
+    "diff_next": 0.92,
+    "diff_to_blend_of_neighbours": 17.21
+   },
+   {
+    "frame": 1296,
+    "diff_prev": 46.96,
+    "diff_next": 0.0,
+    "diff_to_blend_of_neighbours": 23.48
+   }
+  ],
+  "all_joins_hard": true,
+  "detected_cuts_mean_abs_diff_over_12": [
+   72,
+   126,
+   212,
+   213,
+   219,
+   240,
+   264,
+   276,
+   336,
+   392,
+   418,
+   440,
+   460,
+   480,
+   528,
+   568,
+   790,
+   840,
+   877,
+   910,
+   980,
+   1010,
+   1016,
+   1017,
+   1020,
+   1021,
+   1022,
+   1023,
+   1024,
+   1025,
+   1026,
+   1027,
+   1028,
+   1029,
+   1030,
+   1031,
+   1033,
+   1034,
+   1035,
+   1036,
+   1038,
+   1039,
+   1051,
+   1052,
+   1053,
+   1054,
+   1055,
+   1056,
+   1057,
+   1059,
+   1061,
+   1062,
+   1064,
+   1068,
+   1070,
+   1072,
+   1074,
+   1076,
+   1077,
+   1080,
+   1081,
+   1082,
+   1097,
+   1176,
+   1224,
+   1296
+  ],
+  "n_detected": 66,
+  "note": "a blended frame would sit about midway between its neighbours; at each editor join the frame after the cut is far from the frame before and close to the frame after"
+ },
+ "still_frames": {
+  "label": "measured",
+  "frames_with_mean_abs_diff_under_0_05": 224,
+  "of_which_final_card": 95
+ },
+ "B5": {
+  "label": "measured",
+  "hold_frames": 96,
+  "hold_s": 4.0,
+  "ochre_centre_err": 0.311,
+  "ochre_radius_err": 0.267,
+  "green_centre_err": 0.273,
+  "green_radius_err": 0.213,
+  "line_rms_world_px": {
+   "top": 0.25,
+   "bot": 0.236
+  },
+  "colour_err": {
+   "paper": 3,
+   "green": 3,
+   "ochre": 2,
+   "ink": 33
+  },
+  "mark_rows_max_diff_to_stage_base": 66,
+  "mark_rows_pixels_over_30": 434,
+  "final_frame_mean_abs_diff_to_stage_plus_type": 2.298,
+  "note": "the lines in the final shot are stage.TOP/BOT drawn by stage.base(); ink median is measured on antialiased 5 px strokes after H.264",
+  "pass": true
+ },
+ "B3_ending": {
+  "label": "measured",
+  "frames_checked": 41,
+  "worst_percent_by_bar_as_written": 22.033,
+  "worst_percent_ochre_disc_excluded_inset_1_8": 0.651,
+  "card_frame_percent_as_written": 19.345,
+  "card_frame_percent_amended": 0.651,
+  "note": "as written the frozen mask reaches into the ochre disc (amendments.md, cell B item 1), so the bar as written fails on the card itself; with the disc excluded and the inset at 1.8 px the interior is paper",
+  "layer_alpha_in_neck_px": 0.0
+ },
+ "B6": {
+  "label": "measured",
+  "probe": {
+   "programs": [],
+   "streams": [
+    {
+     "codec_name": "h264",
+     "width": 960,
+     "height": 960,
+     "r_frame_rate": "24/1",
+     "nb_frames": "1392"
+    },
+    {
+     "codec_name": "aac",
+     "r_frame_rate": "0/0",
+     "nb_frames": "2499"
+    }
+   ],
+   "format": {
+    "duration": "58.000000",
+    "size": "4798504"
+   }
+  },
+  "sound": {
+   "half_second_dbfs_min": -47.1,
+   "half_second_dbfs_max": -18.7,
+   "windows_below_minus50": 0,
+   "ending": {
+    "contacts": [
+     25,
+     41,
+     57,
+     73,
+     89,
+     105
+    ],
+    "tone_hz": 131.0
+   },
+   "joins_declick_ms": 6
+  },
+  "detected_cuts": 66,
+  "longest_run_without_detected_cut_s_before_card": 9.25,
+  "committed_size_note": "see du in assembly.md"
+ }
+}

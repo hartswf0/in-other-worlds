@@ -1,0 +1,84 @@
+{
+ "schema": "strata/1 additions",
+ "revision": "r1",
+ "appended_by": "cell press",
+ "touches_earlier_contexts": false,
+ "contexts": [
+  {
+   "id": "C9_man_and_lid",
+   "type": "deposit/temporary",
+   "what": "man and lid cut-out, Command Performance clip 380-443",
+   "first_screen_frame": 1080,
+   "last_screen_frame": 1143
+  },
+  {
+   "id": "C10_lid_close",
+   "type": "deposit/temporary",
+   "what": "press opening going dark, lid landing, clip 448-496",
+   "first_screen_frame": 1144,
+   "last_screen_frame": 1168
+  },
+  {
+   "id": "C11_plan_view",
+   "type": "view change",
+   "what": "oblique to plan by state/homography.json",
+   "first_screen_frame": 1169,
+   "ring": {
+    "cx": 1372.4798814548587,
+    "cy": 1569.8304314414424,
+    "r": 248
+   },
+   "disc": {
+    "cx": 1447,
+    "cy": 1478,
+    "r": 241
+   },
+   "wheel": {
+    "cx": 1386,
+    "cy": 1442,
+    "r": 313
+   },
+   "wheel_note": "ring A and the disc circle are card geometry, not traces"
+  },
+  {
+   "id": "C12_lid_plan",
+   "type": "deposit/temporary",
+   "what": "lid cut-out over the mark; covers ring 1 until lifted",
+   "first_screen_frame": 1169,
+   "last_screen_frame": 1215
+  },
+  {
+   "id": "C13_first_pull",
+   "type": "deposit",
+   "what": "ochre print on the ring centre (registered result: on its mark)",
+   "first_screen_frame": 1178,
+   "last_screen_frame": 1196
+  },
+  {
+   "id": "C14_second_pull_and_run",
+   "type": "deposit/series",
+   "what": "prints at the disc position, off the mark by the exploratory vector; ring 1 and wheel line over each",
+   "first_screen_frame": 1210,
+   "last_screen_frame": 1319
+  },
+  {
+   "id": "C15_disc",
+   "type": "deposit",
+   "what": "ochre disc: the mark",
+   "first_screen_frame": 1320,
+   "last_screen_frame": 1391
+  }
+ ],
+ "relations": [
+  {
+   "a": "C3_ring1",
+   "b": "C14_second_pull_and_run",
+   "relation": "drawn over (line last); order under/over not asserted as physical"
+  },
+  {
+   "a": "C12_lid_plan",
+   "b": "C3_ring1",
+   "relation": "covers, then uncovers by moving (the shove)"
+  }
+ ]
+}

@@ -1,157 +1,180 @@
 {
  "S049": {
-  "strip_source_frames": [
-   190,
-   192,
-   194,
-   196,
-   198,
-   200,
-   202,
-   204,
-   206,
-   208,
-   210,
-   212,
-   214,
-   216,
-   218,
-   220,
-   222,
-   224,
-   226,
-   228,
-   230,
-   232,
-   234,
-   236,
-   238,
-   240,
-   242,
-   244,
-   246,
-   248,
-   250,
-   252,
-   254,
-   256,
-   258
+  "reversed_film_frames": [
+   12,
+   81
+  ],
+  "forward_film_frames": [
+   84,
+   153
   ],
   "count_reversed": 70,
   "count_forward": 70,
-  "distinct_frames": 35,
-  "count_preserved": true,
-  "order_exactly_reversed": true,
-  "hashes_equal_from_render_log": true,
-  "hashes_equal_rehashed_from_png": true,
+  "distinct": 35,
+  "hashes_equal_in_reversed_order": true,
+  "source_order_reversed": true,
+  "hashes_match_log": true,
+  "evidence": "measured"
+ },
+ "S043": {
+  "rows": [
+   {
+    "outcome": "reversed (tail-first), cup 1 back on its own ring",
+    "film_frames": [
+     12,
+     83
+    ],
+    "registration_error_px_vs_ring1": 0.0,
+    "how": "same frames",
+    "ring1_line_visible": "no for 56 consecutive frames from film frame 18",
+    "ring1_visible_frames_after_landing": [
+     [
+      74,
+      29
+     ],
+     [
+      75,
+      29
+     ]
+    ],
+    "older_mark_line_on_sheet": "not yet (its matte comes from bare-wheel frames 290-316, first used in shot b)"
+   },
+   {
+    "outcome": "forward, cup 2 as set down in 1926",
+    "film_frames": [
+     182,
+     311
+    ],
+    "registration_error_px_vs_ring1": 0.75,
+    "registration_error_note": "r0 frozen quantity (whole-rest medians), below threshold and noise",
+    "offset_from_older_mark_centre_source_px": 7.66,
+    "offset_vector": [
+     1.16,
+     7.57
+    ],
+    "ring1_line_visible": "no at rest in 90 of 98 frames; peeks in 8 frames, at most 156 of 3155 line px",
+    "older_mark_line_visible": "yes in every frame at rest: min 2358, max 10878 of 16153 line px in shot c"
+   }
+  ],
+  "combined_score": "none",
   "evidence": "measured"
  },
  "S198": {
-  "predictions_sha256": "6127dda6555aef4d2fe31fef075cd26f166850da55ce416fce557497caf6feb1",
-  "predictions_mtime": 1796407796.4666119,
-  "miss_mtime": 1796408557.8648555,
-  "predictions_earlier": true,
-  "sha_matches_frozen_file": true,
-  "outcome": "H-hit",
-  "d": 0.75
- },
- "S043": {
-  "reversed_outcome": {
-   "registration_error_px": 0.0,
-   "how": "same frames as the lift, so the cup is where it was: zero by construction and by hash",
-   "frames": [
-    12,
-    83
-   ],
-   "line_px_total": 577,
-   "max_visible": 151,
-   "frames_with_any_line": 6,
-   "longest_run_no_line": 56,
-   "after_landing": {
-    "frames": [
-     34,
-     83
-    ],
-    "longest_run_no_line": 40
-   }
+  "predictions.json": {
+   "mtime": 1796407796.4666119,
+   "sha256": "6127dda6555aef4d2fe31fef075cd26f166850da55ce416fce557497caf6feb1"
   },
-  "forward_outcome": {
-   "registration_error_px": 0.75,
-   "registration_error_screen_px_AB": 5.3,
-   "registration_error_screen_px_C": 14.4,
-   "at_rest_b": {
-    "frames": [
-     224,
-     227
-    ],
-    "line_px_total": 577,
-    "max_visible": 0,
-    "frames_with_any_line": 0,
-    "longest_run_no_line": 4
-   },
-   "close_shot_c": {
-    "frames": [
-     228,
-     311
-    ],
-    "line_px_total": 3060,
-    "max_visible": 28,
-    "frames_with_any_line": 4,
-    "longest_run_no_line": 72
-   }
+  "state/miss.json": {
+   "mtime": 1796408557.8648555,
+   "sha256": "13d73d42bd419e1b26077efcadfefb6a230847e5c40de122df848201e0c45847"
   },
-  "kept_apart": "two records, no combined score",
-  "evidence": "measured"
+  "predictions-r1.json": {
+   "mtime": 1796410422.2539814,
+   "sha256": "cc31ff5dffb954d6d4580e2bde1a9ffb7972f674d79d441000701c24f752c771"
+  },
+  "state/miss-r1.json": {
+   "mtime": 1796410495.2894812,
+   "sha256": "aab41b1722681e42152c0d12191648dcd0c8d7eb6fcde979a112f3da0f99d051"
+  },
+  "predictions-r2.json": {
+   "mtime": 1796410495.2841134,
+   "sha256": "7f5e29b4609bf620245e8e5a2483c9ff94678d85415e913b963a5f337ea95ab8"
+  },
+  "state/miss-r2-raw.json": {
+   "mtime": 1796410538.703106,
+   "sha256": "a61265a5c7e00a6d22d81c9603ee9d01b884531d31c4beee8306984a4fc164e4"
+  },
+  "order_ok": {
+   "r0": true,
+   "r1": true,
+   "r2": true
+  },
+  "recorded_hashes": {
+   "predictions.sha256": "6127dda6555aef4d2fe31fef075cd26f166850da55ce416fce557497caf6feb1",
+   "predictions-r1.sha256": "cc31ff5dffb954d6d4580e2bde1a9ffb7972f674d79d441000701c24f752c771",
+   "predictions-r2.sha256": "7f5e29b4609bf620245e8e5a2483c9ff94678d85415e913b963a5f337ea95ab8"
+  }
  },
  "B31": {
-  "stress_frames": [
+  "test": "edge pixels (0.1<alpha<0.9, alpha recovered from the paper and black renders) sampled in the decoded H.264 frames; each channel compared with the span between its own foreground and the ground; chroma range compared with the ground",
+  "tolerance_levels": 8,
+  "frames": [
    {
-    "src": 236,
+    "film_frame": 60,
+    "edge_px": 5220,
+    "of_which_line_edge_px": 610,
     "paper": {
-     "edge_px": 7432,
-     "max_overshoot_levels": -2.0482330322265625,
-     "max_chroma_levels": 18.618743896484375,
-     "ground_chroma": 19
+     "max_lighter_than_span": 1.0,
+     "p999_lighter": 0.0,
+     "px_lighter_by_over_8": 0,
+     "max_darker_than_span": 3.84814453125,
+     "px_darker_by_over_8": 0,
+     "max_chroma_range": 19.0,
+     "ground_chroma_range": 19.0,
+     "px_more_coloured_than_ground_by_over_6": 0
     },
     "black": {
-     "edge_px": 7432,
-     "max_overshoot_levels": -0.8145236968994141,
-     "max_chroma_levels": 21.558544158935547,
-     "ground_chroma": 22
+     "max_lighter_than_span": 9.370165824890137,
+     "p999_lighter": 5.36836051940918,
+     "px_lighter_by_over_8": 1,
+     "max_darker_than_span": 0.0,
+     "px_darker_by_over_8": 0,
+     "max_chroma_range": 12.0,
+     "ground_chroma_range": 0.0,
+     "px_more_coloured_than_ground_by_over_6": 18
     }
    },
    {
-    "src": 330,
+    "film_frame": 200,
+    "edge_px": 6509,
+    "of_which_line_edge_px": 510,
     "paper": {
-     "edge_px": 9657,
-     "max_overshoot_levels": -1.94488525390625,
-     "max_chroma_levels": 18.615646362304688,
-     "ground_chroma": 19
+     "max_lighter_than_span": 5.0,
+     "p999_lighter": 0.0,
+     "px_lighter_by_over_8": 0,
+     "max_darker_than_span": 2.619720458984375,
+     "px_darker_by_over_8": 0,
+     "max_chroma_range": 22.0,
+     "ground_chroma_range": 19.0,
+     "px_more_coloured_than_ground_by_over_6": 0
     },
     "black": {
-     "edge_px": 9657,
-     "max_overshoot_levels": -0.8163337707519531,
-     "max_chroma_levels": 21.55496597290039,
-     "ground_chroma": 22
+     "max_lighter_than_span": 14.86363697052002,
+     "p999_lighter": 4.954813003540039,
+     "px_lighter_by_over_8": 1,
+     "max_darker_than_span": 0.0,
+     "px_darker_by_over_8": 0,
+     "max_chroma_range": 14.0,
+     "ground_chroma_range": 0.0,
+     "px_more_coloured_than_ground_by_over_6": 50
     }
    },
    {
-    "src": 352,
+    "film_frame": 262,
+    "edge_px": 5203,
+    "of_which_line_edge_px": 1275,
     "paper": {
-     "edge_px": 6160,
-     "max_overshoot_levels": -2.10797119140625,
-     "max_chroma_levels": 18.61492919921875,
-     "ground_chroma": 19
+     "max_lighter_than_span": 3.0,
+     "p999_lighter": 0.0,
+     "px_lighter_by_over_8": 0,
+     "max_darker_than_span": 5.6744232177734375,
+     "px_darker_by_over_8": 0,
+     "max_chroma_range": 19.0,
+     "ground_chroma_range": 19.0,
+     "px_more_coloured_than_ground_by_over_6": 0
     },
     "black": {
-     "edge_px": 6160,
-     "max_overshoot_levels": -0.9929409027099609,
-     "max_chroma_levels": 21.554119110107422,
-     "ground_chroma": 22
+     "max_lighter_than_span": 6.6283183097839355,
+     "p999_lighter": 6.281337738037109,
+     "px_lighter_by_over_8": 0,
+     "max_darker_than_span": 0.0,
+     "px_darker_by_over_8": 0,
+     "max_chroma_range": 11.0,
+     "ground_chroma_range": 0.0,
+     "px_more_coloured_than_ground_by_over_6": 8
     }
    }
   ],
-  "test": "an edge pixel is a halo if it is lighter or darker than both its foreground colour and the ground, or more coloured than the ground",
-  "evidence": "measured; the look of the edge is perceptually judged from layers/stress_*.png"
+  "evidence": "measured on delivered frames"
  }
 }

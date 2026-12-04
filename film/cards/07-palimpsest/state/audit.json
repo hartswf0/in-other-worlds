@@ -1,0 +1,534 @@
+{
+ "format": {
+  "width": 960,
+  "height": 960,
+  "fps": "24/1",
+  "video_frames": 1392,
+  "vcodec": "h264",
+  "acodec": "aac",
+  "duration_s": 58.0,
+  "bytes": 4895296,
+  "evidence": "measured"
+ },
+ "frames_with_a_parent_build_frame": {
+  "have": 1392,
+  "of": 1392,
+  "evidence": "structurally verified"
+ },
+ "B54_layers": {
+  "per_cell": {
+   "lift": {
+    "layer_files": 150,
+    "named_in_ledger_or_build_records": 0,
+    "covered_by_a_family_pattern": 150,
+    "not_named_anywhere": 0,
+    "orphans": []
+   },
+   "put-back": {
+    "layer_files": 16,
+    "named_in_ledger_or_build_records": 0,
+    "covered_by_a_family_pattern": 0,
+    "not_named_anywhere": 16,
+    "orphans": [
+     "cutout_src0236_straight_rgba.png",
+     "cutout_src0250_straight_rgba.png",
+     "cutout_src0258_straight_rgba.png",
+     "cutout_src0300_straight_rgba.png",
+     "cutout_src0330_straight_rgba.png",
+     "cutout_src0352_straight_rgba.png",
+     "... 10 more"
+    ]
+   },
+   "cover": {
+    "layer_files": 214,
+    "named_in_ledger_or_build_records": 0,
+    "covered_by_a_family_pattern": 0,
+    "not_named_anywhere": 214,
+    "orphans": [
+     "pool_final_ochre_rgba.json",
+     "pool_final_ochre_rgba.png",
+     "pool_final_sheet.json",
+     "pour_0000.png",
+     "pour_0001.png",
+     "pour_0002.png",
+     "... 208 more"
+    ]
+   },
+   "see-through": {
+    "layer_files": 7,
+    "named_in_ledger_or_build_records": 6,
+    "covered_by_a_family_pattern": 1,
+    "not_named_anywhere": 0,
+    "orphans": []
+   },
+   "press": {
+    "layer_files": 46,
+    "named_in_ledger_or_build_records": 1,
+    "covered_by_a_family_pattern": 45,
+    "not_named_anywhere": 0,
+    "orphans": []
+   }
+  },
+  "method": "a layer file counts as parented if its file name, or its family name (digits stripped) together with the layers/ path, appears in the cell ledger or build records",
+  "evidence": "structurally verified (string match, not a replay)"
+ },
+ "mattes": [
+  {
+   "cell": "lift",
+   "what": "woman and cup, 87 + 60 cut-outs",
+   "method": "B29 cv2.grabCut per frame, mask-initialised (brightness, bare-wheel plate difference, vignette model for hair); hair clipped to a hand-placed ellipse",
+   "matting": "hard-edged matte with antialiased edge; no B31 trimap"
+  },
+  {
+   "cell": "lift",
+   "what": "ring 1, wheel contour",
+   "method": "threshold matte of the resting foot (17 x 6 source px), lower edge measured, ellipse least-squares fit, upper arc inferred; wheel = GrabCut on the bare-wheel median",
+   "matting": "n/a (lines)"
+  },
+  {
+   "cell": "put-back",
+   "what": "cup, hand, arm; older mark",
+   "method": "difference matting against a bare-wheel plate in cv2/numpy; no GrabCut",
+   "matting": "B31: fractional alpha, premultiplied compositing; tested on three delivered H.264 frames"
+  },
+  {
+   "cell": "cover",
+   "what": "pool outline, 152 frames; beaker, fingertips, stream",
+   "method": "threshold + contour of the dark pool per frame; cut-outs by threshold mattes (see cells/cover/build/cutouts.json)",
+   "matting": "opaque printing; no B31"
+  },
+  {
+   "cell": "see-through",
+   "what": "operator, desk; case and X-ray",
+   "method": "cv2 flood fill plus propagated B29 GrabCut for the operator; one hand-made matte shared by case and X-ray",
+   "matting": "hard matte"
+  },
+  {
+   "cell": "press",
+   "what": "man with lid; lid close; lid in plan; 26 stills",
+   "method": "hand-traced 14-point polygon on 9 key frames, interpolated (GrabCut tried twice and rejected); brightness mattes for the lid; circles for the prints",
+   "matting": "hard matte"
+  },
+  {
+   "cell": "all",
+   "what": "B30 SAM 2",
+   "method": "NOT INSTALLED, NOT USED, NOT CLAIMED",
+   "matting": ""
+  }
+ ],
+ "shots": {
+  "cut_list": "from the cells' timelines and proofs (hard cuts and changes of framing); not detected from pixels",
+  "count": 29,
+  "longest_shot_s": 4.12,
+  "shots_with_under_24_distinct_frames": [
+   {
+    "first": 80,
+    "last": 103,
+    "frames": 24,
+    "seconds": 1.0,
+    "distinct_frames": 12,
+    "frames_returning_to_an_earlier_non_adjacent_frame": 0
+   },
+   {
+    "first": 104,
+    "last": 139,
+    "frames": 36,
+    "seconds": 1.5,
+    "distinct_frames": 18,
+    "frames_returning_to_an_earlier_non_adjacent_frame": 0
+   },
+   {
+    "first": 140,
+    "last": 167,
+    "frames": 28,
+    "seconds": 1.17,
+    "distinct_frames": 14,
+    "frames_returning_to_an_earlier_non_adjacent_frame": 0
+   },
+   {
+    "first": 168,
+    "last": 263,
+    "frames": 96,
+    "seconds": 4.0,
+    "distinct_frames": 13,
+    "frames_returning_to_an_earlier_non_adjacent_frame": 0
+   },
+   {
+    "first": 422,
+    "last": 433,
+    "frames": 12,
+    "seconds": 0.5,
+    "distinct_frames": 6,
+    "frames_returning_to_an_earlier_non_adjacent_frame": 0
+   },
+   {
+    "first": 434,
+    "last": 445,
+    "frames": 12,
+    "seconds": 0.5,
+    "distinct_frames": 1,
+    "frames_returning_to_an_earlier_non_adjacent_frame": 0
+   },
+   {
+    "first": 446,
+    "last": 485,
+    "frames": 40,
+    "seconds": 1.67,
+    "distinct_frames": 20,
+    "frames_returning_to_an_earlier_non_adjacent_frame": 0
+   },
+   {
+    "first": 942,
+    "last": 959,
+    "frames": 18,
+    "seconds": 0.75,
+    "distinct_frames": 9,
+    "frames_returning_to_an_earlier_non_adjacent_frame": 0
+   },
+   {
+    "first": 960,
+    "last": 995,
+    "frames": 36,
+    "seconds": 1.5,
+    "distinct_frames": 1,
+    "frames_returning_to_an_earlier_non_adjacent_frame": 0
+   },
+   {
+    "first": 1050,
+    "last": 1079,
+    "frames": 30,
+    "seconds": 1.25,
+    "distinct_frames": 1,
+    "frames_returning_to_an_earlier_non_adjacent_frame": 0
+   },
+   {
+    "first": 1144,
+    "last": 1155,
+    "frames": 12,
+    "seconds": 0.5,
+    "distinct_frames": 12,
+    "frames_returning_to_an_earlier_non_adjacent_frame": 0
+   },
+   {
+    "first": 1156,
+    "last": 1168,
+    "frames": 13,
+    "seconds": 0.54,
+    "distinct_frames": 13,
+    "frames_returning_to_an_earlier_non_adjacent_frame": 0
+   },
+   {
+    "first": 1320,
+    "last": 1391,
+    "frames": 72,
+    "seconds": 3.0,
+    "distinct_frames": 8,
+    "frames_returning_to_an_earlier_non_adjacent_frame": 1
+   }
+  ],
+  "shots_that_return_to_an_earlier_frame": [
+   {
+    "first": 774,
+    "last": 839,
+    "frames": 66,
+    "seconds": 2.75,
+    "distinct_frames": 40,
+    "frames_returning_to_an_earlier_non_adjacent_frame": 2
+   },
+   {
+    "first": 1169,
+    "last": 1220,
+    "frames": 52,
+    "seconds": 2.17,
+    "distinct_frames": 37,
+    "frames_returning_to_an_earlier_non_adjacent_frame": 3
+   },
+   {
+    "first": 1320,
+    "last": 1391,
+    "frames": 72,
+    "seconds": 3.0,
+    "distinct_frames": 8,
+    "frames_returning_to_an_earlier_non_adjacent_frame": 1
+   }
+  ],
+  "table": [
+   {
+    "first": 0,
+    "last": 79,
+    "frames": 80,
+    "seconds": 3.33,
+    "distinct_frames": 33,
+    "frames_returning_to_an_earlier_non_adjacent_frame": 0
+   },
+   {
+    "first": 80,
+    "last": 103,
+    "frames": 24,
+    "seconds": 1.0,
+    "distinct_frames": 12,
+    "frames_returning_to_an_earlier_non_adjacent_frame": 0
+   },
+   {
+    "first": 104,
+    "last": 139,
+    "frames": 36,
+    "seconds": 1.5,
+    "distinct_frames": 18,
+    "frames_returning_to_an_earlier_non_adjacent_frame": 0
+   },
+   {
+    "first": 140,
+    "last": 167,
+    "frames": 28,
+    "seconds": 1.17,
+    "distinct_frames": 14,
+    "frames_returning_to_an_earlier_non_adjacent_frame": 0
+   },
+   {
+    "first": 168,
+    "last": 263,
+    "frames": 96,
+    "seconds": 4.0,
+    "distinct_frames": 13,
+    "frames_returning_to_an_earlier_non_adjacent_frame": 0
+   },
+   {
+    "first": 264,
+    "last": 347,
+    "frames": 84,
+    "seconds": 3.5,
+    "distinct_frames": 36,
+    "frames_returning_to_an_earlier_non_adjacent_frame": 0
+   },
+   {
+    "first": 348,
+    "last": 421,
+    "frames": 74,
+    "seconds": 3.08,
+    "distinct_frames": 35,
+    "frames_returning_to_an_earlier_non_adjacent_frame": 0
+   },
+   {
+    "first": 422,
+    "last": 433,
+    "frames": 12,
+    "seconds": 0.5,
+    "distinct_frames": 6,
+    "frames_returning_to_an_earlier_non_adjacent_frame": 0
+   },
+   {
+    "first": 434,
+    "last": 445,
+    "frames": 12,
+    "seconds": 0.5,
+    "distinct_frames": 1,
+    "frames_returning_to_an_earlier_non_adjacent_frame": 0
+   },
+   {
+    "first": 446,
+    "last": 485,
+    "frames": 40,
+    "seconds": 1.67,
+    "distinct_frames": 20,
+    "frames_returning_to_an_earlier_non_adjacent_frame": 0
+   },
+   {
+    "first": 486,
+    "last": 575,
+    "frames": 90,
+    "seconds": 3.75,
+    "distinct_frames": 45,
+    "frames_returning_to_an_earlier_non_adjacent_frame": 0
+   },
+   {
+    "first": 576,
+    "last": 641,
+    "frames": 66,
+    "seconds": 2.75,
+    "distinct_frames": 60,
+    "frames_returning_to_an_earlier_non_adjacent_frame": 0
+   },
+   {
+    "first": 642,
+    "last": 681,
+    "frames": 40,
+    "seconds": 1.67,
+    "distinct_frames": 40,
+    "frames_returning_to_an_earlier_non_adjacent_frame": 0
+   },
+   {
+    "first": 682,
+    "last": 715,
+    "frames": 34,
+    "seconds": 1.42,
+    "distinct_frames": 34,
+    "frames_returning_to_an_earlier_non_adjacent_frame": 0
+   },
+   {
+    "first": 716,
+    "last": 773,
+    "frames": 58,
+    "seconds": 2.42,
+    "distinct_frames": 33,
+    "frames_returning_to_an_earlier_non_adjacent_frame": 0
+   },
+   {
+    "first": 774,
+    "last": 839,
+    "frames": 66,
+    "seconds": 2.75,
+    "distinct_frames": 40,
+    "frames_returning_to_an_earlier_non_adjacent_frame": 2
+   },
+   {
+    "first": 840,
+    "last": 887,
+    "frames": 48,
+    "seconds": 2.0,
+    "distinct_frames": 24,
+    "frames_returning_to_an_earlier_non_adjacent_frame": 0
+   },
+   {
+    "first": 888,
+    "last": 917,
+    "frames": 30,
+    "seconds": 1.25,
+    "distinct_frames": 28,
+    "frames_returning_to_an_earlier_non_adjacent_frame": 0
+   },
+   {
+    "first": 918,
+    "last": 941,
+    "frames": 24,
+    "seconds": 1.0,
+    "distinct_frames": 24,
+    "frames_returning_to_an_earlier_non_adjacent_frame": 0
+   },
+   {
+    "first": 942,
+    "last": 959,
+    "frames": 18,
+    "seconds": 0.75,
+    "distinct_frames": 9,
+    "frames_returning_to_an_earlier_non_adjacent_frame": 0
+   },
+   {
+    "first": 960,
+    "last": 995,
+    "frames": 36,
+    "seconds": 1.5,
+    "distinct_frames": 1,
+    "frames_returning_to_an_earlier_non_adjacent_frame": 0
+   },
+   {
+    "first": 996,
+    "last": 1049,
+    "frames": 54,
+    "seconds": 2.25,
+    "distinct_frames": 33,
+    "frames_returning_to_an_earlier_non_adjacent_frame": 0
+   },
+   {
+    "first": 1050,
+    "last": 1079,
+    "frames": 30,
+    "seconds": 1.25,
+    "distinct_frames": 1,
+    "frames_returning_to_an_earlier_non_adjacent_frame": 0
+   },
+   {
+    "first": 1080,
+    "last": 1143,
+    "frames": 64,
+    "seconds": 2.67,
+    "distinct_frames": 64,
+    "frames_returning_to_an_earlier_non_adjacent_frame": 0
+   },
+   {
+    "first": 1144,
+    "last": 1155,
+    "frames": 12,
+    "seconds": 0.5,
+    "distinct_frames": 12,
+    "frames_returning_to_an_earlier_non_adjacent_frame": 0
+   },
+   {
+    "first": 1156,
+    "last": 1168,
+    "frames": 13,
+    "seconds": 0.54,
+    "distinct_frames": 13,
+    "frames_returning_to_an_earlier_non_adjacent_frame": 0
+   },
+   {
+    "first": 1169,
+    "last": 1220,
+    "frames": 52,
+    "seconds": 2.17,
+    "distinct_frames": 37,
+    "frames_returning_to_an_earlier_non_adjacent_frame": 3
+   },
+   {
+    "first": 1221,
+    "last": 1319,
+    "frames": 99,
+    "seconds": 4.12,
+    "distinct_frames": 27,
+    "frames_returning_to_an_earlier_non_adjacent_frame": 0
+   },
+   {
+    "first": 1320,
+    "last": 1391,
+    "frames": 72,
+    "seconds": 3.0,
+    "distinct_frames": 8,
+    "frames_returning_to_an_earlier_non_adjacent_frame": 1
+   }
+  ],
+  "evidence": "measured"
+ },
+ "last_72_frames": {
+  "samples": [
+   {
+    "film_frame": 1320,
+    "paper_share": 0.7715,
+    "not_paper_and_not_on_the_warm_paper_black_ochre_axis": 0,
+    "greenish_px": 0,
+    "reddish_px": 0,
+    "neutral_grey_px": 0
+   },
+   {
+    "film_frame": 1356,
+    "paper_share": 0.7715,
+    "not_paper_and_not_on_the_warm_paper_black_ochre_axis": 0,
+    "greenish_px": 0,
+    "reddish_px": 0,
+    "neutral_grey_px": 0
+   },
+   {
+    "film_frame": 1391,
+    "paper_share": 0.7715,
+    "not_paper_and_not_on_the_warm_paper_black_ochre_axis": 0,
+    "greenish_px": 0,
+    "reddish_px": 0,
+    "neutral_grey_px": 0
+   }
+  ],
+  "evidence": "measured on build frames"
+ },
+ "sound": {
+  "duration_s": 58.0,
+  "rms_dbfs": -30.0,
+  "min_10ms_dbfs_before_fade": -37.7,
+  "longest_below_minus60dbfs_s": 0.0,
+  "longest_below_minus50dbfs_s": 0.0,
+  "clipped_samples": 0,
+  "voiced_share_mix": 0.0045,
+  "voiced_share_bed": 0.0
+ },
+ "not_measured_here": [
+  "B3 per-frame paper share inside ring 1 and the wheel contour for the whole film: taken from each cell's proof, not recomputed on the assembled frames",
+  "decisive object at least a third of the frame in each key shot: taken from the cells' reports (lift close: cup foot one third; put-back shot c: foot about a third; cover: ring fills the close shots; see-through: case 529 x 949 px; press: disc radius 241 px)"
+ ]
+}

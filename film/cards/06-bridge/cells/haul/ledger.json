@@ -1,0 +1,117 @@
+{
+ "cell": "haul",
+ "card": "06 The Bridge",
+ "interval_s": [
+  35,
+  49
+ ],
+ "scions": [
+  "B9",
+  "B35",
+  "S240",
+  "S234"
+ ],
+ "segmentation": "Shoes: cell A cut-outs (cv2.grabCut + edge matte). Hand: cell B cut-outs (cv2.grabCut + 0.7 px feather). Trouser cloth: hand-set polygon, no grabCut (trousers and floor share one grey). SAM 2 is not installed and was not used.",
+ "foraged": [
+  {
+   "id": "f97abd9f-8945-512b-adb5-dbf462ac3a40",
+   "title": "Speech: Platform Posture and Appearance",
+   "year": 1949,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/speech-platform-posture-and-appearance-0c43e4ba?clip=f97abd9f-8945-512b-adb5-dbf462ac3a40",
+   "start": 437.638,
+   "end": 447.681,
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/f97abd9f-8945-512b-adb5-dbf462ac3a40.mp4",
+   "sha256": "a58e307b950d201043194bf932223216df42d6afdec2a5828bf0bbe0fb10982b",
+   "what_it_shows": "close-up of a man's two black shoes and trouser legs on a pale floor",
+   "used_as": "picture: right-shoe cut-outs (cells/bank/feet/R, clip frames 1..192) worn by both legs; trouser cloth print cut from clip frame 131 (film 441.98 s). sound: clip audio from 2.0 s under the feet shots"
+  },
+  {
+   "id": "c3c494ef-dcb3-5ef5-8705-a1dd1b3bce5b",
+   "title": "Caught Mapping",
+   "year": 1940,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "see cells/proposal/ledger.json (same clip, same archive page)",
+   "start": 254.4,
+   "end": 260.5,
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/c3c494ef-dcb3-5ef5-8705-a1dd1b3bce5b.mp4",
+   "sha256": "c769c36f8b4977e067a2c273d80564d983e600456b5f70a2ff42caa507a1d44d",
+   "what_it_shows": "a hand with a pencil drawing on a map, then lifting the pencil off the paper",
+   "used_as": "picture: hand cut-outs (cells/proposal/layers/hand, clip frames 96..143), bent by ARAP. sound: clip audio from 0.3 s under the two hand shots"
+  }
+ ],
+ "handmade": [
+  {
+   "what": "paper, discs, the two ink lines",
+   "how": "stage.base() with the simulated polylines of each frame"
+  },
+  {
+   "what": "the span",
+   "how": "build/band.py (copy of cells/step/band.py; two edits) driven by build/sim.py; closed loop with the hand and walker controllers"
+  },
+  {
+   "what": "walk, steps, pitch and timing of the feet",
+   "how": "build/sim.py walker(); 336 frames, each pose read back from the simulated line"
+  },
+  {
+   "what": "hand poses",
+   "how": "build/lib.py Arap on a 12 px grid mesh of each hand cut-out; handles tip, shaft, knuckle, two wrist points"
+  },
+  {
+   "what": "cloth motion",
+   "how": "build/lib.py rigid MLS on an 8 px grid mesh of the cloth print; six handles from the shoe and a two-bone IK shin"
+  },
+  {
+   "what": "band tone, creak, footfalls",
+   "how": "build/sound.py: additive sine with pitch from the simulated pull; filtered noise scaled by line speed; noise-and-sine bursts on simulated contact frames"
+  },
+  {
+   "what": "torn top edge on the trouser print and on every hand cut-out (repair r1)",
+   "how": "render.py torn_top: where a cut-out ends at the source film frame's own edge (trouser at y = 4, hand at y = 0) the straight crop is replaced by an irregular tear: depth = constant + three sinusoids + low-passed seeded noise, 1.6 source px feather, fixed in source coordinates so it is the same in every frame. Alpha only; no pixel of the photograph is altered. The deformation meshes are still built from the untorn mattes."
+  },
+  {
+   "what": "S234 load-as-handle experiment (repair r1)",
+   "how": "lab.py load_as_handle: the foot load converted to a handle displacement (two conversions borrowed from the band) and given to the ARAP strip and the three MLS maps on the hauled and on the slack span; numbers in lab.json"
+  }
+ ],
+ "derivation": [
+  "clip f97abd9f -> cell A cut_feet.py (grabCut, matte) -> cells/bank/feet/R/NNNN.png -> render.py shoe_M (uniform scale, rotation to the line chord, Lanczos) -> alpha trimmed at the top line -> frame",
+  "clip f97abd9f frame 131 -> render.py cloth_print (polygon matte, 4x supersampled) -> layers/cloth_print.png -> grid mesh -> rigid MLS -> lib.meshwarp (Lanczos) -> frame",
+  "clip c3c494ef -> cell B cut_hand.py -> cells/proposal/layers/hand/NNNN.png -> render.py hand_rig (mesh, handles, protect weights) -> lib.Arap.solve -> lib.meshwarp -> frame",
+  "sim.py -> run.json (tension, lines, poses, shots per frame) -> render.py -> sources/haul/silent.mp4 -> sound.py -> clip.mp4",
+  "clip audio (both clips) -> ffmpeg s16le -> sound.py gain and hard cuts with 10 ms declick -> mixed with handmade tone -> AAC",
+  "repair r1: cloth_print and hand textures -> alpha multiplied by torn_top (handmade tear, fixed in source px) before mesh warp; hand ARAP protected-triangle stiffness 30 -> 400; shot D1 (frames 140-169) holds hand source frame 110"
+ ],
+ "layers": [
+  "layers/cloth_print.png (RGBA, source frame size, torn top)",
+  "layers/hand_arap_0030.png, _0060, _0205, _0320 (RGBA, screen scale, torn top)"
+ ],
+ "outputs": {
+  "clip.mp4": "aa30f36169241f8843ed76855596c34529986cd9cddf77b1c500f38a98f7a282",
+  "run.json": "66724a678d98ded8014b055a1fd62f6dd8c179db50ad25ee911749ca8e72ca12",
+  "run_log.json": "4ae674a2a43cd65c3598ed8806ce9b1e23d3677cc1e3c4284190cb39d79007b6",
+  "plan_steps.json": "f6ef15f98f10749fb4e043defb8e8a78cbb8f0e486822f35b6f6ced1f7074421",
+  "lab.json": "bb6a7b29adbf0b4dfa872aadb4c127c53b004d7b37cdd3393a9cac8b9d121eff",
+  "proof.json": "deb1f6247052deae92d0d27b601cbdfd5f46c4be0873b16d8d9e81a2d490379e",
+  "clip-r0.mp4": "c67fddeab937ddcadd8c836458d98782554332e0d9d94d1b60789a2cb989523c",
+  "render_log.json": "986614d59fbed5a59a7cb71005cfc48ba134bc18343f59a8d67f273e1a553803",
+  "sheet.jpg": "dcf48e290014bdee9bdd1bf653262947c223fee00278a10037b7c3f59bd8b09a"
+ },
+ "repairs": [
+  {
+   "version": "r1",
+   "kept": "clip-r0.mp4 (the failed first version)",
+   "changes": [
+    "B9 protected stiffness 30 -> 400",
+    "hand source frame held in shot D1",
+    "torn top edges on trouser and hand prints",
+    "S234 foot given to paths (b) and (c) as a measured handle displacement; owed claim restated",
+    "neck non-paper pixels located by re-render",
+    "B35 reason string corrected",
+    "cell C slack step cited from cells/step/proof.json"
+   ]
+  }
+ ]
+}

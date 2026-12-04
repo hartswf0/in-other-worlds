@@ -1,0 +1,31 @@
+{
+ "id": "PLAN-06-haul",
+ "written_utc": "2026-12-04T19:05:31Z",
+ "note": "S240 plan record. Written before sim.py, render.py or any haul-cell simulation existed or was run. Three steps, as the brief gives them. It is a plan, not a history: the history is run_log.json, written by build/sim.py from simulation state.",
+ "band_py_sha256_at_writing": "31883d0a5e9e58ce6d166af3ebd8cb592b12a85948d574a6de2cf6430b21018b",
+ "steps": [
+  {
+   "id": "P1",
+   "step": "draw span",
+   "intended": "the hand lays the span across the gap (done in cell B) and it is there to be walked on",
+   "assumes": "a drawn span bears"
+  },
+  {
+   "id": "P2",
+   "step": "step",
+   "intended": "the walker puts his leading foot on the top line and transfers his weight",
+   "assumes": "the line stays where it is drawn"
+  },
+  {
+   "id": "P3",
+   "step": "cross",
+   "intended": "he walks the top line, one foot before the other, to the ochre bank and steps off",
+   "assumes": "the pull at the ochre end is constant for the whole crossing"
+  }
+ ],
+ "expected_by_maker_before_running": {
+  "slack_step_deflection_px": "about 14 (cell C prediction)",
+  "taut_step_deflection_px": "about 3.4 (cell C prediction)",
+  "dip": "tension 0.5 under full weight at the waist: maybe 5 to 7 px; waist gap should stay over 3 px but I do not know"
+ }
+}

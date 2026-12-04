@@ -1,0 +1,77 @@
+{
+ "sr": 44100,
+ "seconds": 13.0,
+ "events": [
+  {
+   "frame": 36,
+   "amp": 0.5,
+   "what": "L planted"
+  },
+  {
+   "frame": 111,
+   "amp": 0.25,
+   "what": "R touches the line"
+  },
+  {
+   "frame": 211,
+   "amp": 0.6,
+   "what": "R set down on the bank"
+  },
+  {
+   "frame": 232,
+   "amp": 0.25,
+   "what": "R touches the line"
+  },
+  {
+   "frame": 279,
+   "amp": 0.6,
+   "what": "R set down on the bank"
+  },
+  {
+   "frame": 290,
+   "amp": 0.5,
+   "what": "L planted"
+  }
+ ],
+ "tone_hz": [
+  33.67097803990245,
+  80.5869777960775
+ ],
+ "half_second_rms_dbfs_min": -24.99329864256231,
+ "half_second_rms_dbfs": [
+  -23.8,
+  -22.6,
+  -24.6,
+  -19.1,
+  -24.1,
+  -25.0,
+  -21.3,
+  -23.8,
+  -22.5,
+  -20.6,
+  -23.6,
+  -23.3,
+  -23.7,
+  -22.0,
+  -20.6,
+  -23.4,
+  -24.9,
+  -18.7,
+  -21.7,
+  -22.9,
+  -21.9,
+  -22.6,
+  -24.2,
+  -19.2,
+  -19.9,
+  -23.3
+ ],
+ "layers": {
+  "foraged": "f97abd9f clip sound, clip 0.0-9.9 s then 1.0-4.1 s, gain to peak 0.30",
+  "handmade": [
+   "band tone 73.4 Hz x 2^(-sag/12), 4 partials: falls a semitone per world px of sag (invented mapping)",
+   "creak: resonated noise at 950 Hz gated at 23 Hz, loudness = sqrt(|d pull/dt|)",
+   "footfalls: decaying sine thumps on trace events"
+  ]
+ }
+}

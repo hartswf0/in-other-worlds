@@ -16,7 +16,7 @@
    "end": 549.816,
    "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/163bcd54-60f8-5249-82bc-90869592c7fe.mp4",
    "what_it_shows": "a woman at a banding wheel sets a cup down, works on it, lifts it away (clip frames 190-258), reaches to a tray (288-318) and sets the next cup down (320-352); 320x240, 490 frames of which every second is a duplicate; silent",
-   "used_as": "all picture: cup, hand and arm cut-outs; ring 1 and wheel contour are measured from its mattes. Clip frames 259-287 are not used (the camera reframes and they cannot be registered to the bench)."
+   "used_as": "all picture: cup, hand and arm cut-outs; ring 1, the wheel contour and the older mark's contour are measured from its mattes; the pale mark itself appears as a photographic cut-out with its own greys in film frames 158-221. Clip frames used: 190-258 (even) both directions; 288-298; 320-448. NOT used: 259-287 (camera reframes, cannot be registered), 300-318 (matte tears where the arm crosses the tray seam: cut rather than repaired)."
   },
   {
    "id": "b3ef2f32-ea89-5744-8940-c804848c95e0",
@@ -29,7 +29,20 @@
    "end": 120.954,
    "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/b3ef2f32-ea89-5744-8940-c804848c95e0.mp4",
    "what_it_shows": "record-pressing shop; room sound and a lid impact at about 14.0 s",
-   "used_as": "sound only: clip 0.5-13.5 s forward as the room bed; a 0.31 s excerpt at 14.0 s (the press-lid impact) laid in three times as set-down / lift / set-down transients. It is not the cup's own sound; the pottery clip has none."
+   "used_as": "sound only: clip 0.5-13.5 s forward as the room bed under the whole scene. r1 has no transients (the r0 press-lid impact was removed as a mismatch). The set-downs are silent over the bed."
+  },
+  {
+   "id": "5b9312ac-d42d-50d7-8359-1abedc803b5a",
+   "title": "POTTERY",
+   "year": "ca. 1926",
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/pottery-ca-1926-f631757e",
+   "start": 549.816,
+   "end": 560.827,
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/wygwyl/tempest/5b9312ac-d42d-50d7-8359-1abedc803b5a.mp4",
+   "what_it_shows": "3 s silent loop, 240x180, 60 frames: the same woman reaches to the tray and sets a saucer on a bare wheel (a closer shot)",
+   "used_as": "NOT on screen. Decoded and looked at only to run predictions-r1 (search for a second lift-and-set-down); none in it."
   }
  ],
  "handmade": [
@@ -48,6 +61,18 @@
   {
    "what": "cut-out edges",
    "how": "difference matte against an empty-bench plate built from the footage; alpha upsampled and hardened to a 1-2 px cut edge"
+  },
+  {
+   "what": "older-mark line (ring 0)",
+   "how": "black polyline along the contour of the pale-mark matte: bare-wheel median of clip frames 290-316, pixels above the midpoint between the mark's 95th percentile and the wheel median, largest component; corner cutting only; no ellipse fitted. state/geometry.json mark_polygon_source_px. Enters the sheet on the cut to the first bare-wheel frame (film frame 158) and stays."
+  },
+  {
+   "what": "pale-mark cut-out",
+   "how": "the bare-wheel median inside that matte, its own greys, premultiplied over paper; the inside of ring 1 is punched out so that paper stays inside ring 1. On screen film frames 158-221 only; from the cut to shot c the line alone remains, paper inside."
+  },
+  {
+   "what": "matte repairs (r1)",
+   "how": "3x3 median on recovered foreground (specks); 5x5 closing on alpha; solid components under 8 percent of the largest dropped (stray patches); in clip frames 340-350 enclosed dropouts under 60 source px are filled. This also fills any real gap of that size between fingers and cup in those six frames."
   }
  ],
  "derivation": [
@@ -57,8 +82,11 @@
   "plate: 10th percentile of the dark stretch (frames 288-356) capped at 78; bare wheel head = minimum over frames 288-316; static tray and bowl forced to background",
   "trimap by thresholds 8 / 20 grey levels above the plate; alpha linear between; foreground F=(I-(1-a)B)/a; specks, wheel sheen and tray corner removed (build/matte.py)",
   "ring 1 and wheel contour measured from mattes (build/render.py -> state/geometry.json)",
-  "render: paper, lines, cut-out premultiplied over, 960x960; window AB = source x 40-175, y 62-197 (7.1x); window C = 50 source px around the ring (19.2x) (state/render_log.json, one sha256 per output frame)",
-  "sound bed + transients (build/sound.py, state/sound.json) -> ffmpeg libx264 + aac -> clip.mp4"
+  "older mark: build/measure_r2.py -> sources/put-back/mark_matte.npy, state/miss-r2.json",
+  "render r1: build/render_r1.py (executes render.py's geometry unchanged); windows W = source x 40-175 (7.1x), M = 64 px about the mark (15x), C = 45 px (21.3x); state/render_log_r1.json has one sha256 and the visible line-pixel counts per frame",
+  "sound: build/sound_r1.py (bed only) -> ffmpeg libx264 crf 20 + aac -> clip.mp4",
+  "proofs: build/proofs_r1.py -> proof.json"
  ],
- "not_used": "no generated imagery, no text-to-speech, no SAM model (none installed; cv2/numpy difference matting instead of GrabCut because the cup-on-wheel contrast is about 40 grey levels and GrabCut was not needed)"
+ "not_used": "no generated imagery, no text-to-speech, no SAM model (none installed; cv2/numpy difference matting instead of GrabCut because the cup-on-wheel contrast is about 40 grey levels and GrabCut was not needed)",
+ "revision": "r1 (repair). r0 clip kept as clip-r0.mp4."
 }

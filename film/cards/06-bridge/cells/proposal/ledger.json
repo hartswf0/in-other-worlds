@@ -1,0 +1,94 @@
+{
+ "cell": "proposal (B), card 06 The Bridge, 11.0-22.0 s, REPAIR r1 (first version kept as clip-r0.mp4)",
+ "clip": {
+  "path": "clip.mp4 (scene.mp4 is a hard link to the same file)",
+  "sha256": "11f84a620c5c4ec19f3bd78fadb2e1052338057e76b065a9bd3485f7c613269e",
+  "format": "960x960, 24 fps, H.264 + AAC, 11.0 s, 264 frames",
+  "size_bytes": 805869
+ },
+ "segmentation_note": "B29 GrabCut = cv2.grabCut initialised from a luminance mask plus hand-set regions (build/cut_hand.py, unchanged from r0). B30 SAM 2 is not installed and was not used. B31 alpha matting = 0.7 px Gaussian feather of the binary cut, not a learned matte; no matte error was measured.",
+ "foraged": [
+  {
+   "id": "c3c494ef-dcb3-5ef5-8705-a1dd1b3bce5b",
+   "title": "Caught Mapping",
+   "year": 1940,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/caught-mapping-acde4511?clip=c3c494ef-dcb3-5ef5-8705-a1dd1b3bce5b",
+   "start": 254.388,
+   "end": 260.46,
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/c3c494ef-dcb3-5ef5-8705-a1dd1b3bce5b.mp4",
+   "sha256": "c769c36f8b4977e067a2c273d80564d983e600456b5f70a2ff42caa507a1d44d",
+   "what_it_shows": "a hand with a pencil drawing on a map (frames 1-119), then lifting the pencil (123-182); narration on the sound track",
+   "used_as": "PICTURE: the draughtsman's hand and pencil, cut out (layers/hand), 137 distinct source frames on screen, film frames 0-215. The print is turned 58 degrees and laid so that the two edges where the source frame cut the arm are off screen in every frame. SOUND: the clip's own sound, ONE pass, 0 to 6.08 s; after that the quietest 0.4 s of the same clip (starting 1.15 s, -38.0 dBFS against -20.1 for the whole clip) is tiled as a room bed. The r0 second pass of the narration is removed.",
+   "evidence": "measured (proof.json); the sound was not listened to by anyone"
+  },
+  {
+   "id": "3a48bbc4-5fc6-51e8-9958-22c51ab9e758",
+   "title": "Fundo in Chile",
+   "year": 1949,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/fundo-in-chile-1112adf6?clip=3a48bbc4-5fc6-51e8-9958-22c51ab9e758",
+   "start": 752.519,
+   "end": 765.732,
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/3a48bbc4-5fc6-51e8-9958-22c51ab9e758.mp4",
+   "sha256": "d844badff61acbb5ed8778de12999b06f3e049061932e95db07a332339d4891c",
+   "what_it_shows": "clip 8-13 s: a sheet with a floor plan and two small perspective drawings of a gabled house with a chimney; a hand with a pencil points at the plan",
+   "used_as": "PICTURE: clip frames 290-361 (9.7 to 12.0 s), the lower-left house drawing, shown as a rectangular print on the ochre paper in film frames 0-71, running (72 distinct frames), turned 19.7 degrees so its ground line is level, registered to frame 340 by phase correlation, scale 0.47 world px per source px, no stretch. TRACED: 16 points read by eye from frame 340 give the key contour K0 (build/geom.py HOUSE_SRC). Its hand is NOT used: it points at the floor plan, away from this drawing, and is outside the print's rectangle.",
+   "evidence": "structurally verified"
+  }
+ ],
+ "handmade": [
+  {
+   "what": "paper, green disc with flat, ochre disc",
+   "how": "geometry and colours from the frozen stage.py; drawn in build/render.py at 2x and reduced with Lanczos"
+  },
+  {
+   "what": "the ink trace of the house appearing behind the pencil tip (film frames 12-63)",
+   "how": "K0 drawn vertex by vertex up to the tip's position (render.trace_j)"
+  },
+  {
+   "what": "every in-between outline (132 metamorphosis frames, film 84-215, + 30 settle frames)",
+   "how": "build/geom.py (trace, landmark map, key() contours made of the house's named parts), build/morph.py (four keys, five hand-set contours, pacing by seven strokes, cap ink), drawn as PIL ink lines"
+  },
+  {
+   "what": "pencil sound",
+   "how": "numpy noise (seed 6), band-limited, loudness from pencil-tip speed while tracing and mean outline vertex speed afterwards"
+  },
+  {
+   "what": "band tone, from the frame the span is docked (film 207)",
+   "how": "numpy sines, 62 Hz and two harmonics, pitch lowered by sag"
+  },
+  {
+   "what": "atlas-s022.jpg, candidates-s062.jpg, score-s062.json",
+   "how": "build/atlas.py and by hand; working documents, not in the film"
+  }
+ ],
+ "layers": {
+  "layers/hand/NNNN.png": "182 RGBA cut-outs of the Caught Mapping hand, source size, + track.json (pencil tip per frame)",
+  "layers/print/fundo_0340_levelled.png": "the levelled print rectangle of Fundo frame 340",
+  "layers/house/contours.json": "K0 and K3 in world px with the landmark index map"
+ },
+ "derivation": [
+  "clip c3c494ef mp4 -> ffmpeg -> sources/proposal/cm/0001..0182.png (320x240) and cm.wav (mono 48 kHz)",
+  "cm frames -> build/cut_hand.py (phase correlation for the pencil tip; cv2.grabCut; largest component touching the right frame edge; open/close; hole fill; 0.7 px feather) -> layers/hand/NNNN.png + track.json",
+  "clip 3a48bbc4 mp4 -> ffmpeg -> sources/proposal/fundo/0001..0396.png; frame 340 turned -19.7 deg about (120,165) -> 9x gridded enlargement (sources/proposal/house_grid.jpg) -> 16 points read by eye -> x 0.47, no stretch -> K0",
+  "frames 290..361 -> shift by phase correlation to frame 340 -> same turn and scale as the trace -> rectangle (55,121)-(185,191) of the levelled frame -> print on the ochre disc, film frames 0-71 (Lanczos)",
+  "K0, K1 (gable end dragged 35 px left), K2 (band 9.5 px short of the flat with door and chimney at half height), K3 (stage.SLACK_TOP/BOT closed by the banks) + hand-set contours at u = 0.5, 1.34, 1.68, 2.45, 2.7 -> morph.frame(m), m = 0..131 -> film frames 84..215; settle 216..245; frames 246..263 are stage.base(SLACK) itself",
+  "hand print per frame: source px x 0.5 = world px, turned 58 deg about the pencil tip, tip pinned to the outline vertex being moved (gable peak, far eave, leading corner); cv2 Lanczos warp; premultiplied alpha over the frame. Source order: 176->131 by fives (arrive, pencil up), 122, 120, then 1..119 forward and back, then 119, 123..147 (lift). Reordering is an edit of real frames; nothing is interpolated between photographs.",
+  "frames-proof/NNNN.png + sources/proposal/scene.wav -> ffmpeg libx264 crf 20 + aac 128k -> clip.mp4"
+ ],
+ "span_choice_S062": "The film uses the two-edge band because it is the only one of the three candidates that meets score clauses C4 (two lines), C5 (drawn, not filled) and C6 (leaves the flat's two corners), and leaves C7 (waist) possible; see score-s062.json. Plank and cord are kept there with their contracts.",
+ "inventions_of_this_cell": [
+  "house width 45 world px and its place on the ochre disc",
+  "levelling the photographed drawing by 19.7 degrees (print and trace alike)",
+  "the doorway drawn as a notch from the ground line: the source shows a dark upright there, read as a door",
+  "hand print scale 0.5 world px per source px and its 58 degree turn",
+  "the hand is absent from the WIDE shot (it could not enter from a screen edge at that scale)",
+  "line weight 1.3 px as a house growing to the card's 2 px as a span",
+  "parts keep their size and ride with a wall; gable, chimney and door sink into the edges between drawn frames 88 and 120",
+  "the end walls' ink drawing back into the corners (film 200-214)",
+  "settle overshoot 1.9 px"
+ ]
+}

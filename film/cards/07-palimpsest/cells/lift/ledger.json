@@ -16,33 +16,20 @@
    "end": 549.816,
    "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/163bcd54-60f8-5249-82bc-90869592c7fe.mp4",
    "what_it_shows": "woman with headband at a banding wheel sets a cup on it, bends and works, lifts it away; bare wheel",
-   "used_as": "all picture: woman cut-outs (source frames 14-268, even frames), cup cut-outs (44-244), wheel contour (272-290), ring 1 (44-244). Its audio track is digital silence and is not used."
+   "used_as": "all picture: woman cut-outs (even source frames 14-268), cup cut-outs at rest (44-246), wheel contour (median of 272-290), ring 1 (ellipse fitted to the foot edge over 44-244). Its audio track is digital silence and is not used."
   },
   {
-   "id": "b3ef2f32-ea89-5744-8940-c804848c95e0",
-   "title": "Command Performance (1942)",
-   "year": 1942,
+   "id": "156dc09e-7702-57c5-8610-362d27e1b980",
+   "title": "All My Babies (1953)",
+   "year": 1953,
    "author": "via movingimagearchive.com",
    "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
-   "source_url": "https://www.movingimagearchive.com/sources/command-performance-66691535?clip=b3ef2f32-ea89-5744-8940-c804848c95e0",
-   "start": 103.003,
-   "end": 114.003,
-   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/b3ef2f32-ea89-5744-8940-c804848c95e0.mp4",
-   "what_it_shows": "record-plant room sound (picture not used here)",
-   "used_as": "room bed, clip 0-11 s, unprocessed, gain 1.0"
-  },
-  {
-   "id": "45ace48f-9af9-53bf-97d5-2abb14585282",
-   "title": "Hotel and Restaurant Workers (year not given by the archive)",
-   "year": null,
-   "author": "via movingimagearchive.com",
-   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
-   "source_url": "https://www.movingimagearchive.com/sources/hotel-and-restaurant-workers-ca5dd410?clip=45ace48f-9af9-53bf-97d5-2abb14585282",
-   "start": 452.252,
-   "end": 455.556,
-   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/45ace48f-9af9-53bf-97d5-2abb14585282.mp4",
-   "what_it_shows": "unknown: sound only used; index tags it \"sound\", speech band 0.275",
-   "used_as": "two 0.32 s transients cut at measured high-band onsets: [{\"event\": \"set-down\", \"screen_frame\": 26, \"time_s\": 1.083, \"source_clip\": \"45ace48f-9af9-53bf-97d5-2abb14585282.mp4\", \"source_t_s\": 0.805, \"dur_s\": 0.32, \"rise_ratio\": 2.8684915009244802}, {\"event\": \"lift\", \"screen_frame\": 178, \"time_s\": 7.417, \"source_clip\": \"45ace48f-9af9-53bf-97d5-2abb14585282.mp4\", \"source_t_s\": 1.445, \"dur_s\": 0.32, \"rise_ratio\": 2.8223135469155416}]"
+   "source_url": "https://www.movingimagearchive.com/sources/all-my-babies?clip=156dc09e-7702-57c5-8610-362d27e1b980",
+   "start": 2891.17,
+   "end": 2911.38,
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/156dc09e-7702-57c5-8610-362d27e1b980.mp4",
+   "what_it_shows": "clip 0-9.8 s: overhead shot, a hand sets a small jar into a cloth-lined tray in a quiet room (9.9 s on: three women at a table, speech; not used)",
+   "used_as": "SOUND ONLY. Room bed: clip 1.55-9.75 s then 1.95-4.90 s (60 ms crossfade), +22 dB. Set-down transient: clip 1.115-1.515 s (onset 1.145 s) at screen 1.000 s. Lift transient: clip 0.355-0.755 s (onset 0.385 s) at screen 7.625 s. Picture not used."
   }
  ],
  "handmade": [
@@ -52,24 +39,41 @@
   },
   {
    "what": "wheel contour line",
-   "how": "cv2.polylines of the GrabCut wheel-head matte contour (median plate of source frames 272-290), black (29,22,7), 5 px medium / 7-9 px close"
+   "how": "cv2.polylines of the GrabCut wheel-head matte contour (median plate of source frames 272-290), black (29,22,7), 5 px medium / 7 px mid-close / 9 px close; anti-aliased"
   },
   {
    "what": "ring 1 line",
-   "how": "cv2.polylines of the cup-1 foot contour: half-level threshold matte of the median resting plate (frames 44-244), 8x cubic upsample, lower arc measured, upper arc point-reflected (inferred)"
+   "how": "axis-aligned ellipse (a 8.49, b 2.78 source px, centre 111.49,162.82) least-squares fitted to 137 points of the measured lower edge of the cup-1 foot matte (median resting plate, frames 44-244); upper half inferred; cv2.polylines, 9 px, anti-aliased; in shot 4 drawn only where no cut-out alpha >= 0.5 covers it"
+  },
+  {
+   "what": "head scissor line",
+   "how": "for bent poses 58-246 the dark hair matte is clipped to an ellipse placed by eye (02_segment.py): handmade cut, not a measured edge"
   },
   {
    "what": "staging/timing",
-   "how": "04_render.py timeline: replacement poses on twos, holds, one rigid slide; hard cuts only"
+   "how": "04_render.py timeline: replacement poses on twos (shots 1-3) and threes (shot 4), holds; hard cuts only; no slide in r1"
   }
  ],
  "derivation": [
   "clip mp4 -> ffmpeg -vsync 0 -> 490 PNG (sources/lift/src); even frames only (transfer doubles each frame)",
   "02_segment.py: per frame cv2.grabCut (mask-initialised; seeds: exposure-relative brightness, bare-wheel plate difference, quadratic vignette model for dark hair) -> label map woman / cup (sources/lift/seg). No SAM model installed.",
-  "03_measure_contours.py: wheel matte, foot matte, contours, gate weave, vignette, specks -> build/measured.json",
-  "04_render.py: source greys enlarged with Lanczos (no sharpening, no stabilisation), mattes enlarged cubic + blur and thresholded to a hard edge, composited on paper; lines last -> sources/lift/frames-lift, layers/, build/timeline.json",
-  "05_sound_encode.py: bed + 2 transients -> wav (sources) -> clip.mp4 (H.264 crf 18, AAC 128k)",
-  "06_state_proof.py: state/strata.json + validator, build/proof_numbers.json, strips"
+  "03_measure_contours.py: wheel matte, foot matte, ring-1 ellipse fit, gate weave, vignette, specks -> build/measured.json",
+  "04_render.py: source greys enlarged with Lanczos (no sharpening, no stabilisation), mattes enlarged cubic + blur and steepened to a cut edge about one screen px wide (anti-aliased), composited on paper; lines last, except that ring 1 is withheld under covering cut-outs -> sources/lift/frames-lift, layers/, build/timeline.json",
+  "05_sound_encode.py: All My Babies clip audio -> mono 48 kHz -> bed (two stretches, 60 ms crossfade, +22 dB) + 2 transients cut at measured onsets -> wav (sources) -> clip.mp4 (H.264 crf 18, AAC 128k)",
+  "06_state_proof.py: state/strata.json + validator, build/proof_numbers.json, sheet.jpg, cause-strip.jpg, shot4-strip.jpg"
  ],
- "not_used": "no generated imagery, no text-to-speech, no synthesised sound, no grain/scratch/vignette filter"
+ "not_used": "no generated imagery, no text-to-speech, no synthesised sound, no grain/scratch/vignette filter. The only audio processing is gain, two short envelopes and one 60 ms crossfade.",
+ "revision": "r1 (repair after critic fail of r0; r0 kept as clip-r0.mp4)",
+ "dropped_in_r1": [
+  {
+   "id": "b3ef2f32-ea89-5744-8940-c804848c95e0",
+   "title": "Command Performance (1942)",
+   "why": "its 0-11 s audio is narration (harmonic stacks on the spectrogram from 1.6 s); r0 used it as a \"room bed\""
+  },
+  {
+   "id": "45ace48f-9af9-53bf-97d5-2abb14585282",
+   "title": "Hotel and Restaurant Workers",
+   "why": "picture is a static empty dining table for all 3.3 s: nothing on screen causes the two onsets r0 used"
+  }
+ ]
 }

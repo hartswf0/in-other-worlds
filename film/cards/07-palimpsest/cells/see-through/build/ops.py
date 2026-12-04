@@ -1,7 +1,7 @@
 """Generic operation interpreter for cell see-through. Holds NO scene constants:
 every number, path and frame index comes from the step params in ledger.json."""
 import cv2,numpy as np,json,os,hashlib,subprocess
-from segtest import man_matte
+from segtest import man_mattes
 def sha(path):
     h=hashlib.sha256(); h.update(open(path,'rb').read()); return h.hexdigest()
 def P(W,rel): 
@@ -11,8 +11,8 @@ def op_extract(p,W):
     d=P(W,p['out']+'/x'); d=os.path.dirname(d)
     subprocess.run(['ffmpeg','-v','error','-y','-i',p['clip'],'-vsync','0',d+'/%04d.png'],check=True)
 def op_man_cut(p,W):
-    for k in p['frames']:
-        im=cv2.imread(P(W,f"{p['src']}/{k:04d}.png")); a=man_matte(im,p['matte'])
+    ims=[cv2.imread(P(W,f"{p['src']}/{k:04d}.png")) for k in p['frames']]
+    for k,im,a in zip(p['frames'],ims,man_mattes(ims,p['matte'])):
         cv2.imwrite(P(W,f"{p['out']}/{k:04d}.png"),np.dstack([im,a]))
 def op_panel_cut(p,W):
     med=np.median([cv2.imread(P(W,f"{p['src']}/{k:04d}.png"),0) for k in p['matte_frames']],0).astype(np.uint8)
@@ -25,20 +25,14 @@ def op_panel_cut(p,W):
     cv2.imwrite(P(W,p['matte_out']),m)
     for k in p['frames']:
         im=cv2.imread(P(W,f"{p['src']}/{k:04d}.png")); cv2.imwrite(P(W,f"{p['out']}/{k:04d}.png"),np.dstack([im,m]))
-def op_pool_matte(p,W):
-    g=cv2.GaussianBlur(cv2.imread(P(W,f"{p['src']}/{p['frame']:04d}.png"),0),(5,5),0)
-    t,m=cv2.threshold(g,0,255,cv2.THRESH_BINARY_INV+cv2.THRESH_OTSU)
-    n,lab,st,cen=cv2.connectedComponentsWithStats(m); i=1+st[1:,4].argmax()
-    m=((lab==i)*255).astype(np.uint8)
-    cs,_=cv2.findContours(m,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE); m[:]=0; cv2.drawContours(m,cs,-1,255,-1)
-    cv2.imwrite(P(W,p['out_src']),m)
-    x,y,w,h=cv2.boundingRect(m); cx,cy=x+w/2,y+h/2
-    sx=2*p['half_width_sheet']/w; sy=sx*p['squash_y']
-    A=np.float32([[sx,0,p['centre_sheet'][0]-sx*cx-p['canvas_origin'][0]],[0,sy,p['centre_sheet'][1]-sy*cy-p['canvas_origin'][1]]])
-    big=cv2.warpAffine(m,A,tuple(p['canvas_size']),flags=cv2.INTER_CUBIC)
-    big=cv2.GaussianBlur(big,(0,0),p['edge_blur']); big=((big>127)*255).astype(np.uint8)
-    cv2.imwrite(P(W,p['out_sheet']),big)
-    json.dump({'otsu':t,'bbox_src':[x,y,w,h],'aspect_src':h/w,'affine_src_to_canvas':A.tolist(),'area_src':int(st[i,4])},open(P(W,p['out_meta']),'w'),indent=1)
+def op_cover_import(p,W):
+    """place another cell's delivered cover layer (RGBA, sheet px) on this cell's sheet canvas: matte + stock"""
+    assert sha(p['src'])==p['sha256'],'cover layer hash mismatch'
+    rgba=cv2.imread(p['src'],cv2.IMREAD_UNCHANGED); h,w=rgba.shape[:2]
+    x=p['origin_sheet'][0]-p['canvas_origin'][0]; y=p['origin_sheet'][1]-p['canvas_origin'][1]
+    m=np.zeros(tuple(p['canvas_size'][::-1]),np.uint8); st=np.zeros(m.shape+(3,),np.uint8)
+    m[y:y+h,x:x+w]=(rgba[:,:,3]>127)*255; st[y:y+h,x:x+w]=rgba[:,:,:3]
+    cv2.imwrite(P(W,p['out_matte']),m); cv2.imwrite(P(W,p['out_stock']),st)
 def dense(pts,step=1.0):
     pts=np.asarray(pts,np.float64); q=np.vstack([pts,pts[:1]]); out=[]
     for a,b in zip(q[:-1],q[1:]):
@@ -80,11 +74,6 @@ def op_query_beneath(p,W):
         np.save(P(W,f"{p['out']}_{cid}.npy"),np.column_stack([d,ins,depth]))
         res['beneath'].append({'context':cid,'points':n,'covered_points':int(ins.sum()),'covered_runs':runs})
     json.dump(res,open(P(W,p['out']+'.json'),'w'),indent=1)
-def stock(p,shape,ox,oy):
-    """handmade ochre stock: flat colour with a seeded low-amplitude mottle fixed in sheet coordinates"""
-    rng=np.random.RandomState(p['seed']); n=rng.randn(*shape).astype(np.float32)
-    n=cv2.GaussianBlur(n,(0,0),p['mottle_sigma']); n=n/ (np.abs(n).max()+1e-6)*p['mottle_amp']
-    return np.clip(np.float32(p['rgb'][::-1])[None,None,:]+n[:,:,None],0,255).astype(np.uint8)
 def place(canvas,rgba,scale,x,y):
     h,w=rgba.shape[:2]; W2,H2=int(round(w*scale)),int(round(h*scale))
     col=cv2.resize(rgba[:,:,:3],(W2,H2),interpolation=cv2.INTER_LANCZOS4)
@@ -95,7 +84,7 @@ def op_render(p,W):
     N=p['size']; paper=tuple(p['paper_rgb'][::-1]); black=tuple(p['black_rgb'][::-1])
     s=json.load(open(P(W,p['strata']))); ctx={c['id']:c for c in s['contexts']}
     pool=cv2.imread(P(W,p['cover_matte']),0); ox,oy=p['canvas_origin']
-    ochre=stock(p['stock'],pool.shape,ox,oy)
+    ochre=cv2.imread(P(W,p['stock']))
     q={b['context']:np.load(P(W,f"{p['query']}_{b['context']}.npy")) for b in json.load(open(P(W,p['query']+'.json')))['beneath']}
     log=[]
     for sh in p['shots']:
@@ -110,20 +99,26 @@ def op_render(p,W):
                 wx,wy,ws=sh['window']; sc=N/ws
                 A=np.float32([[sc,0,(ox-wx)*sc],[0,sc,(oy-wy)*sc]])
                 pm=cv2.warpAffine(pool,A,(N,N),flags=cv2.INTER_LINEAR)>127
-                oc=cv2.warpAffine(ochre,A,(N,N),flags=cv2.INTER_LINEAR); fr[pm]=oc[pm]
+                oc=cv2.warpAffine(ochre,A,(N,N),flags=cv2.INTER_LANCZOS4); fr[pm]=oc[pm]
                 prog=float(np.clip((i-sh['reveal_start'])/float(sh['reveal_frames']),0,1)) if i>=sh['reveal_start'] else -1
                 th=max(1,int(round(p['line_sheet_px']*sc)))
-                for cid in sh['lines']:   # all lines in ONE pass, one colour: no over/under exists in the picture
-                    if cid in q: d=q[cid]; vis=(d[:,2]==0)|(d[:,3]<=prog)
-                    else: d=np.column_stack([dense(ctx[cid]['contour_sheet'])]); vis=np.ones(len(d),bool)
+                # two masks, ONE colour, one pass: (a) the line where the register says nothing lies over it,
+                # cut off exactly at the cover matte; (b) the queried covered run, only inside the matte.
+                mo=np.zeros((N,N),np.uint8); mi=np.zeros((N,N),np.uint8)
+                for cid in sh['lines']:
+                    if cid in q: d=q[cid]; unc=d[:,2]==0; rev=unc|(d[:,3]<=prog)
+                    else: d=dense(ctx[cid]['contour_sheet']); unc=np.ones(len(d),bool); rev=unc
                     pts=np.round(((d[:,:2]-[wx,wy])*sc)*16).astype(np.int32); n=len(pts)
                     for a in range(n):
                         b=(a+1)%n
-                        if vis[a] and vis[b]: cv2.line(fr,tuple(pts[a]),tuple(pts[b]),black,th,cv2.LINE_AA,4)
+                        if unc[a] or unc[b]: cv2.line(mo,tuple(pts[a]),tuple(pts[b]),255,th,cv2.LINE_AA,4)
+                        if rev[a] and rev[b] and not (unc[a] and unc[b]): cv2.line(mi,tuple(pts[a]),tuple(pts[b]),255,th,cv2.LINE_AA,4)
+                mo[pm]=0; mi[~pm]=0; al=(np.maximum(mo,mi).astype(np.float32)/255)[:,:,None]
+                fr=np.round(fr*(1-al)+np.float32(black)[None,None,:]*al).astype(np.uint8)
                 log.append({'frame':f,'shot':sh['id'],'progress':prog})
             cv2.imwrite(P(W,f"{p['out']}/{f:04d}.png"),fr)
     json.dump(log,open(P(W,p['log']),'w'))
-OPS={'extract':op_extract,'man_cut':op_man_cut,'panel_cut':op_panel_cut,'pool_matte':op_pool_matte,'strata_append':op_strata_append,'query_beneath':op_query_beneath,'render':op_render}
+OPS={'extract':op_extract,'man_cut':op_man_cut,'panel_cut':op_panel_cut,'cover_import':op_cover_import,'strata_append':op_strata_append,'query_beneath':op_query_beneath,'render':op_render}
 def run(ledger,W,only=None):
     for st in ledger['derivation']:
         if only and st['id'] not in only: continue

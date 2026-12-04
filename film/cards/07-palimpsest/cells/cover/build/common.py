@@ -3,10 +3,13 @@ CELL=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CARD=os.path.dirname(os.path.dirname(CELL))
 SRC=os.path.join(CARD,'sources','cover')
 CLIP='/home/user/hartswf0/cineosis-lab/lab/clips/b3ef2f32-ea89-5744-8940-c804848c95e0.mp4'
-STOCK=os.path.join(SRC,'loc','02577v.jpg')
+STOCK=os.path.join(SRC,'loc','02577u.tif')   # Library master scan, 4230x3348
+BED_CLIP='/home/user/hartswf0/cineosis-lab/lab/clips/'+[f for f in os.listdir('/home/user/hartswf0/cineosis-lab/lab/clips') if f.startswith('acefc60e')][0]
+STOCK_Y=(3160,3288); STOCK_X0=2300   # plain bottom margin of the sheet, below the watermark frame, above the white backing (rows checked by median luminance)
 PAPER=(249,241,230); BLACK=(29,22,7); OCHRE=(188,136,46)
 THRESH=88          # grey level: pool is darker than this (after 5x5 Gaussian)
 STREAM_X=(120,200)   # source columns in which the stream falls
+HL=74             # grey level above which a pixel in the stream columns over the pool is the stream's lit surface, not lacquer
 OPEN_W=33          # horizontal opening width (source px) that severs the falling stream from the pool
 def src_path(k): return os.path.join(SRC,'src',f'{k+1:04d}.png')
 def gray(k): return cv2.imread(src_path(k),0)

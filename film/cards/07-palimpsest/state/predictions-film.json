@@ -1,0 +1,32 @@
+{
+ "id": "film-control-1",
+ "frozen_utc": "2026-12-04T19:32:20Z",
+ "frozen_by": "montage editor, before any reader has been shown film or control",
+ "intervention": "control cut: film frames 0-263 unchanged; in frames 264-1391 every warm-black line pixel is removed and filled from its surround (build/film.py --control). This takes out ring 1 and also the wheel line and the older-mark line, so it is a stronger control than \"ring 1 only\".",
+ "material": {
+  "film": "readers/film-<cell>.jpg, readers/film-cells3to5.jpg",
+  "control": "readers/control-<cell>.jpg",
+  "silent": true,
+  "textless": true
+ },
+ "hypotheses": {
+  "H_trace": "The film's meaning is carried by the ring. Readers of the FILM strips answer plan questions 3, 4, 5 and 7 by naming a ring/outline that persists (at least 3 of the 4, per reader). Readers of the CONTROL strips cannot: at most 1 of the 4.",
+  "H_null": "The pictures alone carry it (or nothing does). Film and control readers do not differ by 2 or more of the 4 questions."
+ },
+ "falsifiers": [
+  "a control reader answers 2 or more of questions 3, 4, 5, 7 with a persisting mark: H_trace refuted (something other than the line is carrying it, or the questions leak)",
+  "a film reader answers fewer than 3 of the 4: the film fails B1/B6 by its own test, whatever the control does"
+ ],
+ "scoring": "per reader, per question: names a mark/ring/outline that is still there = 1, otherwise 0. Rule compliance (S273) is scored separately from the cells' measured proofs and is never merged with these.",
+ "minimum": "two fresh readers per arm, each seeing one arm only; fewer than that is filed inconclusive",
+ "questions": [
+  "In the first ten seconds, what does the woman do, and what is left on the surface when her hand has gone?",
+  "The cup comes back down more than once. What is different between the times, and what can you see on the surface after each?",
+  "Later something is poured. What does it do to what was already on the surface? Is anything left uncovered, and what is inside it?",
+  "After the man looks into his machine, what changes about the poured patch?",
+  "Near the end a man closes a heavy lid and a quick run of round things follows. What do all of them have in common?",
+  "Was there a moment when the surface looked as if nothing had ever happened on it? What made that possible?",
+  "Describe the last image. Where did each of its parts come from in what you saw before?",
+  "In one sentence, what is the film saying?"
+ ]
+}

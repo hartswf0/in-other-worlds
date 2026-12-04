@@ -1,0 +1,459 @@
+{
+ "description": {
+  "id": "D1",
+  "text": "draw the span taut until it holds"
+ },
+ "intervention": {
+  "id": "I1",
+  "what": "one foot on the top line",
+  "x": 171.0,
+  "force": 120.0,
+  "ramp_frames": 40,
+  "hold_frames": 60
+ },
+ "paths": [
+  {
+   "id": "a",
+   "path": "band simulation (cells/haul/build/band.py, copy of cell C)",
+   "conditioning": "tension 0 -> 1 over 40 frames, then 80 frames to rest",
+   "intermediate": {
+    "waist_top_y_during_haul": [
+     129.817,
+     132.693,
+     132.321,
+     134.321,
+     134.77,
+     135.005,
+     135.712,
+     136.517,
+     137.373,
+     138.251
+    ]
+   },
+   "manifestation_hash": "d291ceb053237433",
+   "rms_to_card": 0.1052,
+   "load_response": {
+    "max_change_top_px": 1.5345,
+    "deflection_at_foot_px": 1.868,
+    "max_change_bottom_px": 0.1422
+   },
+   "next": "change the pull and the same foot sinks further: 1.9 px at tension 1, 15.9 px at tension 0",
+   "takes_load_as_input": true,
+   "reaches_outline": true
+  },
+  {
+   "id": "b",
+   "path": "ARAP paper strip (lib.Arap, 7 rows x 48)",
+   "conditioning": "handles: ends+waist",
+   "intermediate": {
+    "energy": 478.483,
+    "inverted": 9,
+    "handles": 16,
+    "verts": 336,
+    "tris": 564
+   },
+   "manifestation_hash": "4a44d34e0daf0a40",
+   "rms_to_card": 17.991,
+   "load_response": {
+    "as_force": "not admitted: the path has no force argument (structural, not a measurement)"
+   },
+   "next": "move a handle and the strip follows; a foot can only act if someone turns it into a handle and chooses its displacement",
+   "takes_load_as_input": false,
+   "reaches_outline": false
+  },
+  {
+   "id": "b",
+   "path": "ARAP paper strip (lib.Arap, 7 rows x 48)",
+   "conditioning": "handles: ends+waist+quarters",
+   "intermediate": {
+    "energy": 1466.173,
+    "inverted": 26,
+    "handles": 20,
+    "verts": 336,
+    "tris": 564
+   },
+   "manifestation_hash": "df467c681531ac46",
+   "rms_to_card": 14.6883,
+   "load_response": {
+    "as_force": "not admitted: the path has no force argument (structural, not a measurement)"
+   },
+   "next": "move a handle and the strip follows; a foot can only act if someone turns it into a handle and chooses its displacement",
+   "takes_load_as_input": false,
+   "reaches_outline": false
+  },
+  {
+   "id": "b",
+   "path": "ARAP paper strip (lib.Arap, 7 rows x 48)",
+   "conditioning": "handles: ends+waist+quarters+eighths",
+   "intermediate": {
+    "energy": 3836.962,
+    "inverted": 80,
+    "handles": 28,
+    "verts": 336,
+    "tris": 564
+   },
+   "manifestation_hash": "f5cc6091688fd4ce",
+   "rms_to_card": 10.1623,
+   "load_response": {
+    "as_force": "not admitted: the path has no force argument (structural, not a measurement)"
+   },
+   "next": "move a handle and the strip follows; a foot can only act if someone turns it into a handle and chooses its displacement",
+   "takes_load_as_input": false,
+   "reaches_outline": false
+  },
+  {
+   "id": "b",
+   "path": "ARAP paper strip (lib.Arap, 7 rows x 48)",
+   "conditioning": "handles: every outline node",
+   "intermediate": {
+    "energy": 3611.037,
+    "inverted": 160,
+    "handles": 106,
+    "verts": 336,
+    "tris": 564
+   },
+   "manifestation_hash": "c8e7f7376221abf1",
+   "rms_to_card": 0.0004,
+   "load_response": {
+    "as_force": "not admitted: the path has no force argument (structural, not a measurement)"
+   },
+   "next": "move a handle and the strip follows; a foot can only act if someone turns it into a handle and chooses its displacement",
+   "takes_load_as_input": false,
+   "reaches_outline": true
+  },
+  {
+   "id": "c",
+   "path": "MLS affine",
+   "conditioning": "control points: ends+waist",
+   "intermediate": {
+    "max_condition_number": 3.072664621914623
+   },
+   "manifestation_hash": "c7ef8441a6544b95",
+   "rms_to_card": 6.3769,
+   "load_response": {
+    "as_force": "not admitted: the path has no force argument (structural, not a measurement)"
+   },
+   "next": "move a control point and the line follows; the foot is not a control point",
+   "takes_load_as_input": false,
+   "reaches_outline": false
+  },
+  {
+   "id": "c",
+   "path": "MLS affine",
+   "conditioning": "control points: ends+waist+quarters+eighths",
+   "intermediate": {
+    "max_condition_number": 4.22723504112276
+   },
+   "manifestation_hash": "06f24eaebe29f81e",
+   "rms_to_card": 0.9001,
+   "load_response": {
+    "as_force": "not admitted: the path has no force argument (structural, not a measurement)"
+   },
+   "next": "move a control point and the line follows; the foot is not a control point",
+   "takes_load_as_input": false,
+   "reaches_outline": true
+  },
+  {
+   "id": "c",
+   "path": "MLS affine",
+   "conditioning": "control points: every outline node",
+   "intermediate": {
+    "max_condition_number": 4.776313232204738
+   },
+   "manifestation_hash": "94e13db007e1ae14",
+   "rms_to_card": 0.0,
+   "load_response": {
+    "as_force": "not admitted: the path has no force argument (structural, not a measurement)"
+   },
+   "next": "move a control point and the line follows; the foot is not a control point",
+   "takes_load_as_input": false,
+   "reaches_outline": true
+  },
+  {
+   "id": "c",
+   "path": "MLS similarity",
+   "conditioning": "control points: ends+waist",
+   "intermediate": {
+    "max_condition_number": null
+   },
+   "manifestation_hash": "486354ac0665ec00",
+   "rms_to_card": 8.11,
+   "load_response": {
+    "as_force": "not admitted: the path has no force argument (structural, not a measurement)"
+   },
+   "next": "move a control point and the line follows; the foot is not a control point",
+   "takes_load_as_input": false,
+   "reaches_outline": false
+  },
+  {
+   "id": "c",
+   "path": "MLS similarity",
+   "conditioning": "control points: ends+waist+quarters+eighths",
+   "intermediate": {
+    "max_condition_number": null
+   },
+   "manifestation_hash": "5d3e0fdc44d90ab7",
+   "rms_to_card": 1.3819,
+   "load_response": {
+    "as_force": "not admitted: the path has no force argument (structural, not a measurement)"
+   },
+   "next": "move a control point and the line follows; the foot is not a control point",
+   "takes_load_as_input": false,
+   "reaches_outline": false
+  },
+  {
+   "id": "c",
+   "path": "MLS similarity",
+   "conditioning": "control points: every outline node",
+   "intermediate": {
+    "max_condition_number": null
+   },
+   "manifestation_hash": "94e13db007e1ae14",
+   "rms_to_card": 0.0,
+   "load_response": {
+    "as_force": "not admitted: the path has no force argument (structural, not a measurement)"
+   },
+   "next": "move a control point and the line follows; the foot is not a control point",
+   "takes_load_as_input": false,
+   "reaches_outline": true
+  },
+  {
+   "id": "c",
+   "path": "MLS rigid",
+   "conditioning": "control points: ends+waist",
+   "intermediate": {
+    "max_condition_number": null
+   },
+   "manifestation_hash": "5370e2466c96cc4b",
+   "rms_to_card": 8.8578,
+   "load_response": {
+    "as_force": "not admitted: the path has no force argument (structural, not a measurement)"
+   },
+   "next": "move a control point and the line follows; the foot is not a control point",
+   "takes_load_as_input": false,
+   "reaches_outline": false
+  },
+  {
+   "id": "c",
+   "path": "MLS rigid",
+   "conditioning": "control points: ends+waist+quarters+eighths",
+   "intermediate": {
+    "max_condition_number": null
+   },
+   "manifestation_hash": "ac73eb12990f05ec",
+   "rms_to_card": 1.5348,
+   "load_response": {
+    "as_force": "not admitted: the path has no force argument (structural, not a measurement)"
+   },
+   "next": "move a control point and the line follows; the foot is not a control point",
+   "takes_load_as_input": false,
+   "reaches_outline": false
+  },
+  {
+   "id": "c",
+   "path": "MLS rigid",
+   "conditioning": "control points: every outline node",
+   "intermediate": {
+    "max_condition_number": null
+   },
+   "manifestation_hash": "94e13db007e1ae14",
+   "rms_to_card": 0.0,
+   "load_response": {
+    "as_force": "not admitted: the path has no force argument (structural, not a measurement)"
+   },
+   "next": "move a control point and the line follows; the foot is not a control point",
+   "takes_load_as_input": false,
+   "reaches_outline": true
+  }
+ ],
+ "note": "RMS is over the 48 matched nodes of each line against stage.TOP/BOT, world px. r1: the r0 row \"line change under the foot = 0\" for (b) and (c) was true by construction and is withdrawn. Paths (b) and (c) have no force argument; the foot is given to them as a handle displacement in load_as_handle, and that is measured. reaches_outline = RMS under 1.0 world px.",
+ "load_as_handle": {
+  "conversion": "load F = 120.0 at x = 171 -> handle displacement d = F / k at outline node 10 (x = 170.50). k is not a quantity of path (b) or (c); both values of d are borrowed from path (a).",
+  "d_from_band_taut_px": 1.868,
+  "d_from_band_slack_px": 15.937,
+  "band": {
+   "taut": {
+    "at_foot_px": 1.868,
+    "max_change_top_px": 1.5345,
+    "max_change_bottom_px": 0.1422,
+    "top_nodes_moved_over_0p1px": 44
+   },
+   "slack": {
+    "at_foot_px": 15.937,
+    "max_change_top_px": 15.064,
+    "max_change_bottom_px": 0.0,
+    "top_nodes_moved_over_0p1px": 46
+   },
+   "taut_over_slack": 0.1172
+  },
+  "rows": [
+   {
+    "path": "b ARAP strip",
+    "handles": "ends+waist+quarters+eighths+foot",
+    "conversion": "d_taut",
+    "d_px": 1.868,
+    "hauled": {
+     "at_foot_node_px": 1.8678,
+     "max_change_top_px": 6.3142,
+     "max_change_bottom_px": 0.3191,
+     "top_nodes_moved_over_0p1px": 20
+    },
+    "slack": {
+     "at_foot_node_px": 1.8674,
+     "max_change_top_px": 1.8674,
+     "max_change_bottom_px": 0.2461,
+     "top_nodes_moved_over_0p1px": 8
+    },
+    "hauled_over_slack_at_foot": 1.0002,
+    "returned_minus_prescribed_px": -0.0002
+   },
+   {
+    "path": "b ARAP strip",
+    "handles": "ends+waist+quarters+eighths+foot",
+    "conversion": "d_slack",
+    "d_px": 15.937,
+    "hauled": {
+     "at_foot_node_px": 15.9356,
+     "max_change_top_px": 15.9356,
+     "max_change_bottom_px": 0.4206,
+     "top_nodes_moved_over_0p1px": 23
+    },
+    "slack": {
+     "at_foot_node_px": 15.9349,
+     "max_change_top_px": 15.9349,
+     "max_change_bottom_px": 0.2631,
+     "top_nodes_moved_over_0p1px": 19
+    },
+    "hauled_over_slack_at_foot": 1.0,
+    "returned_minus_prescribed_px": -0.0014
+   },
+   {
+    "path": "c MLS affine",
+    "handles": "ends+waist+quarters+eighths+foot",
+    "conversion": "d_taut",
+    "d_px": 1.868,
+    "hauled": {
+     "at_foot_node_px": 1.868,
+     "max_change_top_px": 2.199,
+     "max_change_bottom_px": 0.0205,
+     "top_nodes_moved_over_0p1px": 9
+    },
+    "slack": {
+     "at_foot_node_px": 1.868,
+     "max_change_top_px": 1.868,
+     "max_change_bottom_px": 0.0053,
+     "top_nodes_moved_over_0p1px": 11
+    },
+    "hauled_over_slack_at_foot": 1.0,
+    "returned_minus_prescribed_px": -0.0
+   },
+   {
+    "path": "c MLS affine",
+    "handles": "ends+waist+quarters+eighths+foot",
+    "conversion": "d_slack",
+    "d_px": 15.937,
+    "hauled": {
+     "at_foot_node_px": 15.937,
+     "max_change_top_px": 15.937,
+     "max_change_bottom_px": 0.0349,
+     "top_nodes_moved_over_0p1px": 21
+    },
+    "slack": {
+     "at_foot_node_px": 15.937,
+     "max_change_top_px": 15.937,
+     "max_change_bottom_px": 0.0448,
+     "top_nodes_moved_over_0p1px": 21
+    },
+    "hauled_over_slack_at_foot": 1.0,
+    "returned_minus_prescribed_px": -0.0
+   },
+   {
+    "path": "c MLS similarity",
+    "handles": "ends+waist+quarters+eighths+foot",
+    "conversion": "d_taut",
+    "d_px": 1.868,
+    "hauled": {
+     "at_foot_node_px": 1.868,
+     "max_change_top_px": 2.3167,
+     "max_change_bottom_px": 0.0753,
+     "top_nodes_moved_over_0p1px": 13
+    },
+    "slack": {
+     "at_foot_node_px": 1.868,
+     "max_change_top_px": 1.868,
+     "max_change_bottom_px": 0.0077,
+     "top_nodes_moved_over_0p1px": 11
+    },
+    "hauled_over_slack_at_foot": 1.0,
+    "returned_minus_prescribed_px": -0.0
+   },
+   {
+    "path": "c MLS similarity",
+    "handles": "ends+waist+quarters+eighths+foot",
+    "conversion": "d_slack",
+    "d_px": 15.937,
+    "hauled": {
+     "at_foot_node_px": 15.937,
+     "max_change_top_px": 15.937,
+     "max_change_bottom_px": 0.1325,
+     "top_nodes_moved_over_0p1px": 22
+    },
+    "slack": {
+     "at_foot_node_px": 15.937,
+     "max_change_top_px": 15.937,
+     "max_change_bottom_px": 0.0654,
+     "top_nodes_moved_over_0p1px": 23
+    },
+    "hauled_over_slack_at_foot": 1.0,
+    "returned_minus_prescribed_px": -0.0
+   },
+   {
+    "path": "c MLS rigid",
+    "handles": "ends+waist+quarters+eighths+foot",
+    "conversion": "d_taut",
+    "d_px": 1.868,
+    "hauled": {
+     "at_foot_node_px": 1.868,
+     "max_change_top_px": 2.2457,
+     "max_change_bottom_px": 0.1171,
+     "top_nodes_moved_over_0p1px": 11
+    },
+    "slack": {
+     "at_foot_node_px": 1.868,
+     "max_change_top_px": 1.868,
+     "max_change_bottom_px": 0.0085,
+     "top_nodes_moved_over_0p1px": 11
+    },
+    "hauled_over_slack_at_foot": 1.0,
+    "returned_minus_prescribed_px": -0.0
+   },
+   {
+    "path": "c MLS rigid",
+    "handles": "ends+waist+quarters+eighths+foot",
+    "conversion": "d_slack",
+    "d_px": 15.937,
+    "hauled": {
+     "at_foot_node_px": 15.937,
+     "max_change_top_px": 15.937,
+     "max_change_bottom_px": 0.1715,
+     "top_nodes_moved_over_0p1px": 21
+    },
+    "slack": {
+     "at_foot_node_px": 15.937,
+     "max_change_top_px": 15.937,
+     "max_change_bottom_px": 0.0721,
+     "top_nodes_moved_over_0p1px": 23
+    },
+    "hauled_over_slack_at_foot": 1.0,
+    "returned_minus_prescribed_px": -0.0
+   }
+  ],
+  "result": "Measured. With the load converted to a handle, paths (b) and (c) do change their line, by the displacement they were handed (returned minus prescribed is in each row). With one fixed conversion the hauled span and the slack span give the same deflection at the foot (ratio about 1.0 in every row), where the band gives 0.12. So (b) and (c) have no state in which the span \"holds\": the answer to the load is the conversion someone chose. Restated claim: only path (a) admits the load as a load."
+ },
+ "owed_claim_result": {
+  "claim": "each path reaches the CARD outline",
+  "result": "FALSE for the ARAP strip with handles at ends and waist (and with quarters and eighths added); see reaches_outline per row",
+  "restated": "only path (a) admits the load as a load; (b) and (c) admit it only as a displacement that someone must choose"
+ },
+ "on_screen_span": "path (a): every frame of the film draws band.top()/band.bot() from sim.py through stage.base(); see run.json"
+}

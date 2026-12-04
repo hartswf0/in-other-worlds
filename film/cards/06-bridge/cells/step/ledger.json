@@ -1,0 +1,223 @@
+{
+ "cell": "step",
+ "card": "06 The Bridge",
+ "interval_s": [
+  22,
+  35
+ ],
+ "scions": [
+  "B33",
+  "S260",
+  "S212",
+  "S001"
+ ],
+ "segmentation": "cv2.grabCut + matte. SAM 2 (B30) is not installed and was not used.",
+ "foraged": [
+  {
+   "id": "f97abd9f-8945-512b-adb5-dbf462ac3a40",
+   "title": "Speech: Platform Posture and Appearance",
+   "year": 1949,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/speech-platform-posture-and-appearance-0c43e4ba?clip=f97abd9f-8945-512b-adb5-dbf462ac3a40",
+   "start": 437.638,
+   "end": 447.681,
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/f97abd9f-8945-512b-adb5-dbf462ac3a40.mp4",
+   "sha256": "a58e307b950d201043194bf932223216df42d6afdec2a5828bf0bbe0fb10982b",
+   "what_it_shows": "close-up of a man's two black shoes and pale trouser cuffs on a studio floor; weight shifts, a heel lifts",
+   "used_as": [
+    "shoe cut-outs (cell A's shared set cells/bank/feet): right shoe 26 flat-standing prints, the 15 whose underside agrees with the median within 1.1 source px while the shoe is on the line; left shoe 9 prints while it steps, one print (frame 123) while its toe is locked",
+    "two trouser prints, layers/cuff_R_0130.png (source frame 130, leading leg) and layers/cuff_L_0131.png (source frame 131, trailing leg), hand-set polygon, each laid twice up the shin",
+    "the measured underside of the right shoe (layers/sole_profile.json), used as the rigid collider in band.Sole",
+    "its sound, clip 0.0-9.9 s then 1.0-4.1 s, under the whole scene (not in sync with the picture)"
+   ],
+   "evidence": "structurally verified (ids, hashes); rights not independently verified"
+  },
+  {
+   "id": "c3c494ef-dcb3-5ef5-8705-a1dd1b3bce5b",
+   "title": "Caught Mapping",
+   "year": 1940,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/caught-mapping-acde4511?clip=c3c494ef-dcb3-5ef5-8705-a1dd1b3bce5b",
+   "start": 254.388,
+   "end": 260.46,
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/c3c494ef-dcb3-5ef5-8705-a1dd1b3bce5b.mp4",
+   "sha256": "c769c36f8b4977e067a2c273d80564d983e600456b5f70a2ff42caa507a1d44d",
+   "what_it_shows": "a hand lifting and holding a pencil (source frames 134 to 182 of the clip, 1-based)",
+   "used_as": "the hand at the ochre end in the WIDE shot, film frames 262 to 311: prints 182 down to 134, one per frame (cells/proposal/layers/hand/0134.png .. 0182.png, cut by cell B with cv2.grabCut + feather), moved by hand-set easing 13 world px down to the span end",
+   "prints": {
+    "first": "0182.png",
+    "first_sha256": "d0e1df211486bc7d35ecdc23aaba15f2ff209beb57c04fd5ee35e53de50b37d3",
+    "last": "0134.png",
+    "last_sha256": "1e1a24945f83a7287c579e74c3b077c699373cbf2617976f99c3596f0665eae4",
+    "count": 49
+   },
+   "copied_from": "cells/proposal/ledger.json foraged[0]",
+   "evidence": "structurally verified (clip id, hashes); the cut-outs are cell B's and were not re-derived here"
+  }
+ ],
+ "handmade": [
+  {
+   "what": "paper, green disc with flat, ochre disc, two ink lines",
+   "how": "stage.base() from the frozen stage.py with this frame's simulated polylines; line 2 world px"
+  },
+  {
+   "what": "the span",
+   "how": "band.py: two 48-node chains, tension-only elastic segments, gravity, damping, foot load spread over the sole; inverse-statics calibration to stage.SLACK (tension 0) and stage.TOP/BOT (tension 1). INVENTED rules."
+  },
+  {
+   "what": "rival worlds H1 picture and H2 slack cord",
+   "how": "hypotheses.py. INVENTED rules. Their takes are kept in traces/ and takes/, not shown."
+  },
+  {
+   "what": "the walker's motion",
+   "how": "play.py: commanded toe trace + contact state machine + hip rule + analytic two-bone IK per leg + ankle-limit heel lift; authored by hand, outcomes computed"
+  },
+  {
+   "what": "the rigid sole",
+   "how": "band.Sole: rigid body (height, pitch) with the measured hull of the shoe underside; penalty contact with damping against the top chain; load applied at the ankle. INVENTED rules."
+  },
+  {
+   "what": "the toe test",
+   "how": "play.py second attempt: toe-only reach, a tenth of the weight for 10 frames, withdrawal. Authored; outcome computed."
+  },
+  {
+   "what": "band tone, creak, footfalls",
+   "how": "build/sound.py, numpy synthesis driven by the trace. Tone pitch falls a semitone per world px of sag (invented mapping, to the plan; the simulated pull rises). Creak follows the rate of change of the pull."
+  }
+ ],
+ "derivation": [
+  "clip f97abd9f -> ffmpeg frames (sources/bank/shoes) -> cell A grabCut+matte cut-outs (cells/bank/feet) -> flat-standing subset -> build/sole.py lower contours -> median -> convex hull -> layers/sole_profile.json -> band.Sole",
+  "shoe prints -> similarity transform about each print's own toe tip (scale 0.168 world/src px, rotation = the IK/collider pose) -> Lanczos warp at zoom 5, 8 or 1 -> alpha-over on the stage",
+  "clip f97abd9f frames 130, 131 -> build/cut_cuff.py polygon cut (4x antialiased) -> layers/cuff_R_0130.png, cuff_L_0131.png -> rotated to the IK shin, hem at the ankle joint -> alpha-over, twice",
+  "predictions.json (r0, first) and predictions_r1.json (before the collider) -> band.py / hypotheses.py -> traces/snapshot.json restored into each world -> play.play(world) -> traces/take_H{1,2,3}.json (+ take_H3_tension1.json) -> build/render.py -> frames-proof/ (H3) and sources/step/frames-take-H{1,2} -> libx264 crf 17",
+  "traces/take_H3.json + clip sound -> build/sound.py -> sources/step/scene.wav -> AAC 128k -> clip.mp4 (= scene.mp4)"
+ ],
+ "invented_vs_recovered": "ALL INVENTED: H1, H2 and H3 are three rule sets written for this film. None is recovered from the footage, which shows a man standing on a studio floor and contains no line, cord or band. Recovered from footage in r1: the shape of the shoe underside (a silhouette measurement), nothing about support.",
+ "shots": {
+  "A": {
+   "cx": 152.0,
+   "cy": 122.0,
+   "zoom": 5.0
+  },
+  "B": {
+   "cx": 161.0,
+   "cy": 129.0,
+   "zoom": 8.0
+  },
+  "cuts_at": [
+   40,
+   262
+  ]
+ },
+ "sound": {
+  "sr": 44100,
+  "seconds": 13.0,
+  "events": [
+   {
+    "frame": 36,
+    "amp": 0.5,
+    "what": "L planted"
+   },
+   {
+    "frame": 111,
+    "amp": 0.25,
+    "what": "R touches the line"
+   },
+   {
+    "frame": 211,
+    "amp": 0.6,
+    "what": "R set down on the bank"
+   },
+   {
+    "frame": 232,
+    "amp": 0.25,
+    "what": "R touches the line"
+   },
+   {
+    "frame": 279,
+    "amp": 0.6,
+    "what": "R set down on the bank"
+   },
+   {
+    "frame": 290,
+    "amp": 0.5,
+    "what": "L planted"
+   }
+  ],
+  "tone_hz": [
+   33.67097803990245,
+   80.5869777960775
+  ],
+  "half_second_rms_dbfs_min": -24.99329864256231,
+  "half_second_rms_dbfs": [
+   -23.8,
+   -22.6,
+   -24.6,
+   -19.1,
+   -24.1,
+   -25.0,
+   -21.3,
+   -23.8,
+   -22.5,
+   -20.6,
+   -23.6,
+   -23.3,
+   -23.7,
+   -22.0,
+   -20.6,
+   -23.4,
+   -24.9,
+   -18.7,
+   -21.7,
+   -22.9,
+   -21.9,
+   -22.6,
+   -24.2,
+   -19.2,
+   -19.9,
+   -23.3
+  ],
+  "layers": {
+   "foraged": "f97abd9f clip sound, clip 0.0-9.9 s then 1.0-4.1 s, gain to peak 0.30",
+   "handmade": [
+    "band tone 73.4 Hz x 2^(-sag/12), 4 partials: falls a semitone per world px of sag (invented mapping)",
+    "creak: resonated noise at 950 Hz gated at 23 Hz, loudness = sqrt(|d pull/dt|)",
+    "footfalls: decaying sine thumps on trace events"
+   ]
+  }
+ },
+ "outputs": {
+  "clip": "clip.mp4",
+  "sha256": "d13a90ff73e5f9280ebec52f876d09227353b6e50683251157a14b97f84c567e",
+  "bytes": 1036865,
+  "frames": 312,
+  "fps": 24,
+  "previous": "clip-r0.mp4"
+ },
+ "rerun": [
+  "python3 build/sole.py",
+  "python3 build/cut_cuff.py",
+  "python3 build/render.py H3",
+  "python3 build/render.py H1",
+  "python3 build/render.py H2",
+  "python3 build/proof.py",
+  "python3 build/proof_r1.py",
+  "(build/predict.py and build/predict_r1.py refuse to overwrite their files)"
+ ],
+ "tuning_statement": "EA0 250 and the 12.5 px abort threshold were set by hand in r0, after the first predictions, so that the step fails. r1 changed no band parameter after these predictions were written; the collider constants (SOLE_K 3000 then 1500, SOLE_C added, touch placed one frame early) were changed once after the first collider run blew up numerically (bounce, then divergence at frame 174). That first run was printed to the console and not saved.",
+ "revision": "r1 (repair after the first critic); clip-r0.mp4 is the failed first version",
+ "layers": {
+  "R": {
+   "file": "layers/cuff_R_0130.png",
+   "sha256": "df6d5a9bb0a3b761aaaf7d9bf808629a1fc3a9187df8e25982dca3c8c699256f",
+   "source_frame": 130
+  },
+  "L": {
+   "file": "layers/cuff_L_0131.png",
+   "sha256": "333449aabdcb239e3eb03a3cca54d58ad019e19d9e6cfa63dfc4d06d634df689",
+   "source_frame": 131
+  }
+ }
+}

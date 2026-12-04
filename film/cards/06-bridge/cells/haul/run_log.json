@@ -1,0 +1,1226 @@
+{
+ "record": "S240 action log. Every record below was written by a detector or controller branch in build/sim.py while the simulation ran; none is prose after the fact. plan steps are a separate record: plan_steps.json.",
+ "sim_sha256": "33d39198c8929aec111885c60a6acd11b6e48a3bc42394e510290179e69d8546",
+ "band_sha256": "afd7f09305c5e25419cd6cf82cd95455769dd52a6f02a98a08b243ed2fd7e6ac",
+ "film_run": {
+  "summary": {
+   "name": "film: adaptive walker, hand hauls twice",
+   "events": [
+    [
+     14,
+     "haul"
+    ],
+    [
+     70,
+     "neck"
+    ],
+    [
+     92,
+     "step"
+    ],
+    [
+     132,
+     "hold"
+    ],
+    [
+     160,
+     "step"
+    ],
+    [
+     176,
+     "ease"
+    ],
+    [
+     186,
+     "dip"
+    ],
+    [
+     199,
+     "haul"
+    ],
+    [
+     251,
+     "step"
+    ],
+    [
+     279,
+     "step"
+    ],
+    [
+     307,
+     "arrive"
+    ],
+    [
+     311,
+     "let go"
+    ]
+   ],
+   "min_waist_gap": 7.1315,
+   "min_gap": 7.1272,
+   "final_tension": 1.0,
+   "final_rms_to_card": 0.0238,
+   "max_top_y": 149.385,
+   "stage_at_end": "done",
+   "max_line_speed": 3.28005,
+   "max_tension_step": 0.09800000000000009
+  },
+  "events": [
+   {
+    "id": "A01",
+    "n": 14,
+    "t_s": 35.583,
+    "event": "haul",
+    "plan_step": "P1",
+    "in_plan": false,
+    "situation": {
+     "tension": 0.0,
+     "hand_pull": 0.0,
+     "weight": {
+      "R": 0.5,
+      "L": 0.5
+     },
+     "toes": {
+      "R": 154.5,
+      "L": 141.0
+     },
+     "waist_gap": 47.713,
+     "line_speed": 0.0
+    },
+    "observation": {
+     "span": "slack"
+    },
+    "action": "the hand closes on the span end and pulls; tension follows the pull",
+    "exception": "the span as laid does not bear (cell C: the first step sank)",
+    "depends_on_circumstance_absent_from_plan": "the failed first step",
+    "outcome": {
+     "tension": 1.0,
+     "frames": 40
+    }
+   },
+   {
+    "id": "A02",
+    "n": 70,
+    "t_s": 37.917,
+    "event": "neck",
+    "plan_step": "P1",
+    "in_plan": false,
+    "situation": {
+     "tension": 1.0,
+     "hand_pull": 1.0,
+     "weight": {
+      "R": 0.5,
+      "L": 0.5
+     },
+     "toes": {
+      "R": 154.5,
+      "L": 141.0
+     },
+     "waist_gap": 9.752,
+     "line_speed": 0.1128
+    },
+    "observation": {
+     "waist_gap": 9.752,
+     "card_waist_gap": 9.5,
+     "rms_to_card": 0.1705
+    },
+    "action": "none: the walker waits until the lines stop moving",
+    "exception": null,
+    "depends_on_circumstance_absent_from_plan": "the haul",
+    "outcome": "the two lines have drawn in to the card's curve and are at rest"
+   },
+   {
+    "id": "A03",
+    "n": 92,
+    "t_s": 38.833,
+    "event": "step",
+    "plan_step": "P2",
+    "in_plan": true,
+    "situation": {
+     "tension": 1.0,
+     "hand_pull": 1.0,
+     "weight": {
+      "R": 0.0,
+      "L": 1.0
+     },
+     "toes": {
+      "R": 175.5,
+      "L": 141.0
+     },
+     "waist_gap": 10.135,
+     "line_speed": 0.0489
+    },
+    "observation": {
+     "line_y_at_ball": 134.996
+    },
+    "action": "the leading shoe is set on the top line and weight is moved onto it over 40 frames",
+    "exception": null,
+    "depends_on_circumstance_absent_from_plan": null,
+    "outcome": {
+     "result": "held",
+     "deflection_px": 1.92,
+     "weight_on_line": 1.0
+    }
+   },
+   {
+    "id": "A04",
+    "n": 132,
+    "t_s": 40.5,
+    "event": "hold",
+    "plan_step": "P2",
+    "in_plan": true,
+    "situation": {
+     "tension": 1.0,
+     "hand_pull": 1.0,
+     "weight": {
+      "R": 1.0,
+      "L": 0.0
+     },
+     "toes": {
+      "R": 175.5,
+      "L": 141.0
+     },
+     "waist_gap": 9.579,
+     "line_speed": 0.0504
+    },
+    "observation": {
+     "deflection_px": 1.92,
+     "line_speed": 0.0504
+    },
+    "action": "weight stays on the line",
+    "exception": null,
+    "depends_on_circumstance_absent_from_plan": null,
+    "outcome": "the line carries the full weight on one foot"
+   },
+   {
+    "id": "A05",
+    "n": 160,
+    "t_s": 41.667,
+    "event": "step",
+    "plan_step": "P3",
+    "in_plan": true,
+    "situation": {
+     "tension": 1.0,
+     "hand_pull": 1.0,
+     "weight": {
+      "R": 1.0,
+      "L": 0.0
+     },
+     "toes": {
+      "R": 175.5,
+      "L": 195.0
+     },
+     "waist_gap": 9.597,
+     "line_speed": 0.0093
+    },
+    "observation": {},
+    "action": "the trailing foot leaves the bank and is set down ahead, at the waist",
+    "exception": null,
+    "depends_on_circumstance_absent_from_plan": null,
+    "outcome": {
+     "result": "held",
+     "deflection_px": 1.79
+    }
+   },
+   {
+    "id": "A06",
+    "n": 176,
+    "t_s": 42.333,
+    "event": "ease",
+    "plan_step": "P3",
+    "in_plan": false,
+    "situation": {
+     "tension": 1.0,
+     "hand_pull": 1.0,
+     "weight": {
+      "R": 0.0,
+      "L": 1.0
+     },
+     "toes": {
+      "R": 183.92,
+      "L": 195.0
+     },
+     "waist_gap": 7.958,
+     "line_speed": 0.0783
+    },
+    "observation": {},
+    "action": "the hand's pull eases",
+    "exception": "the plan assumed a constant pull",
+    "depends_on_circumstance_absent_from_plan": "the hand tiring while the walker is on one foot at the waist",
+    "outcome": {
+     "tension": 0.02
+    }
+   },
+   {
+    "id": "A07",
+    "n": 186,
+    "t_s": 42.75,
+    "event": "dip",
+    "plan_step": "P3",
+    "in_plan": false,
+    "situation": {
+     "tension": 0.02,
+     "hand_pull": 0.02,
+     "weight": {
+      "R": 0.0,
+      "L": 1.0
+     },
+     "toes": {
+      "R": 212.13,
+      "L": 195.0
+     },
+     "waist_gap": 17.696,
+     "line_speed": 2.98
+    },
+    "observation": {
+     "sunk_px": 3.683,
+     "tension": 0.02
+    },
+    "action": "the forward step is abandoned; the free foot goes back to the line behind and takes half the weight",
+    "exception": "the line under the standing foot is going down",
+    "depends_on_circumstance_absent_from_plan": "the pull easing",
+    "outcome": {
+     "deepest_px_below_hold": 3.683,
+     "recovered_to_px": -1.211,
+     "min_waist_gap": null
+    }
+   },
+   {
+    "id": "A08",
+    "n": 199,
+    "t_s": 43.292,
+    "event": "haul",
+    "plan_step": "P3",
+    "in_plan": false,
+    "situation": {
+     "tension": 0.02,
+     "hand_pull": 0.02,
+     "weight": {
+      "R": 0.0,
+      "L": 1.0
+     },
+     "toes": {
+      "R": 175.5,
+      "L": 195.0
+     },
+     "waist_gap": 17.763,
+     "line_speed": 1.4763
+    },
+    "observation": {
+     "top_line_under_foot": 146.666,
+     "waist_gap": 17.763
+    },
+    "action": "the hand hauls again",
+    "exception": "the line went down under the walker",
+    "depends_on_circumstance_absent_from_plan": "the dip",
+    "outcome": {
+     "tension": 1.0,
+     "frames": 22
+    }
+   },
+   {
+    "id": "A09",
+    "n": 251,
+    "t_s": 45.458,
+    "event": "step",
+    "plan_step": "P3",
+    "in_plan": true,
+    "situation": {
+     "tension": 1.0,
+     "hand_pull": 1.0,
+     "weight": {
+      "R": 0.0,
+      "L": 1.0
+     },
+     "toes": {
+      "R": 214.5,
+      "L": 195.0
+     },
+     "waist_gap": 7.304,
+     "line_speed": 0.3733
+    },
+    "observation": {},
+    "action": "the next foot is set down past the waist",
+    "exception": null,
+    "depends_on_circumstance_absent_from_plan": null,
+    "outcome": {
+     "result": "held",
+     "deflection_px": 1.812
+    }
+   },
+   {
+    "id": "A10",
+    "n": 279,
+    "t_s": 46.625,
+    "event": "step",
+    "plan_step": "P3",
+    "in_plan": true,
+    "situation": {
+     "tension": 1.0,
+     "hand_pull": 1.0,
+     "weight": {
+      "R": 1.0,
+      "L": 0.0
+     },
+     "toes": {
+      "R": 214.5,
+      "L": 234.0
+     },
+     "waist_gap": 9.805,
+     "line_speed": 0.1946
+    },
+    "observation": {},
+    "action": "a foot is set down on the ochre bank",
+    "exception": null,
+    "depends_on_circumstance_absent_from_plan": null,
+    "outcome": {
+     "result": "on the bank"
+    }
+   },
+   {
+    "id": "A11",
+    "n": 307,
+    "t_s": 47.792,
+    "event": "arrive",
+    "plan_step": "P3",
+    "in_plan": true,
+    "situation": {
+     "tension": 1.0,
+     "hand_pull": 1.0,
+     "weight": {
+      "R": 0.5,
+      "L": 0.5
+     },
+     "toes": {
+      "R": 251.0,
+      "L": 234.0
+     },
+     "waist_gap": 10.166,
+     "line_speed": 0.1021
+    },
+    "observation": {
+     "load_on_span": 0.0
+    },
+    "action": "both feet are on the ochre bank",
+    "exception": null,
+    "depends_on_circumstance_absent_from_plan": null,
+    "outcome": {
+     "rms_to_card": 0.0585
+    }
+   },
+   {
+    "id": "A12",
+    "n": 311,
+    "t_s": 47.958,
+    "event": "let go",
+    "plan_step": "P3",
+    "in_plan": true,
+    "situation": {
+     "tension": 1.0,
+     "hand_pull": 1.0,
+     "weight": {
+      "R": 0.5,
+      "L": 0.5
+     },
+     "toes": {
+      "R": 251.0,
+      "L": 234.0
+     },
+     "waist_gap": 10.112,
+     "line_speed": 0.0994
+    },
+    "observation": {},
+    "action": "the hand lifts off the span end; the tension it set stays in the span",
+    "exception": null,
+    "depends_on_circumstance_absent_from_plan": null,
+    "outcome": "see final_rms_to_card"
+   }
+  ],
+  "contacts": [
+   {
+    "n": 92,
+    "foot": "R",
+    "toe": 175.5,
+    "on": "span"
+   },
+   {
+    "n": 160,
+    "foot": "L",
+    "toe": 195.0,
+    "on": "span"
+   },
+   {
+    "n": 204,
+    "foot": "R",
+    "toe": 175.5,
+    "on": "span"
+   },
+   {
+    "n": 251,
+    "foot": "R",
+    "toe": 214.5,
+    "on": "span"
+   },
+   {
+    "n": 279,
+    "foot": "L",
+    "toe": 234.0,
+    "on": "bank"
+   },
+   {
+    "n": 307,
+    "foot": "R",
+    "toe": 251.0,
+    "on": "bank"
+   }
+  ]
+ },
+ "control_runs": [
+  {
+   "summary": {
+    "name": "control: the same step on the slack span, adaptive walker (cell C situation)",
+    "events": [
+     [
+      22,
+      "step"
+     ],
+     [
+      31,
+      "sink"
+     ],
+     [
+      91,
+      "recoil"
+     ]
+    ],
+    "min_waist_gap": 43.7887,
+    "min_gap": 41.1908,
+    "final_tension": 0.0,
+    "final_rms_to_card": 15.6106,
+    "max_top_y": 134.466,
+    "stage_at_end": "done",
+    "max_line_speed": 1.05459,
+    "max_tension_step": 0.0
+   },
+   "events": [
+    {
+     "id": "A01",
+     "n": 22,
+     "t_s": 35.917,
+     "event": "step",
+     "plan_step": "P2",
+     "in_plan": true,
+     "situation": {
+      "tension": 0.0,
+      "hand_pull": 0.0,
+      "weight": {
+       "R": 0.0,
+       "L": 1.0
+      },
+      "toes": {
+       "R": 175.5,
+       "L": 141.0
+      },
+      "waist_gap": 47.713,
+      "line_speed": 0.0
+     },
+     "observation": {
+      "line_y_at_ball": 127.621
+     },
+     "action": "the leading shoe is set on the top line and weight is moved onto it over 40 frames",
+     "exception": null,
+     "depends_on_circumstance_absent_from_plan": null,
+     "outcome": {
+      "result": "line still sinking",
+      "deflection_px": 6.087,
+      "weight_on_line": 0.225
+     }
+    },
+    {
+     "id": "A02",
+     "n": 31,
+     "t_s": 36.292,
+     "event": "sink",
+     "plan_step": "P2",
+     "in_plan": false,
+     "situation": {
+      "tension": 0.0,
+      "hand_pull": 0.0,
+      "weight": {
+       "R": 0.225,
+       "L": 0.775
+      },
+      "toes": {
+       "R": 175.5,
+       "L": 141.0
+      },
+      "waist_gap": 44.259,
+      "line_speed": 0.5332
+     },
+     "observation": {
+      "deflection_px": 6.087,
+      "limit_px": 6.0
+     },
+     "action": "stop moving weight forward",
+     "exception": "the line does not stay where it is drawn",
+     "depends_on_circumstance_absent_from_plan": "the span being slack",
+     "outcome": "weight taken back"
+    },
+    {
+     "id": "A03",
+     "n": 91,
+     "t_s": 38.792,
+     "event": "recoil",
+     "plan_step": "P2",
+     "in_plan": false,
+     "situation": {
+      "tension": 0.0,
+      "hand_pull": 0.0,
+      "weight": {
+       "R": 0.0,
+       "L": 1.0
+      },
+      "toes": {
+       "R": 154.5,
+       "L": 141.0
+      },
+      "waist_gap": 47.883,
+      "line_speed": 0.1375
+     },
+     "observation": {
+      "line_y_at_171": 127.615
+     },
+     "action": "the foot is pulled back onto the bank",
+     "exception": "step abandoned",
+     "depends_on_circumstance_absent_from_plan": "the span being slack",
+     "outcome": {
+      "result": "walker on the bank; line back to slack",
+      "residual_px": 0.007
+     }
+    }
+   ],
+   "trace_y171": [
+    127.6215,
+    127.6215,
+    127.6215,
+    127.6215,
+    127.6215,
+    127.6215,
+    129.1349,
+    132.5051,
+    132.9845,
+    129.6351,
+    126.8753,
+    127.0848,
+    128.4038,
+    127.7023,
+    127.0832,
+    127.5891,
+    127.8866,
+    127.762,
+    127.2729,
+    127.5574,
+    127.9705,
+    127.5235,
+    127.4401,
+    127.6889,
+    127.7291,
+    127.6187,
+    127.4889,
+    127.6572,
+    127.7359,
+    127.5429,
+    127.5766,
+    127.6697,
+    127.6491,
+    127.5997,
+    127.5779,
+    127.6576,
+    127.6488,
+    127.5807,
+    127.6168,
+    127.6431,
+    127.6245,
+    127.6086,
+    127.6119,
+    127.6401,
+    127.6242,
+    127.6048,
+    127.626,
+    127.6291,
+    127.6199,
+    127.616
+   ]
+  },
+  {
+   "summary": {
+    "name": "control: the same step on the slack span, rigid policy (plan executed as written)",
+    "events": [
+     [
+      22,
+      "step"
+     ],
+     [
+      67,
+      "hold"
+     ]
+    ],
+    "min_waist_gap": 38.4424,
+    "min_gap": 31.1992,
+    "final_tension": 0.0,
+    "final_rms_to_card": 15.0726,
+    "max_top_y": 144.056,
+    "stage_at_end": "done",
+    "max_line_speed": 0.91846,
+    "max_tension_step": 0.0
+   },
+   "events": [
+    {
+     "id": "A01",
+     "n": 22,
+     "t_s": 35.917,
+     "event": "step",
+     "plan_step": "P2",
+     "in_plan": true,
+     "situation": {
+      "tension": 0.0,
+      "hand_pull": 0.0,
+      "weight": {
+       "R": 0.0,
+       "L": 1.0
+      },
+      "toes": {
+       "R": 175.5,
+       "L": 141.0
+      },
+      "waist_gap": 47.713,
+      "line_speed": 0.0
+     },
+     "observation": {
+      "line_y_at_ball": 127.621
+     },
+     "action": "the leading shoe is set on the top line and weight is moved onto it over 40 frames",
+     "exception": null,
+     "depends_on_circumstance_absent_from_plan": null,
+     "outcome": {
+      "result": "held",
+      "deflection_px": 15.925,
+      "weight_on_line": 1.0
+     }
+    },
+    {
+     "id": "A02",
+     "n": 67,
+     "t_s": 37.792,
+     "event": "hold",
+     "plan_step": "P2",
+     "in_plan": true,
+     "situation": {
+      "tension": 0.0,
+      "hand_pull": 0.0,
+      "weight": {
+       "R": 1.0,
+       "L": 0.0
+      },
+      "toes": {
+       "R": 175.5,
+       "L": 141.0
+      },
+      "waist_gap": 38.713,
+      "line_speed": 0.2615
+     },
+     "observation": {
+      "deflection_px": 15.925,
+      "line_speed": 0.2615
+     },
+     "action": "weight stays on the line",
+     "exception": null,
+     "depends_on_circumstance_absent_from_plan": null,
+     "outcome": "the line carries the full weight on one foot"
+    }
+   ],
+   "trace_y171": [
+    127.6215,
+    127.6215,
+    127.6215,
+    127.6215,
+    127.6215,
+    127.6215,
+    129.1349,
+    132.5051,
+    134.141,
+    135.5654,
+    137.4182,
+    138.5157,
+    139.8067,
+    140.8874,
+    142.2448,
+    143.2948,
+    143.6087,
+    143.3214,
+    143.5995,
+    143.4593,
+    143.4777,
+    143.6109,
+    143.4191,
+    143.5896,
+    143.4798,
+    143.5584,
+    143.5586,
+    143.4842,
+    143.5738,
+    143.4601,
+    143.5216,
+    143.5192,
+    143.5096,
+    143.5487,
+    143.474,
+    143.515,
+    143.4987,
+    143.5087,
+    143.5395,
+    143.5094,
+    143.5215,
+    143.4968,
+    143.5096,
+    143.5266,
+    143.5208,
+    143.5273,
+    143.5078,
+    143.5085,
+    143.5101,
+    143.5167
+   ]
+  },
+  {
+   "summary": {
+    "name": "control: crossing with a rigid walker and no second haul",
+    "events": [
+     [
+      14,
+      "haul"
+     ],
+     [
+      70,
+      "neck"
+     ],
+     [
+      92,
+      "step"
+     ],
+     [
+      132,
+      "hold"
+     ],
+     [
+      160,
+      "step"
+     ],
+     [
+      176,
+      "ease"
+     ],
+     [
+      196,
+      "step"
+     ],
+     [
+      224,
+      "step"
+     ],
+     [
+      252,
+      "arrive"
+     ]
+    ],
+    "min_waist_gap": 7.923,
+    "min_gap": 7.9175,
+    "final_tension": 0.02,
+    "final_rms_to_card": 13.3288,
+    "max_top_y": 149.385,
+    "stage_at_end": "done",
+    "max_line_speed": 3.71272,
+    "max_tension_step": 0.09800000000000009
+   },
+   "events": [
+    {
+     "id": "A01",
+     "n": 14,
+     "t_s": 35.583,
+     "event": "haul",
+     "plan_step": "P1",
+     "in_plan": false,
+     "situation": {
+      "tension": 0.0,
+      "hand_pull": 0.0,
+      "weight": {
+       "R": 0.5,
+       "L": 0.5
+      },
+      "toes": {
+       "R": 154.5,
+       "L": 141.0
+      },
+      "waist_gap": 47.713,
+      "line_speed": 0.0
+     },
+     "observation": {
+      "span": "slack"
+     },
+     "action": "the hand closes on the span end and pulls; tension follows the pull",
+     "exception": "the span as laid does not bear (cell C: the first step sank)",
+     "depends_on_circumstance_absent_from_plan": "the failed first step",
+     "outcome": {
+      "tension": 1.0,
+      "frames": 40
+     }
+    },
+    {
+     "id": "A02",
+     "n": 70,
+     "t_s": 37.917,
+     "event": "neck",
+     "plan_step": "P1",
+     "in_plan": false,
+     "situation": {
+      "tension": 1.0,
+      "hand_pull": 1.0,
+      "weight": {
+       "R": 0.5,
+       "L": 0.5
+      },
+      "toes": {
+       "R": 154.5,
+       "L": 141.0
+      },
+      "waist_gap": 9.752,
+      "line_speed": 0.1128
+     },
+     "observation": {
+      "waist_gap": 9.752,
+      "card_waist_gap": 9.5,
+      "rms_to_card": 0.1705
+     },
+     "action": "none: the walker waits until the lines stop moving",
+     "exception": null,
+     "depends_on_circumstance_absent_from_plan": "the haul",
+     "outcome": "the two lines have drawn in to the card's curve and are at rest"
+    },
+    {
+     "id": "A03",
+     "n": 92,
+     "t_s": 38.833,
+     "event": "step",
+     "plan_step": "P2",
+     "in_plan": true,
+     "situation": {
+      "tension": 1.0,
+      "hand_pull": 1.0,
+      "weight": {
+       "R": 0.0,
+       "L": 1.0
+      },
+      "toes": {
+       "R": 175.5,
+       "L": 141.0
+      },
+      "waist_gap": 10.135,
+      "line_speed": 0.0489
+     },
+     "observation": {
+      "line_y_at_ball": 134.996
+     },
+     "action": "the leading shoe is set on the top line and weight is moved onto it over 40 frames",
+     "exception": null,
+     "depends_on_circumstance_absent_from_plan": null,
+     "outcome": {
+      "result": "held",
+      "deflection_px": 1.92,
+      "weight_on_line": 1.0
+     }
+    },
+    {
+     "id": "A04",
+     "n": 132,
+     "t_s": 40.5,
+     "event": "hold",
+     "plan_step": "P2",
+     "in_plan": true,
+     "situation": {
+      "tension": 1.0,
+      "hand_pull": 1.0,
+      "weight": {
+       "R": 1.0,
+       "L": 0.0
+      },
+      "toes": {
+       "R": 175.5,
+       "L": 141.0
+      },
+      "waist_gap": 9.579,
+      "line_speed": 0.0504
+     },
+     "observation": {
+      "deflection_px": 1.92,
+      "line_speed": 0.0504
+     },
+     "action": "weight stays on the line",
+     "exception": null,
+     "depends_on_circumstance_absent_from_plan": null,
+     "outcome": "the line carries the full weight on one foot"
+    },
+    {
+     "id": "A05",
+     "n": 160,
+     "t_s": 41.667,
+     "event": "step",
+     "plan_step": "P3",
+     "in_plan": true,
+     "situation": {
+      "tension": 1.0,
+      "hand_pull": 1.0,
+      "weight": {
+       "R": 1.0,
+       "L": 0.0
+      },
+      "toes": {
+       "R": 175.5,
+       "L": 195.0
+      },
+      "waist_gap": 9.597,
+      "line_speed": 0.0093
+     },
+     "observation": {},
+     "action": "the trailing foot leaves the bank and is set down ahead, at the waist",
+     "exception": null,
+     "depends_on_circumstance_absent_from_plan": null,
+     "outcome": {
+      "result": "held",
+      "deflection_px": 1.79
+     }
+    },
+    {
+     "id": "A06",
+     "n": 176,
+     "t_s": 42.333,
+     "event": "ease",
+     "plan_step": "P3",
+     "in_plan": false,
+     "situation": {
+      "tension": 1.0,
+      "hand_pull": 1.0,
+      "weight": {
+       "R": 0.0,
+       "L": 1.0
+      },
+      "toes": {
+       "R": 183.92,
+       "L": 195.0
+      },
+      "waist_gap": 7.958,
+      "line_speed": 0.0783
+     },
+     "observation": {},
+     "action": "the hand's pull eases",
+     "exception": "the plan assumed a constant pull",
+     "depends_on_circumstance_absent_from_plan": "the hand tiring while the walker is on one foot at the waist",
+     "outcome": {
+      "tension": 0.02
+     }
+    },
+    {
+     "id": "A07",
+     "n": 196,
+     "t_s": 43.167,
+     "event": "step",
+     "plan_step": "P3",
+     "in_plan": true,
+     "situation": {
+      "tension": 0.02,
+      "hand_pull": 0.02,
+      "weight": {
+       "R": 0.0,
+       "L": 1.0
+      },
+      "toes": {
+       "R": 214.5,
+       "L": 195.0
+      },
+      "waist_gap": 24.493,
+      "line_speed": 2.5323
+     },
+     "observation": {},
+     "action": "the next foot is set down past the waist",
+     "exception": null,
+     "depends_on_circumstance_absent_from_plan": null,
+     "outcome": {
+      "result": "held",
+      "deflection_px": 6.211
+     }
+    },
+    {
+     "id": "A08",
+     "n": 224,
+     "t_s": 44.333,
+     "event": "step",
+     "plan_step": "P3",
+     "in_plan": true,
+     "situation": {
+      "tension": 0.02,
+      "hand_pull": 0.02,
+      "weight": {
+       "R": 1.0,
+       "L": 0.0
+      },
+      "toes": {
+       "R": 214.5,
+       "L": 234.0
+      },
+      "waist_gap": 38.484,
+      "line_speed": 1.8687
+     },
+     "observation": {},
+     "action": "a foot is set down on the ochre bank",
+     "exception": null,
+     "depends_on_circumstance_absent_from_plan": null,
+     "outcome": {
+      "result": "on the bank"
+     }
+    },
+    {
+     "id": "A09",
+     "n": 252,
+     "t_s": 45.5,
+     "event": "arrive",
+     "plan_step": "P3",
+     "in_plan": true,
+     "situation": {
+      "tension": 0.02,
+      "hand_pull": 0.02,
+      "weight": {
+       "R": 0.5,
+       "L": 0.5
+      },
+      "toes": {
+       "R": 251.0,
+       "L": 234.0
+      },
+      "waist_gap": 40.072,
+      "line_speed": 1.8542
+     },
+     "observation": {
+      "load_on_span": 0.0
+     },
+     "action": "both feet are on the ochre bank",
+     "exception": null,
+     "depends_on_circumstance_absent_from_plan": null,
+     "outcome": {
+      "rms_to_card": 12.364
+     }
+    }
+   ],
+   "trace_y171": [
+    127.6215,
+    127.6215,
+    127.6215,
+    127.6215,
+    127.8433,
+    129.3403,
+    130.1447,
+    131.2417,
+    131.938,
+    132.8367,
+    133.5847,
+    134.2751,
+    134.8477,
+    135.0838,
+    135.0521,
+    135.0014,
+    134.8871,
+    135.0026,
+    134.9877,
+    135.0784,
+    134.9878,
+    135.0277,
+    135.0153,
+    135.115,
+    135.3007,
+    135.4762,
+    135.6666,
+    135.8645,
+    136.0776,
+    136.2391,
+    136.4032,
+    136.578,
+    136.7774,
+    136.9007,
+    136.8785,
+    136.8726,
+    136.8903,
+    136.8892,
+    136.881,
+    136.8799,
+    136.7033,
+    136.1152,
+    135.4117,
+    135.3829,
+    134.7958,
+    132.9527,
+    132.3012,
+    137.9793,
+    132.7091,
+    136.3884,
+    128.4265,
+    128.2291,
+    131.9513,
+    127.3109,
+    132.7601,
+    128.223,
+    131.0017,
+    129.1488,
+    125.95,
+    128.1542,
+    129.7119,
+    127.9677,
+    125.8621,
+    130.526,
+    127.8127,
+    127.0436,
+    128.7643,
+    128.9297,
+    127.4233,
+    127.8495,
+    129.2173,
+    127.6851,
+    128.0024,
+    128.5189,
+    128.3283,
+    127.8811,
+    128.3096,
+    128.5135,
+    127.9107,
+    128.2981,
+    128.3133,
+    128.2029,
+    128.1554,
+    128.3043
+   ]
+  }
+ ],
+ "sequence_as_logged": [
+  "step",
+  "sink",
+  "recoil",
+  "haul",
+  "neck",
+  "step",
+  "hold",
+  "step",
+  "ease",
+  "dip",
+  "haul",
+  "step",
+  "step",
+  "arrive",
+  "let go"
+ ]
+}

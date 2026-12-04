@@ -70,12 +70,21 @@ def seg(k):
         dark[:, :200]=0; dark[112:,:236]=0; dark[160:]=0   # upright: hair above the cheek and behind the neck only
     dark[:,315:]=0
     if bent:
+        # REPAIR r1: no convex hull. The hair cannot be told from the backdrop at the right/top, so the cut there is a
+        # handmade scissor line: an ellipse placed by eye on the head (inference, not a measured edge), poses 58-246.
+        B=np.array([222.,134.,70.,54.]); U=np.array([252.,112.,62.,52.]); R=np.array([248.,122.,66.,54.])
+        if k<=62: e=U
+        elif k<80: e=U+(B-U)*(k-62)/18.
+        elif k<=238: e=B
+        else: e=B+(R-B)*min(1.,(k-238)/8.)
+        ell=np.zeros_like(dark); cv2.ellipse(ell,(int(e[0]),int(e[1])),(int(e[2]),int(e[3])),0,0,360,1,-1)
+        dark=cv2.morphologyEx(dark&ell,cv2.MORPH_CLOSE,K(6))
         n_,lab_,st_,_=cv2.connectedComponentsWithStats(dark)
         if n_>1:
-            big=1+np.argmax(st_[1:,4]); cs,_=cv2.findContours((lab_==big).astype(np.uint8),cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE)
-            hull=cv2.convexHull(np.vstack(cs)); dark=np.zeros_like(dark); cv2.fillPoly(dark,[hull],1)
-            dark[:, :138]=0; dark[188:]=0; dark[:,315:]=0
-            dark=(cv2.GaussianBlur(dark*255,(0,0),5)>127).astype(np.uint8)   # round the clipped corners of the hull
+            dark=(lab_==1+np.argmax(st_[1:,4])).astype(np.uint8)
+            cs,_=cv2.findContours(dark,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE); cv2.fillPoly(dark,[cv2.convexHull(np.vstack(cs))],1)   # hull only INSIDE the scissor ellipse
+            dark=(cv2.GaussianBlur(dark*255,(0,0),3)>127).astype(np.uint8)&ell
+        HEAD_ELL=ell
     dark=cv2.morphologyEx(dark,cv2.MORPH_OPEN,K(2))
     m=np.full(g.shape,cv2.GC_BGD,np.uint8)
     pr=cv2.dilate(keep,K(4))|cv2.dilate(dark,K(2))
@@ -84,6 +93,7 @@ def seg(k):
     m[cv2.dilate(keep,K(1))>0]=cv2.GC_PR_FGD
     m[keep>0]=cv2.GC_FGD
     m[cv2.erode(dark,K(4))>0]=cv2.GC_FGD
+    if bent: m[(HEAD_ELL==0)&(keep==0)&(cv2.dilate(keep,K(4))==0)]=cv2.GC_BGD
     m[static>0]=cv2.GC_BGD; m[cup>0]=cv2.GC_BGD; m[:,:5]=0; m[:,315:]=0
     bm=np.zeros((1,65)); fm=np.zeros((1,65))
     cv2.grabCut(bgr,m,None,bm,fm,2,cv2.GC_INIT_WITH_MASK)

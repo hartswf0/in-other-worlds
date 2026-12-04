@@ -24,10 +24,38 @@ def man_matte(im,p):
     for i in range(1,n):
         if st[i,4]<p['hole_max']: a[lab==i]=1
     return a*255
-P=dict(wall_lo=95,wall_hi=215,grad_max=38,seed_rows=4,left_guard=45,grow=3,dark_max=70,machine_x=170,chair_y=45,chair_w=30,hole_max=1500)
-if __name__=='__main__':
-    out=[]
-    for k in (302,310,318,326,334):
-        im=cv2.imread(S+f'photo/{k:04d}.png'); a=man_matte(im,P)
-        c=np.full(im.shape,(230,241,249),np.uint8); c[a>0]=im[a>0]; out.append(cv2.resize(c,(480,360)))
-    cv2.imwrite(S+'segtest.jpg',np.hstack(out))
+def _clean(a,hole):
+    a=cv2.morphologyEx(a,cv2.MORPH_OPEN,np.ones((3,3),np.uint8))
+    n,lab,st,_=cv2.connectedComponentsWithStats(a); a=(lab==1+st[1:,4].argmax()).astype(np.uint8)
+    inv=1-a; n,lab,st,_=cv2.connectedComponentsWithStats(inv)
+    for i in range(1,n):
+        if st[i,4]<hole: a[lab==i]=1
+    return a
+def man_mattes(ims,p):
+    """r1. Per frame: the flood matte (keeps head and hands) united with a cv2.grabCut matte propagated
+    from the previous frame (keeps the coat where it merges with the wall). The wall picture left of the
+    hair is cut away by one straight vertical cut. Then a temporal fill: a pixel missing in a frame but
+    present within p['t'] frames before AND after is put back (removes drop-outs and pops)."""
+    out=[]; prev=None
+    for im in ims:
+        fl=man_matte(im,p['flood'])>0; h,w=fl.shape
+        g=cv2.GaussianBlur(cv2.cvtColor(im,cv2.COLOR_BGR2GRAY),(5,5),0)
+        if prev is None: prev=fl
+        er=cv2.erode(prev.astype(np.uint8),np.ones((p['er'],p['er']),np.uint8))>0
+        di=cv2.dilate(prev.astype(np.uint8),np.ones((p['di'],p['di']),np.uint8))>0
+        m=np.full((h,w),cv2.GC_BGD,np.uint8); m[di]=cv2.GC_PR_BGD; m[prev]=cv2.GC_PR_FGD; m[er]=cv2.GC_FGD
+        cv2.setRNGSeed(0)
+        cv2.grabCut(im,m,None,np.zeros((1,65)),np.zeros((1,65)),p['iters'],cv2.GC_INIT_WITH_MASK)
+        gc=_clean(((m==cv2.GC_FGD)|(m==cv2.GC_PR_FGD)).astype(np.uint8),p['hole'])>0
+        prev=gc; a=fl|gc
+        hair=((g<p['hair_max'])&a).astype(np.uint8); hair[p['hair_rows']:,:]=0; hair[:,p['hair_xmax']:]=0
+        n,lab,st,_=cv2.connectedComponentsWithStats(hair); hx=0
+        if n>1: hx=int(st[1+st[1:,4].argmax(),0])
+        out.append((a,hx))
+    A=np.array([a for a,_ in out]); n=len(A); res=[]
+    for i in range(n):
+        before=A[max(0,i-p['t']):i].any(0) if i>0 else A[i]
+        after=A[i+1:i+1+p['t']].any(0) if i<n-1 else A[i]
+        a=A[i]|(before&after); a[:p['pic_rows'],:max(0,out[i][1]-p['pic_margin'])]=False
+        res.append(_clean(a.astype(np.uint8),p['hole'])*255)
+    return res

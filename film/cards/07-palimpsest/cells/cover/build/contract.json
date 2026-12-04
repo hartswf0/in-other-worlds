@@ -14,8 +14,8 @@
   1507.0
  ],
  "ring1_bbox_wh": [
-  496.0,
-  182.2999267578125
+  495.4000244140625,
+  162.2000732421875
  ],
  "miss_vector_sheet_measured": [
   -21.298823529411763,
@@ -38,7 +38,7 @@
   119.0
  ],
  "s": 1.6588628762541806,
- "q": 0.6352283947951932,
+ "q": 0.5658744788396374,
  "affine_source_to_sheet": [
   [
    1.6588628762541806,
@@ -47,8 +47,8 @@
   ],
   [
    0,
-   1.0537568020682804,
-   1376.1384248692523
+   0.9387081655667563,
+   1389.8292126129338
   ]
  ],
  "impact_point_source": [
@@ -57,23 +57,25 @@
  ],
  "cutout_rule": "hand, beaker and stream are upright objects: uniform scale s, no squash, anchored so the impact point lands on the affine image of the impact point",
  "stock": {
-  "id": "loc:2002724864/ppmsca.02577",
-  "file_sha256": "9cd4544bcd09c5ae94a4e0bad5458f672019e2cba505c2ec6d07b934ce135fa1",
+  "id": "loc:2002724864/ppmsca.02577 (master tif 02577u.tif)",
+  "file_sha256": "889feae75ee41a836b694650943e444db1292dcc32a270f63902e31cdf395a11",
   "crop_xyxy": [
-   986,
-   70,
-   1008,
-   730
+   2300,
+   3160,
+   2673,
+   3288
   ],
-  "crop_what": "the plain right-hand margin of the sheet, outside the watermark border; the watermarked calendar carries numerals and words and is not used (no type on screen)",
-  "piecing": "the 22 px margin strip is laid side by side 30 times, strip i starting at scan row 70+(i*97 mod 330), 330 rows long: a 660x330 pieced sheet with a seam every 22 px",
-  "sheet_anchor": "pieced sheet centred on the cup-2 centre, 1 scan px = 1 sheet px",
+  "crop_what": "ONE continuous cut from the plain bottom margin of the sheet (below the watermark frame, above the white backing board). No piecing, no tiling, no repeat. The watermarked calendar carries numerals and words and is not used (no type on screen)",
+  "piecing": "none: single cut",
+  "scale_scan_to_sheet": 1.3624727550238191,
+  "scale_rule": "crop height 128 scan px is enlarged (Lanczos) to the final pool bbox height + 12 sheet px; crop width follows from the final pool bbox width + 12",
+  "sheet_anchor": "cut centred on the cup-2 centre",
   "ink_rgb": [
    188,
    136,
    46
   ],
-  "ink_rule": "printed colour = ink x (scan luminance / mean strip luminance), gain 1, clipped"
+  "ink_rule": "printed colour = ink x (scan luminance / mean crop luminance), gain 1, clipped"
  },
  "line_px_sheet": 9,
  "paper": [
@@ -88,18 +90,41 @@
  ],
  "ring_point_deepest_under_final_pool": {
   "pt": [
-   1314.5999755859375,
-   1518.0
+   1325.699951171875,
+   1504.9000244140625
   ],
-  "depth": 20.473664149581758
+  "depth": 33.032588114934306
  },
  "ring_point_farthest_outside_final_pool": {
   "pt": [
-   1796.0,
-   1554.5
+   1810.0,
+   1538.699951171875
   ],
-  "dist": 30.130617049772386
+  "dist": 32.932394675523526
  },
- "ring_points_outside_final_pool": 184,
- "ring_points_total": 274
+ "ring_points_outside_final_pool": 127,
+ "ring_points_total": 240,
+ "shot_windows": {
+  "rule": "every window has its top edge on the top edge of the 1942 frame as placed on the sheet (the cut-outs end there). A, A2: medium, 640 wide, centred in x on ring 1. B: its near edge 40 sheet px beyond the ring point deepest under the final pool, wide enough to hold the stream. C: the same from the ring point farthest outside the final pool. D: 540 wide, centred in x on ring 1 (whole ring, final state).",
+  "A": [
+   1239.0,
+   1325.0152886510657,
+   640.0
+  ],
+  "B": [
+   1285.699951171875,
+   1325.0152886510657,
+   400.0
+  ],
+  "C": [
+   1450.0,
+   1325.0152886510657,
+   400.0
+  ],
+  "D": [
+   1289.0,
+   1325.0152886510657,
+   540.0
+  ]
+ }
 }

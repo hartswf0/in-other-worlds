@@ -1,14 +1,15 @@
 {
+ "revision": "r1",
  "matrix": [
   [
-   0.955660294041035,
+   1.0016144965744793,
    0.0,
-   -21.70768283236498
+   -197.85895576003304
   ],
   [
    0.0,
-   2.591765745309769,
-   -2422.4245395700814
+   3.055741728986301,
+   -3080.1691955432098
   ],
   [
    0.0,
@@ -16,27 +17,53 @@
    1.0
   ]
  ],
- "kind": "affine (axis scaling + translation), applied once at the landing frame",
- "from_": "C3_ring1 ellipse centre (1559.0,1507.0) semi-axes (259.5,95.7) angle 91.3",
+ "kind": "affine (axis scaling + translation), applied once at the cut to plan",
+ "from_": "C3_ring1 ellipse centre (1567.8,1521.7) semi-axes (247.6,81.2) angle 90.0",
  "to": {
-  "cx": 1468.174998277911,
-  "cy": 1483.4645156846223,
+  "cx": 1372.4798814548587,
+  "cy": 1569.8304314414424,
   "r": 248
  },
  "ring_contour_residual_px": {
-  "mean_abs": 8.399198418229137,
-  "max_abs": 22.908144244933396
+  "mean_abs": 0.15661103488025319,
+  "max_abs": 0.49369645642110527
  },
- "pool_under_same_map": {
-  "centre_sheet": [
-   1443.9684751065565,
-   1475.151956561168
-  ],
-  "iou_with_disc": 0.937218956312383,
-  "offset_from_disc": [
-   -3.031524893443475,
-   -2.8480434388320646
-  ]
+ "offset_ring_minus_disc_plan_px": [
+  -74.52011854514126,
+  91.83043144144243
+ ],
+ "offset_length_px": 118.2627422593581,
+ "offset_1sd_plan_px": [
+  9.32410693512924,
+  55.534806479566505
+ ],
+ "offset_source": "state/miss.json exploratory_not_preregistered.vector (cup 2 first rest minus cup 1 last rest), sign reversed, unrotated",
+ "offset_status": "EXPLORATORY: seen in the data before being stated; counts for nothing as a test. The y term is enlarged 3.06x by the plan map, so 1 sd in y is 56 px against an offset of 92 px in y.",
+ "wheel_line": {
+  "stored_contour_under_same_map": {
+   "circle_fit_centre": [
+    1225.2392867831365,
+    1805.8679684745491
+   ],
+   "radius": 2103.142298130185,
+   "mean_abs_residual": 244.58425192435095,
+   "max_abs_residual": 705.3602974726984
+  },
+  "second_factor": {
+   "scale": 0.1488249274803113,
+   "shift": [
+    1203.6538519984713,
+    1173.241830552758
+   ]
+  },
+  "status": "ring A on screen is CARD GEOMETRY. The stored wheel contour reaches it only through this second scale and shift, which were chosen to hit the card; it is therefore not a trace at the shared scale and is not claimed as one."
  },
- "note": "the ring line and the disc edge are circle-fitted from this frame on; the disc is the pool stock cut to the fitted circle"
+ "disc": {
+  "status": "the disc circle (centre, radius) is CARD GEOMETRY; the cover cell's pool lies where ring 1 lies, i.e. under the first pull, not under the run prints",
+  "value": {
+   "cx": 1447,
+   "cy": 1478,
+   "r": 241
+  }
+ }
 }

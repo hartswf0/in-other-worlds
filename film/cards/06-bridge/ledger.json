@@ -1,0 +1,602 @@
+{
+ "card": "06 The Bridge",
+ "written_by": "montage editor, build/ledger.py",
+ "scions": "B54 Provenance Graph, S183 Derivation Ledger",
+ "not_used": "B30 SAM 2: not installed; all segmentation is cv2.grabCut, polygon cuts and edge mattes",
+ "generation_note": "the four cell scenes enter the film as their encoded clip.mp4 (decoded and re-encoded once), not re-rendered from layers by the editor; the ending is rendered from layers",
+ "nodes": [
+  {
+   "id": "SRC-f97abd9f",
+   "kind": "FORAGED",
+   "evidence": "structurally verified",
+   "source_id": "f97abd9f-8945-512b-adb5-dbf462ac3a40",
+   "title": "Speech: Platform Posture and Appearance (1949)",
+   "author": "via movingimagearchive.com",
+   "licence": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/speech-platform-posture-and-appearance-0c43e4ba?clip=f97abd9f-8945-512b-adb5-dbf462ac3a40",
+   "film_start_s": 437.638,
+   "film_end_s": 447.681,
+   "timecode_used": "clip frames 1-192 (29.97 fps), 0.0-6.4 s of the clip; clip sound",
+   "used_as": "the walker: two black shoes cut out frame by frame, one trouser print (frames 130/131), and the clip sound under the feet shots and the ending",
+   "file_sha256": "a58e307b950d201043194bf932223216df42d6afdec2a5828bf0bbe0fb10982b",
+   "transforms": []
+  },
+  {
+   "id": "SRC-0f8a091e",
+   "kind": "FORAGED",
+   "evidence": "structurally verified",
+   "source_id": "0f8a091e-f966-5adb-831a-d3ad8f0eea94",
+   "title": "Health: Your Posture (1953)",
+   "author": "via movingimagearchive.com",
+   "licence": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/health-your-posture?clip=0f8a091e-f966-5adb-831a-d3ad8f0eea94",
+   "film_start_s": 347.28,
+   "film_end_s": 401.334,
+   "timecode_used": "source frames 1010-1099, film 380.98-383.98 s",
+   "used_as": "unmodified 3 s print of children crossing a log, with its own sound (0-3 s)",
+   "file_sha256": "175e8d2b117ab24cb404a012dc9752e227b21378d8d36c99f3452ffc4aaa5dd4",
+   "transforms": []
+  },
+  {
+   "id": "SRC-3a48bbc4",
+   "kind": "FORAGED",
+   "evidence": "structurally verified",
+   "source_id": "3a48bbc4-5fc6-51e8-9958-22c51ab9e758",
+   "title": "Fundo in Chile (1949)",
+   "author": "via movingimagearchive.com",
+   "licence": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/fundo-in-chile-1112adf6?clip=3a48bbc4-5fc6-51e8-9958-22c51ab9e758",
+   "film_start_s": 752.519,
+   "film_end_s": 765.732,
+   "timecode_used": "clip frames 290-361",
+   "used_as": "the print of the house drawing that the hand traces (11-14 s); frame 340 is the source of the traced contour",
+   "file_sha256": "d844badff61acbb5ed8778de12999b06f3e049061932e95db07a332339d4891c",
+   "transforms": []
+  },
+  {
+   "id": "SRC-c3c494ef",
+   "kind": "FORAGED",
+   "evidence": "structurally verified",
+   "source_id": "c3c494ef-dcb3-5ef5-8705-a1dd1b3bce5b",
+   "title": "Caught Mapping (1940)",
+   "author": "via movingimagearchive.com",
+   "licence": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/caught-mapping-acde4511?clip=c3c494ef-dcb3-5ef5-8705-a1dd1b3bce5b",
+   "film_start_s": 254.388,
+   "film_end_s": 260.46,
+   "timecode_used": "clip frames 1-182; clip sound 0-6.08 s",
+   "used_as": "the draughtsman's hand with pencil, cut out frame by frame, and the clip sound under the hand shots",
+   "file_sha256": "c769c36f8b4977e067a2c273d80564d983e600456b5f70a2ff42caa507a1d44d",
+   "transforms": []
+  },
+  {
+   "id": "SRC-plate",
+   "kind": "FORAGED",
+   "evidence": "structurally verified",
+   "source_id": "field-atlas/media/V057.webp (this project's own plate), cropped to ref/card.png",
+   "title": "In Other Worlds sign plate V057, card 06",
+   "licence": "project's own plate",
+   "timecode_used": "still",
+   "used_as": "geometry and colours of the stage; the type in the last shot",
+   "file_sha256": "272e9d3eb8dd3d86b35bf7d2925bdea60708d52803048f4043c6c6dd77fe73bc",
+   "transforms": []
+  },
+  {
+   "id": "STAGE",
+   "kind": "HANDMADE",
+   "evidence": "measured",
+   "path": "stage.py",
+   "file_sha256": "1cbd09dbd64b4b57e317742d522e2bfb1dd42864f1f27184b05349067fbcd71d",
+   "transforms": [
+    "paper, two discs, two ink lines drawn in code from ref/geometry.json"
+   ],
+   "script": "stage.py"
+  },
+  {
+   "id": "FEET",
+   "kind": "DERIVED",
+   "evidence": "structurally verified",
+   "path": "cells/bank/feet/feet.json",
+   "file_sha256": "6f97144cb7e5216ddd814308d2182122756012ff025321329574ddab9990200d",
+   "transforms": [
+    "decode",
+    "cv2.grabCut",
+    "edge matte",
+    "crop",
+    "contact points"
+   ],
+   "script": "cells/bank/build/cut_feet.py",
+   "detail": "cells/bank/ledger.json, cells/bank/chain.json"
+  },
+  {
+   "id": "HAND",
+   "kind": "DERIVED",
+   "evidence": "structurally verified",
+   "path": "cells/proposal/layers/hand/track.json",
+   "file_sha256": "e1f4e87742caf49eb39bd21bb669909a55c67010b6c4f64cc421252a1418dcaf",
+   "transforms": [
+    "decode",
+    "cv2.grabCut",
+    "pencil-tip track"
+   ],
+   "script": "cells/proposal/build/cut_hand.py",
+   "detail": "cells/proposal/ledger.json"
+  },
+  {
+   "id": "BAND-C",
+   "kind": "HANDMADE",
+   "evidence": "measured",
+   "path": "cells/step/band.py",
+   "file_sha256": "0711359f4310db49513eb5cb15b49e077fd8e5f1c843d381af40c93a9d499bec",
+   "transforms": [
+    "two-edge band simulation with tension, load, rigid sole (r1)"
+   ],
+   "script": "cells/step/band.py"
+  },
+  {
+   "id": "BAND-D",
+   "kind": "HANDMADE",
+   "evidence": "measured",
+   "path": "cells/haul/build/band.py",
+   "file_sha256": "afd7f09305c5e25419cd6cf82cd95455769dd52a6f02a98a08b243ed2fd7e6ac",
+   "transforms": [
+    "copy of cell C's r0 band with multi-foot loads; NOT the same program as BAND-C r1 (declared)"
+   ],
+   "script": "cells/haul/build/band.py"
+  },
+  {
+   "id": "LEDGER-bank",
+   "kind": "DERIVED",
+   "evidence": "structurally verified",
+   "path": "cells/bank/ledger.json",
+   "file_sha256": "c1edf3ef423d21137c921254fbd3ddda6dd4ea6a8363ccec73431030259d8a4b",
+   "transforms": [
+    "cell ledger: every element of the cell with source, timecode, transform chain, licence"
+   ]
+  },
+  {
+   "id": "SCENE-bank",
+   "kind": "DERIVED",
+   "evidence": "measured",
+   "path": "cells/bank/clip.mp4",
+   "file_sha256": "5fa25e0fb5c7add6b8606bba0df2d54ba15d3ecba16eb5431abbaaacc777b01b",
+   "transforms": [
+    "composite frame by frame",
+    "cell sound mix (clip sound + synthesised tone, creak, footfalls)",
+    "H.264 crf 16 + AAC"
+   ]
+  },
+  {
+   "id": "LEDGER-proposal",
+   "kind": "DERIVED",
+   "evidence": "structurally verified",
+   "path": "cells/proposal/ledger.json",
+   "file_sha256": "eb47ef0d70146ce8e0c18ed6893b03611c7ddc727460d799db138ca82b88e6bc",
+   "transforms": [
+    "cell ledger: every element of the cell with source, timecode, transform chain, licence"
+   ]
+  },
+  {
+   "id": "SCENE-proposal",
+   "kind": "DERIVED",
+   "evidence": "measured",
+   "path": "cells/proposal/clip.mp4",
+   "file_sha256": "11f84a620c5c4ec19f3bd78fadb2e1052338057e76b065a9bd3485f7c613269e",
+   "transforms": [
+    "composite frame by frame",
+    "cell sound mix (clip sound + synthesised tone, creak, footfalls)",
+    "H.264 crf 16 + AAC"
+   ]
+  },
+  {
+   "id": "LEDGER-step",
+   "kind": "DERIVED",
+   "evidence": "structurally verified",
+   "path": "cells/step/ledger.json",
+   "file_sha256": "1383ea008c17f4870cda1c205d500acff23b598db7cfaad112553216be1f55f7",
+   "transforms": [
+    "cell ledger: every element of the cell with source, timecode, transform chain, licence"
+   ]
+  },
+  {
+   "id": "SCENE-step",
+   "kind": "DERIVED",
+   "evidence": "measured",
+   "path": "cells/step/clip.mp4",
+   "file_sha256": "d13a90ff73e5f9280ebec52f876d09227353b6e50683251157a14b97f84c567e",
+   "transforms": [
+    "composite frame by frame",
+    "cell sound mix (clip sound + synthesised tone, creak, footfalls)",
+    "H.264 crf 16 + AAC"
+   ]
+  },
+  {
+   "id": "LEDGER-haul",
+   "kind": "DERIVED",
+   "evidence": "structurally verified",
+   "path": "cells/haul/ledger.json",
+   "file_sha256": "b409972104aecfb48c524ff049556ae8cc03e4c68c89feec92251ce4498b996c",
+   "transforms": [
+    "cell ledger: every element of the cell with source, timecode, transform chain, licence"
+   ]
+  },
+  {
+   "id": "SCENE-haul",
+   "kind": "DERIVED",
+   "evidence": "measured",
+   "path": "cells/haul/clip.mp4",
+   "file_sha256": "aa30f36169241f8843ed76855596c34529986cd9cddf77b1c500f38a98f7a282",
+   "transforms": [
+    "composite frame by frame",
+    "cell sound mix (clip sound + synthesised tone, creak, footfalls)",
+    "H.264 crf 16 + AAC"
+   ]
+  },
+  {
+   "id": "RUN-haul",
+   "kind": "HANDMADE",
+   "evidence": "measured",
+   "path": "cells/haul/run.json",
+   "file_sha256": "66724a678d98ded8014b055a1fd62f6dd8c179db50ad25ee911749ca8e72ca12",
+   "transforms": [
+    "closed-loop simulation run: hand sets tension, walker loads the band"
+   ],
+   "script": "cells/haul/build/sim.py"
+  },
+  {
+   "id": "ENDING",
+   "kind": "DERIVED",
+   "evidence": "measured",
+   "path": "build/ending_log.json",
+   "file_sha256": "60a07e1cd091849e085a65895b6c6b4d3eb1c3616b706184bab4c63708c505eb",
+   "transforms": [
+    "walker gait as cell haul swing",
+    "hand drawn off right frame by frame (ARAP rig of cell haul, grip 0)",
+    "span = last state of RUN-haul",
+    "card type alpha cut from the plate crop, Lanczos x2.645",
+    "cuts only"
+   ],
+   "script": "build/ending.py"
+  },
+  {
+   "id": "ENDING-SOUND",
+   "kind": "DERIVED",
+   "evidence": "measured",
+   "path": "build/film.py",
+   "file_sha256": "ef7e4c1389780a925e96284f35618817d486554358838d012fe467729798a4ea",
+   "transforms": [
+    "shoes clip sound carried on",
+    "handmade footfalls on the ending's contact frames",
+    "handmade band tone at the last simulated pull, lowered under the card"
+   ],
+   "script": "build/film.py ending_sound()"
+  },
+  {
+   "id": "FILM",
+   "kind": "DERIVED",
+   "evidence": "measured",
+   "path": "film.mp4",
+   "file_sha256": "00f178dabcd9d49b3c91e2b02631e7c7cb315d566dd875386861f53138d8a6a0",
+   "transforms": [
+    "decode cell scenes",
+    "concatenate frames (hard cuts, no blends)",
+    "join cell sound with 6 ms declick",
+    "H.264 crf 19 + AAC 112k"
+   ],
+   "script": "build/film.py"
+  }
+ ],
+ "edges": [
+  [
+   "SRC-plate",
+   "STAGE"
+  ],
+  [
+   "SRC-f97abd9f",
+   "FEET"
+  ],
+  [
+   "SRC-c3c494ef",
+   "HAND"
+  ],
+  [
+   "STAGE",
+   "BAND-C"
+  ],
+  [
+   "BAND-C",
+   "BAND-D"
+  ],
+  [
+   "SRC-0f8a091e",
+   "LEDGER-bank"
+  ],
+  [
+   "SRC-f97abd9f",
+   "LEDGER-bank"
+  ],
+  [
+   "FEET",
+   "LEDGER-bank"
+  ],
+  [
+   "STAGE",
+   "LEDGER-bank"
+  ],
+  [
+   "LEDGER-bank",
+   "SCENE-bank"
+  ],
+  [
+   "SRC-0f8a091e",
+   "SCENE-bank"
+  ],
+  [
+   "SRC-f97abd9f",
+   "SCENE-bank"
+  ],
+  [
+   "FEET",
+   "SCENE-bank"
+  ],
+  [
+   "STAGE",
+   "SCENE-bank"
+  ],
+  [
+   "SRC-3a48bbc4",
+   "LEDGER-proposal"
+  ],
+  [
+   "SRC-c3c494ef",
+   "LEDGER-proposal"
+  ],
+  [
+   "HAND",
+   "LEDGER-proposal"
+  ],
+  [
+   "STAGE",
+   "LEDGER-proposal"
+  ],
+  [
+   "LEDGER-proposal",
+   "SCENE-proposal"
+  ],
+  [
+   "SRC-3a48bbc4",
+   "SCENE-proposal"
+  ],
+  [
+   "SRC-c3c494ef",
+   "SCENE-proposal"
+  ],
+  [
+   "HAND",
+   "SCENE-proposal"
+  ],
+  [
+   "STAGE",
+   "SCENE-proposal"
+  ],
+  [
+   "FEET",
+   "LEDGER-step"
+  ],
+  [
+   "HAND",
+   "LEDGER-step"
+  ],
+  [
+   "BAND-C",
+   "LEDGER-step"
+  ],
+  [
+   "STAGE",
+   "LEDGER-step"
+  ],
+  [
+   "SRC-f97abd9f",
+   "LEDGER-step"
+  ],
+  [
+   "SRC-c3c494ef",
+   "LEDGER-step"
+  ],
+  [
+   "LEDGER-step",
+   "SCENE-step"
+  ],
+  [
+   "FEET",
+   "SCENE-step"
+  ],
+  [
+   "HAND",
+   "SCENE-step"
+  ],
+  [
+   "BAND-C",
+   "SCENE-step"
+  ],
+  [
+   "STAGE",
+   "SCENE-step"
+  ],
+  [
+   "SRC-f97abd9f",
+   "SCENE-step"
+  ],
+  [
+   "SRC-c3c494ef",
+   "SCENE-step"
+  ],
+  [
+   "FEET",
+   "LEDGER-haul"
+  ],
+  [
+   "HAND",
+   "LEDGER-haul"
+  ],
+  [
+   "BAND-D",
+   "LEDGER-haul"
+  ],
+  [
+   "STAGE",
+   "LEDGER-haul"
+  ],
+  [
+   "SRC-f97abd9f",
+   "LEDGER-haul"
+  ],
+  [
+   "SRC-c3c494ef",
+   "LEDGER-haul"
+  ],
+  [
+   "LEDGER-haul",
+   "SCENE-haul"
+  ],
+  [
+   "FEET",
+   "SCENE-haul"
+  ],
+  [
+   "HAND",
+   "SCENE-haul"
+  ],
+  [
+   "BAND-D",
+   "SCENE-haul"
+  ],
+  [
+   "STAGE",
+   "SCENE-haul"
+  ],
+  [
+   "SRC-f97abd9f",
+   "SCENE-haul"
+  ],
+  [
+   "SRC-c3c494ef",
+   "SCENE-haul"
+  ],
+  [
+   "BAND-D",
+   "RUN-haul"
+  ],
+  [
+   "FEET",
+   "ENDING"
+  ],
+  [
+   "HAND",
+   "ENDING"
+  ],
+  [
+   "RUN-haul",
+   "ENDING"
+  ],
+  [
+   "STAGE",
+   "ENDING"
+  ],
+  [
+   "SRC-plate",
+   "ENDING"
+  ],
+  [
+   "SRC-f97abd9f",
+   "ENDING"
+  ],
+  [
+   "SRC-f97abd9f",
+   "ENDING-SOUND"
+  ],
+  [
+   "RUN-haul",
+   "ENDING-SOUND"
+  ],
+  [
+   "ENDING",
+   "ENDING-SOUND"
+  ],
+  [
+   "SCENE-bank",
+   "FILM"
+  ],
+  [
+   "SCENE-proposal",
+   "FILM"
+  ],
+  [
+   "SCENE-step",
+   "FILM"
+  ],
+  [
+   "SCENE-haul",
+   "FILM"
+  ],
+  [
+   "ENDING",
+   "FILM"
+  ],
+  [
+   "ENDING-SOUND",
+   "FILM"
+  ]
+ ],
+ "segments": [
+  {
+   "segment": "bank",
+   "first_frame": 0,
+   "n_frames": 264,
+   "t0": 0.0,
+   "t1": 11.0,
+   "source": "cells/bank/clip.mp4",
+   "sha256": "5fa25e0fb5c7add6b8606bba0df2d54ba15d3ecba16eb5431abbaaacc777b01b",
+   "node": "SCENE-bank"
+  },
+  {
+   "segment": "proposal",
+   "first_frame": 264,
+   "n_frames": 264,
+   "t0": 11.0,
+   "t1": 22.0,
+   "source": "cells/proposal/clip.mp4",
+   "sha256": "11f84a620c5c4ec19f3bd78fadb2e1052338057e76b065a9bd3485f7c613269e",
+   "node": "SCENE-proposal"
+  },
+  {
+   "segment": "step",
+   "first_frame": 528,
+   "n_frames": 312,
+   "t0": 22.0,
+   "t1": 35.0,
+   "source": "cells/step/clip.mp4",
+   "sha256": "d13a90ff73e5f9280ebec52f876d09227353b6e50683251157a14b97f84c567e",
+   "node": "SCENE-step"
+  },
+  {
+   "segment": "haul",
+   "first_frame": 840,
+   "n_frames": 336,
+   "t0": 35.0,
+   "t1": 49.0,
+   "source": "cells/haul/clip.mp4",
+   "sha256": "aa30f36169241f8843ed76855596c34529986cd9cddf77b1c500f38a98f7a282",
+   "node": "SCENE-haul"
+  },
+  {
+   "segment": "ending",
+   "first_frame": 1176,
+   "n_frames": 216,
+   "t0": 49.0,
+   "t1": 58.0,
+   "source": "build/ending.py",
+   "node": "ENDING"
+  }
+ ]
+}

@@ -1,0 +1,129 @@
+{
+ "scion": "S215 Chain of Reference (film level)",
+ "label": "structurally verified where a hash or script is cited; the preserve/add/discard entries are the editor's account of each script",
+ "feet": [
+  {
+   "link": "clip f97abd9f (320x240, 29.97 fps)",
+   "preserves": "the photographed shoes, their greys, their real gait",
+   "adds": "nothing",
+   "discards": "nothing",
+   "ref": "SRC-f97abd9f"
+  },
+  {
+   "link": "frame",
+   "preserves": "pixels of one instant",
+   "adds": "nothing",
+   "discards": "motion between frames; the clip is later played at 24 fps (slower)",
+   "ref": "cells/bank/chain.json"
+  },
+  {
+   "link": "grabCut mask + edge matte",
+   "preserves": "shoe body pixels unchanged (audit: 0.0 mean abs RGB difference to the decoded frame)",
+   "adds": "an alpha edge that is a judgement; a 0.42 world px paper margin in cell A",
+   "discards": "the speaker's body above the ankle, the floor, the left shoe (cut-outs failed; both legs wear the right shoe)",
+   "ref": "build/matte_audit.json"
+  },
+  {
+   "link": "contact points and floor",
+   "preserves": "where the sole met the floor in the source",
+   "adds": "a fitted floor line",
+   "discards": "held-out frames with raised heels (cells/bank/proof.md)",
+   "ref": "cells/bank/feet/feet.json"
+  },
+  {
+   "link": "trouser print",
+   "preserves": "one frame of trouser cloth (130/131)",
+   "adds": "a polygon cut, a torn top (haul), creases laid twice (step); three different treatments across cells, not reconciled",
+   "discards": "the cloth's own motion",
+   "ref": "cells/*/layers"
+  },
+  {
+   "link": "placed puppet",
+   "preserves": "the cut-out, unredrawn",
+   "adds": "position from the simulated line (step, haul), IK shin, settle; in the ending a gait copied from cell haul's swing",
+   "discards": "the original floor and direction of walk",
+   "ref": "cells/haul/build/render.py, build/ending.py"
+  },
+  {
+   "link": "film frame",
+   "preserves": "photographic greys against flat paper",
+   "adds": "H.264 loss twice",
+   "discards": "nothing further",
+   "ref": "FILM"
+  }
+ ],
+ "hand": [
+  {
+   "link": "clip c3c494ef",
+   "preserves": "a real draughtsman's hand and pencil",
+   "adds": "nothing",
+   "discards": "nothing",
+   "ref": "SRC-c3c494ef"
+  },
+  {
+   "link": "grabCut cut-out, tip track",
+   "preserves": "hand pixels (audit: 0.0 mean abs RGB difference)",
+   "adds": "alpha edge; pencil-tip coordinates",
+   "discards": "the map it was drawing on; everything beyond the source frame (straight edges at top and right)",
+   "ref": "cells/proposal/layers/hand/track.json"
+  },
+  {
+   "link": "placed print (proposal)",
+   "preserves": "the hand's own motion over 137 frames",
+   "adds": "58 degree turn, 5-6x enlargement, an inked line that follows the tip",
+   "discards": "its relation to the map",
+   "ref": "cells/proposal/build/render.py"
+  },
+  {
+   "link": "ARAP rig (haul, ending)",
+   "preserves": "pencil and nail areas within 2.4 percent",
+   "adds": "a lean that stands for the pull (the footage has no rightward pull); torn top edge; in the ending an authored exit to the right",
+   "discards": "true knuckle positions (up to 1.49 source px)",
+   "ref": "cells/haul/build/render.py"
+  },
+  {
+   "link": "film frame",
+   "preserves": "photographic greys",
+   "adds": "H.264 loss twice",
+   "discards": "the hand in cell step's WIDE is laid as in proposal r0 (untilted): the same hand appears in two orientations",
+   "ref": "FILM"
+  }
+ ],
+ "span": [
+  {
+   "link": "plate mark",
+   "preserves": "the two measured curves, the anchors, the gap",
+   "adds": "nothing",
+   "discards": "line weight variation at the waist",
+   "ref": "ref/geometry.json"
+  },
+  {
+   "link": "stage.SLACK / stage.TOP, BOT",
+   "preserves": "anchors and card curves (quartic fit)",
+   "adds": "the SLACK state (invented: 9 px belly)",
+   "discards": "3 px sampling steps",
+   "ref": "stage.py"
+  },
+  {
+   "link": "drawn metamorphosis (proposal)",
+   "preserves": "one closed curve from traced house to SLACK",
+   "adds": "the house (traced from Fundo in Chile frame 340, levelled), 132 in-betweens",
+   "discards": "the house",
+   "ref": "cells/proposal/build/morph.json"
+  },
+  {
+   "link": "band simulation (step: BAND-C r1; haul: BAND-D, a copy of r0)",
+   "preserves": "SLACK at tension 0 and CARD within 2.5 px at tension 1",
+   "adds": "tension, load, sole collider; all constants invented and hand-tuned",
+   "discards": "nothing of the card; the two cells do not run the same program",
+   "ref": "cells/step/band.py, cells/haul/build/band.py"
+  },
+  {
+   "link": "ending",
+   "preserves": "the last simulated state, then stage.TOP/BOT exactly",
+   "adds": "nothing",
+   "discards": "the 0.024 px residual",
+   "ref": "build/ending.py"
+  }
+ ]
+}

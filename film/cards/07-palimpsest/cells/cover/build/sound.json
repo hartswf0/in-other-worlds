@@ -1,56 +1,478 @@
 {
- "source": "Command Performance (1942) clip b3ef2f32 own audio track, clip seconds 0.0-11.0, mono 48 kHz; picture runs at 24 fps from 29.97 fps source frames so picture and sound are not in sync frame for frame",
- "processing": "15 ms fade in/out only",
+ "source": "optical sound track of cache clip acefc60e (The Unique Contribution, Part II, 1959), clip seconds 0.0-11.0, mono 48 kHz: steady track hiss with a low hum; a bed, not synchronous sound. It is not the sound of the pour: no recording of this pour exists in the cache without the narrator over it",
+ "processing": "gain +14 dB, 15 ms fade in/out; nothing else",
+ "rejected": {
+  "what": "Command Performance (1942) clip b3ef2f32 own track (used in r0)",
+  "why": "spectral inspection: harmonic stacks with gliding pitch in four bursts, about 1.6-3.2 s, 3.7-7.0 s, 7.7-9.3 s and 10.4-18 s (spectrogram and the per-window scan below). That is a narrator. Its only speech-free stretches are 0-1.6 s (with steady tones, probably music), 7.0-7.7 s and 9.3-10.4 s: too short for an 11 s bed without looping",
+  "scan_per_500ms": [
+   {
+    "t": 0.0,
+    "rms_db": -37.0,
+    "voiced_frames": 12,
+    "of": 15,
+    "distinct_pitch_lags": 3
+   },
+   {
+    "t": 0.48,
+    "rms_db": -34.1,
+    "voiced_frames": 11,
+    "of": 15,
+    "distinct_pitch_lags": 6
+   },
+   {
+    "t": 0.96,
+    "rms_db": -36.1,
+    "voiced_frames": 3,
+    "of": 15,
+    "distinct_pitch_lags": 1
+   },
+   {
+    "t": 1.44,
+    "rms_db": -24.7,
+    "voiced_frames": 5,
+    "of": 15,
+    "distinct_pitch_lags": 4
+   },
+   {
+    "t": 1.92,
+    "rms_db": -22.7,
+    "voiced_frames": 5,
+    "of": 15,
+    "distinct_pitch_lags": 4
+   },
+   {
+    "t": 2.4,
+    "rms_db": -23.1,
+    "voiced_frames": 2,
+    "of": 15,
+    "distinct_pitch_lags": 2
+   },
+   {
+    "t": 2.88,
+    "rms_db": -24.4,
+    "voiced_frames": 5,
+    "of": 15,
+    "distinct_pitch_lags": 4
+   },
+   {
+    "t": 3.36,
+    "rms_db": -28.0,
+    "voiced_frames": 4,
+    "of": 15,
+    "distinct_pitch_lags": 3
+   },
+   {
+    "t": 3.84,
+    "rms_db": -21.4,
+    "voiced_frames": 9,
+    "of": 15,
+    "distinct_pitch_lags": 9
+   },
+   {
+    "t": 4.32,
+    "rms_db": -20.2,
+    "voiced_frames": 13,
+    "of": 15,
+    "distinct_pitch_lags": 11
+   },
+   {
+    "t": 4.8,
+    "rms_db": -20.7,
+    "voiced_frames": 12,
+    "of": 15,
+    "distinct_pitch_lags": 10
+   },
+   {
+    "t": 5.28,
+    "rms_db": -22.4,
+    "voiced_frames": 9,
+    "of": 15,
+    "distinct_pitch_lags": 8
+   },
+   {
+    "t": 5.76,
+    "rms_db": -25.8,
+    "voiced_frames": 5,
+    "of": 15,
+    "distinct_pitch_lags": 5
+   },
+   {
+    "t": 6.24,
+    "rms_db": -23.0,
+    "voiced_frames": 8,
+    "of": 15,
+    "distinct_pitch_lags": 8
+   },
+   {
+    "t": 6.72,
+    "rms_db": -26.6,
+    "voiced_frames": 5,
+    "of": 15,
+    "distinct_pitch_lags": 4
+   },
+   {
+    "t": 7.2,
+    "rms_db": -48.9,
+    "voiced_frames": 2,
+    "of": 15,
+    "distinct_pitch_lags": 1
+   },
+   {
+    "t": 7.68,
+    "rms_db": -22.5,
+    "voiced_frames": 8,
+    "of": 15,
+    "distinct_pitch_lags": 8
+   },
+   {
+    "t": 8.16,
+    "rms_db": -23.3,
+    "voiced_frames": 4,
+    "of": 15,
+    "distinct_pitch_lags": 4
+   },
+   {
+    "t": 8.64,
+    "rms_db": -23.0,
+    "voiced_frames": 8,
+    "of": 15,
+    "distinct_pitch_lags": 6
+   },
+   {
+    "t": 9.12,
+    "rms_db": -30.1,
+    "voiced_frames": 1,
+    "of": 15,
+    "distinct_pitch_lags": 1
+   },
+   {
+    "t": 9.6,
+    "rms_db": -45.2,
+    "voiced_frames": 3,
+    "of": 15,
+    "distinct_pitch_lags": 3
+   },
+   {
+    "t": 10.08,
+    "rms_db": -29.0,
+    "voiced_frames": 5,
+    "of": 15,
+    "distinct_pitch_lags": 5
+   },
+   {
+    "t": 10.56,
+    "rms_db": -21.9,
+    "voiced_frames": 10,
+    "of": 15,
+    "distinct_pitch_lags": 10
+   },
+   {
+    "t": 11.04,
+    "rms_db": -22.3,
+    "voiced_frames": 8,
+    "of": 15,
+    "distinct_pitch_lags": 8
+   },
+   {
+    "t": 11.52,
+    "rms_db": -21.8,
+    "voiced_frames": 8,
+    "of": 15,
+    "distinct_pitch_lags": 7
+   },
+   {
+    "t": 12.0,
+    "rms_db": -22.8,
+    "voiced_frames": 8,
+    "of": 15,
+    "distinct_pitch_lags": 7
+   },
+   {
+    "t": 12.48,
+    "rms_db": -21.4,
+    "voiced_frames": 7,
+    "of": 15,
+    "distinct_pitch_lags": 7
+   },
+   {
+    "t": 12.96,
+    "rms_db": -24.0,
+    "voiced_frames": 6,
+    "of": 15,
+    "distinct_pitch_lags": 6
+   },
+   {
+    "t": 13.44,
+    "rms_db": -29.5,
+    "voiced_frames": 4,
+    "of": 15,
+    "distinct_pitch_lags": 1
+   },
+   {
+    "t": 13.92,
+    "rms_db": -25.2,
+    "voiced_frames": 5,
+    "of": 15,
+    "distinct_pitch_lags": 5
+   },
+   {
+    "t": 14.4,
+    "rms_db": -21.9,
+    "voiced_frames": 10,
+    "of": 15,
+    "distinct_pitch_lags": 6
+   },
+   {
+    "t": 14.88,
+    "rms_db": -24.1,
+    "voiced_frames": 11,
+    "of": 15,
+    "distinct_pitch_lags": 9
+   },
+   {
+    "t": 15.36,
+    "rms_db": -29.1,
+    "voiced_frames": 6,
+    "of": 15,
+    "distinct_pitch_lags": 5
+   },
+   {
+    "t": 15.84,
+    "rms_db": -27.8,
+    "voiced_frames": 8,
+    "of": 15,
+    "distinct_pitch_lags": 3
+   },
+   {
+    "t": 16.32,
+    "rms_db": -22.4,
+    "voiced_frames": 7,
+    "of": 15,
+    "distinct_pitch_lags": 6
+   },
+   {
+    "t": 16.8,
+    "rms_db": -23.2,
+    "voiced_frames": 8,
+    "of": 15,
+    "distinct_pitch_lags": 7
+   },
+   {
+    "t": 17.28,
+    "rms_db": -23.5,
+    "voiced_frames": 8,
+    "of": 15,
+    "distinct_pitch_lags": 7
+   }
+  ]
+ },
+ "bed_scan_per_500ms": [
+  {
+   "t": 0.0,
+   "rms_db": -34.4,
+   "voiced_frames": 0,
+   "of": 15,
+   "distinct_pitch_lags": 0
+  },
+  {
+   "t": 0.48,
+   "rms_db": -34.1,
+   "voiced_frames": 0,
+   "of": 15,
+   "distinct_pitch_lags": 0
+  },
+  {
+   "t": 0.96,
+   "rms_db": -34.1,
+   "voiced_frames": 0,
+   "of": 15,
+   "distinct_pitch_lags": 0
+  },
+  {
+   "t": 1.44,
+   "rms_db": -33.5,
+   "voiced_frames": 0,
+   "of": 15,
+   "distinct_pitch_lags": 0
+  },
+  {
+   "t": 1.92,
+   "rms_db": -33.7,
+   "voiced_frames": 0,
+   "of": 15,
+   "distinct_pitch_lags": 0
+  },
+  {
+   "t": 2.4,
+   "rms_db": -33.5,
+   "voiced_frames": 0,
+   "of": 15,
+   "distinct_pitch_lags": 0
+  },
+  {
+   "t": 2.88,
+   "rms_db": -34.3,
+   "voiced_frames": 0,
+   "of": 15,
+   "distinct_pitch_lags": 0
+  },
+  {
+   "t": 3.36,
+   "rms_db": -34.2,
+   "voiced_frames": 0,
+   "of": 15,
+   "distinct_pitch_lags": 0
+  },
+  {
+   "t": 3.84,
+   "rms_db": -34.0,
+   "voiced_frames": 0,
+   "of": 15,
+   "distinct_pitch_lags": 0
+  },
+  {
+   "t": 4.32,
+   "rms_db": -34.4,
+   "voiced_frames": 0,
+   "of": 15,
+   "distinct_pitch_lags": 0
+  },
+  {
+   "t": 4.8,
+   "rms_db": -34.0,
+   "voiced_frames": 0,
+   "of": 15,
+   "distinct_pitch_lags": 0
+  },
+  {
+   "t": 5.28,
+   "rms_db": -33.7,
+   "voiced_frames": 0,
+   "of": 15,
+   "distinct_pitch_lags": 0
+  },
+  {
+   "t": 5.76,
+   "rms_db": -33.6,
+   "voiced_frames": 0,
+   "of": 15,
+   "distinct_pitch_lags": 0
+  },
+  {
+   "t": 6.24,
+   "rms_db": -34.7,
+   "voiced_frames": 0,
+   "of": 15,
+   "distinct_pitch_lags": 0
+  },
+  {
+   "t": 6.72,
+   "rms_db": -33.7,
+   "voiced_frames": 0,
+   "of": 15,
+   "distinct_pitch_lags": 0
+  },
+  {
+   "t": 7.2,
+   "rms_db": -34.2,
+   "voiced_frames": 0,
+   "of": 15,
+   "distinct_pitch_lags": 0
+  },
+  {
+   "t": 7.68,
+   "rms_db": -34.2,
+   "voiced_frames": 0,
+   "of": 15,
+   "distinct_pitch_lags": 0
+  },
+  {
+   "t": 8.16,
+   "rms_db": -33.8,
+   "voiced_frames": 0,
+   "of": 15,
+   "distinct_pitch_lags": 0
+  },
+  {
+   "t": 8.64,
+   "rms_db": -33.9,
+   "voiced_frames": 0,
+   "of": 15,
+   "distinct_pitch_lags": 0
+  },
+  {
+   "t": 9.12,
+   "rms_db": -34.3,
+   "voiced_frames": 0,
+   "of": 15,
+   "distinct_pitch_lags": 0
+  },
+  {
+   "t": 9.6,
+   "rms_db": -33.8,
+   "voiced_frames": 0,
+   "of": 15,
+   "distinct_pitch_lags": 0
+  },
+  {
+   "t": 10.08,
+   "rms_db": -33.7,
+   "voiced_frames": 1,
+   "of": 15,
+   "distinct_pitch_lags": 1
+  }
+ ],
+ "lock": "the bed is not event-locked to picture and makes no claim to be; the cell has no sync sound",
  "seconds": 11.0,
  "rms_db_per_250ms": [
-  -35.9,
-  -39.3,
-  -34.7,
+  -34.3,
+  -33.9,
+  -33.6,
+  -33.9,
+  -33.8,
+  -33.4,
+  -32.9,
+  -33.7,
+  -33.8,
+  -32.7,
+  -33.3,
+  -33.7,
+  -33.9,
+  -34.2,
+  -33.5,
+  -34.5,
+  -33.3,
+  -33.8,
+  -34.1,
+  -33.6,
+  -33.8,
+  -33.6,
+  -33.4,
+  -32.9,
+  -34.0,
+  -34.4,
+  -34.2,
   -33.0,
-  -35.8,
-  -37.6,
-  -24.6,
-  -21.6,
-  -26.3,
-  -23.0,
-  -22.7,
-  -21.7,
-  -25.0,
-  -41.3,
-  -26.9,
-  -25.4,
-  -19.5,
-  -22.3,
-  -19.6,
-  -19.9,
-  -21.3,
-  -21.6,
-  -22.9,
-  -39.7,
-  -23.0,
-  -21.8,
-  -25.3,
-  -23.8,
-  -40.9,
-  -49.0,
-  -37.6,
-  -24.9,
-  -20.5,
-  -24.3,
-  -22.5,
-  -24.7,
-  -23.5,
-  -28.5,
-  -46.3,
-  -46.0,
-  -44.1,
-  -27.8,
-  -23.2,
-  -21.5
+  -33.7,
+  -33.6,
+  -33.9,
+  -34.0,
+  -33.9,
+  -33.7,
+  -33.2,
+  -33.6,
+  -33.6,
+  -33.8,
+  -34.0,
+  -33.2,
+  -33.7,
+  -33.2,
+  -32.9,
+  -34.1
  ],
- "min_db": -49.0,
- "longest_run_of_zero_samples_s": 8.333333333333333e-05,
- "speech": "unknown: the cache index labels this track \"sound\" by a heuristic; nobody here has listened to it",
- "clip_sha256": "9753dcf1002935ac6bc337a9062c3a115eea071b901d75fb39a4b622f3b980c9",
- "clip_bytes": 707783
+ "min_db": -34.5,
+ "longest_run_of_zero_samples_s": 6.25e-05,
+ "speech": "bed: 0 windows with voiced frames expected; see bed_scan_per_500ms (measured). Nobody has listened to it.",
+ "clip_sha256": "ff26125d82b943940e9c19168e40a4ac3677b5ac7f301e7c6d96f74ab6d1d51d",
+ "clip_bytes": 1028490
 }

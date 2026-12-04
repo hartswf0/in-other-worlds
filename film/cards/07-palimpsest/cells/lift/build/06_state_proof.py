@@ -12,16 +12,16 @@ ctx=[
  dict(id='C0_sheet',type='surface',what='bare paper sheet (249,241,230), handmade in code',first_screen_frame=0,evidence='structurally verified'),
  dict(id='C1_wheel_contour',type='interface/line',what='contour of the wheel-head matte (GrabCut on the median of bare-wheel source frames 272-290), drawn as a black line, paper inside',source_frames=[272,290],first_screen_frame=0,contour_sheet=sheet(M['wheel_contour_src']),matte_hash=h(os.path.join(SRC,'wheel_matte.png')),evidence='measured'),
  dict(id='C2_cup1_at_rest',type='deposit',what='cup 1 standing on the wheel; cut-out, foot matte from the median of resting source frames 44-244',source_frames=[44,244],first_screen_frame=f_cup_down,last_screen_frame=f_ring-1,foot_centre_sheet=[OX,OY],foot_half_width_sheet=round(foot['half_width']*S,1),matte_hash=h(os.path.join(SRC,'foot_matte.png')),evidence='measured'),
- dict(id='C3_ring1',type='interface/line',what='trace of cup 1: lower arc is the measured bottom contour of the cup-1 foot matte; upper arc is that arc point-reflected through the foot centre',first_screen_frame=f_ring,contour_sheet=sheet(M['ring1_src']),lower_arc='measured',upper_arc='inferred',evidence='measured (lower arc) / inferred (upper arc)'),
+ dict(id='C3_ring1',type='interface/line',what='trace of cup 1: an axis-aligned ellipse least-squares fitted to the measured lower arc of the cup-1 foot matte; its upper half is the inferred continuation',ellipse_src=M['ring1_ellipse'],first_screen_frame=f_ring,contour_sheet=sheet(M['ring1_src']),lower_arc='measured',upper_arc='inferred',evidence='measured (lower arc) / inferred (upper arc)'),
 ]
 rel=[
  dict(id='R1',later='C1_wheel_contour',earlier='C0_sheet',relation='over',status='observed',basis='line pixels replace paper pixels from screen frame 0'),
  dict(id='R2',later='C2_cup1_at_rest',earlier='C0_sheet',relation='over',status='observed',basis=f'cup cut-out covers paper from screen frame {f_cup_down} (source 44 on)'),
- dict(id='R3',later='C3_ring1',earlier='C2_cup1_at_rest',relation='derived_from/after',status='observed',basis=f'ring 1 is computed from the cup-1 foot matte and first drawn at screen frame {f_ring}, after the cup leaves (source frame {TL["ring_from_src_frame"]})'),
+ dict(id='R3',later='C3_ring1',earlier='C2_cup1_at_rest',relation='derived_from/after',status='inferred',constructed=True,basis=f'CONSTRUCTED by the maker, not seen in the 1926 print: ring 1 is computed from the cup-1 foot matte and first drawn at screen frame {f_ring}, when the cup is in her grip (source frame {TL["ring_from_src_frame"]}); from then it is drawn only where no cut-out covers it. That the cup left a mark is the film\'s claim, so the relation is tagged inferred.'),
  dict(id='R4',later='C2_cup1_at_rest',earlier='C1_wheel_contour',relation='after',status='inferred',basis='in the 1926 scene the wheel is there before the cup; on the sheet the line is drawn over the cup (stage contract: lines last), so no over/under is asserted between them'),
  dict(id='R5',later='C3_ring1',earlier='C1_wheel_contour',relation='after',status='inferred',basis='ring 1 lies inside the wheel contour and is laid down later in screen time; the two lines do not cross in this cell, so their stacking is not observable'),
 ]
-parents={'C3_ring1':['C2_cup1_at_rest'],'C2_cup1_at_rest':[],'C1_wheel_contour':[],'C0_sheet':[]}
+parents={c['id']:sorted(r['earlier'] for r in rel if r['later']==c['id'] and r['relation'].startswith('derived_from')) for c in ctx}   # derived from the relations, not written by hand
 strata=dict(schema='strata/1',opened_by='cell lift',sheet=dict(size=[2880,2880],card_window=[960,960,1920,1920],
   source_to_sheet=dict(scale=S,source_origin=[foot['cx'],foot['cy']],sheet_origin=[OX,OY],note='one similarity; chosen so the cup-1 foot half-width (8.5 source px) equals ring-B radius 248 sheet px. At this scale the wheel contour runs outside the 2880 sheet: see amendment.')),
   contexts=ctx,relations=rel,parents=parents,open_question='Which relationships are directly observed versus inferred? Answer per relation in "status". The far (upper) half of ring 1 is inferred by symmetry, not seen.',
@@ -76,6 +76,7 @@ s126=dict(features=[
 mech={}
 for x in T: mech.setdefault(x['mechanic'],[]).append(x['frame'])
 def runs(fr):
+    if not fr: return []
     out=[];a=fr[0];p=fr[0]
     for f in fr[1:]:
         if f!=p+1: out.append([a,p]);a=f
@@ -88,7 +89,8 @@ while i<len(T):
     while j+1<len(T) and T[j+1]['src_frame']==T[i]['src_frame'] and T[j+1]['slide_dx_src_px']==T[i]['slide_dx_src_px'] and T[j+1]['shot']==T[i]['shot']: j+=1
     if j-i+1>=3: holds.append([i,j,T[i]['src_frame']])
     i=j+1
-b52=dict(substitute_first_frames=mech.get('substitute',[]),slide_frames=runs(sorted(mech.get('slide',[])+mech.get('slide-hold',[]))),holds_3_or_more_frames=holds,
+ringvis=[[x['frame'],x['src_frame'],x['ring1_visible_fraction']] for x in T if x['shot']==4]
+b52=dict(ring1_visible_fraction_shot4=ringvis,substitute_first_frames=mech.get('substitute',[]),slide_frames=runs(sorted(mech.get('slide',[])+mech.get('slide-hold',[]))),holds_3_or_more_frames=holds,
   distinct_poses_by_shot=TL['distinct_poses_by_shot'])
 json.dump(dict(strata_validation=dict(errors=errs,control_with_injected_cycle=ctrl),s126=s126,b52=b52),open(os.path.join(CELL,'build','proof_numbers.json'),'w'),indent=1)
 print('strata errors',errs,'control',ctrl); print(json.dumps(b52)[:900]); print('specks woman',len(sp_w),'cup',len(sp_c),'weave',W.std(0),W.min(0),W.max(0),'expo',expo)
@@ -96,5 +98,6 @@ print('strata errors',errs,'control',ctrl); print(json.dumps(b52)[:900]); print(
 FR=os.path.join(SRC,'frames-lift')
 def strip(fs,out,w=240):
     cv2.imwrite(out,np.hstack([cv2.resize(cv2.imread(os.path.join(FR,f'{f:04d}.png')),(w,w),interpolation=cv2.INTER_AREA) for f in fs]),[cv2.IMWRITE_JPEG_QUALITY,85])
-strip([8,22,28,40,60,110,160,170,178,184,192,200,206,212,230],os.path.join(CELL,'cause-strip.jpg'))
-strip([216,232,248,263],os.path.join(CELL,'shot4-strip.jpg'),480)
+strip([8,22,28,40,60,84,96,120,150,160,166],os.path.join(CELL,'cause-strip.jpg'))
+cv2.imwrite(os.path.join(CELL,'shot4-strip.jpg'),np.vstack([np.hstack([cv2.resize(cv2.imread(os.path.join(FR,f'{f:04d}.png')),(240,240),interpolation=cv2.INTER_AREA) for f in row]) for row in ([168,174,177,180,183,186,189,192],[195,198,201,204,207,210,236,263])]),[cv2.IMWRITE_JPEG_QUALITY,85])
+fs=list(range(0,264,6)); cv2.imwrite(os.path.join(CELL,'sheet.jpg'),np.vstack([np.hstack([cv2.resize(cv2.imread(os.path.join(FR,f'{f:04d}.png')),(240,240),interpolation=cv2.INTER_AREA) for f in fs[i:i+11]]) for i in range(0,44,11)]),[cv2.IMWRITE_JPEG_QUALITY,82])

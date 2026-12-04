@@ -1,0 +1,157 @@
+{
+ "cell": "bank",
+ "card": "06 The Bridge",
+ "interval_s": [
+  0,
+  11
+ ],
+ "scions": [
+  "B53",
+  "S073",
+  "S215"
+ ],
+ "segmentation": "cv2.grabCut seeded by threshold, closed-form 1 px edge matte. SAM 2 (B30) is not installed and was not used.",
+ "foraged": [
+  {
+   "id": "0f8a091e-f966-5adb-831a-d3ad8f0eea94",
+   "title": "Health: Your Posture",
+   "year": 1953,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/health-your-posture?clip=0f8a091e-f966-5adb-831a-d3ad8f0eea94",
+   "start": 380.98,
+   "end": 383.983,
+   "clip_start": 33.7,
+   "clip_end": 36.703,
+   "whole_clip_span_in_film": [
+    347.28,
+    401.334
+   ],
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/0f8a091e-f966-5adb-831a-d3ad8f0eea94.mp4",
+   "sha256": "175e8d2b117ab24cb404a012dc9752e227b21378d8d36c99f3452ffc4aaa5dd4",
+   "what_it_shows": "three children walking along a fallen log with their arms out for balance, brush behind",
+   "used_as": "unmodified print on the green disc, output frames 0..71, with its own sound; nearest-frame 29.97->24 selection, no scale, no crop, no grade",
+   "context": "Educational film on posture; the archive record gives no place, date of shooting or names for the children, and none is supplied here."
+  },
+  {
+   "id": "f97abd9f-8945-512b-adb5-dbf462ac3a40",
+   "title": "Speech: Platform Posture and Appearance",
+   "year": 1949,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/speech-platform-posture-and-appearance-0c43e4ba?clip=f97abd9f-8945-512b-adb5-dbf462ac3a40",
+   "start": 437.638,
+   "end": 447.681,
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/f97abd9f-8945-512b-adb5-dbf462ac3a40.mp4",
+   "sha256": "a58e307b950d201043194bf932223216df42d6afdec2a5828bf0bbe0fb10982b",
+   "what_it_shows": "close-up of a man's two black shoes and trouser legs on a pale floor; weight shifts, heels and one foot lift",
+   "used_as": "picture: frames 1..192 (clip 0.00-6.41 s; film 437.64-444.04 s) cut out as shoes (right-shoe cut-outs on both legs; the trailing leg runs 45 source frames ahead), output frames 72..263; frame 131 also gives the trouser print. sound: clip 0-6.41 s resampled by 24/29.97 under output 3-11 s, so it stays with the lead-leg frames"
+  }
+ ],
+ "handmade": [
+  {
+   "what": "paper, green disc with its flat",
+   "how": "stage.base(lines=False) from ref/geometry.json"
+  },
+  {
+   "what": "walk, reach and pitch of the shoe puppets",
+   "how": "build/build.py choreo() and reach(); 192 frames animated one by one; revision r1 (clip-r0.mp4 is the failed first version)"
+  },
+  {
+   "what": "contact layer and bank edge collider",
+   "how": "build/build.py support(), sole_contact(); ADDED asset, not recovered from footage"
+  },
+  {
+   "what": "paper margin round each leg print",
+   "how": "build/build.py put_leg(): union alpha of shoe and trouser print dilated by 0.42 world px, filled with the plate paper colour; lifts the black shoe off the green"
+  },
+  {
+   "what": "settle on contact (the contact cue)",
+   "how": "build/build.py squash(): computed from the contact flag; absent when the reach finds nothing"
+  },
+  {
+   "what": "trouser print cut",
+   "how": "hand-set polygon with an arc top on source frame 131 (same frame and side edges as cell D cloth); layers/cloth_print.png"
+  },
+  {
+   "what": "12 footfall sounds",
+   "how": "build/build.py audio(): 90 ms noise burst + 90 Hz decaying sine, numpy"
+  }
+ ],
+ "derivation": [
+  {
+   "n": 1,
+   "op": "ffmpeg decode",
+   "inp": "clips",
+   "out": "sources/bank/{log,shoes}/*.png"
+  },
+  {
+   "n": 2,
+   "op": "build/cut_feet.py",
+   "inp": "shoes/*.png",
+   "out": "mask, matte, cut, chain_raw.json"
+  },
+  {
+   "n": 3,
+   "op": "build/build.py",
+   "inp": "cut-outs, log frames, stage.py",
+   "out": "feet/, placed.json, reach_traces.json, frames-proof/, clip.mp4 = scene.mp4 (libx264 crf 15, aac 128k)"
+  },
+  {
+   "n": 4,
+   "op": "build/make_ledger.py, build/proof.py, build/verify_chain.py",
+   "inp": "all of the above",
+   "out": "ledger.json, chain.json, proof.json, chain_verify.json, sheet.jpg"
+  }
+ ],
+ "shots": [
+  {
+   "frames": [
+    0,
+    71
+   ],
+   "shot": "MID zoom 3.29 on the green disc",
+   "elements": [
+    "log print (FORAGED, unmodified)",
+    "disc (HANDMADE)"
+   ]
+  },
+  {
+   "frames": [
+    72,
+    125
+   ],
+   "shot": "zoom 4.0",
+   "elements": [
+    "shoe cut-outs and trouser print (FORAGED)",
+    "paper margin (HANDMADE)",
+    "disc"
+   ]
+  },
+  {
+   "frames": [
+    126,
+    239
+   ],
+   "shot": "CLOSE zoom 6.0 at the cut edge",
+   "elements": [
+    "leg prints",
+    "disc",
+    "bare paper"
+   ]
+  },
+  {
+   "frames": [
+    240,
+    263
+   ],
+   "shot": "WIDE (stage.WIDE), no span",
+   "elements": [
+    "shoe cut-outs",
+    "both discs",
+    "bare paper"
+   ]
+  }
+ ],
+ "evidence": "measured: see proof.json"
+}

@@ -1,0 +1,26 @@
+{
+ "scion": "S198 Discriminating Experiment Engine, repair round r1",
+ "frozen": "written before opening the continuation of the POTTERY source (loop 5b9312ac-d42d-50d7-8359-1abedc803b5a, source 549.816-560.827 s, the 11 s directly after the clip already measured). At the time of writing only its index row (title, timecodes, path) has been read; no frame of it has been decoded or looked at. predictions.json (r0) is untouched and its outcome stands.",
+ "why_a_new_test": "r0 compared whole-rest medians and found 0.75 px, below threshold and noise. The r0 data also showed, after the fact, 2.75 px between cup 1 at the lift instant and cup 2 at the landing instant. That was seen before it was stated and proves nothing. This file states the same quantity in advance for a placement not yet seen.",
+ "question": "In the unseen continuation, if a cup is lifted off the wheel and a cup is set down again, how far is the foot at the landing instant from where the foot was at the lift instant?",
+ "quantity": "d2 = Euclidean distance between c_lift and c_land in bench-stabilised source px (320x240). c_lift = median foot centre over the last 12 distinct frames in which the outgoing cup rests untouched-or-held on the wheel before it leaves the surface. c_land = median foot centre over the first 12 distinct frames after the incoming cup is on the surface and no longer moving more than 1 px per frame. Foot centre = centroid of the bottom 6 source rows of the cup matte, the same estimator as r0 (build/measure.py). The ring on screen is the foot contour at the lift instant (median matte of the c_lift window), not the always-covered core used in r0.",
+ "threshold_source_px": 2.0,
+ "noise": {
+  "local": "sigma = root-sum-square of the per-window standard deviations of the foot centre (both axes, both windows)",
+  "wheel_phase": "the cup rides a turning wheel; the half peak-to-peak wander of the foot centre over the outgoing cup's whole rest in the continuation is reported as W. It is not used in the decision but is printed beside d2, because a d2 smaller than W means the cup's own wobble on the wheel would sweep the foot over the ring's position at other moments.",
+  "registration": "bench template scatter reported; frames whose template correlation is below 0.6 are excluded before any centre is computed"
+ },
+ "rivals": [
+  {"id": "H2-hit", "claim": "d2 < 2.0 px, or d2 <= 3 sigma", "on_screen": "the foot covers the lift-instant ring at landing; no crescent; the forward outcome looks like the reversed one; the cell falls back to the pale ring already on the bare wheel (amendment item 3) as its trace"},
+  {"id": "H2-miss", "claim": "d2 >= 2.0 px and d2 > 3 sigma", "on_screen": "at landing a crescent of the lift-instant ring shows beside the foot, on the side opposite the displacement vector, of width d2 times the shot scale and no more"}
+ ],
+ "inconclusive_if": [
+  "the continuation contains no lift followed by a set-down on the wheel (then there is no test and this file is filed as NOT RUN)",
+  "either window has fewer than 6 usable distinct frames",
+  "bench registration scatter exceeds 1 px in either axis after correction",
+  "the camera reframes between the two windows so that they cannot be put in one bench frame"
+ ],
+ "also_registered_in_advance": "the same lift-instant / landing-instant quantity for the r0 placement (cup 1 lift, cup 2 landing; already seen: 2.75 px) will be recomputed with these exact windows and reported as a REPLICATION TARGET, labelled not preregistered. It may be put on screen only if H2-miss is confirmed on the unseen placement or if the director accepts it; it will be labelled as exploratory in the ledger either way.",
+ "filing": "state/miss-r1.json: confirm / refute for each rival, or inconclusive, or not run. The criterion will not be changed after looking.",
+ "maker_guess": "H2-miss, weakly; stated so that being wrong is visible"
+}

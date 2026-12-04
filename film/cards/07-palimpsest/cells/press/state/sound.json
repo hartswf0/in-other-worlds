@@ -1,47 +1,136 @@
 {
- "source": "b3ef2f32 Command Performance (1942) clip audio, mono 48 kHz",
- "segments": [
-  {
-   "what": "shots 1-2, in step with the picture at the start of each shot",
-   "clip_t": [
-    12.045,
-    16.045
+ "revision": "r1",
+ "bed": {
+  "id": "3e715a85-7f0d-5329-8ec7-7779de3b270a",
+  "title": "Men, Steel and Earthquakes",
+  "year": 1960,
+  "source_url": "https://www.movingimagearchive.com/sources/men-steel-and-earthquakes-2e6103c5?clip=3e715a85-7f0d-5329-8ec7-7779de3b270a",
+  "start": 1067.13,
+  "end": 1079.51,
+  "what": "men shovelling rubble on a demolition site (index description); stands in for the press room",
+  "unvoiced_runs_clip_s": [
+   [
+    0.0,
+    1.86
    ],
-   "at_s": 0.0
-  },
-  {
-   "what": "room continues",
-   "clip_t": [
-    16.045,
-    17.952
+   [
+    2.22,
+    2.4
    ],
-   "at_s": 4.0
-  },
-  {
-   "what": "room, earlier in the same clip",
-   "clip_t": [
-    4.0,
-    12.0
+   [
+    3.31,
+    3.5
    ],
-   "at_s": 5.907
-  }
- ],
+   [
+    4.08,
+    4.5
+   ],
+   [
+    4.57,
+    5.51
+   ],
+   [
+    7.77,
+    7.94
+   ],
+   [
+    9.08,
+    9.3
+   ],
+   [
+    10.05,
+    10.24
+   ],
+   [
+    10.45,
+    10.68
+   ],
+   [
+    10.75,
+    11.09
+   ],
+   [
+    11.16,
+    11.45
+   ],
+   [
+    12.19,
+    12.36
+   ]
+  ],
+  "unvoiced_material_s": 5.2,
+  "passes": 3.0,
+  "gain_db": -1.2
+ },
  "transients": [
   {
-   "screen_frame": 1204,
-   "at_s": 5.167,
-   "source_clip_t": 16.442
+   "event": "lid lands, close shot (screen frame of first contact: lid fills the opening)",
+   "screen_frame": 1158,
+   "at_s": 3.25,
+   "source_clip_t": 5.48,
+   "peak_dbfs": -2.0,
+   "status": "placed by the maker at this frame; not the sound of what is seen"
   },
   {
-   "screen_frame": 1262,
-   "at_s": 7.583,
-   "source_clip_t": 16.442
+   "event": "lid down again on the mark",
+   "screen_frame": 1200,
+   "at_s": 5.0,
+   "source_clip_t": 4.19,
+   "peak_dbfs": -3.1,
+   "status": "placed by the maker at this frame; not the sound of what is seen"
+  },
+  {
+   "event": "end of the shove",
+   "screen_frame": 1206,
+   "at_s": 5.25,
+   "source_clip_t": 10.15,
+   "peak_dbfs": -3.6,
+   "status": "placed by the maker at this frame; not the sound of what is seen"
+  },
+  {
+   "event": "hold 1",
+   "screen_frame": 1236,
+   "at_s": 6.5,
+   "source_clip_t": 9.17,
+   "peak_dbfs": -3.0,
+   "status": "placed by the maker at this frame; not the sound of what is seen"
+  },
+  {
+   "event": "hold 2",
+   "screen_frame": 1279,
+   "at_s": 8.292,
+   "source_clip_t": 10.65,
+   "peak_dbfs": -2.9,
+   "status": "placed by the maker at this frame; not the sound of what is seen"
   }
  ],
- "transient_peak_dbfs": -12.6,
- "rms_dbfs": -23.5,
+ "speech_test": {
+  "method": "normalised autocorrelation peak at 80-300 Hz in 40 ms windows (voicing), longest voiced run, and share of envelope modulation at 2-8 Hz; numpy only, no VAD library is installed",
+  "r0_bed_command_performance_clip": {
+   "voiced_share_thr_0_5": 0.512,
+   "voiced_share_thr_0_4": 0.647,
+   "longest_voiced_run_s": 0.53,
+   "modulation_2_8Hz_share": 0.446
+  },
+  "source_clip_whole": {
+   "voiced_share_thr_0_5": 0.282,
+   "voiced_share_thr_0_4": 0.413,
+   "longest_voiced_run_s": 0.45,
+   "modulation_2_8Hz_share": 0.5
+  },
+  "delivered_mix": {
+   "voiced_share_thr_0_5": 0.016,
+   "voiced_share_thr_0_4": 0.062,
+   "longest_voiced_run_s": 0.15,
+   "modulation_2_8Hz_share": 0.329
+  },
+  "reading": "the r0 bed is voiced in over half its frames with runs of speech length: narration, so it was dropped. The delivered mix is built only from stretches the test finds unvoiced. The test cannot tell a voice from a tonal machine or music, and cannot exclude unvoiced or whispered speech; nobody listened."
+ },
+ "rms_dbfs": -23.9,
+ "longest_stretch_below_minus50dbfs_s": 0.0,
  "longest_stretch_below_minus60dbfs_s": 0.0,
- "processing": "10 ms linear joins; no EQ, no gain change",
- "unknown": "what the transient is and whether the track carries narration cannot be established here: nobody listened. The index heuristic says \"sound, no speech rhythm\".",
- "evidence": "measured (levels, positions); content unknown"
+ "min_10ms_dbfs": -40.3,
+ "processing": "20 ms crossfades between unvoiced stretches; one gain for the whole bed; transients x1.6; no EQ, no synthesis",
+ "sync": "none: no sound is picture-locked; r0 claimed lock for the narration track",
+ "evidence": "measured (levels, positions, voicing statistics); content unknown"
 }

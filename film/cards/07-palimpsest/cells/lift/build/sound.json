@@ -1,33 +1,49 @@
 {
  "bed": {
-  "clip": "b3ef2f32-ea89-5744-8940-c804848c95e0.mp4",
+  "clip": "156dc09e-7702-57c5-8610-362d27e1b980.mp4",
   "source_t": [
-   0,
-   11.0
+   [
+    1.55,
+    9.75
+   ],
+   [
+    1.95,
+    4.9
+   ]
   ],
-  "gain": 1.0,
-  "rms_dbfs": -24.4
+  "crossfade_s": 0.06,
+  "gain_db": 22,
+  "rms_dbfs": -29.7
  },
  "transients": [
   {
    "event": "set-down",
-   "screen_frame": 26,
-   "time_s": 1.083,
-   "source_clip": "45ace48f-9af9-53bf-97d5-2abb14585282.mp4",
-   "source_t_s": 0.805,
-   "dur_s": 0.32,
-   "rise_ratio": 2.8684915009244802
+   "screen_frame": 24,
+   "time_s": 1.0,
+   "source_clip": "156dc09e-7702-57c5-8610-362d27e1b980.mp4",
+   "source_t_s": [
+    1.115,
+    1.515
+   ],
+   "onset_s": 1.145,
+   "gain_db": 17.6,
+   "peak_dbfs": -5.5
   },
   {
    "event": "lift",
-   "screen_frame": 178,
-   "time_s": 7.417,
-   "source_clip": "45ace48f-9af9-53bf-97d5-2abb14585282.mp4",
-   "source_t_s": 1.445,
-   "dur_s": 0.32,
-   "rise_ratio": 2.8223135469155416
+   "screen_frame": 183,
+   "time_s": 7.625,
+   "source_clip": "156dc09e-7702-57c5-8610-362d27e1b980.mp4",
+   "source_t_s": [
+    0.355,
+    0.755
+   ],
+   "onset_s": 0.385,
+   "gain_db": 25.5,
+   "peak_dbfs": -5.2
   }
  ],
- "longest_run_below_minus60dBFS_s": 0.001,
- "note": "transients were chosen by measured high-band onset, not by listening; what object makes them is unknown"
+ "clipped_samples": 0,
+ "longest_run_below_minus60dBFS_s": 0.0,
+ "identification": "spectrogram and picture inspected, not listened to: see proof.md. Cause of the two onsets = hand handling a small jar at the tray edge, on picture within +-0.2 s of each onset (perceptually judged from frames); the exact contact frame is not resolved."
 }

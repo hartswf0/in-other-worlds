@@ -1,0 +1,1379 @@
+{
+ "cell": "step",
+ "written_utc": "2026-12-04T19:52:36Z",
+ "predictions_written_utc": "2026-12-04T18:59:22Z",
+ "seconds_between_prediction_and_this_run": 3186.5,
+ "band": {
+  "params": {
+   "G": 0.8,
+   "EA0": 250.0,
+   "EA1": 4000.0,
+   "H1": 400.0,
+   "DAMP": 0.06,
+   "SUB": 160,
+   "FOOT_FORCE": 120.0
+  },
+  "tension0_rest_drift_240_frames": 5.684341886080801e-13,
+  "tension1_rms_to_CARD": 0.0,
+  "band_py_sha256": "0711359f4310db49513eb5cb15b49e077fd8e5f1c843d381af40c93a9d499bec",
+  "band_py_sha256_at_prediction": "2d280e64ee37d7299ab9635e809e29d53a39e1ff1421e81c0d19f1753d9dd854"
+ },
+ "S260_S212": {
+  "model_ids": [
+   "H1 picture",
+   "H2 slack cord",
+   "H3 band, tension 0",
+   "H3 band, tension 1"
+  ],
+  "observed_phenomenon": "two ink lines at rest in stage.SLACK between the banks",
+  "intervention": {
+   "id": "I1",
+   "what": "one foot load on the top line",
+   "load_x": 171.0,
+   "force": "ramp 0 to FOOT_FORCE over 40 frames, hold 80, ramp to 0 over 12, free 100",
+   "foot_target": "descends 0.42 world px per frame from 6 px above the resting line, to 30 px below it"
+  },
+  "rest_max_dev_from_SLACK_world_px": {
+   "H1 picture": 0.0,
+   "H2 slack cord": 0.0,
+   "H3 band, tension 0": 0.0
+  },
+  "rest_match_pass": true,
+  "records": [
+   {
+    "model": "H1 picture",
+    "predicted": {
+     "line_displacement_px": "0 (exactly; nothing in the program reads the foot)",
+     "foot": "passes through; ends 30 px below the resting line",
+     "after_release": "unchanged"
+    },
+    "actual": {
+     "line_disp_max": 0.0,
+     "line_disp_end_of_hold": 0.0,
+     "change_last_20_hold_frames": 0.0,
+     "rate_end_of_hold_px_per_frame": 0.0,
+     "foot_below_line_max": 30.0,
+     "line_disp_final": 0.0,
+     "min_gap": 47.0,
+     "max_single_frame_change": 0.0
+    },
+    "trace": "bench/H1_picture.json"
+   },
+   {
+    "model": "H2 slack cord",
+    "predicted": {
+     "line_displacement_px": "more than 30 at the end of the hold and still falling at more than 0.1 px per frame",
+     "foot": "rides the line down without limit inside the window",
+     "after_release": "stays down: paid-out cord does not come back"
+    },
+    "actual": {
+     "line_disp_max": 33.788,
+     "line_disp_end_of_hold": 33.788,
+     "change_last_20_hold_frames": 3.8074,
+     "rate_end_of_hold_px_per_frame": 0.2615,
+     "foot_below_line_max": 0.0,
+     "line_disp_final": 14.8007,
+     "min_gap": 13.087,
+     "max_single_frame_change": 1.7262
+    },
+    "trace": "bench/H2_slack_cord.json"
+   },
+   {
+    "model": "H3 band, tension 0",
+    "predicted": {
+     "line_displacement_px": "bounded, about 14 (hand estimate from a V of two elastic limbs: 12 to 17)",
+     "foot": "stops with the line; last 20 hold frames change under 0.2 px",
+     "after_release": "returns to SLACK within 0.5 px after some swings"
+    },
+    "actual": {
+     "line_disp_max": 14.9051,
+     "line_disp_end_of_hold": 14.7283,
+     "change_last_20_hold_frames": 0.0375,
+     "rate_end_of_hold_px_per_frame": -0.0099,
+     "foot_below_line_max": 0.0,
+     "line_disp_final": 0.0069,
+     "min_gap": 32.235,
+     "max_single_frame_change": 1.904
+    },
+    "trace": "bench/H3_band_tension_0.json"
+   },
+   {
+    "model": "H3 band, tension 1",
+    "predicted": {
+     "line_displacement_px": "bounded, about 3.4 (F a b / (H L) for a taut string: 2.5 to 4.5)",
+     "foot": "stops with the line",
+     "after_release": "returns to CARD within 0.5 px"
+    },
+    "actual": {
+     "line_disp_max": 1.6817,
+     "line_disp_end_of_hold": 1.6637,
+     "change_last_20_hold_frames": 0.0041,
+     "rate_end_of_hold_px_per_frame": 0.0021,
+     "foot_below_line_max": 0.0,
+     "line_disp_final": -0.004,
+     "min_gap": 9.377,
+     "max_single_frame_change": 0.192
+    },
+    "trace": "bench/H3_band_tension_1.json"
+   }
+  ],
+  "discrepancy": {
+   "H1 picture": "none: displacement 0.0000, foot ends 30.0 px below the line",
+   "H2 slack cord": "predicted more than 30 px and still falling faster than 0.1 px/frame; actual 33.8 px at end of hold, rate 0.262 px/frame",
+   "H3 band, tension 0": "predicted about 14 (12 to 17); actual 14.73 with the parameters now in band.py (EA0 250). With the parameters at prediction time (EA0 800) the first run gave 9.80: the hand estimate was 4.2 px too deep, EA0 was then lowered to reach the 12 px the scene needs. That is tuning after the fact and is recorded as such.",
+   "H3 band, tension 1": "predicted about 3.4 (2.5 to 4.5); actual 1.66: the taut-string formula ignores the web load already on the line, which stiffens it. Prediction wrong by a factor of about 1.8."
+  },
+  "tests": {
+   "H1_line_disp_under_0p5": true,
+   "H1_foot_passes_below": true,
+   "H2_unbounded_in_window": true,
+   "H3_bounded": true,
+   "H3_stiffness_rises": true,
+   "H2_vs_H3_after_release": {
+    "H2_final": 14.8007,
+    "H3_final": 0.0069
+   }
+  }
+ },
+ "S001": {
+  "takes": {
+   "H1": {
+    "world": "H1 picture",
+    "shown_in_film": false,
+    "snapshot_sha": "5be8869badc032ce",
+    "input_trace_sha": "4f72aff1b9a80908",
+    "states": [
+     [
+      "stand",
+      0
+     ],
+     [
+      "reach",
+      60
+     ],
+     [
+      "hang",
+      161
+     ],
+     [
+      "recoil",
+      174
+     ],
+     [
+      "set",
+      200
+     ],
+     [
+      "home",
+      206
+     ],
+     [
+      "reach",
+      207
+     ],
+     [
+      "hang",
+      275
+     ],
+     [
+      "recoil",
+      288
+     ],
+     [
+      "set",
+      306
+     ]
+    ],
+    "line_disp_max": 0.0,
+    "line_disp_final": 0.0,
+    "cause": "no contact down to the reach limit",
+    "trace": "traces/take_H1.json",
+    "frames": 312
+   },
+   "H2": {
+    "world": "H2 slack cord",
+    "shown_in_film": false,
+    "snapshot_sha": "5be8869badc032ce",
+    "input_trace_sha": "4f72aff1b9a80908",
+    "states": [
+     [
+      "stand",
+      0
+     ],
+     [
+      "reach",
+      60
+     ],
+     [
+      "touch",
+      111
+     ],
+     [
+      "bear",
+      118
+     ],
+     [
+      "sink",
+      133
+     ],
+     [
+      "release",
+      160
+     ],
+     [
+      "recoil",
+      174
+     ],
+     [
+      "set",
+      200
+     ],
+     [
+      "home",
+      206
+     ],
+     [
+      "reach",
+      207
+     ],
+     [
+      "touch",
+      237
+     ],
+     [
+      "bear",
+      244
+     ],
+     [
+      "release",
+      254
+     ],
+     [
+      "recoil",
+      260
+     ],
+     [
+      "set",
+      278
+     ],
+     [
+      "home",
+      284
+     ]
+    ],
+    "line_disp_max": 14.471,
+    "line_disp_final": 3.14,
+    "cause": "toe test: the line gave 2.80 px under a tenth of the weight",
+    "trace": "traces/take_H2.json",
+    "frames": 312
+   },
+   "H3": {
+    "world": "H3 band under tension",
+    "shown_in_film": true,
+    "snapshot_sha": "5be8869badc032ce",
+    "input_trace_sha": "a69e67a703640ad6",
+    "states": [
+     [
+      "stand",
+      0
+     ],
+     [
+      "reach",
+      60
+     ],
+     [
+      "touch",
+      111
+     ],
+     [
+      "bear",
+      118
+     ],
+     [
+      "sink",
+      133
+     ],
+     [
+      "release",
+      165
+     ],
+     [
+      "recoil",
+      179
+     ],
+     [
+      "set",
+      205
+     ],
+     [
+      "home",
+      211
+     ],
+     [
+      "reach",
+      212
+     ],
+     [
+      "touch",
+      232
+     ],
+     [
+      "bear",
+      239
+     ],
+     [
+      "release",
+      249
+     ],
+     [
+      "recoil",
+      255
+     ],
+     [
+      "set",
+      273
+     ],
+     [
+      "home",
+      279
+     ]
+    ],
+    "line_disp_max": 13.491,
+    "line_disp_final": -0.081,
+    "cause": "toe test: the line gave 2.84 px under a tenth of the weight",
+    "trace": "traces/take_H3.json",
+    "frames": 312
+   }
+  },
+  "same_snapshot": true,
+  "same_input_trace": false,
+  "rules": "ALL INVENTED: H1, H2 and H3 are three rule sets written for this film. None is recovered from the footage, which shows a man standing on a studio floor and contains no line, cord or band.",
+  "recovered_from_footage": [
+   "silhouettes of two shoes and one trouser cuff (cut-outs)",
+   "nothing about support, weight or contact"
+  ]
+ },
+ "B33": {
+  "planted_foot": {
+   "locked_frames": 222,
+   "pivot_drift_px": 0.0,
+   "evidence_pivot": "structurally verified (the toe pivot of the placement matrix)",
+   "rendered_toe_tip_drift_px_when_flat": [
+    0,
+    0
+   ],
+   "flat_frames": 120,
+   "evidence_tip": "measured on the rendered alpha; includes the change of source print (9 distinct left prints)"
+  },
+  "knee": {
+   "cross_sign_range": {
+    "R": [
+     -803.4495849999994,
+     -285.66201700000084
+    ],
+    "L": [
+     -839.9612679999997,
+     -324.3711999999995
+    ]
+   },
+   "knee_x_ahead_of_hip_ankle_midpoint_min": {
+    "R": 5.014499999999998,
+    "L": 5.503999999999991
+   },
+   "pass_every_frame": true
+  },
+  "reach_residual": {
+   "at_contact_world_px": 0.0,
+   "max_in_contact_world_px": 0.0,
+   "max_in_contact_screen_px": 0.0,
+   "max_any_frame_world_px": 0.0,
+   "max_L_world_px": 0.0
+  },
+  "line": {
+   "first_contact_frame": 111,
+   "max_abs_disp_before_contact": 0.0,
+   "total_sink_world_px": 13.491299999999995,
+   "max_single_frame_change": 1.3584999999999923,
+   "max_single_frame_change_frac": 0.10069452165469545,
+   "at_frame": 172,
+   "sink_frames": [
+    113,
+    165
+   ],
+   "final_disp": -0.08069999999999311,
+   "settled_within_0p5_from_frame": 279,
+   "bottom_line_max_move": 0.0,
+   "min_gap_world_px": 33.569
+  },
+  "contact_states": [
+   {
+    "state": "stand",
+    "from_frame": 0,
+    "load": 0.0,
+    "pull": 41.759,
+    "line_disp": 0.0
+   },
+   {
+    "state": "reach",
+    "from_frame": 60,
+    "load": 0.0,
+    "pull": 41.759,
+    "line_disp": 0.0
+   },
+   {
+    "state": "touch",
+    "from_frame": 111,
+    "load": 0.2578,
+    "pull": 41.759,
+    "line_disp": 0.075
+   },
+   {
+    "state": "bear",
+    "from_frame": 118,
+    "load": 6.0,
+    "pull": 44.347,
+    "line_disp": 1.441
+   },
+   {
+    "state": "sink",
+    "from_frame": 133,
+    "load": 23.8125,
+    "pull": 55.878,
+    "line_disp": 4.305
+   },
+   {
+    "state": "release",
+    "from_frame": 165,
+    "load": 106.2641,
+    "pull": 131.615,
+    "line_disp": 13.491
+   },
+   {
+    "state": "recoil",
+    "from_frame": 179,
+    "load": 0.0,
+    "pull": 89.115,
+    "line_disp": 0.786
+   },
+   {
+    "state": "set",
+    "from_frame": 205,
+    "load": 0.0,
+    "pull": 53.045,
+    "line_disp": 0.004
+   },
+   {
+    "state": "home",
+    "from_frame": 211,
+    "load": 0.0,
+    "pull": 50.856,
+    "line_disp": 0.001
+   },
+   {
+    "state": "reach",
+    "from_frame": 212,
+    "load": 0.0,
+    "pull": 47.416,
+    "line_disp": -0.355
+   },
+   {
+    "state": "touch",
+    "from_frame": 232,
+    "load": 0.2578,
+    "pull": 47.045,
+    "line_disp": -0.049
+   },
+   {
+    "state": "bear",
+    "from_frame": 239,
+    "load": 6.0,
+    "pull": 49.513,
+    "line_disp": 1.786
+   },
+   {
+    "state": "release",
+    "from_frame": 249,
+    "load": 12.0,
+    "pull": 49.913,
+    "line_disp": 2.528
+   },
+   {
+    "state": "recoil",
+    "from_frame": 255,
+    "load": 0.0,
+    "pull": 45.483,
+    "line_disp": 0.575
+   },
+   {
+    "state": "set",
+    "from_frame": 273,
+    "load": 0.0,
+    "pull": 43.077,
+    "line_disp": 0.265
+   },
+   {
+    "state": "home",
+    "from_frame": 279,
+    "load": 0.0,
+    "pull": 41.981,
+    "line_disp": -0.386
+   }
+  ],
+  "heel_lift": {
+   "L_rot_max_deg": 40.5,
+   "at_frame": 165,
+   "L_rot_at_first_contact": 14.0
+  },
+  "hip_drop_max": 15.096999999999994,
+  "shoe": {
+   "bbox_width_px_min_in_close": 331,
+   "bbox_width_px_min_during_step": 333,
+   "bbox_width_px_at_rest": 399,
+   "length_along_sole_px": 380.8264462809917
+  },
+  "recoil_on_screen_s": 1.9166666666666667,
+  "interior": {
+   "frozen_mask_bad_frac_max": 0.07725934516906058,
+   "frozen_mask_excl_discs_max": 0.02071245186136072,
+   "frames_over_0p5pct_excl_discs": 74,
+   "note": "every flagged pixel in the close shot is the ink of the top line itself where it runs steep (the frozen mask is inset 1.2 px vertically, the ink is 1 px either side measured across the line); see proof.md"
+  },
+  "distinct_source_prints": {
+   "R": 26,
+   "L": 9
+  }
+ },
+ "r1": {
+  "sole_contact": {
+   "method": "for every screen column of the right shoe (alpha > 0.5 of the placed print), count the paper pixels (grey > 200) between the lowest shoe pixel and the first ink pixel (grey < 90) below it, on the rendered frame before the cuffs are laid; bar: under 6 px along at least 70 percent of the columns",
+   "step_bear_sink_release": {
+    "frames": 61,
+    "frac_of_sole_columns_with_gap_under_6px": {
+     "min": 0.6170212765957447,
+     "median": 0.7939560439560439
+    },
+    "frames_meeting_70pct": 52,
+    "median_gap_px_worst_frame": 1.0,
+    "p90_gap_px_worst_frame": 20.0,
+    "worst_frames": [
+     121,
+     120,
+     119,
+     118,
+     122
+    ]
+   },
+   "step_touch": {
+    "frames": 7,
+    "frac_of_sole_columns_with_gap_under_6px": {
+     "min": 0.44063324538258575,
+     "median": 0.49343832020997375
+    },
+    "frames_meeting_70pct": 0,
+    "median_gap_px_worst_frame": 8.0,
+    "p90_gap_px_worst_frame": 28.19999999999999,
+    "worst_frames": [
+     111,
+     112,
+     114,
+     113,
+     115
+    ]
+   },
+   "step_sink_release_only": {
+    "frames": 46,
+    "frac_of_sole_columns_with_gap_under_6px": {
+     "min": 0.6931506849315069,
+     "median": 0.7969934582284497
+    },
+    "frames_meeting_70pct": 45,
+    "median_gap_px_worst_frame": 1.0,
+    "p90_gap_px_worst_frame": 19.0,
+    "worst_frames": [
+     178,
+     177,
+     133,
+     176,
+     134
+    ]
+   },
+   "toe_test_all_contact": {
+    "frames": 23,
+    "frac_of_sole_columns_with_gap_under_6px": {
+     "min": 0.36904761904761907,
+     "median": 0.6286549707602339
+    },
+    "frames_meeting_70pct": 2,
+    "median_gap_px_worst_frame": 22.0,
+    "p90_gap_px_worst_frame": 58.30000000000001,
+    "worst_frames": [
+     254,
+     233,
+     232,
+     235,
+     234
+    ]
+   },
+   "per_frame": [
+    {
+     "n": 111,
+     "state": "touch",
+     "frac": 0.441,
+     "median": 8.0,
+     "p90": 28.19999999999999
+    },
+    {
+     "n": 112,
+     "state": "touch",
+     "frac": 0.441,
+     "median": 7.0,
+     "p90": 26.399999999999977
+    },
+    {
+     "n": 113,
+     "state": "touch",
+     "frac": 0.493,
+     "median": 7.0,
+     "p90": 22.0
+    },
+    {
+     "n": 114,
+     "state": "touch",
+     "frac": 0.488,
+     "median": 7.0,
+     "p90": 19.0
+    },
+    {
+     "n": 115,
+     "state": "touch",
+     "frac": 0.496,
+     "median": 6.0,
+     "p90": 18.0
+    },
+    {
+     "n": 116,
+     "state": "touch",
+     "frac": 0.589,
+     "median": 1.0,
+     "p90": 17.600000000000023
+    },
+    {
+     "n": 117,
+     "state": "touch",
+     "frac": 0.596,
+     "median": 1.0,
+     "p90": 17.0
+    },
+    {
+     "n": 118,
+     "state": "bear",
+     "frac": 0.627,
+     "median": 1.0,
+     "p90": 16.0
+    },
+    {
+     "n": 119,
+     "state": "bear",
+     "frac": 0.622,
+     "median": 1.0,
+     "p90": 16.0
+    },
+    {
+     "n": 120,
+     "state": "bear",
+     "frac": 0.62,
+     "median": 1.0,
+     "p90": 18.0
+    },
+    {
+     "n": 121,
+     "state": "bear",
+     "frac": 0.617,
+     "median": 0.5,
+     "p90": 18.0
+    },
+    {
+     "n": 122,
+     "state": "bear",
+     "frac": 0.668,
+     "median": 0.0,
+     "p90": 17.0
+    },
+    {
+     "n": 123,
+     "state": "bear",
+     "frac": 0.672,
+     "median": 0.0,
+     "p90": 17.0
+    },
+    {
+     "n": 124,
+     "state": "bear",
+     "frac": 0.726,
+     "median": 0.0,
+     "p90": 17.0
+    },
+    {
+     "n": 125,
+     "state": "bear",
+     "frac": 0.732,
+     "median": 0.0,
+     "p90": 17.0
+    },
+    {
+     "n": 126,
+     "state": "bear",
+     "frac": 0.713,
+     "median": 0.0,
+     "p90": 18.0
+    },
+    {
+     "n": 127,
+     "state": "bear",
+     "frac": 0.719,
+     "median": 0.0,
+     "p90": 17.0
+    },
+    {
+     "n": 128,
+     "state": "bear",
+     "frac": 0.676,
+     "median": 1.0,
+     "p90": 20.0
+    },
+    {
+     "n": 129,
+     "state": "bear",
+     "frac": 0.689,
+     "median": 1.0,
+     "p90": 20.0
+    },
+    {
+     "n": 130,
+     "state": "bear",
+     "frac": 0.763,
+     "median": 1.0,
+     "p90": 19.0
+    },
+    {
+     "n": 131,
+     "state": "bear",
+     "frac": 0.768,
+     "median": 0.0,
+     "p90": 19.0
+    },
+    {
+     "n": 132,
+     "state": "bear",
+     "frac": 0.715,
+     "median": 1.0,
+     "p90": 19.0
+    },
+    {
+     "n": 133,
+     "state": "sink",
+     "frac": 0.717,
+     "median": 0.0,
+     "p90": 19.0
+    },
+    {
+     "n": 134,
+     "state": "sink",
+     "frac": 0.756,
+     "median": 0.0,
+     "p90": 17.0
+    },
+    {
+     "n": 135,
+     "state": "sink",
+     "frac": 0.756,
+     "median": 0.0,
+     "p90": 17.0
+    },
+    {
+     "n": 136,
+     "state": "sink",
+     "frac": 0.796,
+     "median": 0.0,
+     "p90": 17.0
+    },
+    {
+     "n": 137,
+     "state": "sink",
+     "frac": 0.796,
+     "median": 0.0,
+     "p90": 16.0
+    },
+    {
+     "n": 138,
+     "state": "sink",
+     "frac": 0.763,
+     "median": 0.0,
+     "p90": 16.0
+    },
+    {
+     "n": 139,
+     "state": "sink",
+     "frac": 0.768,
+     "median": 0.0,
+     "p90": 16.0
+    },
+    {
+     "n": 140,
+     "state": "sink",
+     "frac": 0.83,
+     "median": 0.0,
+     "p90": 14.0
+    },
+    {
+     "n": 141,
+     "state": "sink",
+     "frac": 0.836,
+     "median": 0.0,
+     "p90": 14.0
+    },
+    {
+     "n": 142,
+     "state": "sink",
+     "frac": 0.771,
+     "median": 0.0,
+     "p90": 16.0
+    },
+    {
+     "n": 143,
+     "state": "sink",
+     "frac": 0.776,
+     "median": 0.0,
+     "p90": 16.0
+    },
+    {
+     "n": 144,
+     "state": "sink",
+     "frac": 0.804,
+     "median": 0.0,
+     "p90": 16.0
+    },
+    {
+     "n": 145,
+     "state": "sink",
+     "frac": 0.809,
+     "median": 0.0,
+     "p90": 16.0
+    },
+    {
+     "n": 146,
+     "state": "sink",
+     "frac": 0.795,
+     "median": 0.0,
+     "p90": 16.0
+    },
+    {
+     "n": 147,
+     "state": "sink",
+     "frac": 0.792,
+     "median": 0.0,
+     "p90": 16.0
+    },
+    {
+     "n": 148,
+     "state": "sink",
+     "frac": 0.777,
+     "median": 0.0,
+     "p90": 19.0
+    },
+    {
+     "n": 149,
+     "state": "sink",
+     "frac": 0.785,
+     "median": 0.0,
+     "p90": 19.0
+    },
+    {
+     "n": 150,
+     "state": "sink",
+     "frac": 0.843,
+     "median": 0.0,
+     "p90": 19.0
+    },
+    {
+     "n": 151,
+     "state": "sink",
+     "frac": 0.843,
+     "median": 0.0,
+     "p90": 18.0
+    },
+    {
+     "n": 152,
+     "state": "sink",
+     "frac": 0.78,
+     "median": 0.0,
+     "p90": 19.0
+    },
+    {
+     "n": 153,
+     "state": "sink",
+     "frac": 0.774,
+     "median": 0.0,
+     "p90": 19.0
+    },
+    {
+     "n": 154,
+     "state": "sink",
+     "frac": 0.865,
+     "median": 0.0,
+     "p90": 15.0
+    },
+    {
+     "n": 155,
+     "state": "sink",
+     "frac": 0.865,
+     "median": 0.0,
+     "p90": 15.0
+    },
+    {
+     "n": 156,
+     "state": "sink",
+     "frac": 0.892,
+     "median": 0.0,
+     "p90": 12.900000000000034
+    },
+    {
+     "n": 157,
+     "state": "sink",
+     "frac": 0.892,
+     "median": 0.0,
+     "p90": 12.0
+    },
+    {
+     "n": 158,
+     "state": "sink",
+     "frac": 0.892,
+     "median": 0.0,
+     "p90": 12.900000000000034
+    },
+    {
+     "n": 159,
+     "state": "sink",
+     "frac": 0.892,
+     "median": 0.0,
+     "p90": 12.0
+    },
+    {
+     "n": 160,
+     "state": "sink",
+     "frac": 0.818,
+     "median": 0.0,
+     "p90": 14.199999999999989
+    },
+    {
+     "n": 161,
+     "state": "sink",
+     "frac": 0.818,
+     "median": 0.0,
+     "p90": 14.300000000000011
+    },
+    {
+     "n": 162,
+     "state": "sink",
+     "frac": 0.833,
+     "median": 0.0,
+     "p90": 15.600000000000023
+    },
+    {
+     "n": 163,
+     "state": "sink",
+     "frac": 0.832,
+     "median": 0.0,
+     "p90": 15.0
+    },
+    {
+     "n": 164,
+     "state": "sink",
+     "frac": 0.819,
+     "median": 0.0,
+     "p90": 15.0
+    },
+    {
+     "n": 165,
+     "state": "release",
+     "frac": 0.819,
+     "median": 0.0,
+     "p90": 16.0
+    },
+    {
+     "n": 166,
+     "state": "release",
+     "frac": 0.796,
+     "median": 0.0,
+     "p90": 16.0
+    },
+    {
+     "n": 167,
+     "state": "release",
+     "frac": 0.794,
+     "median": 0.0,
+     "p90": 16.0
+    },
+    {
+     "n": 168,
+     "state": "release",
+     "frac": 0.794,
+     "median": 0.0,
+     "p90": 16.0
+    },
+    {
+     "n": 169,
+     "state": "release",
+     "frac": 0.795,
+     "median": 0.0,
+     "p90": 16.0
+    },
+    {
+     "n": 170,
+     "state": "release",
+     "frac": 0.798,
+     "median": 0.0,
+     "p90": 16.0
+    },
+    {
+     "n": 171,
+     "state": "release",
+     "frac": 0.796,
+     "median": 0.0,
+     "p90": 15.0
+    },
+    {
+     "n": 172,
+     "state": "release",
+     "frac": 0.817,
+     "median": 0.0,
+     "p90": 15.0
+    },
+    {
+     "n": 173,
+     "state": "release",
+     "frac": 0.818,
+     "median": 0.0,
+     "p90": 15.0
+    },
+    {
+     "n": 174,
+     "state": "release",
+     "frac": 0.819,
+     "median": 0.0,
+     "p90": 15.0
+    },
+    {
+     "n": 175,
+     "state": "release",
+     "frac": 0.813,
+     "median": 0.0,
+     "p90": 15.0
+    },
+    {
+     "n": 176,
+     "state": "release",
+     "frac": 0.748,
+     "median": 0.0,
+     "p90": 14.0
+    },
+    {
+     "n": 177,
+     "state": "release",
+     "frac": 0.712,
+     "median": 0.0,
+     "p90": 16.0
+    },
+    {
+     "n": 178,
+     "state": "release",
+     "frac": 0.693,
+     "median": 1.0,
+     "p90": 17.0
+    },
+    {
+     "n": 232,
+     "state": "touch",
+     "frac": 0.371,
+     "median": 22.0,
+     "p90": 58.30000000000001
+    },
+    {
+     "n": 233,
+     "state": "touch",
+     "frac": 0.37,
+     "median": 22.0,
+     "p90": 57.0
+    },
+    {
+     "n": 234,
+     "state": "touch",
+     "frac": 0.408,
+     "median": 12.0,
+     "p90": 48.30000000000001
+    },
+    {
+     "n": 235,
+     "state": "touch",
+     "frac": 0.402,
+     "median": 7.0,
+     "p90": 40.0
+    },
+    {
+     "n": 236,
+     "state": "touch",
+     "frac": 0.551,
+     "median": 5.0,
+     "p90": 33.0
+    },
+    {
+     "n": 237,
+     "state": "touch",
+     "frac": 0.615,
+     "median": 3.0,
+     "p90": 28.100000000000023
+    },
+    {
+     "n": 238,
+     "state": "touch",
+     "frac": 0.666,
+     "median": 2.0,
+     "p90": 21.0
+    },
+    {
+     "n": 239,
+     "state": "bear",
+     "frac": 0.697,
+     "median": 2.0,
+     "p90": 19.0
+    },
+    {
+     "n": 240,
+     "state": "bear",
+     "frac": 0.59,
+     "median": 3.0,
+     "p90": 22.0
+    },
+    {
+     "n": 241,
+     "state": "bear",
+     "frac": 0.606,
+     "median": 3.0,
+     "p90": 22.0
+    },
+    {
+     "n": 242,
+     "state": "bear",
+     "frac": 0.653,
+     "median": 2.0,
+     "p90": 21.0
+    },
+    {
+     "n": 243,
+     "state": "bear",
+     "frac": 0.689,
+     "median": 2.0,
+     "p90": 21.0
+    },
+    {
+     "n": 244,
+     "state": "bear",
+     "frac": 0.617,
+     "median": 3.0,
+     "p90": 21.0
+    },
+    {
+     "n": 245,
+     "state": "bear",
+     "frac": 0.629,
+     "median": 3.0,
+     "p90": 21.0
+    },
+    {
+     "n": 246,
+     "state": "bear",
+     "frac": 0.641,
+     "median": 1.0,
+     "p90": 18.0
+    },
+    {
+     "n": 247,
+     "state": "bear",
+     "frac": 0.672,
+     "median": 0.0,
+     "p90": 18.0
+    },
+    {
+     "n": 248,
+     "state": "bear",
+     "frac": 0.719,
+     "median": 0.0,
+     "p90": 18.0
+    },
+    {
+     "n": 249,
+     "state": "release",
+     "frac": 0.722,
+     "median": 0.0,
+     "p90": 18.0
+    },
+    {
+     "n": 250,
+     "state": "release",
+     "frac": 0.658,
+     "median": 0.0,
+     "p90": 18.0
+    },
+    {
+     "n": 251,
+     "state": "release",
+     "frac": 0.638,
+     "median": 0.0,
+     "p90": 18.0
+    },
+    {
+     "n": 252,
+     "state": "release",
+     "frac": 0.698,
+     "median": 0.0,
+     "p90": 18.0
+    },
+    {
+     "n": 253,
+     "state": "release",
+     "frac": 0.599,
+     "median": 2.0,
+     "p90": 19.0
+    },
+    {
+     "n": 254,
+     "state": "release",
+     "frac": 0.369,
+     "median": 12.0,
+     "p90": 32.5
+    }
+   ]
+  },
+  "planted_foot_rendered": {
+   "flat_locked_frames_in_close": 120,
+   "rendered_toe_tip_range_px": [
+    0,
+    0
+   ],
+   "distinct_prints": 1,
+   "bar_px": 1.5,
+   "method": "rightmost and lowest pixel of the placed left-shoe alpha (> 0.5), whole pixels",
+   "passed": true
+  },
+  "S212_r1": {
+   "predictions_written_utc": "2026-12-04T19:37:39Z",
+   "band_py_sha256_before_collider": "92b99a6c8461d5f12e90856354e2d8cb72b615a472af602f3665637eef40e1f3",
+   "band_py_sha256_now": "0711359f4310db49513eb5cb15b49e077fd8e5f1c843d381af40c93a9d499bec",
+   "predicted": {
+    "H1 picture": "no contact, line displacement exactly 0, the foot goes through to the reach limit",
+    "H2 slack cord": "contact; the abort fires earlier than in H3 or within 5 frames of it; the line is left more than 1 px low for good",
+    "H3 band, tension 0": {
+     "abort": "fires: ankle sink passes 12.5 px before frame 60 of the ramp (hand estimate of full-weight sink 13 to 18 px, deeper at the heel than under the old spread load of 14.7)",
+     "pitch_at_release_deg": "+2 to +16, toe down (moment balance: heel reaction 0.61 F against a steep short left limb, toe 0.39 F against a long shallow right limb gives sin p about 0.16)",
+     "contact": "the cord lies along the sole: paper gap under 6 screen px (0.28 world px) along at least 70 percent of the sole in bear, sink and release. I am least sure of this one: the cut-out sole is not straight.",
+     "after_release": "line back within 0.5 px of SLACK inside 60 frames"
+    },
+    "H3 band, tension 1": "same player bears full weight; no abort; ankle sink 1.0 to 2.5 px"
+   },
+   "actual": {
+    "H1 picture": {
+     "line_disp_max": 0.0,
+     "states": [
+      "hang",
+      "home",
+      "reach",
+      "recoil",
+      "set",
+      "stand"
+     ]
+    },
+    "H2 slack cord": {
+     "release_frame": 160,
+     "line_left_low_px": 3.1400999999999897
+    },
+    "H3 band, tension 0": {
+     "release_frame": 165,
+     "ramp_frame_at_abort": 44,
+     "ankle_sink_max": 13.5955,
+     "pitch_at_release_deg": 12.082,
+     "cause": "sink 12.58 px > 12.5 before full weight",
+     "contact_frac_min_bear_sink_release": 0.6170212765957447,
+     "line_max_abs_disp_60_frames_after_release_end": 1.452699999999993,
+     "first_frame_within_0p5": 216
+    },
+    "H3 band, tension 1": {
+     "states": [
+      "bear",
+      "hold",
+      "reach",
+      "stand",
+      "touch"
+     ],
+     "ankle_sink_max": 3.1764,
+     "trace": "traces/take_H3_tension1.json"
+    }
+   },
+   "tuning_statement": "EA0 250 and the 12.5 px abort threshold were set by hand in r0, after the first predictions, so that the step fails. r1 changed no band parameter after these predictions were written; the collider constants (SOLE_K 3000 then 1500, SOLE_C added, touch placed one frame early) were changed once after the first collider run blew up numerically (bounce, then divergence at frame 174). That first run was printed to the console and not saved."
+  },
+  "S001_snapshot": {
+   "snapshot_file": "traces/snapshot.json",
+   "snapshot_sha256": "7e1de6080f2b0a27bc718c2685f20cd4fef4dbdf017f66920b67cb3b76feebf8",
+   "restored_before_each_take": true,
+   "frame0_top_identical": true,
+   "attempt_1_input_identical": true,
+   "attempt_2_curve_identical": true,
+   "attempt_2_started_at": {
+    "H1": 207,
+    "H2": 207,
+    "H3": 212
+   },
+   "note": "the second attempt (toe test) begins when the foot is home again, which depends on the world; its commanded curve is the same in each"
+  },
+  "activity": {
+   "mean_abs_frame_difference": {
+    "close_min": 0.0,
+    "wide_min": 0.018555772569444445,
+    "wide_median": 0.21060619212962964
+   },
+   "frames_below_0p05": 30,
+   "frames_below_0p05_list": [
+    1,
+    2,
+    3,
+    5,
+    7,
+    9,
+    11,
+    13,
+    37,
+    38,
+    39,
+    41,
+    42,
+    43,
+    44,
+    45,
+    47,
+    49,
+    51,
+    53,
+    55,
+    57,
+    58,
+    59,
+    299,
+    300,
+    301,
+    305,
+    307,
+    309
+   ],
+   "wide_shot_frames": 50
+  }
+ }
+}

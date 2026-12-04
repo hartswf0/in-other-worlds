@@ -1,44 +1,58 @@
-# Cell 2, put-back: proof
+# Cell 2, put-back: proof (repair r1)
 
-Numbers are in `proof.json`, `state/miss.json`, `state/line_visibility.json`, `state/render_log.json`. Nobody has seen this at speed or with sound; frames were looked at as stills and strips.
+Numbers: `proof.json`, `state/miss.json` (r0, untouched), `state/miss-r0-refiling.json`, `state/miss-r1.json`, `state/miss-r2.json`, `state/render_log_r1.json`. Nobody has seen this at speed or with sound; frames were looked at as stills and strips. r0 is kept as `clip-r0.mp4`.
 
-## Result first
+## What changed, and what did not
 
-The second cup does **not** miss. By the criterion frozen in `predictions.json`, cup 2's resting foot centre is 0.75 source px from cup 1's (threshold 2.0). The outcome is filed as **H-hit: confirm; H-miss: refute** (measured). No crescent is drawn. An amendment is filed in `../../amendments.md`. The scene as delivered shows the cup put back twice and the mark hidden both times.
+No miss is staged. The footage still does not support "cup 2 lands beside ring 1". The cell is re-planned on the critic's alternative route: the wheel head in the 1926 print already carries a pale oval mark where earlier cups stood (31 x 14 source px, twice the width of the cup foot). Its contour, measured from the bare-wheel frames, goes on the sheet as a black line when the lift first bares the wheel, and stays.
+
+On screen now: (a) the lift tail-first, close: the cup comes down on its own small ring and covers it; clean sheet. (b) hard cut, same framing, forward: she lifts it; cut wide, her arm reaches left across the bare wheel and the pale mark is there, photographic, with its line round it and paper inside ring 1; cut close on the mark alone (12 frames); her hand brings cup 2 down onto it. (c) cut closer: the foot (a third of the frame) standing inside a line ring twice its width.
+
+Two put-backs, two end pictures: the first ends with no line on the sheet; the second ends with the cup standing in the outline of a mark it does not cover.
 
 ## S198 Discriminating Experiment Engine
 
-- Done: two rivals, quantity, threshold, controls and falsifiers written to `predictions.json` before any position was measured (sha256 6127dda6..., in `predictions.sha256`). Then `build/measure.py`.
-- Test: file time and hash of `predictions.json` earlier than `state/miss.json`. Result: true, hash matches (structurally verified).
-- Measured: cup 1 median (111.19, 166.62), cup 2 median (110.46, 166.79), d = 0.75 px. Scatter of the foot centre at rest 1.6 px in x for cup 1, 1.9 px for cup 2: the cup rides the turning wheel and its foot wanders about +-3 px.
-- Not clean: d is below the noise floor as well as below the threshold, so "hit" means "cannot be told from the first placement", not "identical". The stabiliser is the fixed bench, not the wheel head (too low in contrast to find to 1 px).
-- Exploratory, not a test: cup 2's first resting frames against cup 1's last give 2.75 px (local scatter 0.2-0.5 px). I saw this before stating it, so it confirms nothing. It is in `miss.json` under `exploratory_not_preregistered` and in the amendment.
+Three files, each frozen before its measurement; `proof.json` S198 has times and hashes; order true for all three (structurally verified).
+
+- r0 (`predictions.json`, untouched): d = 0.75 px. **Refiled INCONCLUSIVE** in `state/miss-r0-refiling.json`, strictly by the frozen controls: the wheel head could not be located to 1 px and d is under 3x scatter. The r0 "H-hit confirm" was too strong and is withdrawn. `state/miss.json` is left as it was.
+- r1 (`predictions-r1.json`): the preferred route. Lift-instant ring against landing-instant foot, on a placement not yet seen. **NOT RUN**: the only other moving POTTERY material in the cache (loop 5b9312ac, 3 s) shows a saucer set once on a bare wheel; no lift followed by a set-down. The full reel cannot be downloaded from here. The r0 exploratory 2.71 px stays unused.
+- r2 (`predictions-r2.json`): do the cups land on the centre of the older mark? e1 = 7.76 px, e2 = 7.66 px, sigma 0.9 and 1.0 (measured). By the frozen wording: **H3-beside confirm**. Two things against it, both written into `state/miss-r2.json`: (1) the mark matte had two components over 20 px, and my frozen text says "not one connected region" means inconclusive, so a strict reader files it **inconclusive**; (2) nearly all of e is in y, where my estimator compares the foot's bottom edge with the middle of an oval, unlike points; corrected it is about 4 px, and in x the offsets are -1.6 and +1.2 px. e1 and e2 differ by 0.1 px: **the two put-backs cannot be told apart against the older mark either**, as I guessed in advance.
+
+So no measurement here separates where cup 1 stood from where cup 2 landed. That is the finding and it is the third time.
 
 ## S049 Reversible Cinema Apparatus
 
-- Done: one strip of 35 stabilised frames (clip frames 190-258, every second), run through the same renderer in two transport modes: tail-first for shot (a), head-first for the start of shot (b), each frame held for two.
-- Test: output frame hashes of (a) equal those of (b) in exactly reversed order, count preserved; re-hashed from the PNGs on disk. Result: 70 = 70 frames, 35 distinct, order reversed true, hashes equal true (measured).
-- Not done: nothing is claimed about the Cinematographe itself. Sound is not reversed.
+- Done: one strip of 35 stabilised frames (clip 190-258, even), through the same renderer in two transport modes, each frame held for two.
+- Test: hashes of film frames 12-81 equal those of 84-153 in exactly reversed order; count 70 = 70, 35 distinct; re-hashed from PNGs on disk and equal to the log. Result: true (measured).
+- Not done: nothing about the Cinematographe itself. Sound is not reversed.
 
 ## S043 Dual Exhibit Verifier
 
-Same framing (source window x 40-175, y 62-197), two records, no combined score (measured):
+Same framing for both landings (window M, 64 source px, 15x); two records, no combined score (measured from the render's own masks, `render_log_r1.json`):
 
-| outcome | film frames | registration error | ring line visible |
+| outcome | film frames | registration error | line visible |
 |---|---|---|---|
-| reversed (tail-first) | 12-83 | 0 px (same frames) | no, for 40 consecutive frames after landing (longest clean run in the shot 56); visible while the cup is still in the air and in 2 frames at clip frame 196 (110 px, a matte dropout at the foot) |
-| forward, cup 2 | 190-227, close 228-311 | 0.75 source px = 5 px on screen in (b), 14 px in (c) | no at rest in (b); in (c) 4 of 84 frames show up to 28 of 3060 line px |
+| reversed, cup 1 onto its own ring | 12-83 | 0 px against ring 1 (same frames) | ring 1: no, for 56 consecutive frames from frame 18; 29 px show in frames 74-75 (matte dropout). Older mark: not yet on the sheet |
+| forward, cup 2 as set down in 1926 | 182-221, close 222-311 | 0.75 px against ring 1 (inside noise); 7.7 px from the older mark's centre (see caveat above) | ring 1: no in 90 of 98 resting frames; peeks in 8 frames, at most 156 of 3155 line px. Older mark: yes in every resting frame, 2358 to 10878 of 16153 line px |
 
-The bar asked for a visible crescent in the forward row. There is none, and that is the finding.
-
-A second exhibit, not in the clip: with ring 1 taken as the *median* foot matte (15 px wide, nearer the foot's real size) instead of the always-covered core (7 px wide), the line shows in about half of the reversed hold frames and in about 60 percent of shot (c) (up to 3176 of 5308 px). So whether a crescent shows depends on how the ring is defined, more than on where the cup lands. I used the conservative definition and say so.
+**The owed bar is not met as written.** It asked for the forward outcome to show a crescent of ring 1 with its measured miss. There is none. The visible line in the forward row is a different trace (the older mark), and it is visible because it is wider than the foot, not because cup 2 landed differently. The earlier second exhibit stands: whether a ring-1 crescent shows depends on how ring 1 is defined more than on the landing. Gap between the cut-out and the older-mark line in shot c, at the row where it is widest: 308 px on the right and 7 px on the left in film frame 262, 258 px and 12 px in frame 300 (measured on the rendered frames; foot about 330 px wide, mark 642 px). So at those moments the foot stands at the left end of the mark and a paper-filled crescent over 90 px wide is open on its right. The foot rides about +-3 source px on the turning wheel, so this one-sidedness comes and goes; it is not a landing offset and is not claimed as one.
 
 ## B31 Alpha Matting
 
-- Done: trimap by two thresholds above a plate of the empty bench, fractional alpha between, foreground colour recovered by subtracting the plate's share, premultiplied over paper. Edge hardened to a 1-2 px cut after upscaling.
-- Test on three stress frames (clip 236 cup at rest, 330 hand and cup, 352 close foot), on paper and on black: no edge pixel lighter or darker than both its own foreground and the ground (max overshoot below 0 levels), none more coloured than the ground (measured). Stills in `layers/stress_*.png`; looked at, no light or coloured fringe seen (perceptually judged).
-- Failed: around film frames 180-190 (hand arriving with cup 2) the matte breaks into a notch and loose patches where the arm crosses the plate seam. Her hair is dark on a dark wall and is not recovered; the hairline in the brief does not exist in this cut-out. Her face is mostly outside the close framing. Matte edges at the foot flicker by a pixel or two from frame to frame. No SAM, and GrabCut was not used.
+- Done: trimap by two thresholds above an empty-bench plate, fractional alpha between, foreground recovered by subtracting the plate's share, premultiplied over paper; r1 adds a 3x3 median on recovered colour, closing, dropping of loose components, and a fill of small enclosed dropouts in clip frames 340-350. No SAM (none installed); GrabCut not used.
+- Test, replaced: on the **delivered H.264 frames** (film frames 60 cup at rest, 200 hand and cup, 262 close foot and line), and on the same three frames rendered on black and encoded with the same settings. Edge pixels (alpha 0.1-0.9, recovered from the paper and black renders; 5203-6509 per frame) compared channel by channel with the span between their own foreground and the ground, tolerance 8 levels.
+  - On paper: 0 px lighter than the span by more than 8 (max 5), 0 darker (max 5.7), 0 more coloured than the paper (measured).
+  - On black: 1 px lighter by more than 8 in frames 60 and 200 (max 14.9), 0 in 262; 18, 50 and 8 px with a chroma range over 6 (max 14), next to the warm black line (29,22,7), whose own edge pixels were excluded. So: no halo on paper; on black a few dozen faintly warm pixels per frame beside lines (measured). Stills: `layers/stress_r1_*`.
+- Cut rather than repaired: clip frames 300-318 (arm over the tray seam). Still wrong: her hair and face are not in this cell; cut-out edges wobble by a pixel or two between frames; at 15x and 21x from a 320x240 print the cup and hand are smooth grey shapes with little inner detail. The hand reads as a hand in frames 182-200 (knuckles and finger gaps), less so at 202-210 (perceptually judged).
+
+## Sound
+
+Room bed only (Command Performance 1942, 0.5-13.5 s, forward): mean -30 dB, never below -55 dB over any 50 ms (measured from samples; not listened to). The press-lid transients are gone. The set-downs make no sound of their own; I did not find a ceramic sound in the time.
 
 ## Perceptual
 
-From `cause-strip.png` (silent, no text) I judge a stranger would say: a cup is set on a small mark by a hand, taken away, the mark is there, another cup is set on it. They would not say "once beside it", because it is not beside it. Not tested on a fresh reader by me.
+From `cause-strip.png` (silent, textless) I judge a stranger would say: a cup comes down on a small mark and hides it; it is lifted; an arm reaches away; there is a grey oval stain on the turntable; a hand sets a cup on it; the cup stands inside a ring bigger than its foot. They would say "put back twice". They would not say "once on its mark and once beside it"; nearer "the second time it is standing in a bigger mark". Not tested on a fresh reader by me. The bar as frozen is not met; the proposed rewording is in `../../amendments.md`.
+
+## Weakest point
+
+The difference between the two end pictures comes from when the older mark's line enters the sheet (my rule: at the first bare-wheel frame in forward time), not from anything the woman does differently. Nothing in this cell is seen to go otherwise by her hand. Marks 58 and 80 are enacted only in the weak sense that an older mark is left standing beside the newer one.

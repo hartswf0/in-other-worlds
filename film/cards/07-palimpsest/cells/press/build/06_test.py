@@ -1,7 +1,7 @@
 """Contract tests (S131), pulse table (B4), final-frame geometry. Writes state/tests.json. Exit 1 on any automated failure."""
 import json, os, glob, sys, hashlib
 from common import *
-C = json.load(open(os.path.join(HERE, 'contract.json'))); log = json.load(open(os.path.join(CELL, 'state/render_log.json')))
+C = json.load(open(os.path.join(HERE, 'contract-r1.json'))); assert C['must_preserve'][0]['value'] == RING, 'contract value and build disagree'; log = json.load(open(os.path.join(CELL, 'state/render_log.json')))
 ringL = circle_cov(RING, CARDVIEW, 'line'); aL = circle_cov(A, CARDVIEW, 'line'); core = ringL >= .999; coreA = (aL >= .999) & (ringL == 0)
 yy, xx = np.mgrid[0:960, 0:960]; dR = np.hypot(xx + .5 + 960 - RING['cx'], yy + .5 + 960 - RING['cy']); dD = np.hypot(xx + .5 + 960 - DISC['cx'], yy + .5 + 960 - DISC['cy'])
 lines = (ringL > 0) | (aL > 0)
@@ -26,7 +26,7 @@ for f in sorted(glob.glob(os.path.join(SRC, 'prints-card/*.png'))):
                     ok=bool(p1 and p6 and p3 >= .95 and ok4 and p5 >= .999)))
 ok = all(r['ok'] for r in res) and len(sets) == 1
 # B4 pulse
-pulse = log['pulse']; imgs = [p for p in pulse if p['kind'] != 'pool']; holds = [p for p in pulse if p['kind'] == 'hold']
+pulse = log['pulse']; imgs = pulse; holds = [p for p in pulse if p['kind'] == 'hold']
 b4 = dict(images=len(imgs), holds=len(holds), hold_frames=[h['frames'] for h in holds], non_hold_frames=sorted(set(p['frames'] for p in imgs if p['kind'] == 'print')),
           total_frames=sum(p['frames'] for p in pulse), ok=bool(25 <= len(imgs) <= 50 and len(holds) == 2 and all(h['frames'] >= 18 for h in holds) and all(2 <= p['frames'] <= 4 for p in imgs if p['kind'] == 'print')))
 # every film frame of the run in card view: ring core black
@@ -45,16 +45,30 @@ def fit(c0):   # least-squares circle through black pixels near the nominal line
 fa, fb = fit(A), fit(RING); G0 = json.load(open(os.path.join(CARD, 'ref/geometry.json')))['frame_960']
 dev = lambda m, g: dict(measured=[round(v, 1) for v in m], card=[g['cx'], g['cy'], g['r']], centre_dev_pct=round(float(np.hypot(m[0] - g['cx'], m[1] - g['cy'])) / 9.6, 2), radius_dev_pct=round(abs(m[2] - g['r']) / 9.6, 2))
 final = dict(A=dev(fa, G0['A']), disc=dev((ox + .5, oy + .5, orr), G0['disc']), ring_B=dev(fb, G0['B']),
-    miss=dict(measured_in_frame_px=round(float(np.hypot(fb[0] - ox - .5, fb[1] - oy - .5)), 1), from_state_miss_json_px=round(MISS_LEN, 2), card_px=round(float(np.hypot(599 - 487, 547 - 518)), 1), rotation_deg=round(MISS_ROT_DEG, 2)),
+    miss=dict(measured_in_frame_px=round(float(np.hypot(fb[0] - ox - .5, fb[1] - oy - .5)), 1), from_state_miss_json_px=round(MISS_LEN, 2), card_px=round(float(np.hypot(599 - 487, 547 - 518)), 1), rotation_deg=0.0, direction='own (exploratory vector), not the card direction', status='exploratory, not preregistered', one_sd_plan_px=[round(v, 1) for v in OFF_SD]),
     colours=dict(non_paper_black_ochre_fraction=float(((~isp(im)) & (blk == 0) & (np.abs(im.astype(int) - OCHRE).max(2) >= 45)).mean())),
     type_or_other_marks='none drawn by the build (structurally verified: the frame is paper + ochre disc + two lines)')
 final['ok'] = bool(final['A']['centre_dev_pct'] <= 3 and final['A']['radius_dev_pct'] <= 3 and final['disc']['centre_dev_pct'] <= 3 and final['disc']['radius_dev_pct'] <= 3 and final['ring_B']['radius_dev_pct'] <= 3)
-final['note'] = 'ring B centre departs from the card by the difference between the card miss (115.7 px) and the measured miss; that is the permitted departure, not a pass of the 3 % bar for that centre'
+final['note'] = 'ring B centre does NOT meet the 3 percent bar: it stands at disc + the exploratory vector in its own direction (down-left), where the card has it to the right. Length %.1f px against the card 115.7 px.' % MISS_LEN
 fr = [hashlib.md5(open(f, 'rb').read()).hexdigest() for f in sorted(glob.glob(os.path.join(SRC, 'frames-press/*.png')))]
-out = dict(contract_sha256=open(os.path.join(HERE, 'contract.sha256')).read().split()[0], prints_tested=len(res), ring_pixel_sets_distinct=len(sets), per_print=res, S131_ok=bool(ok),
-    run_frames_card_view_ring_black=dict(pulse_entries=nrun, ok=bool(run_ok)), B4=b4, final_frame=final, distinct_frames=dict(shot1=len(set(fr[:72])), shot2=len(set(fr[72:96])), total=len(set(fr))),
+# E1-E3: the pressing event
+pr = next(s for s in log['shots'] if s['shot'] == '3 pressing'); F = lambda n: load_rgb(os.path.join(SRC, 'frames-press/%04d.png' % n)); isblk = lambda im: (im == BLACK).all(2)
+e1 = [float(isblk(F(n))[core].mean()) for n in range(pr['first_plan_frame'], pr['first_plan_frame'] + 9)]
+f1 = F(pr['first_pull_frame']); inside = (dR < RING['r'] - STROKE / 2 - 1); pap1 = isp(f1) & inside; dt = cv2.distanceTransform(pap1.astype(np.uint8), cv2.DIST_L2, 5)
+f2 = F(pr['second_pull_frame']); sh = [float(isblk(F(n))[core].mean()) for n in range(pr['shove'][0] - 1, pr['shove'][1] + 1)]
+event = dict(E1_ring_core_black_share_first_9_plan_frames=e1, E1_ok=bool(max(e1) == 0), E2_first_pull=dict(frame=pr['first_pull_frame'], ring_core_black=float(isblk(f1)[core].mean()), widest_paper_gap_inside_ring_px=round(float(2 * dt.max()), 1), paper_px_inside_ring=int(pap1.sum())),
+    E2_ok=bool(2 * dt.max() < 6 and isblk(f1)[core].all()), E3_second_pull=dict(frame=pr['second_pull_frame'], ring_core_black=float(isblk(f2)[core].mean()), crescent_px=int(cres1.sum()), crescent_paper=float(isp(f2)[cres1].mean())),
+    E3_ok=bool(isblk(f2)[core].all() and cres1.sum() > 20000 and isp(f2)[cres1].mean() >= .95), ring_core_uncovered_share_during_shove=[round(v, 3) for v in sh],
+    note='the ring core share rises frame by frame through the shove: the ring is uncovered by the lid moving, not switched on')
+# machine stand-in for P7 (NOT a reader): what is identical in every print of the run at card view
+st = np.stack([load_rgb(f).astype(np.int16) for f in sorted(glob.glob(os.path.join(SRC, 'prints-card/*.png')))]); same = (st.max(0) - st.min(0)).max(2) == 0; dark = same & (st[0].sum(2) < 200)
+cv2.imwrite(os.path.join(CELL, 'state', 'recurs.png'), np.where(dark, 0, np.where(same, 235, 150)).astype(np.uint8))
+p7 = dict(status='NOT RUN: no fresh reader was available to this maker', machine_stand_in=dict(what='pixels identical across all %d prints: black = identical and dark, light = identical paper, grey = varies' % len(st), image='state/recurs.png',
+    identical_dark_px=int(dark.sum()), of_which_ring1_or_wheel_line=float(lines[dark].mean()), varying_px_outside_disc=int((~same & (dD > DISC['r'] + 1)).sum())), evidence='structurally verified; says nothing about what a person names')
+out = dict(revision='r1', event=event, P7=p7, contract_sha256=open(os.path.join(HERE, 'contract-r1.sha256')).read().split()[0], prints_tested=len(res), ring_pixel_sets_distinct=len(sets), per_print=res, S131_ok=bool(ok),
+    run_frames_card_view_ring_black=dict(pulse_entries=nrun, ok=bool(run_ok)), B4=b4, final_frame=final, distinct_frames=dict(shot1=len(set(fr[:64])), shot2=len(set(fr[64:89])), pressing=len(set(fr[89:141])), run=len(set(fr[141:240])), mark=len(set(fr[240:])), total=len(set(fr)), longest_identical_run=max(len(list(g)) for _, g in __import__('itertools').groupby(fr))),
     worst=dict(P3=min(r['P3_crescent_paper'] for r in res), P3_without_margin=min(r['P3_without_margin'] for r in res), P5=min(r['P5_outside_paper'] for r in res)),
     evidence='measured on the build PNG frames (not on the H.264 decode)')
 json.dump(out, open(os.path.join(CELL, 'state/tests.json'), 'w'), indent=1)
 print(json.dumps({k: out[k] for k in out if k != 'per_print'}, indent=1)); bad = [r for r in res if not r['ok']]; print('failing prints', bad[:3])
-sys.exit(0 if ok and b4['ok'] and final['ok'] and run_ok else 1)
+sys.exit(0 if ok and b4['ok'] and final['ok'] and run_ok and event['E1_ok'] and event['E2_ok'] and event['E3_ok'] else 1)

@@ -1,0 +1,164 @@
+{
+ "checkpoint": "r1",
+ "evidence": "measured on build frames unless stated",
+ "ring_registration_at_joins": {
+  "rows": [
+   {
+    "join": "lift -> move 1-2",
+    "frames": [
+     243,
+     244
+    ],
+    "line_iou": 0.704
+   },
+   {
+    "join": "move 1-2 -> put-back",
+    "frames": [
+     263,
+     264
+    ],
+    "line_iou": 1.0
+   },
+   {
+    "join": "put-back -> move 2-3",
+    "frames": [
+     489,
+     490
+    ],
+    "line_iou": 0.29
+   },
+   {
+    "join": "move 2-3 -> cover",
+    "frames": [
+     509,
+     510
+    ],
+    "line_iou": 0.889
+   },
+   {
+    "join": "see-through -> tilt",
+    "frames": [
+     1013,
+     1014
+    ],
+    "line_iou": 0.933
+   },
+   {
+    "join": "tilt -> press plan",
+    "frames": [
+     1059,
+     1149
+    ],
+    "line_iou": 0.6
+   }
+  ],
+  "note": "IoU of dark line pixels in the two frames either side. A move starts one step in, so its first frame is not identical to the frame before. tilt -> press plan compares the tilt hold with the first plan frame, where the arriving lid covers part of the picture."
+ },
+ "cell2": {
+  "window_src": [
+   86,
+   119,
+   50
+  ],
+  "ring_width_fraction_of_frame": 0.339,
+  "ring1_px": 7101,
+  "longest_run_cup_present_zero_line_px": {
+   "frames": 26,
+   "film_frames": [
+    314,
+    339
+   ]
+  },
+  "cup2_at_rest_visible_fraction": {
+   "min": 0.034,
+   "max": 0.432,
+   "frames": 48
+  },
+  "distinct_frames": 55,
+  "reading": "the return by reversal hides the ring; the forward set-down by hand leaves part of it showing, more as the wheel carries the cup round. This is NOT a measured miss: state/miss.json files 0.75 px, inside the scatter. The line shows because the cut-out stands where the footage has it and the ring stays where cup 1 left it."
+ },
+ "plan_reserved_absence": {
+  "frames": 153,
+  "min_paper_fraction_in_B_outside_disc": 1.0,
+  "min_paper_fraction_in_A_outside_disc": 1.0,
+  "excluded": "the lid while it is in the act (film frames 1149-1173: lies; 1174-1179: lifting, its grey pixels excluded) and the x2 close frames of the run (not measured against a mask)",
+  "ring_B_on_every_plan_frame": "drawn last, over lid, print and ochre, from film frame 1149"
+ },
+ "last_frame_vs_card": {
+  "A": {
+   "cx": 426.0,
+   "cy": 482.0,
+   "r": 313.0
+  },
+  "disc": {
+   "cx": 487.0,
+   "cy": 518.0,
+   "r": 241.0
+  },
+  "B": {
+   "cx": 549.4,
+   "cy": 534.2,
+   "r": 248.0
+  },
+  "card_B": {
+   "cx": 599,
+   "cy": 547,
+   "r": 248
+  },
+  "B_centre_off_card_px": 51.2,
+  "B_centre_off_card_fraction_of_frame": 0.053,
+  "offset_in_disc_radii": 0.267,
+  "card_offset_in_disc_radii": 0.47,
+  "camera_turn_deg": -43.55
+ },
+ "distinct_frames": [
+  {
+   "segment": "lift",
+   "frames": 244,
+   "distinct": 90,
+   "longest_hold": 31
+  },
+  {
+   "segment": "move 1-2",
+   "frames": 20,
+   "distinct": 20,
+   "longest_hold": 1
+  },
+  {
+   "segment": "put-back",
+   "frames": 226,
+   "distinct": 55,
+   "longest_hold": 26
+  },
+  {
+   "segment": "move 2-3",
+   "frames": 20,
+   "distinct": 20,
+   "longest_hold": 1
+  },
+  {
+   "segment": "cover",
+   "frames": 264,
+   "distinct": 207,
+   "longest_hold": 24
+  },
+  {
+   "segment": "see-through",
+   "frames": 240,
+   "distinct": 120,
+   "longest_hold": 36
+  },
+  {
+   "segment": "tilt",
+   "frames": 46,
+   "distinct": 36,
+   "longest_hold": 11
+  },
+  {
+   "segment": "press",
+   "frames": 295,
+   "distinct": 144,
+   "longest_hold": 18
+  }
+ ]
+}

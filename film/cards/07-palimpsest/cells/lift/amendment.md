@@ -5,3 +5,12 @@
 3. **strata.json** is at cells/lift/state/strata.json, not at the card-level state/, for the same reason as 1.
 4. **Shot 3.** The source keeps the woman in frame after the lift. To leave the ring alone in the medium shot, her last pose is slid off the sheet as a rigid cut-out (frames 198-209). This is staging, not footage, and is labelled as such.
 5. **Deliverable names.** This cell delivers clip.mp4, build/, ledger.json, proof.md as its task text asked; plan.json names scene.mp4, build.py, proof.json, credits.json. Numbers are in build/proof_numbers.json.
+
+## Added in r1 (repair)
+
+6. **The planned room bed is narration.** `plan.md` names Command Performance (1942) as "room sound for the whole film". Its spectrogram shows speech (harmonic stacks) over most of 1.6-18 s; non-speech gaps are under 1.5 s each. Every cell using it as a bed carries a voice. This cell now uses All My Babies (1953) 0-9.8 s instead. Proposal: the editor checks every bed by spectrogram.
+7. **Lift moved into shot 4.** The plan has the lift in the medium shot 3 and the ring alone in shot 4. The critic asked that shot 4 carry its own cause, so shot 3 now ends on the hand reaching and the lift happens in shot 4's framing. The medium slide-off is gone.
+8. **Ring 1 is under-laid during the lift.** The stage contract says lines are drawn last, over everything. In frames 183-203 ring 1 is withheld where a cut-out covers it, so it comes out from under the hand. From 204 it is drawn last and whole. The wheel line is always drawn last.
+9. **Ring 1 is an ellipse fit, not the raw contour.** The contract says "kept in its measured shape" and "nothing is circle-fitted". The fit is an ellipse to the measured lower arc (not a circle); the raw staircase contour is kept in `build/measured.json` as `ring1_staircase_r0`.
+10. **Contingency.** This cell has only a weak "otherwise" (arm over the place twice, bare the first time, ringed the second). The plan places the film's contingency in cell 2; cells 1 and 2 should be judged as a pair.
+11. **Shot 4 scale.** The ring is 226 px wide, not card scale (496 px), so that the cup and the wheel-line anchor fit in the same framing.

@@ -1,0 +1,20 @@
+{
+ "scion": "S198 Discriminating Experiment Engine, repair round r2 (alternative route: the pale mark already on the bare wheel)",
+ "frozen": "written after predictions-r1 was filed NOT RUN (the continuation loop 5b9312ac holds a different shot: a saucer set once on a bare wheel, no lift followed by a set-down) and before any measurement of the pale mark. Seen so far: contact-sheet thumbnails of clip frames 250-320 in which the bare wheel head shows a pale ring-shaped mark; r0's foot centres. Not yet done: no matte, centroid, size or contour of the pale mark has been computed, and no enlargement of it has been looked at.",
+ "question": "Do the two cups come down on the centre of the mark that earlier cups left on the wheel head, or beside it?",
+ "quantities": {
+  "m": "centroid of the pale-mark matte: pixels of the bench-stabilised bare-wheel median (clip frames 290-316, even frames) brighter than the midpoint between the mark's 95th percentile and the wheel head's median inside the wheel contour; computed at midpoint-5, midpoint, midpoint+5 grey levels",
+  "c1": "cup-1 foot centre, median over its last 12 distinct resting frames before the lift (clip frames 214-236, even)",
+  "c2": "cup-2 foot centre, median over its first 12 distinct resting frames after landing (clip frames 352-374, even)",
+  "e1": "|c1 - m|", "e2": "|c2 - m|", "d2": "|c2 - c1| (the r0 exploratory quantity; already seen at 2.75 px; reported, labelled NOT preregistered)"
+ },
+ "threshold_source_px": 2.0,
+ "noise": "sigma = root-sum-square of the foot-centre std in the window (both axes) and the spread of m across the three thresholds",
+ "rivals": [
+  {"id": "H3-on", "claim": "e1 < 2 px and e2 < 2 px, or neither exceeds 3 sigma", "on_screen": "the old mark's contour sits evenly round each foot; nothing separates the two put-backs; filed as such"},
+  {"id": "H3-beside", "claim": "e1 or e2 >= 2 px and > 3 sigma", "on_screen": "the old mark's measured contour stands off-centre from the foot by e times the shot scale: more of it shows on one side. If e2 differs from e1 by more than 3 sigma the two put-backs differ on screen by that much and no more"}
+ ],
+ "inconclusive_if": ["m moves more than 1 px across the three thresholds", "the mark matte is not one connected region inside the wheel contour", "bench registration scatter over the frames used exceeds 1 px"],
+ "filing": "state/miss-r2.json; confirm / refute / inconclusive; no criterion changed after measuring",
+ "maker_guess": "H3-beside for both cups (a hand centres by eye), with e1 and e2 not separable from each other"
+}
