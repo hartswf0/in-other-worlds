@@ -1,0 +1,43 @@
+{
+ "foraged_candidate": "652e9a2d own track at the three splashes",
+ "rule": "use only if flatness>0.25 and tonal ratio<12 and syllabic share<0.30 (the rule cell 1 stated; measured here on 94 Hz - 6 kHz because the track is band-limited)",
+ "windows": {
+  "boy A splash (src frames 48-66)": {
+   "seconds": 0.6,
+   "rms_dbfs": -28.6,
+   "spectral_flatness_median": 0.003,
+   "tonal_peak_ratio_p90": 42463.4,
+   "syllabic_3_8Hz_share": 0.239,
+   "accepted": false
+  },
+  "boy B splash (114-132)": {
+   "seconds": 0.6,
+   "rms_dbfs": -39.2,
+   "spectral_flatness_median": 0.002,
+   "tonal_peak_ratio_p90": 43390.9,
+   "syllabic_3_8Hz_share": 0.18,
+   "accepted": false
+  },
+  "boy C splash (177-195)": {
+   "seconds": 0.6,
+   "rms_dbfs": -35.7,
+   "spectral_flatness_median": 0.002,
+   "tonal_peak_ratio_p90": 42914.5,
+   "syllabic_3_8Hz_share": 0.524,
+   "accepted": false
+  }
+ },
+ "foraged_used": false,
+ "handmade": [
+  "air bed: band-passed seeded noise 180-2400 Hz",
+  "footfalls: damped partials 150 Hz at trace steps [36, 40, 44, 136, 140, 144]",
+  "plank knocks 118 Hz at [16, 23, 30, 48, 62, 74, 98, 148]",
+  "plank spring tone at [170]",
+  "air tone rising through flight+entry",
+  "splash: noise burst 300-7000 Hz + 62 Hz thump at frame 205",
+  "ring tone 196 Hz at frame 240"
+ ],
+ "min_block_dbfs": -37.1,
+ "longest_below_minus60_s": 0.0,
+ "peak": 0.624
+}

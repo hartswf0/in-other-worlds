@@ -1,0 +1,121 @@
+{
+ "title": "Card 05 style bible: one plate, one filled body",
+ "shape_kit": [
+  {
+   "shape": "diver pose",
+   "count": 211,
+   "source": "cells/as-it-was/layers/diver/*.png via trace.json",
+   "draw": "kit.draw_body(trace_id)",
+   "rule": "photographic grey cut-out, uniform scale and left-right flip only; pivot at matte centroid on the trace position"
+  },
+  {
+   "shape": "outline",
+   "source": "the same diver mattes",
+   "draw": "kit.draw_outline(trace_id)",
+   "rule": "open green contour, 0-3 px, heaviest on the trailing side, nothing on the leading side, bare paper inside"
+  },
+  {
+   "shape": "mast",
+   "source": "cells/as-it-was/layers/mast_top.png, mast_shaft.png",
+   "draw": "kit.draw_mast()",
+   "rule": "hold point world (176,140); never moves"
+  },
+  {
+   "shape": "attendant",
+   "source": "cells/as-it-was/layers/attendant/*.png",
+   "draw": "kit.draw_attendant(f1//3)",
+   "rule": "feet at world (520,505), on threes, faces the tank"
+  },
+  {
+   "shape": "splash",
+   "source": "handmade, kit.draw_splash seed 5",
+   "draw": "kit.draw_splash(f1-212)",
+   "rule": "open green jets from the top of the disc; under rings and disc"
+  },
+  {
+   "shape": "ring",
+   "source": "stage.py",
+   "draw": "stage.draw_rings_and_disc(global frame)",
+   "rule": "opaque ring paper, open green edge, drawn after every body, on twos"
+  },
+  {
+   "shape": "disc",
+   "source": "stage.py",
+   "draw": "stage.draw_rings_and_disc",
+   "rule": "flat ochre at (701.6,409.6) r 112, drawn last, never drawn on"
+  }
+ ],
+ "stage_templates": {
+  "wide": {
+   "cam": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "shows": "whole stage: mast left, disc right, attendant, the arc",
+   "body_px": "112-152"
+  },
+  "close-mast": {
+   "cam": [
+    2.67,
+    -187.5,
+    149.65
+   ],
+   "shows": "mast head and the body standing on it / leaving it",
+   "body_px": "about 356",
+   "note": "scale 2.67 is the close scale cell 1 published (close_climb_cam_scale); the translation is blocking, set here"
+  },
+  "close-disc": {
+   "cam": [
+    2.5,
+    -1200.0,
+    -375.0
+   ],
+   "shows": "the disc, the attendant, the last third of the arc",
+   "body_px": "about 374"
+  }
+ },
+ "blocking_templates": {
+  "ENTRY": {
+   "template": "close-disc",
+   "f1": [
+    190,
+    276
+   ],
+   "beats": "body comes down the arc, goes behind the disc edge at 212, splash 212-, ring at 240"
+  },
+  "ARC": {
+   "template": "wide",
+   "f1": [
+    150,
+    190
+   ],
+   "beats": "body crosses the middle of the arc past its own outlines"
+  },
+  "HEAD": {
+   "template": "close-mast",
+   "f1": [
+    68,
+    100
+   ],
+   "beats": "stands at the mast head (68-84), leaves (84-100)"
+  }
+ },
+ "rules": [
+  "one filled body: exactly one kit.draw_body call per frame; every other diving body is kit.draw_outline",
+  "layer order: paper, outlines, mast, attendant, body, splash, rings, disc",
+  "a close is a uniform scale + translation of the whole stage; the disc never moves in the world",
+  "hard cuts only; a block may be played with direction -1; nothing is redrawn for that",
+  "no type, no black shape, no red, no shadow or grain",
+  "timing: body on ones at the run-1 rate (1.2754 source frames per film frame); attendant on threes; rings on twos"
+ ],
+ "not_enacted": [
+  "face direction states (the body turn is cell 1, B39)",
+  "mouth shapes",
+  "expression atlas",
+  "phoneme chart",
+  "dialogue animation",
+  "the grammar's own proof scene (four figures arguing over a prop)",
+  "comic timing"
+ ]
+}

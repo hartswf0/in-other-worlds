@@ -1,0 +1,155 @@
+{
+ "scion": "S233 Variant Constellation Workshop",
+ "act_trace_sha256": "cd7b44719e0d0f82c2b5332e3f1fc8e593d9f1f73b9e1088a7cea2b4fde357dd",
+ "phases_run1_frames": [
+  84,
+  92,
+  100,
+  108,
+  116,
+  124,
+  132,
+  140,
+  148,
+  156,
+  164,
+  172,
+  180,
+  188,
+  196,
+  204,
+  212,
+  220,
+  228,
+  236
+ ],
+ "evidence_boundary": "Variantology 1 was not available here and no essay was read. The three arrangements are instruments built for this film. Every named resemblance below is a constructed analogy made from general knowledge; none is a documented lineage and none was checked against a source.",
+ "site_dossiers": [
+  {
+   "id": "SITE-plate",
+   "resembles": "chronophotography on a fixed plate (E.-J. Marey, 1880s)",
+   "status": "constructed analogy",
+   "source_consulted": null
+  },
+  {
+   "id": "SITE-grid",
+   "resembles": "serial photographs mounted as a grid of separate frames (E. Muybridge, 1870s-80s)",
+   "status": "constructed analogy",
+   "source_consulted": null
+  },
+  {
+   "id": "SITE-reverse",
+   "resembles": "a film strip run backwards through the projector (early cinema showmen, 1890s)",
+   "status": "constructed analogy",
+   "source_consulted": null
+  }
+ ],
+ "instruments": [
+  {
+   "id": "INS-plate",
+   "site": "SITE-plate",
+   "operation": "accumulate every phase at its own place on one surface (per-pixel minimum = repeated exposure)",
+   "file": "strip_plate.jpg",
+   "sha256": "6aa1f1962196ef30ba3cb264069ee6ea6a01e76f168e4a3bb29204a814613561",
+   "implemented": true
+  },
+  {
+   "id": "INS-grid",
+   "site": "SITE-grid",
+   "operation": "give every phase its own cell, pivot at the cell centre, cells in reading order",
+   "file": "strip_grid.jpg",
+   "sha256": "2e2af3bc4d3a46157728fb5a193cd11a86de38a8f0630518612173cbde556a77",
+   "implemented": true
+  },
+  {
+   "id": "INS-reverse",
+   "site": "SITE-reverse",
+   "operation": "show one phase at a time in succession, order of succession reversed",
+   "file": "reverse_projection.mp4 (128 frames, silent) and strip_reverse.jpg (12 of them)",
+   "sha256": "7bf246168d71a41b037f36f7843910556a88a8f6fd88188fa483df055f8d23b4",
+   "implemented": true
+  }
+ ],
+ "experiments": [
+  {
+   "id": "EXP-order",
+   "question": "what happens to each arrangement when the same trace is fed in descending instead of ascending order?",
+   "results": {
+    "plate": {
+     "ascending_sha": "6aa1f1962196ef30",
+     "descending_sha": "6aa1f1962196ef30",
+     "identical": true,
+     "mean_abs_diff": 0.0
+    },
+    "grid": {
+     "identical": false,
+     "mean_abs_diff": 17.963,
+     "note": "same 20 cells, places exchanged"
+    },
+    "projection": {
+     "identical": false,
+     "mean_abs_diff": 49.068,
+     "note": "same frames, succession exchanged"
+    }
+   },
+   "label": "measured"
+  },
+  {
+   "id": "EXP-place",
+   "question": "where is the body in each?",
+   "results": {
+    "plate": "20 different places; gap between neighbouring phases grows from 23.5 to 39.5 px (speed is legible as spacing)",
+    "grid": "one place: every pivot at its cell centre (path removed by construction)",
+    "projection": "one body per frame at its trace place; the path exists only across frames"
+   },
+   "label": "measured"
+  },
+  {
+   "id": "EXP-pose",
+   "question": "how readable is the turn?",
+   "results": {
+    "plate": "bodies about 112-152 px, overlapping near the mast head",
+    "grid": "body axis angle by cell (deg): [127, 129, 132, 135, 137, 140, 144, 152, 165, 176, 5, 13, 22, 30, 36, 39, 43, 47, 50, 50]",
+    "projection": "one pose at a time, up to 374 px in the closes"
+   },
+   "label": "measured / perceptually judged"
+  },
+  {
+   "id": "EXP-cause",
+   "question": "can the arrangement show an effect before its cause?",
+   "results": {
+    "plate": "no: there is no before",
+    "grid": "only by the convention of reading order",
+    "projection": "yes: in W-order 34 frames show splash jets while the body has not yet come out of the disc; the run-1 frame index falls monotonically in each block: True"
+   },
+   "label": "measured"
+  }
+ ],
+ "comparison": [
+  {
+   "arrangement": "fixed plate",
+   "shows_that_others_cannot": "the whole path at once and speed as the spacing between bodies",
+   "cannot_show": "which way time ran: the plate from the reversed trace is the same picture",
+   "breaks_rule": "20 filled bodies at once (the one-filled rule), so it is not put on screen"
+  },
+  {
+   "arrangement": "grid",
+   "shows_that_others_cannot": "the turn of the body alone, pose against pose at one scale on one pivot",
+   "cannot_show": "the path, the mast, the disc: where he is",
+   "breaks_rule": "20 filled bodies; cells are a diagram"
+  },
+  {
+   "arrangement": "reverse projection",
+   "shows_that_others_cannot": "succession itself: the splash before the entry, the body arriving at the place it left",
+   "cannot_show": "two phases side by side",
+   "breaks_rule": "none: one filled body per frame"
+  }
+ ],
+ "scene_uses": "reverse projection for W-order, over the film's standing plate of open outlines (cell 1's arrangement, which is a fixed plate with every phase but one emptied to an edge).",
+ "why": "It is the only one of the three in which reversal makes a difference that can be seen (EXP-order: the plate is unchanged by it) and the only one that keeps one filled body. The grid is not used on screen at all.",
+ "disagreements_kept": [
+  "Whether the per-pixel minimum is a fair model of a multiply exposed plate was not tested against any plate.",
+  "The strip of 12 stills is read left to right; a reader who reads it right to left gets the control. Only the moving version fixes the direction."
+ ],
+ "open_question": "Which cases or traditions are privileged in the collection's construction? Not answerable here: the volume was not read."
+}

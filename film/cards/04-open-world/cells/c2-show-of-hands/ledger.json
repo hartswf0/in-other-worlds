@@ -1,0 +1,149 @@
+{
+ "cell": "c2-show-of-hands",
+ "foraged": [
+  {
+   "id": "F1",
+   "title": "Space Ship Takeoff, a Technical Fantasy (1937)",
+   "year": 1937,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified. The archive page could not be opened from this environment (proxy refused the host), so the page's rights mark was NOT read; no local index carries a rights field for this film.",
+   "source_url": "https://www.movingimagearchive.com/sources/space-ship-takeoff-a-technical-fantasy?clip=07a81b62-169a-5b38-9d37-28979c87bbc3",
+   "start": 753.82,
+   "end": 759.16,
+   "clip_frames": "f261-f421",
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/07a81b62-169a-5b38-9d37-28979c87bbc3.mp4",
+   "sha256": "e16aac30f059bea8c5c10860848d9c7c730f5cd18e0e00ddeaf509f4d29d6c94",
+   "what_it_shows": "a row of cinema spectators from behind, dark against a bright screen, arms down",
+   "used_as": "the people inside, watching (film frames 0-128). Only the people; the picture on their screen is matted out."
+  },
+  {
+   "id": "F2",
+   "title": "Space Ship Takeoff, a Technical Fantasy (1937)",
+   "year": 1937,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified. The archive page could not be opened from this environment (proxy refused the host), so the page's rights mark was NOT read; no local index carries a rights field for this film.",
+   "source_url": "https://www.movingimagearchive.com/sources/space-ship-takeoff-a-technical-fantasy?clip=07a81b62-169a-5b38-9d37-28979c87bbc3",
+   "start": 759.23,
+   "end": 761.09,
+   "clip_frames": "f423-f479",
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/07a81b62-169a-5b38-9d37-28979c87bbc3.mp4",
+   "what_it_shows": "closer, lit: men and women in profile raise arms, hats and notebooks",
+   "used_as": "the arms go up, large (film frames 129-174)"
+  },
+  {
+   "id": "F3",
+   "title": "Space Ship Takeoff, a Technical Fantasy (1937)",
+   "year": 1937,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified. The archive page could not be opened from this environment (proxy refused the host), so the page's rights mark was NOT read; no local index carries a rights field for this film.",
+   "source_url": "https://www.movingimagearchive.com/sources/space-ship-takeoff-a-technical-fantasy?clip=07a81b62-169a-5b38-9d37-28979c87bbc3",
+   "start": 761.39,
+   "end": 765.06,
+   "clip_frames": "f488-f598",
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/07a81b62-169a-5b38-9d37-28979c87bbc3.mp4",
+   "what_it_shows": "the same row from behind with arms raised and waving",
+   "used_as": "the count; gesture input to the gate (film frames 175-263)"
+  },
+  {
+   "id": "F4",
+   "title": "Space Ship Takeoff, a Technical Fantasy (1937), sound track",
+   "year": 1937,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified. The archive page could not be opened from this environment (proxy refused the host), so the page's rights mark was NOT read; no local index carries a rights field for this film.",
+   "source_url": "https://www.movingimagearchive.com/sources/space-ship-takeoff-a-technical-fantasy?clip=07a81b62-169a-5b38-9d37-28979c87bbc3",
+   "start": 753.82,
+   "end": 765.06,
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/07a81b62-169a-5b38-9d37-28979c87bbc3.mp4",
+   "what_it_shows": "the hall sound of the same three shots",
+   "used_as": "continuous sound bed, cut where the picture cuts, peak-normalised to 0.5; no other processing"
+  },
+  {
+   "id": "F5",
+   "title": "calibration only",
+   "clip_frames": "f122-f260 of the same clip",
+   "used_as": "head line and head positions for the count; not on screen",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified. The archive page could not be opened from this environment (proxy refused the host), so the page's rights mark was NOT read; no local index carries a rights field for this film.",
+   "source_url": "https://www.movingimagearchive.com/sources/space-ship-takeoff-a-technical-fantasy?clip=07a81b62-169a-5b38-9d37-28979c87bbc3",
+   "author": "via movingimagearchive.com",
+   "year": 1937,
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/07a81b62-169a-5b38-9d37-28979c87bbc3.mp4"
+  }
+ ],
+ "handmade": [
+  {
+   "id": "M1",
+   "what": "green wall flat on plate paper, with fibre",
+   "how": "numpy: flat colours (26,66,56) and (251,243,234) sampled from the plate plus seeded Gaussian fibre noise; build.py wall_frame()"
+  },
+  {
+   "id": "M2",
+   "what": "wall flex at each knock",
+   "how": "damped radial warp (cv2.remap) and a slight lightening of the green about the knock point, 14 frames; build.py flex()"
+  },
+  {
+   "id": "M3",
+   "what": "two cuts and the settling panel",
+   "how": "paper-coloured slits with a seeded hand wobble and a tapered tip; length per frame from gate.cut_lengths(); when free the panel drops 6 px with an exponential ease"
+  },
+  {
+   "id": "M4",
+   "what": "dull knocks",
+   "how": "synthesised in numpy: 58 Hz decaying sine with a pitch drop plus box-filtered noise burst; build.py audio()"
+  }
+ ],
+ "derivation": [
+  {
+   "step": 1,
+   "from": "clip mp4",
+   "op": "ffmpeg decode to PNG frames and 48 kHz mono wav",
+   "to": "sources/c2-show-of-hands/raw/, hall.wav (git-ignored)"
+  },
+  {
+   "step": 2,
+   "from": "raw wide frames",
+   "op": "crop x150-494,y40-430; luminance threshold <48 + connected to the body mass; lit arms added where moving and locally darker, within 22 px of the silhouette (build/matte.py). cv2 only; no SAM model installed",
+   "to": "per-frame matte"
+  },
+  {
+   "step": 3,
+   "from": "raw close frames",
+   "op": "hand-traced head line on f424, difference from backdrop plate, cv2.grabCut on a contour band (build/matte_close.py); crop x160-640",
+   "to": "per-frame matte"
+  },
+  {
+   "step": 4,
+   "from": "mattes f122-f260",
+   "op": "head line and 5 head positions (build/capture.py)",
+   "to": "records/capture.json"
+  },
+  {
+   "step": 5,
+   "from": "mattes of every wide frame",
+   "op": "blobs above head line -> set of raised head ids per source frame",
+   "to": "records/capture.json"
+  },
+  {
+   "step": 6,
+   "from": "capture.json",
+   "op": "gate (T=3 of 5 held 12 frames) and cut driver (build/gate.py)",
+   "to": "records/run.json"
+  },
+  {
+   "step": 7,
+   "from": "run.json + mattes + handmade wall",
+   "op": "composite 960x960, 24 fps, one unblended source frame per film frame (step 1.25), hard cuts; libx264 + aac",
+   "to": "clip.mp4 (OPEN), records/shut.mp4 (SHUT control)"
+  },
+  {
+   "step": 8,
+   "from": "run.json, capture.json",
+   "op": "build/prove.py, build/replay.py",
+   "to": "records/switchboard.json, decision.json, proofs.json"
+  }
+ ],
+ "outputs": {
+  "clip.mp4": "a865d495fb27f244c685859f3605f8abc04234d9e4b2af1c71691bf96e377d14",
+  "records/shut.mp4": "cdcc1ee0509860f8ce5b609cb3e895730854797f00661d620ce1e8dd9f692ab6"
+ },
+ "layers": "layers/row_fNNNN.png and close_fNNNN.png: RGBA cut-outs at half film scale, named by source frame; a sample only (build.py regenerates any frame via row_layer(i), close_layer(i))"
+}

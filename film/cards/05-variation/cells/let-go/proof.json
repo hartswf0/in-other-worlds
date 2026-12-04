@@ -1,0 +1,149 @@
+{
+ "S270_prefix": {
+  "frames": 48,
+  "mad_full_frame_max": 6.779488563537598,
+  "mad_full_frame_mean": 3.2973829756180444,
+  "threshold": 1.0,
+  "mad_body_mast_attendant_layers_max": 0.0,
+  "note": "full-frame difference is entirely the run-1 outline trail and ring 1, which run 1 had not yet made at these frames; with those two layers off the frames are identical",
+  "evidence": "measured",
+  "passed": false,
+  "mad_full_frame_max_wide_frames_0_35": 2.1507530212402344,
+  "mad_full_frame_max_close_frames_36_47": 6.779488563537598
+ },
+ "S270_run1_rerender": {
+  "frames": 160,
+  "identical": true,
+  "evidence": "measured"
+ },
+ "S270_no_stale": {
+  "branch_events": [
+   "let_go",
+   "passes_disc_height",
+   "leaves_paper_bottom"
+  ],
+  "has_entry_splash_or_ring_event": false,
+  "ring_counts_in_scene": [
+   1
+  ],
+  "disc_close_max_abs_diff_vs_render_without_any_body": 0.0,
+  "pixels_whiter_than_paper_in_disc_close": 12,
+  "note": "ring 1 is run 1's ring (emitted at global 240) and stays as history; the branch adds none",
+  "evidence": "structurally verified (event list) and measured (frames)"
+ },
+ "S218_sweep": {
+  "control_landing_dx_px": 0.0,
+  "noise_values": [
+   0.95,
+   0.9,
+   0.85
+  ],
+  "first_flip": 0.8,
+  "chosen": 0.5,
+  "chosen_clearance_px": 63.0,
+  "rejected_kept": [
+   0.95,
+   0.9,
+   0.85,
+   0.8,
+   0.75,
+   0.7,
+   0.65,
+   0.6,
+   0.55
+  ],
+  "evidence": "measured (model state); control equality is by construction: the control uses the same model as the run-1 trace"
+ },
+ "S218_later_operation": {
+  "rings_at_frame_599_branch": 1,
+  "rings_at_frame_599_control": 2,
+  "ring_edge_pixels_branch": 341,
+  "ring_edge_pixels_control": 614,
+  "note": "last scene frame is global 599; frame 600 belongs to the next cell and has the same ring state",
+  "evidence": "measured"
+ },
+ "B38": {
+  "library": [
+   299,
+   301,
+   349,
+   370,
+   380,
+   389,
+   394,
+   415,
+   433,
+   452
+  ],
+  "library_size": 10,
+  "poses_used": 7,
+  "schedule": [
+   {
+    "pose": 299,
+    "hold": 11
+   },
+   {
+    "pose": 349,
+    "hold": 10
+   },
+   {
+    "pose": 370,
+    "hold": 4
+   },
+   {
+    "pose": 389,
+    "hold": 3
+   },
+   {
+    "pose": 415,
+    "hold": 7
+   },
+   {
+    "pose": 433,
+    "hold": 4
+   },
+   {
+    "pose": 452,
+    "hold": 89
+   }
+  ],
+  "min_hold": 3,
+  "aba_within_6": 0,
+  "error_histogram_deg": {
+   "edges": [
+    -40,
+    -30,
+    -20,
+    -10,
+    -5,
+    5,
+    10,
+    20,
+    30,
+    40
+   ],
+   "counts": [
+    0,
+    43,
+    29,
+    11,
+    41,
+    4,
+    0,
+    0,
+    0
+   ]
+  },
+  "mean_abs_err_deg": 13.102158356123347,
+  "max_abs_err_deg": 26.389323938615995,
+  "key_pose_protected": true,
+  "evidence": "measured"
+ },
+ "stage_contract": {
+  "disc_max_dev_from_ochre": 1.0,
+  "ring_interior_max_dev_from_ring_paper": 3.0,
+  "threshold": 6,
+  "filled_diving_bodies_per_frame_max": 1,
+  "evidence": "measured on PNG frames before encoding"
+ }
+}

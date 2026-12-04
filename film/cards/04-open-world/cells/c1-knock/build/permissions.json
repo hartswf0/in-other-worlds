@@ -1,0 +1,14 @@
+{
+ "id": "permissions-v1",
+ "what": "Who may do what to the wall. The state machine (machine.py) reads this file and enforces it; nothing else decides.",
+ "rules": [
+  {"id": "P1", "actor": "outside", "action": "request", "by": "knock", "allowed": true,  "effect": "the wall answers: it flexes in proportion to the blow and settles"},
+  {"id": "P2", "actor": "outside", "action": "cut",     "by": "any",   "allowed": false, "effect": "refused"},
+  {"id": "P3", "actor": "outside", "action": "slide",   "by": "any",   "allowed": false, "effect": "refused: a blow is never converted into travel of the panel"},
+  {"id": "P4", "actor": "inside",  "action": "request", "by": "knock", "allowed": true,  "effect": "the wall answers"},
+  {"id": "P5", "actor": "inside",  "action": "cut",     "by": "raised arms (tally at or over threshold, held)", "allowed": true, "effect": "the panel is cut free"},
+  {"id": "P6", "actor": "inside",  "action": "slide",   "by": "hand on a panel that is cut free", "allowed": true, "effect": "the panel travels with the hand"},
+  {"id": "P7", "actor": "*",       "action": "close",   "by": "any",   "allowed": false, "effect": "refused: nobody may close"}
+ ],
+ "inspect": "anyone may read this file and the event trace (trace.json); every refusal in the trace names the rule that refused"
+}

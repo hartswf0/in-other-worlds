@@ -1,0 +1,290 @@
+{
+ "card": {
+  "number": "04",
+  "name": "The Open World",
+  "sentence": "A world that invites another.",
+  "plate": "field-atlas/media/V057.webp",
+  "ref": "ref/card.png",
+  "counterpart": "ref/card-b.png (V059 04 / The Inhabitant: Not a spectator, but a participant.)",
+  "geometry": "ref/geometry.json"
+ },
+ "frozen": "Written by the director on 2026-12-04. Fixed. Makers propose changes in amendments.md and keep working to this bar as written.",
+ "thesis": "A wall that is pounded from outside holds; the same wall slides open under two small hands from inside, once the people inside stop watching it and raise their arms. An invitation is an opening made from the side that owns the wall. Then the wall is opened a second time, on the far side, for nobody, and left that way: the card.",
+ "marks": [
+  "62 Hold a place open without filling it",
+  "70 Open a line far enough for someone to stand in it",
+  "96 Leave the arrangement unfinished on purpose",
+  "90 Give an address to something that is not there",
+  "81 Make the boundary itself something that can be played",
+  "82 Take one piece away and watch the whole field change",
+  "78 Notice where an image promises an action it cannot support",
+  "76 Turn a picture of a thing into the use of the thing",
+  "95 Put different forms in one space without one rule over them"
+ ],
+ "otherwise": "Whether the wall opens, and from which side. A man pounds the green wall from outside for about nine seconds: it flexes at every blow and comes back to rest, shut. Inside, an audience sits facing the same wall with arms down and nothing happens. When their arms go up, two cuts run down the wall in step with the number of raised arms and free a panel; a boy slides the panel aside with both hands and the panel's edge stays under his hands on every frame. A viewer sees that it could go otherwise because it does: same wall, same place, blows from outside fail, hands from inside succeed. The control render (arms never raised: no cuts, no slide, wall shut to the end) is kept in the records. A second otherwise: the far flank, where nobody knocks, could have been left shut; it is opened anyway and nobody uses it.",
+ "defining_beat": "Cell 3, about 27-34 s: close, from inside, the boy in the striped jersey (Let Yourself Go, 1940) sets both hands on the freed green panel, leans, and slides it sideways across the frame; bare paper opens behind it, at least a third of the frame wide, and the sound of a street comes in.",
+ "aesthetic": "A toy theatre of one green wall. Wall-level shots: a flat of hand-made green paper (26,66,56) fills most of the frame like a stage flat, on plate paper (251,243,234); real people cut out of archive film stand before it on bare paper, large (500-700 px), each in the grain and colour of the film it came from, ungraded. The camera is either outside (behind the man knocking) or inside (behind the audience and the boy); the film cross-cuts between the two sides of one wall. Plan shots: the card's ring from above, built from ref/geometry.json (thick flanks, hairline top and bottom). Green is the only hand-made colour; no ochre, no red, no black shapes; black arrives only as the audience silhouettes. Hard cuts only. No word on screen until the last shot, which sets the card's own three lines of type in type ink (23,21,15). Not the disc-and-cut-out look of cards 01 and 02.",
+ "format": {
+  "size": "960x960",
+  "fps": 24,
+  "codec": "H.264 + AAC",
+  "duration_s": [
+   40,
+   75
+  ],
+  "target_s": 62,
+  "max_bytes": 8000000
+ },
+ "shared_handoffs": {
+  "timeline": "build/timeline.json, written first by cell 1 and then frozen: knock impact times on the film clock (from measured hand contacts in the source), cell boundaries, the frame at which the vote trigger fires, the slide transform stream ids. Every cell reads it; nobody else writes it.",
+  "wall": "build/wall.py (cell 1 writes, others import a copy): the green paper flat for wall-level shots, the same paper texture seed, the same door-panel position, so that the wall is recognisably one wall from both sides. Outside camera and inside camera are mirror views of it.",
+  "ring": "build/ring.py (cell 5 writes, editor and cell 1 import): the plan-view ring rasterised from ref/geometry.json at any scale, as separate pieces: upper arc, lower arc, left gap piece, right gap piece.",
+  "streams": "cells/c3-slide/streams/push1.json and cells/c5-second-gap/streams/push2.json: per-frame panel displacement measured from the real sliding wall in the footage (px in source, px on screen, frame index, source frame)."
+ },
+ "sources": [
+  {
+   "key": "knocker",
+   "title": "Door to Heaven, The (1941)",
+   "clip_id": "9199c819-2497-569f-80c0-9e096b58e8af",
+   "page": "https://www.movingimagearchive.com/sources/door-to-heaven-the?clip=9199c819-2497-569f-80c0-9e096b58e8af",
+   "native": "640x480, 30 fps, silent",
+   "frames_seen": "about f40-f400: a man in hat and dark coat, back to camera, pounds a white door with flat palm, then fist, drops his head (about f288), pounds again. Dark figure on white door: clean matte.",
+   "used_as": "the man outside, cell 1"
+  },
+  {
+   "key": "enter",
+   "title": "Door to Heaven, The (1941)",
+   "clip_id": "6a336c56-2bb0-5710-b482-f75e0dbe1f49",
+   "page": "https://www.movingimagearchive.com/sources/door-to-heaven-the?clip=6a336c56-2bb0-5710-b482-f75e0dbe1f49",
+   "native": "640x480, 30 fps, silent",
+   "frames_seen": "about f660-f710: a man in a dark suit, back to camera, walks into an open doorway and is gone; f707-f740 the doorway stands open and empty.",
+   "used_as": "the man goes in, cell 4"
+  },
+  {
+   "key": "audience",
+   "title": "Space Ship Takeoff, a Technical Fantasy (1937)",
+   "clip_id": "07a81b62-169a-5b38-9d37-28979c87bbc3",
+   "page": "https://www.movingimagearchive.com/sources/space-ship-takeoff-a-technical-fantasy?clip=07a81b62-169a-5b38-9d37-28979c87bbc3",
+   "native": "640x480, 30 fps, sound",
+   "frames_seen": "f130-f410: a row of heads, backs to camera, black against a bright screen, arms down. f430-f500 and f630-f690: closer, lit, faces, arms up. f510-f610: the first framing again, the same row with arms raised and waving. Use only the people; the picture on their screen is not used.",
+   "used_as": "the people inside, cell 2; their hall sound, cells 1-2",
+   "rights_note": "Check the archive page. If it is marked copyrighted or non-free, substitute the classroom in Duck and Cover (1951, clip fa9b10b1) or the hall in The Chicken of Tomorrow (1948, clip 340954b3) and record the change in amendments.md."
+  },
+  {
+   "key": "boy",
+   "title": "Let Yourself Go (1940)",
+   "clip_id": "46874a7c-ade8-50d9-bc08-229951262a4b",
+   "page": "https://www.movingimagearchive.com/sources/let-yourself-go-d27b607b?clip=46874a7c-ade8-50d9-bc08-229951262a4b",
+   "native": "320x240, 30 fps, sound",
+   "frames_seen": "f0-f120: a boy in a striped jersey, back to camera, one hand on a wall, then both, slides a wall panel to the right with his whole body. f142: he stands and looks. f166-f240: he slides a second panel to the left.",
+   "used_as": "the boy inside: first push cell 3, second push cell 5; sync sound of the sliding wall"
+  },
+  {
+   "key": "children",
+   "title": "Duck and Cover (1951)",
+   "clip_id": "814e3e9c-8cee-567f-a8b8-63531e36fd1b",
+   "page": "https://www.movingimagearchive.com/sources/duck-and-cover?clip=814e3e9c-8cee-567f-a8b8-63531e36fd1b",
+   "native": "1440x1080, 24 fps, silent",
+   "frames_seen": "f50-f85 and f135-f171: schoolchildren walk toward the camera, faces readable.",
+   "used_as": "visitors, cell 4"
+  },
+  {
+   "key": "youth",
+   "title": "Dating: Do's and Don'ts (1949)",
+   "clip_id": "a267fee7-4232-5d06-bef6-10f5d773c07f",
+   "page": "https://www.movingimagearchive.com/sources/dating-do-s-and-don-ts?clip=a267fee7-4232-5d06-bef6-10f5d773c07f",
+   "native": "640x480, 30 fps, sound, colour",
+   "frames_seen": "first third: a young man in a leather jacket comes in through a door, hat in hand, smiling.",
+   "used_as": "visitor, cell 4"
+  },
+  {
+   "key": "porch",
+   "title": "Fighter for Freedom: The Frederick Douglass Story (1984)",
+   "clip_id": "337af5e3-a63f-5024-9046-b1ff482a2b57",
+   "page": "https://www.movingimagearchive.com/sources/fighter-for-freedom-the-frederick-douglass-story-4cc08ac0?clip=337af5e3-a63f-5024-9046-b1ff482a2b57",
+   "native": "320x240, 30 fps, sound, colour",
+   "frames_seen": "children in white run up to a porch; a smiling girl in close-up.",
+   "used_as": "visitors, cell 4 (alternate: the toddler with a palm on a wall, Ivan Besse collection 1938, clip cd47717f)"
+  },
+  {
+   "key": "walker",
+   "title": "Third Avenue El",
+   "clip_id": "14c8b94b-5000-5c5d-af14-f107d31f34ef",
+   "page": "https://www.movingimagearchive.com/sources/third-avenue-el?clip=14c8b94b-5000-5c5d-af14-f107d31f34ef",
+   "native": "640x480, 30 fps, sound, colour",
+   "frames_seen": "f0-f45: a man seen from straight above walks across pale pavement. A true plan-view body.",
+   "used_as": "the walker through the gap of the mark, cell 5; street sound from cell 3 to the end"
+  }
+ ],
+ "cells": [
+  {
+   "name": "c1-knock",
+   "time_s": [
+    3,
+    14
+   ],
+   "camera": "outside",
+   "scions": [
+    "B25",
+    "S107",
+    "S245"
+   ],
+   "task": "The closed wall refuses. Cut the knocking man out of Door to Heaven (1941, clip 9199c819, about 9 s of pounding including the dropped head and the second attempt) frame by frame (GrabCut seeded from the dark-on-white door, alpha refined) and stand him 600 px or taller, back to us, against the green paper flat. Measure his blows from the footage (hand speed and contact frames) and write them to build/timeline.json. B25 Rive: build the wall as an explicit state machine (states SHUT, STRUCK, SETTLING, CUT_FREE, SLIDING, OPEN; inputs knock, tally, hold, push; priorities written down) with a deterministic event trace; a knock is a legal input that the machine answers and refuses. S107 Participation Signal: map each measured blow to a flex of the paper wall (a damped spring, deflection proportional to measured hand speed) and render the same shot once with the input disconnected as the broadcast control. S245 Technical Image Commons: write the permission table that the machine enforces (outside may request by knocking, cannot cut or slide; inside may cut by raised arms and slide by hand; nobody may close), and replay the trace under a counterfactual table in which outside holds the slide permission to show that the refusal comes from the table, not from chance. Include one closer shot of the fist or palm on the green (hand 200 px or more) and one plan insert of the whole closed ring with its right flank trembling at the same blows. Sound: hand-made knocks placed on the measured contacts over the muffled hall sound of clip 07a81b62. Also write build/wall.py for the other cells.",
+   "proof": "B25: event trace replays deterministically (two runs, identical hashes); no dead-end state (every state has an exit exercised in a test); the refusal is rule-bound: at least 3 knock events each produce STRUCK then SETTLING then SHUT and never OPEN, and the wall's deflection returns to 1 px or less within 12 frames of each blow (measured). S107: the input-output mapping is recoverable from the picture alone: blow times recovered from the wall's deflection curve match the measured contact frames within 2 frames, and the broadcast control differs from the live render only inside the wall region (measured diff). S245: the permission table is a file; the counterfactual replay opens the wall and the real one does not (structurally verified). Perceptual: a silent, textless 24-frame run shown to a fresh reader is described as a man knocking or pounding on a wall that does not open."
+  },
+  {
+   "name": "c2-show-of-hands",
+   "time_s": [
+    14,
+    25
+   ],
+   "camera": "inside",
+   "scions": [
+    "B22",
+    "S005",
+    "S202"
+   ],
+   "task": "The people inside decide. Cut the row of spectators out of Space Ship Takeoff (1937, clip 07a81b62): the black heads seen from behind in the wide framing (arms down f130-f410, arms up f510-f610) by luminance matte against their bright screen, and the closer lit shot of raised arms and faces (f430-f500) by GrabCut. Seat the row along the bottom of the frame facing the inside face of the same green wall, which goes on flexing at cell 1's knock times read from build/timeline.json. Arms down for at least 3 s of knocking: nothing opens. Then the close shot of arms going up, large, then the row with arms up. B22 Character Animator: treat the raised arms as live gesture input; measure the count of raised arms per frame (silhouette blobs above the head line), pass it through a written gate (count at or above threshold T held for 12 consecutive frames) and drive a hand-made puppet response in the wall: two vertical cuts that run down the green paper from the top, their length following the tally frame by frame, never snapping, until a door-wide panel (a third of the frame or more) is cut free. S005 Collective Cinema Switchboard: record the choice as segment id, choice window, voters (head ids), tally, tie rule (a tie stays shut) and transition; render both branches from the same snapshot (OPEN is the film; SHUT is the control, kept in records) and show the protocol replays without the footage. S202 Incremental Participatory Design: write the decision as proposal, authorisation, dissent, decision; heads whose arms stay down at the decision frame are counted, listed and left in frame, and the rule that silence is not consent is tested by the arms-down segment. Sound: the hall's own sound from the clip, rising with the arms if the clip has it; knocks dull from outside.",
+   "proof": "B22: zero false triggers on the arms-down segment and on a flicker test (single-frame spikes injected into the count do not fire the gate); holds preserved; the capture can be retimed (trigger frame recomputed after a 10% retime lands on the same source frame). S005: each head is counted once; the transition resolves to an existing segment in both branches; the branch graph and tally replay from the JSON alone and reproduce the trigger frame (structurally verified); both branch renders exist. S202: one decision is traceable from proposal (knock) through tally to built outcome (cut length in pixels per frame, monotonic, correlation with tally 0.95 or higher); dissenting heads at the decision frame are recorded with ids and are visible in the frame (measured: their mattes are inside the frame). Perceptual: a silent textless run reads as people who were watching raise their arms, and the wall is cut as they do."
+  },
+  {
+   "name": "c3-slide",
+   "time_s": [
+    25,
+    36
+   ],
+   "camera": "inside, close",
+   "scions": [
+    "B11",
+    "S203",
+    "S099"
+   ],
+   "task": "The defining beat: the wall is moved by hand. Cut the boy out of Let Yourself Go (1940, clip 46874a7c, f0-f125) frame by frame, 600 px or taller, with a separate matte for his hands and forearms. B11 Video Puppetry: track the real sliding panel's edge in the footage frame by frame (edge registration or optical flow on the panel, not on the boy) to get a per-frame transform; drive the freed green paper panel with that transform so the paper moves exactly as the real wall moved; composite his hands in front of the panel and his body in front of the wall; save the performance as streams/push1.json so that it can be trimmed without re-tracking. Behind the panel the opening is bare paper and stays bare for this whole cell. S203 Reconfigurable Activity Palace: model the wall as modules and connections (flat, panel, track, stop), with the activity request (knock plus vote) and the spatial constraints written down (the panel moves only along its track, cannot pass its stop, cannot leave before it is cut free, the rest of the wall stays standing); enumerate the configurations (shut, right flank open, both flanks open) and test which are permitted. S099 Open Work Instrument: keep typed records that separate author-defined invariants (the wall, its green, the track, the card's ring geometry), the participant's contribution (how far and how fast the opening goes is the boy's measured travel, not an authored curve) and model invention (none); render one variant with an authored ease curve in place of his travel as the control. Include one cut to the plan view in which the ring's right gap piece moves outward on the same stream. Sound: the sync sound of the real sliding wall from the clip; as the opening widens the street sound of Third Avenue El (clip 14c8b94b) comes in.",
+   "proof": "B11: the panel edge stays within 6 px of his hands on every frame of the slide (measured from the two mattes); identity survives overlap (hand matte never swaps with panel; hands are in front on every contact frame); no part of the original room remains in the composite (matte audit); the performance can be trimmed by editing the stream without re-tracking (demonstrated on a 20-frame trim). S203: every rendered frame's configuration is in the permitted set; a forbidden move (panel slid before being cut free) is rejected by the model in a test. S099: the opening width per frame equals the measured travel times one constant (correlation 0.99 or higher) and the authored-curve control differs from it measurably; a fresh critic compares the two silent runs and says which one looks pushed by the boy. Perceptual: a stranger says a boy slides a piece of the green wall aside, and the opening is a third of the frame or more and empty."
+  },
+  {
+   "name": "c4-another-comes-in",
+   "time_s": [
+    36,
+    49
+   ],
+   "camera": "outside then inside",
+   "scions": [
+    "B16",
+    "S140",
+    "S141"
+   ],
+   "task": "The opening is a slot and anyone can be cast in it. First, from outside: the man walks in through the opening (Door to Heaven, clip 6a336c56, about f660-f710, back view), passing behind the cut edge of the green wall and gone. Then, from inside, one fixed plate (the wall with its open slot, bare paper beyond) played three times with three different casts coming through toward us: schoolchildren (Duck and Cover 1951, clip 814e3e9c), the young man with his hat in his hand (Dating: Do's and Don'ts 1949, clip a267fee7), the children in white (Fighter for Freedom 1984, clip 337af5e3; alternate the toddler, clip cd47717f). Each is cut out frame by frame, kept in its own stock, colour and grain with no matching grade, 24 or more distinct frames each, faces readable, growing to a third of the frame or more. B16 JibJab Recastable Performance: the slot is the face slot; write the cast manifest; the wall edge is the occlusion matte with a timecoded contact (each visitor is behind the wall edge until the frame they cross the threshold, in front after). S140 Shared Creation Medium: register every visitor as a component with author, licence, dependencies (source clip, frame range, matte, sound) and remix revision; show that any one component can be swapped without touching the others. S141 Play Create Share Fabric: give the slot an import rule (fits the opening, stands on the threshold line, declared licence) and run each component through it on a clean build; reject one deliberately bad component (a rectangular unmatted plate) to show the validation is real. Sound: each visitor's own sync sound where the clip has it; otherwise the street.",
+   "proof": "B16: across the three recasts the plate is identical outside the slot matte (pixel difference zero, measured); no visitor pixel lies over green before its contact frame and the order flips on the logged frame (measured); no floating figures (feet or lowest matte row on the threshold line within 6 px at contact); a fresh critic confirms the original acting survives in each. S140: the registry lists every component with licence and dependencies; a dependency-completeness check rebuilds each recast from the registry alone; swapping one cast changes only that segment's hash. S141: three components pass the import rule on a clean build and the bad one is rejected with a stated reason; original source frames are preserved untouched. Perceptual: a stranger says different people from visibly different films come in through the same opening."
+  },
+  {
+   "name": "c5-second-gap",
+   "time_s": [
+    49,
+    59
+   ],
+   "camera": "inside close, then plan",
+   "scions": [
+    "B40",
+    "S017",
+    "S243"
+   ],
+   "task": "An opening for nobody, and the picture becomes a place. Inside, close: the boy's second push (clip 46874a7c, f140-f240): he stands, looks, and slides the other panel the other way; bare paper opens and nobody comes; hold on the empty opening with him still in frame for 2 s or more of real footage. B40 Physical Tabletop Capture: track this second real push to streams/push2.json and replay both captured streams on a different set with a new skin: the plan view, where the ring's two gap pieces (from build/ring.py, which this cell writes) slide outward and off the frame on the recorded streams, with no hands in the plan composite. Then a tight plan shot at the first gap: the man seen from straight above (Third Avenue El, clip 14c8b94b, f0-f45, cut out frame by frame, turned as a paper cut-out may be turned on a table, 280 px or longer) walks through the gap of the mark and out of frame. S017 Event Score Repertoire: write the wordless score of this film's events as cards in a registry (knock; raise arms; slide the wall; come in; open for no one; walk through) with each realisation attributed to its source and its material choices and gaps noted; the score 'open for no one' gets two realisations (wall-level and plan). The score lives in the records, never on screen. S243 Work to Productive Text: record the mark as a work and each use of it as a reader action (fragment, action, relation, derivative): the walker's crossing is the action that turns the sign into a place; log a second traversal that was not taken (in by one gap and back out by the same) as a kept alternative. End of cell: the plan view of the ring with both gaps, nobody in it.",
+   "proof": "B40: no wrong-id swaps (left piece and right piece keep their ids through the replay); contact constraints survive replay (in the wall-level shot the panel edge stays within 6 px of the boy's hands; in the plan the piece displacement equals the stream times one constant, correlation 0.99 or higher); capture and render sync measured (stream frame to film frame offset zero); no hand or body pixels in the plan composite. S017: every score card links to at least one realisation with source, frame range and stated gaps; the two realisations of 'open for no one' are both present and differ only as recorded. S243: the walker's matte overlaps the gap rectangle for 8 or more frames and then for none (measured); the untaken traversal is in the records. Measured: from the moment the second opening exists to the end of the film, no non-paper pixel lies in it. Perceptual: a stranger says the second opening was made although nobody was there, and that a man seen from above walks through the gap in the ring."
+  }
+ ],
+ "editor": {
+  "scions": [
+   "B29",
+   "B30",
+   "B31",
+   "B54",
+   "S183",
+   "S215",
+   "S273",
+   "S274",
+   "S198"
+  ],
+  "task": "Assemble the five cells on build/timeline.json with hard cuts only (no dissolve, no fade except the last half second of sound). Add the prologue (0-3 s: the closed ring in plan, whole, then a cut toward its right flank) and the end (59-62 s: the plan ring with both gaps and nobody in it, then the card's own three lines of type set in type ink; nothing else). Keep one continuous sound bed of real clip sound across every cut (hall sound inside, street from the opening onward) and check it. B29 GrabCut and B31 Alpha Matting: audit every matte from every cell (coverage, edge softness, no rectangular plates, no source background left in). B30 SAM 2 is not installed: say so in the notes and use GrabCut and cv2 throughout. B54 Provenance Graph with S183 Derivation Ledger: ledger.json linking every on-screen and audible element to source clip, frame range, operation and file hash. S215 Chain of Reference: for one chain (the boy's push: source frame, matte, edge track, stream, panel transform, film frame) record what each step keeps, adds and discards. S273 Constraint Proof Studio: write each blocking condition as a rule test plus a separate unprompted reading test, and compare against the controls (broadcast wall, arms-never-raised branch, authored-curve slide). S274 Swarm System Instruction Foundry: record for each cell which SCION instruction was read, which primitives were built and which proof ran, in proofs.json. S198 Discriminating Experiment Engine: before assembly, give fresh readers silent textless 24-frame runs of each cause (knock, arms, slide, entry, second gap) with the question written in advance and the answers that would count against the film; run them and keep the answers whatever they are. Write credits.json, index.html, poster.jpg and a side-by-side with the card."
+ },
+ "not_enacted": [
+  "B30 SAM 2: no SAM model is installed. Mattes are made with GrabCut and cv2 and audited; this is stated in the notes, not hidden.",
+  "B22 Character Animator, in part: there is no webcam, microphone or live actor. The live input is replaced by gesture measured from archive footage (raised arms). Lip sync and visemes are not enacted and not claimed.",
+  "B11 and B40, in part: there is no physical tabletop, overhead camera or puppeteer's hands. The tracked performance is the real sliding wall in the 1940 footage; preview latency and capture hardware calibration cannot be measured and are not claimed.",
+  "B25 Rive, in part: the film is not interactive at playback. The state machine runs at build time with a recorded event trace; touch response is not enacted.",
+  "S005, in part: no live audience votes. The voters are the filmed spectators, counted from the footage; the historical Kinoautomat protocol is not reconstructed.",
+  "S107, S099, S203, S243, S245, S202, S017, S140, S141: the historical inquiries these instructions ask for (recovering circuits, comparing editions, reading archival plans, collating copies, inspecting save formats) are not carried out. Only their state records, operations and proofs are run on this film's own material."
+ ],
+ "acceptance": [
+  {
+   "id": "B1",
+   "kind": "blocking",
+   "evidence": "perceptually judged",
+   "text": "The sentence is enacted, not captioned. With no text on screen before the final card, at least two of three fresh readers, from the film's frames alone, say in their own words that (a) someone outside tried to get in and the wall did not open, (b) people inside opened it, (c) others then came in through the opening."
+  },
+  {
+   "id": "B2",
+   "kind": "blocking",
+   "evidence": "measured",
+   "text": "It could go otherwise and is seen to. The same wall takes three or more blows from outside over 6 s or more, flexing and returning to rest within 12 frames each time, and does not open; later it opens only after the raised-arm gate fires, with the panel edge within 6 px of the boy's hands on every frame of the slide. The arms-never-raised control render exists and stays shut. No state change is a one-frame flip."
+  },
+  {
+   "id": "B3",
+   "kind": "blocking",
+   "evidence": "measured",
+   "text": "The reserved absences stay empty. No photographic plate is ever placed in an opening or inside the ring: only bare paper and bodies passing. The second opening is never entered: from the frame it exists to the last frame, it holds no non-paper pixel. In the final 3 s both gaps and the whole inside of the ring are paper (0.5% non-paper pixels or fewer) and the removed pieces are out of frame."
+  },
+  {
+   "id": "B4",
+   "kind": "blocking",
+   "evidence": "structurally verified",
+   "text": "Material is real and genuinely cut and animated. Every picture and sound is foraged or hand-made and listed in credits.json and ledger.json with source, frame range and licence status; nothing generated, no text-to-speech. Every figure is a frame-by-frame matte (matte audit passes: no rectangular plates, no source background). Every cell has a frame-by-frame sequence; no run of fewer than 24 distinct frames is repeated; every transition is a hard cut."
+  },
+  {
+   "id": "B5",
+   "kind": "blocking",
+   "evidence": "measured",
+   "text": "It holds beside the card. The last frame's ring, registered to ref/card.png, overlaps the card's ring with IoU 0.90 or higher, gaps on the same band, colours within 12 RGB units of the sampled paper, green and type ink, the card's three lines of type and nothing else; a side-by-side is judged by a fresh critic."
+  },
+  {
+   "id": "B6",
+   "kind": "blocking",
+   "evidence": "structurally verified",
+   "text": "The SCIONs were run, not named. proofs.json holds, for every SCION assigned to a cell or to the editor, the primitives built, the proof executed and the artifact it left; anything not run is listed under not_enacted with the reason."
+  },
+  {
+   "id": "A1",
+   "kind": "advisory",
+   "evidence": "measured",
+   "text": "Scale and variety. In each cell the acting body is 500 px or taller at its decisive moment and the decisive object (wall panel, opening) is a third of the frame or more; faces or hands are readable; the film uses at least three shot scales and no single framing runs longer than 8 s."
+  },
+  {
+   "id": "A2",
+   "kind": "advisory",
+   "evidence": "measured",
+   "text": "Format and sound. 960x960, 24 fps, H.264 + AAC, 40-75 s, under 8 MB; no stretch of digital silence longer than 0.3 s; the bed is real clip sound; committed folder under 50 MB."
+  },
+  {
+   "id": "A3",
+   "kind": "advisory",
+   "evidence": "perceptually judged",
+   "text": "Otherness is kept. The visitors remain in their own film stocks, colours and grain; a fresh critic can tell they come from different films. Green is the only hand-made colour."
+  },
+  {
+   "id": "A4",
+   "kind": "advisory",
+   "evidence": "perceptually judged",
+   "text": "Its own style. A fresh critic shown stills from cards 01, 02 and this film does not take them for one template; this film reads as a wall seen from both sides and a plan, not discs."
+  }
+ ],
+ "reader_questions": [
+  "There is one green thing in this film. What is it, and what happens to it between the beginning and the end?",
+  "Early on a man does something again and again. What is he doing, and what comes of it?",
+  "What changes the green thing? Who does it, with what part of the body, and how can you tell it was them?",
+  "Was there a point where things could have gone differently? Say what you saw that makes you think so.",
+  "Who comes through, and do they look as if they come from the same place as each other?",
+  "By the end there are two openings. Is there any difference in how each came about or how each is used? What is in them at the very end?",
+  "Put what the film is saying into one sentence of your own."
+ ],
+ "intended_reading": "A closed ring is a world with people in it who watch a wall. A man outside pounds on that wall and it does not give. The people inside raise their arms, the wall is cut, and a boy slides a piece of it aside with his hands: the opening is made from within. The man goes in, and then others, from plainly different films, come through the same opening. The boy opens the far side too, though nobody is there, and nobody uses it. A man seen from above walks through the gap in the ring. At the end the ring stands with two openings and nothing in them: a world that invites another, and keeps a place for the next."
+}

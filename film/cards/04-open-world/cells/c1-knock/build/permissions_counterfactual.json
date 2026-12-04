@@ -1,0 +1,13 @@
+{
+ "id": "permissions-counterfactual-outside-may-slide",
+ "what": "CONTROL, never shown as the film's world. Identical to permissions.json except P3: outside holds the slide permission, exercised by blows (which also tears the panel free: a breach).",
+ "rules": [
+  {"id": "P1", "actor": "outside", "action": "request", "by": "knock", "allowed": true,  "effect": "the wall answers"},
+  {"id": "P2", "actor": "outside", "action": "cut",     "by": "any",   "allowed": false, "effect": "refused"},
+  {"id": "P3", "actor": "outside", "action": "slide",   "by": "blow",  "allowed": true,  "frees": true, "effect": "each blow drives the panel along its track by SLIDE_PER_SPEED x hand speed"},
+  {"id": "P4", "actor": "inside",  "action": "request", "by": "knock", "allowed": true,  "effect": "the wall answers"},
+  {"id": "P5", "actor": "inside",  "action": "cut",     "by": "raised arms (tally at or over threshold, held)", "allowed": true, "effect": "the panel is cut free"},
+  {"id": "P6", "actor": "inside",  "action": "slide",   "by": "hand on a panel that is cut free", "allowed": true, "effect": "the panel travels with the hand"},
+  {"id": "P7", "actor": "*",       "action": "close",   "by": "any",   "allowed": false, "effect": "refused: nobody may close"}
+ ]
+}

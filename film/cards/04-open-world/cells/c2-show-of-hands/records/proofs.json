@@ -1,0 +1,153 @@
+{
+ "B22_false_triggers_arms_down": {
+  "label": "measured",
+  "frames": "source f261-f421 (161 frames, held out from calibration f122-f260)",
+  "max_count": 1,
+  "frames_with_any_count": 1,
+  "gate_fired": false,
+  "pass": true
+ },
+ "B22_flicker": {
+  "label": "measured",
+  "single_frame_spikes_injected": 23,
+  "gate_fired_on_spikes": false,
+  "burst_11_frames_fires": false,
+  "burst_12_frames_fires": true,
+  "pass": true
+ },
+ "B22_holds": {
+  "label": "measured",
+  "every_film_frame_is_one_unblended_source_frame": true,
+  "repeated_source_frames": 0,
+  "film_frames_after_trigger_with_tally_below_T": [
+   255,
+   256,
+   257
+  ],
+  "cut_advance_on_those_frames_px": [
+   0,
+   0,
+   0
+  ],
+  "cut_never_retracts": true,
+  "pass": true
+ },
+ "B22_retime": {
+  "label": "measured",
+  "original_trigger_source_frame": 502,
+  "retimed": {
+   "1.1": {
+    "hold_frames": 13,
+    "trigger_film_frame": 203,
+    "trigger_source_frame": 502
+   },
+   "0.9": {
+    "hold_frames": 11,
+    "trigger_film_frame": 167,
+    "trigger_source_frame": 502
+   }
+  },
+  "max_abs_source_frame_error": 0,
+  "pass": true,
+  "note": "hold is defined in source time (0.5 s); with the hold left at 12 frames regardless of speed the trigger would move, which is the expected behaviour of a time gate"
+ },
+ "B22_not_enacted": "No webcam, microphone or live actor; no lip sync, visemes or eye gaze. The live input is replaced by gesture measured from 1937 footage.",
+ "S005_counted_once": {
+  "label": "structurally verified",
+  "pass": true
+ },
+ "S005_transitions_resolve": {
+  "label": "structurally verified",
+  "OPEN_to": "c3-slide",
+  "in_plan_json": true,
+  "SHUT_to": "records/shut.mp4",
+  "exists": true,
+  "pass": true
+ },
+ "S005_replay_from_json_alone": {
+  "label": "structurally verified",
+  "replay": {
+   "graph": {
+    "OPEN": [
+     "c2.C-count",
+     "c3-slide"
+    ],
+    "SHUT": [
+     "c2.C-count",
+     "c2.SHUT-wall-holds"
+    ]
+   },
+   "OPEN": {
+    "trigger_film_frame": 186,
+    "resolves_to": "c3-slide",
+    "segment_exists": true,
+    "max_tally": 5,
+    "frames": 264
+   },
+   "SHUT": {
+    "trigger_film_frame": null,
+    "resolves_to": "c2.SHUT-wall-holds",
+    "segment_exists": true,
+    "max_tally": 1,
+    "frames": 240
+   }
+  },
+  "run_trigger_OPEN": 186,
+  "run_trigger_SHUT": null,
+  "pass": true
+ },
+ "S005_both_branches_rendered": {
+  "label": "measured",
+  "OPEN clip.mp4 (w,h,frames)": "960,960,264",
+  "SHUT records/shut.mp4": "960,960,240",
+  "pass": true
+ },
+ "S005_not_enacted": "No live audience votes; the Kinoautomat protocol is not reconstructed. The open question \"which branches converge irrespective of voting\" is not answered: this scene has one choice point and its branches do not converge.",
+ "S202_trace": {
+  "label": "measured",
+  "monotonic": true,
+  "max_step_px_per_frame": 17.15,
+  "final_cut_px": 830,
+  "corr_cut_length_vs_cumulative_valid_tally": 0.9986,
+  "corr_per_frame_advance_vs_valid_tally": 0.9245,
+  "corr_per_frame_advance_vs_raw_tally_all_frames": 0.8506,
+  "pass": true
+ },
+ "S202_dissent": {
+  "label": "measured",
+  "decision_film_frame": 186,
+  "in_favour": [
+   "H00",
+   "H01",
+   "H04"
+  ],
+  "dissent": [
+   "H02",
+   "H03"
+  ],
+  "visible": [
+   {
+    "id": "H02",
+    "screen_x": 625.0,
+    "head_top_screen_y": 625.0,
+    "matte_px_in_13px_column": 1673,
+    "inside_frame": true
+   },
+   {
+    "id": "H03",
+    "screen_x": 702.5,
+    "head_top_screen_y": 542.5,
+    "matte_px_in_13px_column": 2001,
+    "inside_frame": true
+   }
+  ],
+  "pass": true
+ },
+ "S202_silence_not_consent": {
+  "label": "measured",
+  "arms_down_frames": 129,
+  "cut_px_max": 0.0,
+  "pass": true
+ },
+ "S202_not_enacted": "No meetings, implementation records or dissenting accounts were recovered (the Oregon inquiry is not carried out). The \"stakeholders\" never consented to anything: they are a 1937 cinema audience cheering a film; the vote is this film's reading of their gesture."
+}

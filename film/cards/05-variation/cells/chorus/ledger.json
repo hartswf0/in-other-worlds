@@ -1,0 +1,83 @@
+{
+ "cell": "chorus",
+ "global_frames": [
+  888,
+  1176
+ ],
+ "sam2": "not installed; no SAM model was used anywhere. Mattes come from cells 1-3 (threshold + cv2.grabCut, see their ledgers); this cell cut nothing new.",
+ "foraged": [
+  {
+   "id": "55c605ed-9ddd-563f-89b4-acf69aaed8f6",
+   "title": "Century of Progress Exposition: Wings of a Century",
+   "year": 1933,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/century-of-progress-exposition-wings-of-a-century-95835f19?clip=55c605ed-9ddd-563f-89b4-acf69aaed8f6",
+   "start": 490.057,
+   "end": 519.786,
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/55c605ed-9ddd-563f-89b4-acf69aaed8f6.mp4 (cut-outs read in place from cells/as-it-was/layers and cells/let-go/layers)",
+   "what_it_shows": "a man stands at a mast head and dives into a round tank; an attendant stands by the tank",
+   "used_as": "the one filled body (source frames 286-503, cell 1 cut-outs via cells/as-it-was/build/kit.py); the mast; the attendant; the mattes of 137 cell-1 poses and 8 cell-2 poses from which the open outlines are drawn"
+  },
+  {
+   "id": "652e9a2d-1bf9-57bb-9a49-33397e9432e5",
+   "title": "Industry on Parade: Sylacauga Saga",
+   "year": null,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/industry-on-parade-sylacauga-saga-01dc2b3f?clip=652e9a2d-1bf9-57bb-9a49-33397e9432e5",
+   "start": 187.087,
+   "end": 193.66,
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/652e9a2d-1bf9-57bb-9a49-33397e9432e5.mp4 (cut-outs read in place from cells/other-bodies/layers/boys)",
+   "what_it_shows": "three boys dive from one plank",
+   "used_as": "mattes only: 20 flight poses of the three boys (cell 3 lines L-A3, L-B3, L-C3) drawn as open outlines, scaled to the run-1 body length and turned onto its axis. No photographic pixel of the boys is on screen in this cell. Its sound is not used."
+  }
+ ],
+ "handmade": [
+  {
+   "what": "paper field, ochre disc, rings 1-3",
+   "how": "frozen stage.py via cells/as-it-was/build/kit.py finish()"
+  },
+  {
+   "what": "open outlines",
+   "how": "build/draw.py draw_instance: matte warped rigidly (uniform scale, rotation), opaque paper shape plus dark-green edge from a distance transform, 0-3 px at wide scale, heaviest opposite the direction of travel, open over the leading 60 degrees; laid in index order so each covers the ones under it"
+  },
+  {
+   "what": "the score (phases, envelope, field, selection)",
+   "how": "build/score.py; parameters frozen in score.json; field seed from the declared sweep build/02_seed_search.py"
+  },
+  {
+   "what": "splash",
+   "how": "cells/as-it-was/build/kit.py draw_splash (handmade open green jets, seed 5)"
+  },
+  {
+   "what": "sound",
+   "how": "build/04_sound.py: 16 sine partials whose audio phase is the outline's own dive phase times 733.33; 110 Hz fundamental for the body; band-passed noise bed; noise-burst splash; 110+165 Hz ring tone. No foraged sound: cell 1 measured the 652e9a2d pool track and rejected it; this cell did not test further candidates"
+  },
+  {
+   "what": "layers/schotter_print.png, strips, sheet",
+   "how": "build/05_proof.py, 03_render.py, 06_pack.py"
+  }
+ ],
+ "derivation": [
+  "clip 55c605ed frame k -> cell 1 threshold + grabCut cut-out (cells/as-it-was/layers/diver/f<k>.png, grey+alpha, 4x) -> mirrored -> kit.draw_body at arc(k) = the filled body",
+  "same cut-outs / cell 2 poses / cell 3 boys -> corpus.json (id, sha1, phase, orientation) -> score.select(seed 11) -> draw.draw_instance at world = true arc + pull*(short arc - true arc) + field displacement, rotation = field rotation -> outline",
+  "score.compute -> trace.json (per frame: shot, cam, body k and position, per instance C, c, launch, asset, region, bin, hash, world, rot, disp, pull, width, frame sha256) -> sources/chorus/frames-out/%04d.png -> scene.mp4 = clip.mp4 (H.264 crf 20 + AAC)",
+  "score phases -> 04_sound.py -> sources/chorus/sound.wav -> AAC in the mp4"
+ ],
+ "files": {
+  "scene": "scene.mp4 (identical copy: clip.mp4)",
+  "trace": "trace.json",
+  "proof": "proof.json, proof.md",
+  "corpus": "corpus.json",
+  "score": "score.json",
+  "sound_report": "sound.json",
+  "strips": [
+   "strip.jpg",
+   "strip_locked_vs_detuned.jpg",
+   "strip_field_vs_zero.jpg"
+  ],
+  "sheet": "sheet.jpg",
+  "layers": "layers/ (RGBA): field_wide_f*.png, outline_*.png, schotter_print.png (RGB proof print, not for the film)"
+ }
+}

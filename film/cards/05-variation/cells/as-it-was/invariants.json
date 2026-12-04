@@ -1,0 +1,200 @@
+{
+ "scion": "S096 Exercises in Media",
+ "incident": "A man climbs a mast, stands at its head, leaves it, turns in the air, goes into a small round tank; water stands up; a ring goes out.",
+ "event_kernel": [
+  {
+   "id": "K1",
+   "event": "climbs",
+   "trace": "T-55c605ed-206..248",
+   "cell_frames": [
+    0,
+    60
+   ]
+  },
+  {
+   "id": "K2",
+   "event": "stands",
+   "trace": "T-55c605ed-286..299",
+   "cell_frames": [
+    60,
+    84
+   ],
+   "note": "he hangs out from the mast head, feet on it"
+  },
+  {
+   "id": "K3",
+   "event": "leaves",
+   "trace": "T-55c605ed-300..319",
+   "cell_frames": [
+    84,
+    99
+   ]
+  },
+  {
+   "id": "K4",
+   "event": "turns",
+   "trace": "T-55c605ed-320..443",
+   "cell_frames": [
+    99,
+    196
+   ],
+   "note": "leaning -> flat -> head-down, by drawing substitution"
+  },
+  {
+   "id": "K5",
+   "event": "enters",
+   "trace": "T-55c605ed-446..503",
+   "cell_frames": [
+    198,
+    243
+   ],
+   "note": "behind the edge of the disc; nothing is drawn on the disc"
+  },
+  {
+   "id": "K6",
+   "event": "splash",
+   "handmade": "kit.draw_splash from cell frame 212",
+   "depends_on": "K5"
+  },
+  {
+   "id": "K7",
+   "event": "ring",
+   "stage": "stage.RING_EMIT[0] = global frame 240",
+   "depends_on": "K5"
+  }
+ ],
+ "retained_relations": [
+  {
+   "id": "R1",
+   "relation": "same mast head",
+   "rule": "mast drawn by kit.draw_mast; hold point world (176,140); stand point world = kit.json stand_point_world",
+   "test": "mast pixels identical in every wide frame of every cell that shows it; first body position of a dive within 6 px of the stand point",
+   "kind": "by rule"
+  },
+  {
+   "id": "R2",
+   "relation": "same disc",
+   "rule": "stage.DISC_C, stage.DISC_R, never moved; nothing drawn on it",
+   "test": "disc pixels within 6 levels of ochre in every frame (rendered frames)",
+   "kind": "by rule"
+  },
+  {
+   "id": "R3",
+   "relation": "same order of events",
+   "rule": "K1 < K2 < K3 < K4 < K5 < K6 < K7 in run 1",
+   "test": "event order read from each cell's trace",
+   "kind": "by rule"
+  },
+  {
+   "id": "R4",
+   "relation": "same body",
+   "rule": "filled bodies are trace entries of run 1 (cut-outs of the one diver), never redrawn",
+   "test": "every drawn body id is in cells/as-it-was/trace.json",
+   "kind": "by rule"
+  },
+  {
+   "id": "R5",
+   "relation": "one filled body",
+   "rule": "at most one diving body is a photograph; every other is an open green outline with bare paper inside",
+   "test": "count of kind=body per frame <= 1 in the render log",
+   "kind": "by rule"
+  },
+  {
+   "id": "R6",
+   "relation": "an entry sends one ring, and only an entry does",
+   "rule": "ring count equals completed entries",
+   "test": "stage.ring_state against the cell's trace",
+   "kind": "by rule"
+  },
+  {
+   "id": "R7",
+   "relation": "same attendant, facing the tank",
+   "rule": "kit.draw_attendant, feet at world (520,505)",
+   "test": "attendant present in every wide and close-disc frame",
+   "kind": "by rule"
+  },
+  {
+   "id": "R8",
+   "relation": "it reads as the same world",
+   "rule": "none",
+   "test": "a reader given the strips can point to mast, disc and man in each cell",
+   "kind": "reader inference (not provable by rule)"
+  }
+ ],
+ "cells": {
+  "as-it-was": {
+   "declared_deviation": "none (reference execution)",
+   "holds": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7"
+   ],
+   "status": "structurally verified in proof.json"
+  },
+  "let-go": {
+   "declared_deviation": "the push-off (K3): less horizontal speed. Consequences recomputed: arc, landing point; K5, K6, K7 do not occur.",
+   "must_hold": [
+    "R1",
+    "R2",
+    "R4",
+    "R5",
+    "R6",
+    "R7"
+   ],
+   "relaxed": [
+    "R3 is cut short after K4: that is the deviation's consequence, not a second deviation"
+   ],
+   "status": "to be checked on that cell's strip by an independent pass"
+  },
+  "other-bodies": {
+   "declared_deviation": "whose body does it (R4): three boys' segments in four slots, from a plank low on the mast.",
+   "must_hold": [
+    "R2",
+    "R3",
+    "R5",
+    "R6"
+   ],
+   "relaxed": [
+    "R1 becomes 'same mast, plank lower'",
+    "R7 optional"
+   ],
+   "status": "to be checked"
+  },
+  "chorus": {
+   "declared_deviation": "how many do it at once: 12-20 instances, phased 3:2.",
+   "must_hold": [
+    "R1",
+    "R2",
+    "R3 per instance",
+    "R4",
+    "R5",
+    "R6 (one ring for the reunion entry)"
+   ],
+   "status": "to be checked"
+  },
+  "world-otherwise": {
+   "declared_deviation": "the order (R3): the same trace run backwards, then forwards once more.",
+   "must_hold": [
+    "R1",
+    "R2",
+    "R4",
+    "R5",
+    "R6",
+    "R7"
+   ],
+   "status": "to be checked"
+  }
+ },
+ "open_question": "Which properties are invariant by rule rather than reader inference? R1-R7 are held by rule (shared stage module, shared trace); R8 is inference and only the blind readers can answer it.",
+ "exceptions_in_cell_1": [
+  "flight mirrored left-right from the source",
+  "path is a handmade ballistic curve, not the measured one",
+  "lit frames 446-476 printed down to 0.55",
+  "outlines every 12th source frame, not every 6th",
+  "splash handmade"
+ ]
+}

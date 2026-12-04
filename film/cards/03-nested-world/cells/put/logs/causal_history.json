@@ -1,0 +1,100 @@
+{
+ "causal_history": [
+  {
+   "act": "hand grabs the ochre disc (off screen)",
+   "tick": 0,
+   "consequence": "ochre: idle -> held, owner hand",
+   "frames": "not visible (disc off screen until tick 28)"
+  },
+  {
+   "act": "hand lowers the disc toward the hollow",
+   "tick": [
+    4,
+    48
+   ],
+   "consequence": "held disc follows the grip; the middle swings and knocks its wall 9 times",
+   "frames": "disc centre fitted in decoded frames follows the logged centre (max error 0.21 px over 188 frames)"
+  },
+  {
+   "act": "hand hesitates: draws the disc back out over the black, returns",
+   "tick": [
+    56,
+    70
+   ],
+   "consequence": "disc displaced 15.9 px from the hold point and back; still held",
+   "frames": "fitted centre at tick 62 is 15.9 px from tick 54"
+  },
+  {
+   "act": "hand opens (let go)",
+   "tick": 82,
+   "consequence": "release accepted by the hollow (radius 135.2 < 189.6, inside); ochre: held -> falling, owner hollow",
+   "frames": "fitted centre y per tick from 81: 409 411 415 421 430 442 456 472 491 500 505"
+  },
+  {
+   "act": "(none: the law)",
+   "tick": 91,
+   "consequence": "contact with the hollow wall at impact speed 393 px/s, 25.1 px left of the rest point; falling -> rocking",
+   "frames": "fitted centre at contact tick: (463.3, 504.8)"
+  },
+  {
+   "act": "(none: the law)",
+   "tick": [
+    98,
+    114,
+    129,
+    144
+   ],
+   "consequence": "rocking: 4 reversals of direction above 1 px",
+   "frames": "fitted x offsets at reversals: 29.9 -11.8 4.5 -1.7"
+  },
+  {
+   "act": "hand withdraws upward, open",
+   "tick": [
+    96,
+    126
+   ],
+   "consequence": "none on the disc (not the holder; the runtime would reject a move)",
+   "frames": "hand pixels in frame fall to 0 by tick 112"
+  },
+  {
+   "act": "(none: the law)",
+   "tick": 176,
+   "consequence": "rest: rocking -> resting, 0.24 px from the rest point; saved as world.json",
+   "frames": "last decoded frame: fitted centre (477.32, 506.57), card rest (477.3, 506.6)"
+  }
+ ],
+ "event_truth_vs_narrative_effect": [
+  {
+   "narrative_effect": "a hand lowers a disc into a ring",
+   "event_truth": "true: held object moved only by its holder, ticks 4-48",
+   "agree": true
+  },
+  {
+   "narrative_effect": "it lets go and the disc drops",
+   "event_truth": "true: release at tick 82, free fall 9 ticks, 91 px",
+   "agree": true
+  },
+  {
+   "narrative_effect": "it strikes the bottom",
+   "event_truth": "not exactly: it strikes the wall 25 px left of the bottom point and slides down it; the bottom is reached later, at speed",
+   "agree": false
+  },
+  {
+   "narrative_effect": "it rocks and rests at the bottom",
+   "event_truth": "true: 4 reversals, rest event at tick 176, error 0.24 px",
+   "agree": true
+  },
+  {
+   "narrative_effect": "the knocks heard while the disc is lowered are the disc touching something",
+   "event_truth": "no: they are the hanging middle striking the ochre disc's inner wall (contact events on object middle); the ochre disc touches nothing until tick 91",
+   "agree": false
+  },
+  {
+   "narrative_effect": "the hand decides where the disc ends up",
+   "event_truth": "no: the hand only decides where it is let go; the end point is the law's. A first build let go 1.9 px too far out and the hollow refused the release (logged in proof.md)",
+   "agree": false
+  }
+ ],
+ "frame_fit_max_error_px": 0.206,
+ "frames_fitted": 188
+}

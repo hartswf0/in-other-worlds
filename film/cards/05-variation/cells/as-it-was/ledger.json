@@ -1,0 +1,72 @@
+{
+ "cell": "as-it-was",
+ "matting_note": "No SAM model is installed. Mattes: luminance threshold, hand rules (cut lines, hand axis seeds, a hand polygon), cv2.grabCut on a 4x cubic upsample, Gaussian-feathered alpha.",
+ "foraged": [
+  {
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "id": "55c605ed-9ddd-563f-89b4-acf69aaed8f6",
+   "title": "Century of Progress Exposition: Wings of a Century",
+   "year": 1933,
+   "source_url": "https://www.movingimagearchive.com/sources/century-of-progress-exposition-wings-of-a-century-95835f19?clip=55c605ed-9ddd-563f-89b4-acf69aaed8f6",
+   "start": 490.057,
+   "end": 519.786,
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/55c605ed-9ddd-563f-89b4-acf69aaed8f6.mp4",
+   "what_it_shows": "a man climbs a ladder mast, hangs out from its head, swan-dives (dark on bright sky, lit near the ground) into a round tank; tall splash; an attendant with his back to us; 320x240, 891 frames at 29.97, picture used without its audio stream",
+   "used_as": "the climber with his ladder (src frames 206-248), the diver (286-476), the mast (330, 392), the attendant (560-704 every 4th)"
+  }
+ ],
+ "foraged_measured_and_rejected": [
+  {
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "id": "652e9a2d-1bf9-57bb-9a49-33397e9432e5",
+   "title": "Industry on Parade: Sylacauga Saga",
+   "year": null,
+   "source_url": "https://www.movingimagearchive.com/sources/industry-on-parade-sylacauga-saga-01dc2b3f?clip=652e9a2d-1bf9-57bb-9a49-33397e9432e5",
+   "start": 187.087,
+   "end": 193.66,
+   "used_as": "NOT USED: candidate pool sound bed; it measured tonal/low-flatness (see sound_report.json), so it was rejected by the stated rule"
+  },
+  {
+   "id": "55c605ed splash frames 512-700",
+   "used_as": "NOT USED: luma key and difference matte both failed (bright spray on bright ground)"
+  }
+ ],
+ "handmade": [
+  {
+   "what": "paper field, ochre disc, ring 1",
+   "how": "stage.py (frozen), drawn last"
+  },
+  {
+   "what": "open green outlines of earlier positions",
+   "how": "kit.draw_outline: distance transform inside the real matte; width 0-3 px by angle from the trailing direction; interior untouched"
+  },
+  {
+   "what": "splash",
+   "how": "kit.draw_splash: 34 seeded ballistic jets (seed 5) as open tapering green strokes, drawn under rings and disc"
+  },
+  {
+   "what": "flight path",
+   "how": "x linear, y quadratic in source time from the measured stand point to the disc centre (kit.json path)"
+  },
+  {
+   "what": "climb blocking",
+   "how": "constant climb rate; camera centred on the climber"
+  },
+  {
+   "what": "sound: air bed, rung ticks, wind tone, splash, ring tone",
+   "how": "05_sound.py, numpy synthesis keyed to trace events; wav kept only under sources/"
+  }
+ ],
+ "derivation": [
+  "clip mp4 -> ffmpeg -> sources/as-it-was/raw/NNNN.png (891 frames)",
+  "01_cut_diver.py: frames 274-476 -> threshold<150 (+ mast cut line to 335; hand head/feet keyframes + local contrast from 446) -> grabCut at 4x -> layers/diver/fNNN.png; LK median background flow -> camera offsets",
+  "02_cut_rest.py: frames 193-265 -> threshold<120, cut at the right rail, largest component, grabCut -> layers/climb; same man with his ladder window (threshold<108) -> layers/climb_ladder; attendant: hand polygon + grabCut + bright-ground key -> layers/attendant",
+  "03_kit.py: mast_top (frame 330), mast_shaft (frame 392), trace.json (S003), atlas, kit.json; 03b_pack.py: prune + store grey+alpha",
+  "04_render.py: draws only trace entries through kit.py -> frames-out + render_log.json; flight cut-outs flipped left-right, uniform scale, lit frames x0.55",
+  "05_sound.py -> sound.wav; ffmpeg libx264 crf 20 + aac -> scene.mp4 (= clip.mp4)",
+  "06_proof.py -> proof.json, strip.jpg, sheet.jpg, atlas.jpg"
+ ],
+ "per_element": "trace.json carries, for every drawn body: source frame, sprite file, matte method, pivot, scale, mirror flag, world position and where that position comes from; render_log.json carries every draw call with its trace id."
+}

@@ -1,0 +1,451 @@
+{
+ "cell": "other-bodies",
+ "card": "05 The Variation",
+ "global_frames": [
+  600,
+  888
+ ],
+ "foraged": [
+  {
+   "id": "652e9a2d-1bf9-57bb-9a49-33397e9432e5",
+   "title": "Industry on Parade: Sylacauga Saga",
+   "year": null,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/industry-on-parade-sylacauga-saga-01dc2b3f?clip=652e9a2d-1bf9-57bb-9a49-33397e9432e5",
+   "start": 187.087,
+   "end": 193.66,
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/652e9a2d-1bf9-57bb-9a49-33397e9432e5.mp4",
+   "what_it_shows": "three boys dive one after another from one plank into a pool; camera pans with them; 320x240, 29.97 fps, 197 frames, sound",
+   "used_as": "the three boys: 14 distinct cut-out frames in the balk, 30 in the dive, 2 waiting figures; source frames used on screen: A_023, A_030, A_041, A_042, A_043, A_044, A_045, B_087, B_088, B_089, B_090, B_091, B_092, B_093, B_094, B_095, B_096, B_097, B_098, B_099, B_100, B_101, B_102, B_103, B_104, C_147, C_148, C_149, C_150, C_151, C_152, C_153, C_154, C_155, C_156, C_157, C_158, C_159, C_160. Its sound was measured and NOT used (sound.json)."
+  },
+  {
+   "id": "55c605ed-9ddd-563f-89b4-acf69aaed8f6",
+   "title": "Century of Progress Exposition: Wings of a Century",
+   "year": 1933,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "see cells/as-it-was ledger",
+   "start": null,
+   "end": null,
+   "local_path": "cells/as-it-was/layers/mast_top.png, mast_shaft.png; cells/as-it-was/trace.json",
+   "what_it_shows": "the mast; the high dive",
+   "used_as": "mast drawn by cells/as-it-was/build/kit.py draw_mast (no new cut); run-1 trace (198 entries) is the recorded action for Pose2Pose and the reference for criterion C4"
+  }
+ ],
+ "handmade": [
+  {
+   "what": "plank",
+   "how": "5 px green-black (23,32,22) bar drawn with cv2.rectangle from the left paper edge to x 545.6 at y 281.5; position derived from the three unmixed dives (engine.json tip)"
+  },
+  {
+   "what": "open outlines (refused flight, three join marks, earlier positions, emptied waiting boys)",
+   "how": "contour of the same mattes, distance-transform edge, width 0 to 3-4 px, heaviest on the trailing side, nothing inside (build/03_render.py outline)"
+  },
+  {
+   "what": "paths",
+   "how": "centroid track = integrated measured centroid velocities of the chosen source frames x 2.3; feet pinned to the plank in the approach and released over the take-off; ballistic continuation after the last measured frame (measured gravity 1.135 src px/frame^2); slide-in of the queue and the 30 px offset of the refused outline are blocking choices"
+  },
+  {
+   "what": "splash",
+   "how": "cell 1 handmade seeded green jets (kit.draw_splash), unchanged"
+  },
+  {
+   "what": "disc and ring 2",
+   "how": "stage.py draw_rings_and_disc at global frames 600-887 (kit.finish)"
+  },
+  {
+   "what": "sound",
+   "how": "air bed: band-passed seeded noise 180-2400 Hz; footfalls: damped partials 150 Hz at trace steps [36, 40, 44, 136, 140, 144]; plank knocks 118 Hz at [16, 23, 30, 48, 62, 74, 98, 148]; plank spring tone at [170]; air tone rising through flight+entry; splash: noise burst 300-7000 Hz + 62 Hz thump at frame 205; ring tone 196 Hz at frame 240"
+  }
+ ],
+ "derivation": [
+  "clip.mp4 of the archive cache -> ffmpeg -> sources/other-bodies/raw/NNNN.png (197 frames), clip.wav",
+  "build/01_cut.py: camera pan by phase correlation on the far bank; background = median of 6 pan-aligned neighbour frames; difference > 16 near a hand-read position; 3x1 opening against fence lines; cv2.grabCut on a 4x cubic upsample (grey + difference channel); 9 px opening; feathered alpha (sigma 1.3) -> layers/cut/<boy>_<frame>.png (grey+alpha) + sources/other-bodies/cut.json. SAM 2 (Bolas 30) is not installed and was not used.",
+  "build/02_engine.py: lines, join distances, 81 combinations, valid set, arcs, policy, random draws, pose bank, Viterbi -> engine.json, proof.json",
+  "build/03_render.py: frames-scene/NNNN.png + trace.json (every drawn body with its source frame, line, world position, camera)",
+  "build/04_sound.py: scene.wav + sound.json + clip.mp4 (H.264 + AAC, 960x960, 24 fps, 288 frames)",
+  "build/05_proof.py: measured checks, sheet.jpg, strip_dive_silent.jpg, strip_balk_silent.jpg"
+ ],
+ "pose2pose_path": [
+  {
+   "bank": 4,
+   "boy": "B",
+   "src_frame": 96,
+   "slot": "takeoff",
+   "run1_event": "stands",
+   "run1_orientation": "leaning",
+   "from": "T-55c605ed-286",
+   "to": "T-55c605ed-341",
+   "n": 55
+  },
+  {
+   "bank": 5,
+   "boy": "B",
+   "src_frame": 97,
+   "slot": "takeoff",
+   "run1_event": "turns",
+   "run1_orientation": "leaning",
+   "from": "T-55c605ed-342",
+   "to": "T-55c605ed-370",
+   "n": 29
+  },
+  {
+   "bank": 6,
+   "boy": "B",
+   "src_frame": 98,
+   "slot": "takeoff",
+   "run1_event": "turns",
+   "run1_orientation": "leaning",
+   "from": "T-55c605ed-371",
+   "to": "T-55c605ed-386",
+   "n": 16
+  },
+  {
+   "bank": 7,
+   "boy": "A",
+   "src_frame": 34,
+   "slot": "flight",
+   "run1_event": "turns",
+   "run1_orientation": "flat",
+   "from": "T-55c605ed-387",
+   "to": "T-55c605ed-396",
+   "n": 10
+  },
+  {
+   "bank": 9,
+   "boy": "C",
+   "src_frame": 163,
+   "slot": "flight",
+   "run1_event": "turns",
+   "run1_orientation": "flat",
+   "from": "T-55c605ed-397",
+   "to": "T-55c605ed-424",
+   "n": 25
+  },
+  {
+   "bank": 8,
+   "boy": "A",
+   "src_frame": 39,
+   "slot": "flight",
+   "run1_event": "turns",
+   "run1_orientation": "head-down",
+   "from": "T-55c605ed-425",
+   "to": "T-55c605ed-439",
+   "n": 14
+  },
+  {
+   "bank": 11,
+   "boy": "B",
+   "src_frame": 107,
+   "slot": "entry",
+   "run1_event": "turns",
+   "run1_orientation": "head-down",
+   "from": "T-55c605ed-440",
+   "to": "T-55c605ed-503",
+   "n": 62
+  }
+ ],
+ "pose_bank": [
+  {
+   "i": 0,
+   "id": "A_012",
+   "boy": "A",
+   "src_frame": 12,
+   "slot": "approach",
+   "members": 10
+  },
+  {
+   "i": 1,
+   "id": "B_080",
+   "boy": "B",
+   "src_frame": 80,
+   "slot": "approach",
+   "members": 14
+  },
+  {
+   "i": 2,
+   "id": "C_153",
+   "boy": "C",
+   "src_frame": 153,
+   "slot": "approach",
+   "members": 11
+  },
+  {
+   "i": 3,
+   "id": "A_025",
+   "boy": "A",
+   "src_frame": 25,
+   "slot": "takeoff",
+   "members": 6
+  },
+  {
+   "i": 4,
+   "id": "B_096",
+   "boy": "B",
+   "src_frame": 96,
+   "slot": "takeoff",
+   "members": 8
+  },
+  {
+   "i": 5,
+   "id": "B_097",
+   "boy": "B",
+   "src_frame": 97,
+   "slot": "takeoff",
+   "members": 4
+  },
+  {
+   "i": 6,
+   "id": "B_098",
+   "boy": "B",
+   "src_frame": 98,
+   "slot": "takeoff",
+   "members": 5
+  },
+  {
+   "i": 7,
+   "id": "A_034",
+   "boy": "A",
+   "src_frame": 34,
+   "slot": "flight",
+   "members": 5
+  },
+  {
+   "i": 8,
+   "id": "A_039",
+   "boy": "A",
+   "src_frame": 39,
+   "slot": "flight",
+   "members": 6
+  },
+  {
+   "i": 9,
+   "id": "C_163",
+   "boy": "C",
+   "src_frame": 163,
+   "slot": "flight",
+   "members": 4
+  },
+  {
+   "i": 10,
+   "id": "A_044",
+   "boy": "A",
+   "src_frame": 44,
+   "slot": "entry",
+   "members": 4
+  },
+  {
+   "i": 11,
+   "id": "B_107",
+   "boy": "B",
+   "src_frame": 107,
+   "slot": "entry",
+   "members": 8
+  }
+ ],
+ "shown_lines": [
+  "L-C1",
+  "L-B2",
+  "L-B3",
+  "L-A4"
+ ],
+ "provenance_edges": [
+  {
+   "src": "652e9a2d frame 023",
+   "via": "layers/cut/A_023.png",
+   "dst": "clip.mp4 frames []"
+  },
+  {
+   "src": "652e9a2d frame 030",
+   "via": "layers/cut/A_030.png",
+   "dst": "clip.mp4 frames []"
+  },
+  {
+   "src": "652e9a2d frame 041",
+   "via": "layers/cut/A_041.png",
+   "dst": "clip.mp4 frames [184, 186]"
+  },
+  {
+   "src": "652e9a2d frame 042",
+   "via": "layers/cut/A_042.png",
+   "dst": "clip.mp4 frames [187, 189]"
+  },
+  {
+   "src": "652e9a2d frame 043",
+   "via": "layers/cut/A_043.png",
+   "dst": "clip.mp4 frames [190, 192]"
+  },
+  {
+   "src": "652e9a2d frame 044",
+   "via": "layers/cut/A_044.png",
+   "dst": "clip.mp4 frames [193, 195]"
+  },
+  {
+   "src": "652e9a2d frame 045",
+   "via": "layers/cut/A_045.png",
+   "dst": "clip.mp4 frames [196, 287]"
+  },
+  {
+   "src": "652e9a2d frame 087",
+   "via": "layers/cut/B_087.png",
+   "dst": "clip.mp4 frames [148, 149]"
+  },
+  {
+   "src": "652e9a2d frame 088",
+   "via": "layers/cut/B_088.png",
+   "dst": "clip.mp4 frames [150, 151]"
+  },
+  {
+   "src": "652e9a2d frame 089",
+   "via": "layers/cut/B_089.png",
+   "dst": "clip.mp4 frames [152, 153]"
+  },
+  {
+   "src": "652e9a2d frame 090",
+   "via": "layers/cut/B_090.png",
+   "dst": "clip.mp4 frames [154, 155]"
+  },
+  {
+   "src": "652e9a2d frame 091",
+   "via": "layers/cut/B_091.png",
+   "dst": "clip.mp4 frames [156, 157]"
+  },
+  {
+   "src": "652e9a2d frame 092",
+   "via": "layers/cut/B_092.png",
+   "dst": "clip.mp4 frames [158, 159]"
+  },
+  {
+   "src": "652e9a2d frame 093",
+   "via": "layers/cut/B_093.png",
+   "dst": "clip.mp4 frames [160, 161]"
+  },
+  {
+   "src": "652e9a2d frame 094",
+   "via": "layers/cut/B_094.png",
+   "dst": "clip.mp4 frames [162, 163]"
+  },
+  {
+   "src": "652e9a2d frame 095",
+   "via": "layers/cut/B_095.png",
+   "dst": "clip.mp4 frames [164, 165]"
+  },
+  {
+   "src": "652e9a2d frame 096",
+   "via": "layers/cut/B_096.png",
+   "dst": "clip.mp4 frames [166, 167]"
+  },
+  {
+   "src": "652e9a2d frame 097",
+   "via": "layers/cut/B_097.png",
+   "dst": "clip.mp4 frames [168, 169]"
+  },
+  {
+   "src": "652e9a2d frame 098",
+   "via": "layers/cut/B_098.png",
+   "dst": "clip.mp4 frames [170, 171]"
+  },
+  {
+   "src": "652e9a2d frame 099",
+   "via": "layers/cut/B_099.png",
+   "dst": "clip.mp4 frames [172, 173]"
+  },
+  {
+   "src": "652e9a2d frame 100",
+   "via": "layers/cut/B_100.png",
+   "dst": "clip.mp4 frames [174, 175]"
+  },
+  {
+   "src": "652e9a2d frame 101",
+   "via": "layers/cut/B_101.png",
+   "dst": "clip.mp4 frames [176, 177]"
+  },
+  {
+   "src": "652e9a2d frame 102",
+   "via": "layers/cut/B_102.png",
+   "dst": "clip.mp4 frames [178, 179]"
+  },
+  {
+   "src": "652e9a2d frame 103",
+   "via": "layers/cut/B_103.png",
+   "dst": "clip.mp4 frames [180, 181]"
+  },
+  {
+   "src": "652e9a2d frame 104",
+   "via": "layers/cut/B_104.png",
+   "dst": "clip.mp4 frames [182, 183]"
+  },
+  {
+   "src": "652e9a2d frame 147",
+   "via": "layers/cut/C_147.png",
+   "dst": "clip.mp4 frames [0, 135]"
+  },
+  {
+   "src": "652e9a2d frame 148",
+   "via": "layers/cut/C_148.png",
+   "dst": "clip.mp4 frames [36, 137]"
+  },
+  {
+   "src": "652e9a2d frame 149",
+   "via": "layers/cut/C_149.png",
+   "dst": "clip.mp4 frames [38, 139]"
+  },
+  {
+   "src": "652e9a2d frame 150",
+   "via": "layers/cut/C_150.png",
+   "dst": "clip.mp4 frames [40, 141]"
+  },
+  {
+   "src": "652e9a2d frame 151",
+   "via": "layers/cut/C_151.png",
+   "dst": "clip.mp4 frames [42, 143]"
+  },
+  {
+   "src": "652e9a2d frame 152",
+   "via": "layers/cut/C_152.png",
+   "dst": "clip.mp4 frames [44, 145]"
+  },
+  {
+   "src": "652e9a2d frame 153",
+   "via": "layers/cut/C_153.png",
+   "dst": "clip.mp4 frames [46, 147]"
+  },
+  {
+   "src": "652e9a2d frame 154",
+   "via": "layers/cut/C_154.png",
+   "dst": "clip.mp4 frames [48, 99]"
+  },
+  {
+   "src": "652e9a2d frame 155",
+   "via": "layers/cut/C_155.png",
+   "dst": "clip.mp4 frames [50, 97]"
+  },
+  {
+   "src": "652e9a2d frame 156",
+   "via": "layers/cut/C_156.png",
+   "dst": "clip.mp4 frames [52, 95]"
+  },
+  {
+   "src": "652e9a2d frame 157",
+   "via": "layers/cut/C_157.png",
+   "dst": "clip.mp4 frames [54, 93]"
+  },
+  {
+   "src": "652e9a2d frame 158",
+   "via": "layers/cut/C_158.png",
+   "dst": "clip.mp4 frames [56, 91]"
+  },
+  {
+   "src": "652e9a2d frame 159",
+   "via": "layers/cut/C_159.png",
+   "dst": "clip.mp4 frames [58, 89]"
+  },
+  {
+   "src": "652e9a2d frame 160",
+   "via": "layers/cut/C_160.png",
+   "dst": "clip.mp4 frames [60, 87]"
+  }
+ ],
+ "stale": "layers/boys/ holds the first, rougher cut (127 files) and is superseded by layers/cut/; it could not be removed in this session (removal was blocked) and should be deleted before commit."
+}

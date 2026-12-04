@@ -1,0 +1,702 @@
+{
+ "B6": {
+  "phase_ratio": {
+   "value_min": 1.5,
+   "value_max": 1.5,
+   "target": 1.5,
+   "max_dev_percent": 0.0,
+   "threshold_percent": 1.0,
+   "frames": 160,
+   "ok": true,
+   "label": "measured (group-mean unwrapped phase A / B per frame, trace.json)"
+  },
+  "reunion": {
+   "computed_frame": 186,
+   "computed_global": 1074,
+   "found_frame": 186,
+   "found_global": 1074,
+   "spread_px_at_found": 0.0,
+   "spread_px_one_frame_before": 5.79,
+   "ok": true,
+   "label": "measured (frame of minimum largest pairwise distance among all outlines and the body, trace.json)"
+  },
+  "coverage": {
+   "unit": "outline edge pixels in the wide measurement layer",
+   "at_launch_plus_2": 582,
+   "peak": 5699,
+   "peak_frame": 115,
+   "at_reunion": 671,
+   "after_reunion": 0,
+   "curve_every_8": [
+    395,
+    1116,
+    1999,
+    2413,
+    3034,
+    3463,
+    3930,
+    4512,
+    5401,
+    4497,
+    4752,
+    5494,
+    4708,
+    4682,
+    4238,
+    3939,
+    3522,
+    3057,
+    2120,
+    1721,
+    671
+   ],
+   "ok": true,
+   "label": "measured"
+  },
+  "locked_vs_detuned": {
+   "detuned_rate_B": 2.07,
+   "spread_px_at_reunion_locked": 0.0,
+   "spread_px_at_reunion_detuned": 339.2,
+   "detuned_min_spread_px_after_launch": 46.1,
+   "coverage_at_reunion_locked": 671,
+   "coverage_at_reunion_detuned": 401,
+   "strip": "strip_locked_vs_detuned.jpg (top locked, bottom detuned; frames [166, 174, 180, 183, 186, 190])",
+   "label": "measured; strip perceptually judged from frames by the maker (not independent): in the detuned row a stray outline stands at the mast head from the fourth frame on, the locked row has none"
+  },
+  "filled_body_visible": {
+   "min_fraction_until_reunion": 0.9194,
+   "threshold": 0.8,
+   "first_frame_under_0_8": 204,
+   "entry_frame": 212,
+   "ok": true,
+   "label": "measured on every second frame (body pixels not overwritten by rings or disc). Outlines are drawn under the body, so before the disc this holds by layer order; it falls under 0.8 only as the body goes behind the rings and disc"
+  },
+  "sound": {
+   "longest_below_minus60_s": 0.0,
+   "min_block_dbfs": -47.4,
+   "peak": 0.54,
+   "K_cycles_per_dive_cycle": 733.3333333333334,
+   "spectrum_ending_at_crossing": {
+    "frame": 111,
+    "B_around_220": {
+     "peak_hz": 205.0,
+     "centroid_hz": 220.04,
+     "rms_bandwidth_hz": 23.84
+    },
+    "A_around_330": {
+     "peak_hz": 335.0,
+     "centroid_hz": 330.04,
+     "rms_bandwidth_hz": 22.54
+    },
+    "peak_ratio_A_over_B": 1.6341
+   },
+   "spectrum_ending_at_reunion": {
+    "frame": 186,
+    "B_around_220": {
+     "peak_hz": 205.62,
+     "centroid_hz": 220.1,
+     "rms_bandwidth_hz": 20.0
+    },
+    "A_around_330": {
+     "peak_hz": 344.38,
+     "centroid_hz": 329.94,
+     "rms_bandwidth_hz": 19.39
+    },
+    "peak_ratio_A_over_B": 1.6748
+   },
+   "spectrum_just_after_reunion": {
+    "frame": 194,
+    "B_around_220": {
+     "peak_hz": 220.0,
+     "centroid_hz": 220.0,
+     "rms_bandwidth_hz": 1.98
+    },
+    "A_around_330": {
+     "peak_hz": 330.0,
+     "centroid_hz": 330.0,
+     "rms_bandwidth_hz": 2.02
+    },
+    "peak_ratio_A_over_B": 1.5
+   },
+   "events": {
+    "partials_from": 26,
+    "reunion": 186,
+    "splash": 212,
+    "ring_tone": 240
+   },
+   "bed": "HANDMADE band-passed noise; cell 1 measured the foraged pool track (652e9a2d) and rejected it (flatness 0.026, tonal ratio 16.4)",
+   "label": "measured on the rendered samples; nobody listened"
+  }
+ },
+ "S102": {
+  "declared": {
+   "grid": "1 x 16 row of cells = instance index 0..15 (group A even, B odd); one draw per cell per launch",
+   "seed": 3,
+   "field": "amplitude(i) = i/15; displacement = amplitude * 34 px * size * envelope in a drawn direction; rotation = amplitude * 42 deg * size * sign * envelope; size in [0.85,1]",
+   "seed_sweep": {
+    "tried": 400,
+    "passing": 211,
+    "chosen": 3,
+    "rule": "first seed with strictly rising realised second moments of displacement and rotation"
+   }
+  },
+  "reproduce": {
+   "frame": 100,
+   "sha_first_render": "74f0debe754bbb25a1fddf057a661108dbe643dc1b72ddc630d3fee04b654339",
+   "sha_re_render": "74f0debe754bbb25a1fddf057a661108dbe643dc1b72ddc630d3fee04b654339",
+   "identical": true,
+   "trace_identical_on_rerun": true,
+   "label": "measured"
+  },
+  "variance_by_index": {
+   "displacement_second_moment_px2": [
+    0.0,
+    1.52,
+    6.84,
+    14.89,
+    23.52,
+    41.69,
+    58.38,
+    74.61,
+    101.69,
+    124.27,
+    146.6,
+    203.93,
+    227.48,
+    281.42,
+    295.64,
+    370.74
+   ],
+   "rotation_second_moment_deg2": [
+    0.0,
+    2.52,
+    9.5,
+    20.37,
+    37.19,
+    62.85,
+    84.06,
+    114.1,
+    149.59,
+    194.86,
+    272.35,
+    319.55,
+    384.33,
+    406.5,
+    495.57,
+    601.81
+   ],
+   "strictly_rising": true,
+   "label": "measured over frames 26..186 of the realised field. The seed was chosen by a declared sweep so that this holds (211 of 400 seeds do); it is not a property of every seed"
+  },
+  "later_instances_nearer_short_arc": {
+   "changed_instance": 5,
+   "measured_at": "each later instance at its furthest point down the arc inside the dense window before the release",
+   "per_instance": {
+    "6": {
+     "frame": 122,
+     "c": 0.7675,
+     "d_short": 42.8,
+     "d_true": 84.9
+    },
+    "7": {
+     "frame": 108,
+     "c": 0.994372,
+     "d_short": 42.4,
+     "d_true": 121.3
+    },
+    "8": {
+     "frame": 122,
+     "c": 0.8325,
+     "d_short": 40.5,
+     "d_true": 99.0
+    },
+    "9": {
+     "frame": 103,
+     "c": 0.991685,
+     "d_short": 49.2,
+     "d_true": 114.4
+    },
+    "10": {
+     "frame": 122,
+     "c": 0.8975,
+     "d_short": 20.2,
+     "d_true": 155.4
+    },
+    "11": {
+     "frame": 99,
+     "c": 0.995892,
+     "d_short": 14.8,
+     "d_true": 156.7
+    },
+    "12": {
+     "frame": 122,
+     "c": 0.9625,
+     "d_short": 24.8,
+     "d_true": 143.4
+    },
+    "13": {
+     "frame": 122,
+     "c": 0.3625,
+     "d_short": 27.5,
+     "d_true": 38.3
+    },
+    "14": {
+     "frame": 120,
+     "c": 0.989708,
+     "d_short": 27.0,
+     "d_true": 171.1
+    },
+    "15": {
+     "frame": 122,
+     "c": 0.4275,
+     "d_short": 31.8,
+     "d_true": 67.2
+    }
+   },
+   "nearer_short": 10,
+   "of": 10,
+   "threshold": ">= 2/3",
+   "ok": true,
+   "label": "measured (trace.json)"
+  },
+  "zero_amplitude_control": {
+   "max_abs_rot": 0.0,
+   "max_abs_disp": 0.0,
+   "max_pull": 0.0,
+   "strip": "strip_field_vs_zero.jpg (top field, bottom matched-seed zero amplitude)",
+   "trace": "sources/chorus/trace_zero.json (git-ignored; rerun build to regenerate)",
+   "label": "measured"
+  },
+  "print_image_vs_program": {
+   "print": "layers/schotter_print.png (4 x 4, index reading order, one pose, envelope 1, launch 0)",
+   "max_rot_error_deg": 0.16,
+   "max_disp_error_px": 0.17,
+   "cells": [
+    {
+     "i": 0,
+     "declared_rot": 0.0,
+     "measured_rot": 0.04,
+     "declared_disp": [
+      0.0,
+      -0.0
+     ],
+     "measured_disp": [
+      0.01,
+      0.01
+     ]
+    },
+    {
+     "i": 1,
+     "declared_rot": 2.55,
+     "measured_rot": 2.71,
+     "declared_disp": [
+      -1.13,
+      1.74
+     ],
+     "measured_disp": [
+      -1.06,
+      1.68
+     ]
+    },
+    {
+     "i": 2,
+     "declared_rot": 5.38,
+     "measured_rot": 5.36,
+     "declared_disp": [
+      1.53,
+      -3.63
+     ],
+     "measured_disp": [
+      1.5,
+      -3.59
+     ]
+    },
+    {
+     "i": 3,
+     "declared_rot": -7.54,
+     "measured_rot": -7.6,
+     "declared_disp": [
+      5.98,
+      -0.03
+     ],
+     "measured_disp": [
+      5.96,
+      0.0
+     ]
+    },
+    {
+     "i": 4,
+     "declared_rot": -10.29,
+     "measured_rot": -10.3,
+     "declared_disp": [
+      5.81,
+      5.27
+     ],
+     "measured_disp": [
+      5.82,
+      5.27
+     ]
+    },
+    {
+     "i": 5,
+     "declared_rot": -13.76,
+     "measured_rot": -13.72,
+     "declared_disp": [
+      8.53,
+      -6.31
+     ],
+     "measured_disp": [
+      8.49,
+      -6.28
+     ]
+    },
+    {
+     "i": 6,
+     "declared_rot": -16.38,
+     "measured_rot": -16.34,
+     "declared_disp": [
+      -3.99,
+      11.0
+     ],
+     "measured_disp": [
+      -3.98,
+      10.98
+     ]
+    },
+    {
+     "i": 7,
+     "declared_rot": 18.42,
+     "measured_rot": 18.47,
+     "declared_disp": [
+      -14.15,
+      -1.23
+     ],
+     "measured_disp": [
+      -14.09,
+      -1.22
+     ]
+    },
+    {
+     "i": 8,
+     "declared_rot": -22.2,
+     "measured_rot": -22.14,
+     "declared_disp": [
+      -16.32,
+      0.42
+     ],
+     "measured_disp": [
+      -16.28,
+      0.36
+     ]
+    },
+    {
+     "i": 9,
+     "declared_rot": -22.93,
+     "measured_rot": -22.84,
+     "declared_disp": [
+      19.64,
+      -5.1
+     ],
+     "measured_disp": [
+      19.64,
+      -5.18
+     ]
+    },
+    {
+     "i": 10,
+     "declared_rot": -25.22,
+     "measured_rot": -25.26,
+     "declared_disp": [
+      2.12,
+      -20.02
+     ],
+     "measured_disp": [
+      2.09,
+      -20.05
+     ]
+    },
+    {
+     "i": 11,
+     "declared_rot": -26.59,
+     "measured_rot": -26.46,
+     "declared_disp": [
+      -18.76,
+      14.83
+     ],
+     "measured_disp": [
+      -18.72,
+      14.66
+     ]
+    },
+    {
+     "i": 12,
+     "declared_rot": -31.83,
+     "measured_rot": -31.76,
+     "declared_disp": [
+      1.1,
+      24.04
+     ],
+     "measured_disp": [
+      1.09,
+      24.09
+     ]
+    },
+    {
+     "i": 13,
+     "declared_rot": 32.1,
+     "measured_rot": 32.15,
+     "declared_disp": [
+      -27.46,
+      -5.19
+     ],
+     "measured_disp": [
+      -27.41,
+      -5.22
+     ]
+    },
+    {
+     "i": 14,
+     "declared_rot": 34.12,
+     "measured_rot": 34.17,
+     "declared_disp": [
+      -28.12,
+      -6.46
+     ],
+     "measured_disp": [
+      -28.12,
+      -6.42
+     ]
+    },
+    {
+     "i": 15,
+     "declared_rot": 36.74,
+     "measured_rot": 36.84,
+     "declared_disp": [
+      -22.7,
+      21.4
+     ],
+     "measured_disp": [
+      -22.68,
+      21.35
+     ]
+    }
+   ],
+   "label": "measured from the warped matte of each cell (centroid and principal axis), against the declared draw. Not a reconstruction of Nees's Schotter; no claim about the historical listing"
+  }
+ },
+ "S129": {
+  "corpus": {
+   "version": "0f5d493d2082",
+   "assets": 165,
+   "by_source": {
+    "c1": 137,
+    "c2": 8,
+    "c3": 20
+   },
+   "file": "corpus.json (id, cell, path, sha1, clip, src frame, phase, orientation, axis, length, pivot)"
+  },
+  "rule": "phase bin (12) -> named region -> source by sha1(seed|instance|launch|bin) against the region weights -> nearest asset in phase (build/score.py select)",
+  "regions": {
+   "mast-head": {
+    "bins": [
+     0,
+     2
+    ],
+    "screen_box_wide": [
+     156,
+     15,
+     351,
+     157
+    ],
+    "weights": [
+     [
+      "c1",
+      1.0
+     ]
+    ]
+   },
+   "upper-arc": {
+    "bins": [
+     2,
+     6
+    ],
+    "screen_box_wide": [
+     211,
+     16,
+     460,
+     185
+    ],
+    "weights": [
+     [
+      "c1",
+      0.45
+     ],
+     [
+      "c2",
+      0.3
+     ],
+     [
+      "c3",
+      0.25
+     ]
+    ]
+   },
+   "lower-arc": {
+    "bins": [
+     6,
+     10
+    ],
+    "screen_box_wide": [
+     320,
+     45,
+     570,
+     253
+    ],
+    "weights": [
+     [
+      "c1",
+      0.5
+     ],
+     [
+      "c2",
+      0.35
+     ],
+     [
+      "c3",
+      0.15
+     ]
+    ]
+   },
+   "rim": {
+    "bins": [
+     10,
+     12
+    ],
+    "screen_box_wide": [
+     430,
+     113,
+     625,
+     301
+    ],
+    "weights": [
+     [
+      "c1",
+      1.0
+     ]
+    ]
+   }
+  },
+  "replay": {
+   "trace_sha": "1a68c808fb6d14edd6231f2904bbc16fdb79b385e16b35a19866dc8bbf6618e5",
+   "rerun_sha": "1a68c808fb6d14edd6231f2904bbc16fdb79b385e16b35a19866dc8bbf6618e5",
+   "identical": true,
+   "label": "measured"
+  },
+  "two_seeds": {
+   "seeds": [
+    11,
+    12
+   ],
+   "placements": 2576,
+   "placements_with_different_asset": 904,
+   "outline_pixels_differing_fraction": 0.446,
+   "definition": "XOR of the two outline-edge masks over all frames / their union (wide measurement layer)",
+   "invariant": {
+    "reunion_frame": [
+     186,
+     186
+    ],
+    "filled_bodies_per_frame": [
+     1,
+     1
+    ],
+    "disc_pixels_identical_frames_40_150": true,
+    "body_path_identical": true,
+    "positions_identical": true
+   },
+   "used_in_film": 11,
+   "label": "measured; filled count is structural (one draw_body call per frame)"
+  },
+  "sources_by_region_main": {
+   "mast-head": {
+    "c1": 424
+   },
+   "upper-arc": {
+    "c1": 556,
+    "c3": 234,
+    "c2": 60
+   },
+   "lower-arc": {
+    "c1": 379,
+    "c2": 333,
+    "c3": 158
+   },
+   "rim": {
+    "c1": 432
+   }
+  },
+  "sources_by_region_seed2": {
+   "mast-head": {
+    "c1": 424
+   },
+   "upper-arc": {
+    "c1": 598,
+    "c3": 200,
+    "c2": 52
+   },
+   "lower-arc": {
+    "c2": 359,
+    "c1": 425,
+    "c3": 86
+   },
+   "rim": {
+    "c1": 432
+   }
+  }
+ },
+ "stage": {
+  "disc_max_dev_from_ochre_wide": 0,
+  "threshold": 6,
+  "rings_before_after": [
+   2,
+   3
+  ],
+  "ring_emit_local": 240,
+  "ring_emit_global": 1128,
+  "shots": [
+   [
+    0,
+    56,
+    "wide"
+   ],
+   [
+    56,
+    90,
+    "field"
+   ],
+   [
+    90,
+    122,
+    "close-crossing"
+   ],
+   [
+    122,
+    172,
+    "field"
+   ],
+   [
+    172,
+    252,
+    "close-entry"
+   ],
+   [
+    252,
+    288,
+    "wide"
+   ]
+  ],
+  "distinct_frames": 276,
+  "frames": 288,
+  "label": "measured on decoded frames-out PNGs (before H.264)"
+ }
+}

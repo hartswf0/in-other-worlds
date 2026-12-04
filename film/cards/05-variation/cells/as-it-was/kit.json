@@ -1,0 +1,744 @@
+{
+ "what": "Run-1 kit for cells 2, 4, 5. Import build/kit.py (functions) or read this file. All sprites are grey+alpha PNG at 4x source resolution; draw at scale/4.",
+ "stage_px_per_src_px": 2.3,
+ "sprite_upsample": 4,
+ "mirrored_flight": true,
+ "mast": {
+  "top": "layers/mast_top.png",
+  "shaft": "layers/mast_shaft.png",
+  "hold_point_world": [
+   176.0,
+   140.0
+  ],
+  "top_tip_px": [
+   44.0,
+   0
+  ],
+  "hold_below_tip_src": [
+   -4.5,
+   93.0
+  ],
+  "scale": 2.3,
+  "mirrored": true,
+  "note": "top piece from src frame 330, shaft from src frame 392 repeated downward (same section, declared). The spire runs off the top of the frame.",
+  "top_raw": {
+   "bottom_centre_px": 68.42790697674418,
+   "top_centre_px": 44.0,
+   "src_frame": 330,
+   "box": [
+    263,
+    26,
+    291,
+    240
+   ],
+   "tip_src": [
+    274.0,
+    26
+   ],
+   "centre_x_src": 277
+  },
+  "shaft_raw": {
+   "bottom_centre_px": 87.88235294117646,
+   "top_centre_px": 54.048780487804876,
+   "src_frame": 392,
+   "box": [
+    282,
+    0,
+    310,
+    240
+   ],
+   "tip_src": [
+    297.125,
+    0
+   ],
+   "centre_x_src": 296
+  }
+ },
+ "stand_point_world": [
+  225.749,
+  86.571
+ ],
+ "path": {
+  "form": "x=P0x+(Ex-P0x)*u/UEND; y=P0y+VY0*u+BQ*u^2; u=(src_frame-300)/176",
+  "P0": [
+   225.749,
+   86.571
+  ],
+  "E": [
+   701.6,
+   409.59999999999997
+  ],
+  "UEND": 1.15,
+  "VY0": -40.0,
+  "BQ": 279.0389413988658
+ },
+ "timing": {
+  "cell_frames": 312,
+  "climb": [
+   0,
+   60
+  ],
+  "stand": [
+   60,
+   84
+  ],
+  "flight_from": 84,
+  "src_per_frame": 1.2754,
+  "close_disc_from": 200,
+  "splash_from": 212,
+  "ring": 240,
+  "cams": {
+   "wide": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "close_disc": [
+    2.5,
+    -1200.0,
+    -375.0
+   ],
+   "close_climb": "scale 2.9 centred on the climber"
+  }
+ },
+ "outline": {
+  "every": 12,
+  "first": 312,
+  "colour": [
+   23,
+   32,
+   22
+  ],
+  "max_width": 3.0,
+  "span_deg": 105.0,
+  "rule": "heaviest opposite the direction of travel, zero on the leading side; interior bare"
+ },
+ "attendant": {
+  "frames": [
+   {
+    "id": "A-55c605ed-560",
+    "src_frame": 560,
+    "sprite": "layers/attendant/f560.png",
+    "feet_px": [
+     95.78568473314026,
+     497.0
+    ],
+    "top_px": 34.0
+   },
+   {
+    "id": "A-55c605ed-564",
+    "src_frame": 564,
+    "sprite": "layers/attendant/f564.png",
+    "feet_px": [
+     96.24948791478901,
+     502.0
+    ],
+    "top_px": 40.0
+   },
+   {
+    "id": "A-55c605ed-568",
+    "src_frame": 568,
+    "sprite": "layers/attendant/f568.png",
+    "feet_px": [
+     95.6425789701428,
+     502.0
+    ],
+    "top_px": 53.0
+   },
+   {
+    "id": "A-55c605ed-572",
+    "src_frame": 572,
+    "sprite": "layers/attendant/f572.png",
+    "feet_px": [
+     85.95162509448224,
+     502.0
+    ],
+    "top_px": 70.0
+   },
+   {
+    "id": "A-55c605ed-576",
+    "src_frame": 576,
+    "sprite": "layers/attendant/f576.png",
+    "feet_px": [
+     80.59463601532568,
+     502.0
+    ],
+    "top_px": 90.0
+   },
+   {
+    "id": "A-55c605ed-580",
+    "src_frame": 580,
+    "sprite": "layers/attendant/f580.png",
+    "feet_px": [
+     74.89194915254237,
+     500.0
+    ],
+    "top_px": 85.0
+   },
+   {
+    "id": "A-55c605ed-584",
+    "src_frame": 584,
+    "sprite": "layers/attendant/f584.png",
+    "feet_px": [
+     96.0147804054054,
+     499.0
+    ],
+    "top_px": 32.0
+   },
+   {
+    "id": "A-55c605ed-588",
+    "src_frame": 588,
+    "sprite": "layers/attendant/f588.png",
+    "feet_px": [
+     84.23333333333333,
+     502.0
+    ],
+    "top_px": 83.0
+   },
+   {
+    "id": "A-55c605ed-592",
+    "src_frame": 592,
+    "sprite": "layers/attendant/f592.png",
+    "feet_px": [
+     90.24080459770114,
+     502.0
+    ],
+    "top_px": 94.0
+   },
+   {
+    "id": "A-55c605ed-596",
+    "src_frame": 596,
+    "sprite": "layers/attendant/f596.png",
+    "feet_px": [
+     94.0813347236705,
+     502.0
+    ],
+    "top_px": 104.0
+   },
+   {
+    "id": "A-55c605ed-600",
+    "src_frame": 600,
+    "sprite": "layers/attendant/f600.png",
+    "feet_px": [
+     94.71179883945841,
+     497.0
+    ],
+    "top_px": 103.0
+   },
+   {
+    "id": "A-55c605ed-604",
+    "src_frame": 604,
+    "sprite": "layers/attendant/f604.png",
+    "feet_px": [
+     91.77624167946749,
+     501.0
+    ],
+    "top_px": 111.0
+   },
+   {
+    "id": "A-55c605ed-608",
+    "src_frame": 608,
+    "sprite": "layers/attendant/f608.png",
+    "feet_px": [
+     94.46656976744185,
+     501.0
+    ],
+    "top_px": 117.0
+   },
+   {
+    "id": "A-55c605ed-612",
+    "src_frame": 612,
+    "sprite": "layers/attendant/f612.png",
+    "feet_px": [
+     86.98922558922558,
+     501.0
+    ],
+    "top_px": 119.0
+   },
+   {
+    "id": "A-55c605ed-616",
+    "src_frame": 616,
+    "sprite": "layers/attendant/f616.png",
+    "feet_px": [
+     74.5359223300971,
+     500.0
+    ],
+    "top_px": 124.0
+   },
+   {
+    "id": "A-55c605ed-620",
+    "src_frame": 620,
+    "sprite": "layers/attendant/f620.png",
+    "feet_px": [
+     82.16889312977099,
+     502.0
+    ],
+    "top_px": 120.0
+   },
+   {
+    "id": "A-55c605ed-624",
+    "src_frame": 624,
+    "sprite": "layers/attendant/f624.png",
+    "feet_px": [
+     75.64823529411764,
+     501.0
+    ],
+    "top_px": 112.0
+   },
+   {
+    "id": "A-55c605ed-628",
+    "src_frame": 628,
+    "sprite": "layers/attendant/f628.png",
+    "feet_px": [
+     80.03889304412864,
+     502.0
+    ],
+    "top_px": 108.0
+   },
+   {
+    "id": "A-55c605ed-632",
+    "src_frame": 632,
+    "sprite": "layers/attendant/f632.png",
+    "feet_px": [
+     74.90843621399176,
+     497.0
+    ],
+    "top_px": 110.0
+   },
+   {
+    "id": "A-55c605ed-636",
+    "src_frame": 636,
+    "sprite": "layers/attendant/f636.png",
+    "feet_px": [
+     75.84856175972928,
+     502.0
+    ],
+    "top_px": 108.0
+   },
+   {
+    "id": "A-55c605ed-640",
+    "src_frame": 640,
+    "sprite": "layers/attendant/f640.png",
+    "feet_px": [
+     85.42632612966601,
+     501.0
+    ],
+    "top_px": 103.0
+   },
+   {
+    "id": "A-55c605ed-644",
+    "src_frame": 644,
+    "sprite": "layers/attendant/f644.png",
+    "feet_px": [
+     81.55413625304136,
+     502.0
+    ],
+    "top_px": 100.0
+   },
+   {
+    "id": "A-55c605ed-648",
+    "src_frame": 648,
+    "sprite": "layers/attendant/f648.png",
+    "feet_px": [
+     90.16976633285647,
+     502.0
+    ],
+    "top_px": 85.0
+   },
+   {
+    "id": "A-55c605ed-652",
+    "src_frame": 652,
+    "sprite": "layers/attendant/f652.png",
+    "feet_px": [
+     93.2502254283138,
+     502.0
+    ],
+    "top_px": 98.0
+   },
+   {
+    "id": "A-55c605ed-656",
+    "src_frame": 656,
+    "sprite": "layers/attendant/f656.png",
+    "feet_px": [
+     97.02968270214944,
+     502.0
+    ],
+    "top_px": 101.0
+   },
+   {
+    "id": "A-55c605ed-660",
+    "src_frame": 660,
+    "sprite": "layers/attendant/f660.png",
+    "feet_px": [
+     94.67106918238994,
+     502.0
+    ],
+    "top_px": 99.0
+   },
+   {
+    "id": "A-55c605ed-664",
+    "src_frame": 664,
+    "sprite": "layers/attendant/f664.png",
+    "feet_px": [
+     95.34442390634628,
+     502.0
+    ],
+    "top_px": 89.0
+   },
+   {
+    "id": "A-55c605ed-668",
+    "src_frame": 668,
+    "sprite": "layers/attendant/f668.png",
+    "feet_px": [
+     91.49074074074075,
+     501.0
+    ],
+    "top_px": 99.0
+   },
+   {
+    "id": "A-55c605ed-672",
+    "src_frame": 672,
+    "sprite": "layers/attendant/f672.png",
+    "feet_px": [
+     82.96611505122144,
+     502.0
+    ],
+    "top_px": 94.0
+   },
+   {
+    "id": "A-55c605ed-676",
+    "src_frame": 676,
+    "sprite": "layers/attendant/f676.png",
+    "feet_px": [
+     84.65354330708661,
+     502.0
+    ],
+    "top_px": 100.0
+   },
+   {
+    "id": "A-55c605ed-680",
+    "src_frame": 680,
+    "sprite": "layers/attendant/f680.png",
+    "feet_px": [
+     84.76049868766404,
+     502.0
+    ],
+    "top_px": 101.0
+   },
+   {
+    "id": "A-55c605ed-684",
+    "src_frame": 684,
+    "sprite": "layers/attendant/f684.png",
+    "feet_px": [
+     80.32467532467533,
+     502.0
+    ],
+    "top_px": 87.0
+   },
+   {
+    "id": "A-55c605ed-688",
+    "src_frame": 688,
+    "sprite": "layers/attendant/f688.png",
+    "feet_px": [
+     81.6532582461786,
+     502.0
+    ],
+    "top_px": 88.0
+   },
+   {
+    "id": "A-55c605ed-692",
+    "src_frame": 692,
+    "sprite": "layers/attendant/f692.png",
+    "feet_px": [
+     81.9764453961456,
+     501.0
+    ],
+    "top_px": 93.0
+   },
+   {
+    "id": "A-55c605ed-696",
+    "src_frame": 696,
+    "sprite": "layers/attendant/f696.png",
+    "feet_px": [
+     91.38369565217391,
+     502.0
+    ],
+    "top_px": 96.0
+   },
+   {
+    "id": "A-55c605ed-700",
+    "src_frame": 700,
+    "sprite": "layers/attendant/f700.png",
+    "feet_px": [
+     98.36679920477137,
+     502.0
+    ],
+    "top_px": 96.0
+   },
+   {
+    "id": "A-55c605ed-704",
+    "src_frame": 704,
+    "sprite": "layers/attendant/f704.png",
+    "feet_px": [
+     100.04166666666667,
+     502.0
+    ],
+    "top_px": 117.0
+   }
+  ],
+  "feet_world": [
+   520.0,
+   505.0
+  ],
+  "scale": 1.15,
+  "mirrored": false,
+  "hold": 3
+ },
+ "atlas": {
+  "upright": [
+   "T-55c605ed-206",
+   "T-55c605ed-207",
+   "T-55c605ed-208",
+   "T-55c605ed-209",
+   "T-55c605ed-210",
+   "T-55c605ed-211",
+   "T-55c605ed-212",
+   "T-55c605ed-213",
+   "T-55c605ed-214",
+   "T-55c605ed-215",
+   "T-55c605ed-216",
+   "T-55c605ed-217",
+   "T-55c605ed-218",
+   "T-55c605ed-219",
+   "T-55c605ed-220",
+   "T-55c605ed-221",
+   "T-55c605ed-222",
+   "T-55c605ed-223",
+   "T-55c605ed-224",
+   "T-55c605ed-225",
+   "T-55c605ed-226",
+   "T-55c605ed-227",
+   "T-55c605ed-228",
+   "T-55c605ed-229",
+   "T-55c605ed-230",
+   "T-55c605ed-231",
+   "T-55c605ed-232",
+   "T-55c605ed-233",
+   "T-55c605ed-234",
+   "T-55c605ed-235",
+   "T-55c605ed-236",
+   "T-55c605ed-237",
+   "T-55c605ed-238",
+   "T-55c605ed-239",
+   "T-55c605ed-240",
+   "T-55c605ed-241",
+   "T-55c605ed-242",
+   "T-55c605ed-243",
+   "T-55c605ed-244",
+   "T-55c605ed-245",
+   "T-55c605ed-246",
+   "T-55c605ed-247",
+   "T-55c605ed-248"
+  ],
+  "leaning": [
+   "T-55c605ed-286",
+   "T-55c605ed-287",
+   "T-55c605ed-288",
+   "T-55c605ed-289",
+   "T-55c605ed-290",
+   "T-55c605ed-291",
+   "T-55c605ed-292",
+   "T-55c605ed-293",
+   "T-55c605ed-294",
+   "T-55c605ed-295",
+   "T-55c605ed-296",
+   "T-55c605ed-298",
+   "T-55c605ed-299",
+   "T-55c605ed-300",
+   "T-55c605ed-301",
+   "T-55c605ed-302",
+   "T-55c605ed-303",
+   "T-55c605ed-304",
+   "T-55c605ed-305",
+   "T-55c605ed-306",
+   "T-55c605ed-307",
+   "T-55c605ed-308",
+   "T-55c605ed-309",
+   "T-55c605ed-310",
+   "T-55c605ed-311",
+   "T-55c605ed-312",
+   "T-55c605ed-313",
+   "T-55c605ed-314",
+   "T-55c605ed-315",
+   "T-55c605ed-316",
+   "T-55c605ed-317",
+   "T-55c605ed-318",
+   "T-55c605ed-319",
+   "T-55c605ed-320",
+   "T-55c605ed-321",
+   "T-55c605ed-322",
+   "T-55c605ed-323",
+   "T-55c605ed-324",
+   "T-55c605ed-325",
+   "T-55c605ed-326",
+   "T-55c605ed-327",
+   "T-55c605ed-328",
+   "T-55c605ed-329",
+   "T-55c605ed-330",
+   "T-55c605ed-331",
+   "T-55c605ed-332",
+   "T-55c605ed-333",
+   "T-55c605ed-334",
+   "T-55c605ed-335",
+   "T-55c605ed-336",
+   "T-55c605ed-337",
+   "T-55c605ed-338",
+   "T-55c605ed-339",
+   "T-55c605ed-340",
+   "T-55c605ed-341",
+   "T-55c605ed-342",
+   "T-55c605ed-343",
+   "T-55c605ed-344",
+   "T-55c605ed-345",
+   "T-55c605ed-346",
+   "T-55c605ed-347",
+   "T-55c605ed-348",
+   "T-55c605ed-349",
+   "T-55c605ed-350",
+   "T-55c605ed-351",
+   "T-55c605ed-352",
+   "T-55c605ed-353",
+   "T-55c605ed-354",
+   "T-55c605ed-355",
+   "T-55c605ed-356",
+   "T-55c605ed-357",
+   "T-55c605ed-358",
+   "T-55c605ed-359",
+   "T-55c605ed-360",
+   "T-55c605ed-361",
+   "T-55c605ed-362",
+   "T-55c605ed-363",
+   "T-55c605ed-364",
+   "T-55c605ed-365",
+   "T-55c605ed-366",
+   "T-55c605ed-367",
+   "T-55c605ed-368",
+   "T-55c605ed-369",
+   "T-55c605ed-370",
+   "T-55c605ed-371",
+   "T-55c605ed-372",
+   "T-55c605ed-373",
+   "T-55c605ed-374",
+   "T-55c605ed-375",
+   "T-55c605ed-376",
+   "T-55c605ed-377"
+  ],
+  "flat": [
+   "T-55c605ed-378",
+   "T-55c605ed-379",
+   "T-55c605ed-380",
+   "T-55c605ed-381",
+   "T-55c605ed-382",
+   "T-55c605ed-383",
+   "T-55c605ed-384",
+   "T-55c605ed-385",
+   "T-55c605ed-386",
+   "T-55c605ed-387",
+   "T-55c605ed-388",
+   "T-55c605ed-389",
+   "T-55c605ed-390",
+   "T-55c605ed-391",
+   "T-55c605ed-392",
+   "T-55c605ed-393",
+   "T-55c605ed-394",
+   "T-55c605ed-395",
+   "T-55c605ed-396",
+   "T-55c605ed-397",
+   "T-55c605ed-398",
+   "T-55c605ed-399",
+   "T-55c605ed-400",
+   "T-55c605ed-401",
+   "T-55c605ed-402",
+   "T-55c605ed-403",
+   "T-55c605ed-404",
+   "T-55c605ed-408",
+   "T-55c605ed-409",
+   "T-55c605ed-410",
+   "T-55c605ed-411",
+   "T-55c605ed-412",
+   "T-55c605ed-413"
+  ],
+  "head-down": [
+   "T-55c605ed-414",
+   "T-55c605ed-415",
+   "T-55c605ed-416",
+   "T-55c605ed-417",
+   "T-55c605ed-418",
+   "T-55c605ed-419",
+   "T-55c605ed-420",
+   "T-55c605ed-421",
+   "T-55c605ed-422",
+   "T-55c605ed-423",
+   "T-55c605ed-424",
+   "T-55c605ed-425",
+   "T-55c605ed-427",
+   "T-55c605ed-428",
+   "T-55c605ed-429",
+   "T-55c605ed-430",
+   "T-55c605ed-431",
+   "T-55c605ed-432",
+   "T-55c605ed-433",
+   "T-55c605ed-434",
+   "T-55c605ed-435",
+   "T-55c605ed-436",
+   "T-55c605ed-437",
+   "T-55c605ed-438",
+   "T-55c605ed-439",
+   "T-55c605ed-440",
+   "T-55c605ed-441",
+   "T-55c605ed-442",
+   "T-55c605ed-443"
+  ],
+  "entering": [
+   "T-55c605ed-446",
+   "T-55c605ed-447",
+   "T-55c605ed-448",
+   "T-55c605ed-449",
+   "T-55c605ed-450",
+   "T-55c605ed-451",
+   "T-55c605ed-452",
+   "T-55c605ed-453",
+   "T-55c605ed-454",
+   "T-55c605ed-455",
+   "T-55c605ed-456",
+   "T-55c605ed-457",
+   "T-55c605ed-458",
+   "T-55c605ed-459",
+   "T-55c605ed-460",
+   "T-55c605ed-461",
+   "T-55c605ed-462",
+   "T-55c605ed-463",
+   "T-55c605ed-464",
+   "T-55c605ed-465",
+   "T-55c605ed-466",
+   "T-55c605ed-467",
+   "T-55c605ed-468",
+   "T-55c605ed-469",
+   "T-55c605ed-470",
+   "T-55c605ed-471",
+   "T-55c605ed-472",
+   "T-55c605ed-473",
+   "T-55c605ed-474",
+   "T-55c605ed-475",
+   "T-55c605ed-476"
+  ]
+ },
+ "close_climb_cam_scale": 2.67,
+ "splash": {
+  "kind": "HANDMADE (see amendments.md): seeded open green jets, build/kit.py draw_splash(img, t, cam)",
+  "seed": 5,
+  "frames": 78
+ },
+ "trace": "trace.json",
+ "invariants": "invariants.json"
+}

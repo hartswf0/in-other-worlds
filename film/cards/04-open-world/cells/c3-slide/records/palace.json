@@ -1,0 +1,4407 @@
+{
+"modules": {
+"flat": {
+"kind": "standing wall",
+"moves": false
+},
+"panel_R": {
+"kind": "door-wide panel, right flank",
+"moves": true,
+"width_wall_px": 280
+},
+"panel_L": {
+"kind": "door-wide panel, left flank",
+"moves": true,
+"width_wall_px": 280
+},
+"track_R": {
+"kind": "track",
+"axis": "x"
+},
+"track_L": {
+"kind": "track",
+"axis": "x"
+},
+"stop_R": {
+"kind": "stop",
+"at_travel": 1.0
+},
+"stop_L": {
+"kind": "stop",
+"at_travel": 1.0
+}
+},
+"connections": [
+[
+"panel_R",
+"flat",
+"uncut paper until cut free"
+],
+[
+"panel_R",
+"track_R",
+"rides"
+],
+[
+"track_R",
+"stop_R",
+"ends at"
+],
+[
+"panel_L",
+"flat",
+"uncut paper until cut free"
+],
+[
+"panel_L",
+"track_L",
+"rides"
+],
+[
+"track_L",
+"stop_L",
+"ends at"
+]
+],
+"constraints": {
+"C1": "a panel moves only along its track (no vertical travel, no rotation)",
+"C2": "a panel cannot pass its stop (0 <= travel <= 1, with 3% tolerance for the measured rebound)",
+"C3": "a panel cannot leave the flat before it is cut free",
+"C4": "it is cut free only by the activity request: a knock was heard AND the show of hands passed",
+"C5": "the flat itself never moves",
+"C6": "the left flank is not opened before the right (nobody has asked there; it is opened second, unasked)",
+"C7": "an opening is occupied only by bodies passing; nothing is stored in it"
+},
+"request": {
+"knock": true,
+"vote_passed": true,
+"source": "handed over from cells c1 and c2"
+},
+"configurations": [
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 0,
+"R": 0.0,
+"L": 0.0,
+"flat_moved": false,
+"name": "shut",
+"permitted": true,
+"violates": []
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 0,
+"R": 0.0,
+"L": 0.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C5"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 0,
+"R": 0.0,
+"L": 0.5,
+"flat_moved": false,
+"name": "left open, right not",
+"permitted": false,
+"violates": [
+"C3",
+"C6"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 0,
+"R": 0.0,
+"L": 0.5,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C5",
+"C6"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 0,
+"R": 0.0,
+"L": 1.0,
+"flat_moved": false,
+"name": "left open, right not",
+"permitted": false,
+"violates": [
+"C3",
+"C6"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 0,
+"R": 0.0,
+"L": 1.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C5",
+"C6"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 0,
+"R": 0.5,
+"L": 0.0,
+"flat_moved": false,
+"name": "right flank opening",
+"permitted": false,
+"violates": [
+"C3"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 0,
+"R": 0.5,
+"L": 0.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C5"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 0,
+"R": 0.5,
+"L": 0.5,
+"flat_moved": false,
+"name": "left open, right not",
+"permitted": false,
+"violates": [
+"C3",
+"C6"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 0,
+"R": 0.5,
+"L": 0.5,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C5",
+"C6"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 0,
+"R": 0.5,
+"L": 1.0,
+"flat_moved": false,
+"name": "left open, right not",
+"permitted": false,
+"violates": [
+"C3",
+"C6"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 0,
+"R": 0.5,
+"L": 1.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C5",
+"C6"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 0,
+"R": 1.0,
+"L": 0.0,
+"flat_moved": false,
+"name": "right flank open",
+"permitted": false,
+"violates": [
+"C3"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 0,
+"R": 1.0,
+"L": 0.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C5"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 0,
+"R": 1.0,
+"L": 0.5,
+"flat_moved": false,
+"name": "left flank opening, right open",
+"permitted": false,
+"violates": [
+"C3"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 0,
+"R": 1.0,
+"L": 0.5,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C5"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 0,
+"R": 1.0,
+"L": 1.0,
+"flat_moved": false,
+"name": "both flanks open",
+"permitted": false,
+"violates": [
+"C3"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 0,
+"R": 1.0,
+"L": 1.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C5"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 1,
+"R": 0.0,
+"L": 0.0,
+"flat_moved": false,
+"name": "shut",
+"permitted": false,
+"violates": [
+"C4"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 1,
+"R": 0.0,
+"L": 0.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C4",
+"C5"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 1,
+"R": 0.0,
+"L": 0.5,
+"flat_moved": false,
+"name": "left open, right not",
+"permitted": false,
+"violates": [
+"C4",
+"C6"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 1,
+"R": 0.0,
+"L": 0.5,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C4",
+"C5",
+"C6"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 1,
+"R": 0.0,
+"L": 1.0,
+"flat_moved": false,
+"name": "left open, right not",
+"permitted": false,
+"violates": [
+"C4",
+"C6"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 1,
+"R": 0.0,
+"L": 1.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C4",
+"C5",
+"C6"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 1,
+"R": 0.5,
+"L": 0.0,
+"flat_moved": false,
+"name": "right flank opening",
+"permitted": false,
+"violates": [
+"C3",
+"C4"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 1,
+"R": 0.5,
+"L": 0.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C4",
+"C5"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 1,
+"R": 0.5,
+"L": 0.5,
+"flat_moved": false,
+"name": "left open, right not",
+"permitted": false,
+"violates": [
+"C3",
+"C4",
+"C6"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 1,
+"R": 0.5,
+"L": 0.5,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C4",
+"C5",
+"C6"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 1,
+"R": 0.5,
+"L": 1.0,
+"flat_moved": false,
+"name": "left open, right not",
+"permitted": false,
+"violates": [
+"C3",
+"C4",
+"C6"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 1,
+"R": 0.5,
+"L": 1.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C4",
+"C5",
+"C6"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 1,
+"R": 1.0,
+"L": 0.0,
+"flat_moved": false,
+"name": "right flank open",
+"permitted": false,
+"violates": [
+"C3",
+"C4"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 1,
+"R": 1.0,
+"L": 0.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C4",
+"C5"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 1,
+"R": 1.0,
+"L": 0.5,
+"flat_moved": false,
+"name": "left flank opening, right open",
+"permitted": false,
+"violates": [
+"C3",
+"C4"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 1,
+"R": 1.0,
+"L": 0.5,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C4",
+"C5"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 1,
+"R": 1.0,
+"L": 1.0,
+"flat_moved": false,
+"name": "both flanks open",
+"permitted": false,
+"violates": [
+"C3",
+"C4"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 1,
+"R": 1.0,
+"L": 1.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C4",
+"C5"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 0,
+"R": 0.0,
+"L": 0.0,
+"flat_moved": false,
+"name": "shut",
+"permitted": false,
+"violates": [
+"C4"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 0,
+"R": 0.0,
+"L": 0.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C4",
+"C5"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 0,
+"R": 0.0,
+"L": 0.5,
+"flat_moved": false,
+"name": "left open, right not",
+"permitted": false,
+"violates": [
+"C3",
+"C4",
+"C6"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 0,
+"R": 0.0,
+"L": 0.5,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C4",
+"C5",
+"C6"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 0,
+"R": 0.0,
+"L": 1.0,
+"flat_moved": false,
+"name": "left open, right not",
+"permitted": false,
+"violates": [
+"C3",
+"C4",
+"C6"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 0,
+"R": 0.0,
+"L": 1.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C4",
+"C5",
+"C6"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 0,
+"R": 0.5,
+"L": 0.0,
+"flat_moved": false,
+"name": "right flank opening",
+"permitted": false,
+"violates": [
+"C4"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 0,
+"R": 0.5,
+"L": 0.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C4",
+"C5"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 0,
+"R": 0.5,
+"L": 0.5,
+"flat_moved": false,
+"name": "left open, right not",
+"permitted": false,
+"violates": [
+"C3",
+"C4",
+"C6"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 0,
+"R": 0.5,
+"L": 0.5,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C4",
+"C5",
+"C6"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 0,
+"R": 0.5,
+"L": 1.0,
+"flat_moved": false,
+"name": "left open, right not",
+"permitted": false,
+"violates": [
+"C3",
+"C4",
+"C6"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 0,
+"R": 0.5,
+"L": 1.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C4",
+"C5",
+"C6"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 0,
+"R": 1.0,
+"L": 0.0,
+"flat_moved": false,
+"name": "right flank open",
+"permitted": false,
+"violates": [
+"C4"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 0,
+"R": 1.0,
+"L": 0.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C4",
+"C5"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 0,
+"R": 1.0,
+"L": 0.5,
+"flat_moved": false,
+"name": "left flank opening, right open",
+"permitted": false,
+"violates": [
+"C3",
+"C4"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 0,
+"R": 1.0,
+"L": 0.5,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C4",
+"C5"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 0,
+"R": 1.0,
+"L": 1.0,
+"flat_moved": false,
+"name": "both flanks open",
+"permitted": false,
+"violates": [
+"C3",
+"C4"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 0,
+"R": 1.0,
+"L": 1.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C4",
+"C5"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 1,
+"R": 0.0,
+"L": 0.0,
+"flat_moved": false,
+"name": "shut",
+"permitted": false,
+"violates": [
+"C4"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 1,
+"R": 0.0,
+"L": 0.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C4",
+"C5"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 1,
+"R": 0.0,
+"L": 0.5,
+"flat_moved": false,
+"name": "left open, right not",
+"permitted": false,
+"violates": [
+"C4",
+"C6"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 1,
+"R": 0.0,
+"L": 0.5,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C4",
+"C5",
+"C6"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 1,
+"R": 0.0,
+"L": 1.0,
+"flat_moved": false,
+"name": "left open, right not",
+"permitted": false,
+"violates": [
+"C4",
+"C6"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 1,
+"R": 0.0,
+"L": 1.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C4",
+"C5",
+"C6"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 1,
+"R": 0.5,
+"L": 0.0,
+"flat_moved": false,
+"name": "right flank opening",
+"permitted": false,
+"violates": [
+"C4"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 1,
+"R": 0.5,
+"L": 0.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C4",
+"C5"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 1,
+"R": 0.5,
+"L": 0.5,
+"flat_moved": false,
+"name": "left open, right not",
+"permitted": false,
+"violates": [
+"C4",
+"C6"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 1,
+"R": 0.5,
+"L": 0.5,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C4",
+"C5",
+"C6"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 1,
+"R": 0.5,
+"L": 1.0,
+"flat_moved": false,
+"name": "left open, right not",
+"permitted": false,
+"violates": [
+"C4",
+"C6"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 1,
+"R": 0.5,
+"L": 1.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C4",
+"C5",
+"C6"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 1,
+"R": 1.0,
+"L": 0.0,
+"flat_moved": false,
+"name": "right flank open",
+"permitted": false,
+"violates": [
+"C4"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 1,
+"R": 1.0,
+"L": 0.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C4",
+"C5"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 1,
+"R": 1.0,
+"L": 0.5,
+"flat_moved": false,
+"name": "left flank opening, right open",
+"permitted": false,
+"violates": [
+"C4"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 1,
+"R": 1.0,
+"L": 0.5,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C4",
+"C5"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 1,
+"R": 1.0,
+"L": 1.0,
+"flat_moved": false,
+"name": "both flanks open",
+"permitted": false,
+"violates": [
+"C4"
+]
+},
+{
+"knock": 0,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 1,
+"R": 1.0,
+"L": 1.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C4",
+"C5"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 0,
+"R": 0.0,
+"L": 0.0,
+"flat_moved": false,
+"name": "shut",
+"permitted": true,
+"violates": []
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 0,
+"R": 0.0,
+"L": 0.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C5"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 0,
+"R": 0.0,
+"L": 0.5,
+"flat_moved": false,
+"name": "left open, right not",
+"permitted": false,
+"violates": [
+"C3",
+"C6"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 0,
+"R": 0.0,
+"L": 0.5,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C5",
+"C6"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 0,
+"R": 0.0,
+"L": 1.0,
+"flat_moved": false,
+"name": "left open, right not",
+"permitted": false,
+"violates": [
+"C3",
+"C6"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 0,
+"R": 0.0,
+"L": 1.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C5",
+"C6"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 0,
+"R": 0.5,
+"L": 0.0,
+"flat_moved": false,
+"name": "right flank opening",
+"permitted": false,
+"violates": [
+"C3"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 0,
+"R": 0.5,
+"L": 0.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C5"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 0,
+"R": 0.5,
+"L": 0.5,
+"flat_moved": false,
+"name": "left open, right not",
+"permitted": false,
+"violates": [
+"C3",
+"C6"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 0,
+"R": 0.5,
+"L": 0.5,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C5",
+"C6"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 0,
+"R": 0.5,
+"L": 1.0,
+"flat_moved": false,
+"name": "left open, right not",
+"permitted": false,
+"violates": [
+"C3",
+"C6"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 0,
+"R": 0.5,
+"L": 1.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C5",
+"C6"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 0,
+"R": 1.0,
+"L": 0.0,
+"flat_moved": false,
+"name": "right flank open",
+"permitted": false,
+"violates": [
+"C3"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 0,
+"R": 1.0,
+"L": 0.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C5"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 0,
+"R": 1.0,
+"L": 0.5,
+"flat_moved": false,
+"name": "left flank opening, right open",
+"permitted": false,
+"violates": [
+"C3"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 0,
+"R": 1.0,
+"L": 0.5,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C5"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 0,
+"R": 1.0,
+"L": 1.0,
+"flat_moved": false,
+"name": "both flanks open",
+"permitted": false,
+"violates": [
+"C3"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 0,
+"R": 1.0,
+"L": 1.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C5"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 1,
+"R": 0.0,
+"L": 0.0,
+"flat_moved": false,
+"name": "shut",
+"permitted": false,
+"violates": [
+"C4"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 1,
+"R": 0.0,
+"L": 0.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C4",
+"C5"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 1,
+"R": 0.0,
+"L": 0.5,
+"flat_moved": false,
+"name": "left open, right not",
+"permitted": false,
+"violates": [
+"C4",
+"C6"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 1,
+"R": 0.0,
+"L": 0.5,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C4",
+"C5",
+"C6"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 1,
+"R": 0.0,
+"L": 1.0,
+"flat_moved": false,
+"name": "left open, right not",
+"permitted": false,
+"violates": [
+"C4",
+"C6"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 1,
+"R": 0.0,
+"L": 1.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C4",
+"C5",
+"C6"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 1,
+"R": 0.5,
+"L": 0.0,
+"flat_moved": false,
+"name": "right flank opening",
+"permitted": false,
+"violates": [
+"C3",
+"C4"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 1,
+"R": 0.5,
+"L": 0.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C4",
+"C5"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 1,
+"R": 0.5,
+"L": 0.5,
+"flat_moved": false,
+"name": "left open, right not",
+"permitted": false,
+"violates": [
+"C3",
+"C4",
+"C6"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 1,
+"R": 0.5,
+"L": 0.5,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C4",
+"C5",
+"C6"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 1,
+"R": 0.5,
+"L": 1.0,
+"flat_moved": false,
+"name": "left open, right not",
+"permitted": false,
+"violates": [
+"C3",
+"C4",
+"C6"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 1,
+"R": 0.5,
+"L": 1.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C4",
+"C5",
+"C6"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 1,
+"R": 1.0,
+"L": 0.0,
+"flat_moved": false,
+"name": "right flank open",
+"permitted": false,
+"violates": [
+"C3",
+"C4"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 1,
+"R": 1.0,
+"L": 0.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C4",
+"C5"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 1,
+"R": 1.0,
+"L": 0.5,
+"flat_moved": false,
+"name": "left flank opening, right open",
+"permitted": false,
+"violates": [
+"C3",
+"C4"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 1,
+"R": 1.0,
+"L": 0.5,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C4",
+"C5"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 1,
+"R": 1.0,
+"L": 1.0,
+"flat_moved": false,
+"name": "both flanks open",
+"permitted": false,
+"violates": [
+"C3",
+"C4"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 1,
+"R": 1.0,
+"L": 1.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C4",
+"C5"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 0,
+"R": 0.0,
+"L": 0.0,
+"flat_moved": false,
+"name": "shut",
+"permitted": false,
+"violates": [
+"C4"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 0,
+"R": 0.0,
+"L": 0.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C4",
+"C5"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 0,
+"R": 0.0,
+"L": 0.5,
+"flat_moved": false,
+"name": "left open, right not",
+"permitted": false,
+"violates": [
+"C3",
+"C4",
+"C6"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 0,
+"R": 0.0,
+"L": 0.5,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C4",
+"C5",
+"C6"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 0,
+"R": 0.0,
+"L": 1.0,
+"flat_moved": false,
+"name": "left open, right not",
+"permitted": false,
+"violates": [
+"C3",
+"C4",
+"C6"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 0,
+"R": 0.0,
+"L": 1.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C4",
+"C5",
+"C6"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 0,
+"R": 0.5,
+"L": 0.0,
+"flat_moved": false,
+"name": "right flank opening",
+"permitted": false,
+"violates": [
+"C4"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 0,
+"R": 0.5,
+"L": 0.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C4",
+"C5"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 0,
+"R": 0.5,
+"L": 0.5,
+"flat_moved": false,
+"name": "left open, right not",
+"permitted": false,
+"violates": [
+"C3",
+"C4",
+"C6"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 0,
+"R": 0.5,
+"L": 0.5,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C4",
+"C5",
+"C6"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 0,
+"R": 0.5,
+"L": 1.0,
+"flat_moved": false,
+"name": "left open, right not",
+"permitted": false,
+"violates": [
+"C3",
+"C4",
+"C6"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 0,
+"R": 0.5,
+"L": 1.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C4",
+"C5",
+"C6"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 0,
+"R": 1.0,
+"L": 0.0,
+"flat_moved": false,
+"name": "right flank open",
+"permitted": false,
+"violates": [
+"C4"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 0,
+"R": 1.0,
+"L": 0.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C4",
+"C5"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 0,
+"R": 1.0,
+"L": 0.5,
+"flat_moved": false,
+"name": "left flank opening, right open",
+"permitted": false,
+"violates": [
+"C3",
+"C4"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 0,
+"R": 1.0,
+"L": 0.5,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C4",
+"C5"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 0,
+"R": 1.0,
+"L": 1.0,
+"flat_moved": false,
+"name": "both flanks open",
+"permitted": false,
+"violates": [
+"C3",
+"C4"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 0,
+"R": 1.0,
+"L": 1.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C4",
+"C5"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 1,
+"R": 0.0,
+"L": 0.0,
+"flat_moved": false,
+"name": "shut",
+"permitted": false,
+"violates": [
+"C4"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 1,
+"R": 0.0,
+"L": 0.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C4",
+"C5"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 1,
+"R": 0.0,
+"L": 0.5,
+"flat_moved": false,
+"name": "left open, right not",
+"permitted": false,
+"violates": [
+"C4",
+"C6"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 1,
+"R": 0.0,
+"L": 0.5,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C4",
+"C5",
+"C6"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 1,
+"R": 0.0,
+"L": 1.0,
+"flat_moved": false,
+"name": "left open, right not",
+"permitted": false,
+"violates": [
+"C4",
+"C6"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 1,
+"R": 0.0,
+"L": 1.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C4",
+"C5",
+"C6"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 1,
+"R": 0.5,
+"L": 0.0,
+"flat_moved": false,
+"name": "right flank opening",
+"permitted": false,
+"violates": [
+"C4"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 1,
+"R": 0.5,
+"L": 0.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C4",
+"C5"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 1,
+"R": 0.5,
+"L": 0.5,
+"flat_moved": false,
+"name": "left open, right not",
+"permitted": false,
+"violates": [
+"C4",
+"C6"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 1,
+"R": 0.5,
+"L": 0.5,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C4",
+"C5",
+"C6"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 1,
+"R": 0.5,
+"L": 1.0,
+"flat_moved": false,
+"name": "left open, right not",
+"permitted": false,
+"violates": [
+"C4",
+"C6"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 1,
+"R": 0.5,
+"L": 1.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C4",
+"C5",
+"C6"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 1,
+"R": 1.0,
+"L": 0.0,
+"flat_moved": false,
+"name": "right flank open",
+"permitted": false,
+"violates": [
+"C4"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 1,
+"R": 1.0,
+"L": 0.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C4",
+"C5"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 1,
+"R": 1.0,
+"L": 0.5,
+"flat_moved": false,
+"name": "left flank opening, right open",
+"permitted": false,
+"violates": [
+"C4"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 1,
+"R": 1.0,
+"L": 0.5,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C4",
+"C5"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 1,
+"R": 1.0,
+"L": 1.0,
+"flat_moved": false,
+"name": "both flanks open",
+"permitted": false,
+"violates": [
+"C4"
+]
+},
+{
+"knock": 0,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 1,
+"R": 1.0,
+"L": 1.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C4",
+"C5"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 0,
+"R": 0.0,
+"L": 0.0,
+"flat_moved": false,
+"name": "shut",
+"permitted": true,
+"violates": []
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 0,
+"R": 0.0,
+"L": 0.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C5"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 0,
+"R": 0.0,
+"L": 0.5,
+"flat_moved": false,
+"name": "left open, right not",
+"permitted": false,
+"violates": [
+"C3",
+"C6"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 0,
+"R": 0.0,
+"L": 0.5,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C5",
+"C6"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 0,
+"R": 0.0,
+"L": 1.0,
+"flat_moved": false,
+"name": "left open, right not",
+"permitted": false,
+"violates": [
+"C3",
+"C6"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 0,
+"R": 0.0,
+"L": 1.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C5",
+"C6"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 0,
+"R": 0.5,
+"L": 0.0,
+"flat_moved": false,
+"name": "right flank opening",
+"permitted": false,
+"violates": [
+"C3"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 0,
+"R": 0.5,
+"L": 0.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C5"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 0,
+"R": 0.5,
+"L": 0.5,
+"flat_moved": false,
+"name": "left open, right not",
+"permitted": false,
+"violates": [
+"C3",
+"C6"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 0,
+"R": 0.5,
+"L": 0.5,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C5",
+"C6"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 0,
+"R": 0.5,
+"L": 1.0,
+"flat_moved": false,
+"name": "left open, right not",
+"permitted": false,
+"violates": [
+"C3",
+"C6"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 0,
+"R": 0.5,
+"L": 1.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C5",
+"C6"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 0,
+"R": 1.0,
+"L": 0.0,
+"flat_moved": false,
+"name": "right flank open",
+"permitted": false,
+"violates": [
+"C3"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 0,
+"R": 1.0,
+"L": 0.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C5"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 0,
+"R": 1.0,
+"L": 0.5,
+"flat_moved": false,
+"name": "left flank opening, right open",
+"permitted": false,
+"violates": [
+"C3"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 0,
+"R": 1.0,
+"L": 0.5,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C5"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 0,
+"R": 1.0,
+"L": 1.0,
+"flat_moved": false,
+"name": "both flanks open",
+"permitted": false,
+"violates": [
+"C3"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 0,
+"R": 1.0,
+"L": 1.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C5"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 1,
+"R": 0.0,
+"L": 0.0,
+"flat_moved": false,
+"name": "shut",
+"permitted": false,
+"violates": [
+"C4"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 1,
+"R": 0.0,
+"L": 0.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C4",
+"C5"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 1,
+"R": 0.0,
+"L": 0.5,
+"flat_moved": false,
+"name": "left open, right not",
+"permitted": false,
+"violates": [
+"C4",
+"C6"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 1,
+"R": 0.0,
+"L": 0.5,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C4",
+"C5",
+"C6"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 1,
+"R": 0.0,
+"L": 1.0,
+"flat_moved": false,
+"name": "left open, right not",
+"permitted": false,
+"violates": [
+"C4",
+"C6"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 1,
+"R": 0.0,
+"L": 1.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C4",
+"C5",
+"C6"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 1,
+"R": 0.5,
+"L": 0.0,
+"flat_moved": false,
+"name": "right flank opening",
+"permitted": false,
+"violates": [
+"C3",
+"C4"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 1,
+"R": 0.5,
+"L": 0.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C4",
+"C5"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 1,
+"R": 0.5,
+"L": 0.5,
+"flat_moved": false,
+"name": "left open, right not",
+"permitted": false,
+"violates": [
+"C3",
+"C4",
+"C6"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 1,
+"R": 0.5,
+"L": 0.5,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C4",
+"C5",
+"C6"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 1,
+"R": 0.5,
+"L": 1.0,
+"flat_moved": false,
+"name": "left open, right not",
+"permitted": false,
+"violates": [
+"C3",
+"C4",
+"C6"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 1,
+"R": 0.5,
+"L": 1.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C4",
+"C5",
+"C6"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 1,
+"R": 1.0,
+"L": 0.0,
+"flat_moved": false,
+"name": "right flank open",
+"permitted": false,
+"violates": [
+"C3",
+"C4"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 1,
+"R": 1.0,
+"L": 0.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C4",
+"C5"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 1,
+"R": 1.0,
+"L": 0.5,
+"flat_moved": false,
+"name": "left flank opening, right open",
+"permitted": false,
+"violates": [
+"C3",
+"C4"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 1,
+"R": 1.0,
+"L": 0.5,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C4",
+"C5"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 1,
+"R": 1.0,
+"L": 1.0,
+"flat_moved": false,
+"name": "both flanks open",
+"permitted": false,
+"violates": [
+"C3",
+"C4"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 0,
+"cut_L": 1,
+"R": 1.0,
+"L": 1.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C4",
+"C5"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 0,
+"R": 0.0,
+"L": 0.0,
+"flat_moved": false,
+"name": "shut",
+"permitted": false,
+"violates": [
+"C4"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 0,
+"R": 0.0,
+"L": 0.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C4",
+"C5"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 0,
+"R": 0.0,
+"L": 0.5,
+"flat_moved": false,
+"name": "left open, right not",
+"permitted": false,
+"violates": [
+"C3",
+"C4",
+"C6"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 0,
+"R": 0.0,
+"L": 0.5,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C4",
+"C5",
+"C6"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 0,
+"R": 0.0,
+"L": 1.0,
+"flat_moved": false,
+"name": "left open, right not",
+"permitted": false,
+"violates": [
+"C3",
+"C4",
+"C6"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 0,
+"R": 0.0,
+"L": 1.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C4",
+"C5",
+"C6"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 0,
+"R": 0.5,
+"L": 0.0,
+"flat_moved": false,
+"name": "right flank opening",
+"permitted": false,
+"violates": [
+"C4"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 0,
+"R": 0.5,
+"L": 0.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C4",
+"C5"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 0,
+"R": 0.5,
+"L": 0.5,
+"flat_moved": false,
+"name": "left open, right not",
+"permitted": false,
+"violates": [
+"C3",
+"C4",
+"C6"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 0,
+"R": 0.5,
+"L": 0.5,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C4",
+"C5",
+"C6"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 0,
+"R": 0.5,
+"L": 1.0,
+"flat_moved": false,
+"name": "left open, right not",
+"permitted": false,
+"violates": [
+"C3",
+"C4",
+"C6"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 0,
+"R": 0.5,
+"L": 1.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C4",
+"C5",
+"C6"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 0,
+"R": 1.0,
+"L": 0.0,
+"flat_moved": false,
+"name": "right flank open",
+"permitted": false,
+"violates": [
+"C4"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 0,
+"R": 1.0,
+"L": 0.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C4",
+"C5"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 0,
+"R": 1.0,
+"L": 0.5,
+"flat_moved": false,
+"name": "left flank opening, right open",
+"permitted": false,
+"violates": [
+"C3",
+"C4"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 0,
+"R": 1.0,
+"L": 0.5,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C4",
+"C5"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 0,
+"R": 1.0,
+"L": 1.0,
+"flat_moved": false,
+"name": "both flanks open",
+"permitted": false,
+"violates": [
+"C3",
+"C4"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 0,
+"R": 1.0,
+"L": 1.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C4",
+"C5"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 1,
+"R": 0.0,
+"L": 0.0,
+"flat_moved": false,
+"name": "shut",
+"permitted": false,
+"violates": [
+"C4"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 1,
+"R": 0.0,
+"L": 0.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C4",
+"C5"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 1,
+"R": 0.0,
+"L": 0.5,
+"flat_moved": false,
+"name": "left open, right not",
+"permitted": false,
+"violates": [
+"C4",
+"C6"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 1,
+"R": 0.0,
+"L": 0.5,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C4",
+"C5",
+"C6"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 1,
+"R": 0.0,
+"L": 1.0,
+"flat_moved": false,
+"name": "left open, right not",
+"permitted": false,
+"violates": [
+"C4",
+"C6"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 1,
+"R": 0.0,
+"L": 1.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C4",
+"C5",
+"C6"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 1,
+"R": 0.5,
+"L": 0.0,
+"flat_moved": false,
+"name": "right flank opening",
+"permitted": false,
+"violates": [
+"C4"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 1,
+"R": 0.5,
+"L": 0.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C4",
+"C5"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 1,
+"R": 0.5,
+"L": 0.5,
+"flat_moved": false,
+"name": "left open, right not",
+"permitted": false,
+"violates": [
+"C4",
+"C6"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 1,
+"R": 0.5,
+"L": 0.5,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C4",
+"C5",
+"C6"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 1,
+"R": 0.5,
+"L": 1.0,
+"flat_moved": false,
+"name": "left open, right not",
+"permitted": false,
+"violates": [
+"C4",
+"C6"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 1,
+"R": 0.5,
+"L": 1.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C4",
+"C5",
+"C6"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 1,
+"R": 1.0,
+"L": 0.0,
+"flat_moved": false,
+"name": "right flank open",
+"permitted": false,
+"violates": [
+"C4"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 1,
+"R": 1.0,
+"L": 0.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C4",
+"C5"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 1,
+"R": 1.0,
+"L": 0.5,
+"flat_moved": false,
+"name": "left flank opening, right open",
+"permitted": false,
+"violates": [
+"C4"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 1,
+"R": 1.0,
+"L": 0.5,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C4",
+"C5"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 1,
+"R": 1.0,
+"L": 1.0,
+"flat_moved": false,
+"name": "both flanks open",
+"permitted": false,
+"violates": [
+"C4"
+]
+},
+{
+"knock": 1,
+"vote": 0,
+"cut_R": 1,
+"cut_L": 1,
+"R": 1.0,
+"L": 1.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C4",
+"C5"
+]
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 0,
+"R": 0.0,
+"L": 0.0,
+"flat_moved": false,
+"name": "shut",
+"permitted": true,
+"violates": []
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 0,
+"R": 0.0,
+"L": 0.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C5"
+]
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 0,
+"R": 0.0,
+"L": 0.5,
+"flat_moved": false,
+"name": "left open, right not",
+"permitted": false,
+"violates": [
+"C3",
+"C6"
+]
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 0,
+"R": 0.0,
+"L": 0.5,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C5",
+"C6"
+]
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 0,
+"R": 0.0,
+"L": 1.0,
+"flat_moved": false,
+"name": "left open, right not",
+"permitted": false,
+"violates": [
+"C3",
+"C6"
+]
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 0,
+"R": 0.0,
+"L": 1.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C5",
+"C6"
+]
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 0,
+"R": 0.5,
+"L": 0.0,
+"flat_moved": false,
+"name": "right flank opening",
+"permitted": false,
+"violates": [
+"C3"
+]
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 0,
+"R": 0.5,
+"L": 0.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C5"
+]
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 0,
+"R": 0.5,
+"L": 0.5,
+"flat_moved": false,
+"name": "left open, right not",
+"permitted": false,
+"violates": [
+"C3",
+"C6"
+]
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 0,
+"R": 0.5,
+"L": 0.5,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C5",
+"C6"
+]
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 0,
+"R": 0.5,
+"L": 1.0,
+"flat_moved": false,
+"name": "left open, right not",
+"permitted": false,
+"violates": [
+"C3",
+"C6"
+]
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 0,
+"R": 0.5,
+"L": 1.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C5",
+"C6"
+]
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 0,
+"R": 1.0,
+"L": 0.0,
+"flat_moved": false,
+"name": "right flank open",
+"permitted": false,
+"violates": [
+"C3"
+]
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 0,
+"R": 1.0,
+"L": 0.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C5"
+]
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 0,
+"R": 1.0,
+"L": 0.5,
+"flat_moved": false,
+"name": "left flank opening, right open",
+"permitted": false,
+"violates": [
+"C3"
+]
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 0,
+"R": 1.0,
+"L": 0.5,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C5"
+]
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 0,
+"R": 1.0,
+"L": 1.0,
+"flat_moved": false,
+"name": "both flanks open",
+"permitted": false,
+"violates": [
+"C3"
+]
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 0,
+"R": 1.0,
+"L": 1.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C5"
+]
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 1,
+"R": 0.0,
+"L": 0.0,
+"flat_moved": false,
+"name": "shut",
+"permitted": true,
+"violates": []
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 1,
+"R": 0.0,
+"L": 0.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C5"
+]
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 1,
+"R": 0.0,
+"L": 0.5,
+"flat_moved": false,
+"name": "left open, right not",
+"permitted": false,
+"violates": [
+"C6"
+]
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 1,
+"R": 0.0,
+"L": 0.5,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C5",
+"C6"
+]
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 1,
+"R": 0.0,
+"L": 1.0,
+"flat_moved": false,
+"name": "left open, right not",
+"permitted": false,
+"violates": [
+"C6"
+]
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 1,
+"R": 0.0,
+"L": 1.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C5",
+"C6"
+]
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 1,
+"R": 0.5,
+"L": 0.0,
+"flat_moved": false,
+"name": "right flank opening",
+"permitted": false,
+"violates": [
+"C3"
+]
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 1,
+"R": 0.5,
+"L": 0.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C5"
+]
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 1,
+"R": 0.5,
+"L": 0.5,
+"flat_moved": false,
+"name": "left open, right not",
+"permitted": false,
+"violates": [
+"C3",
+"C6"
+]
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 1,
+"R": 0.5,
+"L": 0.5,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C5",
+"C6"
+]
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 1,
+"R": 0.5,
+"L": 1.0,
+"flat_moved": false,
+"name": "left open, right not",
+"permitted": false,
+"violates": [
+"C3",
+"C6"
+]
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 1,
+"R": 0.5,
+"L": 1.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C5",
+"C6"
+]
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 1,
+"R": 1.0,
+"L": 0.0,
+"flat_moved": false,
+"name": "right flank open",
+"permitted": false,
+"violates": [
+"C3"
+]
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 1,
+"R": 1.0,
+"L": 0.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C5"
+]
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 1,
+"R": 1.0,
+"L": 0.5,
+"flat_moved": false,
+"name": "left flank opening, right open",
+"permitted": false,
+"violates": [
+"C3"
+]
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 1,
+"R": 1.0,
+"L": 0.5,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C5"
+]
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 1,
+"R": 1.0,
+"L": 1.0,
+"flat_moved": false,
+"name": "both flanks open",
+"permitted": false,
+"violates": [
+"C3"
+]
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 0,
+"cut_L": 1,
+"R": 1.0,
+"L": 1.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C5"
+]
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 0,
+"R": 0.0,
+"L": 0.0,
+"flat_moved": false,
+"name": "shut",
+"permitted": true,
+"violates": []
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 0,
+"R": 0.0,
+"L": 0.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C5"
+]
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 0,
+"R": 0.0,
+"L": 0.5,
+"flat_moved": false,
+"name": "left open, right not",
+"permitted": false,
+"violates": [
+"C3",
+"C6"
+]
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 0,
+"R": 0.0,
+"L": 0.5,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C5",
+"C6"
+]
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 0,
+"R": 0.0,
+"L": 1.0,
+"flat_moved": false,
+"name": "left open, right not",
+"permitted": false,
+"violates": [
+"C3",
+"C6"
+]
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 0,
+"R": 0.0,
+"L": 1.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C5",
+"C6"
+]
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 0,
+"R": 0.5,
+"L": 0.0,
+"flat_moved": false,
+"name": "right flank opening",
+"permitted": true,
+"violates": []
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 0,
+"R": 0.5,
+"L": 0.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C5"
+]
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 0,
+"R": 0.5,
+"L": 0.5,
+"flat_moved": false,
+"name": "left open, right not",
+"permitted": false,
+"violates": [
+"C3",
+"C6"
+]
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 0,
+"R": 0.5,
+"L": 0.5,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C5",
+"C6"
+]
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 0,
+"R": 0.5,
+"L": 1.0,
+"flat_moved": false,
+"name": "left open, right not",
+"permitted": false,
+"violates": [
+"C3",
+"C6"
+]
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 0,
+"R": 0.5,
+"L": 1.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C5",
+"C6"
+]
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 0,
+"R": 1.0,
+"L": 0.0,
+"flat_moved": false,
+"name": "right flank open",
+"permitted": true,
+"violates": []
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 0,
+"R": 1.0,
+"L": 0.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C5"
+]
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 0,
+"R": 1.0,
+"L": 0.5,
+"flat_moved": false,
+"name": "left flank opening, right open",
+"permitted": false,
+"violates": [
+"C3"
+]
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 0,
+"R": 1.0,
+"L": 0.5,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C5"
+]
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 0,
+"R": 1.0,
+"L": 1.0,
+"flat_moved": false,
+"name": "both flanks open",
+"permitted": false,
+"violates": [
+"C3"
+]
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 0,
+"R": 1.0,
+"L": 1.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C3",
+"C5"
+]
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 1,
+"R": 0.0,
+"L": 0.0,
+"flat_moved": false,
+"name": "shut",
+"permitted": true,
+"violates": []
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 1,
+"R": 0.0,
+"L": 0.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C5"
+]
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 1,
+"R": 0.0,
+"L": 0.5,
+"flat_moved": false,
+"name": "left open, right not",
+"permitted": false,
+"violates": [
+"C6"
+]
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 1,
+"R": 0.0,
+"L": 0.5,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C5",
+"C6"
+]
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 1,
+"R": 0.0,
+"L": 1.0,
+"flat_moved": false,
+"name": "left open, right not",
+"permitted": false,
+"violates": [
+"C6"
+]
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 1,
+"R": 0.0,
+"L": 1.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C5",
+"C6"
+]
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 1,
+"R": 0.5,
+"L": 0.0,
+"flat_moved": false,
+"name": "right flank opening",
+"permitted": true,
+"violates": []
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 1,
+"R": 0.5,
+"L": 0.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C5"
+]
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 1,
+"R": 0.5,
+"L": 0.5,
+"flat_moved": false,
+"name": "left open, right not",
+"permitted": false,
+"violates": [
+"C6"
+]
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 1,
+"R": 0.5,
+"L": 0.5,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C5",
+"C6"
+]
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 1,
+"R": 0.5,
+"L": 1.0,
+"flat_moved": false,
+"name": "left open, right not",
+"permitted": false,
+"violates": [
+"C6"
+]
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 1,
+"R": 0.5,
+"L": 1.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C5",
+"C6"
+]
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 1,
+"R": 1.0,
+"L": 0.0,
+"flat_moved": false,
+"name": "right flank open",
+"permitted": true,
+"violates": []
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 1,
+"R": 1.0,
+"L": 0.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C5"
+]
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 1,
+"R": 1.0,
+"L": 0.5,
+"flat_moved": false,
+"name": "left flank opening, right open",
+"permitted": true,
+"violates": []
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 1,
+"R": 1.0,
+"L": 0.5,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C5"
+]
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 1,
+"R": 1.0,
+"L": 1.0,
+"flat_moved": false,
+"name": "both flanks open",
+"permitted": true,
+"violates": []
+},
+{
+"knock": 1,
+"vote": 1,
+"cut_R": 1,
+"cut_L": 1,
+"R": 1.0,
+"L": 1.0,
+"flat_moved": true,
+"name": "flat moved",
+"permitted": false,
+"violates": [
+"C5"
+]
+}
+]
+}

@@ -1,0 +1,122 @@
+{
+ "events_sha256": "4961f4953760b7e2977144856c88d3ae3c0cfc51010cbd0d9c603a7ecc4e3625",
+ "fps": 24,
+ "law": {
+  "AIR": 0.25,
+  "G": 1500.0,
+  "SUB": 16,
+  "WALL": 3.0,
+  "contact": "one-sided: |c - host| <= R_host - r",
+  "module": "cells/put/build/law.py"
+ },
+ "objects": [
+  {
+   "colour": [
+    30,
+    30,
+    26
+   ],
+   "holder": null,
+   "host": null,
+   "id": "black",
+   "kind": "disc",
+   "owner": "stage",
+   "pos": [
+    477.3,
+    401.8
+   ],
+   "r": 240.0,
+   "state": "fixed"
+  },
+  {
+   "colour": [
+    251,
+    243,
+    234
+   ],
+   "holder": null,
+   "host": "black",
+   "id": "hollow",
+   "kind": "hollow",
+   "owner": "black",
+   "pos": [
+    477.3,
+    452.2
+   ],
+   "r": 189.6,
+   "state": "resting"
+  },
+  {
+   "colour": [
+    253,
+    246,
+    235
+   ],
+   "holder": null,
+   "host": "ochre",
+   "id": "middle",
+   "kind": "hollow",
+   "owner": "ochre",
+   "pos": [
+    478.019,
+    546.294
+   ],
+   "r": 95.5,
+   "state": "rocking"
+  },
+  {
+   "colour": [
+    160,
+    114,
+    40
+   ],
+   "holder": null,
+   "host": "hollow",
+   "id": "ochre",
+   "kind": "disc",
+   "owner": "hollow",
+   "pos": [
+    477.309,
+    506.6
+   ],
+   "r": 135.2,
+   "state": "resting"
+  },
+  {
+   "colour": [
+    251,
+    243,
+    234
+   ],
+   "holder": null,
+   "host": null,
+   "id": "stage",
+   "kind": "stage",
+   "owner": "stage",
+   "pos": [
+    477.3,
+    641.8
+   ],
+   "r": 1000000000.0,
+   "state": "fixed"
+  }
+ ],
+ "schema": "iow-card03-world/1",
+ "stage": {
+  "frame": [
+   960,
+   960
+  ],
+  "paper": [
+   251,
+   243,
+   234
+  ],
+  "tangent_point": [
+   477.3,
+   641.8
+  ]
+ },
+ "tick": 216,
+ "written_by": "cells/put/build/render.py"
+}

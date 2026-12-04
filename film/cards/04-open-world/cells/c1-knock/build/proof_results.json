@@ -1,0 +1,410 @@
+{
+ "B25_determinism": {
+  "run1": "22192f3bdd34f52e7ccc92d72516fa93b6609efcbdaa417dea3315f55d883fd8",
+  "run2": "22192f3bdd34f52e7ccc92d72516fa93b6609efcbdaa417dea3315f55d883fd8",
+  "render_run": "22192f3bdd34f52e7ccc92d72516fa93b6609efcbdaa417dea3315f55d883fd8",
+  "identical": true,
+  "evidence": "structurally verified"
+ },
+ "B25_refusal": {
+  "knock_events": 20,
+  "all_answered_by_rule": [
+   "P1"
+  ],
+  "every_knock_to_STRUCK": true,
+  "STRUCK_SETTLING_SHUT_cycles": 6,
+  "states_visited": [
+   "SETTLING",
+   "SHUT",
+   "STRUCK"
+  ],
+  "ever_CUT_FREE_SLIDING_OPEN": false,
+  "final_state": "SETTLING",
+  "pass": true,
+  "evidence": "structurally verified"
+ },
+ "B25_settle_model": [
+  {
+   "contact_u": 16,
+   "next_blow_in": 5,
+   "frames_to_1px_model": 20,
+   "interrupted_by_next_blow": true
+  },
+  {
+   "contact_u": 21,
+   "next_blow_in": 5,
+   "frames_to_1px_model": 15,
+   "interrupted_by_next_blow": true
+  },
+  {
+   "contact_u": 26,
+   "next_blow_in": 5,
+   "frames_to_1px_model": 10,
+   "interrupted_by_next_blow": true
+  },
+  {
+   "contact_u": 31,
+   "next_blow_in": 56,
+   "frames_to_1px_model": 5,
+   "interrupted_by_next_blow": false
+  },
+  {
+   "contact_u": 87,
+   "next_blow_in": 4,
+   "frames_to_1px_model": 9,
+   "interrupted_by_next_blow": true
+  },
+  {
+   "contact_u": 91,
+   "next_blow_in": 47,
+   "frames_to_1px_model": 5,
+   "interrupted_by_next_blow": false
+  },
+  {
+   "contact_u": 138,
+   "next_blow_in": 3,
+   "frames_to_1px_model": 8,
+   "interrupted_by_next_blow": true
+  },
+  {
+   "contact_u": 141,
+   "next_blow_in": 3,
+   "frames_to_1px_model": 5,
+   "interrupted_by_next_blow": true
+  },
+  {
+   "contact_u": 144,
+   "next_blow_in": 5,
+   "frames_to_1px_model": 2,
+   "interrupted_by_next_blow": false
+  },
+  {
+   "contact_u": 149,
+   "next_blow_in": 7,
+   "frames_to_1px_model": 12,
+   "interrupted_by_next_blow": true
+  },
+  {
+   "contact_u": 156,
+   "next_blow_in": 9,
+   "frames_to_1px_model": 5,
+   "interrupted_by_next_blow": false
+  },
+  {
+   "contact_u": 165,
+   "next_blow_in": 66,
+   "frames_to_1px_model": 5,
+   "interrupted_by_next_blow": false
+  },
+  {
+   "contact_u": 231,
+   "next_blow_in": 3,
+   "frames_to_1px_model": null,
+   "interrupted_by_next_blow": false
+  },
+  {
+   "contact_u": 234,
+   "next_blow_in": 4,
+   "frames_to_1px_model": null,
+   "interrupted_by_next_blow": false
+  },
+  {
+   "contact_u": 238,
+   "next_blow_in": 4,
+   "frames_to_1px_model": null,
+   "interrupted_by_next_blow": false
+  },
+  {
+   "contact_u": 242,
+   "next_blow_in": 5,
+   "frames_to_1px_model": null,
+   "interrupted_by_next_blow": false
+  },
+  {
+   "contact_u": 247,
+   "next_blow_in": 4,
+   "frames_to_1px_model": null,
+   "interrupted_by_next_blow": false
+  },
+  {
+   "contact_u": 251,
+   "next_blow_in": 5,
+   "frames_to_1px_model": null,
+   "interrupted_by_next_blow": false
+  },
+  {
+   "contact_u": 256,
+   "next_blow_in": 6,
+   "frames_to_1px_model": null,
+   "interrupted_by_next_blow": false
+  },
+  {
+   "contact_u": 262,
+   "next_blow_in": null,
+   "frames_to_1px_model": null,
+   "interrupted_by_next_blow": false
+  }
+ ],
+ "B25_no_dead_end": {
+  "exits_exercised": {
+   "SHUT": [
+    "CUT_FREE",
+    "STRUCK"
+   ],
+   "STRUCK": [
+    "SETTLING"
+   ],
+   "SETTLING": [
+    "SHUT",
+    "STRUCK"
+   ],
+   "CUT_FREE": [
+    "SLIDING"
+   ],
+   "SLIDING": [
+    "CUT_FREE",
+    "OPEN"
+   ],
+   "OPEN": [
+    "CUT_FREE"
+   ]
+  },
+  "every_state_has_exit": true,
+  "note": "OPEN exits to CUT_FREE/SLIDING while a shut panel remains; with every panel open it is the designed rest (P7: nobody may close).",
+  "final_state": "OPEN",
+  "refusals_in_test": [
+   [
+    2,
+    "knock",
+    "outside",
+    "P1",
+    "answered: flex 13.00 px; slide REFUSED by P3"
+   ],
+   [
+    30,
+    "knock",
+    "outside",
+    "P1",
+    "answered: flex 13.00 px; slide REFUSED by P3"
+   ],
+   [
+    33,
+    "knock",
+    "outside",
+    "P1",
+    "answered: flex 10.40 px; slide REFUSED by P3"
+   ],
+   [
+    34,
+    "push",
+    "outside",
+    "P3",
+    "REFUSED"
+   ],
+   [
+    35,
+    "push",
+    "inside",
+    "P6",
+    "REFUSED: panel not cut free"
+   ],
+   [
+    60,
+    "knock",
+    "outside",
+    "P1",
+    "answered: flex 11.70 px; slide REFUSED by P3"
+   ],
+   [
+    61,
+    "tally",
+    "outside",
+    "P2",
+    "REFUSED"
+   ],
+   [
+    100,
+    "close",
+    "inside",
+    "P7",
+    "REFUSED"
+   ],
+   [
+    101,
+    "close",
+    "outside",
+    "P7",
+    "REFUSED"
+   ]
+  ],
+  "priority_frame60_order": [
+   "tally",
+   "knock"
+  ],
+  "priority_ok": true,
+  "evidence": "structurally verified"
+ },
+ "S245_tables": {
+  "real": {
+   "file": "build/permissions.json",
+   "sha256": "6d2738b9b5b28175a4bcad23baa4cd8bba14aea32813825175357d5bf72a9225",
+   "final_state": "SETTLING",
+   "ever_OPEN": false,
+   "panel_travel_px": 0.0
+  },
+  "counterfactual": {
+   "file": "build/permissions_counterfactual.json",
+   "sha256": "476734b1294e61aad3fc3d9c789439104cf41f652a1e0412daa66090f4ac1509",
+   "final_state": "OPEN",
+   "ever_OPEN": true,
+   "first_OPEN_frame": 234,
+   "panel_travel_px": 280.0,
+   "digest": "6149f00bccccf004b7bca66f4640edf01939865ddf290c4cc41b6a2df35e7fb2"
+  },
+  "same_input_trace": true,
+  "only_difference": "rule P3",
+  "pass": true,
+  "evidence": "structurally verified"
+ },
+ "S107_recovery": {
+  "method": "wide shots: sub-pixel top edge of the green, max over columns; close shot: vertical shift of the fibre in a strip at the right edge (phase correlation, screen px); plan: outer edge of the right flank at the equator. Onset = first frame of a rise above threshold.",
+  "matches": [
+   {
+    "measured_contact_u": 16,
+    "recovered_onset_u": 16
+   },
+   {
+    "measured_contact_u": 21,
+    "recovered_onset_u": 21
+   },
+   {
+    "measured_contact_u": 26,
+    "recovered_onset_u": 26
+   },
+   {
+    "measured_contact_u": 31,
+    "recovered_onset_u": 31
+   },
+   {
+    "measured_contact_u": 87,
+    "recovered_onset_u": 87
+   },
+   {
+    "measured_contact_u": 91,
+    "recovered_onset_u": 91
+   },
+   {
+    "measured_contact_u": 138,
+    "recovered_onset_u": 138
+   },
+   {
+    "measured_contact_u": 141,
+    "recovered_onset_u": 141
+   },
+   {
+    "measured_contact_u": 144,
+    "recovered_onset_u": 144
+   },
+   {
+    "measured_contact_u": 149,
+    "recovered_onset_u": 149
+   },
+   {
+    "measured_contact_u": 156,
+    "recovered_onset_u": 156
+   },
+   {
+    "measured_contact_u": 165,
+    "recovered_onset_u": 165
+   },
+   {
+    "measured_contact_u": 231,
+    "recovered_onset_u": 231
+   },
+   {
+    "measured_contact_u": 234,
+    "recovered_onset_u": 234
+   },
+   {
+    "measured_contact_u": 238,
+    "recovered_onset_u": 238
+   },
+   {
+    "measured_contact_u": 242,
+    "recovered_onset_u": 242
+   },
+   {
+    "measured_contact_u": 247,
+    "recovered_onset_u": 247
+   },
+   {
+    "measured_contact_u": 251,
+    "recovered_onset_u": 251
+   },
+   {
+    "measured_contact_u": 256,
+    "recovered_onset_u": 256
+   },
+   {
+    "measured_contact_u": 262,
+    "recovered_onset_u": 262
+   }
+  ],
+  "all_measured_blows_recovered_within_2_frames": true,
+  "max_abs_offset_frames": 0,
+  "recovered_onsets_with_no_measured_blow": [
+   36
+  ],
+  "wide_recovered_vs_model_max_abs_err_px": 3.3190214538574203,
+  "control_recovered_max_abs": {
+   "A_wide": 0.004361340310424566,
+   "B_close": 0.18443619995895233,
+   "A2_wide": 0.006958233192563057,
+   "C_plan": 0.0,
+   "D_wide": 0.004560369532555342
+  },
+  "control_onsets": 0,
+  "evidence": "measured"
+ },
+ "B25_settle_measured_from_picture": {
+  "blows_tested": [
+   {
+    "contact_u": 91,
+    "frames_to_stay_within_1px_from_picture": 5,
+    "abs_px_at_12_frames": 0.004398452118039131
+   }
+  ],
+  "pass": true,
+  "not_tested": "blows followed by another blow within 12 frames, blows inside the close and plan shots, and the last blows before the cut at frame 264 (see B25_settle_model for the spring alone)",
+  "evidence": "measured"
+ },
+ "S107_control_diff": {
+  "pixels_differing_total": 17021375,
+  "pixels_differing_outside_wall_region": 0,
+  "pass": true,
+  "regions": "wide: WALL rect +8 px; close: whole frame (inside the wall); plan: right flank box x 540-800",
+  "evidence": "measured"
+ },
+ "format": {
+  "size": [
+   960,
+   960
+  ],
+  "fps": "24/1",
+  "vcodec": "h264",
+  "acodec": "aac",
+  "duration_s": 11.0,
+  "bytes": 2118064,
+  "longest_digital_silence_s": 0.0008333333333333334,
+  "evidence": "measured"
+ },
+ "scale": {
+  "man_height_px_wide_shots_min_median": [
+   632,
+   684
+  ],
+  "hand_lit_region_px_close_shot_median": 569,
+  "note": "hand size is the larger side of the largest grey (unsaturated, mid-luminance) region in each close frame",
+  "evidence": "measured"
+ }
+}

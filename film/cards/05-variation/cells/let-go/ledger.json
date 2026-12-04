@@ -1,0 +1,71 @@
+{
+ "cell": "let-go",
+ "global_frames": [
+  312,
+  600
+ ],
+ "foraged": [
+  {
+   "id": "55c605ed-9ddd-563f-89b4-acf69aaed8f6",
+   "title": "Century of Progress Exposition: Wings of a Century",
+   "year": 1933,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/century-of-progress-exposition-wings-of-a-century-95835f19?clip=55c605ed-9ddd-563f-89b4-acf69aaed8f6",
+   "start": 490.057,
+   "end": 519.786,
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/55c605ed-9ddd-563f-89b4-acf69aaed8f6.mp4 (frames extracted to sources/let-go/raw/)",
+   "what_it_shows": "320x240, 891 frames, silent: a man stands beside a mast head, swan-dives (dark on bright sky), a round tank, a splash, an attendant with his back to camera at a rail",
+   "used_as": [
+    "the diver standing (source frames 278-299, 22 cut-outs) and the ten-pose flight library (299,301,349,370,380,389,394,415,433,452)",
+    "run-1 outlines (contours of source frames 300-452 at every sixth run frame)",
+    "the mast (frame 340, plus the lower lattice of frame 360 rows 150-240 repeated down to the paper edge)",
+    "the attendant (48 frames, 600-694 step 2, played on twos as a palindrome)",
+    "the splash (frames 536-602; used only in the run-1 re-render that is hashed, never in clip.mp4)"
+   ]
+  }
+ ],
+ "handmade": [
+  {
+   "what": "paper field, ochre disc, ring 1",
+   "how": "stage.py (frozen stage contract), drawn by PIL per frame"
+  },
+  {
+   "what": "open green outlines",
+   "how": "engine.outline_mask: cv2.findContours on the warped matte; stroke width 0-5 px set by position against the direction of travel (heaviest trailing, none leading); interior left as paper"
+  },
+  {
+   "what": "ballistic model and sweep",
+   "how": "engine.pos/vel, sweep.py"
+  },
+  {
+   "what": "decoded pose schedule",
+   "how": "engine.decode: dynamic programming over (pose, hold) states"
+  },
+  {
+   "what": "sound: bed, wind tone, foot knock",
+   "how": "build/sound.py, numpy synthesis, seed 5; wind pitch 170+34*speed Hz from the executed trace; written to sources/let-go/scene.wav (not committed)"
+  }
+ ],
+ "derivation": [
+  "clip mp4 -> ffmpeg -> sources/let-go/raw/fNNNN.png",
+  "build/cut_diver.py: median-background difference threshold -> component tracked from frame 400 outwards -> mast cut off by the spire column for frames <=301 -> cv2.grabCut (mask init) -> 4x cubic upscale -> gaussian-feathered alpha -> horizontal flip -> sources/let-go/diver/dNNNN.png + diver.json (centroid, PCA axis, length)",
+  "build/cut_stage.py: mast by threshold; attendant by a hand-drawn 12-point polygon on frame 640 moved by template match, refined with cv2.grabCut; splash by brightness threshold",
+  "build/sweep.py -> sweep.json (chosen scale)",
+  "build/render_scene.py -> run 1 hashed, branch rendered to sources/let-go/frames-scene, run 1 hashed again -> trace.json, history.json",
+  "build/sound.py -> sources/let-go/scene.wav, sound.json",
+  "build/proof.py -> proof.json, strip.jpg, sheet.jpg",
+  "ffmpeg -framerate 24 -i frames-scene/f%04d.png -i scene.wav -c:v libx264 -pix_fmt yuv420p -crf 18 -c:a aac -b:a 128k -> clip.mp4 (scene.mp4 is the same file under the plan's name)"
+ ],
+ "tools_not_used": [
+  "SAM 2 (Bolas 30) is not installed; mattes are threshold + cv2.grabCut + a hand polygon",
+  "no generated imagery, no text-to-speech"
+ ],
+ "transforms": "cut-outs are only translated and uniformly scaled (2x source in the world; cameras 1.0, 2.6, 1.9); no rotation, no warping",
+ "layers": {
+  "layers/pose_*.png": "ten library poses, RGBA, 4x source, flipped",
+  "layers/mast_a.png, mast_b.png": "mast pieces",
+  "layers/attendant_*.png": "five of the 48 attendant frames",
+  "layers/outline_trail_run1_wide.png, outline_trail_branch_wide.png": "960x960 RGBA outline trails in wide framing"
+ }
+}

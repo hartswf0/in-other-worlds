@@ -1,0 +1,140 @@
+{
+ "B11_hand_edge": {
+  "evidence": "measured",
+  "rule": "trailing edge of the paper panel within 6 screen px of the hand matte",
+  "slide_frames_56_112": {
+   "n": 57,
+   "within_6px": 20,
+   "max_px": 456.51467532478716,
+   "frames_over_6px": [
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    89,
+    92,
+    93,
+    97
+   ]
+  },
+  "grip_frames_88_125": {
+   "n": 38,
+   "within_6px": 33,
+   "max_px": 61.880875324787155
+  },
+  "hand_touching_panel_all_slide_frames": false,
+  "control_ease_grip_frames": {
+   "max_px": 2.0891874686881238,
+   "frames_over_6px": 32
+  }
+ },
+ "B11_identity": {
+  "evidence": "measured",
+  "hands_over_panel_frames": 52,
+  "min_fraction_of_hand_pixels_not_green": 1.0,
+  "note": "hand matte is composited last on every frame; where it overlaps the panel span the pixel is his, not green"
+ },
+ "B11_trim": {
+  "evidence": "structurally verified",
+  "frames_before": 74,
+  "frames_after": 54,
+  "removed": 20,
+  "kept_frames_identical": true,
+  "tracking_rerun": false,
+  "how": "streams/push1_trim20.json = push1.json minus 20 frame records; render.py reads only the stream"
+ },
+ "B11_matte_audit": {
+  "evidence": "perceptually judged",
+  "result": "FAIL in part",
+  "note": "outside the boy matte every pixel comes from the hand-made layers (structural). Inside the traced line some room survives: slivers of wall beside the trunk and between the legs on several frames, a patch of floor at the shoes in frames 52-70. Not zero."
+ },
+ "B11_tracking_check": {
+  "frames_with_B": [
+   74,
+   125
+  ],
+  "A_minus_B_px": {
+   "median_abs": 0.45803013060611875,
+   "max_abs": 6.933789508127006
+  },
+  "rest_noise_px_f0_48": {
+   "max_abs": 1.7321035499946247
+  }
+ },
+ "S203": {
+  "evidence": "structurally verified",
+  "frames_checked": 334,
+  "configs_seen": [
+   "right flank open",
+   "right flank opening",
+   "shut"
+  ],
+  "all_permitted": true,
+  "forbidden_tests": {
+   "slide_before_cut_free": "rejected: C3: panel_R slid before being cut free",
+   "cut_without_knock_and_vote": "rejected: C4: no knock+vote, the panel may not be cut free",
+   "past_stop": "rejected: C2: panel_R passed its stop (travel 1.200)",
+   "off_track": "rejected: C1: panel_R left its track",
+   "left_before_right": "rejected: C6: left flank before right"
+  },
+  "enumerated": 288,
+  "permitted": 13,
+  "permitted_names": [
+   "both flanks open",
+   "left flank opening, right open",
+   "right flank open",
+   "right flank opening",
+   "shut"
+  ],
+  "max_travel_fraction_in_film": 0.9999991052859527
+ },
+ "S099": {
+  "evidence": "measured",
+  "opening_width_vs_travel": {
+   "pearson_r": 0.9999953663365592,
+   "fitted_constant_px_per_src_px": 3.3953426401811035,
+   "K_authored": 3.4,
+   "max_abs_residual_px": 1.0
+  },
+  "control_vs_measured": {
+   "rms_width_difference_px": 25.836021365527625,
+   "max_width_difference_px": 95.0,
+   "frame_of_max": 97,
+   "control_has_rebound": false,
+   "measured_has_rebound": true
+  },
+  "opening_nonpaper_frac_max": 0.0,
+  "final_opening_width_px": 371.0,
+  "final_opening_fraction_of_frame_width": 0.38645833333333335,
+  "model_invention": [],
+  "blind_pair": "records/silent_A.mp4 and records/silent_B.mp4; key in records/ab_key.json (for the separate critic; not judged by the maker)"
+ }
+}

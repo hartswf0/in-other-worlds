@@ -1,0 +1,294 @@
+{
+ "card": {
+  "number": "05",
+  "name": "The Variation",
+  "sentence": "The same world, otherwise.",
+  "plate": "field-atlas/media/V057.webp",
+  "ref": "ref/card.png",
+  "counterpart": "ref/card-b.png (V059: The Branch, 'The same beginning, otherwise.' and The Shift, 'The same thing, seen otherwise.')",
+  "geometry": "ref/geometry.json",
+  "stage": "stage.py"
+ },
+ "frozen": "Written by the director on 2026-12-04. Fixed, together with stage.py. Makers propose changes in amendments.md and keep working to this bar.",
+ "thesis": "A man climbs a mast and dives into a small round tank: one mast, one body, one ochre disc that never moves. The film does the dive again from the same beginning, and each time one thing is otherwise: how he lets go, whose body does it, how many do it at once, which way time runs. Only one body is ever filled; every other version is kept as an open green edge with bare paper inside. Each dive that reaches the disc sends one empty ring out of it; the dive that misses sends none. Four rings and the disc are what is left, and that is the card.",
+ "marks": [
+  "67 Turn the same form until it is a new figure",
+  "73 Say it again inside the same outline",
+  "71 Bring the same thing back after conditions have changed",
+  "58 Keep the alternative visible under the statement that was made",
+  "64 Change one instance in a series so that everything after it reads differently",
+  "59 Repeat a unit until its one difference becomes the pattern",
+  "89 Arrange the same parts into a different order",
+  "62 Hold a place open without filling it"
+ ],
+ "otherwise": "The dive itself. Run 1 ends in the disc with a splash. Run 2 starts on frames equal to run 1, with run 1 still on the paper as a line of empty outlines; he lets go with less push, the filled body peels away from its own outlines, drops inside their curve, misses the disc and leaves by the bottom of the paper: no splash, no ring. The viewer sees the same beginning, the point where the two part, and two ends. Also seen to go either way: a boy springs and balks before another dive is completed from other boys' parts; a field of outlines drifts toward the short arc and then comes back to the true one; the finished dive is taken back up to the mast and done again.",
+ "defining_beat": "About 0:17 (cell 2, global frames 312-600). Hard cut to the film's first wide framing, at least 24 frames equal to run 1. The first dive hangs on the paper as open green outlines from the mast head down into the ochre disc. He lets go with less push; the filled body separates from the outlines sliver by sliver, falls inside their curve, passes the left edge of the disc and goes off the bottom of the paper. No splash and no ring. The attendant is still facing the tank.",
+ "aesthetic": "Own style: one plate, one filled body. A cream paper field; a single photographic cut-out body in its own greys; earlier positions and earlier versions of the same body as open dark-green contours with bare paper inside, heaviest on the trailing side and thinning to nothing on the leading side, as the card draws its discs. Sampled from ref/card.png: paper (251,244,232), ring paper (250,241,222), green-black (23,32,22), ochre (191,137,40). The ochre disc is flat and blank, fixed at (701.6,409.6) r 112.0 in every wide frame. No black shapes and no red (this card carries neither); no shadow, glow, grain or vignette. Movement from the cast: turn states, decoded pose paths, slot joins, 3:2 phase, reversal by re-blocking; bodies on ones or twos, rings on twos. Wide and close in every cell; a close is a uniform scaling of the whole stage with the body at least a third of the frame. Hard cuts only. Type only after global frame 1500, cut from the card crop.",
+ "stage_contract": {
+  "module": "stage.py (import it; do not copy constants by hand)",
+  "frame": [
+   960,
+   960
+  ],
+  "fps": 24,
+  "disc": {
+   "c": [
+    701.6,
+    409.6
+   ],
+   "r": 112.0,
+   "invariant": "never moves, scales or changes in world coordinates; flat ochre; nothing is ever drawn on it"
+  },
+  "rings": {
+   "emit_frames": [
+    240,
+    840,
+    1128,
+    1380
+   ],
+   "state": "stage.ring_state(global_frame); parked behind the disc as crescents until frame 1416, then travel to the card's measured places by frame 1476",
+   "interior": "opaque ring paper; no photographic pixel ever inside"
+  },
+  "layer_order_back_to_front": [
+   "paper",
+   "open green outlines of earlier positions/versions",
+   "mast, plank, attendant",
+   "the one filled body and the splash",
+   "rings (oldest first)",
+   "ochre disc"
+  ],
+  "one_filled_rule": "in every frame at most one diving body is drawn as a photograph; every other diving body is an open outline with paper inside. The attendant and waiting boys are not diving bodies but may never be more than three photographic figures in a frame.",
+  "outline_spec": "contour of the body's matte, colour (23,32,22), width 0 to 5 px at wide scale, heaviest on the side away from the direction of travel, open (not closed) on the leading side",
+  "mast": "cut from 55c605ed; foot at about x 150, mast head at about (170,95) in the wide shot; cell 1 fixes the exact placement and publishes it in cells/as-it-was/kit.json for cells 2, 4, 5",
+  "diver_scale": "wide: body about 120-140 px long; close: stage scaled so the body is 320 px or more",
+  "cells_global_frames": {
+   "as-it-was": [
+    0,
+    312
+   ],
+   "let-go": [
+    312,
+    600
+   ],
+   "other-bodies": [
+    600,
+    888
+   ],
+   "chorus": [
+    888,
+    1176
+   ],
+   "world-otherwise": [
+    1176,
+    1416
+   ],
+   "ending": [
+    1416,
+    1536
+   ]
+  },
+  "sound_rule": "continuous; foraged clip sound first where it measures free of narration and music; handmade synthesis tied to executed events (rung, wind tone from fall speed, splash, plank, one partial per outline); no interval of digital silence over 0.25 s; in cell 2 the splash is absent while the bed continues"
+ },
+ "footage": [
+  {
+   "id": "55c605ed-9ddd-563f-89b4-acf69aaed8f6",
+   "title": "Century of Progress Exposition: Wings of a Century (1933)",
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/century-of-progress-exposition-wings-of-a-century-95835f19?clip=55c605ed-9ddd-563f-89b4-acf69aaed8f6",
+   "start": 490.057,
+   "end": 519.786,
+   "used_as": "the diver (climb frames 150-265, mast head 270-300, flight 300-480), the mast, the splash (515-700), the attendant (500-890)",
+   "notes": "320x240, 891 frames, silent"
+  },
+  {
+   "id": "652e9a2d-1bf9-57bb-9a49-33397e9432e5",
+   "title": "Industry on Parade: Sylacauga Saga (year not given)",
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/industry-on-parade-sylacauga-saga-01dc2b3f?clip=652e9a2d-1bf9-57bb-9a49-33397e9432e5",
+   "start": 187.087,
+   "end": 193.66,
+   "used_as": "three boys' dives from one plank (frames 0-54, 72-117, 141-180), their splashes, pool sound",
+   "notes": "320x240, 197 frames, has sound (content unverified: measure)"
+  },
+  {
+   "id": "sound candidates",
+   "items": [
+    "68ae3c9e Legacy for Wings (1991): rain on a pond",
+    "965fd226 Muscatatuck National Wildlife Refuge (2005): rain on a pond, music likely",
+    "b8637147 Small Steps...Giant Strides (1973): shore"
+   ],
+   "used_as": "ambience bed, only where measured free of narration and music"
+  }
+ ],
+ "cell_deliverables": "Each cell works in cells/<name>/ and delivers scene.mp4 (960x960, 24 fps, H.264 + AAC, its exact frame count from stage_contract), trace.json (the executed state the frames were rendered from, with global frame numbers), proof.json (each test below with value, threshold and evidence label: measured / structurally verified / perceptually judged / unknown), ledger.json (per element: source clip, source frames, matte method, transforms), strip.jpg (the silent, textless 12-frame run of its cause), notes.md (what was run and what was not). Mattes by threshold, cv2.grabCut and hand-corrected cv2 masks with a feathered alpha; no SAM model is installed and none is claimed. Raw frames under sources/ or frames-*/ only. No duplicate wavs, no copies of other cells.",
+ "cells": [
+  {
+   "name": "as-it-was",
+   "time": [
+    0,
+    13
+   ],
+   "scions": [
+    "B39",
+    "S003",
+    "S096"
+   ],
+   "task": "THE DIVE AS IT WAS, AND THE KIT. Cut the diver out of every usable frame of 55c605ed (climb 150-265, mast head 270-300, flight 300-480), the mast, the splash (515-700) and the attendant (at least 24 distinct frames). Undo the camera's pan so the flight lies in fixed world coordinates from the mast head to the top of the disc. S003: write the authoritative trace (trace id per source frame: centroid, body-axis angle, length, event) and render only from it; every drawn body carries its trace id. B39 Multiview Turn Lab: build the turn atlas of orientation states from the real frames (upright, leaning, flat, head-down, entering), each with its own pivot at the body centre, and play the turn by drawing substitution, no warping, no invented 3D. S096: write the event kernel (climbs, stands, leaves, turns, enters, splash, ring) and the list of invariants every later cell must hold (invariants.json), with a column for each cell's declared deviation. Scene: close on the climb; wide dive with every sixth pose left behind as an open green outline; close on the entry behind the disc edge, splash, attendant; ring 1 at frame 240. Publish cells/as-it-was/kit.json and the cut-outs for cells 2, 4 and 5 within the first 20 minutes, before polishing the scene.",
+   "proof": "B39: the atlas has at least five orientation states cut from real frames; the pivot of every drawn body lies on the trace within 6 px (measured); no scale pop above 8 percent between neighbouring poses (measured); the body is recognisably the same man through the turn (perceptually judged from a strip). S003: every rendered body frame maps to a trace id and no body is drawn that the trace does not contain: missing, changed and invented entities each count zero (structurally verified). S096: invariants.json names the retained relations (same mast head, same disc, same order of events) and each later cell's one declared deviation; an independent pass over the five scenes' strips can point to what survived in each (perceptually judged)."
+  },
+  {
+   "name": "let-go",
+   "time": [
+    13,
+    25
+   ],
+   "scions": [
+    "S270",
+    "S218",
+    "B38"
+   ],
+   "task": "THE SAME BEGINNING, OTHERWISE. Start on frames equal to run 1 (same wide framing, same climb top, same stand; the run-1 outlines are on the paper). S270: treat the push-off as the deed slot; keep run 1 as an immutable history revision; branch from the same prefix; replace only the deed (old/new pair), then recompute everything that depends on it: arc, landing point, splash, ring emission, the outline trail. Stale consequences from run 1 (its splash, its ring) must not appear in the branch; run 1 must still re-render byte-identically. S218: the deviation is one bounded parameter, the horizontal push-off speed, in a handmade ballistic model fitted to the run-1 trace. Sweep it from 1.00 down to 0.50 in steps of 0.05 with everything else matched; record for each value whether he ends in the disc; keep the rejected perturbations; use the first value past the flip with a clear margin (body misses the disc edge by at least 40 px). B38: perform the new flight with at most ten real poses from the kit, chosen by a dynamic-programming decoder over pose features (axis angle against the new velocity direction) with a transition cost and minimum holds of 3 frames; expose the decoded path. Scene: wide equal prefix; close at the mast head where the body is still on the mast while the first old outline is already off; wide, the filled body peels away inside the old curve, passes the left edge of the disc and leaves by the bottom edge; close on the disc: no splash, no ring, the attendant waiting. Sound: the wind tone goes on past where the splash was and stops at the paper edge; the bed continues.",
+   "proof": "S270: the first 24 or more frames of the scene equal run 1's corresponding frames (mean absolute pixel difference under 1.0, measured); the branch ledger lists the deed's old/new pair and every recomputed dependency; no run-1 splash or ring pixel appears after the deed (structurally verified); re-rendering run 1 after the branch gives identical frame hashes (measured). S218: the sweep table shows values that leave the outcome unchanged (noise) and the value where it flips (in disc to out, ring count 1 to 0); control at 1.00 reproduces the run-1 landing within 8 px (measured); the change alters a later available operation: frame 600 has one ring where the control would have two (measured from stage.ring_state and the frames). B38: ten poses or fewer; decoded schedule published; no hold under 3 frames; no flicker (no A-B-A within 6 frames) (measured); the separation of body from outline is visible in the silent strip to a reader who is told nothing (perceptually judged)."
+  },
+  {
+   "name": "other-bodies",
+   "time": [
+    25,
+    37
+   ],
+   "scions": [
+    "S064",
+    "S065",
+    "B14"
+   ],
+   "task": "THE SAME DIVE FROM OTHER PARTS. Cut the three boys of 652e9a2d (frames 0-54, 72-117, 141-180) and their splashes. Put a handmade plank low on the mast; the disc is where it always is. S064: split each boy's dive into four slots (approach, take-off, flight, entry); give every segment a line ID and slot; define slot compatibility as pose distance at the join (axis angle, length, centroid velocity) under a stated threshold; count all 81 combinations exactly and the valid subset exactly; measure variation beyond the count (how many valid combinations are distinguishable as arcs). S065: choose the dive shown by a reasoned policy with explicit criteria (valid joins; three different boys; flight most unlike run 1; ends in the disc) and compare it against matched random valid draws with recorded seeds on those same criteria; keep every rejected candidate with its reason. B14 Pose2Pose: take the high-diver's run-1 trace as the recorded action; cluster the boys' frames into a pose bank of at most twelve representatives; define pose distance and a transition penalty; decode by Viterbi which boy-pose answers each phase of the high dive, and use that path to time the composed dive; reveal the selected path in the ledger. Scene: wide, three boys queue at the plank (never more than one filled diving body in the air); one springs and balks (an invalid join, at least 24 distinct frames, shown forward then back); then the reasoned dive from three boys' parts with a close on the flight; into the disc; ring 2 at frame 840. Sound: the clip's own pool sound at the boys' own splashes if it measures clean; plank knocks.",
+   "proof": "S064: combination count 81 and the valid count are computed, not asserted, and the shown dive's four line IDs are in the valid set; every join on screen is under the stated pose-distance threshold (measured); the number of distinguishable arcs is reported separately from the raw count. S065: the reasoned pick and at least five seeded random valid draws are scored on the same written criteria; the table and all rejected candidates with reasons are in proof.json; superiority is claimed only where the scores show it (measured). B14: bank of twelve representatives or fewer; decoded path published; path cost reported against a nearest-pose baseline without transition penalty, with fewer flickers (measured); a reader of the silent strip says the dive is done by more than one boy and ends in the same disc (perceptually judged)."
+  },
+  {
+   "name": "chorus",
+   "time": [
+    37,
+    49
+   ],
+   "scions": [
+    "B6",
+    "S102",
+    "S129"
+   ],
+   "task": "MANY AT ONCE, ONE FILLED. Repeat the run-1 dive as a field of 12 to 20 instances launched from the mast head; exactly one instance is the photographic body, all others are open outlines. B6 Whitney: write a parametric score (oscillator bank, phases, envelope): two groups of instances advance through the dive at rates locked 3:2, so that over the 12 s they start together (sparse), close on each other and cross (dense, interference), and reunite in one pose at a computed frame (release); render a detuned control (3:2.07) for comparison; each outline sounds one sine partial at its rate so the lock beats at the crossing and is in tune at the reunion. S102 Schotter: each instance is a grid cell with rotation and displacement drawn from a seeded parameter field whose amplitude rises with instance index; one instance carries cell 2's short arc, and every instance after it is pulled toward that arc in proportion to the field, so that along the row the exception becomes the rule; a matched-seed control with zero amplitude is rendered. S129: the instances' outlines are filled from a versioned corpus of pose assets (cells 1-3: asset id, source, phase, orientation tags) by an explicit selection rule and seed into named screen regions; record the playback trace; render two seeds and measure what varies and what stays. At the reunion the outlines collapse into the one filled body on the true arc, close on it, it enters the disc; ring 3 at frame 1128. Shot scales: wide field, close on the crossing, close on the entry.",
+   "proof": "B6: the 3:2 relation is measurable in trace.json (phase ratio constant to 1 percent) and the reunion happens at the computed frame within 1 frame (measured); instance count over time goes sparse, dense, release (measured: outline pixel coverage curve); the locked version shows a reunion the detuned control does not (measured, and perceptually judged from paired strips); no accidental collision hides the filled body (its visible area never under 80 percent outside the disc and rings). S102: grid, seed and field are declared and the frames reproduce from them; displacement and rotation variance rise monotonically with index (measured); after the changed instance, at least two thirds of later instances end nearer the short arc than the true arc before the release (measured); zero-amplitude control retained. S129: every placement is replayable from rule, seed and corpus (re-run gives identical trace); two seeds differ in outline pixels by a reported fraction while disc, filled-count 1 and reunion frame are invariant (measured)."
+  },
+  {
+   "name": "world-otherwise",
+   "time": [
+    49,
+    59
+   ],
+   "scions": [
+    "B17",
+    "S231",
+    "S233"
+   ],
+   "task": "THE ACT UNTOUCHED, THE WORLD REMADE. Use only the cell-1 kit; create no new cut-outs. B17 South Park grammar: write the style bible that this film's kit already obeys (shape kit: diver poses, mast, splash, attendant, outline, ring, disc; stage and blocking templates: wide, close-mast, close-disc; the one-filled rule) and build the scene purely by re-blocking those templates, including one scene reversal with an exit and a re-entry: the diver leaves through the disc in the previous cell and comes back out of it here. S231 World Version Foundry: register each world version as {version id, operation, retained relations, omitted features, provenance} with the run-1 trace byte-identical in all of them. Version W-order (ordering): the same trace in reverse order: the splash folds shut, he rises feet first out of the disc, flies back up through his own outlines to the mast head, and stands (at least 60 distinct frames, sound reversed from the same sources). Version W-again: forward once more under the same trace, close on the entry; ring 4 at frame 1380; then mast and outlines leave by hard cut at frame 1416. S233 Variant Constellation: build, as off-screen comparison strips kept in the cell, the same trace in three apparatus arrangements, each actually implemented: all phases on one fixed plate, phases as a grid of separate cells, and reverse projection; record for each what it makes visible that the others do not, mark which resemblances to historical apparatus are constructed analogy and not documented lineage, and state which arrangement the scene uses and why.",
+   "proof": "B17: the scene uses zero assets absent from cells/as-it-was (ledger diff, structurally verified); the same templates re-render with one field changed (direction of time) without redrawing anything; the body is always the legible centre of the shot (perceptually judged). The grammar's mouth shapes, phoneme chart and dialogue are not enacted and proof.json says so. S231: the registry has at least two versions with named operations; the act trace hash is equal across versions (measured); retained and omitted relations are listed; no version is claimed as the true one. S233: three arrangement strips exist and differ; the comparison table names one relation each shows that the others cannot; lineage claims are marked constructed or documented; a reader of the silent strip says he is going back up to where he started (perceptually judged)."
+  }
+ ],
+ "editor_scions": [
+  "B27",
+  "B29",
+  "B30 (not installed: GrabCut/cv2 used instead)",
+  "B31",
+  "B54",
+  "S183",
+  "S215",
+  "S273",
+  "S274",
+  "S198"
+ ],
+ "editor_task": "Assemble by hard cuts only on the global frames in stage_contract: cells 1-5 in order, then the ending (1416-1536): wide, only the disc and four parked rings; the rings travel to the card's measured places on twos (1416-1476); hold; at frame 1500 the card's own type (05 THE VARIATION, in other worlds, The same world, otherwise.) comes on by hard cut, cut from ref/card.png at the card's positions; end at 1536 (64.0 s). B27 Remotion: the whole film is a typed manifest (film.json: shots, global frames, sources, audio cues, seed) compiled by one deterministic script; render twice and compare frame hashes; cuts land on the specified frames; audio survives export. Check the stage contract across every wide frame (disc pixels identical; ring interiors and disc free of photographic pixels; one filled diving body). Mix one continuous sound track across the cuts (the bed does not restart at cuts; no silence over 0.25 s). B54/S183/S215: provenance graph and derivation ledger from each on-screen element back to source clip, frames and page; credits.json in the required form. S273: constraint proof table for the bar. S198: one discriminating experiment before release: show blind readers the silent strip of cell 2 and of a control in which run 2 repeats run 1, and record whether they tell them apart. S274: write the instruction that was actually run for each cell (not the one intended). Write poster.jpg, side-by-side.jpg (last frame beside the card), film.mp4 under 8 MB. Do not change plan.json or stage.py.",
+ "not_enacted": [
+  "Bolas 30 SAM 2: no SAM model is installed; mattes are made with thresholding, cv2.grabCut and hand-corrected masks, and the ledgers say so.",
+  "Bolas 17 South Park, in part: mouth shapes, phoneme chart and dialogue animation cannot be enacted in a film without speech; only the cut-out shape kit, stage and blocking templates, re-blocking without redrawing and the exit/re-entry scene reversal are run.",
+  "Bolas 27 Remotion, in part: no React or browser renderer is used; the declarative manifest, frame-indexed composition, fixed seed and exact-frame re-render check are run in Python. The landscape/portrait re-render of its proof scene is not done (the format is fixed at 960x960).",
+  "S064 and S065, in part: no poem text is involved and Queneau's and the Oulipo's books were not consulted; only the slot/line combinatorics, exact counting, compatibility predicate and reasoned-versus-random comparison are run on dive segments.",
+  "S231 and S233, in part: the SCIONs' own acceptance priority is to read Goodman's chapter one and the Variantology essays first; neither text is available here, so the operation names (ordering, deletion, weighting) are used as working labels, not as a verified reading, and no historical lineage is asserted.",
+  "S003, in part: there is no game engine or generative renderer; the 'authoritative execution' is the tracked trace of one archive performance and the 'renderings' are handmade cut-out manifestations checked against trace ids.",
+  "S129, in part: selection happens at build time with recorded seeds; no viewing-time variation reaches the viewer of the single mp4. Two realizations are rendered and compared; one is used."
+ ],
+ "acceptance": [
+  {
+   "id": "B1",
+   "kind": "blocking",
+   "evidence": "perceptually judged",
+   "text": "The sentence is enacted, not captioned. No type, label, arrow or diagram is on screen before global frame 1500 (checked on decoded frames), and a blind reader given only frames from before 1500 can say that one act was done more than once from the same start and came out differently."
+  },
+  {
+   "id": "B2",
+   "kind": "blocking",
+   "evidence": "perceptually judged",
+   "text": "Something could go otherwise and is seen to. In cell 2 the reader can point to where the second dive parts from the first (the filled body leaving the open outlines) and can say that the first ended in the disc and the second did not. The body is at least a third of the frame in a close shot of the parting, and the change follows the body over at least 24 frames; it is not a one-frame flip."
+  },
+  {
+   "id": "B3",
+   "kind": "blocking",
+   "evidence": "measured",
+   "text": "The reserved absences stay empty. In every frame: the interior of every ring and the whole ochre disc contain no photographic pixel and no type (ring interior within 6 levels of ring paper, disc within 6 levels of ochre, sampled on decoded frames); the ring edges stay open on the right; at most one diving body is drawn as a photograph and all other diving bodies are open outlines with paper inside. From frame 1416 nothing but disc, rings and (after 1500) the card's type is on the paper."
+  },
+  {
+   "id": "B4",
+   "kind": "blocking",
+   "evidence": "structurally verified",
+   "text": "Material is real and genuinely cut and animated. Every on-screen and audible element is in the ledger as FORAGED (clip, frames, page, licence) or HANDMADE (script); no generated imagery, no text-to-speech, no look-faking filter. Bodies are frame-by-frame cut-outs; each cell has at least one sequence of 24 or more distinct frames animated with weight and timing, at least two shot scales, and no loop shorter than 24 distinct frames. Each cell's SCIONs were run: its proof.json holds the tests named in this plan with values, or says in writing what was not run."
+  },
+  {
+   "id": "B5",
+   "kind": "blocking",
+   "evidence": "measured",
+   "text": "It holds beside the card. The ochre disc is at (701.6,409.6) r 112 within 2 px in every wide frame of the film. In the last frame the four rings and the disc match ref/card.png scaled to 960 within 8 px in centre and radius, colours within 12 levels of the sampled paper, green-black and ochre, and the film has made exactly four rings from exactly four completed entries and none from the miss (ring count per cell 1,0,1,1,1). Format: 960x960, 24 fps, H.264 + AAC, 64 s, under 8 MB; hard cuts only."
+  },
+  {
+   "id": "B6",
+   "kind": "blocking",
+   "evidence": "measured",
+   "text": "Sound is continuous and tied to what happens. No interval over 0.25 s below -60 dBFS; a splash sound at each of the four entries and none in cell 2 while the bed continues; foraged sound is used only where it measures free of narration and music, and each sound is in the ledger. Nobody claims to have listened: evidence is waveform and spectrum measurement."
+  },
+  {
+   "id": "A1",
+   "kind": "advisory",
+   "evidence": "perceptually judged",
+   "text": "The five cells read as five different things happening (again differently; by other bodies; by many at once; backwards) and not as one template with new pictures."
+  },
+  {
+   "id": "A2",
+   "kind": "advisory",
+   "evidence": "perceptually judged",
+   "text": "A stranger can name the man, the mast, the splash and the waiting attendant from frames alone, despite the 320x240 sources; the closes are soft but unmistakable."
+  },
+  {
+   "id": "A3",
+   "kind": "advisory",
+   "evidence": "perceptually judged",
+   "text": "The ending is as clean as the card: the rings' travel to their places reads as rings spreading from where the dives ended, and the last frame could be mistaken for the card at a glance."
+  },
+  {
+   "id": "A4",
+   "kind": "advisory",
+   "evidence": "measured",
+   "text": "The committed folder is under 50 MB with no wavs, no branch copies and no extracted frames; the whole film re-renders from the manifest with identical frame hashes."
+  }
+ ],
+ "reader_questions": [
+  "What does the man do, and where does it end the first time?",
+  "The same thing is done again soon after. Is it the same? If not, where exactly does it stop being the same, and how does it end?",
+  "What are the thin dark outlines with nothing in them? What is inside them?",
+  "How many bodies are shown as photographs at any one moment, and what are the others?",
+  "What comes out of the round coloured shape, and when does it come out? Is there a time when you expected it and it did not?",
+  "In the part with the boys, who does the dive?",
+  "Near the end something happens that could not happen at a real pool. What is it?",
+  "What is left on screen at the very end, how many of each thing, and where did each come from?",
+  "Say in one sentence what the film is about. Do not describe it; say what it claims."
+ ],
+ "intended_reading": "A man climbs a mast and dives into a small ochre disc: a splash, and one empty ring slips out of the disc. The same dive begins again exactly as before, with the first dive still on the paper as empty outlines; this time he lets go with less push, his body leaves the outlines, falls short, misses the disc and drops off the paper: no splash, no ring. Then the dive is made by three boys' bodies in parts and reaches the disc (second ring); then by a whole field of empty outlines with one real body among them, drifting toward the miss and returning to the true dive (third ring); then it is undone, the man rising out of the disc back to the mast, and done once more (fourth ring). Only one body is ever real at a time; the rest are edges with nothing inside. At the end only the disc and four empty rings remain, spread out like ripples, the oldest the widest: the card. The claim: it is one world throughout (the same mast, the same act, the same disc that never moves), and it could have gone, and did go, otherwise; what is kept of each other version is only its edge."
+}

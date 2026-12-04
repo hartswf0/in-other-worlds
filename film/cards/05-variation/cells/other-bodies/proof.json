@@ -1,0 +1,4057 @@
+{
+ "S064": {
+  "slots": [
+   "approach",
+   "takeoff",
+   "flight",
+   "entry"
+  ],
+  "slot_basis": "hand-labelled from the contact strips: approach = feet travelling to the plank end / standing; takeoff = from the plant to the last frame with feet near the plank; flight = clear of the plank until the axis passes 45 deg head-down; entry = from there to the last frame before the hands touch water. Frames A40, A46, B78, B108, C146, C170-171 are left out because the matte caught fence, post or water.",
+  "lines": [
+   {
+    "id": "L-A1",
+    "boy": "A",
+    "slot": "approach",
+    "src_frames": [
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ]
+   },
+   {
+    "id": "L-A2",
+    "boy": "A",
+    "slot": "takeoff",
+    "src_frames": [
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29
+    ]
+   },
+   {
+    "id": "L-A3",
+    "boy": "A",
+    "slot": "flight",
+    "src_frames": [
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39
+    ]
+   },
+   {
+    "id": "L-A4",
+    "boy": "A",
+    "slot": "entry",
+    "src_frames": [
+     41,
+     42,
+     43,
+     44,
+     45
+    ]
+   },
+   {
+    "id": "L-B1",
+    "boy": "B",
+    "slot": "approach",
+    "src_frames": [
+     79,
+     80,
+     81,
+     82,
+     83,
+     84,
+     85,
+     86
+    ]
+   },
+   {
+    "id": "L-B2",
+    "boy": "B",
+    "slot": "takeoff",
+    "src_frames": [
+     87,
+     88,
+     89,
+     90,
+     91,
+     92,
+     93,
+     94,
+     95,
+     96,
+     97,
+     98
+    ]
+   },
+   {
+    "id": "L-B3",
+    "boy": "B",
+    "slot": "flight",
+    "src_frames": [
+     99,
+     100,
+     101,
+     102,
+     103,
+     104
+    ]
+   },
+   {
+    "id": "L-B4",
+    "boy": "B",
+    "slot": "entry",
+    "src_frames": [
+     105,
+     106,
+     107
+    ]
+   },
+   {
+    "id": "L-C1",
+    "boy": "C",
+    "slot": "approach",
+    "src_frames": [
+     147,
+     148,
+     149,
+     150,
+     151,
+     152,
+     153
+    ]
+   },
+   {
+    "id": "L-C2",
+    "boy": "C",
+    "slot": "takeoff",
+    "src_frames": [
+     154,
+     155,
+     156,
+     157,
+     158,
+     159,
+     160
+    ]
+   },
+   {
+    "id": "L-C3",
+    "boy": "C",
+    "slot": "flight",
+    "src_frames": [
+     161,
+     162,
+     163,
+     164,
+     165
+    ]
+   },
+   {
+    "id": "L-C4",
+    "boy": "C",
+    "slot": "entry",
+    "src_frames": [
+     166,
+     167,
+     168,
+     169
+    ]
+   }
+  ],
+  "join_metric": "sqrt((d_axis_angle/30 deg)^2 + (d_length/(0.3 x mean length 83.7 px))^2 + (|d_centroid_velocity|/3 px per frame)^2), between the last frame of one line and the first of the next; axis angle is modulo 180 (head and feet are not told apart)",
+  "threshold": 1.0,
+  "joins": [
+   {
+    "a": "L-A1",
+    "b": "L-A2",
+    "a_frame": 20,
+    "b_frame": 21,
+    "dist": 1.0814,
+    "parts": {
+     "angle_deg": 1.34,
+     "length_px": 0.0,
+     "vel_px": 3.24
+    },
+    "valid": false,
+    "native": true
+   },
+   {
+    "a": "L-A1",
+    "b": "L-B2",
+    "a_frame": 20,
+    "b_frame": 87,
+    "dist": 1.955,
+    "parts": {
+     "angle_deg": 9.61,
+     "length_px": 27.37,
+     "vel_px": 4.77
+    },
+    "valid": false,
+    "native": false
+   },
+   {
+    "a": "L-A1",
+    "b": "L-C2",
+    "a_frame": 20,
+    "b_frame": 154,
+    "dist": 2.573,
+    "parts": {
+     "angle_deg": 19.16,
+     "length_px": 23.56,
+     "vel_px": 6.93
+    },
+    "valid": false,
+    "native": false
+   },
+   {
+    "a": "L-B1",
+    "b": "L-A2",
+    "a_frame": 86,
+    "b_frame": 21,
+    "dist": 1.5054,
+    "parts": {
+     "angle_deg": 10.19,
+     "length_px": 30.14,
+     "vel_px": 2.53
+    },
+    "valid": false,
+    "native": false
+   },
+   {
+    "a": "L-B1",
+    "b": "L-B2",
+    "a_frame": 86,
+    "b_frame": 87,
+    "dist": 0.3373,
+    "parts": {
+     "angle_deg": 0.76,
+     "length_px": 2.77,
+     "vel_px": 0.95
+    },
+    "valid": true,
+    "native": true
+   },
+   {
+    "a": "L-B1",
+    "b": "L-C2",
+    "a_frame": 86,
+    "b_frame": 154,
+    "dist": 1.0123,
+    "parts": {
+     "angle_deg": 10.31,
+     "length_px": 6.58,
+     "vel_px": 2.75
+    },
+    "valid": false,
+    "native": false
+   },
+   {
+    "a": "L-C1",
+    "b": "L-A2",
+    "a_frame": 153,
+    "b_frame": 21,
+    "dist": 1.538,
+    "parts": {
+     "angle_deg": 20.85,
+     "length_px": 23.56,
+     "vel_px": 3.0
+    },
+    "valid": false,
+    "native": false
+   },
+   {
+    "a": "L-C1",
+    "b": "L-B2",
+    "a_frame": 153,
+    "b_frame": 87,
+    "dist": 0.7672,
+    "parts": {
+     "angle_deg": 9.9,
+     "length_px": 3.81,
+     "vel_px": 2.03
+    },
+    "valid": true,
+    "native": false
+   },
+   {
+    "a": "L-C1",
+    "b": "L-C2",
+    "a_frame": 153,
+    "b_frame": 154,
+    "dist": 0.5078,
+    "parts": {
+     "angle_deg": 0.35,
+     "length_px": 0.0,
+     "vel_px": 1.52
+    },
+    "valid": true,
+    "native": true
+   },
+   {
+    "a": "L-A2",
+    "b": "L-A3",
+    "a_frame": 29,
+    "b_frame": 30,
+    "dist": 0.6214,
+    "parts": {
+     "angle_deg": 7.51,
+     "length_px": 0.0,
+     "vel_px": 1.71
+    },
+    "valid": true,
+    "native": true
+   },
+   {
+    "a": "L-A2",
+    "b": "L-B3",
+    "a_frame": 29,
+    "b_frame": 99,
+    "dist": 1.3944,
+    "parts": {
+     "angle_deg": 18.94,
+     "length_px": 22.09,
+     "vel_px": 2.64
+    },
+    "valid": false,
+    "native": false
+   },
+   {
+    "a": "L-A2",
+    "b": "L-C3",
+    "a_frame": 29,
+    "b_frame": 161,
+    "dist": 1.7631,
+    "parts": {
+     "angle_deg": 12.63,
+     "length_px": 35.49,
+     "vel_px": 2.9
+    },
+    "valid": false,
+    "native": false
+   },
+   {
+    "a": "L-B2",
+    "b": "L-A3",
+    "a_frame": 98,
+    "b_frame": 30,
+    "dist": 1.0081,
+    "parts": {
+     "angle_deg": 11.43,
+     "length_px": 22.09,
+     "vel_px": 0.94
+    },
+    "valid": false,
+    "native": false
+   },
+   {
+    "a": "L-B2",
+    "b": "L-B3",
+    "a_frame": 98,
+    "b_frame": 99,
+    "dist": 0.3375,
+    "parts": {
+     "angle_deg": 0.0,
+     "length_px": 0.0,
+     "vel_px": 1.01
+    },
+    "valid": true,
+    "native": true
+   },
+   {
+    "a": "L-B2",
+    "b": "L-C3",
+    "a_frame": 98,
+    "b_frame": 161,
+    "dist": 1.0468,
+    "parts": {
+     "angle_deg": 6.31,
+     "length_px": 13.4,
+     "vel_px": 2.63
+    },
+    "valid": false,
+    "native": false
+   },
+   {
+    "a": "L-C2",
+    "b": "L-A3",
+    "a_frame": 160,
+    "b_frame": 30,
+    "dist": 1.7532,
+    "parts": {
+     "angle_deg": 3.35,
+     "length_px": 31.6,
+     "vel_px": 3.65
+    },
+    "valid": false,
+    "native": false
+   },
+   {
+    "a": "L-C2",
+    "b": "L-B3",
+    "a_frame": 160,
+    "b_frame": 99,
+    "dist": 1.1397,
+    "parts": {
+     "angle_deg": 14.78,
+     "length_px": 9.51,
+     "vel_px": 2.87
+    },
+    "valid": false,
+    "native": false
+   },
+   {
+    "a": "L-C2",
+    "b": "L-C3",
+    "a_frame": 160,
+    "b_frame": 161,
+    "dist": 0.3793,
+    "parts": {
+     "angle_deg": 8.47,
+     "length_px": 3.89,
+     "vel_px": 0.6
+    },
+    "valid": true,
+    "native": true
+   },
+   {
+    "a": "L-A3",
+    "b": "L-A4",
+    "a_frame": 39,
+    "b_frame": 41,
+    "dist": 0.7044,
+    "parts": {
+     "angle_deg": 18.17,
+     "length_px": 0.02,
+     "vel_px": 1.08
+    },
+    "valid": true,
+    "native": true
+   },
+   {
+    "a": "L-A3",
+    "b": "L-B4",
+    "a_frame": 39,
+    "b_frame": 105,
+    "dist": 0.6533,
+    "parts": {
+     "angle_deg": 11.41,
+     "length_px": 8.46,
+     "vel_px": 1.23
+    },
+    "valid": true,
+    "native": false
+   },
+   {
+    "a": "L-A3",
+    "b": "L-C4",
+    "a_frame": 39,
+    "b_frame": 166,
+    "dist": 1.8239,
+    "parts": {
+     "angle_deg": 13.65,
+     "length_px": 26.34,
+     "vel_px": 4.26
+    },
+    "valid": false,
+    "native": false
+   },
+   {
+    "a": "L-B3",
+    "b": "L-A4",
+    "a_frame": 104,
+    "b_frame": 41,
+    "dist": 0.858,
+    "parts": {
+     "angle_deg": 12.64,
+     "length_px": 8.48,
+     "vel_px": 2.0
+    },
+    "valid": true,
+    "native": false
+   },
+   {
+    "a": "L-B3",
+    "b": "L-B4",
+    "a_frame": 104,
+    "b_frame": 105,
+    "dist": 0.3677,
+    "parts": {
+     "angle_deg": 5.88,
+     "length_px": 0.0,
+     "vel_px": 0.93
+    },
+    "valid": true,
+    "native": true
+   },
+   {
+    "a": "L-B3",
+    "b": "L-C4",
+    "a_frame": 104,
+    "b_frame": 166,
+    "dist": 1.25,
+    "parts": {
+     "angle_deg": 8.12,
+     "length_px": 17.88,
+     "vel_px": 2.97
+    },
+    "valid": false,
+    "native": false
+   },
+   {
+    "a": "L-C3",
+    "b": "L-A4",
+    "a_frame": 165,
+    "b_frame": 41,
+    "dist": 2.027,
+    "parts": {
+     "angle_deg": 13.18,
+     "length_px": 30.0,
+     "vel_px": 4.73
+    },
+    "valid": false,
+    "native": false
+   },
+   {
+    "a": "L-C3",
+    "b": "L-B4",
+    "a_frame": 165,
+    "b_frame": 105,
+    "dist": 1.4918,
+    "parts": {
+     "angle_deg": 6.42,
+     "length_px": 21.52,
+     "vel_px": 3.61
+    },
+    "valid": false,
+    "native": false
+   },
+   {
+    "a": "L-C3",
+    "b": "L-C4",
+    "a_frame": 165,
+    "b_frame": 166,
+    "dist": 0.3857,
+    "parts": {
+     "angle_deg": 8.66,
+     "length_px": 3.64,
+     "vel_px": 0.63
+    },
+    "valid": true,
+    "native": true
+   }
+  ],
+  "total_combinations": 81,
+  "valid_count": 5,
+  "valid": [
+   "BBBA",
+   "BBBB",
+   "CBBA",
+   "CBBB",
+   "CCCC"
+  ],
+  "shown": "CBBA",
+  "shown_lines": [
+   "L-C1",
+   "L-B2",
+   "L-B3",
+   "L-A4"
+  ],
+  "shown_in_valid_set": true,
+  "shown_join_distances": [
+   0.7672,
+   0.3375,
+   0.858
+  ],
+  "distinguishable": {
+   "rule": "mean centroid-path difference <= 12 stage px AND mean axis difference <= 15 deg over 32 samples from take-off end to last frame => not told apart; complete linkage",
+   "groups": [
+    [
+     "BBBA",
+     "CBBA"
+    ],
+    [
+     "BBBB",
+     "CBBB"
+    ],
+    [
+     "CCCC"
+    ]
+   ],
+   "count": 3
+  },
+  "combos": [
+   {
+    "id": "AAAA",
+    "lines": [
+     "L-A1",
+     "L-A2",
+     "L-A3",
+     "L-A4"
+    ],
+    "joins": [
+     1.0814,
+     0.6214,
+     0.7044
+    ],
+    "valid": false,
+    "max_join": 1.0814,
+    "boys": 1,
+    "unlike_run1": 0.4559,
+    "entry_x_world": 777.4,
+    "miss_px": 75.8,
+    "in_disc": true
+   },
+   {
+    "id": "AAAB",
+    "lines": [
+     "L-A1",
+     "L-A2",
+     "L-A3",
+     "L-B4"
+    ],
+    "joins": [
+     1.0814,
+     0.6214,
+     0.6533
+    ],
+    "valid": false,
+    "max_join": 1.0814,
+    "boys": 2,
+    "unlike_run1": 0.4559,
+    "entry_x_world": 771.7,
+    "miss_px": 70.1,
+    "in_disc": true
+   },
+   {
+    "id": "AAAC",
+    "lines": [
+     "L-A1",
+     "L-A2",
+     "L-A3",
+     "L-C4"
+    ],
+    "joins": [
+     1.0814,
+     0.6214,
+     1.8239
+    ],
+    "valid": false,
+    "max_join": 1.8239,
+    "boys": 2,
+    "unlike_run1": 0.4559,
+    "entry_x_world": 725.3,
+    "miss_px": 23.7,
+    "in_disc": true
+   },
+   {
+    "id": "AABA",
+    "lines": [
+     "L-A1",
+     "L-A2",
+     "L-B3",
+     "L-A4"
+    ],
+    "joins": [
+     1.0814,
+     1.3944,
+     0.858
+    ],
+    "valid": false,
+    "max_join": 1.3944,
+    "boys": 2,
+    "unlike_run1": 0.2132,
+    "entry_x_world": 707.8,
+    "miss_px": 6.2,
+    "in_disc": true
+   },
+   {
+    "id": "AABB",
+    "lines": [
+     "L-A1",
+     "L-A2",
+     "L-B3",
+     "L-B4"
+    ],
+    "joins": [
+     1.0814,
+     1.3944,
+     0.3677
+    ],
+    "valid": false,
+    "max_join": 1.3944,
+    "boys": 2,
+    "unlike_run1": 0.2132,
+    "entry_x_world": 702.2,
+    "miss_px": 0.6,
+    "in_disc": true
+   },
+   {
+    "id": "AABC",
+    "lines": [
+     "L-A1",
+     "L-A2",
+     "L-B3",
+     "L-C4"
+    ],
+    "joins": [
+     1.0814,
+     1.3944,
+     1.25
+    ],
+    "valid": false,
+    "max_join": 1.3944,
+    "boys": 3,
+    "unlike_run1": 0.2132,
+    "entry_x_world": 654.7,
+    "miss_px": 46.9,
+    "in_disc": true
+   },
+   {
+    "id": "AACA",
+    "lines": [
+     "L-A1",
+     "L-A2",
+     "L-C3",
+     "L-A4"
+    ],
+    "joins": [
+     1.0814,
+     1.7631,
+     2.027
+    ],
+    "valid": false,
+    "max_join": 2.027,
+    "boys": 2,
+    "unlike_run1": 0.0687,
+    "entry_x_world": 685.7,
+    "miss_px": 15.9,
+    "in_disc": true
+   },
+   {
+    "id": "AACB",
+    "lines": [
+     "L-A1",
+     "L-A2",
+     "L-C3",
+     "L-B4"
+    ],
+    "joins": [
+     1.0814,
+     1.7631,
+     1.4918
+    ],
+    "valid": false,
+    "max_join": 1.7631,
+    "boys": 3,
+    "unlike_run1": 0.0687,
+    "entry_x_world": 681.1,
+    "miss_px": 20.5,
+    "in_disc": true
+   },
+   {
+    "id": "AACC",
+    "lines": [
+     "L-A1",
+     "L-A2",
+     "L-C3",
+     "L-C4"
+    ],
+    "joins": [
+     1.0814,
+     1.7631,
+     0.3857
+    ],
+    "valid": false,
+    "max_join": 1.7631,
+    "boys": 2,
+    "unlike_run1": 0.0687,
+    "entry_x_world": 625.3,
+    "miss_px": 76.3,
+    "in_disc": true
+   },
+   {
+    "id": "ABAA",
+    "lines": [
+     "L-A1",
+     "L-B2",
+     "L-A3",
+     "L-A4"
+    ],
+    "joins": [
+     1.955,
+     1.0081,
+     0.7044
+    ],
+    "valid": false,
+    "max_join": 1.955,
+    "boys": 2,
+    "unlike_run1": 0.4559,
+    "entry_x_world": 776.9,
+    "miss_px": 75.3,
+    "in_disc": true
+   },
+   {
+    "id": "ABAB",
+    "lines": [
+     "L-A1",
+     "L-B2",
+     "L-A3",
+     "L-B4"
+    ],
+    "joins": [
+     1.955,
+     1.0081,
+     0.6533
+    ],
+    "valid": false,
+    "max_join": 1.955,
+    "boys": 2,
+    "unlike_run1": 0.4559,
+    "entry_x_world": 771.1,
+    "miss_px": 69.5,
+    "in_disc": true
+   },
+   {
+    "id": "ABAC",
+    "lines": [
+     "L-A1",
+     "L-B2",
+     "L-A3",
+     "L-C4"
+    ],
+    "joins": [
+     1.955,
+     1.0081,
+     1.8239
+    ],
+    "valid": false,
+    "max_join": 1.955,
+    "boys": 3,
+    "unlike_run1": 0.4559,
+    "entry_x_world": 725.3,
+    "miss_px": 23.7,
+    "in_disc": true
+   },
+   {
+    "id": "ABBA",
+    "lines": [
+     "L-A1",
+     "L-B2",
+     "L-B3",
+     "L-A4"
+    ],
+    "joins": [
+     1.955,
+     0.3375,
+     0.858
+    ],
+    "valid": false,
+    "max_join": 1.955,
+    "boys": 2,
+    "unlike_run1": 0.2132,
+    "entry_x_world": 707.2,
+    "miss_px": 5.6,
+    "in_disc": true
+   },
+   {
+    "id": "ABBB",
+    "lines": [
+     "L-A1",
+     "L-B2",
+     "L-B3",
+     "L-B4"
+    ],
+    "joins": [
+     1.955,
+     0.3375,
+     0.3677
+    ],
+    "valid": false,
+    "max_join": 1.955,
+    "boys": 2,
+    "unlike_run1": 0.2132,
+    "entry_x_world": 701.6,
+    "miss_px": 0.0,
+    "in_disc": true
+   },
+   {
+    "id": "ABBC",
+    "lines": [
+     "L-A1",
+     "L-B2",
+     "L-B3",
+     "L-C4"
+    ],
+    "joins": [
+     1.955,
+     0.3375,
+     1.25
+    ],
+    "valid": false,
+    "max_join": 1.955,
+    "boys": 3,
+    "unlike_run1": 0.2132,
+    "entry_x_world": 654.7,
+    "miss_px": 46.9,
+    "in_disc": true
+   },
+   {
+    "id": "ABCA",
+    "lines": [
+     "L-A1",
+     "L-B2",
+     "L-C3",
+     "L-A4"
+    ],
+    "joins": [
+     1.955,
+     1.0468,
+     2.027
+    ],
+    "valid": false,
+    "max_join": 2.027,
+    "boys": 3,
+    "unlike_run1": 0.0687,
+    "entry_x_world": 685.2,
+    "miss_px": 16.4,
+    "in_disc": true
+   },
+   {
+    "id": "ABCB",
+    "lines": [
+     "L-A1",
+     "L-B2",
+     "L-C3",
+     "L-B4"
+    ],
+    "joins": [
+     1.955,
+     1.0468,
+     1.4918
+    ],
+    "valid": false,
+    "max_join": 1.955,
+    "boys": 3,
+    "unlike_run1": 0.0687,
+    "entry_x_world": 680.5,
+    "miss_px": 21.1,
+    "in_disc": true
+   },
+   {
+    "id": "ABCC",
+    "lines": [
+     "L-A1",
+     "L-B2",
+     "L-C3",
+     "L-C4"
+    ],
+    "joins": [
+     1.955,
+     1.0468,
+     0.3857
+    ],
+    "valid": false,
+    "max_join": 1.955,
+    "boys": 3,
+    "unlike_run1": 0.0687,
+    "entry_x_world": 625.3,
+    "miss_px": 76.3,
+    "in_disc": true
+   },
+   {
+    "id": "ACAA",
+    "lines": [
+     "L-A1",
+     "L-C2",
+     "L-A3",
+     "L-A4"
+    ],
+    "joins": [
+     2.573,
+     1.7532,
+     0.7044
+    ],
+    "valid": false,
+    "max_join": 2.573,
+    "boys": 2,
+    "unlike_run1": 0.4559,
+    "entry_x_world": 774.0,
+    "miss_px": 72.4,
+    "in_disc": true
+   },
+   {
+    "id": "ACAB",
+    "lines": [
+     "L-A1",
+     "L-C2",
+     "L-A3",
+     "L-B4"
+    ],
+    "joins": [
+     2.573,
+     1.7532,
+     0.6533
+    ],
+    "valid": false,
+    "max_join": 2.573,
+    "boys": 3,
+    "unlike_run1": 0.4559,
+    "entry_x_world": 768.3,
+    "miss_px": 66.7,
+    "in_disc": true
+   },
+   {
+    "id": "ACAC",
+    "lines": [
+     "L-A1",
+     "L-C2",
+     "L-A3",
+     "L-C4"
+    ],
+    "joins": [
+     2.573,
+     1.7532,
+     1.8239
+    ],
+    "valid": false,
+    "max_join": 2.573,
+    "boys": 2,
+    "unlike_run1": 0.4559,
+    "entry_x_world": 722.2,
+    "miss_px": 20.6,
+    "in_disc": true
+   },
+   {
+    "id": "ACBA",
+    "lines": [
+     "L-A1",
+     "L-C2",
+     "L-B3",
+     "L-A4"
+    ],
+    "joins": [
+     2.573,
+     1.1397,
+     0.858
+    ],
+    "valid": false,
+    "max_join": 2.573,
+    "boys": 3,
+    "unlike_run1": 0.2132,
+    "entry_x_world": 704.4,
+    "miss_px": 2.8,
+    "in_disc": true
+   },
+   {
+    "id": "ACBB",
+    "lines": [
+     "L-A1",
+     "L-C2",
+     "L-B3",
+     "L-B4"
+    ],
+    "joins": [
+     2.573,
+     1.1397,
+     0.3677
+    ],
+    "valid": false,
+    "max_join": 2.573,
+    "boys": 3,
+    "unlike_run1": 0.2132,
+    "entry_x_world": 698.7,
+    "miss_px": 2.9,
+    "in_disc": true
+   },
+   {
+    "id": "ACBC",
+    "lines": [
+     "L-A1",
+     "L-C2",
+     "L-B3",
+     "L-C4"
+    ],
+    "joins": [
+     2.573,
+     1.1397,
+     1.25
+    ],
+    "valid": false,
+    "max_join": 2.573,
+    "boys": 3,
+    "unlike_run1": 0.2132,
+    "entry_x_world": 651.6,
+    "miss_px": 50.0,
+    "in_disc": true
+   },
+   {
+    "id": "ACCA",
+    "lines": [
+     "L-A1",
+     "L-C2",
+     "L-C3",
+     "L-A4"
+    ],
+    "joins": [
+     2.573,
+     0.3793,
+     2.027
+    ],
+    "valid": false,
+    "max_join": 2.573,
+    "boys": 2,
+    "unlike_run1": 0.0687,
+    "entry_x_world": 682.3,
+    "miss_px": 19.3,
+    "in_disc": true
+   },
+   {
+    "id": "ACCB",
+    "lines": [
+     "L-A1",
+     "L-C2",
+     "L-C3",
+     "L-B4"
+    ],
+    "joins": [
+     2.573,
+     0.3793,
+     1.4918
+    ],
+    "valid": false,
+    "max_join": 2.573,
+    "boys": 3,
+    "unlike_run1": 0.0687,
+    "entry_x_world": 677.7,
+    "miss_px": 23.9,
+    "in_disc": true
+   },
+   {
+    "id": "ACCC",
+    "lines": [
+     "L-A1",
+     "L-C2",
+     "L-C3",
+     "L-C4"
+    ],
+    "joins": [
+     2.573,
+     0.3793,
+     0.3857
+    ],
+    "valid": false,
+    "max_join": 2.573,
+    "boys": 2,
+    "unlike_run1": 0.0687,
+    "entry_x_world": 622.2,
+    "miss_px": 79.4,
+    "in_disc": true
+   },
+   {
+    "id": "BAAA",
+    "lines": [
+     "L-B1",
+     "L-A2",
+     "L-A3",
+     "L-A4"
+    ],
+    "joins": [
+     1.5054,
+     0.6214,
+     0.7044
+    ],
+    "valid": false,
+    "max_join": 1.5054,
+    "boys": 2,
+    "unlike_run1": 0.4559,
+    "entry_x_world": 777.4,
+    "miss_px": 75.8,
+    "in_disc": true
+   },
+   {
+    "id": "BAAB",
+    "lines": [
+     "L-B1",
+     "L-A2",
+     "L-A3",
+     "L-B4"
+    ],
+    "joins": [
+     1.5054,
+     0.6214,
+     0.6533
+    ],
+    "valid": false,
+    "max_join": 1.5054,
+    "boys": 2,
+    "unlike_run1": 0.4559,
+    "entry_x_world": 771.7,
+    "miss_px": 70.1,
+    "in_disc": true
+   },
+   {
+    "id": "BAAC",
+    "lines": [
+     "L-B1",
+     "L-A2",
+     "L-A3",
+     "L-C4"
+    ],
+    "joins": [
+     1.5054,
+     0.6214,
+     1.8239
+    ],
+    "valid": false,
+    "max_join": 1.8239,
+    "boys": 3,
+    "unlike_run1": 0.4559,
+    "entry_x_world": 725.3,
+    "miss_px": 23.7,
+    "in_disc": true
+   },
+   {
+    "id": "BABA",
+    "lines": [
+     "L-B1",
+     "L-A2",
+     "L-B3",
+     "L-A4"
+    ],
+    "joins": [
+     1.5054,
+     1.3944,
+     0.858
+    ],
+    "valid": false,
+    "max_join": 1.5054,
+    "boys": 2,
+    "unlike_run1": 0.2132,
+    "entry_x_world": 707.8,
+    "miss_px": 6.2,
+    "in_disc": true
+   },
+   {
+    "id": "BABB",
+    "lines": [
+     "L-B1",
+     "L-A2",
+     "L-B3",
+     "L-B4"
+    ],
+    "joins": [
+     1.5054,
+     1.3944,
+     0.3677
+    ],
+    "valid": false,
+    "max_join": 1.5054,
+    "boys": 2,
+    "unlike_run1": 0.2132,
+    "entry_x_world": 702.2,
+    "miss_px": 0.6,
+    "in_disc": true
+   },
+   {
+    "id": "BABC",
+    "lines": [
+     "L-B1",
+     "L-A2",
+     "L-B3",
+     "L-C4"
+    ],
+    "joins": [
+     1.5054,
+     1.3944,
+     1.25
+    ],
+    "valid": false,
+    "max_join": 1.5054,
+    "boys": 3,
+    "unlike_run1": 0.2132,
+    "entry_x_world": 654.7,
+    "miss_px": 46.9,
+    "in_disc": true
+   },
+   {
+    "id": "BACA",
+    "lines": [
+     "L-B1",
+     "L-A2",
+     "L-C3",
+     "L-A4"
+    ],
+    "joins": [
+     1.5054,
+     1.7631,
+     2.027
+    ],
+    "valid": false,
+    "max_join": 2.027,
+    "boys": 3,
+    "unlike_run1": 0.0687,
+    "entry_x_world": 685.7,
+    "miss_px": 15.9,
+    "in_disc": true
+   },
+   {
+    "id": "BACB",
+    "lines": [
+     "L-B1",
+     "L-A2",
+     "L-C3",
+     "L-B4"
+    ],
+    "joins": [
+     1.5054,
+     1.7631,
+     1.4918
+    ],
+    "valid": false,
+    "max_join": 1.7631,
+    "boys": 3,
+    "unlike_run1": 0.0687,
+    "entry_x_world": 681.1,
+    "miss_px": 20.5,
+    "in_disc": true
+   },
+   {
+    "id": "BACC",
+    "lines": [
+     "L-B1",
+     "L-A2",
+     "L-C3",
+     "L-C4"
+    ],
+    "joins": [
+     1.5054,
+     1.7631,
+     0.3857
+    ],
+    "valid": false,
+    "max_join": 1.7631,
+    "boys": 3,
+    "unlike_run1": 0.0687,
+    "entry_x_world": 625.3,
+    "miss_px": 76.3,
+    "in_disc": true
+   },
+   {
+    "id": "BBAA",
+    "lines": [
+     "L-B1",
+     "L-B2",
+     "L-A3",
+     "L-A4"
+    ],
+    "joins": [
+     0.3373,
+     1.0081,
+     0.7044
+    ],
+    "valid": false,
+    "max_join": 1.0081,
+    "boys": 2,
+    "unlike_run1": 0.4559,
+    "entry_x_world": 776.9,
+    "miss_px": 75.3,
+    "in_disc": true
+   },
+   {
+    "id": "BBAB",
+    "lines": [
+     "L-B1",
+     "L-B2",
+     "L-A3",
+     "L-B4"
+    ],
+    "joins": [
+     0.3373,
+     1.0081,
+     0.6533
+    ],
+    "valid": false,
+    "max_join": 1.0081,
+    "boys": 2,
+    "unlike_run1": 0.4559,
+    "entry_x_world": 771.1,
+    "miss_px": 69.5,
+    "in_disc": true
+   },
+   {
+    "id": "BBAC",
+    "lines": [
+     "L-B1",
+     "L-B2",
+     "L-A3",
+     "L-C4"
+    ],
+    "joins": [
+     0.3373,
+     1.0081,
+     1.8239
+    ],
+    "valid": false,
+    "max_join": 1.8239,
+    "boys": 3,
+    "unlike_run1": 0.4559,
+    "entry_x_world": 725.3,
+    "miss_px": 23.7,
+    "in_disc": true
+   },
+   {
+    "id": "BBBA",
+    "lines": [
+     "L-B1",
+     "L-B2",
+     "L-B3",
+     "L-A4"
+    ],
+    "joins": [
+     0.3373,
+     0.3375,
+     0.858
+    ],
+    "valid": true,
+    "max_join": 0.858,
+    "boys": 2,
+    "unlike_run1": 0.2132,
+    "entry_x_world": 707.2,
+    "miss_px": 5.6,
+    "in_disc": true
+   },
+   {
+    "id": "BBBB",
+    "lines": [
+     "L-B1",
+     "L-B2",
+     "L-B3",
+     "L-B4"
+    ],
+    "joins": [
+     0.3373,
+     0.3375,
+     0.3677
+    ],
+    "valid": true,
+    "max_join": 0.3677,
+    "boys": 1,
+    "unlike_run1": 0.2132,
+    "entry_x_world": 701.6,
+    "miss_px": 0.0,
+    "in_disc": true
+   },
+   {
+    "id": "BBBC",
+    "lines": [
+     "L-B1",
+     "L-B2",
+     "L-B3",
+     "L-C4"
+    ],
+    "joins": [
+     0.3373,
+     0.3375,
+     1.25
+    ],
+    "valid": false,
+    "max_join": 1.25,
+    "boys": 2,
+    "unlike_run1": 0.2132,
+    "entry_x_world": 654.7,
+    "miss_px": 46.9,
+    "in_disc": true
+   },
+   {
+    "id": "BBCA",
+    "lines": [
+     "L-B1",
+     "L-B2",
+     "L-C3",
+     "L-A4"
+    ],
+    "joins": [
+     0.3373,
+     1.0468,
+     2.027
+    ],
+    "valid": false,
+    "max_join": 2.027,
+    "boys": 3,
+    "unlike_run1": 0.0687,
+    "entry_x_world": 685.2,
+    "miss_px": 16.4,
+    "in_disc": true
+   },
+   {
+    "id": "BBCB",
+    "lines": [
+     "L-B1",
+     "L-B2",
+     "L-C3",
+     "L-B4"
+    ],
+    "joins": [
+     0.3373,
+     1.0468,
+     1.4918
+    ],
+    "valid": false,
+    "max_join": 1.4918,
+    "boys": 2,
+    "unlike_run1": 0.0687,
+    "entry_x_world": 680.5,
+    "miss_px": 21.1,
+    "in_disc": true
+   },
+   {
+    "id": "BBCC",
+    "lines": [
+     "L-B1",
+     "L-B2",
+     "L-C3",
+     "L-C4"
+    ],
+    "joins": [
+     0.3373,
+     1.0468,
+     0.3857
+    ],
+    "valid": false,
+    "max_join": 1.0468,
+    "boys": 2,
+    "unlike_run1": 0.0687,
+    "entry_x_world": 625.3,
+    "miss_px": 76.3,
+    "in_disc": true
+   },
+   {
+    "id": "BCAA",
+    "lines": [
+     "L-B1",
+     "L-C2",
+     "L-A3",
+     "L-A4"
+    ],
+    "joins": [
+     1.0123,
+     1.7532,
+     0.7044
+    ],
+    "valid": false,
+    "max_join": 1.7532,
+    "boys": 3,
+    "unlike_run1": 0.4559,
+    "entry_x_world": 774.0,
+    "miss_px": 72.4,
+    "in_disc": true
+   },
+   {
+    "id": "BCAB",
+    "lines": [
+     "L-B1",
+     "L-C2",
+     "L-A3",
+     "L-B4"
+    ],
+    "joins": [
+     1.0123,
+     1.7532,
+     0.6533
+    ],
+    "valid": false,
+    "max_join": 1.7532,
+    "boys": 3,
+    "unlike_run1": 0.4559,
+    "entry_x_world": 768.3,
+    "miss_px": 66.7,
+    "in_disc": true
+   },
+   {
+    "id": "BCAC",
+    "lines": [
+     "L-B1",
+     "L-C2",
+     "L-A3",
+     "L-C4"
+    ],
+    "joins": [
+     1.0123,
+     1.7532,
+     1.8239
+    ],
+    "valid": false,
+    "max_join": 1.8239,
+    "boys": 3,
+    "unlike_run1": 0.4559,
+    "entry_x_world": 722.2,
+    "miss_px": 20.6,
+    "in_disc": true
+   },
+   {
+    "id": "BCBA",
+    "lines": [
+     "L-B1",
+     "L-C2",
+     "L-B3",
+     "L-A4"
+    ],
+    "joins": [
+     1.0123,
+     1.1397,
+     0.858
+    ],
+    "valid": false,
+    "max_join": 1.1397,
+    "boys": 3,
+    "unlike_run1": 0.2132,
+    "entry_x_world": 704.4,
+    "miss_px": 2.8,
+    "in_disc": true
+   },
+   {
+    "id": "BCBB",
+    "lines": [
+     "L-B1",
+     "L-C2",
+     "L-B3",
+     "L-B4"
+    ],
+    "joins": [
+     1.0123,
+     1.1397,
+     0.3677
+    ],
+    "valid": false,
+    "max_join": 1.1397,
+    "boys": 2,
+    "unlike_run1": 0.2132,
+    "entry_x_world": 698.7,
+    "miss_px": 2.9,
+    "in_disc": true
+   },
+   {
+    "id": "BCBC",
+    "lines": [
+     "L-B1",
+     "L-C2",
+     "L-B3",
+     "L-C4"
+    ],
+    "joins": [
+     1.0123,
+     1.1397,
+     1.25
+    ],
+    "valid": false,
+    "max_join": 1.25,
+    "boys": 2,
+    "unlike_run1": 0.2132,
+    "entry_x_world": 651.6,
+    "miss_px": 50.0,
+    "in_disc": true
+   },
+   {
+    "id": "BCCA",
+    "lines": [
+     "L-B1",
+     "L-C2",
+     "L-C3",
+     "L-A4"
+    ],
+    "joins": [
+     1.0123,
+     0.3793,
+     2.027
+    ],
+    "valid": false,
+    "max_join": 2.027,
+    "boys": 3,
+    "unlike_run1": 0.0687,
+    "entry_x_world": 682.3,
+    "miss_px": 19.3,
+    "in_disc": true
+   },
+   {
+    "id": "BCCB",
+    "lines": [
+     "L-B1",
+     "L-C2",
+     "L-C3",
+     "L-B4"
+    ],
+    "joins": [
+     1.0123,
+     0.3793,
+     1.4918
+    ],
+    "valid": false,
+    "max_join": 1.4918,
+    "boys": 2,
+    "unlike_run1": 0.0687,
+    "entry_x_world": 677.7,
+    "miss_px": 23.9,
+    "in_disc": true
+   },
+   {
+    "id": "BCCC",
+    "lines": [
+     "L-B1",
+     "L-C2",
+     "L-C3",
+     "L-C4"
+    ],
+    "joins": [
+     1.0123,
+     0.3793,
+     0.3857
+    ],
+    "valid": false,
+    "max_join": 1.0123,
+    "boys": 2,
+    "unlike_run1": 0.0687,
+    "entry_x_world": 622.2,
+    "miss_px": 79.4,
+    "in_disc": true
+   },
+   {
+    "id": "CAAA",
+    "lines": [
+     "L-C1",
+     "L-A2",
+     "L-A3",
+     "L-A4"
+    ],
+    "joins": [
+     1.538,
+     0.6214,
+     0.7044
+    ],
+    "valid": false,
+    "max_join": 1.538,
+    "boys": 2,
+    "unlike_run1": 0.4559,
+    "entry_x_world": 777.4,
+    "miss_px": 75.8,
+    "in_disc": true
+   },
+   {
+    "id": "CAAB",
+    "lines": [
+     "L-C1",
+     "L-A2",
+     "L-A3",
+     "L-B4"
+    ],
+    "joins": [
+     1.538,
+     0.6214,
+     0.6533
+    ],
+    "valid": false,
+    "max_join": 1.538,
+    "boys": 3,
+    "unlike_run1": 0.4559,
+    "entry_x_world": 771.7,
+    "miss_px": 70.1,
+    "in_disc": true
+   },
+   {
+    "id": "CAAC",
+    "lines": [
+     "L-C1",
+     "L-A2",
+     "L-A3",
+     "L-C4"
+    ],
+    "joins": [
+     1.538,
+     0.6214,
+     1.8239
+    ],
+    "valid": false,
+    "max_join": 1.8239,
+    "boys": 2,
+    "unlike_run1": 0.4559,
+    "entry_x_world": 725.3,
+    "miss_px": 23.7,
+    "in_disc": true
+   },
+   {
+    "id": "CABA",
+    "lines": [
+     "L-C1",
+     "L-A2",
+     "L-B3",
+     "L-A4"
+    ],
+    "joins": [
+     1.538,
+     1.3944,
+     0.858
+    ],
+    "valid": false,
+    "max_join": 1.538,
+    "boys": 3,
+    "unlike_run1": 0.2132,
+    "entry_x_world": 707.8,
+    "miss_px": 6.2,
+    "in_disc": true
+   },
+   {
+    "id": "CABB",
+    "lines": [
+     "L-C1",
+     "L-A2",
+     "L-B3",
+     "L-B4"
+    ],
+    "joins": [
+     1.538,
+     1.3944,
+     0.3677
+    ],
+    "valid": false,
+    "max_join": 1.538,
+    "boys": 3,
+    "unlike_run1": 0.2132,
+    "entry_x_world": 702.2,
+    "miss_px": 0.6,
+    "in_disc": true
+   },
+   {
+    "id": "CABC",
+    "lines": [
+     "L-C1",
+     "L-A2",
+     "L-B3",
+     "L-C4"
+    ],
+    "joins": [
+     1.538,
+     1.3944,
+     1.25
+    ],
+    "valid": false,
+    "max_join": 1.538,
+    "boys": 3,
+    "unlike_run1": 0.2132,
+    "entry_x_world": 654.7,
+    "miss_px": 46.9,
+    "in_disc": true
+   },
+   {
+    "id": "CACA",
+    "lines": [
+     "L-C1",
+     "L-A2",
+     "L-C3",
+     "L-A4"
+    ],
+    "joins": [
+     1.538,
+     1.7631,
+     2.027
+    ],
+    "valid": false,
+    "max_join": 2.027,
+    "boys": 2,
+    "unlike_run1": 0.0687,
+    "entry_x_world": 685.7,
+    "miss_px": 15.9,
+    "in_disc": true
+   },
+   {
+    "id": "CACB",
+    "lines": [
+     "L-C1",
+     "L-A2",
+     "L-C3",
+     "L-B4"
+    ],
+    "joins": [
+     1.538,
+     1.7631,
+     1.4918
+    ],
+    "valid": false,
+    "max_join": 1.7631,
+    "boys": 3,
+    "unlike_run1": 0.0687,
+    "entry_x_world": 681.1,
+    "miss_px": 20.5,
+    "in_disc": true
+   },
+   {
+    "id": "CACC",
+    "lines": [
+     "L-C1",
+     "L-A2",
+     "L-C3",
+     "L-C4"
+    ],
+    "joins": [
+     1.538,
+     1.7631,
+     0.3857
+    ],
+    "valid": false,
+    "max_join": 1.7631,
+    "boys": 2,
+    "unlike_run1": 0.0687,
+    "entry_x_world": 625.3,
+    "miss_px": 76.3,
+    "in_disc": true
+   },
+   {
+    "id": "CBAA",
+    "lines": [
+     "L-C1",
+     "L-B2",
+     "L-A3",
+     "L-A4"
+    ],
+    "joins": [
+     0.7672,
+     1.0081,
+     0.7044
+    ],
+    "valid": false,
+    "max_join": 1.0081,
+    "boys": 3,
+    "unlike_run1": 0.4559,
+    "entry_x_world": 776.9,
+    "miss_px": 75.3,
+    "in_disc": true
+   },
+   {
+    "id": "CBAB",
+    "lines": [
+     "L-C1",
+     "L-B2",
+     "L-A3",
+     "L-B4"
+    ],
+    "joins": [
+     0.7672,
+     1.0081,
+     0.6533
+    ],
+    "valid": false,
+    "max_join": 1.0081,
+    "boys": 3,
+    "unlike_run1": 0.4559,
+    "entry_x_world": 771.1,
+    "miss_px": 69.5,
+    "in_disc": true
+   },
+   {
+    "id": "CBAC",
+    "lines": [
+     "L-C1",
+     "L-B2",
+     "L-A3",
+     "L-C4"
+    ],
+    "joins": [
+     0.7672,
+     1.0081,
+     1.8239
+    ],
+    "valid": false,
+    "max_join": 1.8239,
+    "boys": 3,
+    "unlike_run1": 0.4559,
+    "entry_x_world": 725.3,
+    "miss_px": 23.7,
+    "in_disc": true
+   },
+   {
+    "id": "CBBA",
+    "lines": [
+     "L-C1",
+     "L-B2",
+     "L-B3",
+     "L-A4"
+    ],
+    "joins": [
+     0.7672,
+     0.3375,
+     0.858
+    ],
+    "valid": true,
+    "max_join": 0.858,
+    "boys": 3,
+    "unlike_run1": 0.2132,
+    "entry_x_world": 707.2,
+    "miss_px": 5.6,
+    "in_disc": true
+   },
+   {
+    "id": "CBBB",
+    "lines": [
+     "L-C1",
+     "L-B2",
+     "L-B3",
+     "L-B4"
+    ],
+    "joins": [
+     0.7672,
+     0.3375,
+     0.3677
+    ],
+    "valid": true,
+    "max_join": 0.7672,
+    "boys": 2,
+    "unlike_run1": 0.2132,
+    "entry_x_world": 701.6,
+    "miss_px": 0.0,
+    "in_disc": true
+   },
+   {
+    "id": "CBBC",
+    "lines": [
+     "L-C1",
+     "L-B2",
+     "L-B3",
+     "L-C4"
+    ],
+    "joins": [
+     0.7672,
+     0.3375,
+     1.25
+    ],
+    "valid": false,
+    "max_join": 1.25,
+    "boys": 2,
+    "unlike_run1": 0.2132,
+    "entry_x_world": 654.7,
+    "miss_px": 46.9,
+    "in_disc": true
+   },
+   {
+    "id": "CBCA",
+    "lines": [
+     "L-C1",
+     "L-B2",
+     "L-C3",
+     "L-A4"
+    ],
+    "joins": [
+     0.7672,
+     1.0468,
+     2.027
+    ],
+    "valid": false,
+    "max_join": 2.027,
+    "boys": 3,
+    "unlike_run1": 0.0687,
+    "entry_x_world": 685.2,
+    "miss_px": 16.4,
+    "in_disc": true
+   },
+   {
+    "id": "CBCB",
+    "lines": [
+     "L-C1",
+     "L-B2",
+     "L-C3",
+     "L-B4"
+    ],
+    "joins": [
+     0.7672,
+     1.0468,
+     1.4918
+    ],
+    "valid": false,
+    "max_join": 1.4918,
+    "boys": 2,
+    "unlike_run1": 0.0687,
+    "entry_x_world": 680.5,
+    "miss_px": 21.1,
+    "in_disc": true
+   },
+   {
+    "id": "CBCC",
+    "lines": [
+     "L-C1",
+     "L-B2",
+     "L-C3",
+     "L-C4"
+    ],
+    "joins": [
+     0.7672,
+     1.0468,
+     0.3857
+    ],
+    "valid": false,
+    "max_join": 1.0468,
+    "boys": 2,
+    "unlike_run1": 0.0687,
+    "entry_x_world": 625.3,
+    "miss_px": 76.3,
+    "in_disc": true
+   },
+   {
+    "id": "CCAA",
+    "lines": [
+     "L-C1",
+     "L-C2",
+     "L-A3",
+     "L-A4"
+    ],
+    "joins": [
+     0.5078,
+     1.7532,
+     0.7044
+    ],
+    "valid": false,
+    "max_join": 1.7532,
+    "boys": 2,
+    "unlike_run1": 0.4559,
+    "entry_x_world": 774.0,
+    "miss_px": 72.4,
+    "in_disc": true
+   },
+   {
+    "id": "CCAB",
+    "lines": [
+     "L-C1",
+     "L-C2",
+     "L-A3",
+     "L-B4"
+    ],
+    "joins": [
+     0.5078,
+     1.7532,
+     0.6533
+    ],
+    "valid": false,
+    "max_join": 1.7532,
+    "boys": 3,
+    "unlike_run1": 0.4559,
+    "entry_x_world": 768.3,
+    "miss_px": 66.7,
+    "in_disc": true
+   },
+   {
+    "id": "CCAC",
+    "lines": [
+     "L-C1",
+     "L-C2",
+     "L-A3",
+     "L-C4"
+    ],
+    "joins": [
+     0.5078,
+     1.7532,
+     1.8239
+    ],
+    "valid": false,
+    "max_join": 1.8239,
+    "boys": 2,
+    "unlike_run1": 0.4559,
+    "entry_x_world": 722.2,
+    "miss_px": 20.6,
+    "in_disc": true
+   },
+   {
+    "id": "CCBA",
+    "lines": [
+     "L-C1",
+     "L-C2",
+     "L-B3",
+     "L-A4"
+    ],
+    "joins": [
+     0.5078,
+     1.1397,
+     0.858
+    ],
+    "valid": false,
+    "max_join": 1.1397,
+    "boys": 3,
+    "unlike_run1": 0.2132,
+    "entry_x_world": 704.4,
+    "miss_px": 2.8,
+    "in_disc": true
+   },
+   {
+    "id": "CCBB",
+    "lines": [
+     "L-C1",
+     "L-C2",
+     "L-B3",
+     "L-B4"
+    ],
+    "joins": [
+     0.5078,
+     1.1397,
+     0.3677
+    ],
+    "valid": false,
+    "max_join": 1.1397,
+    "boys": 2,
+    "unlike_run1": 0.2132,
+    "entry_x_world": 698.7,
+    "miss_px": 2.9,
+    "in_disc": true
+   },
+   {
+    "id": "CCBC",
+    "lines": [
+     "L-C1",
+     "L-C2",
+     "L-B3",
+     "L-C4"
+    ],
+    "joins": [
+     0.5078,
+     1.1397,
+     1.25
+    ],
+    "valid": false,
+    "max_join": 1.25,
+    "boys": 2,
+    "unlike_run1": 0.2132,
+    "entry_x_world": 651.6,
+    "miss_px": 50.0,
+    "in_disc": true
+   },
+   {
+    "id": "CCCA",
+    "lines": [
+     "L-C1",
+     "L-C2",
+     "L-C3",
+     "L-A4"
+    ],
+    "joins": [
+     0.5078,
+     0.3793,
+     2.027
+    ],
+    "valid": false,
+    "max_join": 2.027,
+    "boys": 2,
+    "unlike_run1": 0.0687,
+    "entry_x_world": 682.3,
+    "miss_px": 19.3,
+    "in_disc": true
+   },
+   {
+    "id": "CCCB",
+    "lines": [
+     "L-C1",
+     "L-C2",
+     "L-C3",
+     "L-B4"
+    ],
+    "joins": [
+     0.5078,
+     0.3793,
+     1.4918
+    ],
+    "valid": false,
+    "max_join": 1.4918,
+    "boys": 2,
+    "unlike_run1": 0.0687,
+    "entry_x_world": 677.7,
+    "miss_px": 23.9,
+    "in_disc": true
+   },
+   {
+    "id": "CCCC",
+    "lines": [
+     "L-C1",
+     "L-C2",
+     "L-C3",
+     "L-C4"
+    ],
+    "joins": [
+     0.5078,
+     0.3793,
+     0.3857
+    ],
+    "valid": true,
+    "max_join": 0.5078,
+    "boys": 1,
+    "unlike_run1": 0.0687,
+    "entry_x_world": 622.2,
+    "miss_px": 79.4,
+    "in_disc": true
+   }
+  ]
+ },
+ "S065": {
+  "criteria": [
+   "C1 every join under the threshold 1.00 (hard)",
+   "C2 ends in the disc: entry x within 89.6 px of the disc centre (hard)",
+   "C3 three different boys (more boys is better)",
+   "C4 flight most unlike run 1 (larger mean distance to the nearest run-1 flight pose is better)",
+   "C5 tie-break: smaller worst join distance"
+  ],
+  "order": "lexicographic C1, C2, C3, C4, C5",
+  "plank_rule": "tip placed from the three unmixed dives only: reach 69.6 src px, drop 86.6 src px; tip world [541.6, 210.5]",
+  "pick": {
+   "combo": "CBBA",
+   "lines": [
+    "L-C1",
+    "L-B2",
+    "L-B3",
+    "L-A4"
+   ],
+   "C1_valid": true,
+   "C2_in_disc": true,
+   "miss_px": 5.6,
+   "C3_boys": 3,
+   "C4_unlike_run1": 0.2132,
+   "C5_worst_join": 0.858,
+   "rank_of_81": 1
+  },
+  "random_valid_draws": [
+   {
+    "seed": 11,
+    "combo": "CBBB",
+    "lines": [
+     "L-C1",
+     "L-B2",
+     "L-B3",
+     "L-B4"
+    ],
+    "C1_valid": true,
+    "C2_in_disc": true,
+    "miss_px": 0.0,
+    "C3_boys": 2,
+    "C4_unlike_run1": 0.2132,
+    "C5_worst_join": 0.7672,
+    "rank_of_81": 2
+   },
+   {
+    "seed": 23,
+    "combo": "CBBA",
+    "lines": [
+     "L-C1",
+     "L-B2",
+     "L-B3",
+     "L-A4"
+    ],
+    "C1_valid": true,
+    "C2_in_disc": true,
+    "miss_px": 5.6,
+    "C3_boys": 3,
+    "C4_unlike_run1": 0.2132,
+    "C5_worst_join": 0.858,
+    "rank_of_81": 1
+   },
+   {
+    "seed": 37,
+    "combo": "CCCC",
+    "lines": [
+     "L-C1",
+     "L-C2",
+     "L-C3",
+     "L-C4"
+    ],
+    "C1_valid": true,
+    "C2_in_disc": true,
+    "miss_px": 79.4,
+    "C3_boys": 1,
+    "C4_unlike_run1": 0.0687,
+    "C5_worst_join": 0.5078,
+    "rank_of_81": 5
+   },
+   {
+    "seed": 41,
+    "combo": "CBBB",
+    "lines": [
+     "L-C1",
+     "L-B2",
+     "L-B3",
+     "L-B4"
+    ],
+    "C1_valid": true,
+    "C2_in_disc": true,
+    "miss_px": 0.0,
+    "C3_boys": 2,
+    "C4_unlike_run1": 0.2132,
+    "C5_worst_join": 0.7672,
+    "rank_of_81": 2
+   },
+   {
+    "seed": 59,
+    "combo": "BBBB",
+    "lines": [
+     "L-B1",
+     "L-B2",
+     "L-B3",
+     "L-B4"
+    ],
+    "C1_valid": true,
+    "C2_in_disc": true,
+    "miss_px": 0.0,
+    "C3_boys": 1,
+    "C4_unlike_run1": 0.2132,
+    "C5_worst_join": 0.3677,
+    "rank_of_81": 4
+   },
+   {
+    "seed": 73,
+    "combo": "CBBA",
+    "lines": [
+     "L-C1",
+     "L-B2",
+     "L-B3",
+     "L-A4"
+    ],
+    "C1_valid": true,
+    "C2_in_disc": true,
+    "miss_px": 5.6,
+    "C3_boys": 3,
+    "C4_unlike_run1": 0.2132,
+    "C5_worst_join": 0.858,
+    "rank_of_81": 1
+   },
+   {
+    "seed": 97,
+    "combo": "BBBB",
+    "lines": [
+     "L-B1",
+     "L-B2",
+     "L-B3",
+     "L-B4"
+    ],
+    "C1_valid": true,
+    "C2_in_disc": true,
+    "miss_px": 0.0,
+    "C3_boys": 1,
+    "C4_unlike_run1": 0.2132,
+    "C5_worst_join": 0.3677,
+    "rank_of_81": 4
+   },
+   {
+    "seed": 101,
+    "combo": "CCCC",
+    "lines": [
+     "L-C1",
+     "L-C2",
+     "L-C3",
+     "L-C4"
+    ],
+    "C1_valid": true,
+    "C2_in_disc": true,
+    "miss_px": 79.4,
+    "C3_boys": 1,
+    "C4_unlike_run1": 0.0687,
+    "C5_worst_join": 0.5078,
+    "rank_of_81": 5
+   }
+  ],
+  "sampler": "random.Random(seed).choice(sorted valid set): uniform over the 5 valid combinations",
+  "pick_beats_draw_on": [
+   {
+    "seed": 11,
+    "combo": "CBBB",
+    "C2": "equal",
+    "C3": "pick",
+    "C4": "equal",
+    "C5": "draw"
+   },
+   {
+    "seed": 23,
+    "combo": "CBBA",
+    "C2": "equal",
+    "C3": "equal",
+    "C4": "equal",
+    "C5": "equal"
+   },
+   {
+    "seed": 37,
+    "combo": "CCCC",
+    "C2": "equal",
+    "C3": "pick",
+    "C4": "pick",
+    "C5": "draw"
+   },
+   {
+    "seed": 41,
+    "combo": "CBBB",
+    "C2": "equal",
+    "C3": "pick",
+    "C4": "equal",
+    "C5": "draw"
+   },
+   {
+    "seed": 59,
+    "combo": "BBBB",
+    "C2": "equal",
+    "C3": "pick",
+    "C4": "equal",
+    "C5": "draw"
+   },
+   {
+    "seed": 73,
+    "combo": "CBBA",
+    "C2": "equal",
+    "C3": "equal",
+    "C4": "equal",
+    "C5": "equal"
+   },
+   {
+    "seed": 97,
+    "combo": "BBBB",
+    "C2": "equal",
+    "C3": "pick",
+    "C4": "equal",
+    "C5": "draw"
+   },
+   {
+    "seed": 101,
+    "combo": "CCCC",
+    "C2": "equal",
+    "C3": "pick",
+    "C4": "pick",
+    "C5": "draw"
+   }
+  ],
+  "rejected": [
+   {
+    "combo": "CBBB",
+    "lines": [
+     "L-C1",
+     "L-B2",
+     "L-B3",
+     "L-B4"
+    ],
+    "reason": "loses on C3: 2 boys against 3"
+   },
+   {
+    "combo": "BBBA",
+    "lines": [
+     "L-B1",
+     "L-B2",
+     "L-B3",
+     "L-A4"
+    ],
+    "reason": "loses on C3: 2 boys against 3"
+   },
+   {
+    "combo": "BBBB",
+    "lines": [
+     "L-B1",
+     "L-B2",
+     "L-B3",
+     "L-B4"
+    ],
+    "reason": "loses on C3: 1 boys against 3"
+   },
+   {
+    "combo": "CCCC",
+    "lines": [
+     "L-C1",
+     "L-C2",
+     "L-C3",
+     "L-C4"
+    ],
+    "reason": "loses on C3: 1 boys against 3"
+   },
+   {
+    "combo": "CBAA",
+    "lines": [
+     "L-C1",
+     "L-B2",
+     "L-A3",
+     "L-A4"
+    ],
+    "reason": "fails C1: join L-B2>L-A3 distance 1.01 >= 1.00"
+   },
+   {
+    "combo": "CBAB",
+    "lines": [
+     "L-C1",
+     "L-B2",
+     "L-A3",
+     "L-B4"
+    ],
+    "reason": "fails C1: join L-B2>L-A3 distance 1.01 >= 1.00"
+   },
+   {
+    "combo": "CAAB",
+    "lines": [
+     "L-C1",
+     "L-A2",
+     "L-A3",
+     "L-B4"
+    ],
+    "reason": "fails C1: join L-C1>L-A2 distance 1.54 >= 1.00"
+   },
+   {
+    "combo": "BCAA",
+    "lines": [
+     "L-B1",
+     "L-C2",
+     "L-A3",
+     "L-A4"
+    ],
+    "reason": "fails C1: join L-B1>L-C2 distance 1.01 >= 1.00"
+   },
+   {
+    "combo": "BCAB",
+    "lines": [
+     "L-B1",
+     "L-C2",
+     "L-A3",
+     "L-B4"
+    ],
+    "reason": "fails C1: join L-B1>L-C2 distance 1.01 >= 1.00"
+   },
+   {
+    "combo": "CCAB",
+    "lines": [
+     "L-C1",
+     "L-C2",
+     "L-A3",
+     "L-B4"
+    ],
+    "reason": "fails C1: join L-C2>L-A3 distance 1.75 >= 1.00"
+   },
+   {
+    "combo": "BAAC",
+    "lines": [
+     "L-B1",
+     "L-A2",
+     "L-A3",
+     "L-C4"
+    ],
+    "reason": "fails C1: join L-B1>L-A2 distance 1.51 >= 1.00"
+   },
+   {
+    "combo": "BBAC",
+    "lines": [
+     "L-B1",
+     "L-B2",
+     "L-A3",
+     "L-C4"
+    ],
+    "reason": "fails C1: join L-B2>L-A3 distance 1.01 >= 1.00"
+   },
+   {
+    "combo": "BCAC",
+    "lines": [
+     "L-B1",
+     "L-C2",
+     "L-A3",
+     "L-C4"
+    ],
+    "reason": "fails C1: join L-B1>L-C2 distance 1.01 >= 1.00"
+   },
+   {
+    "combo": "CBAC",
+    "lines": [
+     "L-C1",
+     "L-B2",
+     "L-A3",
+     "L-C4"
+    ],
+    "reason": "fails C1: join L-B2>L-A3 distance 1.01 >= 1.00"
+   },
+   {
+    "combo": "ABAC",
+    "lines": [
+     "L-A1",
+     "L-B2",
+     "L-A3",
+     "L-C4"
+    ],
+    "reason": "fails C1: join L-A1>L-B2 distance 1.96 >= 1.00"
+   },
+   {
+    "combo": "ACAB",
+    "lines": [
+     "L-A1",
+     "L-C2",
+     "L-A3",
+     "L-B4"
+    ],
+    "reason": "fails C1: join L-A1>L-C2 distance 2.57 >= 1.00"
+   },
+   {
+    "combo": "BCBA",
+    "lines": [
+     "L-B1",
+     "L-C2",
+     "L-B3",
+     "L-A4"
+    ],
+    "reason": "fails C1: join L-B1>L-C2 distance 1.01 >= 1.00"
+   },
+   {
+    "combo": "CCBA",
+    "lines": [
+     "L-C1",
+     "L-C2",
+     "L-B3",
+     "L-A4"
+    ],
+    "reason": "fails C1: join L-C2>L-B3 distance 1.14 >= 1.00"
+   },
+   {
+    "combo": "AABC",
+    "lines": [
+     "L-A1",
+     "L-A2",
+     "L-B3",
+     "L-C4"
+    ],
+    "reason": "fails C1: join L-A1>L-A2 distance 1.08 >= 1.00"
+   },
+   {
+    "combo": "BABC",
+    "lines": [
+     "L-B1",
+     "L-A2",
+     "L-B3",
+     "L-C4"
+    ],
+    "reason": "fails C1: join L-B1>L-A2 distance 1.51 >= 1.00"
+   },
+   {
+    "combo": "CABA",
+    "lines": [
+     "L-C1",
+     "L-A2",
+     "L-B3",
+     "L-A4"
+    ],
+    "reason": "fails C1: join L-C1>L-A2 distance 1.54 >= 1.00"
+   },
+   {
+    "combo": "CABB",
+    "lines": [
+     "L-C1",
+     "L-A2",
+     "L-B3",
+     "L-B4"
+    ],
+    "reason": "fails C1: join L-C1>L-A2 distance 1.54 >= 1.00"
+   },
+   {
+    "combo": "CABC",
+    "lines": [
+     "L-C1",
+     "L-A2",
+     "L-B3",
+     "L-C4"
+    ],
+    "reason": "fails C1: join L-C1>L-A2 distance 1.54 >= 1.00"
+   },
+   {
+    "combo": "ABBC",
+    "lines": [
+     "L-A1",
+     "L-B2",
+     "L-B3",
+     "L-C4"
+    ],
+    "reason": "fails C1: join L-A1>L-B2 distance 1.96 >= 1.00"
+   },
+   {
+    "combo": "ACBA",
+    "lines": [
+     "L-A1",
+     "L-C2",
+     "L-B3",
+     "L-A4"
+    ],
+    "reason": "fails C1: join L-A1>L-C2 distance 2.57 >= 1.00"
+   },
+   {
+    "combo": "ACBB",
+    "lines": [
+     "L-A1",
+     "L-C2",
+     "L-B3",
+     "L-B4"
+    ],
+    "reason": "fails C1: join L-A1>L-C2 distance 2.57 >= 1.00"
+   },
+   {
+    "combo": "ACBC",
+    "lines": [
+     "L-A1",
+     "L-C2",
+     "L-B3",
+     "L-C4"
+    ],
+    "reason": "fails C1: join L-A1>L-C2 distance 2.57 >= 1.00"
+   },
+   {
+    "combo": "AACB",
+    "lines": [
+     "L-A1",
+     "L-A2",
+     "L-C3",
+     "L-B4"
+    ],
+    "reason": "fails C1: join L-A1>L-A2 distance 1.08 >= 1.00"
+   },
+   {
+    "combo": "BACB",
+    "lines": [
+     "L-B1",
+     "L-A2",
+     "L-C3",
+     "L-B4"
+    ],
+    "reason": "fails C1: join L-B1>L-A2 distance 1.51 >= 1.00"
+   },
+   {
+    "combo": "BACC",
+    "lines": [
+     "L-B1",
+     "L-A2",
+     "L-C3",
+     "L-C4"
+    ],
+    "reason": "fails C1: join L-B1>L-A2 distance 1.51 >= 1.00"
+   },
+   {
+    "combo": "CACB",
+    "lines": [
+     "L-C1",
+     "L-A2",
+     "L-C3",
+     "L-B4"
+    ],
+    "reason": "fails C1: join L-C1>L-A2 distance 1.54 >= 1.00"
+   },
+   {
+    "combo": "ABCB",
+    "lines": [
+     "L-A1",
+     "L-B2",
+     "L-C3",
+     "L-B4"
+    ],
+    "reason": "fails C1: join L-A1>L-B2 distance 1.96 >= 1.00"
+   },
+   {
+    "combo": "ABCC",
+    "lines": [
+     "L-A1",
+     "L-B2",
+     "L-C3",
+     "L-C4"
+    ],
+    "reason": "fails C1: join L-A1>L-B2 distance 1.96 >= 1.00"
+   },
+   {
+    "combo": "ABCA",
+    "lines": [
+     "L-A1",
+     "L-B2",
+     "L-C3",
+     "L-A4"
+    ],
+    "reason": "fails C1: join L-A1>L-B2 distance 1.96 >= 1.00"
+   },
+   {
+    "combo": "BACA",
+    "lines": [
+     "L-B1",
+     "L-A2",
+     "L-C3",
+     "L-A4"
+    ],
+    "reason": "fails C1: join L-B1>L-A2 distance 1.51 >= 1.00"
+   },
+   {
+    "combo": "BBCA",
+    "lines": [
+     "L-B1",
+     "L-B2",
+     "L-C3",
+     "L-A4"
+    ],
+    "reason": "fails C1: join L-B2>L-C3 distance 1.05 >= 1.00"
+   },
+   {
+    "combo": "BCCA",
+    "lines": [
+     "L-B1",
+     "L-C2",
+     "L-C3",
+     "L-A4"
+    ],
+    "reason": "fails C1: join L-B1>L-C2 distance 1.01 >= 1.00"
+   },
+   {
+    "combo": "CBCA",
+    "lines": [
+     "L-C1",
+     "L-B2",
+     "L-C3",
+     "L-A4"
+    ],
+    "reason": "fails C1: join L-B2>L-C3 distance 1.05 >= 1.00"
+   },
+   {
+    "combo": "ACCB",
+    "lines": [
+     "L-A1",
+     "L-C2",
+     "L-C3",
+     "L-B4"
+    ],
+    "reason": "fails C1: join L-A1>L-C2 distance 2.57 >= 1.00"
+   },
+   {
+    "combo": "BBAA",
+    "lines": [
+     "L-B1",
+     "L-B2",
+     "L-A3",
+     "L-A4"
+    ],
+    "reason": "fails C1: join L-B2>L-A3 distance 1.01 >= 1.00"
+   },
+   {
+    "combo": "BBAB",
+    "lines": [
+     "L-B1",
+     "L-B2",
+     "L-A3",
+     "L-B4"
+    ],
+    "reason": "fails C1: join L-B2>L-A3 distance 1.01 >= 1.00"
+   },
+   {
+    "combo": "AAAB",
+    "lines": [
+     "L-A1",
+     "L-A2",
+     "L-A3",
+     "L-B4"
+    ],
+    "reason": "fails C1: join L-A1>L-A2 distance 1.08 >= 1.00"
+   },
+   {
+    "combo": "BAAA",
+    "lines": [
+     "L-B1",
+     "L-A2",
+     "L-A3",
+     "L-A4"
+    ],
+    "reason": "fails C1: join L-B1>L-A2 distance 1.51 >= 1.00"
+   },
+   {
+    "combo": "BAAB",
+    "lines": [
+     "L-B1",
+     "L-A2",
+     "L-A3",
+     "L-B4"
+    ],
+    "reason": "fails C1: join L-B1>L-A2 distance 1.51 >= 1.00"
+   },
+   {
+    "combo": "CAAA",
+    "lines": [
+     "L-C1",
+     "L-A2",
+     "L-A3",
+     "L-A4"
+    ],
+    "reason": "fails C1: join L-C1>L-A2 distance 1.54 >= 1.00"
+   },
+   {
+    "combo": "CCAA",
+    "lines": [
+     "L-C1",
+     "L-C2",
+     "L-A3",
+     "L-A4"
+    ],
+    "reason": "fails C1: join L-C2>L-A3 distance 1.75 >= 1.00"
+   },
+   {
+    "combo": "AAAC",
+    "lines": [
+     "L-A1",
+     "L-A2",
+     "L-A3",
+     "L-C4"
+    ],
+    "reason": "fails C1: join L-A1>L-A2 distance 1.08 >= 1.00"
+   },
+   {
+    "combo": "CAAC",
+    "lines": [
+     "L-C1",
+     "L-A2",
+     "L-A3",
+     "L-C4"
+    ],
+    "reason": "fails C1: join L-C1>L-A2 distance 1.54 >= 1.00"
+   },
+   {
+    "combo": "CCAC",
+    "lines": [
+     "L-C1",
+     "L-C2",
+     "L-A3",
+     "L-C4"
+    ],
+    "reason": "fails C1: join L-C2>L-A3 distance 1.75 >= 1.00"
+   },
+   {
+    "combo": "ABAA",
+    "lines": [
+     "L-A1",
+     "L-B2",
+     "L-A3",
+     "L-A4"
+    ],
+    "reason": "fails C1: join L-A1>L-B2 distance 1.96 >= 1.00"
+   },
+   {
+    "combo": "ABAB",
+    "lines": [
+     "L-A1",
+     "L-B2",
+     "L-A3",
+     "L-B4"
+    ],
+    "reason": "fails C1: join L-A1>L-B2 distance 1.96 >= 1.00"
+   },
+   {
+    "combo": "ACAA",
+    "lines": [
+     "L-A1",
+     "L-C2",
+     "L-A3",
+     "L-A4"
+    ],
+    "reason": "fails C1: join L-A1>L-C2 distance 2.57 >= 1.00"
+   },
+   {
+    "combo": "ACAC",
+    "lines": [
+     "L-A1",
+     "L-C2",
+     "L-A3",
+     "L-C4"
+    ],
+    "reason": "fails C1: join L-A1>L-C2 distance 2.57 >= 1.00"
+   },
+   {
+    "combo": "BCBB",
+    "lines": [
+     "L-B1",
+     "L-C2",
+     "L-B3",
+     "L-B4"
+    ],
+    "reason": "fails C1: join L-B1>L-C2 distance 1.01 >= 1.00"
+   },
+   {
+    "combo": "CCBB",
+    "lines": [
+     "L-C1",
+     "L-C2",
+     "L-B3",
+     "L-B4"
+    ],
+    "reason": "fails C1: join L-C2>L-B3 distance 1.14 >= 1.00"
+   },
+   {
+    "combo": "BBBC",
+    "lines": [
+     "L-B1",
+     "L-B2",
+     "L-B3",
+     "L-C4"
+    ],
+    "reason": "fails C1: join L-B3>L-C4 distance 1.25 >= 1.00"
+   },
+   {
+    "combo": "BCBC",
+    "lines": [
+     "L-B1",
+     "L-C2",
+     "L-B3",
+     "L-C4"
+    ],
+    "reason": "fails C1: join L-B1>L-C2 distance 1.01 >= 1.00"
+   },
+   {
+    "combo": "CBBC",
+    "lines": [
+     "L-C1",
+     "L-B2",
+     "L-B3",
+     "L-C4"
+    ],
+    "reason": "fails C1: join L-B3>L-C4 distance 1.25 >= 1.00"
+   },
+   {
+    "combo": "CCBC",
+    "lines": [
+     "L-C1",
+     "L-C2",
+     "L-B3",
+     "L-C4"
+    ],
+    "reason": "fails C1: join L-C2>L-B3 distance 1.14 >= 1.00"
+   },
+   {
+    "combo": "AABA",
+    "lines": [
+     "L-A1",
+     "L-A2",
+     "L-B3",
+     "L-A4"
+    ],
+    "reason": "fails C1: join L-A1>L-A2 distance 1.08 >= 1.00"
+   },
+   {
+    "combo": "AABB",
+    "lines": [
+     "L-A1",
+     "L-A2",
+     "L-B3",
+     "L-B4"
+    ],
+    "reason": "fails C1: join L-A1>L-A2 distance 1.08 >= 1.00"
+   },
+   {
+    "combo": "BABA",
+    "lines": [
+     "L-B1",
+     "L-A2",
+     "L-B3",
+     "L-A4"
+    ],
+    "reason": "fails C1: join L-B1>L-A2 distance 1.51 >= 1.00"
+   },
+   {
+    "combo": "BABB",
+    "lines": [
+     "L-B1",
+     "L-A2",
+     "L-B3",
+     "L-B4"
+    ],
+    "reason": "fails C1: join L-B1>L-A2 distance 1.51 >= 1.00"
+   },
+   {
+    "combo": "ABBA",
+    "lines": [
+     "L-A1",
+     "L-B2",
+     "L-B3",
+     "L-A4"
+    ],
+    "reason": "fails C1: join L-A1>L-B2 distance 1.96 >= 1.00"
+   },
+   {
+    "combo": "ABBB",
+    "lines": [
+     "L-A1",
+     "L-B2",
+     "L-B3",
+     "L-B4"
+    ],
+    "reason": "fails C1: join L-A1>L-B2 distance 1.96 >= 1.00"
+   },
+   {
+    "combo": "BCCC",
+    "lines": [
+     "L-B1",
+     "L-C2",
+     "L-C3",
+     "L-C4"
+    ],
+    "reason": "fails C1: join L-B1>L-C2 distance 1.01 >= 1.00"
+   },
+   {
+    "combo": "BBCC",
+    "lines": [
+     "L-B1",
+     "L-B2",
+     "L-C3",
+     "L-C4"
+    ],
+    "reason": "fails C1: join L-B2>L-C3 distance 1.05 >= 1.00"
+   },
+   {
+    "combo": "CBCC",
+    "lines": [
+     "L-C1",
+     "L-B2",
+     "L-C3",
+     "L-C4"
+    ],
+    "reason": "fails C1: join L-B2>L-C3 distance 1.05 >= 1.00"
+   },
+   {
+    "combo": "BBCB",
+    "lines": [
+     "L-B1",
+     "L-B2",
+     "L-C3",
+     "L-B4"
+    ],
+    "reason": "fails C1: join L-B2>L-C3 distance 1.05 >= 1.00"
+   },
+   {
+    "combo": "BCCB",
+    "lines": [
+     "L-B1",
+     "L-C2",
+     "L-C3",
+     "L-B4"
+    ],
+    "reason": "fails C1: join L-B1>L-C2 distance 1.01 >= 1.00"
+   },
+   {
+    "combo": "CBCB",
+    "lines": [
+     "L-C1",
+     "L-B2",
+     "L-C3",
+     "L-B4"
+    ],
+    "reason": "fails C1: join L-B2>L-C3 distance 1.05 >= 1.00"
+   },
+   {
+    "combo": "CCCB",
+    "lines": [
+     "L-C1",
+     "L-C2",
+     "L-C3",
+     "L-B4"
+    ],
+    "reason": "fails C1: join L-C3>L-B4 distance 1.49 >= 1.00"
+   },
+   {
+    "combo": "AACC",
+    "lines": [
+     "L-A1",
+     "L-A2",
+     "L-C3",
+     "L-C4"
+    ],
+    "reason": "fails C1: join L-A1>L-A2 distance 1.08 >= 1.00"
+   },
+   {
+    "combo": "CACC",
+    "lines": [
+     "L-C1",
+     "L-A2",
+     "L-C3",
+     "L-C4"
+    ],
+    "reason": "fails C1: join L-C1>L-A2 distance 1.54 >= 1.00"
+   },
+   {
+    "combo": "AACA",
+    "lines": [
+     "L-A1",
+     "L-A2",
+     "L-C3",
+     "L-A4"
+    ],
+    "reason": "fails C1: join L-A1>L-A2 distance 1.08 >= 1.00"
+   },
+   {
+    "combo": "CACA",
+    "lines": [
+     "L-C1",
+     "L-A2",
+     "L-C3",
+     "L-A4"
+    ],
+    "reason": "fails C1: join L-C1>L-A2 distance 1.54 >= 1.00"
+   },
+   {
+    "combo": "CCCA",
+    "lines": [
+     "L-C1",
+     "L-C2",
+     "L-C3",
+     "L-A4"
+    ],
+    "reason": "fails C1: join L-C3>L-A4 distance 2.03 >= 1.00"
+   },
+   {
+    "combo": "ACCA",
+    "lines": [
+     "L-A1",
+     "L-C2",
+     "L-C3",
+     "L-A4"
+    ],
+    "reason": "fails C1: join L-A1>L-C2 distance 2.57 >= 1.00"
+   },
+   {
+    "combo": "ACCC",
+    "lines": [
+     "L-A1",
+     "L-C2",
+     "L-C3",
+     "L-C4"
+    ],
+    "reason": "fails C1: join L-A1>L-C2 distance 2.57 >= 1.00"
+   },
+   {
+    "combo": "AAAA",
+    "lines": [
+     "L-A1",
+     "L-A2",
+     "L-A3",
+     "L-A4"
+    ],
+    "reason": "fails C1: join L-A1>L-A2 distance 1.08 >= 1.00"
+   }
+  ]
+ },
+ "B14": {
+  "recorded_action": "cells/as-it-was/trace.json, 211 entries (stands, leaves, turns, enters), sha256 cd7b44719e0d0f82c2b5332e3f1fc8e593d9f1f73b9e1088a7cea2b4fde357dd",
+  "pose_feature": "(cos 2a, sin 2a, 1.5 x length / performer's longest length), a = body axis angle on the stage",
+  "pose_distance": "Euclidean distance between pose features",
+  "transition_penalty": {
+   "per_change": 0.6,
+   "extra_for_going_back_a_slot": 5.0
+  },
+  "bank_size": 12,
+  "bank": [
+   {
+    "i": 0,
+    "id": "A_012",
+    "boy": "A",
+    "src_frame": 12,
+    "slot": "approach",
+    "members": 10
+   },
+   {
+    "i": 1,
+    "id": "B_080",
+    "boy": "B",
+    "src_frame": 80,
+    "slot": "approach",
+    "members": 14
+   },
+   {
+    "i": 2,
+    "id": "C_153",
+    "boy": "C",
+    "src_frame": 153,
+    "slot": "approach",
+    "members": 11
+   },
+   {
+    "i": 3,
+    "id": "A_025",
+    "boy": "A",
+    "src_frame": 25,
+    "slot": "takeoff",
+    "members": 6
+   },
+   {
+    "i": 4,
+    "id": "B_096",
+    "boy": "B",
+    "src_frame": 96,
+    "slot": "takeoff",
+    "members": 8
+   },
+   {
+    "i": 5,
+    "id": "B_097",
+    "boy": "B",
+    "src_frame": 97,
+    "slot": "takeoff",
+    "members": 4
+   },
+   {
+    "i": 6,
+    "id": "B_098",
+    "boy": "B",
+    "src_frame": 98,
+    "slot": "takeoff",
+    "members": 5
+   },
+   {
+    "i": 7,
+    "id": "A_034",
+    "boy": "A",
+    "src_frame": 34,
+    "slot": "flight",
+    "members": 5
+   },
+   {
+    "i": 8,
+    "id": "A_039",
+    "boy": "A",
+    "src_frame": 39,
+    "slot": "flight",
+    "members": 6
+   },
+   {
+    "i": 9,
+    "id": "C_163",
+    "boy": "C",
+    "src_frame": 163,
+    "slot": "flight",
+    "members": 4
+   },
+   {
+    "i": 10,
+    "id": "A_044",
+    "boy": "A",
+    "src_frame": 44,
+    "slot": "entry",
+    "members": 4
+   },
+   {
+    "i": 11,
+    "id": "B_107",
+    "boy": "B",
+    "src_frame": 107,
+    "slot": "entry",
+    "members": 8
+   }
+  ],
+  "clustering": "k-medoids on the 85 used boy frames, farthest-point start (numpy RandomState 5), medoids are real frames",
+  "viterbi": {
+   "path": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11
+   ],
+   "flickers": 6,
+   "backward_slot_steps": 0,
+   "pose_cost": 69.547,
+   "total_cost": 73.147
+  },
+  "nearest_baseline": {
+   "path": [
+    3,
+    3,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    5,
+    4,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    8,
+    8,
+    9,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11
+   ],
+   "flickers": 11,
+   "backward_slot_steps": 0,
+   "pose_cost": 69.371
+  },
+  "path_runs": [
+   {
+    "bank": 4,
+    "boy": "B",
+    "src_frame": 96,
+    "slot": "takeoff",
+    "run1_event": "stands",
+    "run1_orientation": "leaning",
+    "from": "T-55c605ed-286",
+    "to": "T-55c605ed-341",
+    "n": 55
+   },
+   {
+    "bank": 5,
+    "boy": "B",
+    "src_frame": 97,
+    "slot": "takeoff",
+    "run1_event": "turns",
+    "run1_orientation": "leaning",
+    "from": "T-55c605ed-342",
+    "to": "T-55c605ed-370",
+    "n": 29
+   },
+   {
+    "bank": 6,
+    "boy": "B",
+    "src_frame": 98,
+    "slot": "takeoff",
+    "run1_event": "turns",
+    "run1_orientation": "leaning",
+    "from": "T-55c605ed-371",
+    "to": "T-55c605ed-386",
+    "n": 16
+   },
+   {
+    "bank": 7,
+    "boy": "A",
+    "src_frame": 34,
+    "slot": "flight",
+    "run1_event": "turns",
+    "run1_orientation": "flat",
+    "from": "T-55c605ed-387",
+    "to": "T-55c605ed-396",
+    "n": 10
+   },
+   {
+    "bank": 9,
+    "boy": "C",
+    "src_frame": 163,
+    "slot": "flight",
+    "run1_event": "turns",
+    "run1_orientation": "flat",
+    "from": "T-55c605ed-397",
+    "to": "T-55c605ed-424",
+    "n": 25
+   },
+   {
+    "bank": 8,
+    "boy": "A",
+    "src_frame": 39,
+    "slot": "flight",
+    "run1_event": "turns",
+    "run1_orientation": "head-down",
+    "from": "T-55c605ed-425",
+    "to": "T-55c605ed-439",
+    "n": 14
+   },
+   {
+    "bank": 11,
+    "boy": "B",
+    "src_frame": 107,
+    "slot": "entry",
+    "run1_event": "turns",
+    "run1_orientation": "head-down",
+    "from": "T-55c605ed-440",
+    "to": "T-55c605ed-503",
+    "n": 62
+   }
+  ],
+  "timing": {
+   "approach_frames": 14,
+   "takeoff_frames": 14,
+   "flight_frames": 7,
+   "entry_frames": 9,
+   "viterbi_dwell_by_slot": {
+    "approach": 0,
+    "takeoff": 100,
+    "flight": 49,
+    "entry": 62
+   },
+   "rule": "approach on twos at its own length (the high dive has no run-up: Viterbi dwell there is not used); take-off/flight/entry screen frames proportional to the Viterbi dwell in bank poses of that slot, floor 12 per cent"
+  },
+  "agreement_with_pick": [
+   {
+    "slot": "approach",
+    "pick_boy": "C",
+    "viterbi_boys": []
+   },
+   {
+    "slot": "takeoff",
+    "pick_boy": "B",
+    "viterbi_boys": [
+     "B"
+    ]
+   },
+   {
+    "slot": "flight",
+    "pick_boy": "B",
+    "viterbi_boys": [
+     "A",
+     "C"
+    ]
+   },
+   {
+    "slot": "entry",
+    "pick_boy": "A",
+    "viterbi_boys": [
+     "B"
+    ]
+   }
+  ]
+ },
+ "measured": {
+  "frames": 288,
+  "distinct_frames": 200,
+  "longest_run_of_identical_frames": 22,
+  "disc_max_abs_diff_across_wide_frames": 0,
+  "disc_pixel_std": 0.0,
+  "disc_colour_bgr": [
+   40,
+   137,
+   191
+  ],
+  "wide_frames": 209,
+  "close_frames": 79,
+  "balk_distinct_frames_forward": 28,
+  "balk_distinct_frames_total": 42,
+  "balk_distinct_sprites": 14,
+  "close_body_len_px": {
+   "min": 449.8,
+   "max": 665.5,
+   "flight_min": 513.3
+  },
+  "max_filled_diving_bodies": 1,
+  "max_photographic_figures": 3,
+  "shown_joins": [
+   {
+    "join": "L-C1>L-B2",
+    "dist": 0.7672,
+    "under_threshold": true
+   },
+   {
+    "join": "L-B2>L-B3",
+    "dist": 0.3375,
+    "under_threshold": true
+   },
+   {
+    "join": "L-B3>L-A4",
+    "dist": 0.858,
+    "under_threshold": true
+   }
+  ],
+  "boys_on_screen_in_dive": [
+   "A",
+   "B",
+   "C"
+  ],
+  "ring_frame_local": 240,
+  "splash_frame_local": 205,
+  "entry_x_world": 707.2,
+  "disc_centre_x": 701.6
+ }
+}

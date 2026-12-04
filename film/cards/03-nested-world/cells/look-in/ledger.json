@@ -1,0 +1,190 @@
+{
+ "cell": "look-in",
+ "card": "03 The Nested World",
+ "evidence_note": "nobody viewed this in real time with sound; picture claims are from frames, sound claims from measurements",
+ "foraged": [
+  {
+   "id": "ce9c888a-5847-5b66-ba4b-1ec0afedc280",
+   "title": "Singing Wheels",
+   "year": null,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/singing-wheels-3f98801a?clip=ce9c888a-5847-5b66-ba4b-1ec0afedc280",
+   "start": 159.927,
+   "end": 173.307,
+   "used_seconds_in_clip": [
+    8.408,
+    9.209
+   ],
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/ce9c888a-5847-5b66-ba4b-1ec0afedc280.mp4",
+   "sha256": "3d4ff0a7272b7292f0a9e7486c006c0fc726ed0d61766c487be866f7cf48c5bc",
+   "spans": [
+    "S_port",
+    "S_ring_R1",
+    "S_ring_R2",
+    "S_ring_R3"
+   ],
+   "what_it_shows": "a round port with concentric bevelled rings; a truck wheel rolls past behind it",
+   "used_as": "shot A full frame (square crop); shot B: three ring cut-outs on glass planes; truck stem of the sound",
+   "audio": "its own track is used (see logs/sound.json)"
+  },
+  {
+   "id": "983d6d92-e09d-59ae-b20b-6bbb1ec9f189",
+   "title": "Going Steady?",
+   "year": 1951,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/going-steady?clip=983d6d92-e09d-59ae-b20b-6bbb1ec9f189",
+   "start": 534.834,
+   "end": 545.512,
+   "used_seconds_in_clip": [
+    1.335,
+    6.373
+   ],
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/983d6d92-e09d-59ae-b20b-6bbb1ec9f189.mp4",
+   "sha256": "dc89b70fb887b4b8ecfb2b65cc4df36fa85e8628d0af88ae3d083f7883433357",
+   "spans": [
+    "S_rim",
+    "S_face"
+   ],
+   "what_it_shows": "a girl's face, grimacing, reflected in a round hand mirror held up by someone seen from behind",
+   "used_as": "shot B: the mirror rim (cut-out) and the moving face in its glass; room-tone stem (low-level stretches only)",
+   "audio": "its own track is used (see logs/sound.json)"
+  },
+  {
+   "id": "7102b861-3ff9-5305-a672-ee93edc49815",
+   "title": "Key to Our Horizons",
+   "year": 1952,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/key-to-our-horizons-d838fe71?clip=7102b861-3ff9-5305-a672-ee93edc49815",
+   "start": 50.284,
+   "end": 63.73,
+   "used_seconds_in_clip": [
+    7.074,
+    10.944
+   ],
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/7102b861-3ff9-5305-a672-ee93edc49815.mp4",
+   "sha256": "1c5bed79dfbae2c3e28be18afcb2dc76882e1411df595074eb165252807ee7ac",
+   "spans": [
+    "S_box"
+   ],
+   "what_it_shows": "a wooden box camera with a dark lens; a hand brings a white cap from the right and puts it on; the lens is a white disc",
+   "used_as": "shot C: picture in the disc behind the mirror glass; camera-room stem in sync",
+   "audio": "its own track is used (see logs/sound.json)"
+  }
+ ],
+ "handmade": [
+  {
+   "what": "paper ground, analytic disc and annulus mattes (1 px edge)",
+   "how": "numpy distance fields in build/render.py"
+  },
+  {
+   "what": "virtual multiplane camera",
+   "how": "pinhole projection s = f/(z - cz), planes and path in build/config.py; principal point = centre of the card middle"
+  },
+  {
+   "what": "ring annuli completed by collage",
+   "how": "the source frame crops the rings top and bottom; one measured sector of each ring is mirror-repeated round the measured centre (8, 12 and 20 folds). Pixels are all foraged; the arrangement is handmade. Declared."
+  },
+  {
+   "what": "rest figure, 10 frames after the cut",
+   "how": "four flat discs from ref/geometry.json in plate colours"
+  },
+  {
+   "what": "mix",
+   "how": "three foraged stems, gains driven by the plane log (build/sound.py); no synthesis"
+  }
+ ],
+ "derivation": [
+  {
+   "step": 1,
+   "op": "address",
+   "detail": "archive mp4 identified by sha256 in build/span_index.json; frames decoded with cv2 at build time",
+   "loss": "H.264 source at 320x240 or 640x480"
+  },
+  {
+   "step": 2,
+   "op": "span",
+   "detail": "in/out frame, crop and permission per span; edges bind spans to host apertures",
+   "loss": "none"
+  },
+  {
+   "step": 3,
+   "op": "measure",
+   "detail": "port centre and ring radii (radial profile), mirror translation per frame (ECC on rim annulus, logs/mirror_track.json), cap centroid and radii (logs/measure.json)",
+   "loss": "tracking residual about 1 source px"
+  },
+  {
+   "step": 4,
+   "op": "matte",
+   "detail": "analytic discs and annuli; no GrabCut was needed for round apertures; no SAM model is installed",
+   "loss": "the mirror is slightly elliptical, cut as a circle"
+  },
+  {
+   "step": 5,
+   "op": "plane + projection",
+   "detail": "each cut-out scaled by f/(z - cz), drawn far to near",
+   "loss": "cubic upscaling up to about 3.6x: archive softness shows"
+  },
+  {
+   "step": 6,
+   "op": "cut",
+   "detail": "hard cuts at film frames 18, 138, 230",
+   "loss": "none"
+  },
+  {
+   "step": 7,
+   "op": "encode",
+   "detail": "libx264 crf 14 yuv420p, aac 160k",
+   "loss": "4:2:0 ringing at disc edges (see proof.md, reserved zone)"
+  }
+ ],
+ "layers": {
+  "ring_R1": {
+   "file": "layers/ring_R1.png",
+   "matte": "layers/ring_R1_matte.png",
+   "note": "span S_ring_R1; annulus r 168.5..186.0 source px; sector -44..-26 deg mirror-repeated; centre of image = ring centre",
+   "sha256": "907660ab14f1d68ba6ddc2ad9e68a8982ba4b1a0d8f1c5e7b8dffd86242be302"
+  },
+  "ring_R2": {
+   "file": "layers/ring_R2.png",
+   "matte": "layers/ring_R2_matte.png",
+   "note": "span S_ring_R2; annulus r 156.5..166.5 source px; sector 10..40 deg mirror-repeated; centre of image = ring centre",
+   "sha256": "3bbdd21bf0dfbad7cc320f9fbe2c6ec10185d80e71394dd016b618c99e399f56"
+  },
+  "ring_R3": {
+   "file": "layers/ring_R3.png",
+   "matte": "layers/ring_R3_matte.png",
+   "note": "span S_ring_R3; annulus r 122.5..153.5 source px; sector -45..45 deg mirror-repeated; centre of image = ring centre",
+   "sha256": "63b7fa595ceea4673998f51ecf39a7216f98dcd5e73e1234860dd1ac0528c103"
+  },
+  "mirror_rim": {
+   "file": "layers/mirror_rim.png",
+   "matte": "layers/mirror_rim_matte.png",
+   "note": "span S_rim; annulus r 114..126; the glass is left empty (alpha 0)",
+   "sha256": "b02afde83acda99a8d159e24db96cd27eb7ae9b615f709b61116cb5b9318b097"
+  },
+  "mirror_face_ref": {
+   "file": "layers/mirror_face_ref.png",
+   "matte": "layers/mirror_face_ref_matte.png",
+   "note": "span S_face at its reference frame 60, disc r 114; a still for placement only, the film uses the moving span",
+   "sha256": "bb905b282ad449c67b25f9ba0d3ae7662bf3a59c5e23720aee03a07eab394000"
+  },
+  "box_lens_dark": {
+   "file": "layers/box_lens_dark.png",
+   "matte": "layers/box_lens_dark_matte.png",
+   "note": "span S_box source frame 212, disc as used in shot C (source px)",
+   "sha256": "9ab25bbdea67b57464e61ada24c5ca973037f77f59c3a0eb7b6e5148bd909245"
+  },
+  "box_lens_capped": {
+   "file": "layers/box_lens_capped.png",
+   "matte": "layers/box_lens_capped_matte.png",
+   "note": "span S_box source frame 327, disc as used in shot C (source px)",
+   "sha256": "26a99015012e7f96767df1e1bc4532c9221c2f246798dce7e1c4c7dda9c05bda"
+  }
+ },
+ "shot_record": "shot_record.json",
+ "span_index": "build/span_index.json",
+ "proof_results": "logs/proof_results.json"
+}

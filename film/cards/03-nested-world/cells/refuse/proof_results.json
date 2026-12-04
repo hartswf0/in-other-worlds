@@ -1,0 +1,624 @@
+{
+ "instrument_hash_before_twin": {
+  "nest.py": "69020f96c93f364e54d547c571d5c4ff13f637ed45a37006c12e10ad67aee2b9",
+  "cells/put/build/law.py": "a43957fec25a84d5899e5fd628e5f3e6552ebda7df59b7ac3c08b0973e6c1dd3",
+  "cells/put/build/rig.py": "a741b849632d6aeba30d726062ae156bbd52e7c287c193c7985edcc030891f1c",
+  "cells/put/build/runtime.py": "b1146bfedc5a91f130ae1f38b98c3df937caa3da4f315f20653bf55dca8b4cd1",
+  "cells/put/layers/hand_rig.json": "d6e5416b183176d76dc2606ce34bd2d78dbefba818e92c22bd01c080938528b3"
+ },
+ "after_twin": {
+  "nest.py": "69020f96c93f364e54d547c571d5c4ff13f637ed45a37006c12e10ad67aee2b9",
+  "cells/put/build/law.py": "a43957fec25a84d5899e5fd628e5f3e6552ebda7df59b7ac3c08b0973e6c1dd3",
+  "cells/put/build/rig.py": "a741b849632d6aeba30d726062ae156bbd52e7c287c193c7985edcc030891f1c",
+  "cells/put/build/runtime.py": "b1146bfedc5a91f130ae1f38b98c3df937caa3da4f315f20653bf55dca8b4cd1",
+  "cells/put/layers/hand_rig.json": "d6e5416b183176d76dc2606ce34bd2d78dbefba818e92c22bd01c080938528b3"
+ },
+ "after_trials": {
+  "nest.py": "69020f96c93f364e54d547c571d5c4ff13f637ed45a37006c12e10ad67aee2b9",
+  "cells/put/build/law.py": "a43957fec25a84d5899e5fd628e5f3e6552ebda7df59b7ac3c08b0973e6c1dd3",
+  "cells/put/build/rig.py": "a741b849632d6aeba30d726062ae156bbd52e7c287c193c7985edcc030891f1c",
+  "cells/put/build/runtime.py": "b1146bfedc5a91f130ae1f38b98c3df937caa3da4f315f20653bf55dca8b4cd1",
+  "cells/put/layers/hand_rig.json": "d6e5416b183176d76dc2606ce34bd2d78dbefba818e92c22bd01c080938528b3"
+ },
+ "after_table": {
+  "nest.py": "69020f96c93f364e54d547c571d5c4ff13f637ed45a37006c12e10ad67aee2b9",
+  "cells/put/build/law.py": "a43957fec25a84d5899e5fd628e5f3e6552ebda7df59b7ac3c08b0973e6c1dd3",
+  "cells/put/build/rig.py": "a741b849632d6aeba30d726062ae156bbd52e7c287c193c7985edcc030891f1c",
+  "cells/put/build/runtime.py": "b1146bfedc5a91f130ae1f38b98c3df937caa3da4f315f20653bf55dca8b4cd1",
+  "cells/put/layers/hand_rig.json": "d6e5416b183176d76dc2606ce34bd2d78dbefba818e92c22bd01c080938528b3"
+ },
+ "instrument_unchanged": true,
+ "first_frames_mad": 0.0,
+ "fork": {
+  "fork_tick": 8,
+  "identical_before": true,
+  "n_before": 8,
+  "first_differing_tick": 8,
+  "any_equal_after": false,
+  "world_hash_first_differs": 18,
+  "commandA": [
+   [
+    "nest",
+    "black",
+    "ochre"
+   ]
+  ],
+  "commandB": [
+   [
+    "nest",
+    "ochre",
+    "black"
+   ]
+  ],
+  "replay_prefix_matches_stored": true,
+  "forked_run_equals_B": true,
+  "end_states": {
+   "A": {
+    "black": [
+     477.3,
+     401.8,
+     "idle"
+    ],
+    "black.hollow": [
+     477.3,
+     452.2,
+     "resting"
+    ],
+    "ochre": [
+     477.298,
+     506.6,
+     "resting"
+    ],
+    "ochre.hollow": [
+     476.903,
+     546.298,
+     "resting"
+    ]
+   },
+   "B_at_107": {
+    "black": [
+     233.002,
+     401.8,
+     "rolling"
+    ],
+    "black.hollow": [
+     228.598,
+     407.298,
+     "rocking"
+    ],
+    "ochre": [
+     882.5,
+     506.6,
+     "idle"
+    ],
+    "ochre.hollow": [
+     882.5,
+     546.3,
+     "resting"
+    ]
+   },
+   "A_outcome": "fits",
+   "B_outcome": "refused",
+   "B_rejection": [
+    {
+     "tick": 52,
+     "actor": "hand",
+     "command": "release",
+     "object": "black",
+     "reason": "hollow ochre.hollow refuses: radius 240.0 is not smaller than the hollow radius 95.5"
+    }
+   ]
+  }
+ },
+ "event_order": {
+  "A": {
+   "seq_strictly_increasing": true,
+   "ticks_nondecreasing": true,
+   "n": 10
+  },
+  "B": {
+   "seq_strictly_increasing": true,
+   "ticks_nondecreasing": true,
+   "n": 27
+  },
+  "T1": {
+   "seq_strictly_increasing": true,
+   "ticks_nondecreasing": true,
+   "n": 4
+  },
+  "T2": {
+   "seq_strictly_increasing": true,
+   "ticks_nondecreasing": true,
+   "n": 4
+  },
+  "T3": {
+   "seq_strictly_increasing": true,
+   "ticks_nondecreasing": true,
+   "n": 5
+  }
+ },
+ "replay_vs_put": {
+  "max_px_diff_100_ticks_after_release": 0.0007071067811698266,
+  "put_world_sha256": "45d9304dd5f994be2045d896e1a29394a71c8bab0ce963a720624e9fbae2844b",
+  "final_vs_world_json_px": {
+   "black": 0.0,
+   "hollow": 0.0,
+   "ochre": 0.011000000000024102,
+   "middle": 1.1160071684357442
+  },
+  "event_kinds_put": [
+   "grab",
+   "contact",
+   "contact",
+   "contact",
+   "contact",
+   "contact",
+   "contact",
+   "contact",
+   "contact",
+   "contact",
+   "contact",
+   "contact",
+   "contact",
+   "contact",
+   "release",
+   "falling",
+   "contact",
+   "rest"
+  ],
+  "event_kinds_A_guest": [
+   "grab",
+   "release",
+   "falling",
+   "contact",
+   "rest"
+  ]
+ },
+ "runB": {
+  "bearing_ticks": [
+   52,
+   71
+  ],
+  "press_frames": 20,
+  "max_wrist_flex_deg": 35.0002728311566,
+  "rock_x_range_px": [
+   843.407,
+   912.905
+  ],
+  "events": [
+   [
+    18,
+    "grab",
+    null
+   ],
+   [
+    52,
+    "bear",
+    null
+   ],
+   [
+    72,
+    "slip",
+    "right"
+   ],
+   [
+    86,
+    "leave_rim",
+    null
+   ],
+   [
+    93,
+    "ground",
+    null
+   ]
+  ],
+  "black_x_at_107": 233.002
+ },
+ "reserved": {
+  "frames": 194,
+  "middle_bad_total": 19,
+  "middle_px_min": 27446,
+  "crescent_frames": 34,
+  "crescent_bad_total": 0
+ },
+ "trials": [
+  {
+   "trial": "T1",
+   "host": "ring",
+   "guest": "mirror",
+   "guest_r": 124.2,
+   "host_hollow_r": 223.7,
+   "outcome": "fits",
+   "frames": 29,
+   "seconds": 1.2083333333333333,
+   "largest_object_px_on_screen": 749.2,
+   "guest_px_on_screen": 310.5,
+   "rejections": [],
+   "events": [
+    [
+     18,
+     "grab",
+     "mirror"
+    ],
+    [
+     52,
+     "release",
+     "mirror"
+    ],
+    [
+     52,
+     "falling",
+     "mirror"
+    ],
+    [
+     64,
+     "contact",
+     "mirror"
+    ]
+   ]
+  },
+  {
+   "trial": "T2",
+   "host": "ring",
+   "guest": "record",
+   "guest_r": 72.01,
+   "host_hollow_r": 223.7,
+   "outcome": "fits",
+   "frames": 29,
+   "seconds": 1.2083333333333333,
+   "largest_object_px_on_screen": 749.2,
+   "guest_px_on_screen": 180.0,
+   "rejections": [],
+   "events": [
+    [
+     18,
+     "grab",
+     "record"
+    ],
+    [
+     52,
+     "release",
+     "record"
+    ],
+    [
+     52,
+     "falling",
+     "record"
+    ],
+    [
+     66,
+     "contact",
+     "record"
+    ]
+   ]
+  },
+  {
+   "trial": "T3",
+   "host": "cup",
+   "guest": "mirror",
+   "guest_r": 124.2,
+   "host_hollow_r": 50.0,
+   "outcome": "refused",
+   "frames": 36,
+   "seconds": 1.5,
+   "largest_object_px_on_screen": 422.3,
+   "guest_px_on_screen": 422.3,
+   "rejections": [
+    {
+     "tick": 52,
+     "actor": "hand",
+     "command": "release",
+     "object": "mirror",
+     "reason": "hollow cup.hollow refuses: radius 124.2 is not smaller than the hollow radius 50.0"
+    }
+   ],
+   "events": [
+    [
+     18,
+     "grab",
+     "mirror"
+    ],
+    [
+     52,
+     "bear",
+     "mirror"
+    ],
+    [
+     72,
+     "slip",
+     "mirror"
+    ],
+    [
+     106,
+     "leave_rim",
+     "mirror"
+    ],
+    [
+     109,
+     "ground",
+     "mirror"
+    ]
+   ]
+  }
+ ],
+ "outcome_table": [
+  {
+   "host": "black",
+   "guest": "ochre",
+   "guest_r": 135.2,
+   "host_hollow_r": 189.6,
+   "outcome": "fits",
+   "reason": "released at tick 52"
+  },
+  {
+   "host": "black",
+   "guest": "cup",
+   "guest_r": 55.34,
+   "host_hollow_r": 189.6,
+   "outcome": "fits",
+   "reason": "released at tick 52"
+  },
+  {
+   "host": "black",
+   "guest": "mirror",
+   "guest_r": 124.2,
+   "host_hollow_r": 189.6,
+   "outcome": "fits",
+   "reason": "released at tick 52"
+  },
+  {
+   "host": "black",
+   "guest": "record",
+   "guest_r": 72.01,
+   "host_hollow_r": 189.6,
+   "outcome": "fits",
+   "reason": "released at tick 52"
+  },
+  {
+   "host": "black",
+   "guest": "ring",
+   "guest_r": 299.67,
+   "host_hollow_r": 189.6,
+   "outcome": "refused",
+   "reason": "hollow black.hollow refuses: radius 299.7 is not smaller than the hollow radius 189.6"
+  },
+  {
+   "host": "ochre",
+   "guest": "black",
+   "guest_r": 240.0,
+   "host_hollow_r": 95.5,
+   "outcome": "refused",
+   "reason": "hollow ochre.hollow refuses: radius 240.0 is not smaller than the hollow radius 95.5"
+  },
+  {
+   "host": "ochre",
+   "guest": "cup",
+   "guest_r": 55.34,
+   "host_hollow_r": 95.5,
+   "outcome": "fits",
+   "reason": "released at tick 52"
+  },
+  {
+   "host": "ochre",
+   "guest": "mirror",
+   "guest_r": 124.2,
+   "host_hollow_r": 95.5,
+   "outcome": "refused",
+   "reason": "hollow ochre.hollow refuses: radius 124.2 is not smaller than the hollow radius 95.5"
+  },
+  {
+   "host": "ochre",
+   "guest": "record",
+   "guest_r": 72.01,
+   "host_hollow_r": 95.5,
+   "outcome": "fits",
+   "reason": "released at tick 52"
+  },
+  {
+   "host": "ochre",
+   "guest": "ring",
+   "guest_r": 299.67,
+   "host_hollow_r": 95.5,
+   "outcome": "refused",
+   "reason": "hollow ochre.hollow refuses: radius 299.7 is not smaller than the hollow radius 95.5"
+  },
+  {
+   "host": "cup",
+   "guest": "black",
+   "guest_r": 240.0,
+   "host_hollow_r": 50.0,
+   "outcome": "refused",
+   "reason": "hollow cup.hollow refuses: radius 240.0 is not smaller than the hollow radius 50.0"
+  },
+  {
+   "host": "cup",
+   "guest": "ochre",
+   "guest_r": 135.2,
+   "host_hollow_r": 50.0,
+   "outcome": "refused",
+   "reason": "hollow cup.hollow refuses: radius 135.2 is not smaller than the hollow radius 50.0"
+  },
+  {
+   "host": "cup",
+   "guest": "mirror",
+   "guest_r": 124.2,
+   "host_hollow_r": 50.0,
+   "outcome": "refused",
+   "reason": "hollow cup.hollow refuses: radius 124.2 is not smaller than the hollow radius 50.0"
+  },
+  {
+   "host": "cup",
+   "guest": "record",
+   "guest_r": 72.01,
+   "host_hollow_r": 50.0,
+   "outcome": "refused",
+   "reason": "hollow cup.hollow refuses: radius 72.0 is not smaller than the hollow radius 50.0"
+  },
+  {
+   "host": "cup",
+   "guest": "ring",
+   "guest_r": 299.67,
+   "host_hollow_r": 50.0,
+   "outcome": "refused",
+   "reason": "hollow cup.hollow refuses: radius 299.7 is not smaller than the hollow radius 50.0"
+  },
+  {
+   "host": "mirror",
+   "guest": "black",
+   "guest_r": 240.0,
+   "host_hollow_r": null,
+   "outcome": "refused",
+   "reason": "released at tick 52"
+  },
+  {
+   "host": "mirror",
+   "guest": "ochre",
+   "guest_r": 135.2,
+   "host_hollow_r": null,
+   "outcome": "refused",
+   "reason": "released at tick 52"
+  },
+  {
+   "host": "mirror",
+   "guest": "cup",
+   "guest_r": 55.34,
+   "host_hollow_r": null,
+   "outcome": "refused",
+   "reason": "released at tick 52"
+  },
+  {
+   "host": "mirror",
+   "guest": "record",
+   "guest_r": 72.01,
+   "host_hollow_r": null,
+   "outcome": "refused",
+   "reason": "released at tick 52"
+  },
+  {
+   "host": "mirror",
+   "guest": "ring",
+   "guest_r": 299.67,
+   "host_hollow_r": null,
+   "outcome": "refused",
+   "reason": "released at tick 52"
+  },
+  {
+   "host": "record",
+   "guest": "black",
+   "guest_r": 240.0,
+   "host_hollow_r": null,
+   "outcome": "refused",
+   "reason": "released at tick 52"
+  },
+  {
+   "host": "record",
+   "guest": "ochre",
+   "guest_r": 135.2,
+   "host_hollow_r": null,
+   "outcome": "refused",
+   "reason": "released at tick 52"
+  },
+  {
+   "host": "record",
+   "guest": "cup",
+   "guest_r": 55.34,
+   "host_hollow_r": null,
+   "outcome": "refused",
+   "reason": "released at tick 52"
+  },
+  {
+   "host": "record",
+   "guest": "mirror",
+   "guest_r": 124.2,
+   "host_hollow_r": null,
+   "outcome": "refused",
+   "reason": "released at tick 52"
+  },
+  {
+   "host": "record",
+   "guest": "ring",
+   "guest_r": 299.67,
+   "host_hollow_r": null,
+   "outcome": "refused",
+   "reason": "released at tick 52"
+  },
+  {
+   "host": "ring",
+   "guest": "black",
+   "guest_r": 240.0,
+   "host_hollow_r": 223.7,
+   "outcome": "refused",
+   "reason": "hollow ring.hollow refuses: radius 240.0 is not smaller than the hollow radius 223.7"
+  },
+  {
+   "host": "ring",
+   "guest": "ochre",
+   "guest_r": 135.2,
+   "host_hollow_r": 223.7,
+   "outcome": "fits",
+   "reason": "released at tick 52"
+  },
+  {
+   "host": "ring",
+   "guest": "cup",
+   "guest_r": 55.34,
+   "host_hollow_r": 223.7,
+   "outcome": "fits",
+   "reason": "released at tick 52"
+  },
+  {
+   "host": "ring",
+   "guest": "mirror",
+   "guest_r": 124.2,
+   "host_hollow_r": 223.7,
+   "outcome": "fits",
+   "reason": "released at tick 52"
+  },
+  {
+   "host": "ring",
+   "guest": "record",
+   "guest_r": 72.01,
+   "host_hollow_r": 223.7,
+   "outcome": "fits",
+   "reason": "released at tick 52"
+  }
+ ],
+ "control": [
+  {
+   "trial": "T1",
+   "hand_set_guest_pos": [
+    477.39524536132814,
+    400.7964184570312
+   ],
+   "control_says": "inside (placed there)",
+   "instrument_says": "fits",
+   "guest_r": 124.2,
+   "hollow_r": 223.7,
+   "control_physically_impossible": false
+  },
+  {
+   "trial": "T2",
+   "hand_set_guest_pos": [
+    477.39524536132814,
+    400.7964184570312
+   ],
+   "control_says": "inside (placed there)",
+   "instrument_says": "fits",
+   "guest_r": 72.01,
+   "hollow_r": 223.7,
+   "control_physically_impossible": false
+  },
+  {
+   "trial": "T3",
+   "hand_set_guest_pos": [
+    687.8560217285157,
+    579.8020629882812
+   ],
+   "control_says": "inside (placed there)",
+   "instrument_says": "refused",
+   "guest_r": 124.2,
+   "hollow_r": 50.0,
+   "control_physically_impossible": true
+  }
+ ]
+}

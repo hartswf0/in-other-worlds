@@ -1,0 +1,484 @@
+{
+ "card": {
+  "number": "03",
+  "name": "The Nested World",
+  "sentence": "A world within a world.",
+  "plate": "field-atlas/media/V057.webp",
+  "ref": "ref/card.png",
+  "counterpart": "ref/card-b.png (V059 05 Worlds Within: A world inside a world inside a world.)",
+  "geometry": "ref/geometry.json"
+ },
+ "frozen": "Written by the director on 2026-12-04. Fixed. Makers propose changes in amendments.md and keep working to this bar.",
+ "thesis": "A world is within a world because someone put it there and something lets it rest there. Let a small ring go inside a big one and it drops to the lowest point, rocks, and lies touching at one place, with a gap all round and its own middle empty: that resting figure is the card. The film reaches it by hands and gravity, never by drawing it, and shows that the order cannot be reversed: the big one offered to the small one is refused.",
+ "marks": [
+  "62 Hold a place open without filling it",
+  "73 Say it again inside the same outline",
+  "92 Let two forms shape each other's edge",
+  "78 Notice where an image promises an action it cannot support",
+  "71 Bring the same thing back after conditions have changed",
+  "63 Change one law and see which way things now fall",
+  "90 Give an address to something that is not there",
+  "96 Leave the arrangement unfinished on purpose"
+ ],
+ "otherwise": "Which goes in which: from one identical first frame the same hand makes the same reach twice; the small disc let go over the large hollow drops, rocks and rests, the large disc offered to the small hollow lands on the rim, is pressed, and rolls off, and the viewer sees both ends either side of a hard cut. Also seen to go either way: of the real round things tried on each other some go in and one is refused; a gentle turn of the outer world lets the inner one settle while a hard turn sends it over the top; a thumb changes the world in the set while the room stays, and the sixth press finds no room; the innermost opening could hold a picture and a hand caps it white instead.",
+ "defining_beat": "About 0:24-0:33 (cell refuse). A real hand, a third of the frame, lets the ochre disc go inside the black disc's hollow: it drops, rocks, rests at the bottom. Hard cut to the identical frame. The same hand makes the same reach holding the black disc over the ochre disc's small hollow: it lands on the rim and stops, the wrist bends and presses, the disc rocks, slides and rolls off out of frame, and the small hollow is still empty.",
+ "aesthetic": "Sampled from ref/card.png: paper (251,243,234), black (30,30,26), ochre (160,114,40), innermost paper (253,246,235). Mostly paper; one black and one ochre, flat, paper-cut edges; no shadow, glow, vignette, added grain or blur. The only texture is archive film inside cut-outs in its own greys or own colour. Four circles tangent at one bottom point (stage T=(477,642), radii 240/190/135/95.5). Hands on twos, discs on ones, with weight: hang, drop, strike, decreasing rocks. Hard cuts only. Type only on the end card, as pixels from the plate crop. Green and red are not used because this card does not carry them.",
+ "stage_contract": {
+  "frame": [
+   960,
+   960
+  ],
+  "fps": 24,
+  "paper": [
+   251,
+   243,
+   234
+  ],
+  "black": [
+   30,
+   30,
+   26
+  ],
+  "ochre": [
+   160,
+   114,
+   40
+  ],
+  "rest_figure": {
+   "tangent_point": [
+    477.3,
+    641.8
+   ],
+   "radii": {
+    "black": 240.0,
+    "hollow": 189.6,
+    "ochre": 135.2,
+    "middle": 95.5
+   },
+   "centre_x": 477.3
+  },
+  "law": "Every nested circle (disc or hollow) hangs from its host's centre at distance R_host - r and is a damped pendulum about it, stepped at 24 ticks/s. A thing is inside a hollow only if its radius is smaller; otherwise it bears on the rim as a rigid body. Only hands are authored; release, strike, rock, lag, overshoot and refusal are computed.",
+  "reserved_rule": "In every frame where the hollow exists, the hollow minus the ochre disc contains only paper pixels; in every frame where the middle exists, it contains only paper pixels. No body, object, photograph, tint, texture or type. A hand holds a disc by its upper outer edge only.",
+  "stations": "WIDE = card layout; CLOSE = 1.7x about a declared point rendered at full resolution; source shots full frame, square crop.",
+  "transitions": "hard cuts only",
+  "type": "none before the end card",
+  "sound": "continuous; foraged clip sound first; no intelligible narration; synthesized contact sounds only where no foraged knock fits, and logged as HANDMADE"
+ },
+ "timeline": [
+  {
+   "t": [
+    0,
+    9.5
+   ],
+   "part": "cell house"
+  },
+  {
+   "t": [
+    9.5,
+    21
+   ],
+   "part": "cell put"
+  },
+  {
+   "t": [
+    21,
+    33
+   ],
+   "part": "cell refuse"
+  },
+  {
+   "t": [
+    33,
+    45
+   ],
+   "part": "cell turn"
+  },
+  {
+   "t": [
+    45,
+    55
+   ],
+   "part": "cell look-in"
+  },
+  {
+   "t": [
+    55,
+    60
+   ],
+   "part": "end card (editor)"
+  }
+ ],
+ "footage": [
+  {
+   "id": "5c34a4f6-c38b-5795-a745-09d0fecfb326",
+   "title": "Television Remote Control (Tuner) (1961)",
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/television-remote-control-tuner-4b313aec?clip=5c34a4f6-c38b-5795-a745-09d0fecfb326",
+   "start": 205.873,
+   "end": 232.032,
+   "used_as": "cell house: the woman, her thumb on the remote, the set",
+   "audio": "sound"
+  },
+  {
+   "id": "46874a7c-ade8-50d9-bc08-229951262a4b",
+   "title": "Let Yourself Go (1940)",
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/let-yourself-go-d27b607b?clip=46874a7c-ade8-50d9-bc08-229951262a4b",
+   "start": 435.235,
+   "end": 446.113,
+   "used_as": "cell house: inner room",
+   "audio": "sound"
+  },
+  {
+   "id": "45ace48f-9af9-53bf-97d5-2abb14585282",
+   "title": "Hotel and Restaurant Workers",
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/hotel-and-restaurant-workers-ca5dd410?clip=45ace48f-9af9-53bf-97d5-2abb14585282",
+   "start": 452.252,
+   "end": 455.556,
+   "used_as": "cell house: inner room",
+   "audio": "sound"
+  },
+  {
+   "id": "d2156bef-8405-5b07-909f-462b21b6777e",
+   "title": "Toute La Bande, Episode 9: Bricolage (1970)",
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/toute-la-bande-episode-9-bricolage-c0b50803?clip=d2156bef-8405-5b07-909f-462b21b6777e",
+   "start": 758.992,
+   "end": 781.748,
+   "used_as": "cell house: inner room",
+   "audio": "speech (room tone only)"
+  },
+  {
+   "id": "6a336c56-2bb0-5710-b482-f75e0dbe1f49",
+   "title": "Door to Heaven, The (1941)",
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/door-to-heaven-the?clip=6a336c56-2bb0-5710-b482-f75e0dbe1f49",
+   "start": 227.694,
+   "end": 253.353,
+   "used_as": "cell house: inner room",
+   "audio": "none"
+  },
+  {
+   "id": "575666be-a572-5c04-8c0f-74c559de2da7",
+   "title": "Town and the Telephone, The (1950)",
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/town-and-the-telephone-the-41340900?clip=575666be-a572-5c04-8c0f-74c559de2da7",
+   "start": 727.661,
+   "end": 747.848,
+   "used_as": "cell house: inner room",
+   "audio": "none"
+  },
+  {
+   "id": "a267fee7-4232-5d06-bef6-10f5d773c07f",
+   "title": "Dating: Do's and Don'ts (1949)",
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/dating-do-s-and-don-ts?clip=a267fee7-4232-5d06-bef6-10f5d773c07f",
+   "start": 149.883,
+   "end": 158.825,
+   "used_as": "cell house: inner room",
+   "audio": "sound"
+  },
+  {
+   "id": "1f03935f-5db5-5c2c-bbea-092b327ca8a7",
+   "title": "Party Magic (Beich Screen Ad--\"Whiz\" Bar) (1938)",
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/party-magic-beich-screen-ad-whiz-bar-3f476ce2?clip=1f03935f-5db5-5c2c-bbea-092b327ca8a7",
+   "start": 41.742,
+   "end": 49.883,
+   "used_as": "cell house: inner room",
+   "audio": "speech (room tone only)"
+  },
+  {
+   "id": "491529e4-d145-5c03-a0c9-d000db0f6fad",
+   "title": "Door to Heaven, The (1941)",
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/door-to-heaven-the?clip=491529e4-d145-5c03-a0c9-d000db0f6fad",
+   "start": 307.274,
+   "end": 328.929,
+   "used_as": "cell house: inner room",
+   "audio": "speech (room tone only)"
+  },
+  {
+   "id": "163bcd54-60f8-5249-82bc-90869592c7fe",
+   "title": "POTTERY, ca. 1926",
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/pottery-ca-1926-f631757e?clip=163bcd54-60f8-5249-82bc-90869592c7fe",
+   "start": 541.642,
+   "end": 549.816,
+   "used_as": "cell put: woman sets a cup on the wheel dish; cell refuse: the cup as a round thing",
+   "audio": "silent"
+  },
+  {
+   "id": "e617813e-f798-5784-a19e-9a059065911a",
+   "title": "Wallops Island launch facility (1965)",
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/wallops-island-launch-facility-f2d5fbed?clip=e617813e-f798-5784-a19e-9a059065911a",
+   "start": 568.093,
+   "end": 603.337,
+   "used_as": "cells put and refuse: the hand that carries, lets go and presses (hinged cut-out)",
+   "audio": "speech (handling/room tone only)"
+  },
+  {
+   "id": "983d6d92-e09d-59ae-b20b-6bbb1ec9f189",
+   "title": "Going Steady? (1951)",
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/going-steady?clip=983d6d92-e09d-59ae-b20b-6bbb1ec9f189",
+   "start": 534.834,
+   "end": 545.512,
+   "used_as": "cell refuse: hand mirror as a round thing; cell look-in: the face in the mirror",
+   "audio": "speech (room tone only)"
+  },
+  {
+   "id": "11bb2e14-0ce1-55e5-af10-8b4aeb36d9c1",
+   "title": "Have I Told You Lately That I Love You? (1958)",
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/have-i-told-you-lately-that-i-love-you-0e6a48dc?clip=11bb2e14-0ce1-55e5-af10-8b4aeb36d9c1",
+   "start": 438.071,
+   "end": 458.225,
+   "used_as": "cell refuse: record as a held-out round thing",
+   "audio": "none"
+  },
+  {
+   "id": "ce9c888a-5847-5b66-ba4b-1ec0afedc280",
+   "title": "Singing Wheels",
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/singing-wheels-3f98801a?clip=ce9c888a-5847-5b66-ba4b-1ec0afedc280",
+   "start": 159.927,
+   "end": 173.307,
+   "used_as": "cell refuse: lens ring as a held-out round thing; cell look-in: the rings of the port",
+   "audio": "none"
+  },
+  {
+   "id": "77a0080e-f3d9-5b73-9478-8673ddb3a392",
+   "title": "Let's Go To The Movies (1948)",
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/let-s-go-to-the-movies-90840c89?clip=77a0080e-f3d9-5b73-9478-8673ddb3a392",
+   "start": 475.676,
+   "end": 480.614,
+   "used_as": "cell turn: the hand that cranks; crank sound",
+   "audio": "sound"
+  },
+  {
+   "id": "7102b861-3ff9-5305-a672-ee93edc49815",
+   "title": "Key to Our Horizons (1952)",
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/key-to-our-horizons-d838fe71?clip=7102b861-3ff9-5305-a672-ee93edc49815",
+   "start": 50.284,
+   "end": 63.73,
+   "used_as": "cell look-in: box camera, hand capping the lens white; cap sound",
+   "audio": "sound"
+  },
+  {
+   "id": "76ebf219-39dc-56bb-8131-d7307506aaf2",
+   "title": "Restaurant Operator, The (1946)",
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/restaurant-operator-the-497709d7?clip=76ebf219-39dc-56bb-8131-d7307506aaf2",
+   "start": 218.051,
+   "end": 223.323,
+   "used_as": "sound candidate: kitchen knock/rattle for disc contacts",
+   "audio": "speech/sound"
+  }
+ ],
+ "acceptance": [
+  {
+   "id": "B1",
+   "kind": "blocking",
+   "evidence": "perceptually judged",
+   "text": "The sentence is enacted, not captioned: with sound off and no type, a stranger shown frame runs can say that a hand put a smaller round thing inside a larger one, let go, and it dropped and came to rest at the bottom touching at one place. Hand and disc are each at least a third of the frame at the moment of release, and the fall and rocking run for at least 24 distinct frames following the release continuously (no one-frame flip). No type appears before the end card."
+  },
+  {
+   "id": "B2",
+   "kind": "blocking",
+   "evidence": "perceptually judged",
+   "text": "Something could go otherwise and is seen to: the twin in cell refuse starts from pixel-identical first frames (measured: mean absolute difference 0) either side of a hard cut and ends in two different states, in one the disc resting inside, in the other the disc rolled away and the small hollow empty; the refusal is shown as a body pressing for at least 12 frames and a thing rolling off, and blind readers describe both outcomes."
+  },
+  {
+   "id": "B3",
+   "kind": "blocking",
+   "evidence": "measured",
+   "text": "The reserved absences stay empty: in every frame of the film where the hollow exists, the paper crescent (hollow minus ochre disc) holds only paper pixels (within 6 levels of paper on each channel, 2 px edge tolerance), and wherever the middle exists it holds only paper pixels. The audit is run on the final mp4's decoded frames using the event log's geometry and is reported per shot; the cap in cell look-in and the sixth press in cell house end on paper, not on a picture."
+  },
+  {
+   "id": "B4",
+   "kind": "blocking",
+   "evidence": "structurally verified",
+   "text": "Material is real and genuinely cut and animated: every on-screen element is a foraged archive cut-out or handmade cut paper built in code, each traced in the ledger to a source hash, interval and matte; no generated imagery, no text-to-speech, no look filters, no dissolves; each cell has at least one sequence animated frame by frame (hinged hand or frame-by-frame mattes) of at least 24 distinct frames; disc motion in cells put, refuse and turn is produced by the declared law from logged events, with rest contact error |c_in - c_host| - (R_host - r) under 1.5 px (measured)."
+  },
+  {
+   "id": "B5",
+   "kind": "blocking",
+   "evidence": "perceptually judged",
+   "text": "It holds beside the card: the last five seconds, set beside ref/card.png, show the same figure (four circles tangent at the bottom point, radii within 2 px of the stage geometry, black and ochre within 8 levels of the sampled colours), clean, with no hand, cut-out, smear or leftover, and the three lines of type taken from the plate; an independent critic judges the film stronger than a still of the card held for the same duration."
+  },
+  {
+   "id": "B6",
+   "kind": "blocking",
+   "evidence": "measured",
+   "text": "Format and life: 960x960, 24 fps, H.264 + AAC, 40-75 s, under 8 MB; hard cuts only; no span of the film longer than 3 s in which fewer than 24 distinct frames occur; no audio gap of digital silence longer than 0.25 s before the final out; shot scale changes at least twice in every cell."
+  },
+  {
+   "id": "A1",
+   "kind": "advisory",
+   "evidence": "perceptually judged",
+   "text": "In cell turn the inner world visibly arrives late and the two crank strengths end differently (settle versus over the top), and a blind reader says something like 'the inside one swings and catches up'."
+  },
+  {
+   "id": "A2",
+   "kind": "advisory",
+   "evidence": "perceptually judged",
+   "text": "Faces and hands are readable: the woman's thumb, the girl's face in the mirror and the capping hand are each legible in a single extracted frame without context."
+  },
+  {
+   "id": "A3",
+   "kind": "advisory",
+   "evidence": "structurally verified",
+   "text": "Every cast SCION's proof artefact exists under cells/<cell>/proof and is cited in proofs.json with its own pass/fail and control; any that failed is reported as failed, not dropped."
+  },
+  {
+   "id": "A4",
+   "kind": "advisory",
+   "evidence": "measured",
+   "text": "Committed folder under 50 MB; sound is at least 70 percent foraged by duration; hand mattes pass a halo audit (no paper-coloured or dark fringe wider than 2 px on 20 sampled frames)."
+  }
+ ],
+ "reader_questions": [
+  "Describe, in order, what the hands in this film do.",
+  "At some point the same action is tried twice. What is different the second time, and how does each attempt end?",
+  "Where does the smaller round thing end up when it is let go, and what does it do on the way?",
+  "Is there any place on screen that is kept empty throughout? Where?",
+  "When the large shape is moved, what does the shape inside it do?",
+  "What happens to the pictures inside the box the seated woman faces, and what happens to the room she is in?",
+  "What is the last thing a hand does before the final image, and what does the final image show?",
+  "In one sentence of your own, what is this film saying?"
+ ],
+ "intended_reading": "Hands put one thing inside another. A woman's thumb changes the room inside a television while her own room stays the same, until one press shows nothing. A hand lowers a smaller ochre disc into the hollow of a larger black one and lets go; it drops, rocks and rests at the bottom, touching at one point, with a band of bare paper around it and bare paper in its middle. The same reach is tried again with the big disc over the small hollow: it will not go in; the hand presses and the disc rolls away. Real round things (cup, mirror, record, lens ring) behave the same way. When a hand cranks the outer disc round, the inner one swings, lags and settles again; cranked hard it goes over the top first. The camera goes in through rings to a face in a mirror to a camera's lens, and a hand caps the lens white. The last image is the card's figure: a world resting inside a world, the gap and the centre left empty. Sentence: a world within a world is put there, rests there, cannot be turned inside out, and keeps an empty place at its centre.",
+ "cells": [
+  {
+   "name": "house",
+   "t": [
+    0,
+    9.5
+   ],
+   "scions": [
+    "B20",
+    "S093",
+    "S061"
+   ],
+   "task": "From Television Remote Control (Tuner) 1961 (5c34a4f6): full-frame establishing shot, then a CLOSE paper-stage shot built from frame-by-frame cut-outs of the woman's hand with the remote (hand at least a third of frame) and the television set. Each real thumb press (take the press frames from the source; drawing substitution thumb-up/thumb-down on a peg, exposure on twos) changes the room inside the set; her room never changes. B20: build it as a node network (pegs: set, screen-inset, hand; drawing substitutions; exposure sheet; palette) saved as scene.json with the screen inset as a matte node. S093: lay eight foraged interiors on a 3x3 grid of room cells and order the presses by knight's moves; on 3x3 the centre cell is unreachable by any knight move, so the ninth address has no room: on the sixth press shown, the set shows paper. Compute the strict tour and one exception branch (a single non-knight move into the centre) and keep an exception ledger; the film uses the strict branch. S061: the rooms and the acts in them are drawn from four lists (room, person, act, light) by a seeded sampler with the full trace kept; record which enumerated combinations exist as footage and were built and which were only enumerated. Each inner room plays at least 24 distinct frames with its own low sound cut hard at the press.",
+   "proof": "S093: tour legality validated by code (every consecutive pair a knight move; 8 cells visited; centre proven unreachable by exhaustive search) and compared with the exception branch, exceptions logged; S061: exact seed-to-score trace reproduces the room order, and the built/only-enumerated split is listed with no claim that an unbuilt room exists; B20: numerical invariant: the screen-inset matte never leaks outside the set's screen quad (0 inner-room pixels outside it on all frames) and the outer room's pixels outside the inset are identical across presses within a held pose. Silent textless frame run: a stranger says the thumb presses and the picture in the box changes while the room does not, and that the last press shows nothing."
+  },
+  {
+   "name": "put",
+   "t": [
+    9.5,
+    21
+   ],
+   "scions": [
+    "B32",
+    "S144",
+    "S155"
+   ],
+   "task": "Full-frame source: the woman sets a cup on the wheel dish (POTTERY ca. 1926, 163bcd54), at least 36 distinct frames. Hard cut to paper: the black disc with its hollow at card position. Build the Wallops hand (e617813e, 640x480) as a forward-kinematic cut-out: forearm, palm, thumb, finger group, cut by GrabCut from chosen frames with pivots and fixed bone lengths; it enters from the top, CLOSE, carrying the ochre disc (with its hanging paper middle) pinned to a fingertip anchor at the disc's upper edge, lowers it into the hollow, hesitates, opens. S144: discs and hollows are script objects with id, owner, state {held, falling, rocking, resting}, events {grab, release, contact, rest} and a permission rule (only the holder moves a held object; a hollow accepts only a smaller radius), run by a small event runtime at 24 ticks/s under the stage law. S155: the household act (put down, let go) writes a persistent consequence: the rest state saved as world.json is the start state of cells refuse and turn and of the end card; export the causal history (act, tick, consequence) and compare it with what the frames show. Cut CLOSE to WIDE on the rest.",
+   "proof": "B32: bone lengths constant to 0.5 px over all frames and the carried disc's anchor coincident with the fingertip anchor until the release tick (measured); moving the wrist moves palm, fingers and disc predictably (one logged test pose). S144: event dispatch test: release precedes falling precedes contact precedes rest in the log; a withheld test tries to move a held object from a non-holder and to place a larger radius in the hollow and both are rejected by the runtime; script reset restores the start state. S155: the persistent state written here is loaded byte-identically (hash) by cells refuse and turn; event truth versus narrative effect compared in a short table. Rest contact error under 1.5 px. Silent textless frame run: a stranger says a hand lowered a disc into a ring, let go, and it dropped and rocked to rest at the bottom."
+  },
+  {
+   "name": "refuse",
+   "t": [
+    21,
+    33
+   ],
+   "scions": [
+    "B54",
+    "S226",
+    "S086"
+   ],
+   "task": "The defining beat. S226: keep the event-world of the put (tick log, replay state) separate from camera edits and from the rendered frames. Replay it from world.json as run A (small into large: rests). Hard cut to the pixel-identical first frame. Fork the replay at the grab tick with one live command changed (the hand holds the black disc over the ochre disc's hollow): run B is computed, not drawn: the disc lands on the rim, the hand's wrist flexes and presses for at least 12 frames, the disc rocks on the rim, slides and rolls out of frame; the small hollow stays empty. S086: package what the film has made so far (the hand rig, the mattes, the law) as one instrument nest(host, guest) and use it on held-out real round things it was not built with: cup (163bcd54), hand mirror with the face (983d6d92), record (11bb2e14), lens ring (ce9c888a), each cut out by GrabCut with its radius measured from its matte; three trials on screen, each at least 1.2 s with the object at least a third of the frame; fit or refusal follows from the measured radii. B54: every cut-out and trial carries content hash, source id and interval, crop and matte, operation signatures and rights status in a derivative graph from archive frame to rendered shot.",
+   "proof": "S226: state hashes of runs A and B are identical at every tick before the fork and differ after it; the rendered mp4 of run A cannot accept the changed command while the retained event-world can (shown by the fork itself); event order preserved; execution trace, edit list and frames stored separately. S086: the instrument is one callable used unmodified on the four held-out objects (hash of the instrument file unchanged between the twin and the trials), compared with a control that composites the same objects by hand-set positions; the outcome table (pair, radii, fits or refused) is produced by the instrument. B54: one trial shot is rebuilt solely from its graph records and matches the committed frames (mean absolute difference under 1 level); no node lacks a source hash or rights status. First frames of A and B: mean absolute difference 0. Silent textless frame run: a stranger says the second time the big one would not go into the small one, the hand pushed, and it rolled away."
+  },
+  {
+   "name": "turn",
+   "t": [
+    33,
+    45
+   ],
+   "scions": [
+    "B44",
+    "S179",
+    "S226"
+   ],
+   "task": "Full-frame source: a hand cranks a reel (Let's Go To The Movies 1948, 77a0080e), at least 30 distinct frames, its own sound. Hard cut to paper, WIDE: the cranking hand, cut out frame by frame, sits at the black disc's edge; each real crank turn rolls the black disc along a ground line. Under the law the ochre disc is carried up the wall, lags, swings back past the bottom and settles, and its paper middle lags behind it in turn; the paper crescent swings round and never closes. The crank stops dead: overshoot and return. Second pass, hard crank: the inner disc goes over the top once before settling. S179: author the scene as layers (base geometry; hand time samples from the footage; physics time samples; a variant set {gentle, hard}; camera) with explicit strength order and prim paths, compose them by documented rules, and render the composed scene. B44: put ground, black disc, ochre disc, hand and a foreground strip of the reel on declared plane depths with parallax ratios; the camera tracks the roll and cuts once to CLOSE; no fog or blur (the card forbids it; say so). S226 (second role): one execution, two camera edits: WIDE and CLOSE are cut from the same event log, and the hard variant is a live command applied to the retained world.",
+   "proof": "S179: the composed scene is written to scene.json and round-tripped through a second minimal consumer (a PIL renderer beside the cv2 one); transforms of all prims agree to 0.5 px on sampled ticks and the list of relations the second consumer does not interpret (the law itself) is stated: scene description is not the behavioural engine. Overlapping layer opinions resolve by the declared order (one conflict test logged). B44: measured parallax displacement of each plane equals camera displacement times its declared ratio to 1 px; occlusion order hand over black over ochre is constant. S226: WIDE and CLOSE frames at the same tick reproject to the same world positions; gentle and hard variants share state up to the command tick. Invariant: |c_ochre - c_hollow| = R_hollow - r_ochre within 1.5 px on every frame, and the crescent audit of B3 passes while moving. Silent textless frame run: a stranger says turning the big one makes the inside one swing and settle, and harder sends it right round."
+  },
+  {
+   "name": "look-in",
+   "t": [
+    45,
+    55
+   ],
+   "scions": [
+    "B5",
+    "S117",
+    "S122"
+   ],
+   "task": "Full-frame source: the round port with rings within rings and truck wheels seen through it (Singing Wheels, ce9c888a). Cut the rings out as separate annular cut-outs on glass-plane depths. The camera moves in: rings pass the frame edge at different rates and reveal, in the opening, the girl's face in the round hand mirror (Going Steady? 1951, 983d6d92; face at least a third of frame, alive for at least 48 distinct frames); in through the mirror glass to the wooden box camera with its dark lens (Key to Our Horizons 1952, 7102b861); the hand comes in with the white cap and puts it on (the real frames, at least 30). Hard cut: the white disc is the paper middle of the rest figure at exactly its radius and position. B5: depth, occlusion and reveal carry the scene; planes with z distances, an exposure/focus schedule expressed only as which plane is cut sharp at paper scale (no diffusion, fog or glow: the card forbids them; record this as a declared departure), cut-out silhouettes of the rings, and depth audio (each layer's own track enters as its plane passes). S117: every inner picture is a transclusion: a span record (source hash, clip id, in and out frames, crop, permission) included by reference into its host aperture, never a copied file; build a span index and render from it. S122: the apparatus is in the picture (lens port, mirror, box camera, cap); keep a shot record (shot, depicted apparatus, source interval, edit, render) and let one cut expose its construction: the mirror's cut-out edge is shown as a paper cut against paper for at least 12 frames before the move goes through it.",
+   "proof": "B5: numerical invariant: each plane's screen scale equals f/(z - camera z) to 1 percent on sampled frames and nearer planes always occlude farther ones; the viewing judgement is whether the face is found behind the rings as a reveal. S117: test source-linked reuse: change one span's in-point in the index and rebuild: only that aperture's content changes; revoke one span's permission: the build refuses to render it and leaves the aperture as paper rather than an orphan copy; no accepted inner picture lacks a resolvable source span. S122: the shot record traces the capped-lens shot from recorded action (source interval) through each editorial transformation (crop, matte, plane, cut) to rendered frames; production records are kept distinct from the depicted apparatus. After the cut the middle passes the B3 audit. Silent textless frame run: a stranger says we go in through rings to a face in a mirror to a camera, and a hand covers the lens so the middle goes white."
+  }
+ ],
+ "editor": {
+  "scions": [
+   "B29",
+   "B30",
+   "B31",
+   "B54",
+   "S183",
+   "S215",
+   "S273",
+   "S274",
+   "S198"
+  ],
+  "task": "Assemble the five cells on hard cuts in timeline order with continuous foraged sound (room tone bridges, no digital silence), cut the end card (55-60 s): the rest figure from world.json at card geometry, clean, then the three lines of type as pixel crops from ref/card.png placed on three hard cuts. B29/B31: audit every matte (GrabCut seeds, trimap, decontaminated edges, halo check on paper and on black). B30: no SAM model is installed; mask proposals are GrabCut/cv2 with logged seeds and manual corrections, stated in the ledger. B54/S183/S215: one acyclic derivation ledger from archive file hash to final frame for every element, with losses recorded at each step, and credits.json. S273: constraint-to-proof table (each blocking condition, its proof scene, a control, a verdict). S274: registry of which SCION instruction version ran in which cell with which proof artefact and verdict; no SCION listed as run without an artefact. S198: preregister the twin's falsifier before render (if runs A and B end in the same state, or first frames differ, B2 fails) and run the silent textless cause test on each cell before assembly. Run the B3 reserved-zone audit and B6 format checks on the final mp4. Keep committed files under 50 MB."
+ },
+ "not_enacted": [
+  "Bolas 30 SAM 2 (backbone): no SAM model is installed; mask proposal, object ids and correction logging are done with GrabCut/cv2 and declared as such, so SAM 2 itself is not run.",
+  "Bolas 5 Yuri Norstein, partially: planes, z distances, occlusion, reveal, cut-out silhouettes and depth audio are run in cell look-in; diffusion, fog fields and soft focus are not, because the card's flat paper forbids them and a blur would be a filter faking a look.",
+  "Bolas 44 Multiplane Parallax, partially: plane depths, parallax ratios, occlusion edges and per-plane projection are run in cell turn; fog and focus curves are not, for the same reason.",
+  "S179 Composable Scene State, partially: layers, opinions, variants, time samples and a two-consumer round trip are enacted in JSON with our own composer; no OpenUSD library is used, so this is a local proof of the composition semantics, not USD interchange.",
+  "S144 Inhabited Script Objects, partially: object states, events, ownership and permission checks run in a local Python runtime; there is no persistent social world or other inhabitants, and no LSL version is pinned.",
+  "S155, S093, S061, S117, S122, S086, S226: each is enacted as a small local proof for this film only; their historical inquiries (original builds, Perec's preparatory grids, the House of Dust listing, Transquoter, a documented print, Smalltalk demonstrations, Nitsche's draft/final) are not attempted."
+ ],
+ "assignments": {
+  "B44": "cell turn",
+  "B5": "cell look-in",
+  "B32": "cell put (rig reused by refuse)",
+  "B20": "cell house",
+  "B54": "cell refuse and editor",
+  "S093": "cell house",
+  "S061": "cell house",
+  "S144": "cell put",
+  "S155": "cell put",
+  "S226": "cells refuse and turn",
+  "S086": "cell refuse",
+  "S179": "cell turn",
+  "S117": "cell look-in",
+  "S122": "cell look-in",
+  "backbone": "editor (B29,B30 declared not run,B31,B54,S183,S215,S273,S274,S198)"
+ }
+}

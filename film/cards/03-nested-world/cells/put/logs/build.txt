@@ -1,0 +1,228 @@
+iou 0.915941335190182
+min rms dB -37.85319137573242 contacts 14
+{
+ "B32": {
+  "bone_length_px_min_max": {
+   "forearm": [
+    140.08926,
+    140.08926
+   ],
+   "palm_k": [
+    85.14693,
+    85.14693
+   ],
+   "palm_t": [
+    57.00877,
+    57.00877
+   ],
+   "thumb": [
+    150.632,
+    150.632
+   ],
+   "fingers": [
+    205.97573,
+    205.97573
+   ]
+  },
+  "bone_length_max_variation_px": 0.0,
+  "joint_gap_max_px": {
+   "_wrist_gap": 0.0,
+   "_knuckle_gap": 0.0,
+   "_thumb_base_gap": 0.0
+  },
+  "anchor_vs_grip_max_px_until_release": 0.0,
+  "ticks_checked": 82,
+  "pixel_check": {
+   "frames": 54,
+   "max_centre_error_px_stage": 0.05,
+   "max_rim_to_grip_error_px_stage": 0.044
+  },
+  "test_pose_wrist_plus_10deg": {
+   "knuckle": {
+    "predicted": [
+     314.6,
+     159.751
+    ],
+    "fk": [
+     314.6,
+     159.751
+    ],
+    "moved_px": 14.84,
+    "error_px": 0.0
+   },
+   "thumb_tip": {
+    "predicted": [
+     343.917,
+     334.008
+    ],
+    "fk": [
+     343.917,
+     334.008
+    ],
+    "moved_px": 35.5,
+    "error_px": 0.0
+   },
+   "finger_tip": {
+    "predicted": [
+     300.162,
+     365.221
+    ],
+    "fk": [
+     300.162,
+     365.221
+    ],
+    "moved_px": 36.93,
+    "error_px": 0.0
+   },
+   "grip": {
+    "predicted": [
+     334.732,
+     323.442
+    ],
+    "fk": [
+     334.732,
+     323.442
+    ],
+    "moved_px": 33.08,
+    "error_px": 0.0
+   },
+   "disc_centre": {
+    "predicted": [
+     398.204,
+     442.816
+    ],
+    "fk": [
+     398.204,
+     442.816
+    ],
+    "moved_px": 56.58,
+    "error_px": 0.0
+   }
+  },
+  "forearm_unmoved_px": 0.0,
+  "pass": true
+ },
+ "S144": {
+  "ochre_event_order": [
+   [
+    0,
+    1,
+    "grab"
+   ],
+   [
+    82,
+    15,
+    "release"
+   ],
+   [
+    82,
+    16,
+    "falling"
+   ],
+   [
+    91,
+    17,
+    "contact"
+   ],
+   [
+    176,
+    18,
+    "rest"
+   ]
+  ],
+  "release<falling<contact<rest": true,
+  "withheld_non_holder_move": {
+   "tick": 0,
+   "actor": "intruder",
+   "command": "move",
+   "object": "ochre",
+   "reason": "only the holder (hand) moves a held object"
+  },
+  "object_moved_by_non_holder": false,
+  "withheld_larger_radius_into_hollow": {
+   "tick": 0,
+   "actor": "hand",
+   "command": "release",
+   "object": "big",
+   "reason": "hollow hollow refuses: radius 240.0 is not smaller than the hollow radius 189.6"
+  },
+  "larger_disc_state_after": "held",
+  "control_smaller_disc_release": "accepted",
+  "reset": {
+   "start_hash": "885908c920c0b3f8bd89c3265f1272dc5a5c2c96da5347d695c5d15a25f2eea2",
+   "hash_after_running": "ed51acb7069ac218938d20a5b49862aa666468eaca8663015f935ff3ec83a898",
+   "hash_after_reset": "885908c920c0b3f8bd89c3265f1272dc5a5c2c96da5347d695c5d15a25f2eea2",
+   "restored": true
+  },
+  "replay_deterministic_all_ticks": true,
+  "n_objects": 6,
+  "n_events_logged": 18,
+  "pass": true
+ },
+ "S155": {
+  "world_sha256": "45d9304dd5f994be2045d896e1a29394a71c8bab0ce963a720624e9fbae2844b",
+  "second_process_load_sha256": "45d9304dd5f994be2045d896e1a29394a71c8bab0ce963a720624e9fbae2844b",
+  "byte_identical_reload": true,
+  "downstream_cells_loading_it": "not verified here: cells refuse and turn are built by other makers; the loader and the hash are what this cell can prove",
+  "rest_error_px": {
+   "ochre_vs_card_rest": 0.009,
+   "middle_vs_card_rest": 0.719,
+   "ochre_tangency_gap": 0.0
+  },
+  "rest_measured_from_decoded_last_frame": {
+   "centre": [
+    477.32,
+    506.57
+   ],
+   "r": 135.68,
+   "bottom_y": 642.25,
+   "error_vs_T_px": 0.45
+  },
+  "final_states": {
+   "black": "fixed",
+   "hollow": "resting",
+   "middle": "rocking",
+   "ochre": "resting",
+   "stage": "fixed"
+  },
+  "pass": true
+ },
+ "frames": {
+  "source_shot_distinct_frames": 60,
+  "source_png_indices_unique": 60,
+  "fall_and_rock_distinct_frames_release_to_rest": 93,
+  "release_tick": 82,
+  "contact_tick": 91,
+  "rest_tick": 176,
+  "cut_wide_tick": 160,
+  "max_ochre_step_px_per_tick_after_release": 18.87,
+  "hand_px_at_release": 95826,
+  "hand_fraction_of_frame_area_at_release": 0.104,
+  "ochre_disc_diameter_fraction_of_frame_width_CLOSE": 0.479,
+  "reserved_zone_bad_px_total_rendered": 0
+ },
+ "mp4": {
+  "frames_decoded": 276,
+  "reserved_zone_bad_px_total_decoded": 31922,
+  "worst_frame_bad_px": 384,
+  "bad_px_total_with_3px_edge": 11161,
+  "bad_px_total_with_4px_edge": 5495,
+  "bytes": 1265491,
+  "streams": [
+   {
+    "codec_name": "h264",
+    "width": 960,
+    "height": 960,
+    "r_frame_rate": "24/1",
+    "duration": "11.500000",
+    "nb_frames": "276"
+   },
+   {
+    "codec_name": "aac",
+    "r_frame_rate": "0/0",
+    "duration": "11.500000",
+    "nb_frames": "541"
+   }
+  ]
+ }
+}

@@ -1,0 +1,406 @@
+{
+ "B17": [
+  {
+   "test": "assets used that are absent from cells/as-it-was",
+   "value": {
+    "sprites_loaded": 135,
+    "missing": [],
+    "draw_ids_not_in_kit": [],
+    "imread_calls_in_this_build": [
+     [
+      "02_strips.py",
+      "os.path.join(FR, '%04d.png' % i"
+     ],
+     [
+      "04_proof.py",
+      "os.path.join(CELL, n"
+     ],
+     [
+      "04_proof.py",
+      "os.path.join(FR, '%04d.png' % s['cell_frame']"
+     ],
+     [
+      "04_proof.py",
+      "fn"
+     ],
+     [
+      "04_proof.py",
+      "fn"
+     ]
+    ]
+   },
+   "threshold": "0 missing, 0 unknown ids; this build reads only its own rendered frames",
+   "passed": true,
+   "evidence": "structurally verified",
+   "note": "every pixel under rings and disc comes from kit.draw_* of cell 1; rings and disc from stage.py; the build has no matting or cutting code"
+  },
+  {
+   "test": "same templates re-rendered with one field changed (direction)",
+   "value": {
+    "frames": 128,
+    "layers_identical_to_scene": 128,
+    "order_exactly_reversed": true
+   },
+   "threshold": "all identical, order reversed",
+   "passed": true,
+   "evidence": "measured",
+   "note": "block(version, name, direction): the only argument that differs; no shape redrawn (layer hashes under rings and disc are equal frame for frame)"
+  },
+  {
+   "test": "frames shown in both versions are the same drawing",
+   "value": {
+    "run1_frames_in_both": 82,
+    "with_one_layer_hash": 82
+   },
+   "threshold": "equal",
+   "passed": true,
+   "evidence": "measured",
+   "note": ""
+  },
+  {
+   "test": "one filled body per frame",
+   "value": {
+    "frames": 240,
+    "frames_with_exactly_one_body_draw": 240
+   },
+   "threshold": "all",
+   "passed": true,
+   "evidence": "structurally verified",
+   "note": ""
+  },
+  {
+   "test": "body is the legible centre of the shot",
+   "value": {
+    "close-disc": {
+     "frames": 142,
+     "body_len_px": [
+      351.1,
+      373.7
+     ],
+     "off_centre_px": [
+      39,
+      443
+     ],
+     "pivot_in_frame": 142,
+     "behind_disc": 56
+    },
+    "wide": {
+     "frames": 40,
+     "body_len_px": [
+      134.0,
+      151.7
+     ],
+     "off_centre_px": [
+      269,
+      354
+     ],
+     "pivot_in_frame": 40,
+     "behind_disc": 0
+    },
+    "close-mast": {
+     "frames": 58,
+     "body_len_px": [
+      352.4,
+      387.1
+     ],
+     "off_centre_px": [
+      103,
+      139
+     ],
+     "pivot_in_frame": 58,
+     "behind_disc": 0
+    }
+   },
+   "threshold": "close: body >= 320 px; pivot in frame",
+   "passed": true,
+   "evidence": "measured (size, position); legibility perceptually judged by the maker from sheet.jpg",
+   "note": "close-mast: the body reads as a man, head, arms, legs. close-disc: the body is a soft grey diagonal (sunlit source frames printed down), readable as a body mainly because it moves; behind the disc for the frames counted. wide: body 112-152 px, small."
+  },
+  {
+   "test": "scene reversal with exit and re-entry",
+   "value": {
+    "first_frame_body_behind_disc": true,
+    "W_order_frames": 128,
+    "distinct_W_order_frames": 118
+   },
+   "threshold": ">= 60 distinct",
+   "passed": true,
+   "evidence": "measured",
+   "note": "frame 1176 opens with the body hidden behind the disc (where the previous cell left it); it comes back out feet first"
+  },
+  {
+   "test": "mouth shapes, phoneme chart, expression atlas, dialogue animation, four-figure argument proof scene",
+   "value": "NOT ENACTED",
+   "threshold": null,
+   "passed": null,
+   "evidence": "structurally verified",
+   "note": "there is no speech and no face at readable size in this film; only the shape kit, stage/blocking templates, re-blocking without redrawing and the exit/re-entry reversal are run"
+  }
+ ],
+ "S231": [
+  {
+   "test": "registry versions with named operations",
+   "value": [
+    {
+     "id": "W-asit",
+     "op": "first blocking: climb, stand, flight, entry, in trace order"
+    },
+    {
+     "id": "W-order",
+     "op": "ordering: the trace index runs downward inside every block"
+    },
+    {
+     "id": "W-again",
+     "op": "ordering restored; the world it runs in now has three rings and a full line of outlines"
+    },
+    {
+     "id": "V-plate",
+     "op": "deletion of succession: all phases on one plate"
+    },
+    {
+     "id": "V-grid",
+     "op": "deletion of place: each phase in its own cell on one pivot"
+    }
+   ],
+   "threshold": ">= 2",
+   "passed": true,
+   "evidence": "structurally verified",
+   "note": ""
+  },
+  {
+   "test": "act trace hash equal across versions",
+   "value": [
+    "cd7b44719e0d0f82c2b5332e3f1fc8e593d9f1f73b9e1088a7cea2b4fde357dd"
+   ],
+   "threshold": "one value",
+   "passed": true,
+   "evidence": "measured",
+   "note": "sha256 of the bytes of cells/as-it-was/trace.json, read at render and again at proof; this cell never writes that file"
+  },
+  {
+   "test": "drawn bodies sit on their trace positions",
+   "value": 0.636,
+   "threshold": "<= 1 px (screen pivot / close scale)",
+   "passed": true,
+   "evidence": "measured",
+   "note": ""
+  },
+  {
+   "test": "retained and omitted relations listed per version",
+   "value": true,
+   "threshold": "present",
+   "passed": true,
+   "evidence": "structurally verified",
+   "note": ""
+  },
+  {
+   "test": "no version claimed as the true one",
+   "value": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "threshold": "all false",
+   "passed": true,
+   "evidence": "structurally verified",
+   "note": ""
+  },
+  {
+   "test": "the SCION's acceptance priority: retrieve Goodman chapter one first",
+   "value": "NOT DONE",
+   "threshold": null,
+   "passed": null,
+   "evidence": "unknown",
+   "note": "the text is not available here; operation names are working labels only"
+  }
+ ],
+ "S233": [
+  {
+   "test": "three arrangement strips exist and differ",
+   "value": {
+    "files": [
+     "strip_plate.jpg",
+     "strip_grid.jpg",
+     "strip_reverse.jpg",
+     "reverse_projection.mp4"
+    ],
+    "sha": [
+     "6aa1f1962196",
+     "2e2af3bc4d3a",
+     "7bf246168d71"
+    ],
+    "mean_abs_diff_pairs": [
+     26.4,
+     36.6,
+     36.9
+    ]
+   },
+   "threshold": "all present, all different",
+   "passed": true,
+   "evidence": "measured",
+   "note": ""
+  },
+  {
+   "test": "order experiment: reversal changes the projection and the grid, not the plate",
+   "value": {
+    "plate": {
+     "ascending_sha": "6aa1f1962196ef30",
+     "descending_sha": "6aa1f1962196ef30",
+     "identical": true,
+     "mean_abs_diff": 0.0
+    },
+    "grid": {
+     "identical": false,
+     "mean_abs_diff": 17.963,
+     "note": "same 20 cells, places exchanged"
+    },
+    "projection": {
+     "identical": false,
+     "mean_abs_diff": 49.068,
+     "note": "same frames, succession exchanged"
+    }
+   },
+   "threshold": "plate identical; others differ",
+   "passed": true,
+   "evidence": "measured",
+   "note": ""
+  },
+  {
+   "test": "comparison table names one relation each shows that the others cannot",
+   "value": [
+    {
+     "a": "fixed plate",
+     "shows": "the whole path at once and speed as the spacing between bodies"
+    },
+    {
+     "a": "grid",
+     "shows": "the turn of the body alone, pose against pose at one scale on one pivot"
+    },
+    {
+     "a": "reverse projection",
+     "shows": "succession itself: the splash before the entry, the body arriving at the place it left"
+    }
+   ],
+   "threshold": "3 rows",
+   "passed": true,
+   "evidence": "structurally verified",
+   "note": ""
+  },
+  {
+   "test": "lineage claims marked",
+   "value": [
+    {
+     "site": "SITE-plate",
+     "status": "constructed analogy"
+    },
+    {
+     "site": "SITE-grid",
+     "status": "constructed analogy"
+    },
+    {
+     "site": "SITE-reverse",
+     "status": "constructed analogy"
+    }
+   ],
+   "threshold": "each constructed or documented",
+   "passed": true,
+   "evidence": "structurally verified",
+   "note": "all three are constructed analogies; none documented; no source consulted"
+  },
+  {
+   "test": "a reader of the silent strip says he is going back up to where he started",
+   "value": "maker: yes, read left to right: jets fall back, a grey body comes out of the disc, crosses back toward the mast past the outlines, puts its feet on the mast head. Independent reader: NOT RUN by the maker.",
+   "threshold": "independent reader",
+   "passed": null,
+   "evidence": "perceptually judged (maker only); independent reading unknown",
+   "note": ""
+  },
+  {
+   "test": "the SCION's acceptance priority: index the essays of Variantology 1 first",
+   "value": "NOT DONE",
+   "threshold": null,
+   "passed": null,
+   "evidence": "unknown",
+   "note": "volume not available here"
+  }
+ ],
+ "stage": [
+  {
+   "test": "disc within 6 levels of ochre (rendered frames, every 4th)",
+   "value": 0,
+   "threshold": 6,
+   "passed": true,
+   "evidence": "measured"
+  },
+  {
+   "test": "ring interiors hold only ring paper and green edge (pixels off the ring-paper-to-green line by more than 6 levels, resampling overshoot allowed along the line)",
+   "value": 0,
+   "threshold": 0,
+   "passed": true,
+   "evidence": "measured"
+  },
+  {
+   "test": "format",
+   "value": [
+    "h264,960,960,24/1,240",
+    "aac,0/0,470",
+    829572
+   ],
+   "threshold": "h264 960x960 24 fps 240 frames + aac",
+   "passed": true,
+   "evidence": "measured"
+  },
+  {
+   "test": "disc within 6 levels of ochre on frames decoded from clip.mp4",
+   "value": 19.0,
+   "threshold": 6,
+   "passed": false,
+   "evidence": "measured",
+   "note": "codec ringing; the editor re-encodes from frames"
+  },
+  {
+   "test": "distinct frames / shot scales / ring 4",
+   "value": {
+    "distinct": 154,
+    "of": 240,
+    "templates": [
+     "close-disc",
+     "close-mast",
+     "wide"
+    ],
+    "rings_at_1379": 3,
+    "rings_at_1380": 4,
+    "ring4_cell_frame": 204
+   },
+   "threshold": "no loop under 24 distinct; >= 2 scales; ring 4 at 1380",
+   "passed": true,
+   "evidence": "measured"
+  },
+  {
+   "test": "sound: no silence, reversal is a sample flip of the same stem",
+   "value": {
+    "longest_below_minus60_s": 0.0,
+    "min_block_dbfs": -48.4,
+    "flip_diff": 0.0,
+    "resynthesis_vs_cell1": {
+     "max_abs_diff": 4.6e-05,
+     "corr": 1.0,
+     "note": "16-bit quantisation is 0.00003"
+    },
+    "bed": "HANDMADE air bed of cell 1 (same samples, first 10 s), not reversed; no foraged candidate measured clean"
+   },
+   "threshold": "0 s; diff 0",
+   "passed": true,
+   "evidence": "measured (not listened to)"
+  },
+  {
+   "test": "type, black shapes, red on screen",
+   "value": "none drawn: the build has no text call and no colour but stage.PAPER, RING_PAPER, GREEN, OCHRE and the cut-outs' own greys",
+   "threshold": "none",
+   "passed": true,
+   "evidence": "structurally verified"
+  }
+ ]
+}

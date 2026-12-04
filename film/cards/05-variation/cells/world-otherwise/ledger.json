@@ -1,0 +1,111 @@
+{
+ "cell": "world-otherwise",
+ "matting_note": "No SAM model is installed. This cell does no matting at all: every cut-out is cell 1's (threshold, hand rules, cv2.grabCut, feathered alpha; see cells/as-it-was/ledger.json).",
+ "foraged": [
+  {
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "id": "55c605ed-9ddd-563f-89b4-acf69aaed8f6",
+   "title": "Century of Progress Exposition: Wings of a Century",
+   "year": 1933,
+   "source_url": "https://www.movingimagearchive.com/sources/century-of-progress-exposition-wings-of-a-century-95835f19?clip=55c605ed-9ddd-563f-89b4-acf69aaed8f6",
+   "start": 490.057,
+   "end": 519.786,
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/55c605ed-9ddd-563f-89b4-acf69aaed8f6.mp4",
+   "what_it_shows": "a man climbs a ladder mast, hangs out from its head, swan-dives (dark on bright sky, lit near the ground) into a round tank; tall splash; an attendant with his back to us; 320x240, 891 frames at 29.97, picture used without its audio stream",
+   "used_as": "via the cell-1 kit only: diver cut-outs (src frames 291-503), mast (330, 392), attendant (560-704 every 4th); nothing was cut in this cell"
+  }
+ ],
+ "foraged_measured_and_rejected": [
+  {
+   "id": "68ae3c9e",
+   "used_as": "NOT USED: candidate foraged sound bed, measured and rejected by the stated rule",
+   "measurement": {
+    "seconds": 24.13,
+    "rms_dbfs": -24.7,
+    "spectral_flatness_median": 0.145,
+    "tonal_peak_ratio_p90": 12.4,
+    "syllabic_3_8Hz_share": 0.268,
+    "accepted": false,
+    "file": "68ae3c9e-d8c4-549a-8b4b-cea4074d3ec6.mp4"
+   },
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified"
+  },
+  {
+   "id": "b8637147",
+   "used_as": "NOT USED: candidate foraged sound bed, measured and rejected by the stated rule",
+   "measurement": {
+    "seconds": 4.25,
+    "rms_dbfs": -20.7,
+    "spectral_flatness_median": 0.023,
+    "tonal_peak_ratio_p90": 10.8,
+    "syllabic_3_8Hz_share": 0.242,
+    "accepted": false,
+    "file": "b8637147-b650-51d8-8562-5880c396f8cd.mp4"
+   },
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified"
+  },
+  {
+   "id": "965fd226",
+   "used_as": "NOT USED: candidate foraged sound bed, measured and rejected by the stated rule",
+   "measurement": {
+    "seconds": 4.95,
+    "rms_dbfs": -25.5,
+    "spectral_flatness_median": 0.014,
+    "tonal_peak_ratio_p90": 18.8,
+    "syllabic_3_8Hz_share": 0.302,
+    "accepted": false,
+    "file": "965fd226-411e-5652-b8d8-23ec96c57835.mp4"
+   },
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified"
+  }
+ ],
+ "handmade": [
+  {
+   "what": "paper field, ochre disc, rings 1-4",
+   "how": "stage.py (frozen), drawn last; ring 4 appears at global frame 1380"
+  },
+  {
+   "what": "open green outlines",
+   "how": "kit.draw_outline of cell 1 on the same mattes"
+  },
+  {
+   "what": "splash",
+   "how": "kit.draw_splash of cell 1 (seed 5), played down from t=33 to 0 and later up from 0"
+  },
+  {
+   "what": "blocking",
+   "how": "build/grammar.py: three stage templates, three blocking templates, five blocks, one direction field"
+  },
+  {
+   "what": "sound",
+   "how": "build/03_sound.py: cell 1's wind, splash and ring tone resynthesised sample for sample (checked against cell 1's wav), the block segments laid in, reversed by np.flip where direction is -1; cell 1's air bed; 6 ms fades at cuts; wav kept only under sources/"
+  },
+  {
+   "what": "off-screen strips",
+   "how": "build/02_strips.py: fixed plate (per-pixel minimum of 20 body layers), grid (20 cells on one pivot, green rule lines), reverse projection (frames of the scene)"
+  },
+  {
+   "what": "layers/*.png",
+   "how": "RGBA compositions of kit shapes in a stage template (difference of a white and a black render); not new cut-outs"
+  }
+ ],
+ "derivation": [
+  "archive clip 55c605ed -> cells/as-it-was (frames, mattes, kit.json, trace.json): see that ledger",
+  "grammar.py: schedule() maps every film frame to (block, template, run-1 frame, trace id)",
+  "01_render.py: layer(f1, template) -> kit.finish(global frame) -> sources/world-otherwise/frames-out; trace.json, render_log.json, assets_used.json",
+  "03_sound.py -> sources/world-otherwise/sound.wav; sound.json",
+  "ffmpeg libx264 crf 18 + aac 128k -> clip.mp4 (= scene.mp4)",
+  "02_strips.py -> strip_plate.jpg, strip_grid.jpg, strip_reverse.jpg (= strip.jpg), reverse_projection.mp4, constellation.json",
+  "04_proof.py -> registry.json, style_bible.json, proof.json, sheet.jpg, layers/, ledger.json"
+ ],
+ "per_element": "trace.json: for every frame the block, version, template, camera, run-1 frame, trace id, layer hash and frame hash. render_log.json: every draw call with its trace id. assets_used.json: every sprite file loaded.",
+ "asset_diff": {
+  "sprites_loaded": 135,
+  "all_under": "cells/as-it-was/layers",
+  "missing_there": []
+ }
+}
