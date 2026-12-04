@@ -1,0 +1,1121 @@
+{
+ "note": "Repair r1 of the arm. The source frame's bottom edge cuts the forearm on the low poses and the camera pushes in, so a forearm cut from\nthe footage changes length from pose to pose (critic, r0). Here: (1) FIST: from each grabCut cut-out (cut_hand.py) keep only what lies within\nRC px of the fist centre, drop the dark shadow pixels grabCut let in, keep the largest piece. (2) SLEEVE: one handmade cut-paper sleeve shape,\nfilled with archive film of the same woman's striped blouse (clip frame 1), long enough to run off the frame on every pose.\nWrites layers/fist_XX.png, layers/sleeve.png, layers/arm_track.json.",
+ "rc_px": 96.0,
+ "dark_threshold": 95,
+ "sleeve": {
+  "file": "layers/sleeve.png",
+  "anchor": [
+   0.0,
+   95.0
+  ],
+  "length": 1100,
+  "cuff_width": 112,
+  "texture": "clip 77a0080e frame 1, x 2..58, y 118..236 (the blouse), rotated 90 deg, mirrored-tiled, tone curve gamma 1.95"
+ },
+ "frames": [
+  {
+   "src_frame": 0,
+   "file": "layers/fist_00.png",
+   "size": [
+    155,
+    126
+   ],
+   "fist": [
+    83.63,
+    34.87
+   ],
+   "grip": [
+    79.39,
+    -1.59
+   ],
+   "hub": [
+    96.03,
+    -85.08
+   ],
+   "crank_angle_unwrapped": 1.7674,
+   "area": 10842,
+   "sha256": "637ce7f5eefa90ce"
+  },
+  {
+   "src_frame": 1,
+   "file": "layers/fist_01.png",
+   "size": [
+    156,
+    126
+   ],
+   "fist": [
+    83.82,
+    35.01
+   ],
+   "grip": [
+    79.4,
+    -1.43
+   ],
+   "hub": [
+    94.94,
+    -83.21
+   ],
+   "crank_angle_unwrapped": 1.7586,
+   "area": 10822,
+   "sha256": "6244d6beea2f7226"
+  },
+  {
+   "src_frame": 2,
+   "file": "layers/fist_02.png",
+   "size": [
+    190,
+    152
+   ],
+   "fist": [
+    94.56,
+    57.66
+   ],
+   "grip": [
+    96.11,
+    41.27
+   ],
+   "hub": [
+    85.38,
+    -27.15
+   ],
+   "crank_angle_unwrapped": 1.4155,
+   "area": 18015,
+   "sha256": "fd130f489239c05a"
+  },
+  {
+   "src_frame": 3,
+   "file": "layers/fist_03.png",
+   "size": [
+    156,
+    161
+   ],
+   "fist": [
+    90.46,
+    65.38
+   ],
+   "grip": [
+    100.56,
+    53.1
+   ],
+   "hub": [
+    131.16,
+    15.11
+   ],
+   "crank_angle_unwrapped": 2.2486,
+   "area": 16316,
+   "sha256": "fed8a755e94e6e1b"
+  },
+  {
+   "src_frame": 4,
+   "file": "layers/fist_04.png",
+   "size": [
+    155,
+    164
+   ],
+   "fist": [
+    90.13,
+    68.08
+   ],
+   "grip": [
+    104.93,
+    61.51
+   ],
+   "hub": [
+    167.48,
+    37.35
+   ],
+   "crank_angle_unwrapped": 2.7729,
+   "area": 16410,
+   "sha256": "6f2a007e4213faba"
+  },
+  {
+   "src_frame": 5,
+   "file": "layers/fist_05.png",
+   "size": [
+    141,
+    154
+   ],
+   "fist": [
+    79.03,
+    60.25
+   ],
+   "grip": [
+    91.95,
+    51.64
+   ],
+   "hub": [
+    188.14,
+    22.19
+   ],
+   "crank_angle_unwrapped": 2.8442,
+   "area": 11765,
+   "sha256": "1f36a5754d28a23a"
+  },
+  {
+   "src_frame": 6,
+   "file": "layers/fist_06.png",
+   "size": [
+    115,
+    153
+   ],
+   "fist": [
+    74.04,
+    57.62
+   ],
+   "grip": [
+    99.0,
+    50.71
+   ],
+   "hub": [
+    221.33,
+    19.42
+   ],
+   "crank_angle_unwrapped": 2.8913,
+   "area": 10251,
+   "sha256": "ad9af46cbc66fd86"
+  },
+  {
+   "src_frame": 7,
+   "file": "layers/fist_07.png",
+   "size": [
+    135,
+    163
+   ],
+   "fist": [
+    74.59,
+    66.93
+   ],
+   "grip": [
+    93.1,
+    60.2
+   ],
+   "hub": [
+    242.86,
+    25.84
+   ],
+   "crank_angle_unwrapped": 2.9162,
+   "area": 14067,
+   "sha256": "4c605c5a94491637"
+  },
+  {
+   "src_frame": 8,
+   "file": "layers/fist_08.png",
+   "size": [
+    125,
+    161
+   ],
+   "fist": [
+    68.83,
+    64.24
+   ],
+   "grip": [
+    87.53,
+    53.3
+   ],
+   "hub": [
+    264.92,
+    -9.35
+   ],
+   "crank_angle_unwrapped": 2.802,
+   "area": 13359,
+   "sha256": "f54bc549921b0a1a"
+  },
+  {
+   "src_frame": 9,
+   "file": "layers/fist_09.png",
+   "size": [
+    120,
+    159
+   ],
+   "fist": [
+    67.72,
+    62.56
+   ],
+   "grip": [
+    85.78,
+    47.62
+   ],
+   "hub": [
+    275.33,
+    -58.95
+   ],
+   "crank_angle_unwrapped": 2.6295,
+   "area": 12987,
+   "sha256": "7b2e5aa240f69506"
+  },
+  {
+   "src_frame": 10,
+   "file": "layers/fist_10.png",
+   "size": [
+    111,
+    145
+   ],
+   "fist": [
+    61.43,
+    50.99
+   ],
+   "grip": [
+    79.79,
+    32.19
+   ],
+   "hub": [
+    269.26,
+    -104.75
+   ],
+   "crank_angle_unwrapped": 2.5157,
+   "area": 10084,
+   "sha256": "0cf152db198fb6c3"
+  },
+  {
+   "src_frame": 11,
+   "file": "layers/fist_11.png",
+   "size": [
+    109,
+    141
+   ],
+   "fist": [
+    65.51,
+    47.56
+   ],
+   "grip": [
+    82.74,
+    23.92
+   ],
+   "hub": [
+    256.14,
+    -150.17
+   ],
+   "crank_angle_unwrapped": 2.3541,
+   "area": 8698,
+   "sha256": "d96a3ceff9edfbac"
+  },
+  {
+   "src_frame": 12,
+   "file": "layers/fist_12.png",
+   "size": [
+    121,
+    148
+   ],
+   "fist": [
+    71.44,
+    51.99
+   ],
+   "grip": [
+    86.21,
+    28.62
+   ],
+   "hub": [
+    251.35,
+    -149.39
+   ],
+   "crank_angle_unwrapped": 2.3187,
+   "area": 12417,
+   "sha256": "5e625097d2254073"
+  },
+  {
+   "src_frame": 13,
+   "file": "layers/fist_13.png",
+   "size": [
+    130,
+    145
+   ],
+   "fist": [
+    77.62,
+    48.05
+   ],
+   "grip": [
+    94.46,
+    23.49
+   ],
+   "hub": [
+    219.1,
+    -180.63
+   ],
+   "crank_angle_unwrapped": 2.119,
+   "area": 12438,
+   "sha256": "ec030063d822cd62"
+  },
+  {
+   "src_frame": 14,
+   "file": "layers/fist_14.png",
+   "size": [
+    141,
+    146
+   ],
+   "fist": [
+    84.67,
+    49.31
+   ],
+   "grip": [
+    97.64,
+    25.91
+   ],
+   "hub": [
+    179.59,
+    -192.87
+   ],
+   "crank_angle_unwrapped": 1.9291,
+   "area": 12811,
+   "sha256": "ea0eee737e3e518d"
+  },
+  {
+   "src_frame": 15,
+   "file": "layers/fist_15.png",
+   "size": [
+    136,
+    142
+   ],
+   "fist": [
+    87.29,
+    55.91
+   ],
+   "grip": [
+    96.48,
+    32.15
+   ],
+   "hub": [
+    168.61,
+    -197.92
+   ],
+   "crank_angle_unwrapped": 1.8746,
+   "area": 11168,
+   "sha256": "5d5853d6b5231e80"
+  },
+  {
+   "src_frame": 16,
+   "file": "layers/fist_16.png",
+   "size": [
+    151,
+    148
+   ],
+   "fist": [
+    90.21,
+    56.17
+   ],
+   "grip": [
+    97.6,
+    38.36
+   ],
+   "hub": [
+    137.17,
+    -179.17
+   ],
+   "crank_angle_unwrapped": 1.7508,
+   "area": 13004,
+   "sha256": "6eb9989a6515bfee"
+  },
+  {
+   "src_frame": 17,
+   "file": "layers/fist_17.png",
+   "size": [
+    157,
+    151
+   ],
+   "fist": [
+    91.94,
+    56.23
+   ],
+   "grip": [
+    96.28,
+    38.09
+   ],
+   "hub": [
+    110.06,
+    -146.84
+   ],
+   "crank_angle_unwrapped": 1.6451,
+   "area": 14638,
+   "sha256": "4fead111814cf2ae"
+  },
+  {
+   "src_frame": 18,
+   "file": "layers/fist_18.png",
+   "size": [
+    190,
+    153
+   ],
+   "fist": [
+    93.4,
+    57.31
+   ],
+   "grip": [
+    96.65,
+    41.48
+   ],
+   "hub": [
+    92.89,
+    -95.12
+   ],
+   "crank_angle_unwrapped": 1.5432,
+   "area": 16728,
+   "sha256": "58a0e9c34ec77b8a"
+  },
+  {
+   "src_frame": 19,
+   "file": "layers/fist_19.png",
+   "size": [
+    188,
+    148
+   ],
+   "fist": [
+    94.62,
+    53.66
+   ],
+   "grip": [
+    96.55,
+    36.3
+   ],
+   "hub": [
+    84.66,
+    -45.0
+   ],
+   "crank_angle_unwrapped": 1.4254,
+   "area": 18042,
+   "sha256": "7be96d74a9799e17"
+  },
+  {
+   "src_frame": 20,
+   "file": "layers/fist_20.png",
+   "size": [
+    134,
+    135
+   ],
+   "fist": [
+    88.35,
+    45.9
+   ],
+   "grip": [
+    91.55,
+    19.8
+   ],
+   "hub": [
+    102.37,
+    -42.69
+   ],
+   "crank_angle_unwrapped": 1.7421,
+   "area": 10798,
+   "sha256": "bff1bee72a598ed2"
+  },
+  {
+   "src_frame": 21,
+   "file": "layers/fist_21.png",
+   "size": [
+    152,
+    148
+   ],
+   "fist": [
+    88.44,
+    55.66
+   ],
+   "grip": [
+    100.18,
+    42.52
+   ],
+   "hub": [
+    128.61,
+    -3.99
+   ],
+   "crank_angle_unwrapped": 2.1193,
+   "area": 11654,
+   "sha256": "13933c8334e22287"
+  },
+  {
+   "src_frame": 22,
+   "file": "layers/fist_22.png",
+   "size": [
+    153,
+    161
+   ],
+   "fist": [
+    92.75,
+    65.05
+   ],
+   "grip": [
+    105.02,
+    55.05
+   ],
+   "hub": [
+    151.79,
+    26.3
+   ],
+   "crank_angle_unwrapped": 2.59,
+   "area": 16718,
+   "sha256": "db249b7f4558ff17"
+  },
+  {
+   "src_frame": 23,
+   "file": "layers/fist_23.png",
+   "size": [
+    155,
+    168
+   ],
+   "fist": [
+    94.73,
+    73.83
+   ],
+   "grip": [
+    111.79,
+    68.63
+   ],
+   "hub": [
+    187.3,
+    43.58
+   ],
+   "crank_angle_unwrapped": 2.8216,
+   "area": 16501,
+   "sha256": "ab4feda9ef1a8094"
+  },
+  {
+   "src_frame": 24,
+   "file": "layers/fist_24.png",
+   "size": [
+    137,
+    164
+   ],
+   "fist": [
+    79.48,
+    67.6
+   ],
+   "grip": [
+    97.68,
+    62.24
+   ],
+   "hub": [
+    234.15,
+    35.05
+   ],
+   "crank_angle_unwrapped": 2.9451,
+   "area": 14790,
+   "sha256": "c2af6b483b0f1991"
+  },
+  {
+   "src_frame": 25,
+   "file": "layers/fist_25.png",
+   "size": [
+    120,
+    166
+   ],
+   "fist": [
+    68.97,
+    69.2
+   ],
+   "grip": [
+    83.6,
+    59.37
+   ],
+   "hub": [
+    251.54,
+    9.52
+   ],
+   "crank_angle_unwrapped": 2.8531,
+   "area": 12443,
+   "sha256": "f1d206b983b8e792"
+  },
+  {
+   "src_frame": 26,
+   "file": "layers/fist_26.png",
+   "size": [
+    123,
+    160
+   ],
+   "fist": [
+    70.33,
+    63.74
+   ],
+   "grip": [
+    88.53,
+    52.37
+   ],
+   "hub": [
+    278.87,
+    -36.43
+   ],
+   "crank_angle_unwrapped": 2.7051,
+   "area": 12806,
+   "sha256": "545371526b5bb373"
+  },
+  {
+   "src_frame": 27,
+   "file": "layers/fist_27.png",
+   "size": [
+    124,
+    163
+   ],
+   "fist": [
+    68.92,
+    66.42
+   ],
+   "grip": [
+    87.58,
+    55.24
+   ],
+   "hub": [
+    276.13,
+    -34.78
+   ],
+   "crank_angle_unwrapped": 2.6961,
+   "area": 13750,
+   "sha256": "88e3281e91d81c2a"
+  },
+  {
+   "src_frame": 28,
+   "file": "layers/fist_28.png",
+   "size": [
+    123,
+    157
+   ],
+   "fist": [
+    69.69,
+    60.46
+   ],
+   "grip": [
+    87.88,
+    42.92
+   ],
+   "hub": [
+    282.73,
+    -84.14
+   ],
+   "crank_angle_unwrapped": 2.5638,
+   "area": 13360,
+   "sha256": "d6817e8e3825b330"
+  },
+  {
+   "src_frame": 29,
+   "file": "layers/fist_29.png",
+   "size": [
+    124,
+    150
+   ],
+   "fist": [
+    74.32,
+    53.71
+   ],
+   "grip": [
+    91.01,
+    32.87
+   ],
+   "hub": [
+    276.86,
+    -134.11
+   ],
+   "crank_angle_unwrapped": 2.4096,
+   "area": 13240,
+   "sha256": "ba466771df4734ca"
+  },
+  {
+   "src_frame": 30,
+   "file": "layers/fist_30.png",
+   "size": [
+    108,
+    138
+   ],
+   "fist": [
+    72.79,
+    45.7
+   ],
+   "grip": [
+    86.95,
+    16.67
+   ],
+   "hub": [
+    257.73,
+    -175.69
+   ],
+   "crank_angle_unwrapped": 2.2969,
+   "area": 8875,
+   "sha256": "edc252338f8c6020"
+  },
+  {
+   "src_frame": 31,
+   "file": "layers/fist_31.png",
+   "size": [
+    116,
+    109
+   ],
+   "fist": [
+    77.96,
+    46.28
+   ],
+   "grip": [
+    94.06,
+    17.33
+   ],
+   "hub": [
+    228.54,
+    -204.67
+   ],
+   "crank_angle_unwrapped": 2.1154,
+   "area": 7446,
+   "sha256": "f0bb81a9fbd6994c"
+  },
+  {
+   "src_frame": 32,
+   "file": "layers/fist_32.png",
+   "size": [
+    138,
+    112
+   ],
+   "fist": [
+    86.26,
+    43.95
+   ],
+   "grip": [
+    99.24,
+    16.78
+   ],
+   "hub": [
+    208.08,
+    -200.07
+   ],
+   "crank_angle_unwrapped": 2.0361,
+   "area": 10367,
+   "sha256": "8293ec40386b179b"
+  },
+  {
+   "src_frame": 33,
+   "file": "layers/fist_33.png",
+   "size": [
+    144,
+    108
+   ],
+   "fist": [
+    90.52,
+    44.18
+   ],
+   "grip": [
+    100.15,
+    15.02
+   ],
+   "hub": [
+    160.17,
+    -201.87
+   ],
+   "crank_angle_unwrapped": 1.8407,
+   "area": 10379,
+   "sha256": "0d10c9df188df127"
+  },
+  {
+   "src_frame": 34,
+   "file": "layers/fist_34.png",
+   "size": [
+    149,
+    136
+   ],
+   "fist": [
+    92.07,
+    48.83
+   ],
+   "grip": [
+    97.49,
+    22.48
+   ],
+   "hub": [
+    122.38,
+    -173.09
+   ],
+   "crank_angle_unwrapped": 1.6974,
+   "area": 13683,
+   "sha256": "25404c13ffa772b8"
+  },
+  {
+   "src_frame": 35,
+   "file": "layers/fist_35.png",
+   "size": [
+    150,
+    136
+   ],
+   "fist": [
+    93.17,
+    48.79
+   ],
+   "grip": [
+    97.79,
+    23.62
+   ],
+   "hub": [
+    120.74,
+    -171.51
+   ],
+   "crank_angle_unwrapped": 1.6879,
+   "area": 13024,
+   "sha256": "0d7db784e5d75020"
+  },
+  {
+   "src_frame": 36,
+   "file": "layers/fist_36.png",
+   "size": [
+    142,
+    122
+   ],
+   "fist": [
+    87.91,
+    28.33
+   ],
+   "grip": [
+    82.64,
+    -11.12
+   ],
+   "hub": [
+    97.23,
+    -124.34
+   ],
+   "crank_angle_unwrapped": 1.699,
+   "area": 10814,
+   "sha256": "86f5a7030ab8606d"
+  },
+  {
+   "src_frame": 37,
+   "file": "layers/fist_37.png",
+   "size": [
+    156,
+    154
+   ],
+   "fist": [
+    92.96,
+    57.56
+   ],
+   "grip": [
+    94.5,
+    39.12
+   ],
+   "hub": [
+    103.86,
+    -69.78
+   ],
+   "crank_angle_unwrapped": 1.6564,
+   "area": 16631,
+   "sha256": "ac34985a9e6d8c01"
+  },
+  {
+   "src_frame": 38,
+   "file": "layers/fist_38.png",
+   "size": [
+    156,
+    157
+   ],
+   "fist": [
+    93.34,
+    60.49
+   ],
+   "grip": [
+    98.26,
+    45.55
+   ],
+   "hub": [
+    119.82,
+    -16.82
+   ],
+   "crank_angle_unwrapped": 1.9035,
+   "area": 16941,
+   "sha256": "d00cc99778cf0fbd"
+  },
+  {
+   "src_frame": 39,
+   "file": "layers/fist_39.png",
+   "size": [
+    154,
+    159
+   ],
+   "fist": [
+    93.27,
+    62.25
+   ],
+   "grip": [
+    105.06,
+    52.09
+   ],
+   "hub": [
+    151.92,
+    21.72
+   ],
+   "crank_angle_unwrapped": 2.5666,
+   "area": 17209,
+   "sha256": "92492462dbf25789"
+  },
+  {
+   "src_frame": 40,
+   "file": "layers/fist_40.png",
+   "size": [
+    159,
+    145
+   ],
+   "fist": [
+    93.61,
+    59.59
+   ],
+   "grip": [
+    112.45,
+    48.55
+   ],
+   "hub": [
+    153.36,
+    16.66
+   ],
+   "crank_angle_unwrapped": 2.4797,
+   "area": 13023,
+   "sha256": "4ff718f48fded7d4"
+  },
+  {
+   "src_frame": 41,
+   "file": "layers/fist_41.png",
+   "size": [
+    150,
+    154
+   ],
+   "fist": [
+    88.27,
+    65.03
+   ],
+   "grip": [
+    107.5,
+    67.47
+   ],
+   "hub": [
+    214.14,
+    24.78
+   ],
+   "crank_angle_unwrapped": 2.7609,
+   "area": 12994,
+   "sha256": "62f82712b7806e0d"
+  },
+  {
+   "src_frame": 42,
+   "file": "layers/fist_42.png",
+   "size": [
+    164,
+    174
+   ],
+   "fist": [
+    95.7,
+    81.22
+   ],
+   "grip": [
+    115.06,
+    76.82
+   ],
+   "hub": [
+    224.45,
+    48.1
+   ],
+   "crank_angle_unwrapped": 2.8847,
+   "area": 16816,
+   "sha256": "b9243f497637db37"
+  },
+  {
+   "src_frame": 43,
+   "file": "layers/fist_43.png",
+   "size": [
+    141,
+    168
+   ],
+   "fist": [
+    84.25,
+    71.27
+   ],
+   "grip": [
+    103.9,
+    65.24
+   ],
+   "hub": [
+    282.1,
+    27.81
+   ],
+   "crank_angle_unwrapped": 2.9345,
+   "area": 15652,
+   "sha256": "2dbe2613331bc682"
+  },
+  {
+   "src_frame": 44,
+   "file": "layers/fist_44.png",
+   "size": [
+    133,
+    163
+   ],
+   "fist": [
+    76.02,
+    66.71
+   ],
+   "grip": [
+    96.18,
+    58.08
+   ],
+   "hub": [
+    306.88,
+    -18.89
+   ],
+   "crank_angle_unwrapped": 2.7913,
+   "area": 14995,
+   "sha256": "dad50116db07d88b"
+  },
+  {
+   "src_frame": 45,
+   "file": "layers/fist_45.png",
+   "size": [
+    125,
+    153
+   ],
+   "fist": [
+    71.78,
+    56.23
+   ],
+   "grip": [
+    93.18,
+    43.79
+   ],
+   "hub": [
+    316.0,
+    -67.8
+   ],
+   "crank_angle_unwrapped": 2.6773,
+   "area": 13256,
+   "sha256": "11166cc5fcf40aa7"
+  },
+  {
+   "src_frame": 46,
+   "file": "layers/fist_46.png",
+   "size": [
+    118,
+    145
+   ],
+   "fist": [
+    71.52,
+    48.94
+   ],
+   "grip": [
+    92.3,
+    32.18
+   ],
+   "hub": [
+    313.66,
+    -120.71
+   ],
+   "crank_angle_unwrapped": 2.5371,
+   "area": 12185,
+   "sha256": "da15c9d99224adc8"
+  },
+  {
+   "src_frame": 47,
+   "file": "layers/fist_47.png",
+   "size": [
+    127,
+    151
+   ],
+   "fist": [
+    71.75,
+    54.7
+   ],
+   "grip": [
+    90.9,
+    36.24
+   ],
+   "hub": [
+    308.85,
+    -117.44
+   ],
+   "crank_angle_unwrapped": 2.5275,
+   "area": 13809,
+   "sha256": "83ae2eeded158722"
+  }
+ ]
+}

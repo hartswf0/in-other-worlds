@@ -17,13 +17,15 @@ def put(sig,at,gain=1.0):
     if n>0: out[at:at+n]+=sig[:n]*gain
 def fade(s,ms=4):
     k=int(SR*ms/1000); s=s.copy(); r=np.linspace(0,1,k); s[:k]*=r; s[-k:]*=r[::-1]; return s
-put(fade(clip[:int(2.5*SR)]),0)
-loop=fade(clip[int(7/29.97*SR):int(43/29.97*SR)]); tone=fade(clip[int(3.3*SR):int(4.9*SR)],30)
+put(fade(clip[:int(2.5*SR)]),0)      # sync sound of the source shot, untouched
+loop=fade(clip[int(7/29.97*SR):int(31/29.97*SR)])     # 0.234..1.034 s: the stretch with no pitched voiced bursts (see world/voicing.json)
+t0=clip[int(3.38*SR):int(3.78*SR)]; tone=fade(np.concatenate([t0,t0[::-1],t0,t0[::-1]]),30)   # unvoiced room noise, forward/backward so the 0.4 s piece does not tick
 P0=int(2.5*SR); tick=lambda t:P0+int(t/24*SR)
 # crank spans from the event log
 spans=[]; on=None
 for r in log[1:]:
-    if r['rate']>0 and on is None: on=(r['tick']-1,r['rate'])
+    if r['rate']>0 and on is None: on=[r['tick']-1,r['rate']]
+    if on is not None: on[1]=max(on[1],r['rate'])
     if r['rate']==0 and on is not None: spans.append((on[0],r['tick']-1,on[1])); on=None
 for a,b,rate in spans:
     seg=np.zeros(int((b-a)/24*SR),np.float32); offs=[0] if rate<1.5 else [0,len(loop)//4]
@@ -45,7 +47,9 @@ rel=np.array([math.hypot(r['ochre'][0]-r['hollow'][0],r['ochre'][1]-r['hollow'][
 ang=np.unwrap([math.atan2(r['ochre'][0]-r['hollow'][0],r['ochre'][1]-r['hollow'][1]) for r in log]); sw=np.abs(np.gradient(ang))*24
 env_v=np.interp(tt,np.arange(len(v)),v)/820; env_s=np.interp(tt,np.arange(len(sw)),sw)/12
 rattle=band(noise,140,900)*env_v*0.10+band(noise,900,3200)*np.clip(env_s,0,1.5)*0.035
-ticks=np.zeros(n,np.float32); xs=np.interp(tt,np.arange(len(bx)),bx); k=np.floor(xs/120); idx=np.nonzero(np.diff(k)>0)[0]
+ticks=np.zeros(n,np.float32); xs=np.interp(tt,np.arange(len(bx)),bx)
+sc=json.load(open(f'{CELL}/scene.json'))['prims']['/World/Ground/Scraps']['polys']; sx=np.sort([np.mean([v[0] for v in p]) for p in sc])
+k=np.searchsorted(sx,xs); idx=np.nonzero(np.diff(k)>0)[0]      # a tick each time the contact point passes a ground scrap
 burst=band(rng.standard_normal(int(0.03*SR)).astype(np.float32),600,4000)*np.exp(-np.arange(int(0.03*SR))/SR/0.006)
 for i in idx:
     m=min(len(burst),n-i); ticks[i:i+m]+=burst[:m]*0.25
@@ -54,5 +58,5 @@ pk=np.abs(out).max(); out=out/pk*0.8
 w=wave.open(f'{SRC}/turn_mix.wav','w'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((out*32767).astype(np.int16).tobytes()); w.close()
 # measured: no digital silence (rms per 100 ms window)
 win=int(0.1*SR); rms=[float(np.sqrt(np.mean(out[i:i+win]**2))) for i in range(0,total-win,win)]
-json.dump(dict(duration_s=total/SR,crank_spans_ticks=spans,notch_ticks=len(idx),min_window_rms_db=round(20*math.log10(min(rms)+1e-9),1),max_window_rms_db=round(20*math.log10(max(rms)),1),peak=float(np.abs(out).max())),open(f'{CELL}/world/sound_report.json','w'),indent=1)
+json.dump(dict(duration_s=total/SR,crank_spans_ticks=spans,scrap_ticks=len(idx),min_window_rms_db=round(20*math.log10(min(rms)+1e-9),1),max_window_rms_db=round(20*math.log10(max(rms)),1),peak=float(np.abs(out).max())),open(f'{CELL}/world/sound_report.json','w'),indent=1)
 print(open(f'{CELL}/world/sound_report.json').read())

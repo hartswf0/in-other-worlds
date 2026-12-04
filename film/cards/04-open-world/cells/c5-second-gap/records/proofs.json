@@ -1,0 +1,239 @@
+{
+ "streams": {
+  "push2_sha256": "656483e387ed0b335c895409ae5f6b084b9cfe7f29ddf6a07c21235a9010441a",
+  "push1_pinned_sha256": "3e2530013669cd87883b8c14506be650dcd7a62658736e05357b7b746860db02",
+  "c3_push1_sha256_now": "3e2530013669cd87883b8c14506be650dcd7a62658736e05357b7b746860db02",
+  "pinned_equals_c3_now": true,
+  "label": "measured"
+ },
+ "sync": {
+  "wall_film_frame_minus_stream_index": [
+   0
+  ],
+  "plan_film_frame_minus_stream_index_minus_shot_start": [
+   0
+  ],
+  "label": "structurally verified"
+ },
+ "wall_opening_vs_stream": {
+  "r": 0.9999893618933587,
+  "slope": 0.9963453632422973,
+  "max_abs_residual_px": 1.4676911362267102,
+  "lag_frames_best": 0,
+  "label": "measured"
+ },
+ "plan_left_piece_on_push2": {
+  "frames_measured_any_part_visible": 48,
+  "of_plan_frames": 61,
+  "first": 155,
+  "last": 202,
+  "r": -0.9999761474490674,
+  "fitted_constant": 1.6000456300181185,
+  "constant_used": 1.6,
+  "max_abs_residual_px": 0.7229055810288401,
+  "max_inward_step_px": 0.0,
+  "stream_max_backward_step_src_px_in_range": 0.33899999999999864,
+  "visible_frames_contiguous_no_re_entry": true,
+  "label": "measured (pixels of the rendered frames, 1 px quantisation)"
+ },
+ "plan_both_streams_records_only": {
+  "right_on_push1_pinned": {
+   "frames_any_part_visible": 54,
+   "r": 0.9999831272798048,
+   "fitted_constant": 1.602987203081297,
+   "max_abs_residual_px": 0.578777417839774,
+   "max_backward_step_px": 0.0,
+   "stream_max_backward_step_src_px": 0.07600000000000762
+  },
+  "ids": {
+   "left_always_left_of_480": true,
+   "right_always_right_of_480": true
+  },
+  "shown_on_screen": false,
+  "label": "measured (masks from build/ring.py)"
+ },
+ "r0_backward_steps": {
+  "pinned_push1_frames_with_backward_travel": [
+   113
+  ],
+  "max_backward_src_px": 0.07600000000000762,
+  "note": "r0 rendered the right piece from an earlier push1.json that c3 then rewrote. The backward jerks at r0 cell frames 124,129,134,139 came from that older stream (its interpolated telecine frames), not from frame-edge clipping as r0 proof.md said. r1 does not show push1 at all; the pinned copy is hashed above.",
+  "label": "measured for the pinned stream; the cause in r0 is inferred, the older file was overwritten"
+ },
+ "plan_no_body_pixels": {
+  "frames": 85,
+  "max_pixels_off_the_paper_green_line": 0,
+  "label": "measured"
+ },
+ "plan_right_gap_open_throughout": {
+  "max_nonpaper_px_in_right_gap": 0,
+  "right_piece_px_max": 0.0,
+  "label": "measured"
+ },
+ "wall_contact_hand_to_leaf_edge": {
+  "definition": "hand = leading 45 screen px of his matte in source rows 100-146; distance to the drawn leaf edge at x=lead (0 = the edge passes under the hand)",
+  "frames_f174_252": 79,
+  "within_6px": 69,
+  "median_px": 0.0,
+  "max_px": 15.187199999999962,
+  "frames_over_6px": [
+   [
+    183,
+    6.9
+   ],
+   [
+    184,
+    11.9
+   ],
+   [
+    231,
+    9.7
+   ],
+   [
+    232,
+    13.3
+   ],
+   [
+    233,
+    11.0
+   ],
+   [
+    234,
+    15.2
+   ],
+   [
+    235,
+    14.2
+   ],
+   [
+    236,
+    12.1
+   ],
+   [
+    237,
+    10.3
+   ],
+   [
+    238,
+    8.4
+   ]
+  ],
+  "before_f174": "he is not holding it: he stands, looks and reaches (f150-173); not counted",
+  "trailing_edge_to_body_px_median": 0.29545512283323205,
+  "label": "measured"
+ },
+ "second_opening": {
+  "first_film_frame_with_opening": 21,
+  "wall_shot_boy_in_frame": {
+   "frames": 82,
+   "max_nonpaper_px_in_opening_away_from_boy": 0,
+   "boy_px_in_front_of_opening_max": 52784,
+   "boy_fraction_of_opening_last_frame": 0.09796372892141267,
+   "frames_at_least_half_open": 41,
+   "seconds_at_least_half_open": 1.7083333333333333,
+   "seconds_opening_present": 3.4166666666666665
+  },
+  "empty_hold_wall_level": {
+   "frames": 52,
+   "seconds": 2.1666666666666665,
+   "first": 103,
+   "max_nonpaper_px_in_opening": 0,
+   "opening_px": 619597,
+   "identical_frames": true
+  },
+  "final_opening_width_px_wall_shot": 494.5536,
+  "plan_left_gap_nonpaper_px_by_frame": [
+   6790,
+   6745,
+   6743,
+   6694,
+   6662,
+   6658,
+   6593,
+   6588,
+   6563,
+   6482,
+   6468,
+   6398,
+   6380,
+   6211,
+   6068,
+   5901,
+   5656,
+   5589,
+   5260,
+   4870,
+   4629,
+   4185,
+   4078,
+   3635,
+   3163,
+   2779,
+   2293,
+   2103,
+   1522,
+   948,
+   460,
+   3,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "plan_left_gap_clear_from_film_frame": 187,
+  "plan_and_end_after_clear_max_nonpaper": 0,
+  "tight_shot": "the left (second) gap is out of frame in the tight shot at the right gap",
+  "label": "measured"
+ },
+ "crossing": {
+  "frames_with_man_matte_in_gap_rect": 59,
+  "first": 221,
+  "last": 279,
+  "frames_after_with_overlap": 0,
+  "frames_after": 22,
+  "cutout_px_in_frame_last_frame": 0,
+  "man_on_green_px_max": 0,
+  "shadow_on_green_px_max": 49,
+  "man_length_px_max": 502,
+  "distinct_walker_frames": 24,
+  "loop": "24 source frames (0-23), repeated 3.58 times",
+  "table_speed_over_measured_walk_speed": 1.0,
+  "label": "measured"
+ },
+ "walker_loop_seam": {
+  "mean_abs_diff_ordinary_steps_median": 5.067634582519531,
+  "max": 21.597335815429688,
+  "seam_23_to_0": 17.2789306640625,
+  "label": "measured"
+ },
+ "end_frame": {
+  "ring_frames": 24,
+  "identical": true,
+  "label": "measured"
+ }
+}

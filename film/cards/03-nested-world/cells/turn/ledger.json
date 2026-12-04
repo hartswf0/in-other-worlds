@@ -2,132 +2,104 @@
  "cell": "turn",
  "card": "03 The Nested World",
  "written_by": "maker of cell turn",
- "segmentation_note": "No SAM model is installed. All mattes are cv2.grabCut with logged seeds (layers/hand_track.json, per frame) plus a circular cut for the reel.",
+ "segmentation_note": "No SAM model is installed. All mattes are cv2.grabCut with logged seeds (layers/hand_track.json, per frame), then a radius crop and shadow clean-up (layers/arm_track.json); a circular cut for the reel. No alpha-matting model: mattes are a blurred-and-rethresholded binary mask (paper-cut edge).",
  "foraged": [
   {
    "id": "77a0080e-f3d9-5b73-9478-8673ddb3a392",
    "title": "Let's Go To The Movies",
    "year": 1948,
    "author": "via movingimagearchive.com",
-   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified. Attempted 2026-12-04: archive.org search finds the film only as C-SPAN3 'Reel America' airings (item CSPAN3_20210328_033500_Reel_America_Lets_Go_to_the_Movies_-_1948; description: produced for the motion picture industry by RKO Pictures, sponsor Academy of Motion Picture Arts and Sciences). That confirms title, year and producer, NOT a rights status: no licence field, no Prelinger/public-domain item found in this session. A 1948 US industry short needed a 1975-76 renewal to stay in copyright; no renewal search was possible from here. Status: unknown beyond the cache's listing.",
    "source_url": "https://www.movingimagearchive.com/sources/let-s-go-to-the-movies-90840c89?clip=77a0080e-f3d9-5b73-9478-8673ddb3a392",
    "start": 475.676,
    "end": 480.614,
    "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/77a0080e-f3d9-5b73-9478-8673ddb3a392.mp4",
    "sha256": "db64eb42621b267398ad96abd1d041977e1d90e426b9de63790c48f49e715eb6",
-   "what_it_shows": "a woman's bare forearm and hand crank a film rewind; the reel spins; the camera pans left (frames 0-93 of 148); then hands on a case (not used in picture)",
+   "what_it_shows": "a woman's bare forearm and hand crank a film rewind; the reel spins; the camera pushes in (frames 0-93 of 148); then hands on a case (not used in picture). The optical track carries pitched bursts with a gliding f0 of 150-190 Hz at 1.3-2.4 s and 4.6 s (world/voicing.json): probably a narrator; not identified, nobody here can listen.",
    "used_as": [
-    "full-frame source shot: frames 0-74, square crop x 62..302, 4x Lanczos, clip ticks 0-59 (0-2.5 s), with its own sound in sync",
-    "the cranking arm, cut out frame by frame from frames 0-47 (48 cut-outs, 35 used), on the hand plane",
-    "one reel cut-out (frame 30) repeated as the foreground strip",
-    "sound: its optical track, unretimed: 0-2.5 s under the source shot; 0.234-1.435 s (the audio of frames 7-43, two crank turns) under each cranking span; 3.30-4.90 s low as room tone"
-   ]
+    "full-frame source shot: frames 0-74, square crop x 62..302, 4x Lanczos, clip ticks 0-59 (0-2.5 s), with its own sound in sync (this includes the pitched bursts at 1.3-2.4 s)",
+    "the cranking FIST, cut out frame by frame from frames 0-47 (cv2.grabCut, then cropped to 96 px about the fist centre and cleaned of shadow pixels: build/arm.py), 36 distinct cut-outs on screen, on the hand plane",
+    "the SLEEVE texture: the woman's striped blouse, frame 1, x 2..58, y 118..236, inside a handmade cut-paper sleeve shape",
+    "one reel cut-out (frame 30) repeated 8 times at irregular spacing as the foreground strip",
+    "sound, unretimed: 0-2.5 s under the source shot; 0.234-1.034 s (frames 7-31, the stretch with no pitched bursts) looped under each cranking span, two interleaved copies for the hard crank; 3.38-3.78 s forward/backward, low, as room noise"
+   ],
+   "rights_check": {
+    "done": [
+     "archive.org advancedsearch (2 queries)",
+     "archive.org metadata of the C-SPAN3 item"
+    ],
+    "not_done": [
+     "US Copyright Office renewal search",
+     "Library of Congress catalogue"
+    ],
+    "result": "unverified"
+   }
   }
  ],
  "handmade": [
   {
    "what": "black disc, paper hollow, ochre disc, paper middle",
-   "how": "flat circles from ref/geometry.json radii and plate colours, drawn by build/render.py at 2x and area-averaged down; positions are time samples computed by build/world.py under build/law.py (byte copy of cells/put/build/law.py)"
+   "how": "flat circles, ref/geometry.json radii and plate colours, drawn by build/render.py at 2x and area-averaged down; positions are time samples computed by build/world.py under build/law.py (byte copy of cells/put/build/law.py)"
   },
   {
-   "what": "ground line with notches every 120 px",
-   "how": "black rectangles drawn in code; the notches exist so the roll and the camera travel can be seen and measured"
+   "what": "chain, pulley and crank bar (r1: the visible cause)",
+   "how": "drawn in code: a black pulley of radius 49.7 px (= chain ratio x disc radius, so chain speed matches the disc rim), two tangent chain runs to the black disc's rim with links that travel by R*theta, a 12 px bar from pulley centre to the grip. The crank is rigid (85 px); only its phase comes from the footage."
   },
   {
-   "what": "crank arm and pivot",
-   "how": "a 12 px black strip from a pivot (r 9) to the tracked grip point of each hand cut-out, drawn in code. The crank of the footage could not be cut out (dark on dark)."
+   "what": "sleeve",
+   "how": "one tapered cut-paper shape (build/arm.py), filled with the blouse from the clip, aimed from the fist at a shoulder point off frame left; it replaces the footage forearm, which the source frame edge cuts on the low poses"
   },
   {
-   "what": "the event log, live command and variant set",
-   "how": "build/world.py: hold, crank, stop, live_command(crank), stop; variants gentle (rate 1.0) and hard (rate 2.5)"
+   "what": "ground line and torn-paper scraps",
+   "how": "4 px black band; 42 seeded irregular black polygons under it at irregular spacing (compose.scraps), listed as world coordinates in scene.json"
+  },
+  {
+   "what": "event log, live command, variant set",
+   "how": "build/world.py: hold, crank (4-tick run-up), stop (6-tick brake), live_command(crank) with 14-tick run-up, stop (6-tick brake); variants gentle (rate 1.0) and hard (rate 3.0); chain ratio derived so the hard run turns the black disc exactly twice and ends on the card"
   },
   {
    "what": "camera",
-   "how": "WIDE follow rule and CLOSE lock, sampled per tick into scene.json by build/compose.py"
+   "how": "WIDE follow rule and CLOSE lock (1.7x about black centre + (-30,-10)), sampled per tick into scene.json; hard cut at tick 150, two ticks before the hard stop"
   },
   {
-   "what": "rolling rattle, notch ticks, swing scrape",
-   "how": "synthesized in build/sound.py: band-limited noise with level proportional to roll speed, a 30 ms noise burst at each notch crossing, a higher band proportional to the inner disc's angular speed. No recording used."
-  },
-  {
-   "what": "tone curve on the arm cut-outs",
-   "how": "gamma 2.6 on the cut-out pixels only (cut_hand.py), because the arm in the source is near white and would not separate from paper. This is a grade, declared; no texture, grain or blur is added."
+   "what": "rolling rattle, swing scrape, scrap ticks",
+   "how": "build/sound.py: band-limited noise with level from roll speed and swing speed in the event log; a 30 ms noise burst each time the contact point passes a scrap (23)"
   }
  ],
  "derivation": [
-  {
-   "step": 1,
-   "from": "clip mp4 (sha256 above)",
-   "to": "sources/turn/raw/f0001..f0148.png, sources/turn/crank.wav",
-   "by": "ffmpeg decode; audio to mono 48 kHz",
-   "loss": "none beyond the cache's own H.264/AAC"
-  },
-  {
-   "step": 2,
-   "from": "raw frames 0-47",
-   "to": "hub track",
-   "by": "cv2.HoughCircles per frame (reel rim), robust quadratic fit over time",
-   "loss": "hub is the fitted reel centre, about +-3 source px"
-  },
-  {
-   "step": 3,
-   "from": "raw frames 0-47 + hub track",
-   "to": "layers/hand_00..47.png (RGBA), layers/hand_track.json",
-   "by": "threshold candidates, cv2.grabCut (3 iterations, mask init), largest component, 3.4x bicubic enlargement, matte re-thresholded to a hard edge, edge colour inpainted from inside, gamma 2.6",
-   "loss": "forearm is cut by a straight line 118 source px left of the hub; the dim underside of the arm is lost on frames 12-16 and 28-34; 4:3 source of 320x240 enlarged 3.4x is soft"
-  },
-  {
-   "step": 4,
-   "from": "grip bearing series (cut_hand.py printout)",
-   "to": "crank turns: peaks at source frames 7, 24, 43",
-   "by": "read from the oscillation of the grip bearing about the hub",
-   "loss": "phase inside a turn is linear interpolation between peaks, not measured per frame"
-  },
-  {
-   "step": 5,
-   "from": "events + crank turns + law",
-   "to": "world/run_gentle.trace.json, world/run_hard.trace.json, world/retained_world_tick118.json",
-   "by": "build/world.py, 24 ticks/s, 16 substeps",
-   "loss": "none (deterministic; state hash per tick)"
-  },
-  {
-   "step": 6,
-   "from": "traces + hand track + geometry",
-   "to": "scene_layers/0_base..4_camera.json, scene.json",
-   "by": "build/compose.py (strongest opinion at each tick wins; order base<hand<physics<variant<camera)",
-   "loss": "the law, the gear, the follow rule and the reserved rule are not in scene.json; only their samples"
-  },
-  {
-   "step": 7,
-   "from": "scene.json + layers/",
-   "to": "sources/turn/frames-render/p0000..p0227.png",
-   "by": "build/render.py (cv2 consumer)",
-   "loss": "none"
-  },
-  {
-   "step": 8,
-   "from": "raw frames 0-74",
-   "to": "sources/turn/frames-source/s0000..s0059.png",
-   "by": "build/source_shot.py",
-   "loss": "80 px of the 320 px width cropped away (the woman's face is mostly outside the square)"
-  },
-  {
-   "step": 9,
-   "from": "crank.wav + hard trace",
-   "to": "sources/turn/turn_mix.wav",
-   "by": "build/sound.py",
-   "loss": "hard pass: crank density doubled by overlaying the loop on itself, not matched to the picture's 2.5x"
-  },
-  {
-   "step": 10,
-   "from": "frames + mix",
-   "to": "clip.mp4",
-   "by": "ffmpeg libx264 crf 15 yuv420p, AAC 128k, keyframes forced at both cuts",
-   "loss": "4:2:0 chroma and ringing at disc edges (see proof.md, reserved zones on decoded frames)"
-  }
+  "clip mp4 -> ffmpeg -> sources/turn/raw/f%04d.png (148 frames), crank.wav (48 kHz mono)",
+  "raw frames 0-47 -> build/cut_hand.py (Hough hub track; cv2.grabCut with logged seeds) -> sources/turn/handcut/hand_XX.png + layers/hand_track.json (hub, grip, crank angle per frame)",
+  "handcut -> build/arm.py -> layers/fist_XX.png (48), layers/sleeve.png, layers/arm_track.json",
+  "arm_track crank phase + event log -> build/world.py (+law.py) -> world/run_{gentle,hard}.trace.json (per-tick state + hashes), world/retained_world_tick118.json",
+  "traces + layers -> build/compose.py -> scene_layers/*.json (5 authored layers) -> scene.json (composed, flattened)",
+  "scene.json -> build/render.py (cv2, consumer 1) -> sources/turn/frames-render/p%04d.png (228)",
+  "raw frames 0-74 -> build/source_shot.py -> sources/turn/frames-source (60)",
+  "crank.wav + trace + scene -> build/sound.py -> sources/turn/turn_mix.wav",
+  "frames + wav -> ffmpeg libx264 yuv420p crf 12 + aac -> clip.mp4 (288 frames, 12.0 s)",
+  "scene.json -> build/consumer_pil.py (consumer 2) -> sources/turn/frames-pil, world/consumer_pil.json",
+  "clip.mp4 -> ffmpeg decode -> build/tests.py -> proof_results.json; build/sheet.py -> sheet.jpg, sources/turn/reader/*.jpg"
  ],
- "reusable_layers": {
-  "layers/hand_XX.png": "48 arm cut-outs with alpha; hub and grip coordinates in layers/hand_track.json",
-  "layers/reel.png": "one reel, circular alpha, 4x"
+ "revision": "r1 (repair after critic). r0 is kept as clip-r0.mp4.",
+ "outputs": {
+  "clip.mp4": {
+   "bytes": 3725901,
+   "sha256": "5de49c73ea5bdb99"
+  },
+  "scene.json": {
+   "bytes": 78527,
+   "sha256": "258627f93f4ee28e"
+  },
+  "sheet.jpg": {
+   "bytes": 496439,
+   "sha256": "f7cc3c2876970bb7"
+  },
+  "layers/sleeve.png": {
+   "bytes": 208924,
+   "sha256": "da21e8dfc0eef0f5"
+  },
+  "layers/reel.png": {
+   "bytes": 428291,
+   "sha256": "9a1e3d6761c94d41"
+  }
  }
 }

@@ -1,5 +1,6 @@
 {
  "cell": "let-go",
+ "revision": 1,
  "global_frames": [
   312,
   600
@@ -14,58 +15,58 @@
    "source_url": "https://www.movingimagearchive.com/sources/century-of-progress-exposition-wings-of-a-century-95835f19?clip=55c605ed-9ddd-563f-89b4-acf69aaed8f6",
    "start": 490.057,
    "end": 519.786,
-   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/55c605ed-9ddd-563f-89b4-acf69aaed8f6.mp4 (frames extracted to sources/let-go/raw/)",
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/55c605ed-9ddd-563f-89b4-acf69aaed8f6.mp4 (not opened by this cell in revision 1; reached through cell 1's cut-outs in cells/as-it-was/layers)",
    "what_it_shows": "320x240, 891 frames, silent: a man stands beside a mast head, swan-dives (dark on bright sky), a round tank, a splash, an attendant with his back to camera at a rail",
    "used_as": [
-    "the diver standing (source frames 278-299, 22 cut-outs) and the ten-pose flight library (299,301,349,370,380,389,394,415,433,452)",
-    "run-1 outlines (contours of source frames 300-452 at every sixth run frame)",
-    "the mast (frame 340, plus the lower lattice of frame 360 rows 150-240 repeated down to the paper edge)",
-    "the attendant (48 frames, 600-694 step 2, played on twos as a palindrome)",
-    "the splash (frames 536-602; used only in the run-1 re-render that is hashed, never in clip.mp4)"
+    "the diver: cell 1 trace entries 286-299 (stand, prefix) and the ten-pose library 300, 346, 372, 386, 403, 420, 443, 464, 470, 476 (cell 1 cut-outs, cells/as-it-was/layers/diver)",
+    "run-1 outline trail: contours of cell 1 cut-outs at source frames 312-476 step 12 (15), on cell 1's trace path",
+    "branch outline trail: contours of the decoded library pose at each 12 source frames of fall (28), on the new arc",
+    "the mast (cell 1: top from frame 330, shaft from 392 repeated)",
+    "the attendant (cell 1: 37 frames 560-704, palindrome, held 3)"
    ]
   }
  ],
  "handmade": [
   {
    "what": "paper field, ochre disc, ring 1",
-   "how": "stage.py (frozen stage contract), drawn by PIL per frame"
+   "how": "stage.py (frozen), through kit.finish; the ring list passed to it is recomputed from the revisions' events (engine.render)"
   },
   {
    "what": "open green outlines",
-   "how": "engine.outline_mask: cv2.findContours on the warped matte; stroke width 0-5 px set by position against the direction of travel (heaviest trailing, none leading); interior left as paper"
+   "how": "cell 1 kit.draw_outline (distance transform of the matte; 3 px max, heaviest trailing, nothing leading; interior bare)"
   },
   {
-   "what": "ballistic model and sweep",
-   "how": "engine.pos/vel, sweep.py"
+   "what": "ballistic model, sweep, control",
+   "how": "engine.fit_model (least squares on cell 1 trace, frames 84-199), build/sweep.py"
   },
   {
    "what": "decoded pose schedule",
-   "how": "engine.decode: dynamic programming over (pose, hold) states"
+   "how": "engine.decode: Viterbi over (pose, frames held), hold 6-18"
   },
   {
-   "what": "sound: bed, wind tone, foot knock",
-   "how": "build/sound.py, numpy synthesis, seed 5; wind pitch 170+34*speed Hz from the executed trace; written to sources/let-go/scene.wav (not committed)"
+   "what": "sound: air bed, wind tone, foot knock (ALL sound is handmade; nothing foraged is audible)",
+   "how": "build/sound.py, numpy, seed 5, cell 1's bed and wind formulas driven by the branch body's speed; sources/let-go/scene.wav (not committed). The editor's continuous bed should replace this bed; keep the wind tone that stops at the paper edge (scene frame 279)."
   }
  ],
  "derivation": [
-  "clip mp4 -> ffmpeg -> sources/let-go/raw/fNNNN.png",
-  "build/cut_diver.py: median-background difference threshold -> component tracked from frame 400 outwards -> mast cut off by the spire column for frames <=301 -> cv2.grabCut (mask init) -> 4x cubic upscale -> gaussian-feathered alpha -> horizontal flip -> sources/let-go/diver/dNNNN.png + diver.json (centroid, PCA axis, length)",
-  "build/cut_stage.py: mast by threshold; attendant by a hand-drawn 12-point polygon on frame 640 moved by template match, refined with cv2.grabCut; splash by brightness threshold",
-  "build/sweep.py -> sweep.json (chosen scale)",
-  "build/render_scene.py -> run 1 hashed, branch rendered to sources/let-go/frames-scene, run 1 hashed again -> trace.json, history.json",
+  "clip 55c605ed -> cell 1 (cells/as-it-was/build 01-03): threshold + cv2.grabCut + feathered alpha -> layers/*.png, trace.json, kit.json",
+  "build/engine.py: imports cell 1 kit.py; fits the model to the trace; builds revisions r1 (cell 1), r2 (branch), control",
+  "build/sweep.py -> sweep.json",
+  "build/render_scene.py -> run 1 hashed (and compared with cell 1 PNGs), branch to sources/let-go/frames-scene, control to frames-control, run 1 hashed again -> trace.json, history.json",
   "build/sound.py -> sources/let-go/scene.wav, sound.json",
-  "build/proof.py -> proof.json, strip.jpg, sheet.jpg",
+  "build/proof.py -> proof.json, strip.jpg, sheet.jpg, control_strip.jpg",
   "ffmpeg -framerate 24 -i frames-scene/f%04d.png -i scene.wav -c:v libx264 -pix_fmt yuv420p -crf 18 -c:a aac -b:a 128k -> clip.mp4 (scene.mp4 is the same file under the plan's name)"
  ],
  "tools_not_used": [
-  "SAM 2 (Bolas 30) is not installed; mattes are threshold + cv2.grabCut + a hand polygon",
+  "SAM 2 (Bolas 30) is not installed; all mattes are cell 1's threshold + cv2.grabCut",
   "no generated imagery, no text-to-speech"
  ],
- "transforms": "cut-outs are only translated and uniformly scaled (2x source in the world; cameras 1.0, 2.6, 1.9); no rotation, no warping",
+ "transforms": "cut-outs are translated, uniformly scaled and mirrored only (kit._place); cameras (1,0,0), (2.6,-286,52), (2.5,-1200,-375); no rotation, no warping",
  "layers": {
-  "layers/pose_*.png": "ten library poses, RGBA, 4x source, flipped",
-  "layers/mast_a.png, mast_b.png": "mast pieces",
-  "layers/attendant_*.png": "five of the 48 attendant frames",
-  "layers/outline_trail_run1_wide.png, outline_trail_branch_wide.png": "960x960 RGBA outline trails in wide framing"
+  "layers/layers.json": "the ten library poses as pointers to cell 1 sprites (not copied)",
+  "layers/outline_trail_run1_wide.png, outline_trail_branch_wide.png": "960x960 RGBA outline trails, wide framing"
+ },
+ "kept": {
+  "clip-r0.mp4": "first version, failed review; built on a private run-1 revision"
  }
 }

@@ -1,0 +1,282 @@
+#!/usr/bin/env python3
+"""Card 03 The Nested World: assembly, repair round 1. One picture track, one sound track, hard cuts only.
+Picture: lossless PNG frame stores of the cells; cell turn from sources/turn/frames-render plus a re-render of ticks 118-215 (cells/turn/build/render.py on build/turn_scene_r1.json:
+  python3 cells/turn/build/render.py build/turn_scene_r1.json film_r1 sources/film/turn-r1 --ticks=118,...,215).
+House segments H2/H4 are staged here: the source shot whole, with only the set's screen replaced (house_room()).
+End card: rest figure from cells/put/world.json, fixed; type = ink coverage of ref/card.png laid piece by piece.
+Encode: 4:2:0 planes made here (to_yuv420) so that paper zones keep paper chroma; x264 zones put the bits on frames that hold the mark.
+Usage: python3 build/film.py [frames|sound|encode|all] [crf ...]
+Writes frames-film/ (git-ignored), sources/film/film.wav, film.mp4, poster.jpg, build/edl.json, build/sound_report.json."""
+import os, sys, json, hashlib, subprocess, wave, math
+import numpy as np, cv2
+from PIL import Image
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+CARD = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CELLS = os.path.join(CARD, 'cells'); SRC = os.path.join(CARD, 'sources'); OUT = os.path.join(CARD, 'frames-film')
+TMP = os.path.join(SRC, 'film'); FPS = 24; W = H = 960; SR = 48000
+GEO = json.load(open(os.path.join(CARD, 'ref', 'geometry.json')))
+PAPER = tuple(GEO['colours']['paper']); BLACK = tuple(GEO['colours']['black']); OCHRE = tuple(GEO['colours']['ochre']); INNER = tuple(GEO['colours']['inner_paper'])
+
+def sha(p):
+    h = hashlib.sha256()
+    with open(p, 'rb') as f:
+        for b in iter(lambda: f.read(1 << 20), b''): h.update(b)
+    return h.hexdigest()
+
+# ---------------------------------------------------------------- the cut (EDL), repair round 1
+# each entry: id, cell, frame source kind, [first, last+1) cell frame (also the cell sound stem span), zone=True where the mark's reserved zones are on screen
+import geom as GM
+EDL = [
+    dict(id='H1', cell='house', kind='store', store='sources/house/frames-out', span=[0, 48], note='source shot: woman, remote, set (full frame)'),
+    dict(id='H2', cell='house', kind='house_room', span=[48, 120], note='HER ROOM STAYS: the same source shot, whole frame substituted on the cell hand column (twos); only the set screen is replaced by the scored rooms; presses 1-2'),
+    dict(id='H3', cell='house', kind='store', store='sources/house/frames-out', span=[120, 168], note='cell paper stage CLOSE (set and hands as cut-outs): presses 3-4'),
+    dict(id='H4', cell='house', kind='house_room', span=[168, 228], note='her room again: press 5, then the sixth press finds bare paper in the set'),
+    dict(id='P1', cell='put', kind='store', store='cells/put/frames-render', span=[0, 60], note='source shot: cup set on the wheel dish'),
+    dict(id='P2', cell='put', kind='store', store='cells/put/frames-render', span=[60, 220], zone=True, note='paper CLOSE: carry, hesitate, release, drop, strike, rock'),
+    dict(id='P3', cell='put', kind='store', store='cells/put/frames-render', span=[220, 252], zone=True, note='WIDE: rest'),
+    dict(id='R.A', cell='refuse', kind='store', store='cells/refuse/frames-render', span=[0, 68], zone=True, trim_middle=True, note='run A: small into large, drops and rocks'),
+    dict(id='R.hold', cell='refuse', kind='store', store='cells/refuse/frames-render', span=[68, 69], repeat=14, zone=True, mute=True, note='the identical start tableau of run B held 14 frames so the reset reads as "again"'),
+    dict(id='R.B', cell='refuse', kind='store', store='cells/refuse/frames-render', span=[68, 192], zone=True, trim_middle=True, note='run B: large onto small, refused, pressed, rolls off'),
+    dict(id='R.T1', cell='refuse', kind='store', store='cells/refuse/frames-render', span=[192, 221], note='held-out trial 1 only: mirror into port ring (fits, drops). Trials 2 and 3 cut: record and cup were not nameable'),
+    dict(id='T.src', cell='turn', kind='store', store='sources/turn/frames-source', pat='s%04d.png', span=[0, 60], note='source shot: woman cranks a film rewind'),
+    dict(id='T.wide', cell='turn', kind='turn', span=[0, 130], zone=True, note='paper WIDE (lossless frames): gentle crank, brake, settle; hard crank begins at tick 118'),
+    dict(id='T.close', cell='turn', kind='turn', span=[130, 210], zone=True, note='CLOSE from tick 130, before the brake: once round, large; settle'),
+    dict(id='L.A', cell='look-in', kind='store', store='cells/look-in/frames-render', span=[0, 18], note='source shot: truck wheel behind the round port'),
+    dict(id='L.B1', cell='look-in', kind='store', store='cells/look-in/frames-render', span=[18, 31], note='paper: the three port rings, openings empty (cut before the face shows at their bottom)'),
+    dict(id='L.B2', cell='look-in', kind='store', store='cells/look-in/frames-render', span=[77, 138], note='hard cut: the hand mirror alone on paper, approached'),
+    dict(id='L.C', cell='look-in', kind='store', store='cells/look-in/frames-render', span=[138, 230], note='lens, hand, cap'),
+]
+END_N = 120; END_FIRST = 20; END_STEP = 2      # end card: figure alone 20 frames, then one cut glyph group every 2 frames
+
+def punch(im, k, c):
+    M = np.array([[k, 0, W / 2 - k * c[0]], [0, k, H / 2 - k * c[1]]], np.float32)
+    return cv2.warpAffine(im, M, (W, H), flags=cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_CONSTANT, borderValue=PAPER[::-1])
+
+# ---------------------------------------------------------------- house: her room stays, the set's room changes
+HS = json.load(open(os.path.join(CELLS, 'house', 'scene.json'))); XS = {x['f']: x for x in HS['xsheet']}
+SCR = dict(c=(788.0, 538.0), a=154.0, b=124.0, n=3.0)     # set screen in the 960 crop of clip 5c34a4f6 (crop x 50..290, x4): hand-fitted superellipse, logged as a manual matte
+def screen_matte():
+    S = 4; yy, xx = np.mgrid[0:H * S, 0:W * S].astype(np.float32); xx = (xx + 0.5) / S; yy = (yy + 0.5) / S
+    m = ((np.abs((xx - SCR['c'][0]) / SCR['a']) ** SCR['n'] + np.abs((yy - SCR['c'][1]) / SCR['b']) ** SCR['n']) < 1).astype(np.float32)
+    return cv2.resize(m, (W, H), interpolation=cv2.INTER_AREA)
+_SM = None
+def house_room(f):
+    """Cell frame f (48..227). Outer: clip 5c34a4f6 frame = the cell's hand column (745 pressed .. 778 lifted), whole frame, crop 50..290, Lanczos x4.
+    Inner: the room and room frame the cell's xsheet (seeded score + knight tour) names for f, cover-fitted to the screen box; None -> paper."""
+    global _SM
+    if _SM is None: _SM = screen_matte()
+    x = XS[f]; o = Image.open(os.path.join(SRC, 'house', 'tv', '%04d.png' % (x['hand'] + 1))).convert('RGB').crop((50, 0, 290, 240)).resize((W, H), Image.LANCZOS)
+    o = np.asarray(o).astype(np.float32)[..., ::-1]
+    x0, y0 = int(SCR['c'][0] - SCR['a']) - 2, int(SCR['c'][1] - SCR['b']) - 2; rw, rh = int(2 * SCR['a']) + 4, int(2 * SCR['b']) + 4; x1 = min(W, x0 + rw)
+    inner = np.empty((H, W, 3), np.float32); inner[:] = PAPER[::-1]
+    if x['room']:
+        r = Image.open(os.path.join(SRC, 'house', 'rooms', x['room'], '%04d.jpg' % (x['room_src'] + 1))).convert('RGB'); s = max(rw / r.width, rh / r.height)
+        r = r.resize((int(np.ceil(r.width * s)), int(np.ceil(r.height * s))), Image.LANCZOS); ox = (r.width - rw) // 2; oy = (r.height - rh) // 2
+        r = np.asarray(r.crop((ox, oy, ox + rw, oy + rh)))[..., ::-1]; inner[y0:y0 + rh, x0:x1] = r[:, :x1 - x0]
+    a = _SM[..., None]; return np.clip(o * (1 - a) + inner * a + 0.5, 0, 255).astype(np.uint8)
+
+# ---------------------------------------------------------------- end card
+def rest_figure():
+    wj = json.load(open(os.path.join(CELLS, 'put', 'world.json'))); o = {x['id']: x for x in wj['objects']}
+    S = 4; im = np.empty((H * S, W * S, 3), np.uint8); im[:] = PAPER[::-1]
+    for oid, col in (('black', BLACK), ('hollow', PAPER), ('ochre', OCHRE), ('middle', INNER)):
+        p, r = o[oid]['pos'], o[oid]['r']
+        cv2.circle(im, (int(round(p[0] * S)), int(round(p[1] * S))), int(round(r * S)), col[::-1], -1, cv2.LINE_8)
+    return cv2.resize(im, (W, H), interpolation=cv2.INTER_AREA), {k: dict(pos=o[k]['pos'], r=o[k]['r']) for k in ('black', 'hollow', 'ochre', 'middle')}
+
+def type_layers():
+    """Ink coverage of the three type rows of ref/card.png, enlarged by the stage scale. Pixels of the plate, not set type."""
+    card = np.asarray(Image.open(os.path.join(CARD, 'ref', 'card.png')).convert('RGB')).astype(np.float32)
+    s = GEO['stage_px']['scale']; out = {}; rep = {}
+    for name, (y0, y1) in GEO['type_rows_card_px'].items():
+        crop = card[y0:y1]; lum = crop.mean(2)
+        lp = float(np.percentile(lum, 90)); lk = float(np.percentile(lum, 0.5)); a = np.clip((lp - 6 - lum) / max(1.0, lp - 6 - lk), 0, 1)
+        ink = crop[lum < lk + 25].mean(0) if (lum < lk + 25).any() else np.array(BLACK, np.float32)
+        hh = int(round((y1 - y0) * s)); A = cv2.resize(a, (W, hh), interpolation=cv2.INTER_LANCZOS4).clip(0, 1)
+        out[name] = (int(round(y0 * s)), A, ink); rep[name] = dict(card_rows=[y0, y1], stage_y=[int(round(y0 * s)), int(round(y0 * s)) + hh], paper_lum=lp, ink_lum=lk, ink_rgb=[float(v) for v in ink], ink_px=int((A > 0.5).sum()))
+    return out, rep
+
+def glyph_groups():
+    """Column runs of ink in each type row of ref/card.png: the cut pieces. The sentence's last two runs (d and the full stop) are one piece."""
+    card = np.asarray(Image.open(os.path.join(CARD, 'ref', 'card.png')).convert('RGB')).astype(np.float32); out = []
+    for name in ('header', 'wordmark', 'sentence'):
+        y0, y1 = GEO['type_rows_card_px'][name]; lum = card[y0:y1].mean(2); cols = (lum < lum.max() - 60).any(0); runs = []; s = None
+        for x, c in enumerate(list(cols) + [False]):
+            if c and s is None: s = x
+            if not c and s is not None: runs.append([s, x]); s = None
+        if name == 'sentence': runs[-2][1] = runs[-1][1]; runs.pop()
+        out += [(name, a, b) for a, b in runs]
+    return out
+def end_frames():
+    """Figure fixed and clean for all END_N frames. Type arrives as cut work: one piece of plate ink (a column run of ref/card.png) is laid every END_STEP frames, in reading order, hard, no fade."""
+    fig, geom = rest_figure(); layers, rep = type_layers(); s = GEO['stage_px']['scale']; groups = glyph_groups(); frames = []; im = fig.astype(np.float32).copy(); laid = 0; sched = []
+    for k in range(END_N):
+        while laid < len(groups) and k >= END_FIRST + END_STEP * laid:
+            nm, a, b = groups[laid]; y, A, ink = layers[nm]; xa, xb = int(np.floor((a - 1.5) * s)), int(np.ceil((b + 1.5) * s)); reg = im[y:y + A.shape[0], xa:xb]; AA = A[:, xa:xb, None]
+            reg[:] = reg * (1 - AA) + np.array(ink[::-1], np.float32) * AA; sched.append(dict(frame=k, row=nm, card_cols=[a, b], ink_px=int((A[:, xa:xb] > 0.5).sum()))); laid += 1
+        frames.append(np.clip(im + 0.5, 0, 255).astype(np.uint8))
+    rep['pieces'] = sched; return frames, geom, rep
+
+# ---------------------------------------------------------------- picture
+def trim_middle(im, cell, idx, log):
+    """Matte correction (B29/B31): in cell refuse the pinching thumb's antialiased tip crosses 2-3 px into the ochre disc's reserved middle on a few frames.
+    The cut-out is trimmed at the middle's edge: pixels inside the middle (shrunk 2 px) that are not paper are returned to paper. Counted and logged; refused if large."""
+    z = GM.zones(cell, idx)
+    if z is None: return im
+    yy, xx = np.mgrid[0:H, 0:W]; mid = np.hypot(xx - z[3][0][0], yy - z[3][0][1]) < z[3][1] - 2
+    bad = mid & (np.abs(im[..., ::-1].astype(np.int16) - np.array(PAPER, np.int16)).max(2) > 6); n = int(bad.sum())
+    if n:
+        assert n <= 60, ('trim too large to be an edge correction', cell, idx, n); im = im.copy(); im[bad] = PAPER[::-1]; log.append(dict(cell=cell, cell_frame=idx, px=n))
+    return im
+def build_frames():
+    os.makedirs(OUT, exist_ok=True); os.makedirs(TMP, exist_ok=True)
+    for f in os.listdir(OUT): os.remove(os.path.join(OUT, f))
+    n = 0; edl = []; hashes = []; fmap = []; trims = []
+    def put(im, cell, idx):
+        nonlocal n
+        assert im is not None and im.shape == (H, W, 3), (cell, idx)
+        cv2.imwrite(os.path.join(OUT, '%05d.png' % n), im, [cv2.IMWRITE_PNG_COMPRESSION, 1]); hashes.append(hashlib.sha256(im.tobytes()).hexdigest()); fmap.append([cell, idx]); n += 1
+    for e in EDL:
+        first = n
+        for i in range(*e['span']):
+            if e['kind'] == 'store': im = cv2.imread(os.path.join(CARD, e['store'], e.get('pat', '%04d.png') % i)); key = e['cell']
+            elif e['kind'] == 'house_room': im = house_room(i); key = 'house_room'
+            elif e['kind'] == 'turn': im = cv2.imread(os.path.join(SRC, 'turn', 'frames-render', 'p%04d.png' % i) if i < 118 else os.path.join(TMP, 'turn-r1', 'p%04d.png' % i)); key = 'turn_paper'
+            if e.get('trim_middle'): im = trim_middle(im, e['cell'], i, trims)
+            for _ in range(e.get('repeat', 1)): put(im, key if e['id'] != 'T.src' else 'turn_src', i)
+        edl.append(dict(e, film_frames=[first, n], t=[round(first / FPS, 3), round(n / FPS, 3)]))
+    ef, geom, rep = end_frames(); first = n
+    for k, im in enumerate(ef): put(im, 'end', k)
+    edl.append(dict(id='E', cell='end', kind='handmade', store='handmade: build/film.py end_frames()', film_frames=[first, n], t=[round(first / FPS, 3), round(n / FPS, 3)], first_type_frame=first + END_FIRST,
+                    note='rest figure from world.json, clean and fixed; plate type laid piece by piece on hard steps'))
+    json.dump(dict(fps=FPS, frames=n, duration_s=n / FPS, transitions='hard cuts only', revision='r1', segments=edl, frame_map=fmap, matte_trims=trims, house_screen_matte=SCR, turn_edit=GM.TSC['edits'][GM.TEDIT],
+                   end_card=dict(geometry=geom, type=rep),
+                   inputs={k: sha(os.path.join(CARD, k)) for k in ('cells/put/world.json', 'ref/card.png', 'ref/geometry.json', 'cells/turn/scene.json', 'build/turn_scene_r1.json')},
+                   frame_sha256=hashes), open(os.path.join(CARD, 'build', 'edl.json'), 'w'), indent=1)
+    print('frames', n, n / FPS, 's', 'trims', trims)
+    return n
+
+# ---------------------------------------------------------------- sound
+def rd(p):
+    w = wave.open(p); a = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
+    assert w.getframerate() == SR, p
+    return a.reshape(-1, w.getnchannels()).mean(1)
+def clip_audio(cid):
+    """mono 48 kHz track of an archive-cache clip, decoded by ffmpeg into sources/film/"""
+    idx = {c['id'][:8]: c for c in json.load(open(os.path.join(SRC, 'clips.json')))}
+    p = os.path.join(TMP, cid + '.wav')
+    if not os.path.exists(p):
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', idx[cid]['media']['clip'], '-vn', '-ac', '1', '-ar', str(SR), '-c:a', 'pcm_s16le', p], check=True)
+    return rd(p)
+def voicing(x, win=0.04):
+    """fraction of 40 ms windows whose autocorrelation peak in 80-300 Hz exceeds 0.6: a proxy for voiced sound, not a speech detector"""
+    n = int(SR * win); v = []
+    for i in range(0, len(x) - n, n):
+        s = x[i:i + n] - x[i:i + n].mean()
+        if np.sqrt((s ** 2).mean()) < 10 ** (-45 / 20): v.append(0.0); continue
+        ac = np.correlate(s, s, 'full')[n - 1:]; ac /= ac[0] + 1e-9; v.append(float(ac[SR // 300:SR // 80].max()))
+    return float((np.array(v) > 0.6).mean()) if v else 0.0
+def db(x): return float(20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-9))
+def least_voiced(src, n, min_db=-40.0, step=0.1):
+    best = None
+    for i in range(0, len(src) - n, int(SR * step)):
+        s = src[i:i + n]
+        if db(s) < min_db: continue
+        k = (voicing(s), -db(s))
+        if best is None or k < best[0]: best = (k, i)
+    return best[1], best[0][0]
+def edge(x, ms=4):
+    n = int(SR * ms / 1000); x = x.copy(); r = np.linspace(0, 1, n, dtype=np.float32); x[:n] *= r; x[-n:] *= r[::-1]; return x   # 4 ms declick at cuts (not a crossfade)
+
+def build_sound():
+    edl = json.load(open(os.path.join(CARD, 'build', 'edl.json'))); N = edl['frames']; total = int(N * SR / FPS)
+    stems = dict(house=rd(os.path.join(SRC, 'house', 'house_mix.wav')), put=rd(os.path.join(SRC, 'put', 'put.wav')), refuse=rd(os.path.join(SRC, 'refuse', 'refuse_mix.wav')),
+                 turn=rd(os.path.join(SRC, 'turn', 'turn_mix.wav')), **{'look-in': rd(os.path.join(SRC, 'look-in', 'mix.wav'))})
+    rep = dict(sample_rate=SR, replacements=[], segments=[])
+    fs = lambda f: int(round(f * SR / FPS))
+    # replacements inside the stems, made before cutting (cell time):
+    # (a) house source shot 0-2 s: least-voiced 2 s of the same clip's own track (5c34a4f6), out of sync, declared
+    tv = rd(os.path.join(SRC, 'house', 'tv.wav')); n = fs(48); i, vf = least_voiced(tv, n, -32.0)
+    before = voicing(stems['house'][:n]); seg = tv[i:i + n] * 10 ** ((db(stems['house'][:n]) - db(tv[i:i + n])) / 20); stems['house'][:n] = edge(seg)
+    rep['replacements'].append(dict(where='house 0-2.0 s (source shot)', with_='clip 5c34a4f6 own track %.2f-%.2f s (least voiced 2 s window), level matched' % (i / SR, (i + n) / SR), voiced_before=before, voiced_after=vf, sync='lost'))
+    # (b) turn source shot 1.05-2.5 s: the clip's crank sound 0.234-1.034 s repeated (cell turn amendment 4)
+    t = stems['turn']; a, b = int(1.05 * SR), int(2.5 * SR); loop = edge(t[int(0.234 * SR):int(1.034 * SR)].copy()); before = voicing(t[a:b])
+    rpt = np.tile(loop, 3)[:b - a]; t[a:b] = edge(rpt)
+    rep['replacements'].append(dict(where='turn 1.05-2.5 s (source shot)', with_='clip 77a0080e own track 0.234-1.034 s repeated', voiced_before=before, voiced_after=voicing(t[a:b]), sync='lost after 1.05 s'))
+    # (c) look-in shot C (cell frames 138-230): least-voiced window of the camera-room clip's own track (7102b861)
+    cam = rd(os.path.join(SRC, 'look-in', '7102b861.wav')); a, b = fs(138), fs(230); i, vf = least_voiced(cam, b - a, -45.0)
+    L = stems['look-in']; before = voicing(L[a:b]); seg = cam[i:i + b - a] * 10 ** ((db(L[a:b]) - db(cam[i:i + b - a])) / 20); L[a:b] = edge(seg)
+    rep['replacements'].append(dict(where='look-in 5.75-9.58 s (cap shot)', with_='clip 7102b861 own track %.2f-%.2f s (least voiced window), level matched' % (i / SR, (i + b - a) / SR), voiced_before=before, voiced_after=vf, sync='lost'))
+    # one level for one track: each cell stem is set so that its floor (10th percentile of 100 ms rms) sits at FLOOR dB; put's +18 dB room tone no longer steps at its cuts
+    FLOOR = -43.0; win = int(0.1 * SR)
+    def floor_db(x): return float(np.percentile([db(x[i:i + win]) for i in range(0, len(x) - win, win)], 10))
+    used = {c: np.concatenate([stems[c][fs(s['span'][0]):fs(s['span'][1])] for s in edl['segments'] if s['cell'] == c and not s.get('mute')]) for c in stems}
+    gain = {c: float(np.clip(FLOOR - floor_db(used[c]), -14.0, 6.0)) for c in stems}; gain['refuse'] = max(gain['refuse'], -3.0)     # refuse: the press knocks were nearly absent at -7 dB
+    rep['cell_gain_db'] = gain; rep['cell_floor_db_before_gain'] = {c: floor_db(used[c]) for c in stems}
+    mix = np.zeros(total, np.float32)
+    for s in edl['segments']:
+        if s['cell'] == 'end' or s.get('mute'): continue
+        x = stems[s['cell']][fs(s['span'][0]):fs(s['span'][1])] * 10 ** (gain[s['cell']] / 20); o = fs(s['film_frames'][0])
+        x = edge(x); mix[o:o + len(x)] += x[:total - o]
+        rep['segments'].append(dict(id=s['id'], t=s['t'], stem=s['cell'], cell_s=[s['span'][0] / FPS, s['span'][1] / FPS], rms_db=db(x), floor_db=floor_db(x) if len(x) > 2 * win else None, voiced_fraction=voicing(x)))
+    # bridge bed: room tone, All My Babies (1953) clip 156dc09e 0.3-9.3 s, played forward then backward so the join has no step; under everything and alone under the end card
+    bed = clip_audio('156dc09e')[int(0.3 * SR):int(9.3 * SR)]; pal = np.concatenate([bed, bed[::-1]]); bedt = np.tile(pal, total // len(pal) + 1)[:total]
+    bg = -37.0 - db(bed); bedt = bedt * 10 ** (bg / 20); mix += bedt
+    rep['bed'] = dict(clip='156dc09e All My Babies (1953) 0.3-9.3 s', gain_db=bg, level_db=db(bedt), voiced_fraction=voicing(bed), palindrome_period_s=len(pal) / SR, note='room tone bridge across every cut; the only sound under the end card; hard out')
+    pk = float(np.abs(mix).max());
+    if pk > 0.89: mix *= 0.89 / pk
+    rep['peak_before_scale'] = pk
+    win = int(0.1 * SR); r = [db(mix[i:i + win]) for i in range(0, total - win, win)]
+    rep['min_100ms_rms_db'] = min(r); rep['max_100ms_rms_db'] = max(r); rep['longest_run_below_-60dB_s'] = 0.1 * max([0] + [len(g) for g in ''.join('1' if v < -60 else '0' for v in r).split('0')])
+    # foraged share by duration: every stem is foraged except handmade layers inside the cell mixes (see cells' sound logs)
+    w = wave.open(os.path.join(TMP, 'film.wav'), 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(mix, -1, 1) * 32767).astype(np.int16).tobytes()); w.close()
+    json.dump(rep, open(os.path.join(CARD, 'build', 'sound_report.json'), 'w'), indent=1); print(json.dumps({k: rep[k] for k in ('replacements', 'bed', 'min_100ms_rms_db', 'peak_before_scale')}, indent=1))
+
+# ---------------------------------------------------------------- encode
+KR, KB = 0.2126, 0.0722
+def to_yuv420(im, paper_stage):
+    """BGR frame -> BT.709 limited-range planar 4:2:0, made here so that the reserved paper survives subsampling.
+    On paper-stage frames: (1) pixels already within 6 levels of paper are written as exact paper (they pass the bar before encoding; this removes sub-threshold antialias residue);
+    (2) chroma is taken from a copy in which paper is grown 4 px into its neighbours, so no ochre or black chroma sample is averaged into, or interpolated across, a paper zone.
+    Cost, declared: a 2-4 px rim of black, ochre and cut-outs next to paper carries paper chroma (slightly desaturated edge). Luma is untouched."""
+    f = im[..., ::-1].astype(np.float32); P = np.array(PAPER, np.float32); cs = f
+    if paper_stage:
+        dev = np.abs(f - P).max(2); f = np.where((dev <= 6)[..., None], P, f); cs = f.copy()
+        pm = cv2.dilate((dev <= 8).astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9))); cs[pm > 0] = P
+    def conv(g):
+        R, G, B = g[..., 0], g[..., 1], g[..., 2]; Y = KR * R + (1 - KR - KB) * G + KB * B; return Y, (B - Y) / (2 * (1 - KB)), (R - Y) / (2 * (1 - KR))
+    Y = conv(f)[0]; _, U, V = conv(cs)
+    q = lambda p, o, s: np.clip(np.round(o + s * p / 255), 0, 255).astype(np.uint8)
+    return q(Y, 16, 219).tobytes() + q(cv2.resize(U, (W // 2, H // 2), interpolation=cv2.INTER_AREA), 128, 224).tobytes() + q(cv2.resize(V, (W // 2, H // 2), interpolation=cv2.INTER_AREA), 128, 224).tobytes()
+def encode():
+    out = os.path.join(CARD, 'film.mp4'); edl = json.load(open(os.path.join(CARD, 'build', 'edl.json'))); N = edl['frames']
+    FULL = ('H1', 'H2', 'H4', 'P1', 'T.src', 'L.A')                       # full-frame archive footage: no paper stage, coarser
+    stage = np.ones(N, bool); zones = []
+    for s in edl['segments']:
+        a, b = s['film_frames']
+        if s['id'] in FULL: stage[a:b] = False
+        if not (s.get('zone') or s['cell'] == 'end'): zones.append('%d,%d,b=%s' % (a, b - 1, '0.12' if s['id'] in FULL else '0.2'))   # bits go to the frames that hold the mark's reserved zones
+    yuvp = os.path.join(TMP, 'film.yuv')
+    with open(yuvp, 'wb') as fh:
+        for i in range(N): fh.write(to_yuv420(cv2.imread(os.path.join(OUT, '%05d.png' % i)), bool(stage[i])))
+    tried = []
+    for crf in (float(a) for a in (sys.argv[2:] or ['6', '7', '8', '9', '10', '11', '12', '14', '16'])):
+        x264 = 'keyint=24:psy-rd=0,0:aq-mode=0:chroma-qp-offset=-4:zones=' + '/'.join(zones)
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'yuv420p', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', yuvp, '-i', os.path.join(TMP, 'film.wav'),
+                        '-c:v', 'libx264', '-preset', 'slow', '-profile:v', 'high', '-crf', str(crf), '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
+                        '-x264-params', x264, '-c:a', 'aac', '-b:a', '72k', '-ac', '1', '-movflags', '+faststart', '-shortest', out], check=True)
+        size = os.path.getsize(out); print('crf', crf, size, flush=True); tried.append([crf, size])
+        if size < 7.9e6: break
+    os.remove(yuvp)
+    edl['encode'] = dict(crf=crf, tried=tried, bytes=size, preset='slow', x264_params=x264, audio='aac 72k mono', yuv='made in build/film.py to_yuv420 (paper-preserving chroma on paper-stage frames)')
+    json.dump(edl, open(os.path.join(CARD, 'build', 'edl.json'), 'w'), indent=1)
+    # poster: the moment after the strike in cell put (ochre rocking in the hollow, hand just gone), from the pre-encode frames
+    pf = [s for s in edl['segments'] if s['id'] == 'P2'][0]['film_frames'][0] + 100
+    cv2.imwrite(os.path.join(CARD, 'poster.jpg'), cv2.imread(os.path.join(OUT, '%05d.png' % pf)), [cv2.IMWRITE_JPEG_QUALITY, 90])
+
+if __name__ == '__main__':
+    what = sys.argv[1] if len(sys.argv) > 1 else 'all'
+    if what in ('frames', 'all'): build_frames()
+    if what in ('sound', 'all'): build_sound()
+    if what in ('encode', 'all'): encode()

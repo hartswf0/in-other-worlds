@@ -15,7 +15,7 @@ C=[
  dict(id='children-1951',who='three schoolgirls walking toward the camera across a street',raw='children',clip='814e3e9c-8cee-567f-a8b8-63531e36fd1b',
       title='Duck and Cover (1951)',author='via movingimagearchive.com',license='Public domain (US government civil defense film, 1951); archive listing not independently verified',
       page=PAGE+'duck-and-cover?clip=814e3e9c-8cee-567f-a8b8-63531e36fd1b',src_fps=24,frames=list(range(49,89)),
-      place=dict(s=0.6,ox=-180,oy=312),sound=None,revision=1),
+      place=dict(s=0.6,ox=-211,oy=312),sound=None,revision=1),
  dict(id='youth-1949',who='a young man in a leather jacket comes in round a door edge, hat in hand, smiling',raw='youth',clip='a267fee7-4232-5d06-bef6-10f5d773c07f',
       title="Dating: Do's and Don'ts (1949)",author='via movingimagearchive.com',license=NV,
       page=PAGE+'dating-do-s-and-don-ts?clip=a267fee7-4232-5d06-bef6-10f5d773c07f',src_fps=29.97,frames=rt(38,92),

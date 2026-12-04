@@ -5,6 +5,7 @@
   33
  ],
  "frames": 288,
+ "previous_version": "clip-r0.mp4 (failed review; kept)",
  "foraged": [
   {
    "id": "163bcd54-60f8-5249-82bc-90869592c7fe",
@@ -28,7 +29,10 @@
    "cutout": "layers/cup.png",
    "matte": "layers/cup_matte.png",
    "r_stage_px": 55.34,
-   "hollow_r_stage_px": 50.0
+   "hollow_r_stage_px": 50.0,
+   "used_in_cached_clip": "frame 120 of the cached clip (one still)",
+   "start_end_are": "the whole cached clip's range in the source film (s), not the used interval",
+   "sha256": "cec4de31037de6a4946a4f6743a19f061f0bf2e975d5777337d96e77c9d70ac3"
   },
   {
    "id": "983d6d92-e09d-59ae-b20b-6bbb1ec9f189",
@@ -52,7 +56,10 @@
    "cutout": "layers/mirror.png",
    "matte": "layers/mirror_matte.png",
    "r_stage_px": 124.2,
-   "hollow_r_stage_px": null
+   "hollow_r_stage_px": null,
+   "used_in_cached_clip": "frame 60 of the cached clip (one still)",
+   "start_end_are": "the whole cached clip's range in the source film (s), not the used interval",
+   "sha256": "dc89b70fb887b4b8ecfb2b65cc4df36fa85e8628d0af88ae3d083f7883433357"
   },
   {
    "id": "11bb2e14-0ce1-55e5-af10-8b4aeb36d9c1",
@@ -64,19 +71,22 @@
    "start": 438.071,
    "end": 458.225,
    "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/11bb2e14-0ce1-55e5-af10-8b4aeb36d9c1.mp4",
-   "what_it_shows": "a record on a portable player, seen obliquely",
-   "used_as": "trial 2 guest (fits the ring)",
-   "frame_index": 330,
+   "what_it_shows": "a record turning on a player, seen obliquely from close, spindle and highlight (frame 560)",
+   "used_as": "trial 2 guest (refused by the ring: radius 250.3 against opening 223.7)",
+   "frame_index": 560,
    "crop": [
-    57,
-    45,
-    133,
-    101
+    0,
+    53,
+    253,
+    156
    ],
    "cutout": "layers/record.png",
    "matte": "layers/record_matte.png",
-   "r_stage_px": 72.01,
-   "hollow_r_stage_px": null
+   "r_stage_px": 250.34,
+   "hollow_r_stage_px": null,
+   "used_in_cached_clip": "frame 560 of the cached clip (one still)",
+   "start_end_are": "the whole cached clip's range in the source film (s), not the used interval",
+   "sha256": "eec705adf261d1c2937c2401fbb71081c7d09b47a6ed2b795fa004f351122373"
   },
   {
    "id": "ce9c888a-5847-5b66-ba4b-1ec0afedc280",
@@ -100,7 +110,10 @@
    "cutout": "layers/ring.png",
    "matte": "layers/ring_matte.png",
    "r_stage_px": 299.67,
-   "hollow_r_stage_px": 223.7
+   "hollow_r_stage_px": 223.7,
+   "used_in_cached_clip": "frame 60 of the cached clip (one still)",
+   "start_end_are": "the whole cached clip's range in the source film (s), not the used interval",
+   "sha256": "3d4ff0a7272b7292f0a9e7486c006c0fc726ed0d61766c487be866f7cf48c5bc"
   },
   {
    "id": "e617813e-f798-5784-a19e-9a059065911a",
@@ -113,7 +126,10 @@
    "end": 603.337,
    "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/e617813e-f798-5784-a19e-9a059065911a.mp4",
    "what_it_shows": "a hand pinches a cylinder (frame 598)",
-   "used_as": "the hinged hand in every shot; cut-outs and joint graph made by cell put (cells/put/layers/hand_*.png, hand_rig.json), reused unmodified, not copied"
+   "used_as": "the hinged hand in every shot; cut-outs and joint graph made by cell put (cells/put/layers/hand_*.png, hand_rig.json), reused unmodified, not copied",
+   "used_in_cached_clip": "frame 598 of the cached clip (one still)",
+   "start_end_are": "the whole cached clip's range in the source film (s), not the used interval",
+   "sha256": "e83c61d20cac8b907121ca9c2a2747362541256eccee839d89acd14e78dc0b88"
   },
   {
    "id": "764af7c9-b7d5-57f7-af55-d8151872c2ca",
@@ -133,7 +149,10 @@
     "window_rms": 0.0006824260926805437,
     "method": "quietest 2 s window, tiled, 30 ms crossfades"
    },
-   "note": "chosen from cell put's audio scan (sources/put/audio_scan.json) by measurement; nobody here can listen, so what the tone window contains is unknown beyond its RMS"
+   "note": "chosen from cell put's audio scan (sources/put/audio_scan.json) by measurement; nobody here can listen, so what the tone window contains is unknown beyond its RMS",
+   "used_in_cached_clip": "clip seconds 1.07-1.37 (knock); room tone: quietest 2 s window, see graph.json",
+   "start_end_are": "the whole cached clip's range in the source film (s), not the used interval",
+   "sha256": "ff404fa1aabe96f53a434543ad575cd7b1765dfd325edff8fbe2c0e1bc06d8f1"
   }
  ],
  "handmade": [
@@ -143,11 +162,11 @@
   },
   {
    "what": "the instrument nest(host, guest)",
-   "how": "build/nest.py: packages cell put's law.py, runtime.py, rig.py and hand layers; adds rim_step (the law's second sentence: a refused body bears on the rim) and the hand-as-spring with a grip limit"
+   "how": "build/nest.py: packages cell put's law.py, runtime.py, rig.py and hand layers; adds rim_step (the law's second sentence: a refused body bears on the rim), the hand-as-spring with a grip limit, a command queue, and snapshot/restore of the event-world"
   },
   {
    "what": "hand performance",
-   "how": "parametric poses on twos inside nest.py (hover, reach, grab, carry on a Bezier arc, hesitate, try to let go; press table PRESS when refused); wrist flexion under load solved, not keyed"
+   "how": "parametric poses on twos inside nest.py (hover, reach, grab, carry on a Bezier arc, hesitate, try to let go; when refused: press, lift and ram twice, the last time off-centre (table PRESS)); wrist flexion under load solved, not keyed"
   },
   {
    "what": "all disc and object motion",
@@ -170,7 +189,8 @@
   "cut-outs + discs + hand -> nest(host, guest) -> execution trace (world/run*.trace.json): commands, events, rejections, per-tick state and hashes",
   "trace + edit/edl.json (ticks, station) -> display list -> build/draw.py -> frames-render/*.png (git-ignored)",
   "frames + sources/refuse/refuse_mix.wav -> ffmpeg libx264 crf 14 + aac -> clip.mp4",
-  "graph.json holds every node (hash, source hash, rights) and the placement records from which build/rebuild.py redraws shot T3"
+  "graph.json holds every node (hash, source hash, rights) incl. the sound clip, its excerpts, the mix and clip.mp4, and the placement records from which build/rebuild.py redraws shot T3",
+  "run B = stored run A trace -> restore snapshot after tick 7 -> changed live command at tick 8 (build.py fork) -> world/runB.trace.json"
  ],
  "shots": [
   {
@@ -187,7 +207,7 @@
    "run": "A",
    "ticks": [
     36,
-    86
+    68
    ],
    "station": "A_CLOSE"
   },
@@ -205,7 +225,7 @@
    "run": "B",
    "ticks": [
     44,
-    80
+    70
    ],
    "station": "PRESS"
   },
@@ -213,17 +233,17 @@
    "shot": "B3",
    "run": "B",
    "ticks": [
-    80,
-    108
+    70,
+    124
    ],
-   "station": "END"
+   "station": "WIDE"
   },
   {
    "shot": "T1",
    "run": "T1",
    "ticks": [
-    48,
-    77
+    46,
+    75
    ],
    "station": "RING"
   },
@@ -231,17 +251,17 @@
    "shot": "T2",
    "run": "T2",
    "ticks": [
-    48,
-    77
+    62,
+    91
    ],
-   "station": "RING"
+   "station": "LID"
   },
   {
    "shot": "T3",
    "run": "T3",
    "ticks": [
-    72,
-    108
+    56,
+    94
    ],
    "station": "CUP"
   }
@@ -262,31 +282,38 @@
    ]
   },
   "PRESS": {
-   "k": 1.15,
+   "k": 1.2,
    "c": [
     800,
-    230
+    225
    ]
   },
-  "END": {
-   "k": 1.3,
+  "WIDE": {
+   "k": 0.9,
    "c": [
-    840,
-    400
+    790,
+    270
    ]
   },
   "RING": {
-   "k": 1.25,
+   "k": 1.05,
    "c": [
-    440,
-    380
+    450,
+    360
+   ]
+  },
+  "LID": {
+   "k": 0.85,
+   "c": [
+    560,
+    250
    ]
   },
   "CUP": {
-   "k": 1.7,
+   "k": 1.9,
    "c": [
-    600,
-    450
+    590,
+    440
    ]
   }
  },
@@ -302,29 +329,39 @@
    63
   ],
   [
-   78,
-   "rattle (foraged knock, gain by speed 93 px/s)",
-   78
-  ],
-  [
-   138,
+   120,
    "dull contact (foraged knock at half speed)",
    52
   ],
   [
-   131,
+   121,
+   "knock: the lifted thing rammed back onto the rim (foraged)",
+   53
+  ],
+  [
+   136,
+   "knock: the lifted thing rammed back onto the rim (foraged)",
+   68
+  ],
+  [
+   113,
    "roll/press rumble (HANDMADE: low-passed noise, gain = body speed)",
    45
   ],
   [
-   179,
-   "ground thud (foraged knock at 0.4 speed)",
-   93
+   150,
+   "knock: the lifted thing rammed back onto the rim (foraged)",
+   82
   ],
   [
-   167,
+   168,
+   "ground thud (foraged knock at 0.4 speed)",
+   100
+  ],
+  [
+   139,
    "roll/press rumble (HANDMADE: low-passed noise, gain = body speed)",
-   81
+   71
   ],
   [
    210,
@@ -337,21 +374,42 @@
    67
   ],
   [
+   227,
+   "knock: the lifted thing rammed back onto the rim (foraged)",
+   68
+  ],
+  [
    241,
-   "knock (foraged)",
-   66
+   "knock: the lifted thing rammed back onto the rim (foraged)",
+   82
   ],
   [
-   246,
-   "rattle (foraged knock, gain by speed 309 px/s)",
-   71
-  ],
-  [
-   253,
+   222,
    "roll/press rumble (HANDMADE: low-passed noise, gain = body speed)",
-   73
+   63
+  ],
+  [
+   262,
+   "knock: the lifted thing rammed back onto the rim (foraged)",
+   68
+  ],
+  [
+   276,
+   "knock: the lifted thing rammed back onto the rim (foraged)",
+   82
+  ],
+  [
+   283,
+   "knock: the lifted thing rammed back onto the rim (foraged)",
+   89
+  ],
+  [
+   251,
+   "roll/press rumble (HANDMADE: low-passed noise, gain = body speed)",
+   57
   ]
  ],
  "not_used": "no generated imagery, no text-to-speech, no dissolve, no blur/grain/shadow; no type on screen",
- "segmentation": "cv2.grabCut only (Bolas 30 SAM 2 not installed, not run)"
+ "segmentation": "cv2.grabCut only (Bolas 30 SAM 2 not installed, not run)",
+ "editor_note_r1": "used_in_cached_clip, start_end_are and sha256 added by the montage editor at repair r1 on the rights reviewer's request; nothing else changed"
 }

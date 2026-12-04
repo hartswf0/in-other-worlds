@@ -7,7 +7,7 @@ import wall as W, machine as M
 CELL=os.path.dirname(HERE); CARD=os.path.abspath(os.path.join(CELL,'../..')); SRC=f'{CARD}/sources/c1-knock'
 B=json.load(open(f'{HERE}/blows.json')); U=B['unique_src_frames']; BLOWS=B['blows']; HS=B['hand_series']
 N=264; FPS=24; CELL_START_FRAME=72
-SHOTS=[('A_wide',0,24),('B_close',24,48),('A2_wide',48,137),('C_plan',137,171),('D_wide',171,264)]
+SHOTS=[('A_wide',0,24),('B_close',24,48),('A2_wide',48,137),('C_plan',137,171),('D_wide',171,244),('E_plan',244,264)]
 S_WIDE=2.0; SRC0_WIDE=(80.0,0.0)                      # screen=(src-SRC0)*S ; wall space == wide screen
 # close camera: fixed, centred on where the fist works during the shot (measured hand points)
 hp=np.array([h[:2] for h in HS[24:44] if h]); S_CLOSE=5.0
@@ -96,7 +96,8 @@ def sound(xs,path):
     xv=np.abs(np.diff(np.array([0]+list(xs)))); env=np.interp(np.arange(n)/sr*FPS,np.arange(N),xv)
     fl=r.randn(n).astype(np.float32); Ff=np.fft.rfft(fl); Ff*=(f>300)*(f<2500)/(1+(f/1200.0)**2); fl=np.fft.irfft(Ff,n)
     out+=fl/np.abs(fl).max()*np.minimum(env/8.0,1.0)*0.10
-    out=np.clip(out,-0.98,0.98); ww=wave.open(path,'w'); ww.setnchannels(1); ww.setsampwidth(2); ww.setframerate(sr)
+    out*=min(1.0,0.70/float(np.abs(out).max()))      # r1: peak held at -3.1 dBFS before encoding (no clipping of the knock transients)
+    ww=wave.open(path,'w'); ww.setnchannels(1); ww.setsampwidth(2); ww.setframerate(sr)
     ww.writeframes((out*32767).astype(np.int16).tobytes()); ww.close()
 def enc(frames,wav,out):
     cmd=['ffmpeg','-v','error','-y','-framerate','24','-i',f'{frames}/f%04d.png']+(['-i',wav] if wav else [])+\
@@ -108,16 +109,17 @@ if __name__=='__main__':
     json.dump({'table':w.t.id,'table_sha256':w.t.sha,'digest':w.digest(),'events':w.trace,'deflection_px':[round(v,4) for v in xs],'state_per_frame':states},open(f'{HERE}/trace.json','w'),indent=0)
     sound(xs,f'{SRC}/aud/c1.wav'); enc(FL,f'{SRC}/aud/c1.wav',f'{CELL}/clip.mp4'); enc(FC,None,f'{CELL}/control.mp4')
     # timeline for every cell
+    states=json.load(open(f'{HERE}/trace.json'))['state_per_frame']
     tl={'written_by':'c1-knock','fps':24,'frame_size':[960,960],
         'cells_s':{'prologue':[0,3],'c1-knock':[3,14],'c2-show-of-hands':[14,25],'c3-slide':[25,36],'c4-another-comes-in':[36,49],'c5-second-gap':[49,59],'end':[59,62]},
         'c1_shots_film_frames':[[n_,CELL_START_FRAME+a,CELL_START_FRAME+b] for n_,a,b in SHOTS],
         'knocks':[{'film_frame':CELL_START_FRAME+b['contact_u'],'t_s':round((CELL_START_FRAME+b['contact_u'])/24,4),'hand_speed_px_per_frame':b['hand_speed_px_per_frame'],
-                   'src_frame':b['contact_src_frame'],'wall_xy':[round(v,1) for v in s2w(b['hand_src_px'])],'evidence':'measured'} for b in BLOWS if b['contact_u']<N],
+                   'src_frame':b['contact_src_frame'],'wall_xy':[round(v,1) for v in s2w(b['hand_src_px'])],'evidence':b.get('evidence','measured'),'hand_marked':b.get('hand_marked',False)} for b in BLOWS if b['contact_u']<N],
         'knocks_heard_inside_c2':{'note':'The source clip ends (fades) at 14 s of film time. For the knocks heard from inside during cell 2, replay the measured pattern of 3-14 s shifted by 264 frames; this is a replayed measurement, not new footage.',
                    'events':[{'film_frame':CELL_START_FRAME+264+b['contact_u'],'hand_speed_px_per_frame':b['hand_speed_px_per_frame'],'wall_xy':[round(v,1) for v in s2w(b['hand_src_px'])]} for b in BLOWS if b['contact_u']<N]},
         'knock_source':{'clip':'9199c819','mapping':'film frame = 72 + u; u indexes the unique source frames (24 fps film in a 29.97 fps file, repeats dropped): no retiming','unique_src_frames':U},
         'wall':{'module':'build/wall.py','WALL':W.WALL,'PANEL':W.PANEL,'inside_camera':'mirror: x_inside = 959 - x_outside','spring':{'period_frames':6,'zeta':W.Spring.Z,'gain_px_per_speed':W.FLEX_GAIN}},
-        'vote_trigger_frame':None,'vote_trigger_note':'measured and owned by c2-show-of-hands (its gate); c1 cannot know it. Proposed in amendments.md that c2 reports it and the editor records it here.',
+        'c1_last_blow_film_frame':CELL_START_FRAME+max(b['contact_u'] for b in BLOWS),'c1_wall_SHUT_from_film_frame':CELL_START_FRAME+max(i for i,s_ in enumerate(states) if s_!='SHUT')+1,'vote_trigger_frame':None,'vote_trigger_note':'measured and owned by c2-show-of-hands (its gate); c1 cannot know it. Proposed in amendments.md that c2 reports it and the editor records it here.',
         'slide_streams':{'push1':'cells/c3-slide/streams/push1.json','push2':'cells/c5-second-gap/streams/push2.json'},
         'bed':{'clip':'07a81b62','rule':'film clock t maps to clip second t for 0-14 s (c1 uses clip seconds 3-14, low-passed at 380 Hz as heard through the wall)'}}
     json.dump(tl,open(f'{HERE}/timeline.json','w'),indent=1)

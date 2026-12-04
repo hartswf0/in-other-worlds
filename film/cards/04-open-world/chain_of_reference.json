@@ -1,0 +1,86 @@
+{
+ "scion": "S215 Chain of Reference",
+ "chain": "the boy's push, source frame 110 of Let Yourself Go (1940), clip 46874a7c",
+ "steps": [
+  {
+   "n": 1,
+   "id": "source_frame",
+   "artifact": "clip 46874a7c frame 110 (320x240, decoded rgb24)",
+   "sha256": "370c23d31121020cc3cdb35b1fcdfe686aaef6e37be8bb8f1068a4221780d69a",
+   "clip_sha256": "0befa10117285e5c2879c2b2af86b18129717832fd5c2ddf9b70bfc546443142",
+   "keeps": "the boy, the sliding wall, the room, grain, the telecine cadence",
+   "adds": "nothing (decode only)",
+   "discards": "the film before and after the 11 s clip; the archive's context for it"
+  },
+  {
+   "n": 2,
+   "id": "matte",
+   "artifact": "cells/c3-slide/layers/boy_f0110.png and hands_f0110.png",
+   "sha256": [
+    "607e54a9c0b7b754ab8fdac61955fdd5d377b355cfde791fccecd94daaa9535f",
+    "8d029ee0a9c9313dbae59d9b7c1a78a0be873a18369f31950639dedaa772ec2f"
+   ],
+   "keeps": "his body and hands as photographed, ungraded",
+   "adds": "an outline decided by GrabCut seeds and hand rules (a judgement about where he ends); a left-right mirror; a 3.8x enlargement",
+   "discards": "the room, the real wall, the floor, his shoes (black on a black floor), his cast shadow"
+  },
+  {
+   "n": 3,
+   "id": "edge_track",
+   "artifact": "build/track.py reading the panel edge above his head",
+   "record": {
+    "src_frame": 110,
+    "edge_src_px": 233.472,
+    "travel_src_px": 105.492,
+    "how": "B"
+   },
+   "keeps": "one number per frame: where the real panel's edge is",
+   "adds": "the choice of band rows and of method (direct edge / interpolation / grain registration)",
+   "discards": "everything else in the frame, including the wall's surface, weight and sound"
+  },
+  {
+   "n": 4,
+   "id": "stream",
+   "artifact": "cells/c3-slide/streams/push1.json",
+   "sha256": "3e2530013669cd87883b8c14506be650dcd7a62658736e05357b7b746860db02",
+   "keeps": "the travel curve with its pause and spring-back",
+   "adds": "9 interpolated frames, 4 rescaled frames (g=0.7575206335368746), an extrapolated rest position: all marked in the stream",
+   "discards": "the pixels; the stream can be trimmed without the footage"
+  },
+  {
+   "n": 5,
+   "id": "panel_transform",
+   "artifact": "cells/c3-slide/records/run_film.json (K=3.8 screen px per source px, shared with the boy)",
+   "record": {
+    "n": 48,
+    "shot": "wide",
+    "src_frame": 110,
+    "travel_src_px": 105.492,
+    "config": "right flank opening",
+    "edge_x": 456.1081327575712,
+    "J": 55.238532757571164,
+    "PW": 480.94570976491576,
+    "piece_dx": null
+   },
+   "keeps": "travel, scaled by one constant",
+   "adds": "the green paper panel, its cut edge and shadow (handmade); the claim that this paper is \"the wall he moves\"",
+   "discards": "the real wall entirely"
+  },
+  {
+   "n": 6,
+   "id": "film_frame",
+   "artifact": "film.mp4 frame 614 (cell frame 48 of the wide shot)",
+   "sha256_of_decoded_frame": "8de1016e86f6d81a8d9dae13d04fa586e14aaeb4824a9009e73ff794d319088a",
+   "measured_in_film_frame": {
+    "widest_run_of_paper_columns_in_wall_span_px": 401,
+    "predicted_from_stream_travel_times_K_px": 400.9
+   },
+   "keeps": "the boy's pose and the opening width his push gave",
+   "adds": "two generations of H.264 (cell encode, film encode); the editor's cut points",
+   "discards": "sub-pixel travel; the frames the cell dropped (f52-69)"
+  }
+ ],
+ "consequential_step": "step 5: the transform is where a measured edge becomes \"the wall\". Steps 1-4 can be checked against the footage; step 5 is an authored identification.",
+ "reversibility": "steps 4->3 and 6->5 are checkable by number; 2->1 is not reversible (the room is gone)",
+ "evidence": "hashes and numbers measured; keeps/adds/discards are the editor's statement"
+}

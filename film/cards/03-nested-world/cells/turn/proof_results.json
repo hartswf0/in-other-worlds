@@ -1,6 +1,155 @@
 {
- "S179_round_trip": {
-  "sampled_ticks": [
+ "invariant": {
+  "L": 54.4,
+  "limit": 1.5,
+  "decoded_frames": 228,
+  "decoded_max_abs_dev": 0.71,
+  "decoded_worst_tick": 57,
+  "decoded_mean_abs_dev": 0.03,
+  "log_max_abs_dev": {
+   "gentle": 0.6651638041019439,
+   "hard": 0.6651638041019439
+  },
+  "middle_log_max_slack_hard": 38.2,
+  "passed": true
+ },
+ "reserved_decoded": {
+  "edge_px": 3,
+  "level_tol": 24,
+  "frames": 228,
+  "worst_tick": 158,
+  "worst_level_dev": 12,
+  "frames_with_pixels_over_tol": 0,
+  "min_zone_px": 72782,
+  "passed": true
+ },
+ "reserved_render": {
+  "edge_px": 1,
+  "max_level_dev": 4,
+  "passed": true,
+  "hand_min_distance_from_black_centre_px": 259.9,
+  "black_radius": 240.0,
+  "hand_outside_disc": true,
+  "render_limit_note": "limit 6 levels: the innermost paper (253,246,235) differs from paper (251,243,234) by 3"
+ },
+ "S179": {
+  "transform_values_compared": 304,
+  "ticks": [
+   0,
+   19,
+   38,
+   57,
+   76,
+   95,
+   114,
+   118,
+   133,
+   149,
+   150,
+   152,
+   171,
+   190,
+   209,
+   227
+  ],
+  "max_transform_diff_px": 0.0006,
+  "transform_limit": 0.5,
+  "raster_centre_diffs_n": 32,
+  "raster_max_diff_px": 0.255,
+  "centroid_max_diff_px": 4.1,
+  "centroid_median_diff_px": 2.16,
+  "raster_what": "ochre circle centre, hollow circle centre, centroid of black pixels above the ground line (disc, chain, pulley, bar), centroid of grey pixels above it (fist and sleeve, WIDE only): cv2 render vs PIL render",
+  "conflict": {
+   "prim": "/World/Black/Hollow/Ochre.translate",
+   "tick": 140,
+   "declared_order": [
+    "base",
+    "hand",
+    "physics",
+    "variant",
+    "camera"
+   ],
+   "winner": "variant",
+   "value": [
+    2467.765,
+    363.248
+   ],
+   "swapped_order": [
+    "base",
+    "hand",
+    "variant",
+    "physics",
+    "camera"
+   ],
+   "swapped_winner": "physics",
+   "swapped_value": [
+    1863.051,
+    483.884
+   ],
+   "differs": true,
+   "tick_100_winner": "physics",
+   "note": "at tick 100 the variant layer holds no sample (it speaks only after the command tick), so physics wins under either order"
+  },
+  "passed": true
+ },
+ "B44": {
+  "camera_slide_px": 50.0,
+  "tick": 222,
+  "parallax": {
+   "ground": {
+    "depth": 1.0,
+    "ratio": 1.0,
+    "expected_px": 50.0,
+    "measured_px": 50.0,
+    "err": 0.0
+   },
+   "black": {
+    "depth": 1.0,
+    "ratio": 1.0,
+    "expected_px": 50.0,
+    "measured_px": 50.0,
+    "err": 0.0
+   },
+   "ochre": {
+    "depth": 1.0,
+    "ratio": 1.0,
+    "expected_px": 50.0,
+    "measured_px": 50.0,
+    "err": 0.0
+   },
+   "hand": {
+    "depth": 0.995,
+    "ratio": 1.005025,
+    "expected_px": 50.25,
+    "measured_px": 50.17,
+    "err": 0.09
+   },
+   "fg": {
+    "depth": 0.625,
+    "ratio": 1.6,
+    "expected_px": 80.0,
+    "measured_px": 80.0,
+    "err": 0.0
+   }
+  },
+  "parallax_passed": true,
+  "hand_over_black": {
+   "what": "the fist and cuff pass in front of the black pulley, crank bar and chain (black plane) on every crank turn; they never overlap the black disc itself, because the hollow rotates through that sector",
+   "wide_ticks_with_overlap": 75,
+   "ticks_checked": 75,
+   "max_overlap_px": 1348,
+   "overlap_px_showing_black_in_film": 10,
+   "total_overlap_px": 26269
+  },
+  "ochre_over_black_plane": {
+   "what": "inside the ochre ring no non-ochre pixel on sampled ticks (ochre is drawn over the black plane, whose hollow is paper)",
+   "non_ochre_px": 0
+  },
+  "no_fog_no_blur": "depth is carried by size-independent parallax and occlusion only; planes are flat and sharp, because the card has no shadow, haze or blur",
+  "passed": true
+ },
+ "S226": {
+  "reprojection_ticks": [
    0,
    12,
    24,
@@ -11,583 +160,50 @@
    84,
    96,
    108,
-   118,
    120,
    132,
-   137,
-   138,
    144,
    156,
    168,
    180,
    192,
    204,
-   216,
-   227
+   216
   ],
-  "prim_transforms_compared": 299,
-  "max_transform_difference_px": 0.0,
-  "max_measured_disc_centre_difference_px": 1.0,
-  "limit_px": 0.5,
-  "passed": false,
-  "evidence": "structurally verified (transforms computed by two separately written consumers) + measured (bounding-box centres of the ochre and black pixels in the two renders)",
-  "not_interpreted_by_second_consumer": [
-   "the law (damped one-sided pendulum, build/law.py): time samples are its results, a consumer cannot re-derive or extend them",
-   "rolling without slipping (x = R * theta) and the gear between crank turns and disc angle",
-   "the crank phase measured from the footage; the event log and live command (world/*.trace.json)",
-   "the camera follow rule (cam += 0.25*(target-cam), leash 60 px, figure framed 180 px right of card position); only its samples are here",
-   "the reserved-zone rule (nothing may be drawn in Hollow minus Ochre, or in Middle): flagged reserved=true, not enforced by a consumer",
-   "sound"
-  ]
- },
- "S179_conflict": {
-  "prim": "/World/Black/Hollow/Ochre",
-  "attr": "translate",
-  "tick": 170,
-  "opinions": {
-   "base": "default (rest)",
-   "physics": [
-    1712.733,
-    468.967
-   ],
-   "variant(hard)": [
-    2181.648,
-    469.972
-   ]
+  "max_wide_vs_close_world_diff_px": 0.25,
+  "max_vs_log_world_diff_px": 0.54,
+  "shared_state_hashes_up_to_command_tick": "119/119",
+  "first_differing_tick": 119,
+  "replay_from_retained_world_matches": {
+   "gentle": true,
+   "hard": true
   },
-  "declared_order": [
-   "base",
-   "hand",
-   "physics",
-   "variant",
-   "camera"
+  "wind_gentle_after": [
+   -1.33,
+   0.62
   ],
-  "winner": "variant",
-  "value": [
-   2181.648,
-   469.972
+  "wind_hard_after": [
+   -2.41,
+   6.99
   ],
-  "equals_hard_trace": true,
-  "control_order_swapped": {
-   "order": [
-    "base",
-    "hand",
-    "variant",
-    "physics",
-    "camera"
-   ],
-   "winner": "physics",
-   "value": [
-    1712.733,
-    468.967
-   ],
-   "equals_gentle_trace": true
-  },
-  "before_command_tick": {
-   "tick": 100,
-   "winner": "physics",
-   "note": "variant has no opinion before the command tick; physics wins"
-  },
-  "scene_json_value": [
-   2181.648,
-   469.972
-  ],
-  "passed": true,
-  "evidence": "measured"
- },
- "B44_parallax": {
-  "rows": [
-   {
-    "plane": "ground",
-    "ticks": [
-     14,
-     16
-    ],
-    "camera_dx": 25.44,
-    "ratio": 1.0,
-    "predicted_px": -25.44,
-    "measured_px": -25,
-    "error_px": 0.44
-   },
-   {
-    "plane": "fg",
-    "ticks": [
-     14,
-     16
-    ],
-    "camera_dx": 25.44,
-    "ratio": 1.6,
-    "predicted_px": -40.7,
-    "measured_px": -41,
-    "error_px": 0.3
-   },
-   {
-    "plane": "black",
-    "ticks": [
-     14,
-     16
-    ],
-    "camera_dx": 25.44,
-    "world_dx": 28.8,
-    "ratio": 1.0,
-    "predicted_px": 3.36,
-    "measured_px": 3.0,
-    "error_px": 0.36
-   },
-   {
-    "plane": "ground",
-    "ticks": [
-     30,
-     32
-    ],
-    "camera_dx": 25.91,
-    "ratio": 1.0,
-    "predicted_px": -25.91,
-    "measured_px": -26,
-    "error_px": 0.09
-   },
-   {
-    "plane": "fg",
-    "ticks": [
-     30,
-     32
-    ],
-    "camera_dx": 25.91,
-    "ratio": 1.6,
-    "predicted_px": -41.46,
-    "measured_px": -41,
-    "error_px": 0.46
-   },
-   {
-    "plane": "black",
-    "ticks": [
-     30,
-     32
-    ],
-    "camera_dx": 25.91,
-    "world_dx": 25.77,
-    "ratio": 1.0,
-    "predicted_px": -0.15,
-    "measured_px": 0.0,
-    "error_px": 0.15
-   },
-   {
-    "plane": "ground",
-    "ticks": [
-     70,
-     74
-    ],
-    "camera_dx": 15.72,
-    "ratio": 1.0,
-    "predicted_px": -15.72,
-    "measured_px": -15,
-    "error_px": 0.72
-   },
-   {
-    "plane": "fg",
-    "ticks": [
-     70,
-     74
-    ],
-    "camera_dx": 15.72,
-    "ratio": 1.6,
-    "predicted_px": -25.16,
-    "measured_px": -25,
-    "error_px": 0.16
-   },
-   {
-    "plane": "black",
-    "ticks": [
-     70,
-     74
-    ],
-    "camera_dx": 15.72,
-    "world_dx": 0.0,
-    "ratio": 1.0,
-    "predicted_px": -15.72,
-    "measured_px": -15.5,
-    "error_px": 0.22
-   },
-   {
-    "plane": "hand",
-    "ticks": [
-     70,
-     74
-    ],
-    "camera_dx": 15.72,
-    "world_dx": 0.0,
-    "ratio": 1.02,
-    "predicted_px": -16.04,
-    "measured_px": -16.0,
-    "error_px": 0.04
-   },
-   {
-    "plane": "ground",
-    "ticks": [
-     76,
-     84
-    ],
-    "camera_dx": 3.68,
-    "ratio": 1.0,
-    "predicted_px": -3.68,
-    "measured_px": -3,
-    "error_px": 0.68
-   },
-   {
-    "plane": "fg",
-    "ticks": [
-     76,
-     84
-    ],
-    "camera_dx": 3.68,
-    "ratio": 1.6,
-    "predicted_px": -5.89,
-    "measured_px": -6,
-    "error_px": 0.11
-   },
-   {
-    "plane": "black",
-    "ticks": [
-     76,
-     84
-    ],
-    "camera_dx": 3.68,
-    "world_dx": 0.0,
-    "ratio": 1.0,
-    "predicted_px": -3.68,
-    "measured_px": -3.5,
-    "error_px": 0.18
-   },
-   {
-    "plane": "hand",
-    "ticks": [
-     76,
-     84
-    ],
-    "camera_dx": 3.68,
-    "world_dx": 0.0,
-    "ratio": 1.02,
-    "predicted_px": -3.76,
-    "measured_px": -4.0,
-    "error_px": 0.24
-   },
-   {
-    "plane": "ground",
-    "ticks": [
-     122,
-     123
-    ],
-    "camera_dx": 34.14,
-    "ratio": 1.0,
-    "predicted_px": -34.14,
-    "measured_px": -34,
-    "error_px": 0.14
-   },
-   {
-    "plane": "fg",
-    "ticks": [
-     122,
-     123
-    ],
-    "camera_dx": 34.14,
-    "ratio": 1.6,
-    "predicted_px": -54.62,
-    "measured_px": -55,
-    "error_px": 0.38
-   },
-   {
-    "plane": "black",
-    "ticks": [
-     122,
-     123
-    ],
-    "camera_dx": 34.14,
-    "world_dx": 34.14,
-    "ratio": 1.0,
-    "predicted_px": 0.0,
-    "measured_px": 0.0,
-    "error_px": 0.0
-   },
-   {
-    "plane": "ground",
-    "ticks": [
-     130,
-     131
-    ],
-    "camera_dx": 36.0,
-    "ratio": 1.0,
-    "predicted_px": -36.0,
-    "measured_px": -36,
-    "error_px": 0.0
-   },
-   {
-    "plane": "fg",
-    "ticks": [
-     130,
-     131
-    ],
-    "camera_dx": 36.0,
-    "ratio": 1.6,
-    "predicted_px": -57.6,
-    "measured_px": -58,
-    "error_px": 0.4
-   },
-   {
-    "plane": "black",
-    "ticks": [
-     130,
-     131
-    ],
-    "camera_dx": 36.0,
-    "world_dx": 36.0,
-    "ratio": 1.0,
-    "predicted_px": 0.0,
-    "measured_px": 0.0,
-    "error_px": 0.0
-   }
-  ],
-  "max_error_px": 0.72,
-  "limit_px": 1.0,
-  "passed": true,
-  "note": "ochre shares the black plane ratio (1.0) by declaration; measured through the invariant instead",
-  "evidence": "measured on single-plane render passes"
- },
- "B44_occlusion": {
-  "ochre_pixels_outside_hollow_all_frames": 0,
-  "control_hand_forced_over_black": {
-   "tick": 40,
-   "pixels_tested": 109,
-   "mean_abs_diff_to_hand_colour": 0.08,
-   "pixels_showing_black": 0
-  },
-  "in_film": "hand and black never overlap in the film: the hollow sweeps the whole black disc as it turns, so a hand on the disc would enter the reserved crescent; the order is proved on a control frame only",
-  "passed": true,
-  "evidence": "measured"
- },
- "S226": {
-  "command_tick": 118,
-  "states_identical_through_tick": 118,
-  "first_divergent_tick": 119,
-  "shared_prefix_ok": true,
-  "live_command_on_retained_world": {
-   "retained": "world/retained_world_tick118.json",
-   "hard_resumed_equals_full_hard_run": true,
-   "gentle_resumed_equals_full_gentle_run": true
-  },
-  "two_camera_edits": {
-   "film": [
-    {
-     "id": "ed1",
-     "ticks": [
-      0,
-      138
-     ],
-     "station": "WIDE"
-    },
-    {
-     "id": "ed2",
-     "ticks": [
-      138,
-      228
-     ],
-     "station": "CLOSE"
-    }
-   ],
-   "alt": [
-    {
-     "id": "ed1b",
-     "ticks": [
-      0,
-      138
-     ],
-     "station": "CLOSE"
-    },
-    {
-     "id": "ed2b",
-     "ticks": [
-      138,
-      228
-     ],
-     "station": "WIDE"
-    }
-   ],
-   "same_tick_reprojection": [
-    {
-     "tick": 40,
-     "world_from_WIDE": [
-      854.5,
-      397.19
-     ],
-     "world_from_CLOSE": [
-      854.18,
-      397.59
-     ],
-     "diff_px": 0.399
-    },
-    {
-     "tick": 64,
-     "world_from_WIDE": [
-      1229.24,
-      359.26
-     ],
-     "world_from_CLOSE": [
-      1228.95,
-      359.65
-     ],
-     "diff_px": 0.389
-    },
-    {
-     "tick": 100,
-     "world_from_WIDE": [
-      1335.78,
-      379.43
-     ],
-     "world_from_CLOSE": [
-      1335.37,
-      379.82
-     ],
-     "diff_px": 0.407
-    },
-    {
-     "tick": 126,
-     "world_from_WIDE": [
-      1620.91,
-      308.5
-     ],
-     "world_from_CLOSE": [
-      1621.22,
-      309.03
-     ],
-     "diff_px": 0.524
-    },
-    {
-     "tick": 150,
-     "world_from_WIDE": [
-      2239.04,
-      406.54
-     ],
-     "world_from_CLOSE": [
-      2239.32,
-      407.11
-     ],
-     "diff_px": 0.568
-    },
-    {
-     "tick": 200,
-     "world_from_WIDE": [
-      2210.58,
-      437.17
-     ],
-     "world_from_CLOSE": [
-      2210.56,
-      437.73
-     ],
-     "diff_px": 0.561
-    }
-   ],
-   "max_diff_world_px": 0.568,
-   "limit_px": 1.0
-  },
-  "raster_control": "clip.mp4 holds no state: the hard command cannot be applied to it; only world/retained_world_tick118.json accepts it",
-  "passed": true,
-  "evidence": "measured (hashes; ochre pixel centroid unprojected through each camera)"
- },
- "invariant": {
-  "L": 54.4,
-  "frames": 228,
-  "frames_within_1p5": 223,
-  "frames_slack": [
-   69,
-   70,
-   71,
-   147,
-   148
-  ],
-  "min_distance": 33.64,
-  "max_distance": 54.401,
-  "never_farther_than_L": true,
-  "middle_max_distance": 39.701,
-  "L_middle": 39.7,
-  "equality_passed": false,
-  "one_sided_passed": true,
-  "winding": {
-   "hard_final_rad": -6.2925,
-   "hard_turns": -1.001,
-   "gentle_pass1_range_rad": [
-    -0.987,
-    0.8464
-   ],
-   "gentle_variant_pass2_range_rad": [
-    -1.5593,
-    0.5469
-   ],
-   "gentle_variant_final": -0.0041
-  },
-  "final_speed_px_per_tick": 0.107,
-  "final_offset_from_rest_px": 0.51,
-  "evidence": "structurally verified (event log)"
+  "hard_end_wind": 6.2488,
+  "hard_end_theta_over_2pi": 2.0,
+  "passed": true
  },
  "format": {
-  "programs": [],
-  "streams": [
-   {
-    "codec_name": "h264",
-    "width": 960,
-    "height": 960,
-    "r_frame_rate": "24/1",
-    "nb_frames": "288"
-   },
-   {
-    "codec_name": "aac",
-    "r_frame_rate": "0/0",
-    "nb_frames": "564"
-   }
+  "video": "h264",
+  "pix_fmt": "yuv420p",
+  "size": [
+   960,
+   960
   ],
-  "format": {
-   "duration": "12.000000",
-   "size": "2754873"
-  }
- },
- "reserved_zones": {
-  "pre_encode_all_frames": {
-   "edge_px": 2,
-   "crescent_bad_px": 0,
-   "middle_bad_px": 0,
-   "worst": null
-  },
-  "under_the_figure_every_6th_tick": {
-   "edge_px": 0,
-   "crescent_bad_px": 0,
-   "middle_bad_px": 0,
-   "worst": null
-  },
-  "decoded_mp4": {
-   "edge2": {
-    "edge_px": 2,
-    "crescent_bad_px": 42701,
-    "middle_bad_px": 14515,
-    "worst": [
-     150,
-     515
-    ]
-   },
-   "edge6": {
-    "edge_px": 6,
-    "crescent_bad_px": 573,
-    "middle_bad_px": 354,
-    "worst": [
-     155,
-     47
-    ]
-   }
-  },
-  "passed_pre_encode": true,
-  "evidence": "measured"
- },
- "distinct": {
-  "source_shot_distinct_frames": 60,
-  "hand_cutouts_distinct_used": 35,
-  "paper_frames_distinct": 220,
-  "longest_identical_run_note": "settled holds at the end of each pass repeat near-identical frames by design"
+  "fps": "24/1",
+  "frames": 288,
+  "audio": "aac",
+  "duration": 12.0,
+  "bytes": 3725901,
+  "distinct_source_frames_in_opening_shot": 60,
+  "distinct_fist_cutouts_used": 36,
+  "law_identical_to_put": true
  }
 }

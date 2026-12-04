@@ -103,7 +103,7 @@ def run(things,queue,ticks=100,resume=None,snapshot_at=()):
             S['host'],S['guest'],S['t_cmd']=c[1],c[2],t; host,guest,g,hcen,hid,hol=bind()
             g0=list(g['pos']); P0=(g0[0]+guest['r_grip']*NH[0],g0[1]+guest['r_grip']*NH[1])
             fits_plan=bool(hol) and guest['r']<hol['r']     # used only to aim the hand; the decision itself is W.release() below
-            if hol and fits_plan: P2=(hol['pos'][0]+hol['r']*NH[0],hol['pos'][1]+hol['r']*NH[1])
+            if hol and fits_plan: q=hol['r']-guest['r']+guest['r_grip']; P2=(hol['pos'][0]+q*NH[0],hol['pos'][1]+q*NH[1])   # guest's edge on the hollow's wall
             else:
                 top=(hcen[0]-6.0,hcen[1]-(host['r_rim']+guest['r_ground'])-26.0); P2=(top[0]+guest['r_grip']*NH[0],top[1]+guest['r_grip']*NH[1])
             P1=((P0[0]+P2[0])/2,min(P0[1],P2[1])-170.0)

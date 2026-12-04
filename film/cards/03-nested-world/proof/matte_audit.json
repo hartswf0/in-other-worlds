@@ -1,0 +1,5732 @@
+{
+ "method": "B29 / B31 / B30 audit of every cut-out layer delivered by the cells (cells/*/layers/*.png with an alpha channel, or image + *_matte.png).\nFor each matte: alpha statistics (binary or fractional), trimap (sure fg / unknown band / sure bg), a halo check on paper and on black, and the seed record found in the cell.\nHalo measure: inside the matte (alpha > 0.5), at each depth d = 1..6 px from the edge, the share of pixels that are paper-coloured (within 14 levels of paper) or dark (luma < 45),\ncompared with the same share in the interior (depth > 8). Fringe width = deepest d at which the edge share exceeds the interior share by more than 0.25.\nOn paper a paper-coloured fringe is invisible but shows as a light halo on black; a dark fringe shows on paper. Decontamination test: mean colour of the unknown band\n(0.05 < alpha < 0.95), un-premultiplied, against the mean of the sure foreground within 6 px of it. Writes proof/matte_audit.json. Everything is measured.",
+ "sam2": "not installed, not run; every mask proposal is cv2.grabCut, thresholds or analytic circles, with the seeds each cell logged",
+ "layers": [
+  {
+   "cell": "house",
+   "file": "cells/house/layers/hand_744.png",
+   "size": [
+    652,
+    571
+   ],
+   "alpha_levels": 256,
+   "trimap_px": {
+    "sure_fg": 183595,
+    "unknown": 3196,
+    "sure_bg": 185501
+   },
+   "unknown_fraction_of_matte": 0.0171,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.224
+    ],
+    [
+     2,
+     0.0,
+     0.225
+    ],
+    [
+     3,
+     0.0,
+     0.203
+    ],
+    [
+     4,
+     0.0,
+     0.213
+    ],
+    [
+     5,
+     0.0,
+     0.185
+    ],
+    [
+     6,
+     0.0,
+     0.199
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.083,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 80.3,
+   "interior_luma": 131.0,
+   "unknown_band_vs_near_fg_max_channel_diff": 4.6
+  },
+  {
+   "cell": "house",
+   "file": "cells/house/layers/hand_745.png",
+   "size": [
+    652,
+    571
+   ],
+   "alpha_levels": 256,
+   "trimap_px": {
+    "sure_fg": 183595,
+    "unknown": 3196,
+    "sure_bg": 185501
+   },
+   "unknown_fraction_of_matte": 0.0171,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.218
+    ],
+    [
+     2,
+     0.0,
+     0.221
+    ],
+    [
+     3,
+     0.0,
+     0.203
+    ],
+    [
+     4,
+     0.0,
+     0.213
+    ],
+    [
+     5,
+     0.0,
+     0.185
+    ],
+    [
+     6,
+     0.0,
+     0.198
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.083,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 80.7,
+   "interior_luma": 130.8,
+   "unknown_band_vs_near_fg_max_channel_diff": 4.6
+  },
+  {
+   "cell": "house",
+   "file": "cells/house/layers/hand_746.png",
+   "size": [
+    652,
+    571
+   ],
+   "alpha_levels": 256,
+   "trimap_px": {
+    "sure_fg": 183595,
+    "unknown": 3196,
+    "sure_bg": 185501
+   },
+   "unknown_fraction_of_matte": 0.0171,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.22
+    ],
+    [
+     2,
+     0.0,
+     0.222
+    ],
+    [
+     3,
+     0.0,
+     0.206
+    ],
+    [
+     4,
+     0.0,
+     0.214
+    ],
+    [
+     5,
+     0.0,
+     0.187
+    ],
+    [
+     6,
+     0.0,
+     0.2
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.085,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 80.6,
+   "interior_luma": 130.4,
+   "unknown_band_vs_near_fg_max_channel_diff": 4.6
+  },
+  {
+   "cell": "house",
+   "file": "cells/house/layers/hand_747.png",
+   "size": [
+    652,
+    571
+   ],
+   "alpha_levels": 256,
+   "trimap_px": {
+    "sure_fg": 183595,
+    "unknown": 3196,
+    "sure_bg": 185501
+   },
+   "unknown_fraction_of_matte": 0.0171,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.219
+    ],
+    [
+     2,
+     0.0,
+     0.226
+    ],
+    [
+     3,
+     0.0,
+     0.203
+    ],
+    [
+     4,
+     0.0,
+     0.217
+    ],
+    [
+     5,
+     0.0,
+     0.188
+    ],
+    [
+     6,
+     0.0,
+     0.201
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.085,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 80.7,
+   "interior_luma": 130.4,
+   "unknown_band_vs_near_fg_max_channel_diff": 4.4
+  },
+  {
+   "cell": "house",
+   "file": "cells/house/layers/hand_748.png",
+   "size": [
+    652,
+    571
+   ],
+   "alpha_levels": 256,
+   "trimap_px": {
+    "sure_fg": 183595,
+    "unknown": 3196,
+    "sure_bg": 185501
+   },
+   "unknown_fraction_of_matte": 0.0171,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.226
+    ],
+    [
+     2,
+     0.0,
+     0.231
+    ],
+    [
+     3,
+     0.0,
+     0.209
+    ],
+    [
+     4,
+     0.0,
+     0.222
+    ],
+    [
+     5,
+     0.0,
+     0.19
+    ],
+    [
+     6,
+     0.0,
+     0.205
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.088,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 80.5,
+   "interior_luma": 130.0,
+   "unknown_band_vs_near_fg_max_channel_diff": 4.3
+  },
+  {
+   "cell": "house",
+   "file": "cells/house/layers/hand_749.png",
+   "size": [
+    652,
+    571
+   ],
+   "alpha_levels": 256,
+   "trimap_px": {
+    "sure_fg": 183595,
+    "unknown": 3196,
+    "sure_bg": 185501
+   },
+   "unknown_fraction_of_matte": 0.0171,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.206
+    ],
+    [
+     2,
+     0.0,
+     0.217
+    ],
+    [
+     3,
+     0.0,
+     0.191
+    ],
+    [
+     4,
+     0.0,
+     0.207
+    ],
+    [
+     5,
+     0.0,
+     0.175
+    ],
+    [
+     6,
+     0.0,
+     0.192
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.08,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 82.1,
+   "interior_luma": 130.5,
+   "unknown_band_vs_near_fg_max_channel_diff": 3.5
+  },
+  {
+   "cell": "house",
+   "file": "cells/house/layers/hand_750.png",
+   "size": [
+    652,
+    571
+   ],
+   "alpha_levels": 256,
+   "trimap_px": {
+    "sure_fg": 183595,
+    "unknown": 3196,
+    "sure_bg": 185501
+   },
+   "unknown_fraction_of_matte": 0.0171,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.209
+    ],
+    [
+     2,
+     0.0,
+     0.22
+    ],
+    [
+     3,
+     0.0,
+     0.195
+    ],
+    [
+     4,
+     0.0,
+     0.212
+    ],
+    [
+     5,
+     0.0,
+     0.181
+    ],
+    [
+     6,
+     0.0,
+     0.199
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.059,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 82.9,
+   "interior_luma": 131.6,
+   "unknown_band_vs_near_fg_max_channel_diff": 2.9
+  },
+  {
+   "cell": "house",
+   "file": "cells/house/layers/hand_751.png",
+   "size": [
+    652,
+    571
+   ],
+   "alpha_levels": 256,
+   "trimap_px": {
+    "sure_fg": 183595,
+    "unknown": 3196,
+    "sure_bg": 185501
+   },
+   "unknown_fraction_of_matte": 0.0171,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.2
+    ],
+    [
+     2,
+     0.0,
+     0.213
+    ],
+    [
+     3,
+     0.0,
+     0.189
+    ],
+    [
+     4,
+     0.0,
+     0.203
+    ],
+    [
+     5,
+     0.0,
+     0.174
+    ],
+    [
+     6,
+     0.0,
+     0.191
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.039,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 83.6,
+   "interior_luma": 132.2,
+   "unknown_band_vs_near_fg_max_channel_diff": 2.7
+  },
+  {
+   "cell": "house",
+   "file": "cells/house/layers/hand_752.png",
+   "size": [
+    652,
+    571
+   ],
+   "alpha_levels": 256,
+   "trimap_px": {
+    "sure_fg": 183595,
+    "unknown": 3196,
+    "sure_bg": 185501
+   },
+   "unknown_fraction_of_matte": 0.0171,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.2
+    ],
+    [
+     2,
+     0.0,
+     0.214
+    ],
+    [
+     3,
+     0.0,
+     0.188
+    ],
+    [
+     4,
+     0.0,
+     0.204
+    ],
+    [
+     5,
+     0.0,
+     0.173
+    ],
+    [
+     6,
+     0.0,
+     0.19
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.031,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 83.5,
+   "interior_luma": 132.9,
+   "unknown_band_vs_near_fg_max_channel_diff": 2.6
+  },
+  {
+   "cell": "house",
+   "file": "cells/house/layers/hand_753.png",
+   "size": [
+    652,
+    571
+   ],
+   "alpha_levels": 256,
+   "trimap_px": {
+    "sure_fg": 183595,
+    "unknown": 3196,
+    "sure_bg": 185501
+   },
+   "unknown_fraction_of_matte": 0.0171,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.197
+    ],
+    [
+     2,
+     0.0,
+     0.207
+    ],
+    [
+     3,
+     0.0,
+     0.184
+    ],
+    [
+     4,
+     0.0,
+     0.201
+    ],
+    [
+     5,
+     0.0,
+     0.168
+    ],
+    [
+     6,
+     0.0,
+     0.192
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.032,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 83.9,
+   "interior_luma": 133.5,
+   "unknown_band_vs_near_fg_max_channel_diff": 2.7
+  },
+  {
+   "cell": "house",
+   "file": "cells/house/layers/hand_754.png",
+   "size": [
+    652,
+    571
+   ],
+   "alpha_levels": 256,
+   "trimap_px": {
+    "sure_fg": 183595,
+    "unknown": 3196,
+    "sure_bg": 185501
+   },
+   "unknown_fraction_of_matte": 0.0171,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.207
+    ],
+    [
+     2,
+     0.0,
+     0.208
+    ],
+    [
+     3,
+     0.0,
+     0.185
+    ],
+    [
+     4,
+     0.0,
+     0.2
+    ],
+    [
+     5,
+     0.0,
+     0.165
+    ],
+    [
+     6,
+     0.0,
+     0.191
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.03,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 83.7,
+   "interior_luma": 134.2,
+   "unknown_band_vs_near_fg_max_channel_diff": 2.6
+  },
+  {
+   "cell": "house",
+   "file": "cells/house/layers/hand_755.png",
+   "size": [
+    652,
+    571
+   ],
+   "alpha_levels": 256,
+   "trimap_px": {
+    "sure_fg": 183595,
+    "unknown": 3196,
+    "sure_bg": 185501
+   },
+   "unknown_fraction_of_matte": 0.0171,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.206
+    ],
+    [
+     2,
+     0.0,
+     0.204
+    ],
+    [
+     3,
+     0.0,
+     0.179
+    ],
+    [
+     4,
+     0.0,
+     0.198
+    ],
+    [
+     5,
+     0.0,
+     0.164
+    ],
+    [
+     6,
+     0.0,
+     0.181
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.037,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 83.4,
+   "interior_luma": 133.8,
+   "unknown_band_vs_near_fg_max_channel_diff": 3.1
+  },
+  {
+   "cell": "house",
+   "file": "cells/house/layers/hand_756.png",
+   "size": [
+    652,
+    571
+   ],
+   "alpha_levels": 256,
+   "trimap_px": {
+    "sure_fg": 183595,
+    "unknown": 3196,
+    "sure_bg": 185501
+   },
+   "unknown_fraction_of_matte": 0.0171,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.206
+    ],
+    [
+     2,
+     0.0,
+     0.206
+    ],
+    [
+     3,
+     0.0,
+     0.182
+    ],
+    [
+     4,
+     0.0,
+     0.197
+    ],
+    [
+     5,
+     0.0,
+     0.167
+    ],
+    [
+     6,
+     0.0,
+     0.185
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.041,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 83.0,
+   "interior_luma": 132.8,
+   "unknown_band_vs_near_fg_max_channel_diff": 2.9
+  },
+  {
+   "cell": "house",
+   "file": "cells/house/layers/hand_757.png",
+   "size": [
+    652,
+    571
+   ],
+   "alpha_levels": 256,
+   "trimap_px": {
+    "sure_fg": 183595,
+    "unknown": 3196,
+    "sure_bg": 185501
+   },
+   "unknown_fraction_of_matte": 0.0171,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.207
+    ],
+    [
+     2,
+     0.0,
+     0.204
+    ],
+    [
+     3,
+     0.0,
+     0.179
+    ],
+    [
+     4,
+     0.0,
+     0.195
+    ],
+    [
+     5,
+     0.0,
+     0.166
+    ],
+    [
+     6,
+     0.0,
+     0.189
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.049,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 83.3,
+   "interior_luma": 133.0,
+   "unknown_band_vs_near_fg_max_channel_diff": 2.8
+  },
+  {
+   "cell": "house",
+   "file": "cells/house/layers/hand_758.png",
+   "size": [
+    652,
+    571
+   ],
+   "alpha_levels": 256,
+   "trimap_px": {
+    "sure_fg": 183595,
+    "unknown": 3196,
+    "sure_bg": 185501
+   },
+   "unknown_fraction_of_matte": 0.0171,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.206
+    ],
+    [
+     2,
+     0.0,
+     0.206
+    ],
+    [
+     3,
+     0.0,
+     0.186
+    ],
+    [
+     4,
+     0.0,
+     0.201
+    ],
+    [
+     5,
+     0.0,
+     0.169
+    ],
+    [
+     6,
+     0.0,
+     0.19
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.064,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 83.1,
+   "interior_luma": 133.2,
+   "unknown_band_vs_near_fg_max_channel_diff": 2.8
+  },
+  {
+   "cell": "house",
+   "file": "cells/house/layers/hand_760.png",
+   "size": [
+    652,
+    571
+   ],
+   "alpha_levels": 256,
+   "trimap_px": {
+    "sure_fg": 183595,
+    "unknown": 3196,
+    "sure_bg": 185501
+   },
+   "unknown_fraction_of_matte": 0.0171,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.2
+    ],
+    [
+     2,
+     0.0,
+     0.197
+    ],
+    [
+     3,
+     0.0,
+     0.175
+    ],
+    [
+     4,
+     0.0,
+     0.192
+    ],
+    [
+     5,
+     0.0,
+     0.165
+    ],
+    [
+     6,
+     0.0,
+     0.188
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.079,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 81.6,
+   "interior_luma": 133.3,
+   "unknown_band_vs_near_fg_max_channel_diff": 2.6
+  },
+  {
+   "cell": "house",
+   "file": "cells/house/layers/hand_762.png",
+   "size": [
+    652,
+    571
+   ],
+   "alpha_levels": 256,
+   "trimap_px": {
+    "sure_fg": 183595,
+    "unknown": 3196,
+    "sure_bg": 185501
+   },
+   "unknown_fraction_of_matte": 0.0171,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.214
+    ],
+    [
+     2,
+     0.0,
+     0.216
+    ],
+    [
+     3,
+     0.0,
+     0.197
+    ],
+    [
+     4,
+     0.0,
+     0.209
+    ],
+    [
+     5,
+     0.0,
+     0.184
+    ],
+    [
+     6,
+     0.0,
+     0.198
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.084,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 81.0,
+   "interior_luma": 132.9,
+   "unknown_band_vs_near_fg_max_channel_diff": 2.2
+  },
+  {
+   "cell": "house",
+   "file": "cells/house/layers/hand_763.png",
+   "size": [
+    652,
+    571
+   ],
+   "alpha_levels": 256,
+   "trimap_px": {
+    "sure_fg": 183595,
+    "unknown": 3196,
+    "sure_bg": 185501
+   },
+   "unknown_fraction_of_matte": 0.0171,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.209
+    ],
+    [
+     2,
+     0.0,
+     0.213
+    ],
+    [
+     3,
+     0.0,
+     0.192
+    ],
+    [
+     4,
+     0.0,
+     0.21
+    ],
+    [
+     5,
+     0.0,
+     0.183
+    ],
+    [
+     6,
+     0.0,
+     0.197
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.081,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 81.0,
+   "interior_luma": 132.7,
+   "unknown_band_vs_near_fg_max_channel_diff": 2.2
+  },
+  {
+   "cell": "house",
+   "file": "cells/house/layers/hand_764.png",
+   "size": [
+    652,
+    571
+   ],
+   "alpha_levels": 256,
+   "trimap_px": {
+    "sure_fg": 183595,
+    "unknown": 3196,
+    "sure_bg": 185501
+   },
+   "unknown_fraction_of_matte": 0.0171,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.203
+    ],
+    [
+     2,
+     0.0,
+     0.205
+    ],
+    [
+     3,
+     0.0,
+     0.194
+    ],
+    [
+     4,
+     0.0,
+     0.208
+    ],
+    [
+     5,
+     0.0,
+     0.178
+    ],
+    [
+     6,
+     0.0,
+     0.191
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.07,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 80.8,
+   "interior_luma": 133.9,
+   "unknown_band_vs_near_fg_max_channel_diff": 2.8
+  },
+  {
+   "cell": "house",
+   "file": "cells/house/layers/hand_766.png",
+   "size": [
+    652,
+    571
+   ],
+   "alpha_levels": 256,
+   "trimap_px": {
+    "sure_fg": 183595,
+    "unknown": 3196,
+    "sure_bg": 185501
+   },
+   "unknown_fraction_of_matte": 0.0171,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.207
+    ],
+    [
+     2,
+     0.0,
+     0.209
+    ],
+    [
+     3,
+     0.0,
+     0.179
+    ],
+    [
+     4,
+     0.0,
+     0.194
+    ],
+    [
+     5,
+     0.0,
+     0.161
+    ],
+    [
+     6,
+     0.0,
+     0.178
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.056,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 80.1,
+   "interior_luma": 134.3,
+   "unknown_band_vs_near_fg_max_channel_diff": 2.9
+  },
+  {
+   "cell": "house",
+   "file": "cells/house/layers/hand_768.png",
+   "size": [
+    652,
+    571
+   ],
+   "alpha_levels": 256,
+   "trimap_px": {
+    "sure_fg": 183595,
+    "unknown": 3196,
+    "sure_bg": 185501
+   },
+   "unknown_fraction_of_matte": 0.0171,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.201
+    ],
+    [
+     2,
+     0.0,
+     0.197
+    ],
+    [
+     3,
+     0.0,
+     0.179
+    ],
+    [
+     4,
+     0.0,
+     0.194
+    ],
+    [
+     5,
+     0.0,
+     0.165
+    ],
+    [
+     6,
+     0.0,
+     0.184
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.055,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 80.2,
+   "interior_luma": 135.0,
+   "unknown_band_vs_near_fg_max_channel_diff": 2.9
+  },
+  {
+   "cell": "house",
+   "file": "cells/house/layers/hand_769.png",
+   "size": [
+    652,
+    571
+   ],
+   "alpha_levels": 256,
+   "trimap_px": {
+    "sure_fg": 183595,
+    "unknown": 3196,
+    "sure_bg": 185501
+   },
+   "unknown_fraction_of_matte": 0.0171,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.197
+    ],
+    [
+     2,
+     0.0,
+     0.195
+    ],
+    [
+     3,
+     0.0,
+     0.177
+    ],
+    [
+     4,
+     0.0,
+     0.193
+    ],
+    [
+     5,
+     0.0,
+     0.161
+    ],
+    [
+     6,
+     0.0,
+     0.181
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.051,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 80.6,
+   "interior_luma": 135.7,
+   "unknown_band_vs_near_fg_max_channel_diff": 2.7
+  },
+  {
+   "cell": "house",
+   "file": "cells/house/layers/hand_770.png",
+   "size": [
+    652,
+    571
+   ],
+   "alpha_levels": 256,
+   "trimap_px": {
+    "sure_fg": 183595,
+    "unknown": 3196,
+    "sure_bg": 185501
+   },
+   "unknown_fraction_of_matte": 0.0171,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.197
+    ],
+    [
+     2,
+     0.0,
+     0.196
+    ],
+    [
+     3,
+     0.0,
+     0.177
+    ],
+    [
+     4,
+     0.0,
+     0.196
+    ],
+    [
+     5,
+     0.0,
+     0.165
+    ],
+    [
+     6,
+     0.0,
+     0.183
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.055,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 80.3,
+   "interior_luma": 135.9,
+   "unknown_band_vs_near_fg_max_channel_diff": 2.5
+  },
+  {
+   "cell": "house",
+   "file": "cells/house/layers/hand_772.png",
+   "size": [
+    652,
+    571
+   ],
+   "alpha_levels": 256,
+   "trimap_px": {
+    "sure_fg": 183595,
+    "unknown": 3196,
+    "sure_bg": 185501
+   },
+   "unknown_fraction_of_matte": 0.0171,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.209
+    ],
+    [
+     2,
+     0.0,
+     0.201
+    ],
+    [
+     3,
+     0.0,
+     0.18
+    ],
+    [
+     4,
+     0.0,
+     0.196
+    ],
+    [
+     5,
+     0.0,
+     0.169
+    ],
+    [
+     6,
+     0.0,
+     0.196
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.057,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 79.1,
+   "interior_luma": 134.0,
+   "unknown_band_vs_near_fg_max_channel_diff": 2.2
+  },
+  {
+   "cell": "house",
+   "file": "cells/house/layers/hand_774.png",
+   "size": [
+    652,
+    571
+   ],
+   "alpha_levels": 256,
+   "trimap_px": {
+    "sure_fg": 183595,
+    "unknown": 3196,
+    "sure_bg": 185501
+   },
+   "unknown_fraction_of_matte": 0.0171,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.212
+    ],
+    [
+     2,
+     0.0,
+     0.205
+    ],
+    [
+     3,
+     0.0,
+     0.186
+    ],
+    [
+     4,
+     0.0,
+     0.201
+    ],
+    [
+     5,
+     0.0,
+     0.172
+    ],
+    [
+     6,
+     0.0,
+     0.194
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.063,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 79.7,
+   "interior_luma": 134.3,
+   "unknown_band_vs_near_fg_max_channel_diff": 1.9
+  },
+  {
+   "cell": "house",
+   "file": "cells/house/layers/hand_775.png",
+   "size": [
+    652,
+    571
+   ],
+   "alpha_levels": 256,
+   "trimap_px": {
+    "sure_fg": 183595,
+    "unknown": 3196,
+    "sure_bg": 185501
+   },
+   "unknown_fraction_of_matte": 0.0171,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.209
+    ],
+    [
+     2,
+     0.0,
+     0.21
+    ],
+    [
+     3,
+     0.0,
+     0.197
+    ],
+    [
+     4,
+     0.0,
+     0.206
+    ],
+    [
+     5,
+     0.0,
+     0.179
+    ],
+    [
+     6,
+     0.0,
+     0.198
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.065,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 80.2,
+   "interior_luma": 135.0,
+   "unknown_band_vs_near_fg_max_channel_diff": 2.2
+  },
+  {
+   "cell": "house",
+   "file": "cells/house/layers/hand_776.png",
+   "size": [
+    652,
+    571
+   ],
+   "alpha_levels": 256,
+   "trimap_px": {
+    "sure_fg": 183595,
+    "unknown": 3196,
+    "sure_bg": 185501
+   },
+   "unknown_fraction_of_matte": 0.0171,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.205
+    ],
+    [
+     2,
+     0.0,
+     0.204
+    ],
+    [
+     3,
+     0.0,
+     0.185
+    ],
+    [
+     4,
+     0.0,
+     0.197
+    ],
+    [
+     5,
+     0.0,
+     0.171
+    ],
+    [
+     6,
+     0.0,
+     0.194
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.07,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 80.4,
+   "interior_luma": 134.6,
+   "unknown_band_vs_near_fg_max_channel_diff": 2.3
+  },
+  {
+   "cell": "house",
+   "file": "cells/house/layers/hand_778.png",
+   "size": [
+    652,
+    571
+   ],
+   "alpha_levels": 256,
+   "trimap_px": {
+    "sure_fg": 183595,
+    "unknown": 3196,
+    "sure_bg": 185501
+   },
+   "unknown_fraction_of_matte": 0.0171,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.192
+    ],
+    [
+     2,
+     0.0,
+     0.198
+    ],
+    [
+     3,
+     0.0,
+     0.178
+    ],
+    [
+     4,
+     0.0,
+     0.194
+    ],
+    [
+     5,
+     0.0,
+     0.168
+    ],
+    [
+     6,
+     0.0,
+     0.188
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.07,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 81.6,
+   "interior_luma": 135.5,
+   "unknown_band_vs_near_fg_max_channel_diff": 3.6
+  },
+  {
+   "cell": "house",
+   "file": "cells/house/layers/room_1f03935f.png",
+   "size": [
+    360,
+    291
+   ],
+   "alpha_levels": 2,
+   "trimap_px": {
+    "sure_fg": 94776,
+    "unknown": 0,
+    "sure_bg": 9984
+   },
+   "unknown_fraction_of_matte": 0.0,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.165
+    ],
+    [
+     2,
+     0.0,
+     0.164
+    ],
+    [
+     3,
+     0.0,
+     0.147
+    ],
+    [
+     4,
+     0.0,
+     0.144
+    ],
+    [
+     5,
+     0.0,
+     0.123
+    ],
+    [
+     6,
+     0.0,
+     0.126
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.199,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 94.1,
+   "interior_luma": 106.0,
+   "unknown_band_vs_near_fg_max_channel_diff": null
+  },
+  {
+   "cell": "house",
+   "file": "cells/house/layers/room_45ace48f.png",
+   "size": [
+    360,
+    291
+   ],
+   "alpha_levels": 2,
+   "trimap_px": {
+    "sure_fg": 94776,
+    "unknown": 0,
+    "sure_bg": 9984
+   },
+   "unknown_fraction_of_matte": 0.0,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.036
+    ],
+    [
+     2,
+     0.0,
+     0.037
+    ],
+    [
+     3,
+     0.0,
+     0.036
+    ],
+    [
+     4,
+     0.0,
+     0.036
+    ],
+    [
+     5,
+     0.0,
+     0.033
+    ],
+    [
+     6,
+     0.0,
+     0.041
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.066,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 107.5,
+   "interior_luma": 112.5,
+   "unknown_band_vs_near_fg_max_channel_diff": null
+  },
+  {
+   "cell": "house",
+   "file": "cells/house/layers/room_46874a7c.png",
+   "size": [
+    360,
+    291
+   ],
+   "alpha_levels": 2,
+   "trimap_px": {
+    "sure_fg": 94776,
+    "unknown": 0,
+    "sure_bg": 9984
+   },
+   "unknown_fraction_of_matte": 0.0,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.152
+    ],
+    [
+     2,
+     0.0,
+     0.157
+    ],
+    [
+     3,
+     0.0,
+     0.154
+    ],
+    [
+     4,
+     0.0,
+     0.167
+    ],
+    [
+     5,
+     0.0,
+     0.138
+    ],
+    [
+     6,
+     0.0,
+     0.159
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.062,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 74.4,
+   "interior_luma": 110.3,
+   "unknown_band_vs_near_fg_max_channel_diff": null
+  },
+  {
+   "cell": "house",
+   "file": "cells/house/layers/room_491529e4.png",
+   "size": [
+    360,
+    291
+   ],
+   "alpha_levels": 2,
+   "trimap_px": {
+    "sure_fg": 94776,
+    "unknown": 0,
+    "sure_bg": 9984
+   },
+   "unknown_fraction_of_matte": 0.0,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.637
+    ],
+    [
+     2,
+     0.0,
+     0.627
+    ],
+    [
+     3,
+     0.0,
+     0.619
+    ],
+    [
+     4,
+     0.0,
+     0.617
+    ],
+    [
+     5,
+     0.0,
+     0.611
+    ],
+    [
+     6,
+     0.0,
+     0.608
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.562,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 57.8,
+   "interior_luma": 54.7,
+   "unknown_band_vs_near_fg_max_channel_diff": null
+  },
+  {
+   "cell": "house",
+   "file": "cells/house/layers/room_575666be.png",
+   "size": [
+    360,
+    291
+   ],
+   "alpha_levels": 2,
+   "trimap_px": {
+    "sure_fg": 94776,
+    "unknown": 0,
+    "sure_bg": 9984
+   },
+   "unknown_fraction_of_matte": 0.0,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.576
+    ],
+    [
+     2,
+     0.0,
+     0.567
+    ],
+    [
+     3,
+     0.0,
+     0.549
+    ],
+    [
+     4,
+     0.0,
+     0.578
+    ],
+    [
+     5,
+     0.0,
+     0.548
+    ],
+    [
+     6,
+     0.0,
+     0.579
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.502,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 57.6,
+   "interior_luma": 71.8,
+   "unknown_band_vs_near_fg_max_channel_diff": null
+  },
+  {
+   "cell": "house",
+   "file": "cells/house/layers/room_6a336c56.png",
+   "size": [
+    360,
+    291
+   ],
+   "alpha_levels": 2,
+   "trimap_px": {
+    "sure_fg": 94776,
+    "unknown": 0,
+    "sure_bg": 9984
+   },
+   "unknown_fraction_of_matte": 0.0,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.15
+    ],
+    [
+     2,
+     0.0,
+     0.15
+    ],
+    [
+     3,
+     0.0,
+     0.151
+    ],
+    [
+     4,
+     0.0,
+     0.148
+    ],
+    [
+     5,
+     0.0,
+     0.149
+    ],
+    [
+     6,
+     0.0,
+     0.147
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.17,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 81.3,
+   "interior_luma": 85.1,
+   "unknown_band_vs_near_fg_max_channel_diff": null
+  },
+  {
+   "cell": "house",
+   "file": "cells/house/layers/room_a267fee7.png",
+   "size": [
+    360,
+    291
+   ],
+   "alpha_levels": 2,
+   "trimap_px": {
+    "sure_fg": 94776,
+    "unknown": 0,
+    "sure_bg": 9984
+   },
+   "unknown_fraction_of_matte": 0.0,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.184
+    ],
+    [
+     2,
+     0.0,
+     0.183
+    ],
+    [
+     3,
+     0.0,
+     0.181
+    ],
+    [
+     4,
+     0.0,
+     0.183
+    ],
+    [
+     5,
+     0.0,
+     0.186
+    ],
+    [
+     6,
+     0.0,
+     0.169
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.158,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 101.3,
+   "interior_luma": 100.1,
+   "unknown_band_vs_near_fg_max_channel_diff": null
+  },
+  {
+   "cell": "house",
+   "file": "cells/house/layers/room_d2156bef.png",
+   "size": [
+    360,
+    291
+   ],
+   "alpha_levels": 2,
+   "trimap_px": {
+    "sure_fg": 94776,
+    "unknown": 0,
+    "sure_bg": 9984
+   },
+   "unknown_fraction_of_matte": 0.0,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.001,
+     0.082
+    ],
+    [
+     2,
+     0.0,
+     0.079
+    ],
+    [
+     3,
+     0.0,
+     0.059
+    ],
+    [
+     4,
+     0.0,
+     0.058
+    ],
+    [
+     5,
+     0.0,
+     0.041
+    ],
+    [
+     6,
+     0.0,
+     0.053
+    ]
+   ],
+   "interior_paper_share": 0.003,
+   "interior_dark_share": 0.072,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 156.7,
+   "interior_luma": 146.1,
+   "unknown_band_vs_near_fg_max_channel_diff": null
+  },
+  {
+   "cell": "house",
+   "file": "cells/house/layers/set.png",
+   "size": [
+    732,
+    690
+   ],
+   "alpha_levels": 124,
+   "trimap_px": {
+    "sure_fg": 313820,
+    "unknown": 3288,
+    "sure_bg": 187972
+   },
+   "unknown_fraction_of_matte": 0.0104,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.324
+    ],
+    [
+     2,
+     0.0,
+     0.332
+    ],
+    [
+     3,
+     0.0,
+     0.385
+    ],
+    [
+     4,
+     0.0,
+     0.426
+    ],
+    [
+     5,
+     0.0,
+     0.43
+    ],
+    [
+     6,
+     0.0,
+     0.435
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.47,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 62.6,
+   "interior_luma": 57.3,
+   "unknown_band_vs_near_fg_max_channel_diff": 7.0
+  },
+  {
+   "cell": "look-in",
+   "file": "cells/look-in/layers/box_lens_capped.png",
+   "size": [
+    320,
+    240
+   ],
+   "alpha_levels": 232,
+   "trimap_px": {
+    "sure_fg": 32810,
+    "unknown": 590,
+    "sure_bg": 43400
+   },
+   "unknown_fraction_of_matte": 0.0177,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.161
+    ],
+    [
+     2,
+     0.0,
+     0.124
+    ],
+    [
+     3,
+     0.0,
+     0.105
+    ],
+    [
+     4,
+     0.0,
+     0.084
+    ],
+    [
+     5,
+     0.0,
+     0.052
+    ],
+    [
+     6,
+     0.0,
+     0.047
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.082,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 80.1,
+   "interior_luma": 102.5,
+   "unknown_band_vs_near_fg_max_channel_diff": 9.5
+  },
+  {
+   "cell": "look-in",
+   "file": "cells/look-in/layers/box_lens_dark.png",
+   "size": [
+    320,
+    240
+   ],
+   "alpha_levels": 232,
+   "trimap_px": {
+    "sure_fg": 32810,
+    "unknown": 590,
+    "sure_bg": 43400
+   },
+   "unknown_fraction_of_matte": 0.0177,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.254
+    ],
+    [
+     2,
+     0.0,
+     0.223
+    ],
+    [
+     3,
+     0.0,
+     0.202
+    ],
+    [
+     4,
+     0.0,
+     0.164
+    ],
+    [
+     5,
+     0.0,
+     0.117
+    ],
+    [
+     6,
+     0.0,
+     0.091
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.156,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 73.5,
+   "interior_luma": 84.3,
+   "unknown_band_vs_near_fg_max_channel_diff": 7.0
+  },
+  {
+   "cell": "look-in",
+   "file": "cells/look-in/layers/mirror_face_ref.png",
+   "size": [
+    261,
+    261
+   ],
+   "alpha_levels": 61,
+   "trimap_px": {
+    "sure_fg": 40501,
+    "unknown": 636,
+    "sure_bg": 26984
+   },
+   "unknown_fraction_of_matte": 0.0155,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.003
+    ],
+    [
+     2,
+     0.0,
+     0.006
+    ],
+    [
+     3,
+     0.0,
+     0.008
+    ],
+    [
+     4,
+     0.0,
+     0.01
+    ],
+    [
+     5,
+     0.0,
+     0.009
+    ],
+    [
+     6,
+     0.0,
+     0.011
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.032,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 107.0,
+   "interior_luma": 121.7,
+   "unknown_band_vs_near_fg_max_channel_diff": 3.2
+  },
+  {
+   "cell": "look-in",
+   "file": "cells/look-in/layers/mirror_rim.png",
+   "size": [
+    261,
+    261
+   ],
+   "alpha_levels": 107,
+   "trimap_px": {
+    "sure_fg": 8388,
+    "unknown": 1324,
+    "sure_bg": 58409
+   },
+   "unknown_fraction_of_matte": 0.1363,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.025
+    ],
+    [
+     2,
+     0.0,
+     0.013
+    ],
+    [
+     3,
+     0.001,
+     0.002
+    ],
+    [
+     4,
+     0.001,
+     0.0
+    ],
+    [
+     5,
+     0.004,
+     0.0
+    ],
+    [
+     6,
+     0.0,
+     0.002
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.0,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 127.2,
+   "interior_luma": null,
+   "unknown_band_vs_near_fg_max_channel_diff": 13.7
+  },
+  {
+   "cell": "look-in",
+   "file": "cells/look-in/layers/ring_R1.png",
+   "size": [
+    377,
+    377
+   ],
+   "alpha_levels": 138,
+   "trimap_px": {
+    "sure_fg": 18524,
+    "unknown": 1968,
+    "sure_bg": 121637
+   },
+   "unknown_fraction_of_matte": 0.096,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.005
+    ],
+    [
+     2,
+     0.0,
+     0.0
+    ],
+    [
+     3,
+     0.0,
+     0.0
+    ],
+    [
+     4,
+     0.0,
+     0.0
+    ],
+    [
+     5,
+     0.0,
+     0.0
+    ],
+    [
+     6,
+     0.0,
+     0.0
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.0,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 110.4,
+   "interior_luma": 121.4,
+   "unknown_band_vs_near_fg_max_channel_diff": 20.7
+  },
+  {
+   "cell": "look-in",
+   "file": "cells/look-in/layers/ring_R2.png",
+   "size": [
+    339,
+    339
+   ],
+   "alpha_levels": 129,
+   "trimap_px": {
+    "sure_fg": 9268,
+    "unknown": 1772,
+    "sure_bg": 103881
+   },
+   "unknown_fraction_of_matte": 0.1605,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     2,
+     0.0,
+     0.0
+    ],
+    [
+     3,
+     0.0,
+     0.0
+    ],
+    [
+     4,
+     0.0,
+     0.0
+    ],
+    [
+     5,
+     0.0,
+     0.0
+    ],
+    [
+     6,
+     0.0,
+     0.0
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.0,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 96.7,
+   "interior_luma": null,
+   "unknown_band_vs_near_fg_max_channel_diff": 19.0
+  },
+  {
+   "cell": "look-in",
+   "file": "cells/look-in/layers/ring_R3.png",
+   "size": [
+    313,
+    313
+   ],
+   "alpha_levels": 116,
+   "trimap_px": {
+    "sure_fg": 26124,
+    "unknown": 1528,
+    "sure_bg": 70317
+   },
+   "unknown_fraction_of_matte": 0.0553,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.367
+    ],
+    [
+     2,
+     0.0,
+     0.309
+    ],
+    [
+     3,
+     0.0,
+     0.28
+    ],
+    [
+     4,
+     0.0,
+     0.244
+    ],
+    [
+     5,
+     0.0,
+     0.231
+    ],
+    [
+     6,
+     0.0,
+     0.21
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.026,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 3,
+   "halo_pass": false,
+   "edge2_luma": 87.7,
+   "interior_luma": 85.5,
+   "unknown_band_vs_near_fg_max_channel_diff": 6.6
+  },
+  {
+   "cell": "put",
+   "file": "cells/put/layers/hand_fingers.png",
+   "size": [
+    640,
+    480
+   ],
+   "alpha_levels": 195,
+   "trimap_px": {
+    "sure_fg": 9687,
+    "unknown": 1893,
+    "sure_bg": 295620
+   },
+   "unknown_fraction_of_matte": 0.1635,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.286
+    ],
+    [
+     2,
+     0.0,
+     0.312
+    ],
+    [
+     3,
+     0.0,
+     0.342
+    ],
+    [
+     4,
+     0.0,
+     0.328
+    ],
+    [
+     5,
+     0.0,
+     0.328
+    ],
+    [
+     6,
+     0.0,
+     0.315
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.262,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 75.2,
+   "interior_luma": 64.4,
+   "unknown_band_vs_near_fg_max_channel_diff": 10.8
+  },
+  {
+   "cell": "put",
+   "file": "cells/put/layers/hand_forearm.png",
+   "size": [
+    640,
+    480
+   ],
+   "alpha_levels": 123,
+   "trimap_px": {
+    "sure_fg": 19738,
+    "unknown": 1117,
+    "sure_bg": 286345
+   },
+   "unknown_fraction_of_matte": 0.0536,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.005
+    ],
+    [
+     2,
+     0.0,
+     0.0
+    ],
+    [
+     3,
+     0.0,
+     0.0
+    ],
+    [
+     4,
+     0.0,
+     0.0
+    ],
+    [
+     5,
+     0.0,
+     0.0
+    ],
+    [
+     6,
+     0.0,
+     0.0
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.0,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 112.1,
+   "interior_luma": 120.0,
+   "unknown_band_vs_near_fg_max_channel_diff": 6.4
+  },
+  {
+   "cell": "put",
+   "file": "cells/put/layers/hand_palm.png",
+   "size": [
+    640,
+    480
+   ],
+   "alpha_levels": 195,
+   "trimap_px": {
+    "sure_fg": 17401,
+    "unknown": 1650,
+    "sure_bg": 288149
+   },
+   "unknown_fraction_of_matte": 0.0866,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.191
+    ],
+    [
+     2,
+     0.0,
+     0.223
+    ],
+    [
+     3,
+     0.0,
+     0.27
+    ],
+    [
+     4,
+     0.0,
+     0.27
+    ],
+    [
+     5,
+     0.0,
+     0.284
+    ],
+    [
+     6,
+     0.0,
+     0.244
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.117,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 85.8,
+   "interior_luma": 99.0,
+   "unknown_band_vs_near_fg_max_channel_diff": 3.8
+  },
+  {
+   "cell": "put",
+   "file": "cells/put/layers/hand_thumb.png",
+   "size": [
+    640,
+    480
+   ],
+   "alpha_levels": 159,
+   "trimap_px": {
+    "sure_fg": 10242,
+    "unknown": 1422,
+    "sure_bg": 295536
+   },
+   "unknown_fraction_of_matte": 0.1219,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.455
+    ],
+    [
+     2,
+     0.0,
+     0.467
+    ],
+    [
+     3,
+     0.0,
+     0.45
+    ],
+    [
+     4,
+     0.0,
+     0.475
+    ],
+    [
+     5,
+     0.0,
+     0.462
+    ],
+    [
+     6,
+     0.0,
+     0.481
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.261,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 59.2,
+   "interior_luma": 78.4,
+   "unknown_band_vs_near_fg_max_channel_diff": 16.4
+  },
+  {
+   "cell": "refuse",
+   "file": "cells/refuse/layers/cup.png",
+   "size": [
+    58,
+    45
+   ],
+   "alpha_levels": 20,
+   "trimap_px": {
+    "sure_fg": 1396,
+    "unknown": 291,
+    "sure_bg": 923
+   },
+   "unknown_fraction_of_matte": 0.1725,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     2,
+     0.0,
+     0.0
+    ],
+    [
+     3,
+     0.0,
+     0.0
+    ],
+    [
+     4,
+     0.0,
+     0.0
+    ],
+    [
+     5,
+     0.0,
+     0.0
+    ],
+    [
+     6,
+     0.0,
+     0.0
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.0,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 125.9,
+   "interior_luma": 154.5,
+   "unknown_band_vs_near_fg_max_channel_diff": 29.7
+  },
+  {
+   "cell": "refuse",
+   "file": "cells/refuse/layers/mirror.png",
+   "size": [
+    247,
+    234
+   ],
+   "alpha_levels": 35,
+   "trimap_px": {
+    "sure_fg": 43343,
+    "unknown": 1495,
+    "sure_bg": 12960
+   },
+   "unknown_fraction_of_matte": 0.0333,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     2,
+     0.0,
+     0.0
+    ],
+    [
+     3,
+     0.0,
+     0.004
+    ],
+    [
+     4,
+     0.0,
+     0.0
+    ],
+    [
+     5,
+     0.0,
+     0.0
+    ],
+    [
+     6,
+     0.0,
+     0.0
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.034,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 110.3,
+   "interior_luma": 119.1,
+   "unknown_band_vs_near_fg_max_channel_diff": 20.3
+  },
+  {
+   "cell": "refuse",
+   "file": "cells/refuse/layers/record.png",
+   "size": [
+    253,
+    103
+   ],
+   "alpha_levels": 26,
+   "trimap_px": {
+    "sure_fg": 17601,
+    "unknown": 1063,
+    "sure_bg": 7395
+   },
+   "unknown_fraction_of_matte": 0.057,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.311
+    ],
+    [
+     2,
+     0.0,
+     0.351
+    ],
+    [
+     3,
+     0.0,
+     0.457
+    ],
+    [
+     4,
+     0.0,
+     0.426
+    ],
+    [
+     5,
+     0.0,
+     0.477
+    ],
+    [
+     6,
+     0.0,
+     0.467
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.485,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 67.2,
+   "interior_luma": 55.2,
+   "unknown_band_vs_near_fg_max_channel_diff": 21.6
+  },
+  {
+   "cell": "refuse",
+   "file": "cells/refuse/layers/ring.png",
+   "size": [
+    300,
+    240
+   ],
+   "alpha_levels": 30,
+   "trimap_px": {
+    "sure_fg": 19431,
+    "unknown": 2303,
+    "sure_bg": 50266
+   },
+   "unknown_fraction_of_matte": 0.106,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.423
+    ],
+    [
+     2,
+     0.0,
+     0.402
+    ],
+    [
+     3,
+     0.0,
+     0.456
+    ],
+    [
+     4,
+     0.0,
+     0.472
+    ],
+    [
+     5,
+     0.0,
+     0.486
+    ],
+    [
+     6,
+     0.0,
+     0.464
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.37,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 62.0,
+   "interior_luma": 58.9,
+   "unknown_band_vs_near_fg_max_channel_diff": 1.6
+  },
+  {
+   "cell": "turn",
+   "file": "cells/turn/layers/fist_00.png",
+   "size": [
+    155,
+    126
+   ],
+   "alpha_levels": 69,
+   "trimap_px": {
+    "sure_fg": 10752,
+    "unknown": 163,
+    "sure_bg": 8615
+   },
+   "unknown_fraction_of_matte": 0.0149,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     2,
+     0.0,
+     0.0
+    ],
+    [
+     3,
+     0.0,
+     0.0
+    ],
+    [
+     4,
+     0.0,
+     0.0
+    ],
+    [
+     5,
+     0.0,
+     0.0
+    ],
+    [
+     6,
+     0.0,
+     0.0
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.0,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 122.1,
+   "interior_luma": 179.5,
+   "unknown_band_vs_near_fg_max_channel_diff": 35.2
+  },
+  {
+   "cell": "turn",
+   "file": "cells/turn/layers/fist_01.png",
+   "size": [
+    156,
+    126
+   ],
+   "alpha_levels": 75,
+   "trimap_px": {
+    "sure_fg": 10721,
+    "unknown": 185,
+    "sure_bg": 8750
+   },
+   "unknown_fraction_of_matte": 0.017,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     2,
+     0.0,
+     0.0
+    ],
+    [
+     3,
+     0.0,
+     0.0
+    ],
+    [
+     4,
+     0.0,
+     0.0
+    ],
+    [
+     5,
+     0.0,
+     0.0
+    ],
+    [
+     6,
+     0.0,
+     0.0
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.0,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 122.5,
+   "interior_luma": 180.1,
+   "unknown_band_vs_near_fg_max_channel_diff": 37.5
+  },
+  {
+   "cell": "turn",
+   "file": "cells/turn/layers/fist_02.png",
+   "size": [
+    190,
+    152
+   ],
+   "alpha_levels": 64,
+   "trimap_px": {
+    "sure_fg": 17890,
+    "unknown": 234,
+    "sure_bg": 10756
+   },
+   "unknown_fraction_of_matte": 0.0129,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.005
+    ],
+    [
+     2,
+     0.0,
+     0.005
+    ],
+    [
+     3,
+     0.0,
+     0.003
+    ],
+    [
+     4,
+     0.003,
+     0.002
+    ],
+    [
+     5,
+     0.004,
+     0.001
+    ],
+    [
+     6,
+     0.003,
+     0.0
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.0,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 130.2,
+   "interior_luma": 175.5,
+   "unknown_band_vs_near_fg_max_channel_diff": 28.2
+  },
+  {
+   "cell": "turn",
+   "file": "cells/turn/layers/fist_03.png",
+   "size": [
+    156,
+    161
+   ],
+   "alpha_levels": 67,
+   "trimap_px": {
+    "sure_fg": 16191,
+    "unknown": 240,
+    "sure_bg": 8685
+   },
+   "unknown_fraction_of_matte": 0.0146,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     2,
+     0.002,
+     0.0
+    ],
+    [
+     3,
+     0.01,
+     0.0
+    ],
+    [
+     4,
+     0.006,
+     0.0
+    ],
+    [
+     5,
+     0.0,
+     0.0
+    ],
+    [
+     6,
+     0.0,
+     0.0
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.0,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 131.6,
+   "interior_luma": 175.7,
+   "unknown_band_vs_near_fg_max_channel_diff": 44.0
+  },
+  {
+   "cell": "turn",
+   "file": "cells/turn/layers/fist_04.png",
+   "size": [
+    155,
+    164
+   ],
+   "alpha_levels": 63,
+   "trimap_px": {
+    "sure_fg": 16288,
+    "unknown": 241,
+    "sure_bg": 8891
+   },
+   "unknown_fraction_of_matte": 0.0146,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     2,
+     0.004,
+     0.0
+    ],
+    [
+     3,
+     0.008,
+     0.0
+    ],
+    [
+     4,
+     0.006,
+     0.0
+    ],
+    [
+     5,
+     0.006,
+     0.0
+    ],
+    [
+     6,
+     0.004,
+     0.0
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.0,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 130.5,
+   "interior_luma": 172.3,
+   "unknown_band_vs_near_fg_max_channel_diff": 42.6
+  },
+  {
+   "cell": "turn",
+   "file": "cells/turn/layers/fist_05.png",
+   "size": [
+    141,
+    154
+   ],
+   "alpha_levels": 66,
+   "trimap_px": {
+    "sure_fg": 11669,
+    "unknown": 176,
+    "sure_bg": 9869
+   },
+   "unknown_fraction_of_matte": 0.0149,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     2,
+     0.0,
+     0.0
+    ],
+    [
+     3,
+     0.0,
+     0.0
+    ],
+    [
+     4,
+     0.0,
+     0.0
+    ],
+    [
+     5,
+     0.0,
+     0.0
+    ],
+    [
+     6,
+     0.0,
+     0.0
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.0,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 122.4,
+   "interior_luma": 168.1,
+   "unknown_band_vs_near_fg_max_channel_diff": 32.9
+  },
+  {
+   "cell": "turn",
+   "file": "cells/turn/layers/fist_06.png",
+   "size": [
+    115,
+    153
+   ],
+   "alpha_levels": 58,
+   "trimap_px": {
+    "sure_fg": 10161,
+    "unknown": 173,
+    "sure_bg": 7261
+   },
+   "unknown_fraction_of_matte": 0.0167,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     2,
+     0.0,
+     0.0
+    ],
+    [
+     3,
+     0.0,
+     0.0
+    ],
+    [
+     4,
+     0.0,
+     0.0
+    ],
+    [
+     5,
+     0.0,
+     0.0
+    ],
+    [
+     6,
+     0.0,
+     0.0
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.0,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 117.6,
+   "interior_luma": 170.1,
+   "unknown_band_vs_near_fg_max_channel_diff": 32.7
+  },
+  {
+   "cell": "turn",
+   "file": "cells/turn/layers/fist_07.png",
+   "size": [
+    135,
+    163
+   ],
+   "alpha_levels": 58,
+   "trimap_px": {
+    "sure_fg": 13966,
+    "unknown": 192,
+    "sure_bg": 7847
+   },
+   "unknown_fraction_of_matte": 0.0136,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     2,
+     0.0,
+     0.0
+    ],
+    [
+     3,
+     0.0,
+     0.0
+    ],
+    [
+     4,
+     0.007,
+     0.0
+    ],
+    [
+     5,
+     0.003,
+     0.0
+    ],
+    [
+     6,
+     0.005,
+     0.0
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.0,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 129.2,
+   "interior_luma": 167.6,
+   "unknown_band_vs_near_fg_max_channel_diff": 48.4
+  },
+  {
+   "cell": "turn",
+   "file": "cells/turn/layers/fist_08.png",
+   "size": [
+    125,
+    161
+   ],
+   "alpha_levels": 54,
+   "trimap_px": {
+    "sure_fg": 13266,
+    "unknown": 179,
+    "sure_bg": 6680
+   },
+   "unknown_fraction_of_matte": 0.0133,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     2,
+     0.0,
+     0.0
+    ],
+    [
+     3,
+     0.0,
+     0.0
+    ],
+    [
+     4,
+     0.0,
+     0.0
+    ],
+    [
+     5,
+     0.0,
+     0.0
+    ],
+    [
+     6,
+     0.0,
+     0.0
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.0,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 131.0,
+   "interior_luma": 170.1,
+   "unknown_band_vs_near_fg_max_channel_diff": 49.6
+  },
+  {
+   "cell": "turn",
+   "file": "cells/turn/layers/fist_09.png",
+   "size": [
+    120,
+    159
+   ],
+   "alpha_levels": 50,
+   "trimap_px": {
+    "sure_fg": 12900,
+    "unknown": 164,
+    "sure_bg": 6016
+   },
+   "unknown_fraction_of_matte": 0.0126,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     2,
+     0.0,
+     0.0
+    ],
+    [
+     3,
+     0.004,
+     0.0
+    ],
+    [
+     4,
+     0.0,
+     0.0
+    ],
+    [
+     5,
+     0.0,
+     0.0
+    ],
+    [
+     6,
+     0.0,
+     0.0
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.0,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 132.7,
+   "interior_luma": 169.3,
+   "unknown_band_vs_near_fg_max_channel_diff": 44.6
+  },
+  {
+   "cell": "turn",
+   "file": "cells/turn/layers/fist_10.png",
+   "size": [
+    111,
+    145
+   ],
+   "alpha_levels": 53,
+   "trimap_px": {
+    "sure_fg": 9986,
+    "unknown": 180,
+    "sure_bg": 5929
+   },
+   "unknown_fraction_of_matte": 0.0177,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     2,
+     0.0,
+     0.0
+    ],
+    [
+     3,
+     0.0,
+     0.0
+    ],
+    [
+     4,
+     0.0,
+     0.0
+    ],
+    [
+     5,
+     0.0,
+     0.0
+    ],
+    [
+     6,
+     0.0,
+     0.0
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.0,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 119.6,
+   "interior_luma": 164.0,
+   "unknown_band_vs_near_fg_max_channel_diff": 37.5
+  },
+  {
+   "cell": "turn",
+   "file": "cells/turn/layers/fist_11.png",
+   "size": [
+    109,
+    141
+   ],
+   "alpha_levels": 51,
+   "trimap_px": {
+    "sure_fg": 8612,
+    "unknown": 152,
+    "sure_bg": 6605
+   },
+   "unknown_fraction_of_matte": 0.0173,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     2,
+     0.0,
+     0.0
+    ],
+    [
+     3,
+     0.0,
+     0.0
+    ],
+    [
+     4,
+     0.0,
+     0.0
+    ],
+    [
+     5,
+     0.0,
+     0.0
+    ],
+    [
+     6,
+     0.0,
+     0.0
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.0,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 116.5,
+   "interior_luma": 159.1,
+   "unknown_band_vs_near_fg_max_channel_diff": 34.0
+  },
+  {
+   "cell": "turn",
+   "file": "cells/turn/layers/fist_12.png",
+   "size": [
+    121,
+    148
+   ],
+   "alpha_levels": 57,
+   "trimap_px": {
+    "sure_fg": 12327,
+    "unknown": 170,
+    "sure_bg": 5411
+   },
+   "unknown_fraction_of_matte": 0.0136,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     2,
+     0.0,
+     0.0
+    ],
+    [
+     3,
+     0.0,
+     0.0
+    ],
+    [
+     4,
+     0.0,
+     0.0
+    ],
+    [
+     5,
+     0.0,
+     0.0
+    ],
+    [
+     6,
+     0.0,
+     0.0
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.0,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 122.7,
+   "interior_luma": 158.9,
+   "unknown_band_vs_near_fg_max_channel_diff": 31.5
+  },
+  {
+   "cell": "turn",
+   "file": "cells/turn/layers/fist_13.png",
+   "size": [
+    130,
+    145
+   ],
+   "alpha_levels": 63,
+   "trimap_px": {
+    "sure_fg": 12340,
+    "unknown": 189,
+    "sure_bg": 6321
+   },
+   "unknown_fraction_of_matte": 0.0151,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.002
+    ],
+    [
+     2,
+     0.0,
+     0.0
+    ],
+    [
+     3,
+     0.0,
+     0.0
+    ],
+    [
+     4,
+     0.0,
+     0.0
+    ],
+    [
+     5,
+     0.0,
+     0.0
+    ],
+    [
+     6,
+     0.0,
+     0.0
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.0,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 120.1,
+   "interior_luma": 157.7,
+   "unknown_band_vs_near_fg_max_channel_diff": 30.2
+  },
+  {
+   "cell": "turn",
+   "file": "cells/turn/layers/fist_14.png",
+   "size": [
+    141,
+    146
+   ],
+   "alpha_levels": 67,
+   "trimap_px": {
+    "sure_fg": 12700,
+    "unknown": 214,
+    "sure_bg": 7672
+   },
+   "unknown_fraction_of_matte": 0.0166,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     2,
+     0.0,
+     0.0
+    ],
+    [
+     3,
+     0.0,
+     0.0
+    ],
+    [
+     4,
+     0.0,
+     0.0
+    ],
+    [
+     5,
+     0.0,
+     0.0
+    ],
+    [
+     6,
+     0.0,
+     0.0
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.0,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 121.7,
+   "interior_luma": 157.5,
+   "unknown_band_vs_near_fg_max_channel_diff": 31.5
+  },
+  {
+   "cell": "turn",
+   "file": "cells/turn/layers/fist_15.png",
+   "size": [
+    136,
+    142
+   ],
+   "alpha_levels": 57,
+   "trimap_px": {
+    "sure_fg": 11063,
+    "unknown": 198,
+    "sure_bg": 8051
+   },
+   "unknown_fraction_of_matte": 0.0176,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     2,
+     0.0,
+     0.0
+    ],
+    [
+     3,
+     0.0,
+     0.0
+    ],
+    [
+     4,
+     0.0,
+     0.0
+    ],
+    [
+     5,
+     0.0,
+     0.0
+    ],
+    [
+     6,
+     0.0,
+     0.0
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.0,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 115.0,
+   "interior_luma": 159.6,
+   "unknown_band_vs_near_fg_max_channel_diff": 33.2
+  },
+  {
+   "cell": "turn",
+   "file": "cells/turn/layers/fist_16.png",
+   "size": [
+    151,
+    148
+   ],
+   "alpha_levels": 61,
+   "trimap_px": {
+    "sure_fg": 12891,
+    "unknown": 215,
+    "sure_bg": 9242
+   },
+   "unknown_fraction_of_matte": 0.0164,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     2,
+     0.0,
+     0.0
+    ],
+    [
+     3,
+     0.0,
+     0.0
+    ],
+    [
+     4,
+     0.0,
+     0.0
+    ],
+    [
+     5,
+     0.0,
+     0.0
+    ],
+    [
+     6,
+     0.0,
+     0.0
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.0,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 120.1,
+   "interior_luma": 162.1,
+   "unknown_band_vs_near_fg_max_channel_diff": 32.8
+  },
+  {
+   "cell": "turn",
+   "file": "cells/turn/layers/fist_17.png",
+   "size": [
+    157,
+    151
+   ],
+   "alpha_levels": 59,
+   "trimap_px": {
+    "sure_fg": 14525,
+    "unknown": 217,
+    "sure_bg": 8965
+   },
+   "unknown_fraction_of_matte": 0.0147,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     2,
+     0.0,
+     0.0
+    ],
+    [
+     3,
+     0.0,
+     0.0
+    ],
+    [
+     4,
+     0.002,
+     0.0
+    ],
+    [
+     5,
+     0.0,
+     0.0
+    ],
+    [
+     6,
+     0.0,
+     0.0
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.0,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 127.6,
+   "interior_luma": 161.6,
+   "unknown_band_vs_near_fg_max_channel_diff": 32.6
+  },
+  {
+   "cell": "turn",
+   "file": "cells/turn/layers/fist_18.png",
+   "size": [
+    190,
+    153
+   ],
+   "alpha_levels": 60,
+   "trimap_px": {
+    "sure_fg": 16613,
+    "unknown": 220,
+    "sure_bg": 12237
+   },
+   "unknown_fraction_of_matte": 0.0131,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     2,
+     0.006,
+     0.0
+    ],
+    [
+     3,
+     0.002,
+     0.0
+    ],
+    [
+     4,
+     0.0,
+     0.0
+    ],
+    [
+     5,
+     0.0,
+     0.0
+    ],
+    [
+     6,
+     0.0,
+     0.0
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.0,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 125.7,
+   "interior_luma": 163.1,
+   "unknown_band_vs_near_fg_max_channel_diff": 30.8
+  },
+  {
+   "cell": "turn",
+   "file": "cells/turn/layers/fist_19.png",
+   "size": [
+    188,
+    148
+   ],
+   "alpha_levels": 62,
+   "trimap_px": {
+    "sure_fg": 17912,
+    "unknown": 250,
+    "sure_bg": 9662
+   },
+   "unknown_fraction_of_matte": 0.0138,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     2,
+     0.0,
+     0.0
+    ],
+    [
+     3,
+     0.0,
+     0.0
+    ],
+    [
+     4,
+     0.0,
+     0.0
+    ],
+    [
+     5,
+     0.0,
+     0.0
+    ],
+    [
+     6,
+     0.0,
+     0.0
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.0,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 127.2,
+   "interior_luma": 165.3,
+   "unknown_band_vs_near_fg_max_channel_diff": 33.3
+  },
+  {
+   "cell": "turn",
+   "file": "cells/turn/layers/fist_20.png",
+   "size": [
+    134,
+    135
+   ],
+   "alpha_levels": 66,
+   "trimap_px": {
+    "sure_fg": 10693,
+    "unknown": 199,
+    "sure_bg": 7198
+   },
+   "unknown_fraction_of_matte": 0.0183,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     2,
+     0.0,
+     0.0
+    ],
+    [
+     3,
+     0.0,
+     0.0
+    ],
+    [
+     4,
+     0.0,
+     0.0
+    ],
+    [
+     5,
+     0.0,
+     0.0
+    ],
+    [
+     6,
+     0.0,
+     0.0
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.0,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 122.4,
+   "interior_luma": 170.1,
+   "unknown_band_vs_near_fg_max_channel_diff": 45.6
+  },
+  {
+   "cell": "turn",
+   "file": "cells/turn/layers/fist_21.png",
+   "size": [
+    152,
+    148
+   ],
+   "alpha_levels": 62,
+   "trimap_px": {
+    "sure_fg": 11561,
+    "unknown": 167,
+    "sure_bg": 10768
+   },
+   "unknown_fraction_of_matte": 0.0142,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     2,
+     0.0,
+     0.0
+    ],
+    [
+     3,
+     0.0,
+     0.0
+    ],
+    [
+     4,
+     0.002,
+     0.0
+    ],
+    [
+     5,
+     0.0,
+     0.0
+    ],
+    [
+     6,
+     0.0,
+     0.0
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.0,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 128.0,
+   "interior_luma": 168.3,
+   "unknown_band_vs_near_fg_max_channel_diff": 29.0
+  },
+  {
+   "cell": "turn",
+   "file": "cells/turn/layers/fist_22.png",
+   "size": [
+    153,
+    161
+   ],
+   "alpha_levels": 55,
+   "trimap_px": {
+    "sure_fg": 16611,
+    "unknown": 204,
+    "sure_bg": 7818
+   },
+   "unknown_fraction_of_matte": 0.0121,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.009
+    ],
+    [
+     2,
+     0.0,
+     0.009
+    ],
+    [
+     3,
+     0.0,
+     0.009
+    ],
+    [
+     4,
+     0.0,
+     0.011
+    ],
+    [
+     5,
+     0.009,
+     0.007
+    ],
+    [
+     6,
+     0.007,
+     0.009
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.0,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 131.9,
+   "interior_luma": 170.1,
+   "unknown_band_vs_near_fg_max_channel_diff": 35.5
+  },
+  {
+   "cell": "turn",
+   "file": "cells/turn/layers/fist_23.png",
+   "size": [
+    155,
+    168
+   ],
+   "alpha_levels": 62,
+   "trimap_px": {
+    "sure_fg": 16378,
+    "unknown": 241,
+    "sure_bg": 9421
+   },
+   "unknown_fraction_of_matte": 0.0145,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     2,
+     0.002,
+     0.0
+    ],
+    [
+     3,
+     0.001,
+     0.0
+    ],
+    [
+     4,
+     0.003,
+     0.0
+    ],
+    [
+     5,
+     0.003,
+     0.0
+    ],
+    [
+     6,
+     0.0,
+     0.0
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.0,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 129.5,
+   "interior_luma": 171.2,
+   "unknown_band_vs_near_fg_max_channel_diff": 41.2
+  },
+  {
+   "cell": "turn",
+   "file": "cells/turn/layers/fist_24.png",
+   "size": [
+    137,
+    164
+   ],
+   "alpha_levels": 62,
+   "trimap_px": {
+    "sure_fg": 14681,
+    "unknown": 209,
+    "sure_bg": 7578
+   },
+   "unknown_fraction_of_matte": 0.014,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     2,
+     0.0,
+     0.0
+    ],
+    [
+     3,
+     0.0,
+     0.0
+    ],
+    [
+     4,
+     0.002,
+     0.0
+    ],
+    [
+     5,
+     0.007,
+     0.0
+    ],
+    [
+     6,
+     0.0,
+     0.0
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.0,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 132.0,
+   "interior_luma": 173.3,
+   "unknown_band_vs_near_fg_max_channel_diff": 50.1
+  },
+  {
+   "cell": "turn",
+   "file": "cells/turn/layers/fist_25.png",
+   "size": [
+    120,
+    166
+   ],
+   "alpha_levels": 52,
+   "trimap_px": {
+    "sure_fg": 12352,
+    "unknown": 168,
+    "sure_bg": 7400
+   },
+   "unknown_fraction_of_matte": 0.0134,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     2,
+     0.0,
+     0.0
+    ],
+    [
+     3,
+     0.0,
+     0.0
+    ],
+    [
+     4,
+     0.003,
+     0.0
+    ],
+    [
+     5,
+     0.008,
+     0.0
+    ],
+    [
+     6,
+     0.005,
+     0.0
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.0,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 125.3,
+   "interior_luma": 173.7,
+   "unknown_band_vs_near_fg_max_channel_diff": 37.2
+  },
+  {
+   "cell": "turn",
+   "file": "cells/turn/layers/fist_26.png",
+   "size": [
+    123,
+    160
+   ],
+   "alpha_levels": 63,
+   "trimap_px": {
+    "sure_fg": 12711,
+    "unknown": 185,
+    "sure_bg": 6784
+   },
+   "unknown_fraction_of_matte": 0.0143,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     2,
+     0.0,
+     0.0
+    ],
+    [
+     3,
+     0.0,
+     0.0
+    ],
+    [
+     4,
+     0.0,
+     0.0
+    ],
+    [
+     5,
+     0.0,
+     0.0
+    ],
+    [
+     6,
+     0.0,
+     0.0
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.0,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 122.4,
+   "interior_luma": 173.1,
+   "unknown_band_vs_near_fg_max_channel_diff": 40.8
+  },
+  {
+   "cell": "turn",
+   "file": "cells/turn/layers/fist_27.png",
+   "size": [
+    124,
+    163
+   ],
+   "alpha_levels": 57,
+   "trimap_px": {
+    "sure_fg": 13645,
+    "unknown": 196,
+    "sure_bg": 6371
+   },
+   "unknown_fraction_of_matte": 0.0142,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     2,
+     0.0,
+     0.0
+    ],
+    [
+     3,
+     0.002,
+     0.0
+    ],
+    [
+     4,
+     0.002,
+     0.0
+    ],
+    [
+     5,
+     0.004,
+     0.0
+    ],
+    [
+     6,
+     0.0,
+     0.0
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.0,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 134.4,
+   "interior_luma": 172.0,
+   "unknown_band_vs_near_fg_max_channel_diff": 50.2
+  },
+  {
+   "cell": "turn",
+   "file": "cells/turn/layers/fist_28.png",
+   "size": [
+    123,
+    157
+   ],
+   "alpha_levels": 53,
+   "trimap_px": {
+    "sure_fg": 13269,
+    "unknown": 175,
+    "sure_bg": 5867
+   },
+   "unknown_fraction_of_matte": 0.013,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     2,
+     0.0,
+     0.0
+    ],
+    [
+     3,
+     0.004,
+     0.0
+    ],
+    [
+     4,
+     0.003,
+     0.0
+    ],
+    [
+     5,
+     0.0,
+     0.0
+    ],
+    [
+     6,
+     0.0,
+     0.0
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.0,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 132.6,
+   "interior_luma": 170.1,
+   "unknown_band_vs_near_fg_max_channel_diff": 46.6
+  },
+  {
+   "cell": "turn",
+   "file": "cells/turn/layers/fist_29.png",
+   "size": [
+    124,
+    150
+   ],
+   "alpha_levels": 53,
+   "trimap_px": {
+    "sure_fg": 13155,
+    "unknown": 162,
+    "sure_bg": 5283
+   },
+   "unknown_fraction_of_matte": 0.0122,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     2,
+     0.0,
+     0.0
+    ],
+    [
+     3,
+     0.0,
+     0.0
+    ],
+    [
+     4,
+     0.0,
+     0.0
+    ],
+    [
+     5,
+     0.0,
+     0.0
+    ],
+    [
+     6,
+     0.0,
+     0.0
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.0,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 129.8,
+   "interior_luma": 168.5,
+   "unknown_band_vs_near_fg_max_channel_diff": 37.8
+  },
+  {
+   "cell": "turn",
+   "file": "cells/turn/layers/fist_30.png",
+   "size": [
+    108,
+    138
+   ],
+   "alpha_levels": 66,
+   "trimap_px": {
+    "sure_fg": 8786,
+    "unknown": 162,
+    "sure_bg": 5956
+   },
+   "unknown_fraction_of_matte": 0.0181,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     2,
+     0.0,
+     0.0
+    ],
+    [
+     3,
+     0.0,
+     0.0
+    ],
+    [
+     4,
+     0.0,
+     0.0
+    ],
+    [
+     5,
+     0.0,
+     0.0
+    ],
+    [
+     6,
+     0.0,
+     0.0
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.0,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 119.6,
+   "interior_luma": 161.5,
+   "unknown_band_vs_near_fg_max_channel_diff": 34.4
+  },
+  {
+   "cell": "turn",
+   "file": "cells/turn/layers/fist_31.png",
+   "size": [
+    116,
+    109
+   ],
+   "alpha_levels": 58,
+   "trimap_px": {
+    "sure_fg": 7375,
+    "unknown": 136,
+    "sure_bg": 5133
+   },
+   "unknown_fraction_of_matte": 0.0181,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     2,
+     0.0,
+     0.0
+    ],
+    [
+     3,
+     0.0,
+     0.0
+    ],
+    [
+     4,
+     0.0,
+     0.0
+    ],
+    [
+     5,
+     0.0,
+     0.0
+    ],
+    [
+     6,
+     0.0,
+     0.0
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.0,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 112.1,
+   "interior_luma": 153.5,
+   "unknown_band_vs_near_fg_max_channel_diff": 38.5
+  },
+  {
+   "cell": "turn",
+   "file": "cells/turn/layers/fist_32.png",
+   "size": [
+    138,
+    112
+   ],
+   "alpha_levels": 59,
+   "trimap_px": {
+    "sure_fg": 10291,
+    "unknown": 147,
+    "sure_bg": 5018
+   },
+   "unknown_fraction_of_matte": 0.0141,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     2,
+     0.0,
+     0.0
+    ],
+    [
+     3,
+     0.0,
+     0.0
+    ],
+    [
+     4,
+     0.0,
+     0.0
+    ],
+    [
+     5,
+     0.0,
+     0.0
+    ],
+    [
+     6,
+     0.0,
+     0.0
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.0,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 118.5,
+   "interior_luma": 154.9,
+   "unknown_band_vs_near_fg_max_channel_diff": 36.9
+  },
+  {
+   "cell": "turn",
+   "file": "cells/turn/layers/fist_33.png",
+   "size": [
+    144,
+    108
+   ],
+   "alpha_levels": 56,
+   "trimap_px": {
+    "sure_fg": 10297,
+    "unknown": 155,
+    "sure_bg": 5100
+   },
+   "unknown_fraction_of_matte": 0.0148,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     2,
+     0.0,
+     0.0
+    ],
+    [
+     3,
+     0.0,
+     0.0
+    ],
+    [
+     4,
+     0.0,
+     0.0
+    ],
+    [
+     5,
+     0.0,
+     0.0
+    ],
+    [
+     6,
+     0.0,
+     0.0
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.0,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 119.3,
+   "interior_luma": 155.1,
+   "unknown_band_vs_near_fg_max_channel_diff": 37.0
+  },
+  {
+   "cell": "turn",
+   "file": "cells/turn/layers/fist_34.png",
+   "size": [
+    149,
+    136
+   ],
+   "alpha_levels": 56,
+   "trimap_px": {
+    "sure_fg": 13590,
+    "unknown": 180,
+    "sure_bg": 6494
+   },
+   "unknown_fraction_of_matte": 0.0131,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     2,
+     0.0,
+     0.0
+    ],
+    [
+     3,
+     0.002,
+     0.0
+    ],
+    [
+     4,
+     0.003,
+     0.0
+    ],
+    [
+     5,
+     0.0,
+     0.0
+    ],
+    [
+     6,
+     0.0,
+     0.0
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.0,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 126.0,
+   "interior_luma": 160.9,
+   "unknown_band_vs_near_fg_max_channel_diff": 37.6
+  },
+  {
+   "cell": "turn",
+   "file": "cells/turn/layers/fist_35.png",
+   "size": [
+    150,
+    136
+   ],
+   "alpha_levels": 41,
+   "trimap_px": {
+    "sure_fg": 12947,
+    "unknown": 131,
+    "sure_bg": 7322
+   },
+   "unknown_fraction_of_matte": 0.01,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     2,
+     0.0,
+     0.0
+    ],
+    [
+     3,
+     0.0,
+     0.0
+    ],
+    [
+     4,
+     0.0,
+     0.0
+    ],
+    [
+     5,
+     0.0,
+     0.0
+    ],
+    [
+     6,
+     0.0,
+     0.0
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.0,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 128.5,
+   "interior_luma": 164.1,
+   "unknown_band_vs_near_fg_max_channel_diff": 26.1
+  },
+  {
+   "cell": "turn",
+   "file": "cells/turn/layers/fist_36.png",
+   "size": [
+    142,
+    122
+   ],
+   "alpha_levels": 60,
+   "trimap_px": {
+    "sure_fg": 10727,
+    "unknown": 166,
+    "sure_bg": 6431
+   },
+   "unknown_fraction_of_matte": 0.0152,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     2,
+     0.0,
+     0.0
+    ],
+    [
+     3,
+     0.0,
+     0.0
+    ],
+    [
+     4,
+     0.0,
+     0.0
+    ],
+    [
+     5,
+     0.0,
+     0.0
+    ],
+    [
+     6,
+     0.0,
+     0.0
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.0,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 126.4,
+   "interior_luma": 164.9,
+   "unknown_band_vs_near_fg_max_channel_diff": 38.9
+  },
+  {
+   "cell": "turn",
+   "file": "cells/turn/layers/fist_37.png",
+   "size": [
+    156,
+    154
+   ],
+   "alpha_levels": 64,
+   "trimap_px": {
+    "sure_fg": 16528,
+    "unknown": 197,
+    "sure_bg": 7299
+   },
+   "unknown_fraction_of_matte": 0.0118,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     2,
+     0.0,
+     0.0
+    ],
+    [
+     3,
+     0.0,
+     0.0
+    ],
+    [
+     4,
+     0.0,
+     0.0
+    ],
+    [
+     5,
+     0.0,
+     0.0
+    ],
+    [
+     6,
+     0.0,
+     0.0
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.0,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 132.9,
+   "interior_luma": 168.3,
+   "unknown_band_vs_near_fg_max_channel_diff": 36.3
+  },
+  {
+   "cell": "turn",
+   "file": "cells/turn/layers/fist_38.png",
+   "size": [
+    156,
+    157
+   ],
+   "alpha_levels": 67,
+   "trimap_px": {
+    "sure_fg": 16830,
+    "unknown": 211,
+    "sure_bg": 7451
+   },
+   "unknown_fraction_of_matte": 0.0124,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     2,
+     0.0,
+     0.0
+    ],
+    [
+     3,
+     0.002,
+     0.0
+    ],
+    [
+     4,
+     0.0,
+     0.0
+    ],
+    [
+     5,
+     0.0,
+     0.0
+    ],
+    [
+     6,
+     0.0,
+     0.0
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.0,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 133.5,
+   "interior_luma": 169.7,
+   "unknown_band_vs_near_fg_max_channel_diff": 39.7
+  },
+  {
+   "cell": "turn",
+   "file": "cells/turn/layers/fist_39.png",
+   "size": [
+    154,
+    159
+   ],
+   "alpha_levels": 69,
+   "trimap_px": {
+    "sure_fg": 17098,
+    "unknown": 214,
+    "sure_bg": 7174
+   },
+   "unknown_fraction_of_matte": 0.0124,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     2,
+     0.0,
+     0.0
+    ],
+    [
+     3,
+     0.0,
+     0.0
+    ],
+    [
+     4,
+     0.0,
+     0.0
+    ],
+    [
+     5,
+     0.0,
+     0.0
+    ],
+    [
+     6,
+     0.0,
+     0.0
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.0,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 132.5,
+   "interior_luma": 172.2,
+   "unknown_band_vs_near_fg_max_channel_diff": 36.1
+  },
+  {
+   "cell": "turn",
+   "file": "cells/turn/layers/fist_40.png",
+   "size": [
+    159,
+    145
+   ],
+   "alpha_levels": 69,
+   "trimap_px": {
+    "sure_fg": 12908,
+    "unknown": 229,
+    "sure_bg": 9918
+   },
+   "unknown_fraction_of_matte": 0.0174,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     2,
+     0.0,
+     0.0
+    ],
+    [
+     3,
+     0.0,
+     0.0
+    ],
+    [
+     4,
+     0.0,
+     0.0
+    ],
+    [
+     5,
+     0.0,
+     0.0
+    ],
+    [
+     6,
+     0.004,
+     0.0
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.0,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 114.5,
+   "interior_luma": 174.6,
+   "unknown_band_vs_near_fg_max_channel_diff": 33.4
+  },
+  {
+   "cell": "turn",
+   "file": "cells/turn/layers/fist_41.png",
+   "size": [
+    150,
+    154
+   ],
+   "alpha_levels": 56,
+   "trimap_px": {
+    "sure_fg": 12881,
+    "unknown": 207,
+    "sure_bg": 10012
+   },
+   "unknown_fraction_of_matte": 0.0158,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     2,
+     0.0,
+     0.0
+    ],
+    [
+     3,
+     0.0,
+     0.0
+    ],
+    [
+     4,
+     0.0,
+     0.0
+    ],
+    [
+     5,
+     0.0,
+     0.0
+    ],
+    [
+     6,
+     0.0,
+     0.0
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.0,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 119.8,
+   "interior_luma": 174.3,
+   "unknown_band_vs_near_fg_max_channel_diff": 36.3
+  },
+  {
+   "cell": "turn",
+   "file": "cells/turn/layers/fist_42.png",
+   "size": [
+    164,
+    174
+   ],
+   "alpha_levels": 61,
+   "trimap_px": {
+    "sure_fg": 16679,
+    "unknown": 260,
+    "sure_bg": 11597
+   },
+   "unknown_fraction_of_matte": 0.0153,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     2,
+     0.0,
+     0.0
+    ],
+    [
+     3,
+     0.0,
+     0.0
+    ],
+    [
+     4,
+     0.0,
+     0.0
+    ],
+    [
+     5,
+     0.0,
+     0.0
+    ],
+    [
+     6,
+     0.0,
+     0.0
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.0,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 128.1,
+   "interior_luma": 172.1,
+   "unknown_band_vs_near_fg_max_channel_diff": 33.5
+  },
+  {
+   "cell": "turn",
+   "file": "cells/turn/layers/fist_43.png",
+   "size": [
+    141,
+    168
+   ],
+   "alpha_levels": 56,
+   "trimap_px": {
+    "sure_fg": 15541,
+    "unknown": 211,
+    "sure_bg": 7936
+   },
+   "unknown_fraction_of_matte": 0.0134,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     2,
+     0.0,
+     0.0
+    ],
+    [
+     3,
+     0.0,
+     0.0
+    ],
+    [
+     4,
+     0.0,
+     0.0
+    ],
+    [
+     5,
+     0.0,
+     0.0
+    ],
+    [
+     6,
+     0.0,
+     0.0
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.0,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 127.9,
+   "interior_luma": 161.2,
+   "unknown_band_vs_near_fg_max_channel_diff": 42.0
+  },
+  {
+   "cell": "turn",
+   "file": "cells/turn/layers/fist_44.png",
+   "size": [
+    133,
+    163
+   ],
+   "alpha_levels": 52,
+   "trimap_px": {
+    "sure_fg": 14897,
+    "unknown": 187,
+    "sure_bg": 6595
+   },
+   "unknown_fraction_of_matte": 0.0124,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     2,
+     0.0,
+     0.0
+    ],
+    [
+     3,
+     0.0,
+     0.0
+    ],
+    [
+     4,
+     0.0,
+     0.0
+    ],
+    [
+     5,
+     0.0,
+     0.0
+    ],
+    [
+     6,
+     0.0,
+     0.0
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.0,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 130.2,
+   "interior_luma": 158.3,
+   "unknown_band_vs_near_fg_max_channel_diff": 39.3
+  },
+  {
+   "cell": "turn",
+   "file": "cells/turn/layers/fist_45.png",
+   "size": [
+    125,
+    153
+   ],
+   "alpha_levels": 48,
+   "trimap_px": {
+    "sure_fg": 13174,
+    "unknown": 153,
+    "sure_bg": 5798
+   },
+   "unknown_fraction_of_matte": 0.0115,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     2,
+     0.0,
+     0.0
+    ],
+    [
+     3,
+     0.0,
+     0.0
+    ],
+    [
+     4,
+     0.0,
+     0.0
+    ],
+    [
+     5,
+     0.0,
+     0.0
+    ],
+    [
+     6,
+     0.0,
+     0.0
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.0,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 125.3,
+   "interior_luma": 159.2,
+   "unknown_band_vs_near_fg_max_channel_diff": 35.8
+  },
+  {
+   "cell": "turn",
+   "file": "cells/turn/layers/fist_46.png",
+   "size": [
+    118,
+    145
+   ],
+   "alpha_levels": 51,
+   "trimap_px": {
+    "sure_fg": 12098,
+    "unknown": 163,
+    "sure_bg": 4849
+   },
+   "unknown_fraction_of_matte": 0.0133,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     2,
+     0.0,
+     0.0
+    ],
+    [
+     3,
+     0.0,
+     0.0
+    ],
+    [
+     4,
+     0.0,
+     0.0
+    ],
+    [
+     5,
+     0.0,
+     0.0
+    ],
+    [
+     6,
+     0.0,
+     0.0
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.0,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 122.0,
+   "interior_luma": 157.9,
+   "unknown_band_vs_near_fg_max_channel_diff": 37.1
+  },
+  {
+   "cell": "turn",
+   "file": "cells/turn/layers/fist_47.png",
+   "size": [
+    127,
+    151
+   ],
+   "alpha_levels": 60,
+   "trimap_px": {
+    "sure_fg": 13719,
+    "unknown": 174,
+    "sure_bg": 5284
+   },
+   "unknown_fraction_of_matte": 0.0125,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     2,
+     0.0,
+     0.0
+    ],
+    [
+     3,
+     0.0,
+     0.0
+    ],
+    [
+     4,
+     0.0,
+     0.0
+    ],
+    [
+     5,
+     0.0,
+     0.0
+    ],
+    [
+     6,
+     0.0,
+     0.0
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.0,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 123.9,
+   "interior_luma": 155.7,
+   "unknown_band_vs_near_fg_max_channel_diff": 35.2
+  },
+  {
+   "cell": "turn",
+   "file": "cells/turn/layers/reel.png",
+   "size": [
+    540,
+    540
+   ],
+   "alpha_levels": 256,
+   "trimap_px": {
+    "sure_fg": 205008,
+    "unknown": 1438,
+    "sure_bg": 85154
+   },
+   "unknown_fraction_of_matte": 0.007,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.38
+    ],
+    [
+     2,
+     0.0,
+     0.383
+    ],
+    [
+     3,
+     0.0,
+     0.366
+    ],
+    [
+     4,
+     0.0,
+     0.386
+    ],
+    [
+     5,
+     0.0,
+     0.356
+    ],
+    [
+     6,
+     0.0,
+     0.381
+    ]
+   ],
+   "interior_paper_share": 0.001,
+   "interior_dark_share": 0.314,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 99.4,
+   "interior_luma": 99.6,
+   "unknown_band_vs_near_fg_max_channel_diff": 0.4
+  },
+  {
+   "cell": "turn",
+   "file": "cells/turn/layers/sleeve.png",
+   "size": [
+    1100,
+    190
+   ],
+   "alpha_levels": 17,
+   "trimap_px": {
+    "sure_fg": 157463,
+    "unknown": 1814,
+    "sure_bg": 49723
+   },
+   "unknown_fraction_of_matte": 0.0114,
+   "edge_profile_depth_paperShare_darkShare": [
+    [
+     1,
+     0.0,
+     0.097
+    ],
+    [
+     2,
+     0.0,
+     0.097
+    ],
+    [
+     3,
+     0.0,
+     0.091
+    ],
+    [
+     4,
+     0.0,
+     0.077
+    ],
+    [
+     5,
+     0.0,
+     0.07
+    ],
+    [
+     6,
+     0.0,
+     0.062
+    ]
+   ],
+   "interior_paper_share": 0.0,
+   "interior_dark_share": 0.02,
+   "paper_fringe_px": 0,
+   "dark_fringe_px": 0,
+   "halo_pass": true,
+   "edge2_luma": 137.7,
+   "interior_luma": 160.1,
+   "unknown_band_vs_near_fg_max_channel_diff": 1.9
+  }
+ ],
+ "seeds": {
+  "house": {
+   "file": "cells/house/layers/cutouts.json",
+   "sha256": "d0dd728b8a89c8c1e4f6b6f126420d891f88d395536e9dd0ea67e6a46376792f",
+   "method": "cv2.grabCut per frame inside a hand-drawn hull; the union of the per-frame masks, dilated and smoothed, is the one scissor outline all hand drawings share; superellipse matte for the screen; no SAM model installed",
+   "mentions": {
+    "grabCut": true,
+    "polygon": false,
+    "rect": false,
+    "seed": false,
+    "hull": true,
+    "threshold": false,
+    "circle": false,
+    "trimap": false
+   }
+  },
+  "put": {
+   "file": "cells/put/layers/hand_rig.json",
+   "sha256": "d6e5416b183176d76dc2606ce34bd2d78dbefba818e92c22bd01c080938528b3",
+   "method": "manual polygons (seeds) + cv2.grabCut GC_INIT_WITH_MASK, 5 iters, 13 px band; MORPH_OPEN 5; largest component; 1 px gaussian edge; SAM not installed, not used",
+   "mentions": {
+    "grabCut": true,
+    "polygon": true,
+    "rect": false,
+    "seed": true,
+    "hull": false,
+    "threshold": false,
+    "circle": false,
+    "trimap": false
+   }
+  },
+  "refuse": {
+   "file": "cells/refuse/layers/objects.json",
+   "sha256": "8ce13c2e28f4e6b85e43f4494de5d4b07109bf034b23bd15d7c3f5c7484e9401",
+   "method": null,
+   "mentions": {
+    "grabCut": true,
+    "polygon": false,
+    "rect": true,
+    "seed": true,
+    "hull": false,
+    "threshold": false,
+    "circle": true,
+    "trimap": false
+   }
+  },
+  "turn": {
+   "file": "cells/turn/layers/hand_track.json",
+   "sha256": "62970a37d762b0f91ecf0bdcbd66f863f8a112f6784015a898a340d58e48bf73",
+   "method": null,
+   "mentions": {
+    "grabCut": true,
+    "polygon": false,
+    "rect": false,
+    "seed": true,
+    "hull": false,
+    "threshold": false,
+    "circle": false,
+    "trimap": false
+   }
+  },
+  "look-in": {
+   "file": "cells/look-in/layers/layers.json",
+   "sha256": "5a56acc53716ffa634ddc97a859c08382248b7ffb9eb64acaeb10757bfabe7da",
+   "method": null,
+   "mentions": {
+    "grabCut": false,
+    "polygon": false,
+    "rect": false,
+    "seed": false,
+    "hull": false,
+    "threshold": false,
+    "circle": false,
+    "trimap": false
+   }
+  }
+ },
+ "summary": {
+  "layers": 102,
+  "halo_fail": [
+   "cells/look-in/layers/ring_R3.png"
+  ],
+  "binary_alpha": [
+   "cells/house/layers/room_1f03935f.png",
+   "cells/house/layers/room_45ace48f.png",
+   "cells/house/layers/room_46874a7c.png",
+   "cells/house/layers/room_491529e4.png",
+   "cells/house/layers/room_575666be.png",
+   "cells/house/layers/room_6a336c56.png",
+   "cells/house/layers/room_a267fee7.png",
+   "cells/house/layers/room_d2156bef.png"
+  ],
+  "by_cell": {
+   "house": {
+    "n": 37,
+    "fail": 0
+   },
+   "put": {
+    "n": 4,
+    "fail": 0
+   },
+   "refuse": {
+    "n": 4,
+    "fail": 0
+   },
+   "turn": {
+    "n": 50,
+    "fail": 0
+   },
+   "look-in": {
+    "n": 7,
+    "fail": 1
+   }
+  },
+  "not_done": "no closed-form or learned matting solver was run by any cell or by the editor: alpha is GrabCut hard masks with a 1 px blur or analytic circles; foreground colour is not re-estimated (no decontamination pass). B31 is therefore audited, not enacted."
+ }
+}

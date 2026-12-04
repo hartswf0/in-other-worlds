@@ -1,0 +1,980 @@
+{
+ "card": "04 The Open World",
+ "film": "film.mp4",
+ "film_sha256": "2bd3ad935a5dbb418255f54aaedcd2c91f91f986738f7d679f0a8ac72383b1d0",
+ "format": {
+  "video": "h264",
+  "audio": "aac",
+  "size": [
+   960,
+   960
+  ],
+  "fps": "24/1",
+  "frames": 1263,
+  "duration_s": 52.625,
+  "bytes": 6567676,
+  "sha256": "2bd3ad935a5dbb418255f54aaedcd2c91f91f986738f7d679f0a8ac72383b1d0"
+ },
+ "labels": "measured / structurally verified / perceptually judged (from frames) / unknown. Nothing was watched in real time or heard.",
+ "blocking": [
+  {
+   "id": "B1",
+   "rule_test": {
+    "what": "no text before the end card",
+    "result": "structurally verified: film.py draws type only in segment Z2 (film frames 1209-1262); the cells put no type on screen (cell critics, from frames)",
+    "met": true
+   },
+   "reading_test": {
+    "what": "two of three fresh readers say (a) outside tried and failed, (b) inside opened it, (c) others came in",
+    "result": "NOT RUN: no fresh reader was available to the editor. Stimuli and questions are frozen in experiments.json. Evidence: unknown.",
+    "met": null
+   },
+   "controls": "none applies",
+   "verdict": "UNKNOWN (reading not taken). Risk known in advance: nobody is seen arriving from outside (the outside walk-in shot was not built), and the knocker never reappears, so (c) rests on the three visitors alone."
+  },
+  {
+   "id": "B2",
+   "rule_test": {
+    "what": "three or more blows over 6 s, settle within 12 frames, wall shut; opens only after the gate; edge within 6 px of the hands on every slide frame; control stays shut; no one-frame flip",
+    "result": {
+     "blows": "cell 1 record: 22 contacts over 10.5 s, 7 full STRUCK-SETTLING-SHUT cycles, never OPEN (cells/c1-knock/build/proof_results.json; not re-measured)",
+     "settle_within_12_frames": "shown for isolated blows only (5 and 6 frames); blows inside a burst cannot settle: NOT MET as \"each time\"",
+     "gate": "cell 2 record: trigger at cell frame 186 after 12 frames of majority; slits run 0 to 830 px over 63 frames, max step 17 px per frame",
+     "edge_within_6px": "NOT MET as worded: until source f97 his palm is on the panel face, not its edge. On grip frames f98-134: 37 of 37 (cell 3). Second push: 69 of 79 frames, worst 15 px (cell 5).",
+     "control_stays_shut": {
+      "film_branch_OPEN": 5532,
+      "control_SHUT": 0,
+      "film_branch_first_frame": 0
+     },
+     "no_one_frame_flip": "slits and panels move continuously (cell records). Exception: in cell 4 visitors appear in the opening by hard cut, and the order flip behind/in front of the wall is one frame by design."
+    },
+    "met": false
+   },
+   "reading_test": {
+    "what": "a fresh reader says the wall could have stayed shut and names what changed it",
+    "result": "NOT RUN: no fresh reader was available to the editor. Stimuli and questions are frozen in experiments.json. Evidence: unknown.",
+    "met": null
+   },
+   "controls": {
+    "arms_never_raised": {
+     "file": "cells/c2-show-of-hands/records/shut.mp4",
+     "sha256": "cdcc1ee0509860f8ce5b609cb3e895730854797f00661d620ce1e8dd9f692ab6",
+     "paper_pixels_in_slit_columns_last_frame": {
+      "film_branch_OPEN": 5532,
+      "control_SHUT": 0,
+      "film_branch_first_frame": 0
+     },
+     "reads": "the control ends with as few paper pixels in the slit columns as the film has before any arm is raised; the film branch ends with the slits cut"
+    },
+    "broadcast_wall": {
+     "file": "cells/c1-knock/control.mp4",
+     "sha256": "fad295541684f77b0125be75796f0622e05d7e79102a20016be5bc4678350618",
+     "region": "first wide shot (cell frames 0-23): top edge of the wall over the contact column (x 560-900, y 40-80) against a strip of bare paper below the wall (x 45-300, y 900-955)",
+     "live_minus_control_top_edge_mean_abs_per_frame": [
+      1.08,
+      1.08,
+      1.08,
+      1.08,
+      1.08,
+      1.08,
+      1.08,
+      1.08,
+      1.08,
+      1.12,
+      1.12,
+      1.12,
+      1.11,
+      1.08,
+      1.08,
+      1.08,
+      106.09,
+      76.08,
+      17.8,
+      17.03,
+      17.78,
+      85.0,
+      64.83,
+      17.82
+     ],
+     "live_minus_control_paper_strip_max": 0.558,
+     "reads": "where the per-frame difference at the top edge rises above the paper-strip level, the live wall has moved and the control wall has not"
+    },
+    "authored_curve_slide": {
+     "files": [
+      "cells/c3-slide/records/silent_A.mp4",
+      "cells/c3-slide/records/silent_B.mp4",
+      "cells/c3-slide/records/run_wide_ease.json"
+     ],
+     "from_cell_record": "measured stream: panel edge within 6 px of his hand on 37 of 37 grip frames; authored ease: 19 of 37, max 61 px; curves differ by 46 px RMS (cells/c3-slide/records/proofs.json, not re-measured here)",
+     "blind_A_B_reading": "not run: owed; key sealed outside the cell"
+    }
+   },
+   "verdict": "NOT MET in full (settle and 6 px clauses); controls exist and discriminate by measurement"
+  },
+  {
+   "id": "B3",
+   "rule_test": {
+    "what": "no plate in an opening or the ring; second opening never entered; final 3 s paper",
+    "result": {
+     "final_3s": {
+      "frames": [
+       1191,
+       1262
+      ],
+      "inside_ring_nonpaper_share_max": 0.0012507473018470155,
+      "equatorial_band_full_frame_width_nonpaper_share_max": 0.0,
+      "green_pixels_in_band_max": 0,
+      "limit": 0.005,
+      "met": true,
+      "note": "the band test covers both gaps and everything left and right of them to the frame edge, so a removed piece left in frame would be counted"
+     },
+     "second_gap": {
+      "G2_wall_level_hold_pixels_neither_paper_nor_green_max": 171,
+      "G3_plan_pixels_neither_paper_nor_green_max": 5,
+      "G5_plan_pixels_neither_paper_nor_green_max": 0,
+      "G5_left_gap_rect_nonpaper_share_max": 0.0,
+      "G1": "NOT MET while the boy is in shot: he stands in front of the opening he is making (cell 5 proof: up to 9.8% of it). Carried from the cell, not re-measured here.",
+      "met": "in part: met from the cut to the empty opening (film frame 978) to the end; not met during G1"
+     },
+     "plates_in_first_opening": "NOT MET: in cell 4 photographed background travels with the visitors inside the opening (a rectangle of street behind the girls, a slab of door beside the youth, a post and door above the toddler). It leaves with them; the opening is bare paper again after each."
+    },
+    "met": false
+   },
+   "reading_test": {
+    "what": "a fresh reader, asked what is in the openings at the end, says nothing",
+    "result": "NOT RUN: no fresh reader was available to the editor. Stimuli and questions are frozen in experiments.json. Evidence: unknown.",
+    "met": null
+   },
+   "controls": "cell 4 import rule rejected the deliberately unmatted rectangle (cells/c4-another-comes-in/layers/BAD-unmatted-plate); the editor's audit flags it too: {'negative_control_files': [], 'flagged': []}",
+   "verdict": "NOT MET in full: final 3 s met; second gap met from film frame 978 on; background residue in the first opening during cell 4"
+  },
+  {
+   "id": "B4",
+   "rule_test": {
+    "what": "everything foraged or handmade and listed; frame-by-frame mattes that pass audit; a frame-by-frame sequence per cell; no repeated run under 24 frames; hard cuts only",
+    "result": {
+     "listed": "credits.json (8 entries) and ledger.json: {'entities': 81, 'activities': 8, 'edges': 101, 'errors': [], 'acyclic': True, 'all_hashed': True, 'film_inputs_unchanged_since_assembly': True}",
+     "matte_audit": "B4 matte clause NOT MET: no figure layer is a full rectangular plate by the fill test, but source background survives inside or beside the mattes in every cell (worst: cell 4, where a rectangle of street travels with the girls).",
+     "repeats": "the walker's 24 source frames are repeated 3.6 times (exactly 24, the minimum allowed; seam visible, cell 5). The El street sound is a 3.2 s clip laid end to end.",
+     "hard_cuts": [
+      {
+       "into": "P2",
+       "film_frame": 36,
+       "diff_before": 0.0,
+       "diff_at_cut": 58.8,
+       "diff_after": 0.01
+      },
+      {
+       "into": "K",
+       "film_frame": 72,
+       "diff_before": 0.0,
+       "diff_at_cut": 125.91,
+       "diff_after": 1.21
+      },
+      {
+       "into": "H",
+       "film_frame": 336,
+       "diff_before": 0.0,
+       "diff_at_cut": 156.88,
+       "diff_after": 0.54
+      },
+      {
+       "into": "S",
+       "film_frame": 566,
+       "diff_before": 1.54,
+       "diff_at_cut": 43.96,
+       "diff_after": 3.26
+      },
+      {
+       "into": "E",
+       "film_frame": 660,
+       "diff_before": 1.28,
+       "diff_at_cut": 31.95,
+       "diff_after": 0.0
+      },
+      {
+       "into": "G1",
+       "film_frame": 875,
+       "diff_before": 0.0,
+       "diff_at_cut": 134.12,
+       "diff_after": 0.69
+      },
+      {
+       "into": "G2",
+       "film_frame": 978,
+       "diff_before": 0.4,
+       "diff_at_cut": 60.0,
+       "diff_after": 0.0
+      },
+      {
+       "into": "G3",
+       "film_frame": 1008,
+       "diff_before": 0.0,
+       "diff_at_cut": 52.52,
+       "diff_after": 0.04
+      },
+      {
+       "into": "G4",
+       "film_frame": 1069,
+       "diff_before": 0.0,
+       "diff_at_cut": 52.32,
+       "diff_after": 2.7
+      },
+      {
+       "into": "G5",
+       "film_frame": 1155,
+       "diff_before": 0.0,
+       "diff_at_cut": 44.41,
+       "diff_after": 0.01
+      },
+      {
+       "into": "Z1",
+       "film_frame": 1179,
+       "diff_before": 0.0,
+       "diff_at_cut": 29.22,
+       "diff_after": 0.0
+      },
+      {
+       "into": "Z2",
+       "film_frame": 1209,
+       "diff_before": 0.01,
+       "diff_at_cut": 7.01,
+       "diff_after": 0.01
+      }
+     ],
+     "generated_imagery": "none made by the makers. The plate itself (end type) is of unknown origin.",
+     "rights": "not verified per film"
+    },
+    "met": false
+   },
+   "reading_test": {
+    "what": "a fresh critic, shown the matte sheets, finds no plate and no room",
+    "result": "cell critics already found residue in cells 1, 2, 3, 4, 5 (see matte_audit.json); not re-read for the film",
+    "met": false
+   },
+   "controls": "negative control plate flagged by the audit",
+   "verdict": "NOT MET (matte clause)"
+  },
+  {
+   "id": "B5",
+   "rule_test": {
+    "what": "IoU 0.90 or more with the card ring, gaps on the same band, colours within 12, three lines of type and nothing else",
+    "result": {
+     "iou_ring_last_frame_vs_card": 0.9656,
+     "registration": "the end ring (shots Z1, Z2 only) was fitted to the card by build/fitring.py (12 numbers, coordinate descent on this same IoU), so this figure is partly true by construction",
+     "iou_of_the_unfitted_ring_py_ring_used_everywhere_else": 0.8403378656777916,
+     "gap_rows_film_px": [
+      382,
+      443
+     ],
+     "gap_rows_card_px": [
+      383,
+      442
+     ],
+     "colours_last_frame": {
+      "paper": [
+       249.0,
+       241.0,
+       233.0
+      ],
+      "green": [
+       25.0,
+       65.0,
+       56.0
+      ],
+      "type_ink_darkest_decile_median": [
+       23.0,
+       21.0,
+       14.0
+      ]
+     },
+     "max_channel_deviation_from_sampled": {
+      "paper": 2.0,
+      "green": 1.0,
+      "type_ink": 1.0
+     },
+     "type_line_bands_outside_ring_rows": 3,
+     "pixels_that_are_neither_paper_ring_nor_type_4px_away_from_both": 0,
+     "met_measured_part": true,
+     "side_by_side_judged_by_fresh_critic": "not done: owed"
+    },
+    "met": true
+   },
+   "reading_test": {
+    "what": "side-by-side judged by a fresh critic",
+    "result": "NOT RUN: side-by-side.jpg is written; the editor compared it from frames and is not a fresh critic",
+    "met": null
+   },
+   "controls": "the unfitted ring (IoU 0.840) is the control for the fit",
+   "verdict": "measured part MET, with the caveat that the end ring was fitted to the card; fresh judgement owed"
+  },
+  {
+   "id": "B6",
+   "rule_test": {
+    "what": "proofs.json holds primitives, proof and artifact for every assigned SCION; the rest under not_enacted",
+    "result": "this file; cell entries point to the cells' own records, hashed",
+    "met": true
+   },
+   "reading_test": {
+    "what": "an independent critic opens the artifacts",
+    "result": "done per cell by the cell critics (verdicts below); not done for the editor's SCIONs",
+    "met": null
+   },
+   "controls": "none",
+   "verdict": "MET structurally; three of five cells failed their own critic"
+  }
+ ],
+ "advisory": {
+  "A1": {
+   "shot_scales": "wide, close, plan, tight plan, medium: more than three",
+   "longest_single_framing_s": 8.96,
+   "which": "cell 4, one fixed plate",
+   "met": false,
+   "still_runs": [
+    [
+     0,
+     35,
+     1.5
+    ],
+    [
+     48,
+     71,
+     1.0
+    ],
+    [
+     660,
+     677,
+     0.75
+    ],
+    [
+     852,
+     874,
+     0.96
+    ],
+    [
+     978,
+     1007,
+     1.25
+    ],
+    [
+     1008,
+     1020,
+     0.54
+    ],
+    [
+     1056,
+     1068,
+     0.54
+    ],
+    [
+     1155,
+     1178,
+     1.0
+    ],
+    [
+     1179,
+     1208,
+     1.25
+    ],
+    [
+     1209,
+     1226,
+     0.75
+    ],
+    [
+     1227,
+     1262,
+     1.5
+    ]
+   ]
+  },
+  "A2": {
+   "format": {
+    "video": "h264",
+    "audio": "aac",
+    "size": [
+     960,
+     960
+    ],
+    "fps": "24/1",
+    "frames": 1263,
+    "duration_s": 52.625,
+    "bytes": 6567676,
+    "sha256": "2bd3ad935a5dbb418255f54aaedcd2c91f91f986738f7d679f0a8ac72383b1d0"
+   },
+   "target_62_s": "not reached: 52.6 s (cells 3 and 4 came in short and nothing was padded)",
+   "longest_digital_silence_s": 0.0,
+   "min_100ms_dbfs": -50.3,
+   "level_steps_at_cuts_db": {
+    "P2": -19.4,
+    "K": 1.0,
+    "H": 13.6,
+    "S": 8.6,
+    "E": -8.9,
+    "G1": -1.0,
+    "G2": 2.7,
+    "G3": -1.3,
+    "G4": -1.5,
+    "G5": 3.7,
+    "Z1": -0.6,
+    "Z2": -2.1
+   },
+   "met": "format met; the bed is real clip sound and never digitally silent, but it steps by up to 19.4 dB at cuts between cells"
+  },
+  "A3": "perceptually judged by the editor from the film sheet, not by a fresh critic: grey 1941, black 1937, grey 1940, brown-grey 1951, colour 1949, white amateur 1938, colour El: ungraded",
+  "A4": "not judged: no fresh critic"
+ },
+ "sound": {
+  "peak_dbfs": -1.08,
+  "full_scale_samples": 0,
+  "rms_dbfs_whole": -20.8,
+  "min_100ms_rms_dbfs_before_final_fade": -50.3,
+  "longest_stretch_below_-60dBFS_s": 0.0,
+  "per_second_rms_dbfs": [
+   -29.5,
+   -31.1,
+   -25.9,
+   -24.3,
+   -25.4,
+   -32.9,
+   -22.5,
+   -30.1,
+   -29.1,
+   -26.9,
+   -39.6,
+   -30.8,
+   -26.0,
+   -27.7,
+   -28.6,
+   -25.2,
+   -24.1,
+   -31.2,
+   -18.8,
+   -20.8,
+   -22.2,
+   -22.0,
+   -21.7,
+   -18.5,
+   -17.5,
+   -15.8,
+   -15.1,
+   -18.8,
+   -27.3,
+   -27.3,
+   -21.7,
+   -17.1,
+   -24.1,
+   -27.3,
+   -27.3,
+   -27.3,
+   -25.0,
+   -18.0,
+   -20.3,
+   -15.0,
+   -19.2,
+   -18.7,
+   -19.0,
+   -19.4,
+   -19.0,
+   -19.1,
+   -18.7,
+   -18.9,
+   -19.3,
+   -19.5,
+   -18.2,
+   -19.1
+  ],
+  "level_step_at_each_picture_cut": [
+   {
+    "into": "P2",
+    "db_before": -27.2,
+    "db_after": -46.7,
+    "step_db": -19.4
+   },
+   {
+    "into": "K",
+    "db_before": -29.2,
+    "db_after": -28.2,
+    "step_db": 1.0
+   },
+   {
+    "into": "H",
+    "db_before": -36.2,
+    "db_after": -22.6,
+    "step_db": 13.6
+   },
+   {
+    "into": "S",
+    "db_before": -24.6,
+    "db_after": -16.0,
+    "step_db": 8.6
+   },
+   {
+    "into": "E",
+    "db_before": -18.1,
+    "db_after": -27.0,
+    "step_db": -8.9
+   },
+   {
+    "into": "G1",
+    "db_before": -27.5,
+    "db_after": -28.6,
+    "step_db": -1.0
+   },
+   {
+    "into": "G2",
+    "db_before": -21.2,
+    "db_after": -18.5,
+    "step_db": 2.7
+   },
+   {
+    "into": "G3",
+    "db_before": -19.8,
+    "db_after": -21.2,
+    "step_db": -1.3
+   },
+   {
+    "into": "G4",
+    "db_before": -18.3,
+    "db_after": -19.8,
+    "step_db": -1.5
+   },
+   {
+    "into": "G5",
+    "db_before": -20.6,
+    "db_after": -16.9,
+    "step_db": 3.7
+   },
+   {
+    "into": "Z1",
+    "db_before": -18.4,
+    "db_after": -19.1,
+    "step_db": -0.6
+   },
+   {
+    "into": "Z2",
+    "db_before": -17.1,
+    "db_after": -19.2,
+    "step_db": -2.1
+   }
+  ],
+  "content": "unknown: nobody listened; levels only"
+ },
+ "cells": [
+  {
+   "cell": "c1-knock",
+   "critic_verdict": "FAIL at r1 review as reported to the editor (headless frames, unanswered pounding, matte faults, clipping); the maker reports all six addressed in repair r1; r1 was not re-reviewed",
+   "proof_md": {
+    "path": "cells/c1-knock/proof.md",
+    "sha256": "f1ea0949e2753e4437c5756bdce3efe2c5a273707ebca4696d3775cf0876fba8"
+   },
+   "scions": [
+    {
+     "id": "B25 Rive State Machines",
+     "instruction_read": "by the cell maker (per its report)",
+     "primitives": "states SHUT/STRUCK/SETTLING/CUT_FREE/SLIDING/OPEN, inputs, priorities, event trace",
+     "proof": "determinism (same trace hash on two replays and the render), no dead end, 7 refused cycles",
+     "artifact": [
+      {
+       "path": "cells/c1-knock/build/machine.py",
+       "sha256": "375223dc38af4f19c4579f8f490dc6fae081ab423ed13be6fb26c5aa61d88581"
+      },
+      {
+       "path": "cells/c1-knock/build/trace.json",
+       "sha256": "395e36eff43e0b040eda9b6e605d7d2aa0d48ba56ac45a545d759233a53b015a"
+      },
+      {
+       "path": "cells/c1-knock/build/proof_results.json",
+       "sha256": "4a484d51dcf8b7d0812c017ac5ca3f0c2a68dfc84db6caba625555296db62558"
+      }
+     ],
+     "in_part": "no Rive tool, no touch input at playback"
+    },
+    {
+     "id": "S107 Participation Signal Lab",
+     "instruction_read": "by the cell maker",
+     "primitives": "measured blow -> damped spring -> wall flex; broadcast control",
+     "proof": "contacts recovered from the picture within 1 frame (one false onset); control differs only in the wall",
+     "artifact": [
+      {
+       "path": "cells/c1-knock/build/blows.json",
+       "sha256": "ec866c4eb3c5564a40d9bbd45be6c0ed490c02850f90e7078b68937e47c63a19"
+      },
+      {
+       "path": "cells/c1-knock/control.mp4",
+       "sha256": "fad295541684f77b0125be75796f0622e05d7e79102a20016be5bc4678350618"
+      }
+     ],
+     "editor_check": "where the per-frame difference at the top edge rises above the paper-strip level, the live wall has moved and the control wall has not"
+    },
+    {
+     "id": "S245 Technical Image Commons",
+     "instruction_read": "by the cell maker",
+     "primitives": "permission table as a file; counterfactual table",
+     "proof": "counterfactual replay opens, real one does not (trace only, no picture)",
+     "artifact": [
+      {
+       "path": "cells/c1-knock/build/permissions.json",
+       "sha256": "6d2738b9b5b28175a4bcad23baa4cd8bba14aea32813825175357d5bf72a9225"
+      },
+      {
+       "path": "cells/c1-knock/build/permissions_counterfactual.json",
+       "sha256": "476734b1294e61aad3fc3d9c789439104cf41f652a1e0412daa66090f4ac1509"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cell": "c2-show-of-hands",
+   "critic_verdict": "PASS, with ten listed failures",
+   "proof_md": {
+    "path": "cells/c2-show-of-hands/proof.md",
+    "sha256": "b2ade3cb1dba3069ffa708a40601fd144afbaceb58587272251abff9e78b4f20"
+   },
+   "scions": [
+    {
+     "id": "B22 Character Animator Live Capture",
+     "instruction_read": "by the cell maker",
+     "primitives": "gesture count per frame, gate (3 of 5 held 12 frames), puppet response (two slits)",
+     "proof": "no false trigger on 161 held-out frames; spike and burst tests; retime test",
+     "artifact": [
+      {
+       "path": "cells/c2-show-of-hands/records/capture.json",
+       "sha256": "3d6f852feec0df27198ad8715295f933969689b8f593c21a80832c292a26680b"
+      },
+      {
+       "path": "cells/c2-show-of-hands/records/proofs.json",
+       "sha256": "e72d0661283df7ccc2a53e71cd755bd386c1fad037a49aac8be194afed2a3d02"
+      }
+     ],
+     "in_part": "no live input, lip sync or gaze"
+    },
+    {
+     "id": "S005 Collective Cinema Switchboard",
+     "instruction_read": "by the cell maker",
+     "primitives": "segment, window, voters, tally, tie rule, transition; both branches rendered",
+     "proof": "replay from JSON reproduces trigger frame 186 / none",
+     "artifact": [
+      {
+       "path": "cells/c2-show-of-hands/records/switchboard.json",
+       "sha256": "0fbcad0bcef74532a5321f38786be6ab72fbb4adfab8838fae2d952ba2a0e0e8"
+      },
+      {
+       "path": "cells/c2-show-of-hands/records/shut.mp4",
+       "sha256": "cdcc1ee0509860f8ce5b609cb3e895730854797f00661d620ce1e8dd9f692ab6"
+      },
+      {
+       "path": "cells/c2-show-of-hands/build/replay.py",
+       "sha256": "f89e531c64d51113fa68e6e52a94b7423386c9c86bbaff77e377436cbe1bc7ff"
+      }
+     ]
+    },
+    {
+     "id": "S202 Incremental Participatory Design",
+     "instruction_read": "by the cell maker",
+     "primitives": "proposal, authorisation, dissent, decision",
+     "proof": "silence test; dissent H02 H03 recorded; cut monotonic",
+     "artifact": [
+      {
+       "path": "cells/c2-show-of-hands/records/decision.json",
+       "sha256": "0e9996b7db2ce41b59dc9c2a31a5ca6d664f585efdafa9b47bc169fc6425a828"
+      }
+     ],
+     "caveat": "the 0.9986 correlation is true by construction; per frame 0.85-0.92"
+    }
+   ]
+  },
+  {
+   "cell": "c3-slide",
+   "critic_verdict": "FAIL at r0 review; the maker reports repair r1 (tracking jumps removed, plan shot cut to 15%, key sealed); r1 not re-reviewed",
+   "proof_md": {
+    "path": "cells/c3-slide/proof.md",
+    "sha256": "a2b45a20c36f114d167631f6bde17267b82035aeb96e472063d8ae1dce01bc24"
+   },
+   "scions": [
+    {
+     "id": "B11 Video Puppetry Tabletop",
+     "instruction_read": "by the cell maker",
+     "primitives": "edge track of the real wall, stream, paper panel driven by it, hands composited last",
+     "proof": "hand-edge restated on grip frames 37/37; trim by stream only",
+     "artifact": [
+      {
+       "path": "cells/c3-slide/streams/push1.json",
+       "sha256": "3e2530013669cd87883b8c14506be650dcd7a62658736e05357b7b746860db02"
+      },
+      {
+       "path": "cells/c3-slide/records/per_frame.json",
+       "sha256": "5cde6dbcf192ab4819cb6b6bb1b6dcebf97b841f48fa7376a968f2e25c9173b7"
+      }
+     ],
+     "editor_check": {
+      "widest_run_of_paper_columns_in_wall_span_px": 401,
+      "predicted_from_stream_travel_times_K_px": 400.9
+     },
+     "in_part": "no tabletop, camera or puppeteer"
+    },
+    {
+     "id": "S203 Reconfigurable Activity Palace",
+     "instruction_read": "by the cell maker",
+     "primitives": "modules, track, stop, request (knock + vote), configurations",
+     "proof": "227 frames gated; six forbidden moves rejected",
+     "artifact": [
+      {
+       "path": "cells/c3-slide/records/palace.json",
+       "sha256": "39786ceb790ea3d01b472db58a63444d87caab4857f29bbe7da91b0a4601346b"
+      }
+     ]
+    },
+    {
+     "id": "S099 Open Work Instrument",
+     "instruction_read": "by the cell maker",
+     "primitives": "typed records: invariants, participant contribution, model invention (now listed)",
+     "proof": "authored-ease control differs 46 px RMS; blind A/B NOT RUN",
+     "artifact": [
+      {
+       "path": "cells/c3-slide/records/openwork.json",
+       "sha256": "ee311b3beae8917c13657d07718403c30c0de9566c840cb80e45118087900864"
+      },
+      {
+       "path": "cells/c3-slide/records/ab_seal.json",
+       "sha256": "3e2ca65d88ccae1d773db855d7ccf9688ee08aa0b064a7f755dc8b394becc79a"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cell": "c4-another-comes-in",
+   "critic_verdict": "PASS, with ten listed failures",
+   "proof_md": {
+    "path": "cells/c4-another-comes-in/proof.md",
+    "sha256": "8212cc06d26740973b00642ca524cd75ac00888603449bdd2e6b56051fba490d"
+   },
+   "scions": [
+    {
+     "id": "B16 JibJab Recastable Performance",
+     "instruction_read": "by the cell maker",
+     "primitives": "slot, cast manifest, occlusion matte with timecoded contact",
+     "proof": "order flip at logged contact; 0 visitor pixels over green before contact",
+     "artifact": [
+      {
+       "path": "cells/c4-another-comes-in/registry/cast_manifest.json",
+       "sha256": "88ce04e88aa5a7afd5b2cf7dcb7c2d25bc0ba0c4a4329d1b35592c0df6d14407"
+      },
+      {
+       "path": "cells/c4-another-comes-in/records/run_film.json",
+       "sha256": "6e2349168029d0f2a6cc66b0a64d4329ff088af01b0f0af700cb89203cdc7fad"
+      }
+     ],
+     "in_part": "no landmark alignment, viewer or operator page"
+    },
+    {
+     "id": "S140 Shared Creation Medium",
+     "instruction_read": "by the cell maker",
+     "primitives": "component registry with dependencies and revision",
+     "proof": "swap of one cast leaves the other passes' hashes unchanged",
+     "artifact": [
+      {
+       "path": "cells/c4-another-comes-in/registry/components.json",
+       "sha256": "373cb34de2d668ec581628120138815065e9e8a1f8fd8e233994a2c90395e3df"
+      },
+      {
+       "path": "cells/c4-another-comes-in/records/run_swap.json",
+       "sha256": "04b6f8b9b7f36c32dd248c618acf05930b443c409a5dc1fb76f7aad701ce04ed"
+      }
+     ]
+    },
+    {
+     "id": "S141 Play Create Share Fabric",
+     "instruction_read": "by the cell maker",
+     "primitives": "import rule on the slot",
+     "proof": "three accepted, bad rectangle rejected with reasons; the rule also refused the maker's own first placements",
+     "artifact": [
+      {
+       "path": "cells/c4-another-comes-in/registry/components.json",
+       "sha256": "373cb34de2d668ec581628120138815065e9e8a1f8fd8e233994a2c90395e3df"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cell": "c5-second-gap",
+   "critic_verdict": "FAIL at r0 review; the maker reports repair r1; r1 not re-reviewed and the maker itself says it is not ready to pass",
+   "proof_md": {
+    "path": "cells/c5-second-gap/proof.md",
+    "sha256": "a6fe0ff1c3c2cd6de686a462d6ccc9827dcfc4a852f1d44bca79d46c9c3873fc"
+   },
+   "scions": [
+    {
+     "id": "B40 Physical Tabletop Capture",
+     "instruction_read": "by the cell maker",
+     "primitives": "second push tracked to a stream; replay on the plan ring",
+     "proof": "left piece read from pixels on 48 frames: r 0.99998, constant 1.6000",
+     "artifact": [
+      {
+       "path": "cells/c5-second-gap/streams/push2.json",
+       "sha256": "656483e387ed0b335c895409ae5f6b084b9cfe7f29ddf6a07c21235a9010441a"
+      },
+      {
+       "path": "cells/c5-second-gap/records/proofs.json",
+       "sha256": "cca987ed006cd16ceaeb05e42858c1a236e531d6e364fc50d8d3528d182788e4"
+      }
+     ],
+     "in_part": "no tabletop or capture hardware; push1 is not replayed on screen in this cell"
+    },
+    {
+     "id": "S017 Event Score Repertoire",
+     "instruction_read": "by the cell maker",
+     "primitives": "score cards and realisations registry",
+     "proof": "\"open for no one\" has two realisations",
+     "artifact": [
+      {
+       "path": "cells/c5-second-gap/records/score_registry.json",
+       "sha256": "2850e19e4f8e6fb033202b43d012c9c773428db3d5ef28f71ccd8f8796a69015"
+      }
+     ]
+    },
+    {
+     "id": "S243 Work to Productive Text",
+     "instruction_read": "by the cell maker",
+     "primitives": "work, fragments, reader actions, derivative",
+     "proof": "crossing logged; untaken traversal T2 kept",
+     "artifact": [
+      {
+       "path": "cells/c5-second-gap/records/productive_text.json",
+       "sha256": "21a79ed626edab0ce76a5a5dbf7a0cf96d91f923a48978e42ea8a4ca32032f1b"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "editor": [
+  {
+   "id": "B29 GrabCut",
+   "instruction_read": "in full by the editor (bolas swarms.json id 29)",
+   "primitives": "audited, not built: the editor cut no new matte",
+   "proof": "matte_audit.json over every kept RGBA layer; negative control flagged",
+   "artifact": [
+    {
+     "path": "matte_audit.json",
+     "sha256": "0cf22078f28bbef67b3233c4e3c816a75ceb330fcf134691deef3e2195540f18"
+    }
+   ],
+   "status": "audit run; hard proof scene of the instruction not enacted"
+  },
+  {
+   "id": "B31 Alpha Matting",
+   "instruction_read": "in full",
+   "primitives": "fractional-alpha share measured per layer",
+   "proof": "matte_audit.json",
+   "artifact": [
+    {
+     "path": "matte_audit.json",
+     "sha256": "0cf22078f28bbef67b3233c4e3c816a75ceb330fcf134691deef3e2195540f18"
+    }
+   ],
+   "status": "audit only: no trimap, no matting solver, no decontamination anywhere in the film"
+  },
+  {
+   "id": "B54 Provenance Graph",
+   "instruction_read": "in full",
+   "primitives": "content hashes, source ids, derivative DAG, operation signatures, rights status",
+   "proof": "validator: {'entities': 81, 'activities': 8, 'edges': 101, 'errors': [], 'acyclic': True, 'all_hashed': True, 'film_inputs_unchanged_since_assembly': True}",
+   "artifact": [
+    {
+     "path": "ledger.json",
+     "sha256": "144deafde428d384dd248077bb8d29e9c69bc1fc4efaaf2e382466e6a96cd343"
+    },
+    {
+     "path": "build/ledger.py",
+     "sha256": "e6741ba42120df5cde14c2fd34a8ffc6eeb63b5dc3726971e8f411ed66deef5e"
+    }
+   ]
+  },
+  {
+   "id": "S183 Derivation Ledger",
+   "instruction_read": "in full",
+   "primitives": "entity hash, activity, agent, used/generated edges; claims separated from logs",
+   "proof": "acyclic; no missing hash; film inputs unchanged since assembly",
+   "artifact": [
+    {
+     "path": "ledger.json",
+     "sha256": "144deafde428d384dd248077bb8d29e9c69bc1fc4efaaf2e382466e6a96cd343"
+    }
+   ],
+   "open": "transformations not logged are listed in ledger.json not_logged"
+  },
+  {
+   "id": "S215 Chain of Reference",
+   "instruction_read": "in full",
+   "primitives": "source fragment, extraction, representation, transform, claim, loss",
+   "proof": "opening width measured in the film frame against stream travel times K: {'widest_run_of_paper_columns_in_wall_span_px': 401, 'predicted_from_stream_travel_times_K_px': 400.9}",
+   "artifact": [
+    {
+     "path": "chain_of_reference.json",
+     "sha256": "adceeb27823814ac62170e5323ab9ad11991affd50b9e107f4f438573e810a29"
+    }
+   ]
+  },
+  {
+   "id": "S273 Constraint Proof Studio",
+   "instruction_read": "in full",
+   "primitives": "constraint rule, proof scene, control variant, reader verdict",
+   "proof": "rule tests run and three controls measured (above); reading tests NOT RUN",
+   "artifact": [
+    {
+     "path": "build/measure.json",
+     "sha256": "d75aa0394fa505207ad41b3654de2f3272ea25851d8a51dca88cce6f683e8295"
+    }
+   ],
+   "status": "half enacted: formal compliance tested, perceptual recognition untested"
+  },
+  {
+   "id": "S274 Swarm System Instruction Foundry",
+   "instruction_read": "in full",
+   "primitives": "instruction, task, proof artifact, verdict per cell",
+   "proof": "this register; every artifact path hashed, a missing file shows as null",
+   "artifact": [
+    {
+     "path": "proofs.json",
+     "sha256": null
+    }
+   ],
+   "status": "the editor did not re-run the cells' proofs; \"instruction read\" for the cells is their makers' report"
+  },
+  {
+   "id": "S198 Discriminating Experiment Engine",
+   "instruction_read": "in full",
+   "primitives": "hypothesis, prediction, intervention, control, falsifier, frozen before reading",
+   "proof": "inconclusive: predictions and falsifiers are frozen and the stimuli exist, but no reading has been taken. This is not confirmation.",
+   "artifact": [
+    {
+     "path": "experiments.json",
+     "sha256": "c8991eec940038d0d5339d83e12e99201382ac38c5fc579da21ba2512291e72a"
+    }
+   ],
+   "status": "preregistered; NOT RUN"
+  }
+ ],
+ "not_enacted": [
+  "B30 SAM 2: no SAM model is installed. Every matte is cv2 GrabCut with seeds, luminance or difference mattes and hand-traced keys.",
+  "S198 readings and every unprompted reading test of S273: no fresh reader could be called from the editor's session.",
+  "B31 as matting: audit only.",
+  "B29 as extraction by the editor: audit only.",
+  "Cell 4 outside shot (the man walks in, Door to Heaven clip 6a336c56): not built; GrabCut returned the door frame, not the man.",
+  "Cell 3 blind A/B of measured against authored slide: not run.",
+  "Plan target of 62 s: the film is 52.6 s.",
+  "From plan.json not_enacted, unchanged: live input for B22; tabletop and capture hardware for B11 and B40; Rive runtime for B25; live audience for S005; the historical inquiries of S107, S099, S203, S243, S245, S202, S017, S140, S141."
+ ],
+ "summary": {
+  "B1": "unknown",
+  "B2": "not met in full",
+  "B3": "not met in full",
+  "B4": "not met (mattes)",
+  "B5": "measured part met (fitted); judgement owed",
+  "B6": "met structurally"
+ }
+}

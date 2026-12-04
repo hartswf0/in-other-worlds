@@ -22,7 +22,7 @@ API
 import numpy as np, cv2
 PAPER=(251,243,234); GREEN=(26,66,56); INK=(23,21,15)
 WALL=(40,50,920,880); PANEL=(600,50,880,880); CONTACT=(745,372); SEED=4
-FLEX_GAIN=1.3      # px of top-edge deflection per px/frame of measured hand speed
+FLEX_GAIN=1.8      # px of top-edge deflection per px/frame of measured hand speed
 def _noise(h,w,seed,sig):
     r=np.random.RandomState(seed); n=r.rand(h,w).astype(np.float32)
     n=cv2.GaussianBlur(n,(0,0),sig); n=(n-n.mean())/(n.std()+1e-6); return n
@@ -75,7 +75,7 @@ def flex(layer,d,contact=CONTACT,scale=1.0):
     out=cv2.remap(layer,(sx*scale).astype(np.float32),(sy*scale).astype(np.float32),cv2.INTER_LINEAR,borderMode=cv2.BORDER_CONSTANT,borderValue=0)
     # dent shading: slope of the bump against a light from upper left; ring of light and dark round the contact
     slope=(-(X-cx)*0.7-(Y-cy)*0.7)/170.0*bump
-    shade=1.0+0.22*d*slope/6.0 - 0.02*abs(d)*bump/6.0
+    shade=1.0+0.42*d*slope/6.0 - 0.035*abs(d)*bump/6.0
     out[...,:3]=np.clip(out[...,:3]*shade[...,None],0,1)
     return out
 def over(bg,layer):

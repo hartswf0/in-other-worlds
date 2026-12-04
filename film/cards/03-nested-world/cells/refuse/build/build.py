@@ -32,11 +32,11 @@ if STAGE=='fork':
     W,S=nest.restore([B,O],snap)                                   # the retained event-world after tick 7, from the stored trace
     restored_hash=W.hash(); ok=restored_hash==stored['ticks'][F-1]['world_hash']; assert ok
     changed=['nest','ochre','black']; original=stored['ticks'][F]['commands'][0]
-    cont=nest.run([B,O],{F:changed},118,resume=snap)               # the changed live command goes into that world
+    cont=nest.run([B,O],{F:changed},126,resume=snap)               # the changed live command goes into that world
     runB=dict(cont); runB['ticks']=stored['ticks'][:F]+cont['ticks']; runB['forked_from']={'trace':'world/runA.trace.json','sha256':fsha(pa),'snapshot_tick':F-1,'command_tick':F,'original_command':original,'changed_command':changed}
     json.dump(runB,open(os.path.join(WD,'runB.trace.json'),'w'))
     same=nest.run([B,O],{F:original},200,resume=snap)              # the original command into the same restored world gives A again
-    scratch=nest.nest(O,B,ticks=118)                               # control: a from-scratch execution with the changed command from the start
+    scratch=nest.nest(O,B,ticks=126)                               # control: a from-scratch execution with the changed command from the start
     late=nest.run([B,O],{30:changed},60,resume=stored['snapshots']['30'])   # the same command into A's world at tick 30: it is already bound; the queue entry is not taken
     res={'snapshot_tick':F-1,'restored_world_hash':restored_hash,'equals_stored_hash_at_tick':ok,'original_command':original,'changed_command':changed,
          'continuation_ticks':[cont['ticks'][0]['tick'],cont['ticks'][-1]['tick']],
@@ -66,11 +66,11 @@ for d in (FR,ED,CT): shutil.rmtree(d,ignore_errors=True); os.makedirs(d)
 runA=load('A'); runB=load('B'); TR={tid:load(tid) for tid,h,g in trials}; runs={'A':runA,'B':runB,**TR}
 TRES=json.load(open(os.path.join(WD,'trials_result.json'))); FRES=json.load(open(os.path.join(WD,'fork_result.json'))); table=TRES['outcome_table']
 # ---------------- the edit (camera and order only) ----------------
-ST={'W0':{'k':1.0,'c':[620,300]},'A_CLOSE':{'k':1.5,'c':[440,400]},'PRESS':{'k':1.15,'c':[800,230]},'END':{'k':1.3,'c':[840,400]},
-    'RING':{'k':1.25,'c':[440,380]},'CUP':{'k':1.7,'c':[600,450]}}
-EDL=[{'shot':'A1','run':'A','ticks':[0,36],'station':'W0'},{'shot':'A2','run':'A','ticks':[36,86],'station':'A_CLOSE'},
-     {'shot':'B1','run':'B','ticks':[0,44],'station':'W0'},{'shot':'B2','run':'B','ticks':[44,80],'station':'PRESS'},{'shot':'B3','run':'B','ticks':[80,108],'station':'END'},
-     {'shot':'T1','run':'T1','ticks':[48,77],'station':'RING'},{'shot':'T2','run':'T2','ticks':[48,77],'station':'RING'},{'shot':'T3','run':'T3','ticks':[72,108],'station':'CUP'}]
+ST={'W0':{'k':1.0,'c':[620,300]},'A_CLOSE':{'k':1.5,'c':[440,400]},'PRESS':{'k':1.2,'c':[800,225]},'WIDE':{'k':0.9,'c':[790,270]},
+    'RING':{'k':1.05,'c':[450,360]},'LID':{'k':0.85,'c':[560,250]},'CUP':{'k':1.9,'c':[590,440]}}
+EDL=[{'shot':'A1','run':'A','ticks':[0,36],'station':'W0'},{'shot':'A2','run':'A','ticks':[36,68],'station':'A_CLOSE'},
+     {'shot':'B1','run':'B','ticks':[0,44],'station':'W0'},{'shot':'B2','run':'B','ticks':[44,70],'station':'PRESS'},{'shot':'B3','run':'B','ticks':[70,124],'station':'WIDE'},
+     {'shot':'T1','run':'T1','ticks':[46,75],'station':'RING'},{'shot':'T2','run':'T2','ticks':[62,91],'station':'LID'},{'shot':'T3','run':'T3','ticks':[56,94],'station':'CUP'}]
 json.dump({'fps':24,'transitions':'hard cuts only','stations':ST,'shots':EDL},open(os.path.join(ED,'edl.json'),'w'),indent=1)
 # ---------------- frames ----------------
 fi=0; framemap=[]; shotframes={}
@@ -83,19 +83,15 @@ for sh in EDL:
 json.dump(framemap,open(os.path.join(ED,'framemap.json'),'w'))
 N=fi
 # ---------------- proofs ----------------
-P={'instrument_hash_before_twin':H0,'after_twin':H1,'after_trials':H2,'after_table':H3,'instrument_unchanged':H0==H1==H2==H3}
+P={'instrument':{'twin_record_file':'world/instrument_hash_twin.json','twin_record':TRES['twin_record'],'trials_process_pid':TRES['pid'],'unchanged_since_twin_checked_in_trials_process':TRES['unchanged_since_twin'],
+   'hash_in_frames_process':instr_hash(),'unchanged_in_frames_process':instr_hash()==TRES['twin_record']['hash']}}
 fa=cv2.imread(os.path.join(FR,'%04d.png'%shotframes['A1'][0])).astype(float); fb=cv2.imread(os.path.join(FR,'%04d.png'%shotframes['B1'][0])).astype(float)
 P['first_frames_mad']=float(np.abs(fa-fb).mean())
 same=[x['state_hash']==y['state_hash'] for x,y in zip(runA['ticks'],runB['ticks'])]
 P['fork']={'fork_tick':nest.T_FORK,'identical_before':all(same[:nest.T_FORK]),'n_before':nest.T_FORK,'first_differing_tick':same.index(False),'any_equal_after':any(same[nest.T_FORK:]),
            'world_hash_first_differs':[x['world_hash']==y['world_hash'] for x,y in zip(runA['ticks'],runB['ticks'])].index(False),
-           'commandA':runA['ticks'][nest.T_FORK]['commands'],'commandB':runB['ticks'][nest.T_FORK]['commands']}
-# the retained event-world accepts the changed command: replay A's stored trace to the fork tick, check hashes, then issue the other command
-stored=json.load(open(os.path.join(WD,'runA.trace.json')))
-pre=nest.nest(B,O,ticks=200,stop_at=nest.T_FORK)
-P['fork']['replay_prefix_matches_stored']=[s['state_hash'] for s in pre['ticks']]==[s['state_hash'] for s in stored['ticks'][:nest.T_FORK]]
-P['fork']['forked_run_equals_B']=[s['state_hash'] for s in nest.nest(O,B,ticks=112)['ticks']]==[s['state_hash'] for s in runB['ticks']]
-P['fork']['end_states']={'A':runA['ticks'][-1]['objects'],'B_at_107':runB['ticks'][107]['objects'],'A_outcome':runA['outcome'],'B_outcome':runB['outcome'],'B_rejection':runB['rejections']}
+           'commandA':runA['ticks'][nest.T_FORK]['commands'],'commandB':runB['ticks'][nest.T_FORK]['commands'],'fork_stage_result':FRES,'runB_forked_from':runB['forked_from']}
+P['fork']['end_states']={'A':runA['ticks'][-1]['objects'],'B_at_125':runB['ticks'][125]['objects'],'A_outcome':runA['outcome'],'B_outcome':runB['outcome'],'B_rejection':runB['rejections']}
 ev=lambda tr:[e['seq'] for e in tr['events']]
 P['event_order']={k:{'seq_strictly_increasing':all(b>a for a,b in zip(ev(tr),ev(tr)[1:])),'ticks_nondecreasing':all(b['tick']>=a['tick'] for a,b in zip(tr['events'],tr['events'][1:])),'n':len(tr['events'])} for k,tr in runs.items()}
 # run A against the put: same release point, and tick-for-tick the put's logged trajectory after release; final state = world.json
@@ -111,19 +107,20 @@ except Exception as e: P['replay_vs_put']={'error':repr(e)}
 bt=runB['ticks']; bear=[s['tick'] for s in bt if s['mode']=='bearing']
 P['runB']={'bearing_ticks':[bear[0],bear[-1]],'press_frames':len(bear),'max_wrist_flex_deg':max(abs(math.degrees(s['pose']['wrist'])) for s in bt if s['mode']=='bearing'),
   'rock_x_range_px':[min(s['objects']['black'][0] for s in bt if s['mode']=='bearing'),max(s['objects']['black'][0] for s in bt if s['mode']=='bearing')],
-  'events':[(e['tick'],e['event'],e.get('side')) for e in runB['events'] if e['object']=='black'],'black_x_at_107':bt[107]['objects']['black'][0]}
+  'events':[(e['tick'],e['event'],e.get('side')) for e in runB['events'] if e['object']=='black'],'black_x_at_125':bt[125]['objects']['black'][0],'lift_px':max(0.0,max((375.2-math.hypot(s['objects']['black'][0]-s['objects']['ochre'][0],s['objects']['black'][1]-s['objects']['ochre'][1]))*-1 for s in bt if s['mode']=='bearing'))}
 # reserved zones, measured on rendered frames of the twin
 def audit(frame,rec):
     tr=runs[rec['run']]; ob=tr['ticks'][rec['tick']]['objects']; V=draw.view(ST[rec['station']]['k'],ST[rec['station']]['c']); k=V[0,0]
     yy,xx=np.mgrid[0:960,0:960].astype(np.float32); f=frame[...,::-1].astype(np.int16)
     def d(p): q=V@np.array([p[0],p[1],1.0]); return np.hypot(xx-q[0],yy-q[1])
     bad=lambda m,col:int(((np.abs(f-np.array(col,np.int16)).max(2)>6)&m).sum())
-    mid=d(ob['ochre.hollow'])<O['hollow_r']*k-2; out={'middle_bad':bad(mid,O['hollow_colour']),'middle_px':int(mid.sum())}
+    mid=d(ob['ochre.hollow'])<O['hollow_r']*k-2; bm=(np.abs(f-np.array(O['hollow_colour'],np.int16)).max(2)>6)&mid; ys,xs=np.nonzero(bm)
+    out={'middle_bad':int(bm.sum()),'middle_px':int(mid.sum()),'where':[[rec['frame'],rec['shot'],rec['tick'],int(x),int(y),[int(v) for v in f[y,x]],round(float(O['hollow_r']*k-d(ob['ochre.hollow'])[y,x]),1)] for x,y in zip(xs[:6],ys[:6])]}
     if ob['ochre'][2] in('falling','rocking','resting'):
         cres=(d(ob['black.hollow'])<B['hollow_r']*k-2)&(d(ob['ochre'])>O['r']*k+2); out['crescent_bad']=bad(cres,B['hollow_colour']); out['crescent_px']=int(cres.sum())
     return out
 aud=[audit(cv2.imread(os.path.join(FR,'%04d.png'%r['frame'])),r) for r in framemap if r['run'] in('A','B')]
-P['reserved']={'frames':len(aud),'middle_bad_total':sum(a['middle_bad'] for a in aud),'middle_px_min':min(a['middle_px'] for a in aud),'crescent_frames':sum('crescent_bad' in a for a in aud),'crescent_bad_total':sum(a.get('crescent_bad',0) for a in aud)}
+P['reserved']={'located':[w for a in aud for w in a['where']][:40],'located_format':'frame, shot, tick, x, y, rgb, px inside the zone edge','frames_with_bad':sum(a['middle_bad']>0 for a in aud),'frames':len(aud),'middle_bad_total':sum(a['middle_bad'] for a in aud),'middle_px_min':min(a['middle_px'] for a in aud),'crescent_frames':sum('crescent_bad' in a for a in aud),'crescent_bad_total':sum(a.get('crescent_bad',0) for a in aud)}
 # objects' share of frame in trials
 P['trials']=[{'trial':tid,'host':h,'guest':g,'guest_r':TH[g]['r'],'host_hollow_r':TH[h]['hollow_r'],'outcome':TR[tid]['outcome'],'frames':len(shotframes[tid]),'seconds':len(shotframes[tid])/24,
    'largest_object_px_on_screen':round(2*max(TH[h]['r'],TH[g]['r'])*ST[[s for s in EDL if s['shot']==tid][0]['station']]['k'],1),'guest_px_on_screen':round(2*TH[g]['r']*ST[[s for s in EDL if s['shot']==tid][0]['station']]['k'],1),
@@ -140,5 +137,5 @@ for tid,h,g in trials:
 P['control']=ctl
 json.dump(P,open(os.path.join(CELL,'proof_results.json'),'w'),indent=1)
 json.dump({'trials':trials,'shotframes':shotframes,'N':N},open(os.path.join(ED,'index.json'),'w'))
-print(json.dumps({k:P[k] for k in ('instrument_unchanged','first_frames_mad','fork','event_order','replay_vs_put','runB','reserved','trials','control')},indent=1)[:6000])
+print(json.dumps({k:P[k] for k in ('first_frames_mad','event_order','replay_vs_put','runB','reserved','trials')},indent=1)[:7000])
 for r in table: print(r['host'],'<-',r['guest'],r['guest_r'],r['host_hollow_r'],r['outcome'])

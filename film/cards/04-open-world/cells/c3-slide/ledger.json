@@ -1,36 +1,105 @@
 {
- "cell": "c3-slide", "card": "04 The Open World", "date": "2026-12-04",
+ "cell": "c3-slide",
+ "card": "04 The Open World",
+ "date": "2026-12-04",
  "foraged": [
-  {"id": "F1", "title": "Let Yourself Go", "year": 1940, "author": "via movingimagearchive.com",
+  {
+   "id": "F1",
+   "title": "Let Yourself Go",
+   "year": 1940,
+   "author": "via movingimagearchive.com",
    "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
    "source_url": "https://www.movingimagearchive.com/sources/let-yourself-go-d27b607b?clip=46874a7c-ade8-50d9-bc08-229951262a4b",
-   "start": 435.235, "end": 446.113, "frames_used": "52-125 of the cached clip (29.97 fps, 320x240), i.e. about 436.97-439.44 s of the film",
+   "start": 435.235,
+   "end": 446.113,
+   "frames_used": "70-134 of the cached clip (29.97 fps, 320x240, telecined from 24 fps film), about 437.57-439.74 s of the film; frames 0-146 are tracked for the stream",
    "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/46874a7c-ade8-50d9-bc08-229951262a4b.mp4",
-   "what_it_shows": "a boy in a striped jersey and knickers pulls a sliding wall panel toward himself, lets it pass behind him, takes its trailing edge in both hands and pushes it to its stop; the panel rebounds about 1 px and settles",
-   "used_as": "the boy (picture, cut out frame by frame, shown left-right mirrored); the measured travel of the real wall (streams/push1.json); the sync sound of the same frames"},
-  {"id": "F2", "title": "Third Avenue El", "year": null, "author": "via movingimagearchive.com",
+   "what_it_shows": "a boy in a striped jersey and knickers drags a sliding wall panel past himself with a palm on its face (f70-97), takes its trailing edge in his hand (f98), pushes it until it pauses and springs back about 2 px (f112-119), then puts both hands on the edge and pushes again (f120-134; the real stop is at f139, not shown)",
+   "used_as": "the boy (picture, cut out frame by frame, shown left-right mirrored); the measured travel of the real wall (streams/push1.json); the sync sound of the same frames"
+  },
+  {
+   "id": "F2",
+   "title": "Third Avenue El",
+   "year": null,
+   "author": "via movingimagearchive.com",
    "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
    "source_url": "https://www.movingimagearchive.com/sources/third-avenue-el?clip=14c8b94b-5000-5c5d-af14-f107d31f34ef",
-   "start": 55.322, "end": 58.525,
+   "start": 55.322,
+   "end": 58.525,
    "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/14c8b94b-5000-5c5d-af14-f107d31f34ef.mp4",
-   "what_it_shows": "picture not used", "used_as": "street sound only: the 3.2 s track laid end to end with 0.25 s cross-fades, its level set by the measured opening"}
+   "what_it_shows": "picture not used",
+   "used_as": "street sound only: the 3.2 s track laid end to end with 0.25 s cross-fades, its level set by the measured opening"
+  }
  ],
  "handmade": [
-  {"id": "H1", "what": "green paper wall, standing part and freed panel", "how": "build/wall.py (copy of cell c1's wall.py, unedited): seeded fibre noise on plate green (26,66,56), mirrored for the inside camera; render.py cuts the panel out of the same sheet and translates it"},
-  {"id": "H2", "what": "paper ground", "how": "wall.py paper(): seeded fibre on plate paper (251,243,234)"},
-  {"id": "H3", "what": "contact shadow of the panel on the standing wall", "how": "blurred offset of the panel alpha, applied only where the standing wall is; never on the paper of the opening"},
-  {"id": "H4", "what": "plan-view ring and its right gap piece", "how": "render.py plan_shot(): two ellipses and the equator band from ref/geometry.json, rasterised at 2x and reduced; same green sheet"},
-  {"id": "H5", "what": "authored ease curve (control only, not in clip.mp4)", "how": "openwork.ease(): smoothstep from frame 56 to 112"}
+  {
+   "id": "H1",
+   "what": "green paper wall: standing flat and the freed panel",
+   "how": "build/wall.py (unedited copy of cells/c1-knock/build/wall.py): seeded fibre noise, GREEN (26,66,56) and PAPER (251,243,234) sampled from the plate. render.py wall_layers(): the panel is the same sheet with its fibre offset 37 wall px, a 1.5 px cut each side, a 2.5 px lighter cut edge, and a contact shadow cast only on the standing wall"
+  },
+  {
+   "id": "H2",
+   "what": "plan-view ring with its right gap piece",
+   "how": "render.py plan_shot(): ellipses and equator band from ref/geometry.json, same paper texture; the piece is displaced by stream travel / track length x 150 px"
+  },
+  {
+   "id": "H3",
+   "what": "performance stream streams/push1.json",
+   "how": "build/track.py: edge ridge centroid (B, 64 frames), grain registration (A), linear interpolation on 9 telecine-blended frames (marked how=interp), rescaled A before the edge enters frame (how=A_rescaled)"
+  },
+  {
+   "id": "H4",
+   "what": "mattes of the boy and of his hands and forearms",
+   "how": "build/matte.py (4 hand-traced key frames carried by Farneback flow, GrabCut in a band) gives a region of interest; build/matte2.py re-decides every pixel: cv2.grabCut on a grey/blur/texture feature image for jersey and knickers, dark-blob rule for hair, skin-brightness rule for arms between trunk and tracked edge, dark-sock rule for legs; temporal repair of 13 frames (layers/matte_repaired_frames.json). SAM 2 is not installed; none was used"
+  },
+  {
+   "id": "H5",
+   "what": "authored-ease control and 20-frame trim",
+   "how": "render.py --mode ease (openwork.ease smoothstep) and streams/push1_trim20.json (20 frame records deleted)"
+  }
  ],
  "derivation": [
-  {"step": 1, "op": "ffmpeg decode clip F1 to PNG frames", "out": "sources/c3-slide/src/f0001-f0327.png"},
-  {"step": 2, "op": "build/track.py: column profile of rows 6-44 (above the boy's head); A = sub-pixel 1-D registration of the panel's wood grain between consecutive frames; B = centroid of the panel's bright trailing edge once it is in frame (f74-125); edge = B where it exists, A rescaled to meet B before that", "out": "streams/push1.json", "keeps": "horizontal position of the real panel per frame", "discards": "perspective, the panel's appearance, the room"},
-  {"step": 3, "op": "build/matte.py: four hand-traced key polygons (f54, 76, 100, 120); cv2.grabCut in a narrow band; carried frame to frame by Farneback optical flow and re-cut; hands and forearms split off by position", "out": "sources/c3-slide/matte/m*.png, h*.png (3x)", "note": "SAM 2 is not installed; GrabCut and cv2 only"},
-  {"step": 4, "op": "build/render.py boy(): mirror; remove flat mid-grey wall left inside the line; drop specks", "out": "layers/boy_f*.png"},
-  {"step": 5, "op": "build/palace.py: every frame's panel position is submitted to the model before drawing", "out": "records/run_*.json (config per frame)"},
-  {"step": 6, "op": "build/render.py: paper, standing wall, panel translated by K x travel, boy, hands; hard cuts wide / close / plan / wide; each source frame shown for one film frame (24 fps: 0.8 of real speed)", "out": "clip.mp4 picture"},
-  {"step": 7, "op": "sound: the sync sound of each shown source frame, resampled to the 0.8 speed (pitch falls with it, as on a slowed projector), 8 ms fades at cuts; plus F2 at a level equal to travel/stop", "out": "clip.mp4 sound"},
-  {"step": 8, "op": "build/prove.py: control and trim renders, measurements", "out": "records/proofs.json, per_frame.json, palace.json, openwork.json, silent_A.mp4, silent_B.mp4, trim20.mp4"}
+  "F1 clip -> ffmpeg -> sources/c3-slide/src/f%04d.png (327 frames, git-ignored)",
+  "frames 0-146 -> build/track.py -> streams/push1.json (panel edge per frame; no pixel of the boy is read: band rows 6-44 above his head)",
+  "frames 44-146 -> build/matte.py -> sources/c3-slide/matte/m,h (first pass) -> build/matte2.py -> n (body), g (hands and forearms), repaired.json",
+  "build/timeline.json (22 blows) + cells/c2-show-of-hands/records/decision.json (tally 3) -> palace.Request -> palace.cut_free; every frame palace.slide before drawing",
+  "stream + mattes + wall.py -> build/render.py -> paper, standing wall, shadow, panel shifted by K x travel, boy (mirrored, ungraded), hands last -> clip.mp4",
+  "F1 audio: each film frame carries the sound of its own source frame, stretched 29.97->24 (0.8 speed); F2 audio: street bed, gain = travel / track length, running maximum; mix normalised to 0.89 peak",
+  "build/prove.py -> records/*.json, silent_A/B.mp4 (order drawn at random, key sealed outside the cell), trim20.mp4; build/finish.py -> layers/, sheet.jpg"
  ],
- "transformations_declared": ["left-right mirror of F1", "uniform scale 3.4 (wide) and 5.6 (close)", "playback at 0.8 speed with sound slowed to match", "no grading, no filter"]
+ "transformations_declared": [
+  "left-right mirror of F1 (inside camera; amendments c3 no. 1)",
+  "F1 shown one source frame per film frame: 0.8 speed, picture and sound",
+  "F1 cropped at the socks (shoes could not be matted)",
+  "no grading, no filter, no sharpening; Lanczos enlargement 3.8x to 4.8x of a 320x240 source",
+  "cuts overlap in source time (f80-87, f100-112, f106-113 are seen twice)"
+ ],
+ "revision": "r1 (repair after a failed critic review); r0 kept as clip-r0.mp4",
+ "clip": {
+  "file": "clip.mp4",
+  "frames": 94,
+  "seconds": 3.92,
+  "shots": [
+   [
+    "med",
+    "f70-87",
+    18
+   ],
+   [
+    "wide",
+    "f80-112",
+    33
+   ],
+   [
+    "plan",
+    "f100-113",
+    14
+   ],
+   [
+    "med2",
+    "f106-134",
+    29
+   ]
+  ]
+ }
 }

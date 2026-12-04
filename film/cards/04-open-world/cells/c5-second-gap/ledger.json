@@ -1,0 +1,77 @@
+{
+ "cell": "c5-second-gap",
+ "written": "2026-12-04, repair r1",
+ "foraged": [
+  {
+   "id": "boy",
+   "title": "Let Yourself Go (1940)",
+   "year": 1940,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/let-yourself-go-d27b607b?clip=46874a7c-ade8-50d9-bc08-229951262a4b",
+   "start": "source frame 150 (5.01 s)",
+   "end": "source frame 252 (8.41 s)",
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/46874a7c-ade8-50d9-bc08-229951262a4b.mp4",
+   "what_it_shows": "a boy in a striped jersey, back to camera, walks left with one arm out along a folding wall panel and packs it against the far jamb; a niche, a table and a telephone are uncovered behind him",
+   "used_as": "picture: the boy only, cut out, cell frames 0-102, not mirrored, not retimed. Motion: trailing edge and leading pole of the real panel -> streams/push2.json. Sound: the clip's own sound for those frames at 0.8 speed (cell frames 0-102) and again for stream frames 172-232 under the plan replay (cell frames 155-215)"
+  },
+  {
+   "id": "walker",
+   "title": "Third Avenue El",
+   "year": "1950s (not stated in the local index: unknown)",
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/third-avenue-el?clip=14c8b94b-5000-5c5d-af14-f107d31f34ef",
+   "start": "source frame 0",
+   "end": "source frame 23 (0.8 s)",
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/14c8b94b-5000-5c5d-af14-f107d31f34ef.mp4",
+   "what_it_shows": "a man in a blue-grey suit with a red bag, seen from straight above, walks up a pavement toward steps; colour",
+   "used_as": "picture: the man AND his cast shadow, cut out frame by frame from source frames 0-23, turned a quarter turn, 1.9x, cell frames 216-301. Sound: the clip's 3.2 s of street sound, repeated with 0.25 s cross-fades, under the whole cell"
+  }
+ ],
+ "handmade": [
+  {
+   "what": "green paper wall, paper ground, fibre",
+   "how": "build/wall.py (unedited copy of cell c1's first version), seeded noise, colours from ref/geometry.json"
+  },
+  {
+   "what": "second panel",
+   "how": "build/render.py: the wall layer between jamb and jamb-494 px as its own sheet with hairline cuts and a contact shadow, moved by streams/push2.json travel x 3.2"
+  },
+  {
+   "what": "the leaf his hand holds (r1)",
+   "how": "build/render.py wall_shot: a 150 px sheet of the same green whose right-hand cut edge sits at the tracked leading pole (push2 lead_src_px x 3.2), with a contact shadow on green only"
+  },
+  {
+   "what": "empty hold (r1)",
+   "how": "the same wall render at source frame 252 with with_boy=False, cropped (120,300,660 px) and enlarged 1.45x; 52 identical frames"
+  },
+  {
+   "what": "the ring and its four pieces",
+   "how": "build/ring.py from ref/geometry.json (two ellipses and the band of card rows 144-166)"
+  },
+  {
+   "what": "the walker's path",
+   "how": "a straight slide of the cut-out right to left through the right gap at 12.7 px per frame = his measured ground speed (6.7 source px per frame) x 1.9 (render.py walk_shot)"
+  },
+  {
+   "what": "hand-traced matte keys and rules",
+   "how": "build/matte.py: 7 polygons (2 new in r1), three stated rules about the boy (handrules), arm polygons f185-193 and fist f212-219 (handarm)"
+  },
+  {
+   "what": "sound level ride (r1)",
+   "how": "render.py: one smooth gain curve on the street bed, raising it where the sync track is absent so the 0.5 s RMS stays at the wall-shot level; curve stored in records/audio_film.json"
+  }
+ ],
+ "derivations": [
+  "clip 46874a7c -> ffmpeg PNG frames (build/extract.py) -> build/track.py: two edge ridges in rows 6-44 -> streams/push2.json (sha256 in records/proofs.json)",
+  "frames 150-252 -> build/matte.py: 7 hand-traced keys, Farneback flow carry, cv2.grabCut band, handrules, handarm -> sources/c5-second-gap/matte -> render.py boy(): Lanczos 3.2x, alpha over wall. SAM 2 is not installed; none used",
+  "streams/push2.json travel x 3.2 -> panel x; lead x 3.2 -> leaf edge x (wall shot, cell frames 0-102); travel x 1.6 -> left ring piece (plan, cell frames 155-215, stream frames 172-232)",
+  "cells/c3-slide/streams/push1.json -> streams/push1_pinned.json (byte copy, sha256 3e2530...db02) -> prove.py records-only replay on the right ring piece; NOT on screen in this cell",
+  "clip 14c8b94b -> PNG frames 0-27 -> build/walker.py: colour rules + cv2.grabCut, hair outline or collar-registered disc, cast shadow by darkness and adjacency, quarter turn -> layers/walker/w00-23.png, man00-23.png -> render.py walk_shot(): 1.9x, slide",
+  "frames -> libx264 crf 17; sound -> AAC 128k mono; clip.mp4 326 frames (13.58 s). clip-r0.mp4 is the failed first version, kept",
+  "records: render.py -> records/run_film.json, audio_film.json; prove.py -> proofs.json; score.py -> score_registry.json; text.py -> productive_text.json"
+ ],
+ "tools": "python3, numpy, cv2 (GrabCut, Farneback, phase correlation), ffmpeg. SAM 2 is not installed and was not used. No generated imagery, no text-to-speech.",
+ "rights_note": "The archive pages could not be opened from the build environment (see cell c2's amendment 1); neither clip's status was checked beyond the archive's listing."
+}

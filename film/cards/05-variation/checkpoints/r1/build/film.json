@@ -1,0 +1,358 @@
+{
+ "type": "film-manifest/1",
+ "title": "05 The Variation",
+ "sentence": "The same world, otherwise.",
+ "format": {
+  "width": 960,
+  "height": 960,
+  "fps": 24,
+  "frames": 1536,
+  "video": "h264 yuv420p bt709",
+  "audio": "aac mono 48000"
+ },
+ "seed": 57005,
+ "stage": "../stage.py",
+ "cuts": "hard cuts only; every cut lands on a global frame listed in shots[].in or shots[].subshots[][0]",
+ "shots": [
+  {
+   "id": "S1",
+   "cell": "as-it-was",
+   "in": 0,
+   "out": 312,
+   "kind": "cell_frames",
+   "frames": "sources/film/r1/c1/{:04d}.png",
+   "rendered_by": "build/restage.py c1 (from cells/as-it-was layers, kit.json, trace.json)",
+   "trace": "cells/as-it-was/trace.json",
+   "subshots": [
+    [
+     0,
+     "close: the climb, the man-only cut-out on the stage mast, on twos"
+    ],
+    [
+     60,
+     "wide: stand, let go, turn, outlines left behind"
+    ],
+    [
+     200,
+     "close on the disc: entry, splash, ring 1 at 240, attendant"
+    ]
+   ],
+   "ledger": "cells/as-it-was/ledger.json",
+   "scions": [
+    "B39",
+    "S003",
+    "S096",
+    "B29",
+    "B31"
+   ]
+  },
+  {
+   "id": "S2",
+   "cell": "let-go",
+   "in": 312,
+   "out": 600,
+   "kind": "cell_frames",
+   "frames": "sources/film/r1/c2/{:04d}.png",
+   "rendered_by": "build/restage.py c2 (cells/let-go/build/engine.py with the editor's shot list and a denser pose library)",
+   "trace": "cells/let-go/trace.json",
+   "subshots": [
+    [
+     312,
+     "wide: the same stand, run 1 on the paper as outlines"
+    ],
+    [
+     336,
+     "travelling close from the let-go: the filled body falls out of the old outlines (108 frames, body 34 to 43 per cent of frame width)"
+    ],
+    [
+     444,
+     "wide: both trails, the body below the old curve"
+    ],
+    [
+     480,
+     "close left of the disc: the body passes the attendant and the rim with paper between; no splash, no ring"
+    ],
+    [
+     564,
+     "wide: the body leaves by the bottom edge"
+    ]
+   ],
+   "ledger": "cells/let-go/ledger.json",
+   "scions": [
+    "S270",
+    "S218",
+    "B38"
+   ]
+  },
+  {
+   "id": "S3",
+   "cell": "other-bodies",
+   "in": 600,
+   "out": 888,
+   "kind": "cell_frames",
+   "frames": "sources/film/r1/c3/{:04d}.png",
+   "rendered_by": "build/restage_cell3.py (cells/other-bodies/build/03_render.py with five declared changes)",
+   "trace": "cells/other-bodies/trace.json",
+   "subshots": [
+    [
+     600,
+     "wide: one boy pushed in along the plank; two more as open outlines"
+    ],
+    [
+     648,
+     "close at the plank end: the balk"
+    ],
+    [
+     700,
+     "wide: he comes back, starts again; an outline walks to the join"
+    ],
+    [
+     772,
+     "close, travelling: flight and entry by other boys"
+    ],
+    [
+     799,
+     "wide: behind the disc, splash"
+    ],
+    [
+     826,
+     "close on the disc: ring 2 at 840"
+    ],
+    [
+     870,
+     "wide: plank with empty outlines, two rings"
+    ]
+   ],
+   "ledger": "cells/other-bodies/ledger.json",
+   "scions": [
+    "S064",
+    "S065",
+    "B14",
+    "B29",
+    "B31"
+   ]
+  },
+  {
+   "id": "S4",
+   "cell": "chorus",
+   "in": 888,
+   "out": 1176,
+   "kind": "cell_frames",
+   "frames": "sources/film/r1/c4/{:04d}.png",
+   "rendered_by": "build/restage.py c4 (cells/chorus score and draw.py, unchanged; 28 missing mattes re-pointed, see assembly.md)",
+   "trace": "cells/chorus/trace.json",
+   "subshots": [
+    [
+     888,
+     "wide: one diver at the mast head, two rings parked"
+    ],
+    [
+     944,
+     "field x1.45: sixteen outlines leave with him"
+    ],
+    [
+     978,
+     "close x2.5: the fast group passes through the filled body"
+    ],
+    [
+     1010,
+     "field x1.45: scatter toward the short arc and back"
+    ],
+    [
+     1060,
+     "close x2.2: reunion at 1074, entry, splash, ring 3 at 1128"
+    ],
+    [
+     1140,
+     "wide: empty mast, three rings"
+    ]
+   ],
+   "ledger": "cells/chorus/ledger.json",
+   "scions": [
+    "B6",
+    "S102",
+    "S129"
+   ]
+  },
+  {
+   "id": "S5",
+   "cell": "world-otherwise",
+   "in": 1176,
+   "out": 1416,
+   "kind": "cell_frames",
+   "frames": "sources/film/r1/c5/{:04d}.png",
+   "rendered_by": "build/restage.py c5 (cells/world-otherwise/build/grammar.py blocks; last 18 frames re-staged)",
+   "trace": "cells/world-otherwise/trace.json",
+   "subshots": [
+    [
+     1176,
+     "close on the disc, backwards: jets fall back, body comes out feet first"
+    ],
+    [
+     1232,
+     "wide, backwards: outlines taken back"
+    ],
+    [
+     1272,
+     "close on the mast head, backwards: he is back on the mast"
+    ],
+    [
+     1304,
+     "close on the mast head, forwards: he leaves again"
+    ],
+    [
+     1330,
+     "close on the disc, forwards: entry, splash, ring 4 at 1380"
+    ],
+    [
+     1398,
+     "wide: the cut-outs are taken off the paper on twos: outlines lifted, mast slid off left, attendant off the bottom"
+    ]
+   ],
+   "ledger": "cells/world-otherwise/ledger.json",
+   "scions": [
+    "B17",
+    "S231",
+    "S233"
+   ]
+  },
+  {
+   "id": "S6",
+   "cell": "ending",
+   "in": 1416,
+   "out": 1500,
+   "kind": "stage",
+   "subshots": [
+    [
+     1416,
+     "wide: disc and four rings only (same frame as 1415); rings travel on twos to the card's refitted places by 1476, edges thickening to the card's weight; hold"
+    ]
+   ],
+   "ledger": "ledger.json#E-stage",
+   "scions": [
+    "B27"
+   ]
+  },
+  {
+   "id": "S7",
+   "cell": "ending",
+   "in": 1500,
+   "out": 1536,
+   "kind": "stage+type",
+   "type_source": "ref/card.png",
+   "type_bands_card_px": [
+    [
+     0,
+     48
+    ],
+    [
+     243,
+     360
+    ]
+   ],
+   "subshots": [
+    [
+     1500,
+     "the card's own type comes on by hard cut"
+    ]
+   ],
+   "ledger": "ledger.json#E-type",
+   "scions": [
+    "B27"
+   ]
+  }
+ ],
+ "audio": {
+  "sample_rate": 48000,
+  "stems": [
+   {
+    "id": "A1",
+    "wav": "sources/as-it-was/sound.wav",
+    "at": 0,
+    "made_by": "cells/as-it-was/build/05_sound.py"
+   },
+   {
+    "id": "A2",
+    "wav": "sources/let-go/scene.wav",
+    "at": 312,
+    "made_by": "cells/let-go/build/sound.py"
+   },
+   {
+    "id": "A3",
+    "wav": "sources/other-bodies/scene.wav",
+    "at": 600,
+    "gain": 0.6,
+    "gain_why": "this cell's own air bed measured about 11 dB above the other cells'; lowered so the level does not step at the cuts 600 and 888",
+    "made_by": "cells/other-bodies/build/04_sound.py"
+   },
+   {
+    "id": "A4",
+    "wav": "sources/chorus/sound.wav",
+    "at": 888,
+    "made_by": "cells/chorus/build/04_sound.py"
+   },
+   {
+    "id": "A5",
+    "wav": "sources/world-otherwise/sound.wav",
+    "at": 1176,
+    "made_by": "cells/world-otherwise/build/03_sound.py",
+    "swells": [
+     {
+      "frames": [
+       1176,
+       1211
+      ],
+      "floor": 0.12,
+      "power": 2.0,
+      "why": "the reversed splash (cell 5, run-1 frames 246 to 212 backwards) swells in and is cut, so that it does not measure as a fifth entry"
+     }
+    ],
+    "tail_fade_s": 0.5
+   }
+  ],
+  "stem_edge_fade_ms": 12,
+  "bed": {
+   "id": "A-bed",
+   "kind": "handmade band-limited noise, one take for the whole film",
+   "band_hz": [
+    90,
+    2200
+   ],
+   "rms_dbfs": -38.0,
+   "swell_hz": 0.17,
+   "swell_depth": 0.25
+  },
+  "ring_travel": {
+   "id": "A-rings",
+   "kind": "handmade: one sine per ring, pitch 30000/radius Hz, level from the ring's speed in stage.ring_state",
+   "from": 1416,
+   "to": 1476,
+   "gain": 0.07
+  },
+  "splash_frames_global": [
+   212,
+   805,
+   1100,
+   1354
+  ],
+  "cues_expected_none": {
+   "cell": "let-go",
+   "from": 312,
+   "to": 600,
+   "what": "no splash"
+  }
+ },
+ "outputs": {
+  "film": "film.mp4",
+  "poster_frame": 420,
+  "poster": "poster.jpg",
+  "side_by_side": "side-by-side.jpg",
+  "trace": "film_trace.json",
+  "checks": "checks.json"
+ },
+ "restage": {
+  "module": "build/restage.py",
+  "cams": "build/cams_c1.json ... cams_c5.json (camera per global frame, written by the re-staging)",
+  "refit": "build/refit.json"
+ }
+}

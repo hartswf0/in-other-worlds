@@ -1,0 +1,2147 @@
+{
+ "scions": "B29 GrabCut, B31 Alpha Matting (audit only); B30 SAM 2 not installed, not used",
+ "method": "every RGBA PNG under cells/*/layers: coverage, bounding-box fill (a plate fills its box), share of fractional alpha (edge softness), longest straight boundary run away from the image border. Source-background residue cannot be measured without ground truth; it is judged from frames and listed per cell.",
+ "limits": "the cells committed samples of their layers (every 8th frame or so), not every frame; no matting solver was run: edges are GrabCut masks feathered by blur, so \"alpha matting\" is audited, not enacted. No trimap, no foreground-colour decontamination.",
+ "audit_catches_a_plate": {
+  "negative_control_files": [],
+  "flagged": []
+ },
+ "summary": {
+  "c1-knock": {
+   "figure_layers_audited": 5,
+   "flag_rectangular_plate": [],
+   "flag_straight_edge": [],
+   "flag_hard_edge_only": 0,
+   "median_fractional_alpha_share": 0.021,
+   "median_bbox_fill": 0.601
+  },
+  "c2-show-of-hands": {
+   "figure_layers_audited": 12,
+   "flag_rectangular_plate": [
+    "cells/c2-show-of-hands/layers/close_f0423.png"
+   ],
+   "flag_straight_edge": [],
+   "flag_hard_edge_only": 2,
+   "median_fractional_alpha_share": 0.014,
+   "median_bbox_fill": 0.843
+  },
+  "c3-slide": {
+   "figure_layers_audited": 18,
+   "flag_rectangular_plate": [],
+   "flag_straight_edge": [
+    "cells/c3-slide/layers/hands_f0110.png"
+   ],
+   "flag_hard_edge_only": 18,
+   "median_fractional_alpha_share": 0.0,
+   "median_bbox_fill": 0.406
+  },
+  "c4-another-comes-in": {
+   "figure_layers_audited": 9,
+   "flag_rectangular_plate": [],
+   "flag_straight_edge": [
+    "cells/c4-another-comes-in/layers/children-1951_cutout_i039.png"
+   ],
+   "flag_hard_edge_only": 1,
+   "median_fractional_alpha_share": 0.017,
+   "median_bbox_fill": 0.652
+  },
+  "c5-second-gap": {
+   "figure_layers_audited": 37,
+   "flag_rectangular_plate": [],
+   "flag_straight_edge": [],
+   "flag_hard_edge_only": 13,
+   "median_fractional_alpha_share": 0.216,
+   "median_bbox_fill": 0.462
+  }
+ },
+ "source_background_left_in_judged_from_frames": {
+  "c1-knock": "pale pieces of the white door survive beside the head and raised palm and beside the hand in the close shot; grey strip under the cuff in some frames; front of the face bitten away in profile frames (cell proof r1, and the editor's film sheet)",
+  "c2-show-of-hands": "pale flecks of the 1937 screen at the head line in the arms-down row; blocky arms with green holes in the arms-up row (critic; visible in the editor's film sheet as pale flecks)",
+  "c3-slide": "pale wall patch between the legs on most frames; grey patch at the hip in some close frames; grey smear at the hand around f110-113 (cell proof r1)",
+  "c4-another-comes-in": "a hard-edged rectangle of street with a woman's arm and satchel behind the girls; a dark slab of door beside the youth; a white post and black block of door above the toddler (critic; all three visible in the editor's film sheet)",
+  "c5-second-gap": "dark scraps by the boy's shoes around f204-213 and f231-234; blocky traced fist f212-219; walker soft, head discs placed from the collar on f17-23 (cell proof r1)"
+ },
+ "verdict": "B4 matte clause NOT MET: no figure layer is a full rectangular plate by the fill test, but source background survives inside or beside the mattes in every cell (worst: cell 4, where a rectangle of street travels with the girls).",
+ "layers": {
+  "c1-knock": [
+   {
+    "file": "cells/c1-knock/layers/knocker_u020.png",
+    "size": [
+     640,
+     480
+    ],
+    "coverage_share": 0.2074,
+    "bbox_fill": 0.601,
+    "fractional_alpha_share": 0.024,
+    "longest_straight_vertical_edge_px": 59,
+    "longest_straight_horizontal_edge_px": 29,
+    "bbox": [
+     196,
+     130,
+     303,
+     350
+    ],
+    "touches_image_border": true,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": false,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c1-knock/layers/knocker_u030.png",
+    "size": [
+     640,
+     480
+    ],
+    "coverage_share": 0.1927,
+    "bbox_fill": 0.567,
+    "fractional_alpha_share": 0.025,
+    "longest_straight_vertical_edge_px": 72,
+    "longest_straight_horizontal_edge_px": 48,
+    "bbox": [
+     191,
+     141,
+     308,
+     339
+    ],
+    "touches_image_border": true,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": false,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c1-knock/layers/knocker_u090.png",
+    "size": [
+     640,
+     480
+    ],
+    "coverage_share": 0.2118,
+    "bbox_fill": 0.66,
+    "fractional_alpha_share": 0.02,
+    "longest_straight_vertical_edge_px": 141,
+    "longest_straight_horizontal_edge_px": 49,
+    "bbox": [
+     193,
+     158,
+     306,
+     322
+    ],
+    "touches_image_border": true,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": false,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c1-knock/layers/knocker_u200.png",
+    "size": [
+     640,
+     480
+    ],
+    "coverage_share": 0.1568,
+    "bbox_fill": 0.765,
+    "fractional_alpha_share": 0.018,
+    "longest_straight_vertical_edge_px": 50,
+    "longest_straight_horizontal_edge_px": 13,
+    "bbox": [
+     228,
+     154,
+     193,
+     326
+    ],
+    "touches_image_border": true,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": false,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c1-knock/layers/knocker_u240.png",
+    "size": [
+     640,
+     480
+    ],
+    "coverage_share": 0.1958,
+    "bbox_fill": 0.587,
+    "fractional_alpha_share": 0.021,
+    "longest_straight_vertical_edge_px": 42,
+    "longest_straight_horizontal_edge_px": 24,
+    "bbox": [
+     178,
+     161,
+     321,
+     319
+    ],
+    "touches_image_border": true,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": false,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c1-knock/layers/ring_closed_plan.png",
+    "size": [
+     960,
+     960
+    ],
+    "coverage_share": 0.0693,
+    "bbox_fill": 0.18,
+    "fractional_alpha_share": 0.133,
+    "longest_straight_vertical_edge_px": 46,
+    "longest_straight_horizontal_edge_px": 43,
+    "bbox": [
+     178,
+     188,
+     605,
+     585
+    ],
+    "touches_image_border": false,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": false,
+    "kind": "handmade layer (rectangles expected)"
+   },
+   {
+    "file": "cells/c1-knock/layers/wall_wide.png",
+    "size": [
+     960,
+     960
+    ],
+    "coverage_share": 0.7925,
+    "bbox_fill": 1.0,
+    "fractional_alpha_share": 0.016,
+    "longest_straight_vertical_edge_px": 830,
+    "longest_straight_horizontal_edge_px": 880,
+    "bbox": [
+     40,
+     50,
+     880,
+     830
+    ],
+    "touches_image_border": false,
+    "flag_rectangular_plate": true,
+    "flag_straight_edge": true,
+    "flag_hard_edge_only": false,
+    "kind": "handmade layer (rectangles expected)"
+   }
+  ],
+  "c2-show-of-hands": [
+   {
+    "file": "cells/c2-show-of-hands/layers/close_f0423.png",
+    "size": [
+     480,
+     480
+    ],
+    "coverage_share": 0.8141,
+    "bbox_fill": 0.951,
+    "fractional_alpha_share": 0.005,
+    "longest_straight_vertical_edge_px": 12,
+    "longest_straight_horizontal_edge_px": 16,
+    "bbox": [
+     0,
+     69,
+     480,
+     411
+    ],
+    "touches_image_border": true,
+    "flag_rectangular_plate": true,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": true,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c2-show-of-hands/layers/close_f0445.png",
+    "size": [
+     480,
+     480
+    ],
+    "coverage_share": 0.8565,
+    "bbox_fill": 0.856,
+    "fractional_alpha_share": 0.008,
+    "longest_straight_vertical_edge_px": 19,
+    "longest_straight_horizontal_edge_px": 17,
+    "bbox": [
+     0,
+     0,
+     480,
+     480
+    ],
+    "touches_image_border": true,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": true,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c2-show-of-hands/layers/close_f0468.png",
+    "size": [
+     480,
+     480
+    ],
+    "coverage_share": 0.8717,
+    "bbox_fill": 0.872,
+    "fractional_alpha_share": 0.01,
+    "longest_straight_vertical_edge_px": 17,
+    "longest_straight_horizontal_edge_px": 12,
+    "bbox": [
+     0,
+     0,
+     480,
+     480
+    ],
+    "touches_image_border": true,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": false,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c2-show-of-hands/layers/row_f0271.png",
+    "size": [
+     430,
+     488
+    ],
+    "coverage_share": 0.3024,
+    "bbox_fill": 0.848,
+    "fractional_alpha_share": 0.014,
+    "longest_straight_vertical_edge_px": 13,
+    "longest_straight_horizontal_edge_px": 82,
+    "bbox": [
+     0,
+     314,
+     430,
+     174
+    ],
+    "touches_image_border": true,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": false,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c2-show-of-hands/layers/row_f0301.png",
+    "size": [
+     430,
+     488
+    ],
+    "coverage_share": 0.3104,
+    "bbox_fill": 0.856,
+    "fractional_alpha_share": 0.014,
+    "longest_straight_vertical_edge_px": 12,
+    "longest_straight_horizontal_edge_px": 56,
+    "bbox": [
+     0,
+     311,
+     430,
+     177
+    ],
+    "touches_image_border": true,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": false,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c2-show-of-hands/layers/row_f0331.png",
+    "size": [
+     430,
+     488
+    ],
+    "coverage_share": 0.3043,
+    "bbox_fill": 0.839,
+    "fractional_alpha_share": 0.014,
+    "longest_straight_vertical_edge_px": 9,
+    "longest_straight_horizontal_edge_px": 74,
+    "bbox": [
+     0,
+     311,
+     430,
+     177
+    ],
+    "touches_image_border": true,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": false,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c2-show-of-hands/layers/row_f0361.png",
+    "size": [
+     430,
+     488
+    ],
+    "coverage_share": 0.3119,
+    "bbox_fill": 0.846,
+    "fractional_alpha_share": 0.015,
+    "longest_straight_vertical_edge_px": 14,
+    "longest_straight_horizontal_edge_px": 40,
+    "bbox": [
+     0,
+     308,
+     430,
+     180
+    ],
+    "touches_image_border": true,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": false,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c2-show-of-hands/layers/row_f0391.png",
+    "size": [
+     430,
+     488
+    ],
+    "coverage_share": 0.309,
+    "bbox_fill": 0.815,
+    "fractional_alpha_share": 0.015,
+    "longest_straight_vertical_edge_px": 13,
+    "longest_straight_horizontal_edge_px": 83,
+    "bbox": [
+     0,
+     303,
+     430,
+     185
+    ],
+    "touches_image_border": true,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": false,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c2-show-of-hands/layers/row_f0421.png",
+    "size": [
+     430,
+     488
+    ],
+    "coverage_share": 0.3356,
+    "bbox_fill": 0.831,
+    "fractional_alpha_share": 0.022,
+    "longest_straight_vertical_edge_px": 15,
+    "longest_straight_horizontal_edge_px": 32,
+    "bbox": [
+     0,
+     291,
+     430,
+     197
+    ],
+    "touches_image_border": true,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": false,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c2-show-of-hands/layers/row_f0509.png",
+    "size": [
+     430,
+     488
+    ],
+    "coverage_share": 0.3902,
+    "bbox_fill": 0.713,
+    "fractional_alpha_share": 0.022,
+    "longest_straight_vertical_edge_px": 18,
+    "longest_straight_horizontal_edge_px": 19,
+    "bbox": [
+     0,
+     221,
+     430,
+     267
+    ],
+    "touches_image_border": true,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": false,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c2-show-of-hands/layers/row_f0539.png",
+    "size": [
+     430,
+     488
+    ],
+    "coverage_share": 0.382,
+    "bbox_fill": 0.828,
+    "fractional_alpha_share": 0.023,
+    "longest_straight_vertical_edge_px": 27,
+    "longest_straight_horizontal_edge_px": 29,
+    "bbox": [
+     0,
+     263,
+     430,
+     225
+    ],
+    "touches_image_border": true,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": false,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c2-show-of-hands/layers/row_f0569.png",
+    "size": [
+     430,
+     488
+    ],
+    "coverage_share": 0.3872,
+    "bbox_fill": 0.692,
+    "fractional_alpha_share": 0.025,
+    "longest_straight_vertical_edge_px": 16,
+    "longest_straight_horizontal_edge_px": 15,
+    "bbox": [
+     0,
+     215,
+     430,
+     273
+    ],
+    "touches_image_border": true,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": false,
+    "kind": "figure"
+   }
+  ],
+  "c3-slide": [
+   {
+    "file": "cells/c3-slide/layers/boy_f0070.png",
+    "size": [
+     141,
+     521
+    ],
+    "coverage_share": 0.484,
+    "bbox_fill": 0.521,
+    "fractional_alpha_share": 0.0,
+    "longest_straight_vertical_edge_px": 53,
+    "longest_straight_horizontal_edge_px": 12,
+    "bbox": [
+     4,
+     4,
+     133,
+     513
+    ],
+    "touches_image_border": false,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": true,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c3-slide/layers/boy_f0078.png",
+    "size": [
+     232,
+     482
+    ],
+    "coverage_share": 0.3846,
+    "bbox_fill": 0.405,
+    "fractional_alpha_share": 0.0,
+    "longest_straight_vertical_edge_px": 75,
+    "longest_straight_horizontal_edge_px": 44,
+    "bbox": [
+     4,
+     4,
+     224,
+     474
+    ],
+    "touches_image_border": false,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": true,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c3-slide/layers/boy_f0086.png",
+    "size": [
+     322,
+     471
+    ],
+    "coverage_share": 0.3179,
+    "bbox_fill": 0.332,
+    "fractional_alpha_share": 0.0,
+    "longest_straight_vertical_edge_px": 54,
+    "longest_straight_horizontal_edge_px": 39,
+    "bbox": [
+     4,
+     4,
+     314,
+     463
+    ],
+    "touches_image_border": false,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": true,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c3-slide/layers/boy_f0094.png",
+    "size": [
+     334,
+     473
+    ],
+    "coverage_share": 0.344,
+    "bbox_fill": 0.358,
+    "fractional_alpha_share": 0.0,
+    "longest_straight_vertical_edge_px": 46,
+    "longest_straight_horizontal_edge_px": 26,
+    "bbox": [
+     4,
+     4,
+     326,
+     465
+    ],
+    "touches_image_border": false,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": true,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c3-slide/layers/boy_f0102.png",
+    "size": [
+     275,
+     475
+    ],
+    "coverage_share": 0.4318,
+    "bbox_fill": 0.452,
+    "fractional_alpha_share": 0.0,
+    "longest_straight_vertical_edge_px": 74,
+    "longest_straight_horizontal_edge_px": 26,
+    "bbox": [
+     4,
+     4,
+     267,
+     467
+    ],
+    "touches_image_border": false,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": true,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c3-slide/layers/boy_f0110.png",
+    "size": [
+     244,
+     470
+    ],
+    "coverage_share": 0.4693,
+    "bbox_fill": 0.494,
+    "fractional_alpha_share": 0.0,
+    "longest_straight_vertical_edge_px": 81,
+    "longest_straight_horizontal_edge_px": 16,
+    "bbox": [
+     4,
+     4,
+     236,
+     462
+    ],
+    "touches_image_border": false,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": true,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c3-slide/layers/boy_f0118.png",
+    "size": [
+     255,
+     445
+    ],
+    "coverage_share": 0.4216,
+    "bbox_fill": 0.443,
+    "fractional_alpha_share": 0.0,
+    "longest_straight_vertical_edge_px": 49,
+    "longest_straight_horizontal_edge_px": 19,
+    "bbox": [
+     4,
+     4,
+     247,
+     437
+    ],
+    "touches_image_border": false,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": true,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c3-slide/layers/boy_f0126.png",
+    "size": [
+     229,
+     444
+    ],
+    "coverage_share": 0.4803,
+    "bbox_fill": 0.507,
+    "fractional_alpha_share": 0.0,
+    "longest_straight_vertical_edge_px": 37,
+    "longest_straight_horizontal_edge_px": 25,
+    "bbox": [
+     4,
+     4,
+     221,
+     436
+    ],
+    "touches_image_border": false,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": true,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c3-slide/layers/boy_f0134.png",
+    "size": [
+     205,
+     465
+    ],
+    "coverage_share": 0.5351,
+    "bbox_fill": 0.567,
+    "fractional_alpha_share": 0.0,
+    "longest_straight_vertical_edge_px": 65,
+    "longest_straight_horizontal_edge_px": 17,
+    "bbox": [
+     4,
+     4,
+     197,
+     457
+    ],
+    "touches_image_border": false,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": true,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c3-slide/layers/hands_f0070.png",
+    "size": [
+     141,
+     521
+    ],
+    "coverage_share": 0.0208,
+    "bbox_fill": 0.187,
+    "fractional_alpha_share": 0.0,
+    "longest_straight_vertical_edge_px": 28,
+    "longest_straight_horizontal_edge_px": 22,
+    "bbox": [
+     4,
+     72,
+     62,
+     132
+    ],
+    "touches_image_border": false,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": true,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c3-slide/layers/hands_f0078.png",
+    "size": [
+     232,
+     482
+    ],
+    "coverage_share": 0.0284,
+    "bbox_fill": 0.18,
+    "fractional_alpha_share": 0.0,
+    "longest_straight_vertical_edge_px": 13,
+    "longest_straight_horizontal_edge_px": 47,
+    "bbox": [
+     4,
+     69,
+     148,
+     119
+    ],
+    "touches_image_border": false,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": true,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c3-slide/layers/hands_f0086.png",
+    "size": [
+     322,
+     471
+    ],
+    "coverage_share": 0.0188,
+    "bbox_fill": 0.183,
+    "fractional_alpha_share": 0.0,
+    "longest_straight_vertical_edge_px": 15,
+    "longest_straight_horizontal_edge_px": 39,
+    "bbox": [
+     4,
+     83,
+     161,
+     97
+    ],
+    "touches_image_border": false,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": true,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c3-slide/layers/hands_f0094.png",
+    "size": [
+     334,
+     473
+    ],
+    "coverage_share": 0.0041,
+    "bbox_fill": 0.407,
+    "fractional_alpha_share": 0.0,
+    "longest_straight_vertical_edge_px": 25,
+    "longest_straight_horizontal_edge_px": 8,
+    "bbox": [
+     164,
+     159,
+     19,
+     83
+    ],
+    "touches_image_border": false,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": true,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c3-slide/layers/hands_f0102.png",
+    "size": [
+     275,
+     475
+    ],
+    "coverage_share": 0.0423,
+    "bbox_fill": 0.13,
+    "fractional_alpha_share": 0.0,
+    "longest_straight_vertical_edge_px": 74,
+    "longest_straight_horizontal_edge_px": 21,
+    "bbox": [
+     4,
+     74,
+     155,
+     274
+    ],
+    "touches_image_border": false,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": true,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c3-slide/layers/hands_f0110.png",
+    "size": [
+     244,
+     470
+    ],
+    "coverage_share": 0.0332,
+    "bbox_fill": 0.188,
+    "fractional_alpha_share": 0.0,
+    "longest_straight_vertical_edge_px": 81,
+    "longest_straight_horizontal_edge_px": 12,
+    "bbox": [
+     4,
+     80,
+     124,
+     163
+    ],
+    "touches_image_border": false,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": true,
+    "flag_hard_edge_only": true,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c3-slide/layers/hands_f0118.png",
+    "size": [
+     255,
+     445
+    ],
+    "coverage_share": 0.0444,
+    "bbox_fill": 0.345,
+    "fractional_alpha_share": 0.0,
+    "longest_straight_vertical_edge_px": 49,
+    "longest_straight_horizontal_edge_px": 18,
+    "bbox": [
+     4,
+     83,
+     114,
+     128
+    ],
+    "touches_image_border": false,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": true,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c3-slide/layers/hands_f0126.png",
+    "size": [
+     229,
+     444
+    ],
+    "coverage_share": 0.04,
+    "bbox_fill": 0.485,
+    "fractional_alpha_share": 0.0,
+    "longest_straight_vertical_edge_px": 34,
+    "longest_straight_horizontal_edge_px": 13,
+    "bbox": [
+     4,
+     96,
+     75,
+     112
+    ],
+    "touches_image_border": false,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": true,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c3-slide/layers/hands_f0134.png",
+    "size": [
+     205,
+     465
+    ],
+    "coverage_share": 0.0178,
+    "bbox_fill": 0.424,
+    "fractional_alpha_share": 0.0,
+    "longest_straight_vertical_edge_px": 24,
+    "longest_straight_horizontal_edge_px": 15,
+    "bbox": [
+     4,
+     122,
+     40,
+     100
+    ],
+    "touches_image_border": false,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": true,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c3-slide/layers/panel_wide.png",
+    "size": [
+     484,
+     960
+    ],
+    "coverage_share": 0.9876,
+    "bbox_fill": 1.0,
+    "fractional_alpha_share": 0.004,
+    "longest_straight_vertical_edge_px": 960,
+    "longest_straight_horizontal_edge_px": 0,
+    "bbox": [
+     4,
+     0,
+     478,
+     960
+    ],
+    "touches_image_border": true,
+    "flag_rectangular_plate": true,
+    "flag_straight_edge": true,
+    "flag_hard_edge_only": true,
+    "kind": "handmade layer (rectangles expected)"
+   },
+   {
+    "file": "cells/c3-slide/layers/wall_standing_wide.png",
+    "size": [
+     960,
+     960
+    ],
+    "coverage_share": 0.499,
+    "bbox_fill": 0.499,
+    "fractional_alpha_share": 0.004,
+    "longest_straight_vertical_edge_px": 960,
+    "longest_straight_horizontal_edge_px": 0,
+    "bbox": [
+     0,
+     0,
+     960,
+     960
+    ],
+    "touches_image_border": true,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": true,
+    "flag_hard_edge_only": true,
+    "kind": "handmade layer (rectangles expected)"
+   }
+  ],
+  "c4-another-comes-in": [
+   {
+    "file": "cells/c4-another-comes-in/layers/children-1951_cutout_i000.png",
+    "size": [
+     960,
+     960
+    ],
+    "coverage_share": 0.1166,
+    "bbox_fill": 0.652,
+    "fractional_alpha_share": 0.017,
+    "longest_straight_vertical_edge_px": 27,
+    "longest_straight_horizontal_edge_px": 85,
+    "bbox": [
+     167,
+     468,
+     359,
+     459
+    ],
+    "touches_image_border": false,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": false,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c4-another-comes-in/layers/children-1951_cutout_i020.png",
+    "size": [
+     960,
+     960
+    ],
+    "coverage_share": 0.1802,
+    "bbox_fill": 0.759,
+    "fractional_alpha_share": 0.011,
+    "longest_straight_vertical_edge_px": 36,
+    "longest_straight_horizontal_edge_px": 80,
+    "bbox": [
+     30,
+     474,
+     453,
+     483
+    ],
+    "touches_image_border": false,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": false,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c4-another-comes-in/layers/children-1951_cutout_i039.png",
+    "size": [
+     960,
+     960
+    ],
+    "coverage_share": 0.1926,
+    "bbox_fill": 0.79,
+    "fractional_alpha_share": 0.009,
+    "longest_straight_vertical_edge_px": 35,
+    "longest_straight_horizontal_edge_px": 315,
+    "bbox": [
+     0,
+     477,
+     468,
+     480
+    ],
+    "touches_image_border": true,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": true,
+    "flag_hard_edge_only": true,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c4-another-comes-in/layers/toddler-1938_cutout_i000.png",
+    "size": [
+     960,
+     960
+    ],
+    "coverage_share": 0.1208,
+    "bbox_fill": 0.558,
+    "fractional_alpha_share": 0.031,
+    "longest_straight_vertical_edge_px": 96,
+    "longest_straight_horizontal_edge_px": 52,
+    "bbox": [
+     68,
+     361,
+     333,
+     599
+    ],
+    "touches_image_border": true,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": false,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c4-another-comes-in/layers/toddler-1938_cutout_i029.png",
+    "size": [
+     960,
+     960
+    ],
+    "coverage_share": 0.1343,
+    "bbox_fill": 0.652,
+    "fractional_alpha_share": 0.021,
+    "longest_straight_vertical_edge_px": 94,
+    "longest_straight_horizontal_edge_px": 54,
+    "bbox": [
+     97,
+     335,
+     304,
+     625
+    ],
+    "touches_image_border": true,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": false,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c4-another-comes-in/layers/toddler-1938_cutout_i058.png",
+    "size": [
+     960,
+     960
+    ],
+    "coverage_share": 0.1234,
+    "bbox_fill": 0.625,
+    "fractional_alpha_share": 0.024,
+    "longest_straight_vertical_edge_px": 141,
+    "longest_straight_horizontal_edge_px": 52,
+    "bbox": [
+     110,
+     335,
+     291,
+     625
+    ],
+    "touches_image_border": true,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": false,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c4-another-comes-in/layers/wall_rgba.png",
+    "size": [
+     960,
+     960
+    ],
+    "coverage_share": 0.5285,
+    "bbox_fill": 0.532,
+    "fractional_alpha_share": 0.03,
+    "longest_straight_vertical_edge_px": 955,
+    "longest_straight_horizontal_edge_px": 447,
+    "bbox": [
+     2,
+     0,
+     958,
+     955
+    ],
+    "touches_image_border": true,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": true,
+    "flag_hard_edge_only": false,
+    "kind": "handmade layer (rectangles expected)"
+   },
+   {
+    "file": "cells/c4-another-comes-in/layers/youth-1949_cutout_i000.png",
+    "size": [
+     960,
+     960
+    ],
+    "coverage_share": 0.1328,
+    "bbox_fill": 0.562,
+    "fractional_alpha_share": 0.025,
+    "longest_straight_vertical_edge_px": 160,
+    "longest_straight_horizontal_edge_px": 56,
+    "bbox": [
+     120,
+     288,
+     324,
+     672
+    ],
+    "touches_image_border": true,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": false,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c4-another-comes-in/layers/youth-1949_cutout_i022.png",
+    "size": [
+     960,
+     960
+    ],
+    "coverage_share": 0.1634,
+    "bbox_fill": 0.744,
+    "fractional_alpha_share": 0.014,
+    "longest_straight_vertical_edge_px": 61,
+    "longest_straight_horizontal_edge_px": 32,
+    "bbox": [
+     0,
+     288,
+     301,
+     672
+    ],
+    "touches_image_border": true,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": false,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c4-another-comes-in/layers/youth-1949_cutout_i043.png",
+    "size": [
+     960,
+     960
+    ],
+    "coverage_share": 0.2244,
+    "bbox_fill": 0.6,
+    "fractional_alpha_share": 0.013,
+    "longest_straight_vertical_edge_px": 55,
+    "longest_straight_horizontal_edge_px": 38,
+    "bbox": [
+     0,
+     273,
+     502,
+     687
+    ],
+    "touches_image_border": true,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": false,
+    "kind": "figure"
+   }
+  ],
+  "c5-second-gap": [
+   {
+    "file": "cells/c5-second-gap/layers/boy2_f0150.png",
+    "size": [
+     196,
+     532
+    ],
+    "coverage_share": 0.5808,
+    "bbox_fill": 0.581,
+    "fractional_alpha_share": 0.0,
+    "longest_straight_vertical_edge_px": 60,
+    "longest_straight_horizontal_edge_px": 29,
+    "bbox": [
+     0,
+     0,
+     196,
+     532
+    ],
+    "touches_image_border": true,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": true,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c5-second-gap/layers/boy2_f0158.png",
+    "size": [
+     166,
+     534
+    ],
+    "coverage_share": 0.62,
+    "bbox_fill": 0.62,
+    "fractional_alpha_share": 0.0,
+    "longest_straight_vertical_edge_px": 45,
+    "longest_straight_horizontal_edge_px": 14,
+    "bbox": [
+     0,
+     0,
+     166,
+     534
+    ],
+    "touches_image_border": true,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": true,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c5-second-gap/layers/boy2_f0166.png",
+    "size": [
+     194,
+     542
+    ],
+    "coverage_share": 0.5086,
+    "bbox_fill": 0.509,
+    "fractional_alpha_share": 0.0,
+    "longest_straight_vertical_edge_px": 76,
+    "longest_straight_horizontal_edge_px": 21,
+    "bbox": [
+     0,
+     0,
+     194,
+     542
+    ],
+    "touches_image_border": true,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": true,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c5-second-gap/layers/boy2_f0174.png",
+    "size": [
+     240,
+     551
+    ],
+    "coverage_share": 0.3751,
+    "bbox_fill": 0.375,
+    "fractional_alpha_share": 0.0,
+    "longest_straight_vertical_edge_px": 108,
+    "longest_straight_horizontal_edge_px": 20,
+    "bbox": [
+     0,
+     0,
+     240,
+     551
+    ],
+    "touches_image_border": true,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": true,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c5-second-gap/layers/boy2_f0182.png",
+    "size": [
+     258,
+     554
+    ],
+    "coverage_share": 0.3482,
+    "bbox_fill": 0.348,
+    "fractional_alpha_share": 0.0,
+    "longest_straight_vertical_edge_px": 82,
+    "longest_straight_horizontal_edge_px": 24,
+    "bbox": [
+     0,
+     0,
+     258,
+     554
+    ],
+    "touches_image_border": true,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": true,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c5-second-gap/layers/boy2_f0190.png",
+    "size": [
+     274,
+     551
+    ],
+    "coverage_share": 0.3346,
+    "bbox_fill": 0.335,
+    "fractional_alpha_share": 0.0,
+    "longest_straight_vertical_edge_px": 37,
+    "longest_straight_horizontal_edge_px": 27,
+    "bbox": [
+     0,
+     0,
+     274,
+     551
+    ],
+    "touches_image_border": true,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": true,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c5-second-gap/layers/boy2_f0198.png",
+    "size": [
+     295,
+     546
+    ],
+    "coverage_share": 0.3475,
+    "bbox_fill": 0.347,
+    "fractional_alpha_share": 0.0,
+    "longest_straight_vertical_edge_px": 100,
+    "longest_straight_horizontal_edge_px": 27,
+    "bbox": [
+     0,
+     0,
+     295,
+     546
+    ],
+    "touches_image_border": true,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": true,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c5-second-gap/layers/boy2_f0206.png",
+    "size": [
+     326,
+     543
+    ],
+    "coverage_share": 0.3227,
+    "bbox_fill": 0.323,
+    "fractional_alpha_share": 0.0,
+    "longest_straight_vertical_edge_px": 63,
+    "longest_straight_horizontal_edge_px": 35,
+    "bbox": [
+     0,
+     0,
+     326,
+     543
+    ],
+    "touches_image_border": true,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": true,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c5-second-gap/layers/boy2_f0214.png",
+    "size": [
+     251,
+     545
+    ],
+    "coverage_share": 0.3213,
+    "bbox_fill": 0.321,
+    "fractional_alpha_share": 0.0,
+    "longest_straight_vertical_edge_px": 115,
+    "longest_straight_horizontal_edge_px": 52,
+    "bbox": [
+     0,
+     0,
+     251,
+     545
+    ],
+    "touches_image_border": true,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": true,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c5-second-gap/layers/boy2_f0222.png",
+    "size": [
+     211,
+     536
+    ],
+    "coverage_share": 0.4211,
+    "bbox_fill": 0.421,
+    "fractional_alpha_share": 0.0,
+    "longest_straight_vertical_edge_px": 59,
+    "longest_straight_horizontal_edge_px": 30,
+    "bbox": [
+     0,
+     0,
+     211,
+     536
+    ],
+    "touches_image_border": true,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": true,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c5-second-gap/layers/boy2_f0230.png",
+    "size": [
+     216,
+     542
+    ],
+    "coverage_share": 0.4198,
+    "bbox_fill": 0.42,
+    "fractional_alpha_share": 0.0,
+    "longest_straight_vertical_edge_px": 44,
+    "longest_straight_horizontal_edge_px": 21,
+    "bbox": [
+     0,
+     0,
+     216,
+     542
+    ],
+    "touches_image_border": true,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": true,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c5-second-gap/layers/boy2_f0238.png",
+    "size": [
+     171,
+     550
+    ],
+    "coverage_share": 0.4972,
+    "bbox_fill": 0.497,
+    "fractional_alpha_share": 0.0,
+    "longest_straight_vertical_edge_px": 76,
+    "longest_straight_horizontal_edge_px": 19,
+    "bbox": [
+     0,
+     0,
+     171,
+     550
+    ],
+    "touches_image_border": true,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": true,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c5-second-gap/layers/boy2_f0246.png",
+    "size": [
+     211,
+     543
+    ],
+    "coverage_share": 0.3876,
+    "bbox_fill": 0.388,
+    "fractional_alpha_share": 0.0,
+    "longest_straight_vertical_edge_px": 91,
+    "longest_straight_horizontal_edge_px": 16,
+    "bbox": [
+     0,
+     0,
+     211,
+     543
+    ],
+    "touches_image_border": true,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": true,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c5-second-gap/layers/ring_left.png",
+    "size": [
+     960,
+     960
+    ],
+    "coverage_share": 0.0084,
+    "bbox_fill": 0.952,
+    "fractional_alpha_share": 0.026,
+    "longest_straight_vertical_edge_px": 50,
+    "longest_straight_horizontal_edge_px": 77,
+    "bbox": [
+     89,
+     438,
+     80,
+     101
+    ],
+    "touches_image_border": false,
+    "flag_rectangular_plate": true,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": false,
+    "kind": "handmade layer (rectangles expected)"
+   },
+   {
+    "file": "cells/c5-second-gap/layers/ring_lower.png",
+    "size": [
+     960,
+     960
+    ],
+    "coverage_share": 0.0447,
+    "bbox_fill": 0.168,
+    "fractional_alpha_share": 0.035,
+    "longest_straight_vertical_edge_px": 7,
+    "longest_straight_horizontal_edge_px": 75,
+    "bbox": [
+     94,
+     540,
+     772,
+     318
+    ],
+    "touches_image_border": false,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": false,
+    "kind": "handmade layer (rectangles expected)"
+   },
+   {
+    "file": "cells/c5-second-gap/layers/ring_right.png",
+    "size": [
+     960,
+     960
+    ],
+    "coverage_share": 0.0084,
+    "bbox_fill": 0.952,
+    "fractional_alpha_share": 0.026,
+    "longest_straight_vertical_edge_px": 50,
+    "longest_straight_horizontal_edge_px": 77,
+    "bbox": [
+     791,
+     438,
+     80,
+     101
+    ],
+    "touches_image_border": false,
+    "flag_rectangular_plate": true,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": false,
+    "kind": "handmade layer (rectangles expected)"
+   },
+   {
+    "file": "cells/c5-second-gap/layers/ring_upper.png",
+    "size": [
+     960,
+     960
+    ],
+    "coverage_share": 0.0536,
+    "bbox_fill": 0.189,
+    "fractional_alpha_share": 0.027,
+    "longest_straight_vertical_edge_px": 8,
+    "longest_straight_horizontal_edge_px": 77,
+    "bbox": [
+     91,
+     102,
+     778,
+     336
+    ],
+    "touches_image_border": false,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": false,
+    "kind": "handmade layer (rectangles expected)"
+   },
+   {
+    "file": "cells/c5-second-gap/layers/walker/w00.png",
+    "size": [
+     241,
+     153
+    ],
+    "coverage_share": 0.4597,
+    "bbox_fill": 0.502,
+    "fractional_alpha_share": 0.213,
+    "longest_straight_vertical_edge_px": 14,
+    "longest_straight_horizontal_edge_px": 46,
+    "bbox": [
+     4,
+     4,
+     233,
+     145
+    ],
+    "touches_image_border": false,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": false,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c5-second-gap/layers/walker/w01.png",
+    "size": [
+     241,
+     153
+    ],
+    "coverage_share": 0.4596,
+    "bbox_fill": 0.502,
+    "fractional_alpha_share": 0.213,
+    "longest_straight_vertical_edge_px": 14,
+    "longest_straight_horizontal_edge_px": 46,
+    "bbox": [
+     4,
+     4,
+     233,
+     145
+    ],
+    "touches_image_border": false,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": false,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c5-second-gap/layers/walker/w02.png",
+    "size": [
+     241,
+     153
+    ],
+    "coverage_share": 0.4565,
+    "bbox_fill": 0.498,
+    "fractional_alpha_share": 0.209,
+    "longest_straight_vertical_edge_px": 15,
+    "longest_straight_horizontal_edge_px": 42,
+    "bbox": [
+     4,
+     4,
+     233,
+     145
+    ],
+    "touches_image_border": false,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": false,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c5-second-gap/layers/walker/w03.png",
+    "size": [
+     250,
+     153
+    ],
+    "coverage_share": 0.4462,
+    "bbox_fill": 0.486,
+    "fractional_alpha_share": 0.222,
+    "longest_straight_vertical_edge_px": 11,
+    "longest_straight_horizontal_edge_px": 40,
+    "bbox": [
+     4,
+     4,
+     242,
+     145
+    ],
+    "touches_image_border": false,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": false,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c5-second-gap/layers/walker/w04.png",
+    "size": [
+     254,
+     153
+    ],
+    "coverage_share": 0.4384,
+    "bbox_fill": 0.478,
+    "fractional_alpha_share": 0.227,
+    "longest_straight_vertical_edge_px": 19,
+    "longest_straight_horizontal_edge_px": 43,
+    "bbox": [
+     4,
+     4,
+     246,
+     145
+    ],
+    "touches_image_border": false,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": false,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c5-second-gap/layers/walker/w05.png",
+    "size": [
+     261,
+     152
+    ],
+    "coverage_share": 0.4332,
+    "bbox_fill": 0.472,
+    "fractional_alpha_share": 0.224,
+    "longest_straight_vertical_edge_px": 15,
+    "longest_straight_horizontal_edge_px": 57,
+    "bbox": [
+     4,
+     4,
+     253,
+     144
+    ],
+    "touches_image_border": false,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": false,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c5-second-gap/layers/walker/w06.png",
+    "size": [
+     270,
+     152
+    ],
+    "coverage_share": 0.4241,
+    "bbox_fill": 0.461,
+    "fractional_alpha_share": 0.234,
+    "longest_straight_vertical_edge_px": 14,
+    "longest_straight_horizontal_edge_px": 37,
+    "bbox": [
+     4,
+     4,
+     262,
+     144
+    ],
+    "touches_image_border": false,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": false,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c5-second-gap/layers/walker/w07.png",
+    "size": [
+     270,
+     152
+    ],
+    "coverage_share": 0.4244,
+    "bbox_fill": 0.462,
+    "fractional_alpha_share": 0.234,
+    "longest_straight_vertical_edge_px": 14,
+    "longest_straight_horizontal_edge_px": 38,
+    "bbox": [
+     4,
+     4,
+     262,
+     144
+    ],
+    "touches_image_border": false,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": false,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c5-second-gap/layers/walker/w08.png",
+    "size": [
+     275,
+     151
+    ],
+    "coverage_share": 0.4263,
+    "bbox_fill": 0.464,
+    "fractional_alpha_share": 0.241,
+    "longest_straight_vertical_edge_px": 20,
+    "longest_straight_horizontal_edge_px": 58,
+    "bbox": [
+     4,
+     4,
+     267,
+     143
+    ],
+    "touches_image_border": false,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": false,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c5-second-gap/layers/walker/w09.png",
+    "size": [
+     275,
+     151
+    ],
+    "coverage_share": 0.4335,
+    "bbox_fill": 0.471,
+    "fractional_alpha_share": 0.23,
+    "longest_straight_vertical_edge_px": 24,
+    "longest_straight_horizontal_edge_px": 49,
+    "bbox": [
+     4,
+     4,
+     267,
+     143
+    ],
+    "touches_image_border": false,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": false,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c5-second-gap/layers/walker/w10.png",
+    "size": [
+     281,
+     152
+    ],
+    "coverage_share": 0.4256,
+    "bbox_fill": 0.462,
+    "fractional_alpha_share": 0.216,
+    "longest_straight_vertical_edge_px": 27,
+    "longest_straight_horizontal_edge_px": 46,
+    "bbox": [
+     4,
+     4,
+     273,
+     144
+    ],
+    "touches_image_border": false,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": false,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c5-second-gap/layers/walker/w11.png",
+    "size": [
+     272,
+     152
+    ],
+    "coverage_share": 0.4222,
+    "bbox_fill": 0.459,
+    "fractional_alpha_share": 0.223,
+    "longest_straight_vertical_edge_px": 22,
+    "longest_straight_horizontal_edge_px": 39,
+    "bbox": [
+     4,
+     4,
+     264,
+     144
+    ],
+    "touches_image_border": false,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": false,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c5-second-gap/layers/walker/w12.png",
+    "size": [
+     272,
+     152
+    ],
+    "coverage_share": 0.4226,
+    "bbox_fill": 0.46,
+    "fractional_alpha_share": 0.223,
+    "longest_straight_vertical_edge_px": 21,
+    "longest_straight_horizontal_edge_px": 39,
+    "bbox": [
+     4,
+     4,
+     264,
+     144
+    ],
+    "touches_image_border": false,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": false,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c5-second-gap/layers/walker/w13.png",
+    "size": [
+     270,
+     152
+    ],
+    "coverage_share": 0.4036,
+    "bbox_fill": 0.439,
+    "fractional_alpha_share": 0.233,
+    "longest_straight_vertical_edge_px": 15,
+    "longest_straight_horizontal_edge_px": 25,
+    "bbox": [
+     4,
+     4,
+     262,
+     144
+    ],
+    "touches_image_border": false,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": false,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c5-second-gap/layers/walker/w14.png",
+    "size": [
+     261,
+     154
+    ],
+    "coverage_share": 0.4073,
+    "bbox_fill": 0.443,
+    "fractional_alpha_share": 0.226,
+    "longest_straight_vertical_edge_px": 17,
+    "longest_straight_horizontal_edge_px": 25,
+    "bbox": [
+     4,
+     4,
+     253,
+     146
+    ],
+    "touches_image_border": false,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": false,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c5-second-gap/layers/walker/w15.png",
+    "size": [
+     248,
+     156
+    ],
+    "coverage_share": 0.413,
+    "bbox_fill": 0.45,
+    "fractional_alpha_share": 0.219,
+    "longest_straight_vertical_edge_px": 24,
+    "longest_straight_horizontal_edge_px": 22,
+    "bbox": [
+     4,
+     4,
+     240,
+     148
+    ],
+    "touches_image_border": false,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": false,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c5-second-gap/layers/walker/w16.png",
+    "size": [
+     227,
+     181
+    ],
+    "coverage_share": 0.3658,
+    "bbox_fill": 0.397,
+    "fractional_alpha_share": 0.263,
+    "longest_straight_vertical_edge_px": 20,
+    "longest_straight_horizontal_edge_px": 24,
+    "bbox": [
+     4,
+     4,
+     219,
+     173
+    ],
+    "touches_image_border": false,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": false,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c5-second-gap/layers/walker/w17.png",
+    "size": [
+     230,
+     158
+    ],
+    "coverage_share": 0.4375,
+    "bbox_fill": 0.477,
+    "fractional_alpha_share": 0.213,
+    "longest_straight_vertical_edge_px": 34,
+    "longest_straight_horizontal_edge_px": 20,
+    "bbox": [
+     4,
+     4,
+     222,
+     150
+    ],
+    "touches_image_border": false,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": false,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c5-second-gap/layers/walker/w18.png",
+    "size": [
+     226,
+     158
+    ],
+    "coverage_share": 0.4575,
+    "bbox_fill": 0.5,
+    "fractional_alpha_share": 0.218,
+    "longest_straight_vertical_edge_px": 33,
+    "longest_straight_horizontal_edge_px": 18,
+    "bbox": [
+     4,
+     4,
+     218,
+     150
+    ],
+    "touches_image_border": false,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": false,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c5-second-gap/layers/walker/w19.png",
+    "size": [
+     230,
+     159
+    ],
+    "coverage_share": 0.4442,
+    "bbox_fill": 0.485,
+    "fractional_alpha_share": 0.208,
+    "longest_straight_vertical_edge_px": 31,
+    "longest_straight_horizontal_edge_px": 31,
+    "bbox": [
+     4,
+     4,
+     222,
+     151
+    ],
+    "touches_image_border": false,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": false,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c5-second-gap/layers/walker/w20.png",
+    "size": [
+     227,
+     162
+    ],
+    "coverage_share": 0.4392,
+    "bbox_fill": 0.479,
+    "fractional_alpha_share": 0.226,
+    "longest_straight_vertical_edge_px": 17,
+    "longest_straight_horizontal_edge_px": 29,
+    "bbox": [
+     4,
+     4,
+     219,
+     154
+    ],
+    "touches_image_border": false,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": false,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c5-second-gap/layers/walker/w21.png",
+    "size": [
+     233,
+     161
+    ],
+    "coverage_share": 0.4059,
+    "bbox_fill": 0.442,
+    "fractional_alpha_share": 0.235,
+    "longest_straight_vertical_edge_px": 16,
+    "longest_straight_horizontal_edge_px": 35,
+    "bbox": [
+     4,
+     4,
+     225,
+     153
+    ],
+    "touches_image_border": false,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": false,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c5-second-gap/layers/walker/w22.png",
+    "size": [
+     234,
+     153
+    ],
+    "coverage_share": 0.4231,
+    "bbox_fill": 0.462,
+    "fractional_alpha_share": 0.235,
+    "longest_straight_vertical_edge_px": 16,
+    "longest_straight_horizontal_edge_px": 35,
+    "bbox": [
+     4,
+     4,
+     226,
+     145
+    ],
+    "touches_image_border": false,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": false,
+    "kind": "figure"
+   },
+   {
+    "file": "cells/c5-second-gap/layers/walker/w23.png",
+    "size": [
+     240,
+     160
+    ],
+    "coverage_share": 0.3976,
+    "bbox_fill": 0.433,
+    "fractional_alpha_share": 0.225,
+    "longest_straight_vertical_edge_px": 11,
+    "longest_straight_horizontal_edge_px": 32,
+    "bbox": [
+     4,
+     4,
+     232,
+     152
+    ],
+    "touches_image_border": false,
+    "flag_rectangular_plate": false,
+    "flag_straight_edge": false,
+    "flag_hard_edge_only": false,
+    "kind": "figure"
+   }
+  ]
+ }
+}

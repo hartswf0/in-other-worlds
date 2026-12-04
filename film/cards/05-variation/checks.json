@@ -1,0 +1,353 @@
+{
+ "file": {
+  "bytes": 7454624,
+  "decoded_frames": 1536,
+  "seconds": 64.0
+ },
+ "B3_disc": {
+  "evidence": "measured on decoded frames, every frame where the disc is in shot, 4 px inside its edge",
+  "worst_levels": 13.0,
+  "at_frame": 246,
+  "pixels": 133172324,
+  "pixels_over_6": 375,
+  "frames_sampled": 1286,
+  "frames_with_any_pixel_over_6": 53,
+  "bar": 6
+ },
+ "B3_ring_interior": {
+  "evidence": "measured on decoded frames, visible crescent of every ring, 4 px clear of edges",
+  "worst_levels": 21.0,
+  "at_frame": 1136,
+  "pixels": 25706554,
+  "pixels_over_6": 755,
+  "frames_sampled": 1104,
+  "frames_with_any_pixel_over_6": 146,
+  "bar": 6
+ },
+ "B5_disc_fit": {
+  "evidence": "measured: ochre mask centroid and area radius on every decoded wide frame",
+  "wide_frames": 671,
+  "worst_px": 0.6362113434970524,
+  "at_frame": 1494,
+  "bar": 2
+ },
+ "B3_ending": {
+  "evidence": "measured: decoded frames 1416-1499 against a fresh stage.py render (per-frame mean and 99.9th percentile of the absolute level difference)",
+  "worst_frame_mean": 1.1385546922683716,
+  "worst_frame_p999": 16.0,
+  "note": "differences sit on the ring and disc edges (4:2:0 chroma); interiors are covered by B3_disc and B3_ring_interior"
+ },
+ "disc_identical_rendered": {
+  "evidence": "measured on rendered frames before encoding",
+  "wide_frames": 671,
+  "interior_identical_to_first_wide_frame": 671,
+  "interior_max_levels_from_ochre": 0,
+  "interior_is": "r - 4 px",
+  "edge_band_differs_frames": 531,
+  "edge_band_differs_runs": [
+   [
+    312,
+    335
+   ],
+   [
+    444,
+    479
+   ],
+   [
+    564,
+    647
+   ],
+   [
+    700,
+    771
+   ],
+   [
+    799,
+    825
+   ],
+   [
+    870,
+    943
+   ],
+   [
+    1140,
+    1175
+   ],
+   [
+    1232,
+    1271
+   ],
+   [
+    1398,
+    1535
+   ]
+  ],
+  "note": "the edge band (r-2 to r+1.5) changes when a ring or body lies directly behind the rim; the interior never changes"
+ },
+ "B5_ring_count": {
+  "evidence": "structurally verified (stage.RING_EMIT) and measured (leftmost edge pixel of each ring on the last frame of the cell, through its camera)",
+  "per_cell": {
+   "as-it-was": {
+    "rings_emitted_in_cell": 1,
+    "last_frame": 311,
+    "green_ring_edges_on_it": 1,
+    "new_in_cell_measured": 1
+   },
+   "let-go": {
+    "rings_emitted_in_cell": 0,
+    "last_frame": 599,
+    "green_ring_edges_on_it": 1,
+    "new_in_cell_measured": 0
+   },
+   "other-bodies": {
+    "rings_emitted_in_cell": 1,
+    "last_frame": 887,
+    "green_ring_edges_on_it": 2,
+    "new_in_cell_measured": 1
+   },
+   "chorus": {
+    "rings_emitted_in_cell": 1,
+    "last_frame": 1175,
+    "green_ring_edges_on_it": 3,
+    "new_in_cell_measured": 1
+   },
+   "world-otherwise": {
+    "rings_emitted_in_cell": 1,
+    "last_frame": 1415,
+    "green_ring_edges_on_it": 4,
+    "new_in_cell_measured": 1
+   }
+  },
+  "expected": [
+   1,
+   0,
+   1,
+   1,
+   1
+  ]
+ },
+ "B5_last_frame_vs_card": {
+  "evidence": "measured: least-squares circle on stroke centres (row and column runs of dark pixels within 75 degrees of due left, 7 px of the prior), the same code on the film last frame and on ref/card.png scaled to 960 (build/tune_refit.py fit_all). The two largest rings are not exact circles on the plate; a fit over a wider arc differs by up to 7 px",
+  "stroke_width_px_at_left": {
+   "film": [
+    10.0,
+    10.0,
+    11.0,
+    10.0
+   ],
+   "card": [
+    10.0,
+    10.0,
+    11.0,
+    11.0
+   ]
+  },
+  "rings_left_to_right": [
+   {
+    "film_fit": [
+     328.9,
+     419.3,
+     195.3
+    ],
+    "card_fit": [
+     328.5,
+     419.9,
+     194.7
+    ],
+    "points": [
+     668,
+     672
+    ],
+    "d_centre_px": 0.7,
+    "d_radius_px": 0.6
+   },
+   {
+    "film_fit": [
+     435.5,
+     419.0,
+     191.1
+    ],
+    "card_fit": [
+     435.3,
+     419.6,
+     190.6
+    ],
+    "points": [
+     653,
+     651
+    ],
+    "d_centre_px": 0.7,
+    "d_radius_px": 0.5
+   },
+   {
+    "film_fit": [
+     541.0,
+     416.3,
+     168.8
+    ],
+    "card_fit": [
+     541.3,
+     416.8,
+     168.8
+    ],
+    "points": [
+     574,
+     575
+    ],
+    "d_centre_px": 0.6,
+    "d_radius_px": 0.0
+   },
+   {
+    "film_fit": [
+     644.4,
+     412.6,
+     145.8
+    ],
+    "card_fit": [
+     644.8,
+     413.1,
+     145.8
+    ],
+    "points": [
+     491,
+     491
+    ],
+    "d_centre_px": 0.7,
+    "d_radius_px": 0.0
+   }
+  ],
+  "disc_film": [
+   701.0,
+   409.0,
+   111.87610573591142
+  ],
+  "disc_card": [
+   702.9780501143482,
+   410.692776175798,
+   113.15904781059945
+  ],
+  "bar_px": 8,
+  "colours": {
+   "paper_film": [
+    251.0,
+    244.0,
+    232.0
+   ],
+   "paper_card": [
+    251.0,
+    243.0,
+    234.0
+   ],
+   "ochre_film": [
+    191.0,
+    137.0,
+    40.0
+   ],
+   "ochre_card": [
+    190.0,
+    136.0,
+    38.0
+   ],
+   "ring_interior_film": [
+    250.0,
+    241.0,
+    222.0
+   ],
+   "ring_interior_card": [
+    251.0,
+    240.0,
+    221.0
+   ],
+   "oldest_ring_interior_film": [
+    250.0,
+    243.0,
+    228.0
+   ],
+   "oldest_ring_interior_card": [
+    249.0,
+    244.0,
+    234.0
+   ],
+   "green_film": 10.666666666666666,
+   "green_card": 14.333333333333334,
+   "bar_levels": 12
+  }
+ },
+ "B2_parting_close": {
+  "evidence": "structurally verified from build/cell2_recut.json and the engine arcs; whether it reads is perceptually judged from frames-r1 strips",
+  "close_frames": [
+   336,
+   443
+  ],
+  "body_length_px_min": 326.1,
+  "body_length_share_of_frame_min": 0.34,
+  "first_frame_body_centre_120px_clear_of_old_arc": 404,
+  "close_frames_after_that": 40,
+  "distinct_poses_in_close": 25,
+  "longest_pose_hold_frames": 6,
+  "bar": "body at least a third of the frame; the change follows the body over at least 24 frames"
+ },
+ "B1_no_type_before_1500": {
+  "evidence": "structurally verified: text-drawing calls in build scripts (all are in debug contact sheets, none in a scene renderer); frames looked at on contact sheets (perceptually judged)",
+  "text_calls": [
+   "cells/as-it-was/build/01_cut_diver.py:68",
+   "cells/as-it-was/build/02_cut_rest.py:12",
+   "cells/other-bodies/build/01_cut.py:61",
+   "cells/other-bodies/build/05_proof.py:26"
+  ]
+ },
+ "B6_sound": {
+  "evidence": "measured on the audio decoded from film.mp4 (waveform and spectrum); nobody listened",
+  "seconds": 64.0,
+  "min_10ms_block_dbfs": -49.1,
+  "longest_run_below_minus60_s": 0.0,
+  "high_band_2500_7000Hz_db_at_splashes": {
+   "212": {
+    "before_12f": -49.6,
+    "after_12f": -33.8
+   },
+   "805": {
+    "before_12f": -108.4,
+    "after_12f": -38.6
+   },
+   "1100": {
+    "before_12f": -96.5,
+    "after_12f": -34.3
+   },
+   "1354": {
+    "before_12f": -49.3,
+    "after_12f": -35.1
+   }
+  },
+  "cell2_high_band_max_any_12f_window": -43.9,
+  "cell2_high_band_median": -53.15,
+  "level_across_cuts": {
+   "312": {
+    "before_200ms_dbfs": -36.3,
+    "after_200ms_dbfs": -36.2,
+    "min_10ms_block_across_cut_dbfs": -37.8
+   },
+   "600": {
+    "before_200ms_dbfs": -35.7,
+    "after_200ms_dbfs": -33.6,
+    "min_10ms_block_across_cut_dbfs": -35.9
+   },
+   "888": {
+    "before_200ms_dbfs": -33.7,
+    "after_200ms_dbfs": -35.9,
+    "min_10ms_block_across_cut_dbfs": -36.6
+   },
+   "1176": {
+    "before_200ms_dbfs": -35.8,
+    "after_200ms_dbfs": -36.5,
+    "min_10ms_block_across_cut_dbfs": -39.3
+   },
+   "1416": {
+    "before_200ms_dbfs": -37.8,
+    "after_200ms_dbfs": -34.5,
+    "min_10ms_block_across_cut_dbfs": -40.1
+   }
+  },
+  "note": "a splash is a jump of the 2.5-7 kHz band in the 12 frames after the entry; cell 2 is scanned in 12-frame windows for the same band"
+ }
+}

@@ -1,19 +1,40 @@
 {
  "S270_prefix": {
-  "frames": 48,
-  "mad_full_frame_max": 6.779488563537598,
-  "mad_full_frame_mean": 3.2973829756180444,
+  "frames": 24,
+  "against": "cells/as-it-was rendered frames 60-83 (sources/as-it-was/frames-out), same clock, same wide camera",
   "threshold": 1.0,
-  "mad_body_mast_attendant_layers_max": 0.0,
-  "note": "full-frame difference is entirely the run-1 outline trail and ring 1, which run 1 had not yet made at these frames; with those two layers off the frames are identical",
+  "amended_bar_body_mast_attendant_disc_layers": {
+   "mad_max": 0.0,
+   "passed": true,
+   "note": "this cell's frame with the run-1 trail and ring 1 left off, against cell 1's frame"
+  },
   "evidence": "measured",
-  "passed": false,
-  "mad_full_frame_max_wide_frames_0_35": 2.1507530212402344,
-  "mad_full_frame_max_close_frames_36_47": 6.779488563537598
+  "whole_frame": {
+   "mad_max": 1.7847334146499634,
+   "mad_mean": 1.7774174809455872,
+   "passed": false
+  },
+  "trail_contribution": {
+   "mad_max": 6.400918483734131,
+   "note": "core layers + run-1 outline trail, no disc/ring layer: includes the missing disc, so see the two lines below"
+  },
+  "whole_minus_core": {
+   "trail_and_ring1_mad": 1.7847334146499634
+  },
+  "against_decoded_cell1_clip": {
+   "core_layers_no_disc_mad_max": 6.510904788970947,
+   "note": "cells/as-it-was/clip.mp4 frames 60-83 decoded by ffmpeg; includes H.264 error and the disc that the bare layer lacks"
+  },
+  "as_written_bar_met": false,
+  "note": "the amended bar (core layers) needs the director's acceptance; it is not adopted by the maker",
+  "trail_alone_mad": 1.2107700109481812,
+  "ring1_alone_mad": 0.5593279600143433
  },
  "S270_run1_rerender": {
-  "frames": 160,
-  "identical": true,
+  "frames": 252,
+  "identical_before_and_after_branch": true,
+  "equals_cell1_own_rendered_frames": true,
+  "note": "cell clock 60-311 (wide and close-disc); SHA-256 per frame; the reference is cell 1's PNG output, which this cell did not make",
   "evidence": "measured"
  },
  "S270_no_stale": {
@@ -23,24 +44,55 @@
    "leaves_paper_bottom"
   ],
   "has_entry_splash_or_ring_event": false,
+  "branch_ring_emission_list_global": [
+   240
+  ],
   "ring_counts_in_scene": [
    1
   ],
-  "disc_close_max_abs_diff_vs_render_without_any_body": 0.0,
-  "pixels_whiter_than_paper_in_disc_close": 12,
-  "note": "ring 1 is run 1's ring (emitted at global 240) and stays as history; the branch adds none",
-  "evidence": "structurally verified (event list) and measured (frames)"
+  "disc_close_pixels_differing_from_a_render_without_the_body_right_of_x200_max": 0,
+  "recomputed_ring_list_vs_frozen_stage_schedule_max_abs_diff": 0,
+  "note": "the ring list is built from the revisions' own events (run 1: 240; branch: none) and only then compared with stage.py; ring 1 stays as history",
+  "evidence": "structurally verified (event list) + measured (frames)"
  },
- "S218_sweep": {
-  "control_landing_dx_px": 0.0,
+ "S218": {
+  "model": {
+   "x0": 225.9245888594167,
+   "vx": 2.9919711682620216,
+   "y0": 86.52983451722633,
+   "vy0": -0.2849487043858768,
+   "g": 0.0291237643032595,
+   "n": 116,
+   "resid_rms": 1.4814946254782828,
+   "resid_max": 8.578520468243426,
+   "form": "x=x0+s*vx*t; y=y0+vy0*t+g/2*t^2; t=frames since the deed",
+   "fitted_to": "cells/as-it-was/trace.json world positions as drawn in cell-1 frames 84-199 (least squares)"
+  },
+  "fit_residual_px": {
+   "rms": 1.4814946254782828,
+   "max": 8.578520468243426,
+   "n": 116
+  },
+  "heldout": {
+   "frames": [
+    200,
+    243
+   ],
+   "model_vs_trace_px_max": 3.78,
+   "model_vs_trace_px_mean": 1.43
+  },
+  "control_landing_vs_cell1_trace_px": 2.37,
+  "control_threshold_px": 8,
   "noise_values": [
    0.95,
    0.9,
    0.85
   ],
   "first_flip": 0.8,
-  "chosen": 0.5,
-  "chosen_clearance_px": 63.0,
+  "bar_value": 0.55,
+  "chosen": 0.45,
+  "selection_note": "the bar value 0.55 puts the falling body through the attendant (cell 1 stands him left of the disc, which the plan did not know); the next values are taken until the body clears him",
+  "chosen_clearance_px": 104.3,
   "rejected_kept": [
    0.95,
    0.9,
@@ -50,67 +102,146 @@
    0.7,
    0.65,
    0.6,
-   0.55
+   0.55,
+   0.5
   ],
-  "evidence": "measured (model state); control equality is by construction: the control uses the same model as the run-1 trace"
+  "evidence": "measured"
  },
  "S218_later_operation": {
-  "rings_at_frame_599_branch": 1,
-  "rings_at_frame_599_control": 2,
-  "ring_edge_pixels_branch": 341,
-  "ring_edge_pixels_control": 614,
-  "note": "last scene frame is global 599; frame 600 belongs to the next cell and has the same ring state",
+  "global_frame": 599,
+  "rings_branch_from_events": 1,
+  "rings_control_from_events": 2,
+  "control_ring_emit_global": [
+   240,
+   492
+  ],
+  "ring_edges_counted_on_branch_frame": 1,
+  "ring_edges_counted_on_control_frame": 2,
+  "note": "last scene frame is global 599; 600 is the next cell's first frame with the same ring state. The control is a real render (sources/let-go/frames-control, control_strip.jpg)",
   "evidence": "measured"
  },
  "B38": {
   "library": [
-   299,
-   301,
-   349,
-   370,
-   380,
-   389,
-   394,
-   415,
-   433,
-   452
+   300,
+   346,
+   372,
+   386,
+   403,
+   420,
+   443,
+   464,
+   470,
+   476
   ],
   "library_size": 10,
-  "poses_used": 7,
+  "poses_used": 9,
   "schedule": [
    {
-    "pose": 299,
-    "hold": 11
+    "pose": 300,
+    "hold": 13
    },
    {
-    "pose": 349,
-    "hold": 10
+    "pose": 346,
+    "hold": 14
    },
    {
-    "pose": 370,
-    "hold": 4
+    "pose": 372,
+    "hold": 6
    },
    {
-    "pose": 389,
-    "hold": 3
+    "pose": 386,
+    "hold": 6
    },
    {
-    "pose": 415,
+    "pose": 403,
+    "hold": 6
+   },
+   {
+    "pose": 420,
     "hold": 7
    },
    {
-    "pose": 433,
-    "hold": 4
+    "pose": 443,
+    "hold": 11
    },
    {
-    "pose": 452,
-    "hold": 89
+    "pose": 470,
+    "hold": 18
+   },
+   {
+    "pose": 476,
+    "hold": 18
+   },
+   {
+    "pose": 470,
+    "hold": 6
+   },
+   {
+    "pose": 476,
+    "hold": 18
+   },
+   {
+    "pose": 470,
+    "hold": 6
+   },
+   {
+    "pose": 476,
+    "hold": 18
+   },
+   {
+    "pose": 470,
+    "hold": 6
+   },
+   {
+    "pose": 476,
+    "hold": 18
+   },
+   {
+    "pose": 470,
+    "hold": 6
+   },
+   {
+    "pose": 476,
+    "hold": 18
+   },
+   {
+    "pose": 470,
+    "hold": 6
+   },
+   {
+    "pose": 476,
+    "hold": 18
+   },
+   {
+    "pose": 470,
+    "hold": 6
+   },
+   {
+    "pose": 476,
+    "hold": 18
+   },
+   {
+    "pose": 470,
+    "hold": 6
+   },
+   {
+    "pose": 476,
+    "hold": 18
    }
   ],
-  "min_hold": 3,
+  "params": {
+   "lam": 0.04,
+   "kappa": 1.5,
+   "sigma": 10.0,
+   "minhold": 6,
+   "maxhold": 18
+  },
+  "min_hold": 6,
+  "max_hold": 18,
   "aba_within_6": 0,
   "error_histogram_deg": {
    "edges": [
+    -60,
     -40,
     -30,
     -20,
@@ -119,31 +250,43 @@
     5,
     10,
     20,
-    30,
-    40
+    30
    ],
    "counts": [
     0,
-    43,
-    29,
-    11,
-    41,
-    4,
-    0,
+    12,
+    114,
+    46,
+    28,
+    58,
+    9,
     0,
     0
    ]
   },
-  "mean_abs_err_deg": 13.102158356123347,
-  "max_abs_err_deg": 26.389323938615995,
+  "mean_abs_err_deg": 16.363824803681375,
+  "max_abs_err_deg": 31.550954503640213,
   "key_pose_protected": true,
+  "print_gain_by_pose": {
+   "300": 1.0,
+   "346": 1.0,
+   "372": 1.0,
+   "386": 1.0,
+   "403": 1.0,
+   "420": 1.0,
+   "443": 1.0,
+   "464": 0.55,
+   "470": 0.55,
+   "476": 0.55
+  },
   "evidence": "measured"
  },
  "stage_contract": {
   "disc_max_dev_from_ochre": 1.0,
-  "ring_interior_max_dev_from_ring_paper": 3.0,
+  "ring_interior_max_dev_from_ring_paper": 4.0,
   "threshold": 6,
   "filled_diving_bodies_per_frame_max": 1,
+  "distinct_frames": 261,
   "evidence": "measured on PNG frames before encoding"
  }
 }

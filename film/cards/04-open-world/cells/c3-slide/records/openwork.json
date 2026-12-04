@@ -6,7 +6,7 @@
   },
   {
    "id": "INV-panel",
-   "what": "the panel is 280 wall px wide (wall.py PANEL), cut from the same sheet"
+   "what": "the panel is as wide as its track is long (126.6 source px, the real stop at f139), cut from the same sheet, fibre offset 37 wall px, 1.5 px cut each side, contact shadow on the standing wall only"
   },
   {
    "id": "INV-track",
@@ -26,7 +26,7 @@
   },
   {
    "id": "INV-edit",
-   "what": "the cut points between wide, close and plan"
+   "what": "the cut points: med f70-87, wide f80-112, plan f100-113, med2 f106-134 (cuts overlap in time by 4 to 13 source frames)"
   }
  ],
  "open_parameters": [
@@ -51,7 +51,52 @@
   "contribution": "streams/push1.json: travel of the real wall he moves, measured per frame",
   "evidence": "measured"
  },
- "model_invention": [],
+ "model_invention": [
+  {
+   "id": "MI-interp",
+   "what": "linear interpolation between the neighbouring measured edge positions on frames where no edge ridge was found (telecine-blended fields)",
+   "frames_in_stream": [
+    77,
+    78,
+    82,
+    83,
+    87,
+    88,
+    92,
+    93,
+    97
+   ],
+   "frames_shown_in_film": [
+    77,
+    78,
+    82,
+    83,
+    87,
+    88,
+    92,
+    93,
+    97
+   ]
+  },
+  {
+   "id": "MI-prescale",
+   "what": "before the edge enters the source frame (f56-73) travel is grain-registration displacement times an authored constant g=0.758 chosen so that it meets the first directly measured edge; the scale of that part is uncertain (unknown, perhaps 30% low)",
+   "frames_shown_in_film": [
+    70,
+    71,
+    72,
+    73
+   ]
+  },
+  {
+   "id": "MI-rest",
+   "what": "the rest position of the edge (339.0 source px) is off-frame in the source and is extrapolated"
+  },
+  {
+   "id": "MI-none-else",
+   "what": "no smoothing, easing or in-betweening is applied to the measured frames"
+  }
+ ],
  "realizations": [
   {
    "id": "R-film",
@@ -66,7 +111,7 @@
   {
    "id": "R-ease-control",
    "file": "records/silent_ease_control.mp4",
-   "travel": "authored smoothstep f56-f112 (control, not in the film)"
+   "travel": "authored smoothstep from first motion to f134 (control, not in the film)"
   },
   {
    "id": "R-trim20",

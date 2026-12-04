@@ -1,0 +1,25 @@
+{
+ "scion": "S198 Discriminating Experiment Engine",
+ "preregistration": "build/prereg.json (written before build/film.py and before any render of film.mp4)",
+ "twin": {
+  "F1_first_frames_differ": false,
+  "F2_same_outcome": false,
+  "F3_fewer_than_12_bearing_frames": false,
+  "F4_roll_off_begins_across_a_cut": false,
+  "evidence": "proof/audit_results.json, key B2: mean absolute difference 0.0 on assembled pre-encode frames (0.086 after H.264, reported separately as codec loss); run A last shown state ochre rocking 0.0003 px from rest distance; run B last shown state black disc rolling at x = -11.6 (off frame), ochre idle; 36 shown frames in mode 'bearing'; grip failure (tick 88) and leaving the rim (tick 91) are in shot B3, which also holds the last ram (tick 82).",
+  "label": "measured",
+  "inconclusive": "whether blind readers describe both outcomes: unknown; no blind reader was available to the editor"
+ },
+ "cause_tests": {
+  "label": "perceptually judged, NON-BLIND (the editor had read every cell report before looking)",
+  "strips": "frames-cause/<cell>.jpg, built by build/cause_strips.py from the assembled pre-encode frames; log in proof/cause_strips.json",
+  "readings": {
+   "house": "Two hands hold a keypad; the upper hand comes down on the keys and the picture in the set changes on the same frame; on the next press the screen is empty paper and stays empty. The change itself is a one-frame switch; the hand's dip is small and soft. A reader could say 'the picture changes when the hand presses'; whether they say 'she changes it' is not known.",
+   "put": "A hand holds an ochre ring by its top inside a black ring, opens, and the ochre ring drops, hits low on the left and rocks to the bottom while the hand goes away upward. The fall follows the opening hand over many frames. This cause reads.",
+   "refuse": "A hand sets a black ring on top of a small ochre ring, lifts and brings it down again more than once, then the ring tips off to the left and rolls out of frame; the ochre ring stays with its middle empty. What reads is 'put on top, will not go, rolls away'; pressing reads as lifting and setting down, not as a wrist bearing down. The black ring's own paper hollow turning inside it is a distraction.",
+   "turn": "A sleeve and fist at a small pulley with a chain to the black ring; the ochre ring inside swings, and at the start of the faster cranking goes right round the inside once; then a closer shot where it settles. The link from fist to ring is the chain, thin at this size; the fist itself is hard to read as a hand.",
+   "look-in": "A hand comes in from the right over a dark lens, presses a white cap on, leaves; cut to the card figure with its white middle where the cap was. This cause reads; the cap is greyer than the paper."
+  }
+ },
+ "not_done": "No randomised trials, no rival-model generation beyond the stated rival, no blind or independent test: the editor is not independent of the cell reports."
+}

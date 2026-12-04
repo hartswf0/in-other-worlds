@@ -1,0 +1,1070 @@
+{
+ "card": "03 The Nested World",
+ "film": "film.mp4",
+ "film_sha256": "fb25679da9cff1948714672b500005495d753c7a6445b907ac8f6642c81fe6d8",
+ "format": {
+  "width": 960,
+  "height": 960,
+  "r_frame_rate": "24/1",
+  "vcodec": "h264",
+  "acodec": "aac",
+  "nb_frames": 1388,
+  "duration_s": 57.833333,
+  "bytes": 7546855
+ },
+ "labels": [
+  "measured",
+  "structurally verified",
+  "perceptually judged",
+  "unknown"
+ ],
+ "note": "Nothing was played in real time with sound by anyone. Picture claims are from frames; sound claims are level and voicing measurements. No blind reader and no independent critic has seen this assembly.",
+ "constraint_proof_table": [
+  {
+   "id": "B1",
+   "kind": "blocking",
+   "label": "perceptually judged",
+   "proof_scene": "film 12.00-18.67 s (segment P2, cell put): release at film frame 370",
+   "measured": {
+    "distinct_frames_from_release_to_cut": 78,
+    "ochre_disc_width_fraction_at_release": 0.478,
+    "hand_at_release": "cell put reports about 0.10 of frame area and 0.4 of frame width (cells/put/proof.md)",
+    "type_before_end_card": "none (first type at 54.08 s)"
+   },
+   "control": "silent textless strip frames-cause/put.jpg; cell refuse hand-set composites as the no-law control",
+   "verdict": "NOT ESTABLISHED: fall and rocking clause met (measured); hand under a third of the frame by area (not met); stranger test not run by anyone (unknown)"
+  },
+  {
+   "id": "B2",
+   "kind": "blocking",
+   "label": "perceptually judged",
+   "proof_scene": "film 20.00-32.00 s (segment R, cell refuse runs A and B)",
+   "measured": {
+    "first_frame_mad_pre_encode": 0.0,
+    "first_frame_mad_decoded": 0.08625651150941849,
+    "runA_last_shown": {
+     "ochre": [
+      505.888,
+      498.483,
+      "rocking"
+     ],
+     "rest_error_px": 0.000274199676596254
+    },
+    "runB_last_shown": {
+     "black": [
+      -11.569,
+      401.8,
+      "rolling"
+     ],
+     "ochre": [
+      882.5,
+      506.6,
+      "idle"
+     ],
+     "black_to_ochre_px": 900.1902114336725
+    },
+    "runB_frames_in_mode_bearing": 36,
+    "shot_of_each_event": {
+     "18": "B1",
+     "52": "B2",
+     "53": "B2",
+     "68": "B2",
+     "82": "B3",
+     "88": "B3",
+     "91": "B3",
+     "100": "B3"
+    },
+    "falsifiers": {
+     "F1": false,
+     "F3": false
+    }
+   },
+   "control": "build/prereg.json falsifiers F1-F4, written before render; cells/refuse/world/fork_result.json",
+   "verdict": "measured clauses met (first frames identical before encode, two end states, 36 bearing frames, grip failure and roll-off inside one shot); \"blind readers describe both outcomes\": unknown, no blind reader"
+  },
+  {
+   "id": "B3",
+   "kind": "blocking",
+   "label": "measured",
+   "proof_scene": "every film frame with a hollow or a middle: 714 frames, per shot in proof/audit_results.json",
+   "measured": {
+    "bad_px_decoded_mp4": {
+     "edge2": 178090,
+     "edge4": 19959,
+     "edge6": 5034
+    },
+    "bad_px_pre_encode": {
+     "edge2": 34762,
+     "edge4": 3054,
+     "edge6": 566
+    },
+    "per_shot_edge2_decoded": {
+     "P2": [
+      10057,
+      21389,
+      35
+     ],
+     "P3": [
+      661,
+      2167,
+      22
+     ],
+     "R.A1": [
+      1008,
+      0,
+      79
+     ],
+     "R.A2": [
+      2608,
+      4719,
+      32
+     ],
+     "R.B1": [
+      186,
+      0,
+      9
+     ],
+     "R.B2": [
+      137,
+      0,
+      16
+     ],
+     "R.B3": [
+      704,
+      0,
+      10
+     ],
+     "T.WIDE": [
+      21984,
+      53882,
+      51
+     ],
+     "T.CLOSE": [
+      15801,
+      39719,
+      70
+     ],
+     "E1": [
+      150,
+      669,
+      13
+     ],
+     "E2": [
+      114,
+      515,
+      13
+     ],
+     "E3": [
+      96,
+      407,
+      13
+     ],
+     "E4": [
+      192,
+      925,
+      14
+     ]
+    },
+    "house_screen": {
+     "inset_px": 92188,
+     "final_run_of_frames_with_inset_all_paper": 0,
+     "non_paper_px_in_last_36_frames": 12,
+     "max_per_frame_last_36": 1,
+     "pass_": false
+    },
+    "note": "pre-encode figure is dominated by cell turn, whose only store is its own H.264 clip; apart from turn the pre-encode frames have 17 px, all in refuse A1 (the thumb tip, reported by the cell). Worst turn frame inspected: isolated specks next to moving edges, nothing drawn in a zone (frames-check/turn_worst.jpg)."
+   },
+   "control": "zones displaced 60 px on one frame: 50485 bad px, so the audit can fail",
+   "verdict": "FAIL as written on the mp4 (2 px edge, 6 levels): codec ringing and chroma bleed at flat edges. No object, hand, picture, tint or type is in either zone in any frame audited before encode, except 17 antialiased thumb pixels in one frame. The cap cut lands on the end card (paper); the sixth press shows paper (12 px over 36 frames at the matte edge, 1 per frame)."
+  },
+  {
+   "id": "B4",
+   "kind": "blocking",
+   "label": "structurally verified",
+   "proof_scene": "ledger.json; cells/*/ledger.json; build/film.py",
+   "measured": {
+    "ledger": {
+     "acyclic": true,
+     "control_injected_back_edge_detected": true,
+     "dangling_edges": 0,
+     "nodes": 57,
+     "edges": 123,
+     "nodes_without_hash": [],
+     "source_nodes_not_reaching_film": [],
+     "rebuild_end_card_from_records_matches_frame_hashes": true,
+     "rebuild_sampled_frames_from_stores": {
+      "tried": 45,
+      "identical": 45
+     }
+    },
+    "rest_contact_error_px": {
+     "put": "see cells/put/logs/tests.json (0.009 reported)",
+     "refuse_runA": 0.000274199676596254,
+     "turn": "0.71 max on decoded frames (cells/turn/proof_results.json, one-sided form; equality fails on 5 ticks per the critic)"
+    },
+    "dissolves": "none: film.py writes whole frames only",
+    "generated_imagery": "none",
+    "text_to_speech": "none"
+   },
+   "control": "injected back edge is detected; end card rebuilt from records matches",
+   "verdict": "pass, with two declared weaknesses: the descent of the hand in cell house is the real lift played backwards, and three sound stretches were replaced by other stretches of the same clips"
+  },
+  {
+   "id": "B5",
+   "kind": "blocking",
+   "label": "perceptually judged",
+   "proof_scene": "film 52.83-57.83 s (end card)",
+   "measured": {
+    "frame": 1387,
+    "fitted": {
+     "black": [
+      476.88,
+      401.38,
+      239.64
+     ],
+     "hollow": [
+      476.89,
+      451.94,
+      189.79
+     ],
+     "ochre": [
+      476.88,
+      506.12,
+      134.91
+     ],
+     "middle": [
+      477.65,
+      545.72,
+      95.78
+     ]
+    },
+    "radius_error_px": {
+     "black": -0.36,
+     "hollow": 0.19,
+     "ochre": -0.29,
+     "middle": 0.28
+    },
+    "bottom_y": {
+     "black": 641.02,
+     "hollow": 641.72,
+     "ochre": 641.03,
+     "middle": 641.5
+    },
+    "tangent_y": 641.8,
+    "black_mean_rgb": [
+     29.995969048047506,
+     29.99764261292064,
+     25.00527262911643
+    ],
+    "ochre_mean_rgb": [
+     158.99990979207072,
+     112.01357629335618,
+     39.001984574444094
+    ],
+    "black_dev": 0.9947273708835702,
+    "ochre_dev": 1.9864237066438193,
+    "note": "radii fitted on a 4:2:0 decoded frame; inner circles fitted from the hull of the inner region, +-1 px; \"stronger than a held still of the card\" is for an independent critic: unknown",
+    "measured_pass": true
+   },
+   "control": "frames-check/end_vs_card.jpg (last frame beside ref/card.png enlarged)",
+   "verdict": "measured part pass (radii within 0.4 px, colours within 2 levels, tangent bottoms within 0.8 px, no other element); \"stronger than a still of the card\": unknown, for the independent critic"
+  },
+  {
+   "id": "B6",
+   "kind": "blocking",
+   "label": "measured",
+   "proof_scene": "film.mp4",
+   "measured": {
+    "width": 960,
+    "height": 960,
+    "fps": "24/1",
+    "vcodec": "h264",
+    "acodec": "aac",
+    "frames": 1388,
+    "duration_s": 57.833333,
+    "bytes": 7546855,
+    "format_pass": true,
+    "distinct_frames_min_in_any_3s_window": 3,
+    "at_film_frame": 1268,
+    "windows_under_24": 70,
+    "first_window_under_24_starts_s": 51.958333333333336,
+    "distinct_pass": false,
+    "distinct_note": "counted on pre-encode frame hashes; windows under 24 lie in the end-card hold if anywhere",
+    "audio_min_50ms_rms_db": -47.19428300860625,
+    "longest_run_below_minus60db_s": 0.0,
+    "silence_pass": true,
+    "transitions": "hard cuts only: build/film.py contains no blend between frames; editor cuts at film frames [48, 96, 144, 228, 288, 448, 480, 768, 1038, 1268, 1298, 1322, 1346] plus the cells' internal cuts"
+   },
+   "control": "ffprobe; hashes of pre-encode frames",
+   "verdict": "format pass; silence pass; hard cuts only; FAIL on the distinct-frames clause in the end card only (it is four held images over 5 s, as the task specifies); shot scale changes at least twice in every cell (house only through the editor's punch-in)"
+  },
+  {
+   "id": "A1",
+   "kind": "advisory",
+   "label": "perceptually judged",
+   "proof_scene": "frames-cause/turn.jpg",
+   "measured": "cells/turn/proof_results.json",
+   "control": "gentle versus hard",
+   "verdict": "from frames, non-blind: the ochre disc trails and swings, and under the hard crank goes once round; the round happens at the start of the hard crank in WIDE with the disc small; no blind reader"
+  },
+  {
+   "id": "A2",
+   "kind": "advisory",
+   "label": "perceptually judged",
+   "proof_scene": "cells/*/sheet.jpg",
+   "measured": null,
+   "control": null,
+   "verdict": "thumb: not met (the act is fingers flat on keys; hands soft at 6.8x); girl's face: legible; capping hand: legible; fist in cell turn: pale and ragged (maker and critic)"
+  },
+  {
+   "id": "A3",
+   "kind": "advisory",
+   "label": "structurally verified",
+   "proof_scene": "this file, registry",
+   "measured": {
+    "entries": 24,
+    "with_missing_artefact": []
+   },
+   "control": "existence and hash check",
+   "verdict": "artefacts are under cells/<cell>/ (proof.md, proof_results.json, logs/, world/), not under a folder named proof; failures are listed, not dropped"
+  },
+  {
+   "id": "A4",
+   "kind": "advisory",
+   "label": "measured",
+   "proof_scene": "folder",
+   "measured": {
+    "committed_bytes": 47306936,
+    "sound": "a foraged track is present for the whole duration; handmade layers (key click, rumble, rattle, scrape, ticks) are mixed over it; share by duration of handmade-only sound: 0",
+    "halo": {
+     "house": {
+      "n": 37,
+      "fail": 0
+     },
+     "put": {
+      "n": 4,
+      "fail": 0
+     },
+     "refuse": {
+      "n": 4,
+      "fail": 0
+     },
+     "turn": {
+      "n": 50,
+      "fail": 0
+     },
+     "look-in": {
+      "n": 7,
+      "fail": 1
+     }
+    },
+    "halo_fail": [
+     "cells/look-in/layers/ring_R3.png"
+    ]
+   },
+   "control": null,
+   "verdict": "size under 50 MB; halo: 101 of 102 layers pass, cells/look-in/layers/ring_R3.png has a 3 px dark edge band"
+  }
+ ],
+ "scion_registry": [
+  {
+   "scion": "B20",
+   "where": "house",
+   "instruction": {
+    "source": "bolas/paeleo/scion/swarms.json id 20",
+    "prompt_sha256": "89ab8021dec583e4e701a9db0c03497ebdfb54dd77114b0e3b4197f0117d15ad"
+   },
+   "artefacts": [
+    {
+     "file": "cells/house/proof_results.json",
+     "exists": true,
+     "sha256": "7ce7fc2578ce7c5d74ccb1dbbd1b5b744b693aead1ede7927cafa6bb25a51bad"
+    },
+    {
+     "file": "cells/house/scene.json",
+     "exists": true,
+     "sha256": "02604e07411023b34e36891407bd0097513378202d0b44b7523c0eae1da5c6a0"
+    }
+   ],
+   "verdict": "pass (maker, measured)",
+   "control": "decoded-clip check 0.39/255; three-actor proof scene of the SCION not done",
+   "cell_critic": "pass"
+  },
+  {
+   "scion": "S093",
+   "where": "house",
+   "instruction": {
+    "source": "research/scion/instructions/093-life-a-user-s-manual.md",
+    "sha256": "51752931d46b1d2c3851a27090e464cd5c7e3b5a8f8b405b0b4218897c81a530"
+   },
+   "artefacts": [
+    {
+     "file": "cells/house/tour.json",
+     "exists": true,
+     "sha256": "ae5c0dbc5a5340106d8d0f7e248fff24b5b2598b4ef1b4d667bbc1e146a1bacf"
+    }
+   ],
+   "verdict": "pass (maker)",
+   "control": "exception branch logged; 100x stress test not done",
+   "cell_critic": "pass"
+  },
+  {
+   "scion": "S061",
+   "where": "house",
+   "instruction": {
+    "source": "research/scion/instructions/061-a-house-of-dust-poem.md",
+    "sha256": "c81d8726a298fa6a53ee309b5b51c2a0608cde383d3a373b652dceb8e3c7d747"
+   },
+   "artefacts": [
+    {
+     "file": "cells/house/score.json",
+     "exists": true,
+     "sha256": "2b2585db7f4f2af6c23f66c63eb970f842686dc11112f775b79259841a440e20"
+    }
+   ],
+   "verdict": "pass (maker), partial",
+   "control": "different seed gives different result; sampler can only land on the 8 built quatrains",
+   "cell_critic": "pass"
+  },
+  {
+   "scion": "B32",
+   "where": "put",
+   "instruction": {
+    "source": "bolas/paeleo/scion/swarms.json id 32",
+    "prompt_sha256": "a73392091d4b8e6fb1d3e979b3948505dce7a62e92581df26700b639243f1615"
+   },
+   "artefacts": [
+    {
+     "file": "cells/put/logs/tests.json",
+     "exists": true,
+     "sha256": "10832a52eec1d84834a60a44c64e85672c87e95097593087aaec5a9a11cfd45c"
+    },
+    {
+     "file": "cells/put/layers/hand_rig.json",
+     "exists": true,
+     "sha256": "d6e5416b183176d76dc2606ce34bd2d78dbefba818e92c22bd01c080938528b3"
+    }
+   ],
+   "verdict": "pass (maker, measured)",
+   "control": "wrist +10 degree test pose",
+   "cell_critic": "pass"
+  },
+  {
+   "scion": "S144",
+   "where": "put",
+   "instruction": {
+    "source": "research/scion/instructions/144-second-life-linden-scripting-language.md",
+    "sha256": "f0877f10c50633d02b144c284c72909733a2445adeb6c365ffe563f98406ef48"
+   },
+   "artefacts": [
+    {
+     "file": "cells/put/logs/tests.json",
+     "exists": true,
+     "sha256": "10832a52eec1d84834a60a44c64e85672c87e95097593087aaec5a9a11cfd45c"
+    },
+    {
+     "file": "cells/put/logs/events.json",
+     "exists": true,
+     "sha256": "4961f4953760b7e2977144856c88d3ae3c0cfc51010cbd0d9c603a7ecc4e3625"
+    }
+   ],
+   "verdict": "pass (maker, measured)",
+   "control": "smaller disc accepted, radius-240 disc and non-holder move rejected",
+   "cell_critic": "pass"
+  },
+  {
+   "scion": "S155",
+   "where": "put",
+   "instruction": {
+    "source": "research/scion/instructions/155-the-sims.md",
+    "sha256": "ee20ed73d156338aebb9b9eedb74fbc7c9571c85c39ec1529d555ab2be4ff0e8"
+   },
+   "artefacts": [
+    {
+     "file": "cells/put/world.json",
+     "exists": true,
+     "sha256": "45d9304dd5f994be2045d896e1a29394a71c8bab0ce963a720624e9fbae2844b"
+    },
+    {
+     "file": "cells/put/world.sha256",
+     "exists": true,
+     "sha256": "b8bef31303bb94a097885b58cd68c59db2c15f90c79af1e633a9438725807734"
+    },
+    {
+     "file": "cells/put/logs/causal_history.json",
+     "exists": true,
+     "sha256": "5365f711066ec976d4c1fa02bc6d00e913cfb71dc85bf2576655c577e0b2c602"
+    }
+   ],
+   "verdict": "pass (maker, measured)",
+   "control": "reload in a second process; three \"no\" rows in the event-truth table",
+   "cell_critic": "pass"
+  },
+  {
+   "scion": "B54",
+   "where": "refuse",
+   "instruction": {
+    "source": "bolas/paeleo/scion/swarms.json id 54",
+    "prompt_sha256": "36d56b4de42165f7ecc4b489177eaf9de811e231b6befded2d5da1795fcc92fa"
+   },
+   "artefacts": [
+    {
+     "file": "cells/refuse/graph.json",
+     "exists": true,
+     "sha256": "80fb68ac74431c4192d23bb77220caa2961a3c5cba4e742e469c1c526230a4da"
+    },
+    {
+     "file": "cells/refuse/rebuild_result.json",
+     "exists": true,
+     "sha256": "64561296953f4c26998cb914b002ca6aca99bda59b8a6cd8068373acad74e687"
+    }
+   ],
+   "verdict": "pass (maker, measured)",
+   "control": "T3 rebuilt from graph records, 38/38 frame hashes",
+   "cell_critic": "fail (verdict as handed to the editor; the cell report describes a repair r1; no critic verdict on r1 reached the editor)"
+  },
+  {
+   "scion": "S226",
+   "where": "refuse",
+   "instruction": {
+    "source": "research/scion/instructions/226-film-live-an-excursion-into-machinima.md",
+    "sha256": "d940471919acbd8f63429f3543816bc0a1e49a24c3c4e5020d9220b4fc3bd219"
+   },
+   "artefacts": [
+    {
+     "file": "cells/refuse/world/fork_result.json",
+     "exists": true,
+     "sha256": "01c90d6df17a30d971b3c84632652d1f7ae4c897fe760300116e6220d0d75918"
+    }
+   ],
+   "verdict": "pass claimed by maker in r1; failed by the critic verdict handed to the editor",
+   "control": "original command into the restored world reproduces run A",
+   "cell_critic": "fail (verdict as handed to the editor; the cell report describes a repair r1; no critic verdict on r1 reached the editor)"
+  },
+  {
+   "scion": "S086",
+   "where": "refuse",
+   "instruction": {
+    "source": "research/scion/instructions/086-personal-dynamic-media.md",
+    "sha256": "c5151c65f45bea6c0ffdf6e73882e7c43bdeffe11b856d71d575d16828710e91"
+   },
+   "artefacts": [
+    {
+     "file": "cells/refuse/world/trials_result.json",
+     "exists": true,
+     "sha256": "420a0ee84701d34c6276616ca90e6d1472891086e0a5bcb675ee7d2d3dc07a3c"
+    },
+    {
+     "file": "cells/refuse/world/instrument_hash_twin.json",
+     "exists": true,
+     "sha256": "7a3bd621680e63ceaf5395c9ada0e37db6029e42de621ee01faf9abce8122ee5"
+    }
+   ],
+   "verdict": "partial: instrument edited after held-out looks (maker)",
+   "control": "hand-set control composites",
+   "cell_critic": "fail (verdict as handed to the editor; the cell report describes a repair r1; no critic verdict on r1 reached the editor)"
+  },
+  {
+   "scion": "B44",
+   "where": "turn",
+   "instruction": {
+    "source": "bolas/paeleo/scion/swarms.json id 44",
+    "prompt_sha256": "cd962b8e5aac93b9a1151be76edbd3dcf061a7f5326529e58dd42e9756e56064"
+   },
+   "artefacts": [
+    {
+     "file": "cells/turn/proof_results.json",
+     "exists": true,
+     "sha256": "d2c43dfa1daebfa3cfb5afc085b3c144df4f95b3d56f22d3b0041b7aacf29e9d"
+    }
+   ],
+   "verdict": "partial: parallax measured pass; occlusion-order clause not shown in the film (critic: fail)",
+   "control": "50 px camera slide",
+   "cell_critic": "fail (same remark: r1 report, verdict not known to be on r1)"
+  },
+  {
+   "scion": "S179",
+   "where": "turn",
+   "instruction": {
+    "source": "research/scion/instructions/179-openusd.md",
+    "sha256": "1a8738c27a2a1a31b29216509391788be6d612afb5e427d9303c071fce8c7931"
+   },
+   "artefacts": [
+    {
+     "file": "cells/turn/scene.json",
+     "exists": true,
+     "sha256": "258627f93f4ee28ebd844172df8e24d7b03c860bea1df0b83228ed6ae56bd1db"
+    },
+    {
+     "file": "cells/turn/world/consumer_pil.json",
+     "exists": true,
+     "sha256": "25133426146652a706eb6507b02298cb9f169e3860dc083b824cb024cd2814ae"
+    }
+   ],
+   "verdict": "partial: transforms agree; raster centroids differ up to 4.1 px (fail at 0.5 px)",
+   "control": "two consumers",
+   "cell_critic": "fail (same remark: r1 report, verdict not known to be on r1)"
+  },
+  {
+   "scion": "S226",
+   "where": "turn",
+   "instruction": {
+    "source": "research/scion/instructions/226-film-live-an-excursion-into-machinima.md",
+    "sha256": "d940471919acbd8f63429f3543816bc0a1e49a24c3c4e5020d9220b4fc3bd219"
+   },
+   "artefacts": [
+    {
+     "file": "cells/turn/world/retained_world_tick118.json",
+     "exists": true,
+     "sha256": "1ef2f18b921d066376faf174e9dc98cccea99ef224acdfc591c1b2dc82994cc8"
+    },
+    {
+     "file": "cells/turn/world/run_gentle.trace.json",
+     "exists": true,
+     "sha256": "48683f1320aafbd928ccc91313dd06a86be1b674308b4e4266422d26c55d62f6"
+    },
+    {
+     "file": "cells/turn/world/run_hard.trace.json",
+     "exists": true,
+     "sha256": "cb31afa4d6d036dadc5ed5978b0eb2fcd35e2c35680b24d48051ed53468d36c0"
+    }
+   ],
+   "verdict": "pass (maker, measured; critic protects it)",
+   "control": "gentle versus hard from the same retained world",
+   "cell_critic": "fail (same remark: r1 report, verdict not known to be on r1)"
+  },
+  {
+   "scion": "B5",
+   "where": "look-in",
+   "instruction": {
+    "source": "bolas/paeleo/scion/swarms.json id 5",
+    "prompt_sha256": "fca68326abf52e1788577400c4b43c3d5a1af0543344d0a12493fe3b68815663"
+   },
+   "artefacts": [
+    {
+     "file": "cells/look-in/logs/proof_results.json",
+     "exists": true,
+     "sha256": "88cfd04af73b613cf49cd68f7e321129776795c3ea46ea53085e1882c4054e4c"
+    }
+   ],
+   "verdict": "partial: planes, occlusion and reveal pass; diffusion and fog declared not enacted",
+   "control": "nearer plane always on top, 0 violations",
+   "cell_critic": "pass (with eight listed failures)"
+  },
+  {
+   "scion": "S117",
+   "where": "look-in",
+   "instruction": {
+    "source": "research/scion/instructions/117-project-xanadu.md",
+    "sha256": "e81fec5bed0c2ca0738016ab1a3283cb94545304dfe7864b03f2aa8d2e04cd31"
+   },
+   "artefacts": [
+    {
+     "file": "cells/look-in/logs/proof_results.json",
+     "exists": true,
+     "sha256": "88cfd04af73b613cf49cd68f7e321129776795c3ea46ea53085e1882c4054e4c"
+    },
+    {
+     "file": "cells/look-in/build/span_index.json",
+     "exists": true,
+     "sha256": "64573001e6d4b1f2d6d78ecd486fd383def4ebf435eb2653be0b45024eaf3b86"
+    }
+   ],
+   "verdict": "pass (maker, measured)",
+   "control": "revoked span leaves the glass as paper",
+   "cell_critic": "pass (with eight listed failures)"
+  },
+  {
+   "scion": "S122",
+   "where": "look-in",
+   "instruction": {
+    "source": "research/scion/instructions/122-man-with-a-movie-camera.md",
+    "sha256": "4abe1f977e65c93936b82a1b7e5d4a23c1bf0dda4eb729b4cbdaa8005002cb29"
+   },
+   "artefacts": [
+    {
+     "file": "cells/look-in/shot_record.json",
+     "exists": true,
+     "sha256": "39b32ab951fd6250d42b9a74d4ff2e5e20a6032f9de4bf2e65559bc561868dab"
+    }
+   ],
+   "verdict": "pass with a caveat: the trace test reads lens parameters from the renderer, not the record (critic)",
+   "control": "difference 0.0 from the rendered frame",
+   "cell_critic": "pass (with eight listed failures)"
+  },
+  {
+   "scion": "B29",
+   "where": "editor",
+   "instruction": {
+    "source": "bolas/paeleo/scion/swarms.json id 29",
+    "prompt_sha256": "00454770dd1f385fe50a22f7a8b8d7e46ad7369787497b69b14b6e6f58520ba1"
+   },
+   "artefacts": [
+    {
+     "file": "matte_audit.json",
+     "exists": true,
+     "sha256": "2c8bb3aa1cc93da21e9ff32f3098f10396106765d574081ab888baab1536f3d8"
+    },
+    {
+     "file": "build/matte_audit.py",
+     "exists": true,
+     "sha256": "fdba63e01a8757fbe19d12ea49e21b7af354533d7d3361a0142fba1e4225b7d5"
+    }
+   ],
+   "verdict": "audit only: the editor cut no new matte; 101 of 102 layers pass the halo check",
+   "control": "interior share as the control for each edge band",
+   "cell_critic": null
+  },
+  {
+   "scion": "B30",
+   "where": "editor",
+   "instruction": {
+    "source": "bolas/paeleo/scion/swarms.json id 30",
+    "prompt_sha256": "d7240f17f52762e1d994c6bfc5134fda4df0336daf6c5b22920a815f7ebb3400"
+   },
+   "artefacts": [],
+   "verdict": "NOT RUN: no SAM model is installed",
+   "control": "none",
+   "cell_critic": null
+  },
+  {
+   "scion": "B31",
+   "where": "editor",
+   "instruction": {
+    "source": "bolas/paeleo/scion/swarms.json id 31",
+    "prompt_sha256": "f4d1c428cd9ab6df456f8e010b1afe4a68dec804c75a3378472c1c50609e694f"
+   },
+   "artefacts": [
+    {
+     "file": "matte_audit.json",
+     "exists": true,
+     "sha256": "2c8bb3aa1cc93da21e9ff32f3098f10396106765d574081ab888baab1536f3d8"
+    }
+   ],
+   "verdict": "NOT ENACTED, audit only: no matting solver or decontamination pass was run by anyone; trimap statistics and halo widths are measured",
+   "control": "none",
+   "cell_critic": null
+  },
+  {
+   "scion": "B54",
+   "where": "editor",
+   "instruction": {
+    "source": "bolas/paeleo/scion/swarms.json id 54",
+    "prompt_sha256": "36d56b4de42165f7ecc4b489177eaf9de811e231b6befded2d5da1795fcc92fa"
+   },
+   "artefacts": [
+    {
+     "file": "ledger.json",
+     "exists": true,
+     "sha256": "b10cfe11de70a35e75b874fd3a9b5663b8ad760abcc791f20f4654c281078214"
+    },
+    {
+     "file": "build/ledger.py",
+     "exists": true,
+     "sha256": "7663db24144f0521f6f63156d5b928b989bfad6b9ad3e7eba4c80bca655c9756"
+    }
+   ],
+   "verdict": "pass (structurally verified here): acyclic True, rebuild end card True, 45/45 sampled frames identical",
+   "control": "injected back edge detected: True",
+   "cell_critic": null
+  },
+  {
+   "scion": "S183",
+   "where": "editor",
+   "instruction": {
+    "source": "research/scion/instructions/183-w3c-prov.md",
+    "sha256": "1f30ee1b950a2050bf09ebc9c83e5e974e8dd1f38ab8e0f803aa4ec016cd5c05"
+   },
+   "artefacts": [
+    {
+     "file": "ledger.json",
+     "exists": true,
+     "sha256": "b10cfe11de70a35e75b874fd3a9b5663b8ad760abcc791f20f4654c281078214"
+    }
+   ],
+   "verdict": "pass at clip/cell/segment level; layer-level lineage delegated to cell ledgers; nodes without hash: 0",
+   "control": "injected back edge",
+   "cell_critic": null
+  },
+  {
+   "scion": "S215",
+   "where": "editor",
+   "instruction": {
+    "source": "research/scion/instructions/215-circulating-reference.md",
+    "sha256": "0f0de18f1bb213e931fef03d5fe75d914ea6bdcd6443d8ece306a6933abd95f9"
+   },
+   "artefacts": [
+    {
+     "file": "ledger.json",
+     "exists": true,
+     "sha256": "b10cfe11de70a35e75b874fd3a9b5663b8ad760abcc791f20f4654c281078214"
+    }
+   ],
+   "verdict": "partial: a loss is written on every edge (123 edges); losses are stated, most are not measured; no alternative chain was built",
+   "control": "none",
+   "cell_critic": null
+  },
+  {
+   "scion": "S273",
+   "where": "editor",
+   "instruction": {
+    "source": "research/scion/instructions/273-oulipo-screening-room.md",
+    "sha256": "bdba4770260e6914344334640e7e1aee22b0a48a0c279c8c7f262953aa90036b"
+   },
+   "artefacts": [
+    {
+     "file": "proofs.json",
+     "exists": true,
+     "sha256": "35967c3663e738dab7c581c4a0a6be3d14f63d84553cae6952f198c982f398b4"
+    },
+    {
+     "file": "proof/audit_results.json",
+     "exists": true,
+     "sha256": "6846336ed3c52126ce20371436d3e9ce2467ba00c194c26c5e0675a0f51584f4"
+    },
+    {
+     "file": "build/audit.py",
+     "exists": true,
+     "sha256": "58518a0954c7e7fc4757edf8b131f61cd1b30b7f1d71591f4ed7b351cfc85f33"
+    }
+   ],
+   "verdict": "run: table below; blind reader verdicts absent",
+   "control": "see each row",
+   "cell_critic": null
+  },
+  {
+   "scion": "S274",
+   "where": "editor",
+   "instruction": {
+    "source": "research/scion/instructions/274-scion-operator-library.md",
+    "sha256": "b6b1ea215b7edf70b6da5edd8a29a91664978fe8b4ff3197957bf045626b57be"
+   },
+   "artefacts": [
+    {
+     "file": "proofs.json",
+     "exists": true,
+     "sha256": "35967c3663e738dab7c581c4a0a6be3d14f63d84553cae6952f198c982f398b4"
+    }
+   ],
+   "verdict": "run: this registry; an entry without an existing artefact is listed as not run",
+   "control": "artefact existence and hash checked by build/ledger.py",
+   "cell_critic": null
+  },
+  {
+   "scion": "S198",
+   "where": "editor",
+   "instruction": {
+    "source": "research/scion/instructions/198-the-logic-of-scientific-discovery.md",
+    "sha256": "db9985ab2a0b2092979ceed6530b87257d8e29ba9ff745a778b3602d26122e28"
+   },
+   "artefacts": [
+    {
+     "file": "build/prereg.json",
+     "exists": true,
+     "sha256": "5e2695aff5eac977996408ff5ac477affacad02fab041ca3d6aa614339ccdb1e"
+    },
+    {
+     "file": "proof/cause_strips.json",
+     "exists": true,
+     "sha256": "cb67160e46335a1d53697ac0637927ccd46c2013c6d39e154c63ab6eef59e80c"
+    },
+    {
+     "file": "build/cause_strips.py",
+     "exists": true,
+     "sha256": "06cd509d7aaf3e22f61b3e0239bcce1db908be02d2b24550d658d71f066cf3c9"
+    }
+   ],
+   "verdict": "run: falsifier preregistered before render and tested (F1 false, F3 false); cause strips read by the editor only, non-blind",
+   "control": "decoded-frame difference reported separately",
+   "cell_critic": null
+  }
+ ],
+ "preregistration": "build/prereg.json",
+ "sound": {
+  "sample_rate": 48000,
+  "cell_gain_db": {
+   "house": 0.0,
+   "put": 9.0,
+   "refuse": -7.0,
+   "turn": -2.0,
+   "look-in": -1.0
+  },
+  "replacements": [
+   {
+    "where": "house 0-2.0 s (source shot)",
+    "with_": "clip 5c34a4f6 own track 12.80-14.80 s (least voiced 2 s window), level matched",
+    "voiced_before": 0.32653061224489793,
+    "voiced_after": 0.04081632653061224,
+    "sync": "lost"
+   },
+   {
+    "where": "turn 1.05-2.5 s (source shot)",
+    "with_": "clip 77a0080e own track 0.234-1.034 s repeated",
+    "voiced_before": 0.5,
+    "voiced_after": 0.0,
+    "sync": "lost after 1.05 s"
+   },
+   {
+    "where": "look-in 5.75-9.58 s (cap shot)",
+    "with_": "clip 7102b861 own track 4.40-8.23 s (least voiced window), level matched",
+    "voiced_before": 0.22105263157894736,
+    "voiced_after": 0.042105263157894736,
+    "sync": "lost"
+   }
+  ],
+  "segments": [
+   {
+    "id": "H1",
+    "t": [
+     0.0,
+     2.0
+    ],
+    "stem": "house",
+    "cell_s": [
+     0.0,
+     2.0
+    ],
+    "rms_db": -20.039398193359375,
+    "voiced_fraction": 0.04081632653061224
+   },
+   {
+    "id": "H2",
+    "t": [
+     2.0,
+     4.0
+    ],
+    "stem": "house",
+    "cell_s": [
+     2.0,
+     4.0
+    ],
+    "rms_db": -25.031410217285156,
+    "voiced_fraction": 0.16326530612244897
+   },
+   {
+    "id": "H3",
+    "t": [
+     4.0,
+     6.0
+    ],
+    "stem": "house",
+    "cell_s": [
+     4.0,
+     6.0
+    ],
+    "rms_db": -24.863128662109375,
+    "voiced_fraction": 0.3673469387755102
+   },
+   {
+    "id": "H4",
+    "t": [
+     6.0,
+     9.5
+    ],
+    "stem": "house",
+    "cell_s": [
+     6.0,
+     9.5
+    ],
+    "rms_db": -27.170547485351562,
+    "voiced_fraction": 0.3218390804597701
+   },
+   {
+    "id": "P1",
+    "t": [
+     9.5,
+     12.0
+    ],
+    "stem": "put",
+    "cell_s": [
+     0.0,
+     2.5
+    ],
+    "rms_db": -27.550554275512695,
+    "voiced_fraction": 0.0
+   },
+   {
+    "id": "P2",
+    "t": [
+     12.0,
+     18.667
+    ],
+    "stem": "put",
+    "cell_s": [
+     2.5,
+     9.166666666666666
+    ],
+    "rms_db": -22.411705017089844,
+    "voiced_fraction": 0.006024096385542169
+   },
+   {
+    "id": "P3",
+    "t": [
+     18.667,
+     20.0
+    ],
+    "stem": "put",
+    "cell_s": [
+     9.166666666666666,
+     10.5
+    ],
+    "rms_db": -27.844295501708984,
+    "voiced_fraction": 0.0
+   },
+   {
+    "id": "R",
+    "t": [
+     20.0,
+     32.0
+    ],
+    "stem": "refuse",
+    "cell_s": [
+     0.0,
+     12.0
+    ],
+    "rms_db": -21.994953155517578,
+    "voiced_fraction": 0.046822742474916385
+   },
+   {
+    "id": "T",
+    "t": [
+     32.0,
+     43.25
+    ],
+    "stem": "turn",
+    "cell_s": [
+     0.0,
+     11.25
+    ],
+    "rms_db": -25.614410400390625,
+    "voiced_fraction": 0.0
+   },
+   {
+    "id": "L",
+    "t": [
+     43.25,
+     52.833
+    ],
+    "stem": "look-in",
+    "cell_s": [
+     0.0,
+     9.583333333333334
+    ],
+    "rms_db": -23.992355346679688,
+    "voiced_fraction": 0.07531380753138076
+   }
+  ],
+  "bed": {
+   "clip": "156dc09e All My Babies (1953) 0.3-9.3 s",
+   "gain_db": 14.261474609375,
+   "level_db": -36.86867141723633,
+   "voiced_fraction": 0.0,
+   "palindrome_period_s": 18.0,
+   "note": "room tone bridge across every cut; the only sound under the end card; hard out"
+  },
+  "peak_before_scale": 1.5873769521713257,
+  "min_100ms_rms_db": -46.685791015625,
+  "max_100ms_rms_db": -16.242305755615234,
+  "longest_run_below_-60dB_s": 0.0
+ }
+}

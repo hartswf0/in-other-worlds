@@ -1,0 +1,187 @@
+{
+ "sample_rate": 48000,
+ "cell_gain_db": {
+  "house": 0.0,
+  "put": 9.0,
+  "refuse": -7.0,
+  "turn": -2.0,
+  "look-in": -1.0
+ },
+ "replacements": [
+  {
+   "where": "house 0-2.0 s (source shot)",
+   "with_": "clip 5c34a4f6 own track 12.80-14.80 s (least voiced 2 s window), level matched",
+   "voiced_before": 0.32653061224489793,
+   "voiced_after": 0.04081632653061224,
+   "sync": "lost"
+  },
+  {
+   "where": "turn 1.05-2.5 s (source shot)",
+   "with_": "clip 77a0080e own track 0.234-1.034 s repeated",
+   "voiced_before": 0.5,
+   "voiced_after": 0.0,
+   "sync": "lost after 1.05 s"
+  },
+  {
+   "where": "look-in 5.75-9.58 s (cap shot)",
+   "with_": "clip 7102b861 own track 4.40-8.23 s (least voiced window), level matched",
+   "voiced_before": 0.22105263157894736,
+   "voiced_after": 0.042105263157894736,
+   "sync": "lost"
+  }
+ ],
+ "segments": [
+  {
+   "id": "H1",
+   "t": [
+    0.0,
+    2.0
+   ],
+   "stem": "house",
+   "cell_s": [
+    0.0,
+    2.0
+   ],
+   "rms_db": -20.039398193359375,
+   "voiced_fraction": 0.04081632653061224
+  },
+  {
+   "id": "H2",
+   "t": [
+    2.0,
+    4.0
+   ],
+   "stem": "house",
+   "cell_s": [
+    2.0,
+    4.0
+   ],
+   "rms_db": -25.031410217285156,
+   "voiced_fraction": 0.16326530612244897
+  },
+  {
+   "id": "H3",
+   "t": [
+    4.0,
+    6.0
+   ],
+   "stem": "house",
+   "cell_s": [
+    4.0,
+    6.0
+   ],
+   "rms_db": -24.863128662109375,
+   "voiced_fraction": 0.3673469387755102
+  },
+  {
+   "id": "H4",
+   "t": [
+    6.0,
+    9.5
+   ],
+   "stem": "house",
+   "cell_s": [
+    6.0,
+    9.5
+   ],
+   "rms_db": -27.170547485351562,
+   "voiced_fraction": 0.3218390804597701
+  },
+  {
+   "id": "P1",
+   "t": [
+    9.5,
+    12.0
+   ],
+   "stem": "put",
+   "cell_s": [
+    0.0,
+    2.5
+   ],
+   "rms_db": -27.550554275512695,
+   "voiced_fraction": 0.0
+  },
+  {
+   "id": "P2",
+   "t": [
+    12.0,
+    18.667
+   ],
+   "stem": "put",
+   "cell_s": [
+    2.5,
+    9.166666666666666
+   ],
+   "rms_db": -22.411705017089844,
+   "voiced_fraction": 0.006024096385542169
+  },
+  {
+   "id": "P3",
+   "t": [
+    18.667,
+    20.0
+   ],
+   "stem": "put",
+   "cell_s": [
+    9.166666666666666,
+    10.5
+   ],
+   "rms_db": -27.844295501708984,
+   "voiced_fraction": 0.0
+  },
+  {
+   "id": "R",
+   "t": [
+    20.0,
+    32.0
+   ],
+   "stem": "refuse",
+   "cell_s": [
+    0.0,
+    12.0
+   ],
+   "rms_db": -21.994953155517578,
+   "voiced_fraction": 0.046822742474916385
+  },
+  {
+   "id": "T",
+   "t": [
+    32.0,
+    43.25
+   ],
+   "stem": "turn",
+   "cell_s": [
+    0.0,
+    11.25
+   ],
+   "rms_db": -25.614410400390625,
+   "voiced_fraction": 0.0
+  },
+  {
+   "id": "L",
+   "t": [
+    43.25,
+    52.833
+   ],
+   "stem": "look-in",
+   "cell_s": [
+    0.0,
+    9.583333333333334
+   ],
+   "rms_db": -23.992355346679688,
+   "voiced_fraction": 0.07531380753138076
+  }
+ ],
+ "bed": {
+  "clip": "156dc09e All My Babies (1953) 0.3-9.3 s",
+  "gain_db": 14.261474609375,
+  "level_db": -36.86867141723633,
+  "voiced_fraction": 0.0,
+  "palindrome_period_s": 18.0,
+  "note": "room tone bridge across every cut; the only sound under the end card; hard out"
+ },
+ "peak_before_scale": 1.5873769521713257,
+ "min_100ms_rms_db": -46.685791015625,
+ "max_100ms_rms_db": -16.242305755615234,
+ "longest_run_below_-60dB_s": 0.0
+}

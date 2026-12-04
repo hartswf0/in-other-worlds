@@ -1,0 +1,220 @@
+{
+ "scion": "S243 Work to Productive Text",
+ "work": {
+  "id": "W1",
+  "what": "card 04, The Open World: the mark (a green ring cut by one band of bare paper)",
+  "artifact": "ref/card.png",
+  "sha1": "2b0b92d1b69ad188453a34e99b0c10dfaa16d943",
+  "geometry": "ref/geometry.json",
+  "rights": "the project's own plate (field-atlas/media/V057.webp); attribution kept; original untouched"
+ },
+ "fragments": [
+  {
+   "id": "F-upper",
+   "of": "W1",
+   "what": "upper arc",
+   "built_by": "build/ring.py pieces()[\"upper\"]"
+  },
+  {
+   "id": "F-lower",
+   "of": "W1",
+   "what": "lower arc",
+   "built_by": "pieces()[\"lower\"]"
+  },
+  {
+   "id": "F-right",
+   "of": "W1",
+   "what": "right gap piece (absent on the card)",
+   "built_by": "pieces()[\"right\"]"
+  },
+  {
+   "id": "F-left",
+   "of": "W1",
+   "what": "left gap piece (absent on the card)",
+   "built_by": "pieces()[\"left\"]"
+  },
+  {
+   "id": "F-gapR",
+   "of": "W1",
+   "what": "right gap: bare paper, card rows 144-166",
+   "rect_tight_shot": [
+    186.0,
+    296.0,
+    474.0,
+    664.0
+   ]
+  },
+  {
+   "id": "F-gapL",
+   "of": "W1",
+   "what": "left gap: bare paper, card rows 144-166"
+  },
+  {
+   "id": "F-inside",
+   "of": "W1",
+   "what": "the inside of the ring: bare paper"
+  }
+ ],
+ "reader_actions": [
+  {
+   "id": "A1",
+   "reader": "the boy (Let Yourself Go, 1940), by way of stream push2 (push1 removed F-right earlier, in cell 3)",
+   "verb": "remove",
+   "on": [
+    "F-left"
+   ],
+   "cell_frames": [
+    155,
+    215
+   ],
+   "evidence": "measured",
+   "result": "the two gaps of the card exist as places a piece was taken from"
+  },
+  {
+   "id": "A2",
+   "reader": "the man seen from above (Third Avenue El)",
+   "verb": "cross",
+   "on": [
+    "F-gapR"
+   ],
+   "cell_frames": [
+    221,
+    279
+   ],
+   "evidence": "measured",
+   "measure": {
+    "frames_in_gap": 59,
+    "frames_after_with_overlap": 0,
+    "frames_after": 22
+   },
+   "result": "the sign is used as a place: for 59 frames a body is in the gap, and afterwards the gap is paper again"
+  },
+  {
+   "id": "A3",
+   "reader": "nobody",
+   "verb": "leave alone",
+   "on": [
+    "F-gapL"
+   ],
+   "cell_frames": [
+    187,
+    325
+   ],
+   "evidence": "measured",
+   "result": "the second gap is never entered"
+  }
+ ],
+ "traversals": [
+  {
+   "id": "T1",
+   "branch": "taken",
+   "events": [
+    [
+     "outside"
+    ],
+    [
+     "in",
+     "F-gapR"
+    ],
+    [
+     "inside",
+     "F-inside"
+    ],
+    [
+     "off frame, inward"
+    ]
+   ],
+   "rendered": true,
+   "action": "A2",
+   "reading": "a way in; he is not seen leaving, and the other gap stands open"
+  },
+  {
+   "id": "T2",
+   "branch": "kept alternative, not taken",
+   "events": [
+    [
+     "outside"
+    ],
+    [
+     "in",
+     "F-gapR"
+    ],
+    [
+     "inside",
+     "F-inside"
+    ],
+    [
+     "out",
+     "F-gapR"
+    ],
+    [
+     "outside"
+    ]
+   ],
+   "rendered": false,
+   "reading": "a visit: in by one gap and back out by the same; the second gap would then be unused by construction rather than by anyone's choice",
+   "why_not_taken": "only 24 usable frames of the walker, all walking one way; turning the cut-out round on the table mid-walk would be an invented action",
+   "what_it_would_need": "footage of the same man from above walking the other way, or an honest table-turn shown as such"
+  }
+ ],
+ "relations": [
+  {
+   "from": "A2",
+   "to": "W1",
+   "type": "uses (turns a picture of a gap into the use of a gap; operative mark 76)"
+  },
+  {
+   "from": "A1",
+   "to": "A2",
+   "type": "makes possible"
+  },
+  {
+   "from": "T2",
+   "to": "T1",
+   "type": "counterexample kept beside the taken branch; not merged"
+  },
+  {
+   "from": "A3",
+   "to": "F-gapL",
+   "type": "holds open without filling (operative mark 62)"
+  }
+ ],
+ "derivatives": [
+  {
+   "id": "D1",
+   "of": "W1",
+   "what": "cells/c5-second-gap/clip.mp4, frames 216-301 (tight plan with the crossing)",
+   "from_fragments": [
+    "F-upper",
+    "F-lower",
+    "F-gapR"
+   ],
+   "from_actions": [
+    "A2"
+   ]
+  },
+  {
+   "id": "D2",
+   "of": "W1",
+   "what": "clip.mp4 last 24 frames: the ring, two gaps, nobody",
+   "from_fragments": [
+    "F-upper",
+    "F-lower",
+    "F-gapR",
+    "F-gapL",
+    "F-inside"
+   ],
+   "from_actions": [
+    "A1",
+    "A3"
+   ]
+  }
+ ],
+ "tests": {
+  "T1_crossing_measured": true,
+  "T2_in_records_and_not_rendered": true,
+  "original_untouched_sha1": "2b0b92d1b69ad188453a34e99b0c10dfaa16d943"
+ },
+ "limits": "Barthes's essay was not read here (no edition was fetched); \"work\" and \"Text\" are used only as this record defines them. One maker wrote both the graph and the film: the correlated blind spot stands.",
+ "open_question": "Which operations distinguish work from Text? In this record: remove, cross, leave alone. Retrieval or display of the mark is not counted as an action."
+}

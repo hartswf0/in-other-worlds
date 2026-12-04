@@ -36,6 +36,7 @@ for shot in edl['shots']:
         if not (t0<=e['tick']<t1): continue
         fr=f0+e['tick']-t0
         if e['event']=='contact' and e['object']==g: put(knock,fr,0.9); cues.append([fr,'knock (foraged)',e['tick']])
+        if e['event']=='knock' and e['object']==g: put(knock,fr,0.9); cues.append([fr,'knock: the lifted thing rammed back onto the rim (foraged)',e['tick']])
         if e['event']=='bear': put(slow(knock,0.5),fr,0.8); cues.append([fr,'dull contact (foraged knock at half speed)',e['tick']])
         if e['event']=='ground': put(slow(knock,0.4),fr,1.0); cues.append([fr,'ground thud (foraged knock at 0.4 speed)',e['tick']])
     # rocking: quieter knocks each time the released guest passes under its host's centre; rolling: handmade rumble by speed
@@ -65,22 +66,33 @@ node('clip:e617813e','archive_clip',hsha,hsha,RIGHTS,title=hc['title'],year=hc['
 node('frame:hand','frame',rigj['source_sha256'],hsha,RIGHTS,frame_index=rigj['source_frame_png_index'],op='cell put: decode'); edges.append(['clip:e617813e','frame:hand'])
 for p in ('forearm','palm','thumb','fingers'):
     fp=os.path.join(PUT,'layers','hand_%s.png'%p); node('cutout:hand_'+p,'cutout',fsha(fp),rigj['source_sha256'],RIGHTS,path=os.path.relpath(fp,CELL),file_sha256=fsha(fp),op=rigj['method'],op_sig=jsha(rigj['method'])); edges.append(['frame:hand','cutout:hand_'+p])
-ih={f:fsha(os.path.join(HERE,f)) for f in ('nest.py','draw.py')}; ih.update({f:fsha(os.path.join(PUT,'build',f)) for f in ('law.py','rig.py','runtime.py')})
+ih={f:fsha(os.path.join(HERE,f)) for f in ('nest.py','draw.py','things.py')}; ih.update({f:fsha(os.path.join(PUT,'build',f)) for f in ('law.py','rig.py','runtime.py')})
 node('instrument:nest','handmade_code',jsha(ih),jsha(ih),'HANDMADE for this film',files=ih)
 for nme in ('black','ochre'): node('disc:'+nme,'handmade_disc',jsha(nme),fsha(os.path.join(PUT,'world.json')),'HANDMADE (flat colour sampled from ref/card.png; radii from cells/put/world.json)')
-sys.path.insert(0,HERE); import nest
-things=json.loads(json.dumps({}))
 for shot in edl['shots']:
     tr=runs[shot['run']]; tid='trace:'+shot['run']
     if not any(nn['id']==tid for nn in nodes):
         ts=fsha(os.path.join(CELL,'world','run%s.trace.json'%shot['run'])); node(tid,'execution_trace',ts,jsha(ih),'HANDMADE',path='world/run%s.trace.json'%shot['run'],call='nest(host=%s, guest=%s)'%(tr['host'],tr['guest']),outcome=tr['outcome'])
         edges.append(['instrument:nest',tid])
+        if tr.get('forked_from'):
+            ff=tr['forked_from']; nodes[-1].update(call='restore(runA snapshot after tick %d) + live command %s at tick %d'%(ff['snapshot_tick'],ff['changed_command'],ff['command_tick']),forked_from=ff); edges.append(['trace:A',tid])
         for x in (tr['host'],tr['guest']): edges.append([('cutout:' if x in OBJ else 'disc:')+x,tid])
         for p in ('forearm','palm','thumb','fingers'): edges.append(['cutout:hand_'+p,tid])
     frs=[r for r in fm if r['shot']==shot['shot']]
     node('shot:'+shot['shot'],'rendered_shot',jsha([r['sha256'] for r in frs]),[nn for nn in nodes if nn['id']==tid][0]['sha256'],'derivative of the nodes upstream; rights as the most restrictive upstream node',
          station=edl['stations'][shot['station']],ticks=shot['ticks'],clip_frames=[frs[0]['frame'],frs[-1]['frame']],frame_sha256=[r['sha256'] for r in frs])
     edges.append([tid,'shot:'+shot['shot']])
+# sound: source clip, the pieces taken from it, the handmade rumble, the mix, and the mp4
+ash=fsha(ac['media']['clip']); sh=lambda a: hashlib.sha256(np.ascontiguousarray(a).tobytes()).hexdigest()
+node('clip:764af7c9','archive_clip',ash,ash,RIGHTS,title=ac['title'],year=ac.get('year'),page=ac['page'],interval=[ac['start'],ac['end']],path=ac['media']['clip'],used='sound only')
+node('audio:decoded','audio',fsha(wavp),ash,RIGHTS,op='ffmpeg -ac 1 -ar 48000',path='sources/refuse/764af7c9.wav (git-ignored)')
+node('audio:knock','audio_excerpt',sh(knock),fsha(wavp),RIGHTS,interval_s=[1.07,1.37],op='excerpt, fade-out power 1.5, peak-normalised; also resampled to 0.5 and 0.4 speed',op_sig=jsha(['knock',1.07,0.30,1.5]))
+node('audio:tone','audio_excerpt',sh(tone),fsha(wavp),RIGHTS,interval_s=[i0/SR,i0/SR+2.0],op='quietest 2 s window, tiled with 30 ms crossfades, scaled to RMS 0.05',op_sig=jsha(['tone',i0,win,xf]))
+node('audio:rumble','handmade_sound',jsha(['rumble',3,400,18]),jsha(ih),'HANDMADE for this film',op='numpy default_rng(3) gaussian noise, 400-tap mean, gain = body speed from the traces')
+node('audio:mix','audio_mix',fsha(outw),jsha([fsha(wavp),jsha(cues)]),'derivative of clip:764af7c9 (rights as that node) and handmade rumble',cues=cues,cues_sha256=jsha(cues),path='sources/refuse/refuse_mix.wav (git-ignored; rebuilt by build/finish.py)')
+node('film:clip.mp4','mp4',fsha(os.path.join(CELL,'clip.mp4')),jsha([nn['sha256'] for nn in nodes if nn['kind']=='rendered_shot']+[fsha(outw)]),'derivative of every node upstream; rights as the most restrictive upstream node',path='clip.mp4',op='ffmpeg libx264 crf 14 preset slow yuv420p bt709 + aac 128k')
+edges+=[['clip:764af7c9','audio:decoded'],['audio:decoded','audio:knock'],['audio:decoded','audio:tone'],['instrument:nest','audio:rumble'],['audio:knock','audio:mix'],['audio:tone','audio:mix'],['audio:rumble','audio:mix'],['audio:mix','film:clip.mp4']]
+edges+=[['trace:'+k,'audio:mix'] for k in runs]+[['shot:'+sh_['shot'],'film:clip.mp4'] for sh_ in edl['shots']]
 # display records for the rebuilt trial: everything needed to redraw T3, as data
 def recs(shotname):
     shot=[s for s in edl['shots'] if s['shot']==shotname][0]; tr=runs[shot['run']]; out=[]

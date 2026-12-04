@@ -1,27 +1,34 @@
 {
  "sample_rate": 48000,
- "min_100ms_rms_dbfs": -40.84237185629239,
- "longest_run_below_minus60_s": 0.0,
+ "all_handmade": true,
+ "min_50ms_block_dbfs": -48.0,
+ "longest_below_minus60_s": 0.0,
  "rms_dbfs": {
-  "prefix_0_48": -32.380511334761266,
-  "fall_48_to_exit": -22.898567069556456,
-  "run1_splash_time_118_126": -23.215529571134855,
-  "after_exit": -35.51352799494582
+  "prefix": -46.3,
+  "before_old_splash_time": -28.0,
+  "at_old_splash_time": -26.9,
+  "at_old_ring_time": -24.3,
+  "last_12_frames_of_wind": -19.3,
+  "after_wind_stops": -47.4
  },
- "wind_stops_at_scene_frame": 175,
  "events": [
   {
    "e": "foot knock",
-   "scene_frame": 48
+   "scene_frame": 24
   },
   {
    "e": "wind tone on",
-   "scene_frame": 48
+   "scene_frame": 24
   },
   {
-   "e": "wind tone off",
-   "scene_frame": 175
+   "e": "run-1 splash time passes, nothing synthesized",
+   "scene_frame": 152
+  },
+  {
+   "e": "wind tone off (body centroid at the bottom paper edge)",
+   "scene_frame": 278.9
   }
  ],
- "splash_sound_events": 0
+ "splash_sound_events": 0,
+ "ring_tone_events": 0
 }

@@ -1,0 +1,87 @@
+{
+ "cell": "c4-another-comes-in",
+ "foraged": [
+  {
+   "id": "814e3e9c-8cee-567f-a8b8-63531e36fd1b",
+   "component": "children-1951",
+   "title": "Duck and Cover (1951)",
+   "year": 1951,
+   "author": "via movingimagearchive.com",
+   "license": "Public domain (US government civil defense film, 1951); archive listing not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/duck-and-cover?clip=814e3e9c-8cee-567f-a8b8-63531e36fd1b",
+   "start": 128.584,
+   "end": 130.25,
+   "clip_start_in_film": 126.542,
+   "clip_end_in_film": 133.667,
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/814e3e9c-8cee-567f-a8b8-63531e36fd1b.mp4",
+   "what_it_shows": "three schoolgirls walking toward the camera across a street",
+   "used_as": "visitor cast in the slot (picture; silent clip)"
+  },
+  {
+   "id": "a267fee7-4232-5d06-bef6-10f5d773c07f",
+   "component": "youth-1949",
+   "title": "Dating: Do's and Don'ts (1949)",
+   "year": 1949,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/dating-do-s-and-don-ts?clip=a267fee7-4232-5d06-bef6-10f5d773c07f",
+   "start": 151.151,
+   "end": 152.986,
+   "clip_start_in_film": 149.883,
+   "clip_end_in_film": 158.825,
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/a267fee7-4232-5d06-bef6-10f5d773c07f.mp4",
+   "what_it_shows": "a young man in a leather jacket comes in round a door edge, hat in hand, smiling",
+   "used_as": "visitor cast in the slot (picture and its own sync sound)"
+  },
+  {
+   "id": "cd47717f-5187-5c9f-a94b-4336c872ccf6",
+   "component": "toddler-1938",
+   "title": "[Amateur films: Ivan Besse collection: Britton, South Dakota 1938-39] (Part I)",
+   "year": 1938,
+   "author": "Ivan Besse, via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/amateur-films-ivan-besse-collection-britton-south-dakota-1938-39-part-i-24dfd9e6?clip=cd47717f-5187-5c9f-a94b-4336c872ccf6",
+   "start": 92.059,
+   "end": 94.495,
+   "clip_start_in_film": 90.324,
+   "clip_end_in_film": 95.462,
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/cd47717f-5187-5c9f-a94b-4336c872ccf6.mp4",
+   "what_it_shows": "a toddler in white with a palm on the wall, who turns and looks at us",
+   "used_as": "visitor cast in the slot (picture; silent clip)"
+  },
+  {
+   "id": "14c8b94b-5000-5c5d-af14-f107d31f34ef",
+   "title": "Third Avenue El",
+   "year": null,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/third-avenue-el?clip=14c8b94b-5000-5c5d-af14-f107d31f34ef",
+   "start": 55.322,
+   "end": 58.525,
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/14c8b94b-5000-5c5d-af14-f107d31f34ef.mp4",
+   "what_it_shows": "street seen from above (picture not used)",
+   "used_as": "street sound bed, whole scene (sound only)"
+  }
+ ],
+ "handmade": [
+  {
+   "what": "the green wall with its open slot, paper ground, jamb shadow (the fixed plate)",
+   "how": "build/wallplate.py from the shared build/wall.py (copied unedited to build/wall.py): seeded noise fibre, colours sampled from the plate; no photograph"
+  },
+  {
+   "what": "mattes of the three visitors",
+   "how": "build/matte.py: propagated GrabCut (cv2) from hand-set rectangles, seed boxes and colour rules in build/matte_cfg.json; SAM 2 not installed and not used"
+  },
+  {
+   "what": "registry, cast manifest, import rule, compositor",
+   "how": "build/registry.py, build/fabric.py, build/render.py"
+  }
+ ],
+ "derivation": [
+  "archive cache clip (read only) -> ffmpeg -vsync 0 -> sources/c4-another-comes-in/raw/<key>/fNNNN.png (untouched; sha256 in registry/components.json)",
+  "raw frame -> matte.py (GrabCut) -> sources/.../matte/<key>/mNNNN.png -> registry.py copies to layers/<id>/mNNNN.png and records sha256",
+  "registry/components.json -> fabric.import_rule (R1-R6) -> accepted components only",
+  "accepted component frame + matte -> fabric.visitor: uniform scale and translation only (youth: translation follows the tracked camera pan), no grade, no retiming -> under or over the wall by the logged contact frame -> 960x960 frame",
+  "frames -> libx264 crf 17 + AAC (street bed + youth sync sound) -> clip.mp4; per-frame log, hashes and measurements -> records/run_film.json"
+ ]
+}

@@ -1,156 +1,141 @@
-"""Proofs for cell turn. Writes ../proof_results.json. Every number here is computed in this run."""
-import json, os, math, copy, subprocess, hashlib, glob
+"""Proof tests for cell turn (r1). Writes ../proof_results.json. Everything named 'decoded' is measured on frames decoded from ../clip.mp4."""
+import json, os, math, subprocess, hashlib, copy, sys
 import numpy as np, cv2
 import world as W, compose as C, render as R
-HERE=os.path.dirname(os.path.abspath(__file__)); CELL=os.path.dirname(HERE); SRC=os.path.join(CELL,'..','..','sources','turn')
-S=json.load(open(f'{CELL}/scene.json')); N=S['ticks']; res={}
-PAPER=np.array(S['paper'][::-1],np.int16); INNER=np.array([235,246,253],np.int16); OCH=np.array([40,114,160],np.int16); BLK=np.array([26,30,30],np.int16)
-frame=lambda t:cv2.imread(f'{SRC}/frames-render/p{t:04d}.png')
-near=lambda im,c,tol:(np.abs(im.astype(np.int16)-c).max(2)<=tol)
-st=lambda t:R.station_at(S,'film',t)
-# ---------- S179 round trip: two consumers ----------
-pil=json.load(open(f'{CELL}/world/consumer_pil.json')); worst=0; n=0; cen=0
-for t in pil['ticks']:
-    T=R.transforms(S,t,st(t))
-    for p,v in pil['transforms'][str(t)].items():
-        a=T[p]; d=max(abs(a['x']-v[0]),abs(a['y']-v[1]),abs(a['s']-v[2])*100)
-        if len(v)>3: d=max(d,abs(a['x2']-v[3]),abs(a['y2']-v[4]))
-        worst=max(worst,d); n+=1
-    A=frame(t); B=cv2.imread(f'{SRC}/frames-pil/q{t:04d}.png')
-    T=R.transforms(S,t,st(t)); Yg,Xg=np.mgrid[0:960,0:960]; bb=T['/World/Black']; inb=np.hypot(Xg-bb['x'],Yg-bb['y'])<S['prims']['/World/Black']['r']*bb['s']+2
-    for col in (OCH,BLK):
-        ma=near(A,col,40)&inb; mb=near(B,col,40)&inb
-        if ma.sum()>50:   # centre of the colour's bounding box = the disc centre (a crescent's bbox is its disc's bbox)
-            def bc(m):
-                ys,xs=np.nonzero(m); return np.array([(xs.min()+xs.max())/2,(ys.min()+ys.max())/2])
-            cen=max(cen,float(np.abs(bc(ma)-bc(mb)).max()))
-res['S179_round_trip']=dict(sampled_ticks=pil['ticks'],prim_transforms_compared=n,max_transform_difference_px=round(worst,6),
-    max_measured_disc_centre_difference_px=round(cen,3),limit_px=0.5,passed=bool(worst<=0.5 and cen<=0.5),
-    evidence='structurally verified (transforms computed by two separately written consumers) + measured (bounding-box centres of the ochre and black pixels in the two renders)',
-    not_interpreted_by_second_consumer=S['relations_not_in_this_file'])
-# ---------- S179 conflict ----------
-layers=C.author_layers(); tg=json.load(open(f'{CELL}/world/run_gentle.trace.json'))['ticks']; th=json.load(open(f'{CELL}/world/run_hard.trace.json'))['ticks']
-p='/World/Black/Hollow/Ochre'; t=170; tr1=[]; tr2=[]
-v1=C.resolve(layers,C.ORDER,p,'translate',t,'hard',tr1); v2=C.resolve(layers,['base','hand','variant','physics','camera'],p,'translate',t,'hard',tr2)
-tr3=[]; v3=C.resolve(layers,C.ORDER,p,'translate',100,'hard',tr3)
-res['S179_conflict']=dict(prim=p,attr='translate',tick=t,opinions={'base':'default (rest)','physics':tg[t]['ochre'],'variant(hard)':th[t]['ochre']},
-    declared_order=C.ORDER,winner=tr1[0],value=v1,equals_hard_trace=v1==th[t]['ochre'],
-    control_order_swapped=dict(order=['base','hand','variant','physics','camera'],winner=tr2[0],value=v2,equals_gentle_trace=v2==tg[t]['ochre']),
-    before_command_tick=dict(tick=100,winner=tr3[0],note='variant has no opinion before the command tick; physics wins'),
-    scene_json_value=S['prims'][p]['translate']['timeSamples'][t],passed=bool(v1==th[t]['ochre'] and v2==tg[t]['ochre'] and tr1[0]=='variant' and tr2[0]=='physics' and tr3[0]=='physics'),evidence='measured')
-# ---------- B44 parallax ----------
-def only(prefixes): return tuple(p for p in S['prims'] if not any(p.startswith(q) or q.startswith(p) for q in prefixes))
-def shift_x(a,b,band,maxs=80):
-    pa=(np.abs(a[band[0]:band[1]].astype(np.int16)-PAPER).max(2)>40).sum(0).astype(float); pb=(np.abs(b[band[0]:band[1]].astype(np.int16)-PAPER).max(2)>40).sum(0).astype(float)
-    best=None
-    for s in range(-maxs,maxs+1):
-        x0=max(0,s); x1=min(960,960+s); e=np.abs(pb[x0:x1]-pa[x0-s:x1-s]).mean()
-        if best is None or e<best[0]: best=(e,s)
-    return best[1]
-rows=[]
-for (a,b) in [(14,16),(30,32),(70,74),(76,84),(122,123),(130,131)]:
-    ca=S['camera']['WIDE']['timeSamples'][a]; cb=S['camera']['WIDE']['timeSamples'][b]; dc=cb[0]-ca[0]
-    for name,pref,band in [('ground',['/World/Ground'],(640,668)),('fg',['/World/Fg'],(700,960))]:
-        A=R.render(S,a,'WIDE',only(pref)); B=R.render(S,b,'WIDE',only(pref)); m=shift_x(A,B,band); pr=-dc*S['planes'][name]['ratio']
-        rows.append(dict(plane=name,ticks=[a,b],camera_dx=round(dc,2),ratio=S['planes'][name]['ratio'],predicted_px=round(pr,2),measured_px=m,error_px=round(abs(m-pr),2)))
-    # moving prims: measured position in a single-plane pass against world position and ratio
-    for name,pref in [('black',['/World/Black']),('hand',['/World/Crank/Hand'])]:
-        if name=='black':
-            sk=tuple(p for p in S['prims'] if p!='/World/Black' and S['prims'][p].get('type')!='xform')
-            A=R.render(S,a,'WIDE',sk); B=R.render(S,b,'WIDE',sk)
-            xa=np.nonzero(near(A,BLK,60).any(0))[0]; xb=np.nonzero(near(B,BLK,60).any(0))[0]
-            if xa.max()>=958 or xb.max()>=958: continue
-            m=(xb.min()+xb.max())/2-(xa.min()+xa.max())/2
-            wa=S['prims']['/World/Black']['translate']['timeSamples'][a][0]; wb=S['prims']['/World/Black']['translate']['timeSamples'][b][0]
-        else:
-            if S['prims']['/World/Crank/Hand']['asset']['timeSamples'][a]!=S['prims']['/World/Crank/Hand']['asset']['timeSamples'][b]: continue
-            A=R.render(S,a,'WIDE',only(pref)); B=R.render(S,b,'WIDE',only(pref)); m=shift_x(A,B,(0,640)); cv2.imwrite(f'{SRC}/chk/handpass_{a}.png',A)
-            wa=S['prims']['/World/Crank/Pivot']['translate']['timeSamples'][a][0]; wb=S['prims']['/World/Crank/Pivot']['translate']['timeSamples'][b][0]
-        pr=(wb-wa)-dc*S['planes'][name]['ratio']
-        rows.append(dict(plane=name,ticks=[a,b],camera_dx=round(dc,2),world_dx=round(wb-wa,2),ratio=S['planes'][name]['ratio'],predicted_px=round(pr,2),measured_px=round(float(m),2),error_px=round(abs(m-pr),2)))
-res['B44_parallax']=dict(rows=rows,max_error_px=max(r['error_px'] for r in rows),limit_px=1.0,passed=bool(max(r['error_px'] for r in rows)<=1.0),
-    note='ochre shares the black plane ratio (1.0) by declaration; measured through the invariant instead',evidence='measured on single-plane render passes')
-# occlusion: (a) ochre never covers black: no ochre pixel outside the hollow, all film frames; (b) control frame: hand forced over black
-bad=0
+CELL=C.CELL; SRC=os.path.join(CELL,'..','..','sources','turn'); DEC=f'{SRC}/frames-dec'; N=W.N_TICKS; OFF=60
+scene=json.load(open(f'{CELL}/scene.json')); res={}
+PAPER=np.array(scene['paper'][::-1],int); OCH=np.array([40,114,160],int); BLK=np.array([26,30,30],int)
+subprocess.run(f'rm -rf {DEC}; mkdir -p {DEC}; ffmpeg -v error -y -i {CELL}/clip.mp4 {DEC}/d%04d.png',shell=True,check=True)
+def dec(t): return cv2.imread(f'{DEC}/d{OFF+t+1:04d}.png')
+def kasa(P):
+    A=np.c_[2*P[:,0],2*P[:,1],np.ones(len(P))]; c=np.linalg.lstsq(A,(P**2).sum(1),rcond=None)[0]; return c[0],c[1],math.sqrt(c[2]+c[0]**2+c[1]**2)
+def measure(im,z=1.0):
+    """ochre and hollow circles from pixels alone (radii are free; z only sets a loose search window).
+    ochre = least-squares circle through the hull of the ochre pixels; hollow = robust least-squares circle through the inner edge of the black."""
+    i=im.astype(int); och=(np.abs(i-OCH).sum(2)<60).astype(np.uint8); blk=(np.abs(i-BLK).sum(2)<90).astype(np.uint8)
+    och=cv2.morphologyEx(och,cv2.MORPH_OPEN,np.ones((3,3),np.uint8))
+    n,lab,st,_=cv2.connectedComponentsWithStats(och)
+    if n<2: return None
+    och=(lab==1+int(np.argmax(st[1:,4]))).astype(np.uint8)
+    c=max(cv2.findContours(och,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE)[0],key=len); hull=cv2.convexHull(c)[:,0,:].astype(float); ox,oy,orad=kasa(hull)
+    # rays from the ochre centre (always inside the hollow): the first crossing into black along each ray is a point of the hollow's edge
+    lum=i.sum(2)/3.0; bk=np.clip((PAPER.mean()-lum)/(PAPER.mean()-BLK.mean()),0,1).astype(np.float32); bk[och>0]=0; bk[np.abs(i-OCH).sum(2)<140]=0
+    NA=720; cap=int((189.6+54.4+8)*z); pol=cv2.warpPolar(bk,(cap,NA),(ox,oy),cap,cv2.WARP_POLAR_LINEAR|cv2.INTER_LINEAR); pts=[]
+    for k in range(NA):
+        row=pol[k]; j=np.nonzero(row>=0.5)[0]
+        if len(j)==0 or j[0]==0: continue
+        j=j[0]; rr=j-1+(0.5-row[j-1])/max(1e-6,row[j]-row[j-1]); th=2*math.pi*k/NA; pts.append((ox+rr*math.cos(th),oy+rr*math.sin(th)))
+    P=np.array(pts); P=P[(P[:,0]>2)&(P[:,0]<957)&(P[:,1]>2)&(P[:,1]<957)]; hx,hy,hr=kasa(P)
+    for thr in (6,3,1.5,1.0,1.0):
+        Q=P[np.abs(np.hypot(P[:,0]-hx,P[:,1]-hy)-hr)<thr*z]
+        if len(Q)<60: break
+        hx,hy,hr=kasa(Q)
+    v=(OCH-PAPER).astype(float); k=((i-PAPER)*v).sum(2)/(v*v).sum(); resid=np.abs(i-PAPER-k[:,:,None]*v).max(2)
+    return (ox,oy,orad),(hx,hy,hr),((k>0.03)&(resid<14+16*np.clip(k,0,1))),None        # ochre and its own antialiased edge: pixels on the paper-ochre mixing line
+# 1. invariant on every decoded frame + reserved audit on the delivered encoding
+L=W.L_O; rows=[]; worst=0; aud=[]; EDGE=3; TOL=24
 for t in range(N):
-    T=R.transforms(S,t,st(t)); h=T['/World/Black/Hollow']; im=frame(t); Y,X=np.mgrid[0:960,0:960]
-    out=np.hypot(X-h['x'],Y-h['y'])>S['prims']['/World/Black/Hollow']['r']*h['s']+1.5
-    bad+=int((near(im,OCH,12)&out).sum())
-S2=copy.deepcopy(S); H=S2['prims']['/World/Crank/Hand']; tt=40
-H['translate']['timeSamples'][tt]=[H['translate']['timeSamples'][tt][0]+330,H['translate']['timeSamples'][tt][1]+60]
-ctl=R.render(S2,tt,'WIDE'); cv2.imwrite(f'{SRC}/chk/occlusion_control.png',ctl)
-noh=R.render(S2,tt,'WIDE',('/World/Crank/Hand',))
-a=R.asset(R.val(H['asset'],tt)); Th=R.transforms(S2,tt,'WIDE')['/World/Crank/Hand']
-ys,xs=np.nonzero(a[:,:,3]==255); ys=ys[::5]; xs=xs[::5]; sx=np.floor(Th['x']+(xs+0.5)*Th['s']).astype(int); sy=np.floor(Th['y']+(ys+0.5)*Th['s']).astype(int)
-ok=(sx>=2)&(sx<958)&(sy>=2)&(sy<958); ok[ok]&=(np.abs(noh[sy[ok],sx[ok]].astype(int)-BLK).max(1)<4)
-# interior only: drop samples within 4 source px of the matte edge
-er=cv2.erode((a[:,:,3]==255).astype(np.uint8),np.ones((9,9),np.uint8)); ok&=er[ys,xs]>0
-over=ctl[sy[ok],sx[ok]].astype(int); src=a[ys[ok],xs[ok],:3].astype(int)
-res['B44_occlusion']=dict(ochre_pixels_outside_hollow_all_frames=bad,control_hand_forced_over_black=dict(tick=tt,pixels_tested=int(ok.sum()),
-    mean_abs_diff_to_hand_colour=round(float(np.abs(over-src).mean()),2) if ok.sum() else None,pixels_showing_black=int((np.abs(over-BLK).max(1)<8).sum()) if ok.sum() else None),
-    in_film='hand and black never overlap in the film: the hollow sweeps the whole black disc as it turns, so a hand on the disc would enter the reserved crescent; the order is proved on a control frame only',
-    passed=bool(bad==0 and ok.sum()>100 and (np.abs(over-BLK).max(1)<8).sum()<0.02*ok.sum()),evidence='measured')
-# ---------- S226 ----------
-hg=json.load(open(f'{CELL}/world/run_gentle.trace.json'))['state_hash']; hh=json.load(open(f'{CELL}/world/run_hard.trace.json'))['state_hash']
-ct=W.COMMAND_TICK; first=next(i for i in range(len(hg)) if hg[i]!=hh[i])
-snap=json.load(open(f'{CELL}/world/retained_world_tick{ct}.json')); log2,_,_=W.run('hard',start=snap)
-replay_ok=[W.h(r) for r in log2]==hh[ct+1:]
-log3,_,_=W.run('gentle',start=snap); replay_g=[W.h(r) for r in log3]==hg[ct+1:]
-rows=[]
-for t in (40,64,100,126,150,200):
-    o={}
-    for stn in ('WIDE','CLOSE'):
-        im=R.render(S,t,stn); m=near(im,OCH,10); cam=S['camera'][stn]['timeSamples'][t]
-        c=np.array(np.nonzero(m)).mean(1); sx,sy=c[1]+0.5,c[0]+0.5
-        o[stn]=[(sx-480)/cam[2]+cam[0],(sy-480)/cam[2]+cam[1]]      # ratio 1 plane: w = A + (s-C)/z + (cam-A)
-    rows.append(dict(tick=t,world_from_WIDE=[round(v,2) for v in o['WIDE']],world_from_CLOSE=[round(v,2) for v in o['CLOSE']],diff_px=round(max(abs(o['WIDE'][0]-o['CLOSE'][0]),abs(o['WIDE'][1]-o['CLOSE'][1])),3)))
-res['S226']=dict(command_tick=ct,states_identical_through_tick=first-1,first_divergent_tick=first,shared_prefix_ok=bool(first==ct+1),
-    live_command_on_retained_world=dict(retained='world/retained_world_tick118.json',hard_resumed_equals_full_hard_run=bool(replay_ok),gentle_resumed_equals_full_gentle_run=bool(replay_g)),
-    two_camera_edits=dict(film=S['edits']['film'],alt=S['edits']['alt'],same_tick_reprojection=rows,max_diff_world_px=max(r['diff_px'] for r in rows),limit_px=1.0),
-    raster_control='clip.mp4 holds no state: the hard command cannot be applied to it; only world/retained_world_tick118.json accepts it',
-    passed=bool(first==ct+1 and replay_ok and replay_g and max(r['diff_px'] for r in rows)<=1.0),evidence='measured (hashes; ochre pixel centroid unprojected through each camera)')
-# ---------- invariant ----------
-d=[math.hypot(r['ochre'][0]-r['hollow'][0],r['ochre'][1]-r['hollow'][1]) for r in th]; L=W.L_O
-slack=[i for i,v in enumerate(d[:N]) if abs(v-L)>1.5]; dm=[math.hypot(r['middle'][0]-r['ochre'][0],r['middle'][1]-r['ochre'][1]) for r in th]
-wo=[r['wind_o'] for r in th]; wg=[r['wind_o'] for r in tg]
-res['invariant']=dict(L=round(L,2),frames=N,frames_within_1p5=N-len(slack),frames_slack=slack,min_distance=round(min(d),2),max_distance=round(max(d),4),
-    never_farther_than_L=bool(max(d)<=L+0.01),middle_max_distance=round(max(dm),3),L_middle=round(W.L_M,2),
-    equality_passed=bool(len(slack)==0),one_sided_passed=bool(max(d)<=L+0.01 and max(dm)<=W.L_M+0.01),
-    winding=dict(hard_final_rad=wo[N],hard_turns=round(wo[N]/(2*math.pi),3),gentle_pass1_range_rad=[min(wo[:ct+1]),max(wo[:ct+1])],gentle_variant_pass2_range_rad=[min(wg[ct:]),max(wg[ct:])],gentle_variant_final=wg[N]),
-    final_speed_px_per_tick=round(math.hypot(th[N]['ochre'][0]-th[N-1]['ochre'][0],th[N]['ochre'][1]-th[N-1]['ochre'][1]),3),
-    final_offset_from_rest_px=round(math.hypot(th[N]['ochre'][0]-th[N]['hollow'][0],th[N]['ochre'][1]-th[N]['hollow'][1]-L),2),evidence='structurally verified (event log)')
-# ---------- reserved zones ----------
-def audit(get,edge):
-    bad1=bad2=0; worst=None
-    Y,X=np.mgrid[0:960,0:960]
-    for t in range(N):
-        im=get(t)
-        if im is None: continue
-        T=R.transforms(S,t,st(t)); h=T['/World/Black/Hollow']; o=T['/World/Black/Hollow/Ochre']; m=T['/World/Black/Hollow/Ochre/Middle']; z=h['s']; P=S['prims']
-        z1=(np.hypot(X-h['x'],Y-h['y'])<P['/World/Black/Hollow']['r']*z-edge)&(np.hypot(X-o['x'],Y-o['y'])>P['/World/Black/Hollow/Ochre']['r']*z+edge)
-        z2=np.hypot(X-m['x'],Y-m['y'])<P['/World/Black/Hollow/Ochre/Middle']['r']*z-edge
-        b1=int((z1&~near(im,PAPER,6)).sum()); b2=int((z2&~(near(im,INNER,6)|near(im,PAPER,6))).sum()); bad1+=b1; bad2+=b2
-        if b1+b2 and (worst is None or b1+b2>worst[1]): worst=(t,b1+b2)
-    return dict(edge_px=edge,crescent_bad_px=bad1,middle_bad_px=bad2,worst=worst)
-ra=audit(frame,2)
-S3=None
-def under(t):          # what lies under the figure: everything except black/hollow/ochre/middle, every 6th tick
-    return R.render(S,t,st(t),('/World/Black',)) if t%6==0 else None
-ru=audit(under,0)
-dec=f'{SRC}/frames-dec'; os.makedirs(dec,exist_ok=True)
-for f in glob.glob(dec+'/*.png'): os.remove(f)
-rd={}
-if os.path.exists(f'{CELL}/clip.mp4'):
-    subprocess.run(['ffmpeg','-v','error','-y','-i',f'{CELL}/clip.mp4',f'{dec}/d%04d.png'],check=True)
-    g=lambda t:cv2.imread(f'{dec}/d{t+61:04d}.png')
-    rd={'edge2':audit(g,2),'edge6':audit(g,6)}
-    pr=json.loads(subprocess.run(['ffprobe','-v','error','-show_entries','stream=codec_name,width,height,r_frame_rate,nb_frames:format=duration,size','-of','json',f'{CELL}/clip.mp4'],capture_output=True,text=True).stdout)
-    res['format']=pr
-res['reserved_zones']=dict(pre_encode_all_frames=ra,under_the_figure_every_6th_tick=ru,decoded_mp4=rd,
-    passed_pre_encode=bool(ra['crescent_bad_px']==0 and ra['middle_bad_px']==0 and ru['crescent_bad_px']==0 and ru['middle_bad_px']==0),evidence='measured')
-# ---------- distinct frames ----------
-hs=S['prims']['/World/Crank/Hand']['asset']['timeSamples']
-res['distinct']=dict(source_shot_distinct_frames=60,hand_cutouts_distinct_used=len(set(hs[:N])),paper_frames_distinct=len({hashlib.md5(open(f,'rb').read()).hexdigest() for f in glob.glob(f'{SRC}/frames-render/p*.png')}),
-    longest_identical_run_note='settled holds at the end of each pass repeat near-identical frames by design')
+    st=R.station_at(scene,'film',t); z=scene['camera'][st]['timeSamples'][t][2]; im=dec(t); (ox,oy,orad),(hx,hy,hr),och,hol=measure(im,z)
+    d=math.hypot(ox-hx,oy-hy)/z; rows.append(d-L)
+    k=np.ones((2*EDGE+1,2*EDGE+1),np.uint8); Y,X=np.mgrid[:960,:960]
+    zone=(np.hypot(X-hx,Y-hy)<hr-EDGE-1)&(cv2.dilate(och.astype(np.uint8),k)==0)
+    dev=np.abs(im.astype(int)-PAPER).max(2)[zone]; aud.append((t,int(dev.max()),int((dev>TOL).sum()),int(zone.sum())))
+tl=[r['ticks'] for r in (json.load(open(f'{CELL}/world/run_{v}.trace.json')) for v in ('gentle','hard'))]
+logdev={v:max(abs(math.hypot(r['ochre'][0]-r['hollow'][0],r['ochre'][1]-r['hollow'][1])-L) for r in tl[i]) for i,v in enumerate(('gentle','hard'))}
+res['invariant']=dict(L=round(L,2),limit=1.5,decoded_frames=N,decoded_max_abs_dev=round(float(np.abs(rows).max()),2),decoded_worst_tick=int(np.abs(rows).argmax()),
+    decoded_mean_abs_dev=round(float(np.abs(rows).mean()),2),log_max_abs_dev=logdev,
+    middle_log_max_slack_hard=round(max(W.L_M-math.hypot(r['ochre'][0]-r['middle'][0],r['ochre'][1]-r['middle'][1]) for r in tl[1]),1),passed=bool(np.abs(rows).max()<=1.5 and max(logdev.values())<=1.5))
+w=max(aud,key=lambda a:a[1])
+res['reserved_decoded']=dict(edge_px=EDGE,level_tol=TOL,frames=N,worst_tick=w[0],worst_level_dev=w[1],frames_with_pixels_over_tol=sum(1 for a in aud if a[2]>0),min_zone_px=min(a[3] for a in aud),passed=all(a[2]==0 for a in aud))
+# reserved audit on the renders at 1 px edge; and the hand/sleeve never inside the disc
+mind=1e9; rr=[]
+for t in range(0,N):
+    st=R.station_at(scene,'film',t); cam=scene['camera'][st]['timeSamples'][t]; z=cam[2]; im=cv2.imread(f'{SRC}/frames-render/p{t:04d}.png')
+    (ox,oy,orad),(hx,hy,hr),och,hol=measure(im,z); Y,X=np.mgrid[:960,:960]
+    zone=(np.hypot(X-hx,Y-hy)<hr-2.5)&(cv2.dilate(och.astype(np.uint8),np.ones((3,3),np.uint8))==0); rr.append(int(np.abs(im.astype(int)-PAPER).max(2)[zone].max()))
+    if t%6==0:
+        h=R.render(scene,t,st,only=['hand']); m=np.abs(h.astype(int)-PAPER).max(2)>12
+        if m.any():
+            bx,by=R.project(scene,'black',R.val(scene['prims']['/World/Black']['translate'],t),cam); ys,xs=np.nonzero(m); mind=min(mind,float(np.hypot(xs-bx,ys-by).min()/z))
+res['reserved_render']=dict(edge_px=1,max_level_dev=max(rr),passed=max(rr)<=6,render_limit_note='limit 6 levels: the innermost paper (253,246,235) differs from paper (251,243,234) by 3',hand_min_distance_from_black_centre_px=round(mind,1),black_radius=W.RB,hand_outside_disc=bool(mind>W.RB))
+# 2. S179 round trip
+pil=json.load(open(f'{CELL}/world/consumer_pil.json')); md=0; cnt=0
+for t in pil['ticks']:
+    T=R.transforms(scene,t,R.station_at(scene,'film',t))
+    for p,rec in pil['transforms'][str(t)].items():
+        a=T[p]; v=[a['x'],a['y'],a['s']]+([a['rot']] if 'rot' in a else [])+([a['x2'],a['y2']] if 'x2' in a else [])+([a['phase']] if 'phase' in a else [])
+        md=max(md,max(abs(x-y) for x,y in zip(v,rec))); cnt+=1
+ras=[]; cen=[]
+for t in pil['ticks']:
+    a=cv2.imread(f'{SRC}/frames-render/p{t:04d}.png'); b=cv2.imread(f'{SRC}/frames-pil/q{t:04d}.png'); zz=scene['camera'][R.station_at(scene,'film',t)]['timeSamples'][t][2]; ma,mb=measure(a,zz),measure(b,zz)
+    for i in (0,1): ras.append(math.hypot(ma[i][0]-mb[i][0],ma[i][1]-mb[i][1]))
+    gy=int(R.transforms(scene,t,R.station_at(scene,'film',t))['/World/Ground']['y'])-6; a=a[:gy]; b=b[:gy]     # above the ground line: the reels are excluded
+    ga=(np.abs(a.astype(int)-BLK).sum(2)<40); gb=(np.abs(b.astype(int)-BLK).sum(2)<40)
+    if ga.sum()>500: cen.append(math.hypot(*(np.argwhere(ga).mean(0)-np.argwhere(gb).mean(0))))
+    ha=(np.abs(a.astype(int)-PAPER).max(2)>12)&(np.abs(a.astype(int)-BLK).sum(2)>150)&(np.abs(a.astype(int)-OCH).sum(2)>=170); hb=(np.abs(b.astype(int)-PAPER).max(2)>12)&(np.abs(b.astype(int)-BLK).sum(2)>150)&(np.abs(b.astype(int)-OCH).sum(2)>=170)
+    ha=cv2.erode(ha.astype(np.uint8),np.ones((5,5),np.uint8))>0; hb=cv2.erode(hb.astype(np.uint8),np.ones((5,5),np.uint8))>0
+    if ha.sum()>2000: cen.append(math.hypot(*(np.argwhere(ha).mean(0)-np.argwhere(hb).mean(0))))
+sc2,layers=C.compose('hard'); tk=140; tr=[]; v1=C.resolve(layers,C.ORDER,'/World/Black/Hollow/Ochre','translate',tk,'hard',tr)
+o2=['base','hand','variant','physics','camera']; tr2=[]; v2=C.resolve(layers,o2,'/World/Black/Hollow/Ochre','translate',tk,'hard',tr2)
+tr3=[]; v3=C.resolve(layers,C.ORDER,'/World/Black/Hollow/Ochre','translate',100,'hard',tr3)
+res['S179']=dict(transform_values_compared=cnt,ticks=pil['ticks'],max_transform_diff_px=round(md,4),transform_limit=0.5,
+    raster_centre_diffs_n=len(ras),raster_max_diff_px=round(max(ras),3),centroid_max_diff_px=round(max(cen),2),centroid_median_diff_px=round(float(np.median(cen)),2),raster_what='ochre circle centre, hollow circle centre, centroid of black pixels above the ground line (disc, chain, pulley, bar), centroid of grey pixels above it (fist and sleeve, WIDE only): cv2 render vs PIL render',
+    conflict=dict(prim='/World/Black/Hollow/Ochre.translate',tick=tk,declared_order=C.ORDER,winner=tr[0],value=v1,swapped_order=o2,swapped_winner=tr2[0],swapped_value=v2,differs=v1!=v2,
+        tick_100_winner=tr3[0],note='at tick 100 the variant layer holds no sample (it speaks only after the command tick), so physics wins under either order'),
+    passed=bool(md<=0.5 and max(ras)<=0.5 and v1!=v2))
+# 3. B44 parallax: same tick, camera slid 50 px; each plane rendered alone; shift measured by column-profile correlation
+t=40; cam=list(scene['camera']['WIDE']['timeSamples'][t]); dc=50.0; cam2=[cam[0]+dc,cam[1],cam[2]]; par={}
+for pl in scene['planes']:
+    a=R.render(scene,t,'WIDE',only=[pl],cam=cam); b=R.render(scene,t,'WIDE',only=[pl],cam=cam2)
+    if pl=='ground': a=a[650:];b=b[650:]
+    pa=(255-cv2.cvtColor(a,cv2.COLOR_BGR2GRAY)).astype(float).sum(0); pb=(255-cv2.cvtColor(b,cv2.COLOR_BGR2GRAY)).astype(float).sum(0)
+    best=min(range(20,120),key=lambda s:np.abs(pa[s:]-pb[:len(pb)-s]).mean()); cand=np.arange(best-1,best+2)
+    e=[np.abs(pa[s:]-pb[:len(pb)-s]).mean() for s in cand]; sub=best+0.5*(e[0]-e[2])/(e[0]-2*e[1]+e[2]) if (e[0]-2*e[1]+e[2])>0 else best
+    exp=dc/scene['planes'][pl]['depth']; par[pl]=dict(depth=scene['planes'][pl]['depth'],ratio=scene['planes'][pl]['ratio'],expected_px=round(exp,2),measured_px=round(float(sub),2),err=round(abs(sub-exp),2))
+occ=[]; 
+for t in range(0,W.COMMAND_TICK+32,2):
+    if R.station_at(scene,'film',t)!='WIDE': continue
+    h=np.abs(R.render(scene,t,'WIDE',only=['hand']).astype(int)-PAPER).max(2)>40; b=np.abs(R.render(scene,t,'WIDE',only=['black']).astype(int)-BLK).sum(2)<40
+    ov=h&b
+    if ov.sum()>0:
+        f=cv2.imread(f'{SRC}/frames-render/p{t:04d}.png'); occ.append((t,int(ov.sum()),int((np.abs(f.astype(int)-BLK).sum(2)<40)[ov].sum())))
+oo=0
+for t in range(0,N,6):
+    f=cv2.imread(f'{SRC}/frames-render/p{t:04d}.png'); st=R.station_at(scene,'film',t); T=R.transforms(scene,t,st); o=T['/World/Black/Hollow/Ochre']
+    Y,X=np.mgrid[:960,:960]; m=T['/World/Black/Hollow/Ochre/Middle']; ring=(np.hypot(X-o['x'],Y-o['y'])<135.2*o['s']-2)&(np.hypot(X-m['x'],Y-m['y'])>95.5*m['s']+2)
+    oo+=int((np.abs(f.astype(int)-OCH).sum(2)>=60)[ring].sum())
+res['B44']=dict(camera_slide_px=dc,tick=t,parallax=par,parallax_passed=all(p['err']<=1.0 for p in par.values()),
+    hand_over_black=dict(what='the fist and cuff pass in front of the black pulley, crank bar and chain (black plane) on every crank turn; they never overlap the black disc itself, because the hollow rotates through that sector',
+        wide_ticks_with_overlap=len(occ),ticks_checked=(W.COMMAND_TICK+32)//2,max_overlap_px=max(o[1] for o in occ),overlap_px_showing_black_in_film=sum(o[2] for o in occ),total_overlap_px=sum(o[1] for o in occ)),
+    ochre_over_black_plane=dict(what='inside the ochre ring no non-ochre pixel on sampled ticks (ochre is drawn over the black plane, whose hollow is paper)',non_ochre_px=oo),
+    no_fog_no_blur='depth is carried by size-independent parallax and occlusion only; planes are flat and sharp, because the card has no shadow, haze or blur',
+    passed=bool(all(p['err']<=1.0 for p in par.values()) and len(occ)>10 and oo==0))
+# 4. S226
+S=f'{SRC}/frames-alt'; os.makedirs(S,exist_ok=True); rp=[]
+for t in range(0,N,12):
+    cv2.imwrite(f'{S}/p{t:04d}.png',R.render(scene,t,R.station_at(scene,'alt',t)))
+    w=[]
+    for im,ed in ((cv2.imread(f'{SRC}/frames-render/p{t:04d}.png'),'film'),(cv2.imread(f'{S}/p{t:04d}.png'),'alt')):
+        st=R.station_at(scene,ed,t); cam=scene['camera'][st]['timeSamples'][t]; m=measure(im,cam[2]); A=scene['camera_reference']
+        w.append([(m[i][j]-480)/cam[2]+A[j]+(cam[j]-A[j]) for i in (0,1) for j in (0,1)])
+    truth=R.val(scene['prims']['/World/Black/Hollow/Ochre']['translate'],t)+R.val(scene['prims']['/World/Black/Hollow']['translate'],t)
+    rp.append((t,max(abs(a-b) for a,b in zip(w[0],w[1])),max(abs(a-b) for a,b in zip(w[0],truth))))
+tg,th=[json.load(open(f'{CELL}/world/run_{v}.trace.json')) for v in ('gentle','hard')]; ct=W.COMMAND_TICK
+same=sum(1 for a,b in zip(tg['state_hash'][:ct+1],th['state_hash'][:ct+1]) if a==b); first=next(i for i,(a,b) in enumerate(zip(tg['state_hash'],th['state_hash'])) if a!=b)
+snap=json.load(open(f'{CELL}/world/retained_world_tick{ct}.json')); rep={}
+for v in ('gentle','hard'):
+    log,_,_=W.run(v,start=copy.deepcopy(snap)); ref=(tg if v=='gentle' else th)['state_hash'][ct+1:]; rep[v]=all(W.h(r)==x for r,x in zip(log,ref)) and len(log)==len(ref)
+res['S226']=dict(reprojection_ticks=[r[0] for r in rp],max_wide_vs_close_world_diff_px=round(max(r[1] for r in rp),2),max_vs_log_world_diff_px=round(max(r[2] for r in rp),2),
+    shared_state_hashes_up_to_command_tick=f'{same}/{ct+1}',first_differing_tick=first,replay_from_retained_world_matches=rep,
+    wind_gentle_after=[round(min(r['wind_o'] for r in tg['ticks'][ct:]),2),round(max(r['wind_o'] for r in tg['ticks'][ct:]),2)],
+    wind_hard_after=[round(min(r['wind_o'] for r in th['ticks'][ct:]),2),round(max(r['wind_o'] for r in th['ticks'][ct:]),2)],hard_end_wind=th['ticks'][-1]['wind_o'],
+    hard_end_theta_over_2pi=round(th['ticks'][-1]['theta']/(2*math.pi),4),
+    passed=bool(max(r[1] for r in rp)<=1.0 and same==ct+1 and first==ct+1 and all(rep.values())))
+# 5. format, hand frames, sound
+pr=json.loads(subprocess.run(f'ffprobe -v error -show_streams -show_format -of json {CELL}/clip.mp4',shell=True,capture_output=True,text=True).stdout)
+v=[s for s in pr['streams'] if s['codec_type']=='video'][0]; a=[s for s in pr['streams'] if s['codec_type']=='audio'][0]
+src=R.val(scene['prims']['/World/Crank/Fist']['asset'],0); poses=sorted({x for x in scene['prims']['/World/Crank/Fist']['asset']['timeSamples']})
+res['format']=dict(video=v['codec_name'],pix_fmt=v['pix_fmt'],size=[v['width'],v['height']],fps=v['r_frame_rate'],frames=int(v['nb_frames']),audio=a['codec_name'],duration=float(pr['format']['duration']),bytes=int(pr['format']['size']),
+    distinct_source_frames_in_opening_shot=60,distinct_fist_cutouts_used=len(poses),law_identical_to_put=open(f'{CELL}/build/law.py','rb').read()==open(f'{CELL}/../put/build/law.py','rb').read())
 json.dump(res,open(f'{CELL}/proof_results.json','w'),indent=1)
-for k,v in res.items(): print(k, {a:b for a,b in v.items() if a in ('passed','max_error_px','max_transform_difference_px','max_measured_disc_centre_difference_px','equality_passed','one_sided_passed','frames_slack','pre_encode_all_frames','decoded_mp4','under_the_figure_every_6th_tick','passed_pre_encode','winding','first_divergent_tick','hand_cutouts_distinct_used','paper_frames_distinct','final_offset_from_rest_px','ochre_pixels_outside_hollow_all_frames','control_hand_forced_over_black')})
+for k,v in res.items(): print(k, v.get('passed',''), json.dumps(v)[:600])

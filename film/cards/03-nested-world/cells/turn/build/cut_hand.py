@@ -2,7 +2,7 @@
 track hub and grip, and cut one reel for the far/foreground strips. Writes layers/hand_XX.png, layers/reel.png, layers/hand_track.json."""
 import cv2, numpy as np, json, os, sys, hashlib, math
 HERE=os.path.dirname(os.path.abspath(__file__)); CELL=os.path.dirname(HERE)
-SRC=os.path.join(CELL,'..','..','sources','turn'); RAW=os.path.join(SRC,'raw'); LAY=os.path.join(CELL,'layers')
+SRC=os.path.join(CELL,'..','..','sources','turn'); RAW=os.path.join(SRC,'raw'); LAY=os.path.join(CELL,'layers'); HC=os.path.join(SRC,'handcut'); os.makedirs(HC,exist_ok=True)
 N=48; UP=3.4; GAMMA=2.6
 hub=[]
 for f in range(N):
@@ -57,11 +57,11 @@ for f in range(N):
     inner=(ab>0.95).astype(np.uint8); big=cv2.inpaint(big,((ab>0.02)&(inner==0)).astype(np.uint8),3,cv2.INPAINT_TELEA)
     big=(255*np.power(big.astype(np.float32)/255,GAMMA)).astype(np.uint8)   # printed down (one tone curve) so the pale arm separates from paper
     rgba=np.dstack([big,(ab*255).astype(np.uint8)])
-    cv2.imwrite(f'{LAY}/hand_{f:02d}.png',rgba)
+    cv2.imwrite(f'{HC}/hand_{f:02d}.png',rgba)
     o=lambda px,py:[round((px-bx0+pad)*UP,2),round((py-by0+pad)*UP,2)]
     track.append(dict(src_frame=f,hub_src=[round(hx[f],2),round(hy[f],2)],grip_src=[round(gx,2),round(gy,2)],
         hub_in_cutout=o(hx[f],hy[f]),grip_in_cutout=o(gx,gy),size=[rgba.shape[1],rgba.shape[0]],bbox_src=[int(bx0),int(by0),int(bx1),int(by1)],
-        file=f'layers/hand_{f:02d}.png',sha256=hashlib.sha256(open(f'{LAY}/hand_{f:02d}.png','rb').read()).hexdigest()[:16],
+        file=f'sources/turn/handcut/hand_{f:02d}.png',sha256=hashlib.sha256(open(f'{HC}/hand_{f:02d}.png','rb').read()).hexdigest()[:16],
         grabcut=dict(roi_x=[round(x0,1),round(x1,1)],fg_seed='g>185 in arm component, eroded 3x3',pr_fg='g>120 component with most g>200 pixels',bg='g<60, outside roi',iters=3,area=int(m.sum()))))
     v=im.copy(); v[m>0]=(0.5*v[m>0]+np.array([0,0,127])).astype(np.uint8); cv2.circle(v,(int(hx[f]),int(hy[f])),2,(0,255,0),-1); cv2.circle(v,(int(gx),int(gy)),2,(255,255,0),-1); chk.append(v)
 ang=np.unwrap([math.atan2(tr['grip_src'][1]-tr['hub_src'][1],tr['grip_src'][0]-tr['hub_src'][0]) for tr in track])

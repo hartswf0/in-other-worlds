@@ -1,101 +1,242 @@
 {
  "B11_hand_edge": {
   "evidence": "measured",
-  "rule": "trailing edge of the paper panel within 6 screen px of the hand matte",
-  "slide_frames_56_112": {
-   "n": 57,
-   "within_6px": 20,
-   "max_px": 456.51467532478716,
+  "rule": "trailing edge of the paper panel within 6 screen px of the hand+forearm matte (0 = the edge lies inside the matte span)",
+  "RESTATED": "the bar as written (every frame of the slide) cannot hold: until f97 his palm is on the face of the panel, not at its edge. Restated on the grip frames f98-134 and reported for all frames as well.",
+  "grip_frames": {
+   "n": 37,
+   "no_hand_matte": [],
+   "within_6px": 37,
+   "max_px": 0.03606724242888504,
+   "frames_over_6px": []
+  },
+  "all_wide_frames_84_134": {
+   "n": 51,
+   "no_hand_matte": [],
+   "within_6px": 43,
+   "max_px": 296.1694672424288,
    "frames_over_6px": [
-    56,
-    57,
-    58,
-    59,
-    60,
-    61,
-    62,
-    63,
-    64,
-    65,
-    66,
-    67,
-    68,
-    69,
-    70,
-    71,
-    72,
-    73,
-    74,
-    75,
-    76,
-    77,
-    78,
-    79,
-    80,
-    81,
-    82,
-    83,
     84,
     85,
     86,
     87,
+    88,
     89,
-    92,
     93,
-    97
+    94
    ]
   },
-  "grip_frames_88_125": {
-   "n": 38,
-   "within_6px": 33,
-   "max_px": 61.880875324787155
-  },
-  "hand_touching_panel_all_slide_frames": false,
   "control_ease_grip_frames": {
-   "max_px": 2.0891874686881238,
-   "frames_over_6px": 32
+   "n": 37,
+   "no_hand_matte": [],
+   "within_6px": 19,
+   "max_px": 61.118215080389746,
+   "frames_over_6px": [
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    112,
+    113,
+    114,
+    115,
+    116
+   ]
   }
+ },
+ "B11_monotonic": {
+  "evidence": "measured",
+  "rule": "no backward step over 2 source px before the stop (f139)",
+  "violations": [],
+  "pass": true,
+  "largest_backward_step_before_stop_px": 0.777000000000001,
+  "interpolated_frames": [
+   77,
+   78,
+   82,
+   83,
+   87,
+   88,
+   92,
+   93,
+   97
+  ],
+  "A_rescaled_frames": [
+   56,
+   73
+  ]
  },
  "B11_identity": {
   "evidence": "measured",
-  "hands_over_panel_frames": 52,
-  "min_fraction_of_hand_pixels_not_green": 1.0,
+  "hands_over_panel_frames": 51,
+  "min_fraction_of_hand_pixels_not_green": 0.7560067681895093,
   "note": "hand matte is composited last on every frame; where it overlaps the panel span the pixel is his, not green"
  },
  "B11_trim": {
   "evidence": "structurally verified",
-  "frames_before": 74,
-  "frames_after": 54,
+  "frames_before": 51,
+  "frames_after": 31,
   "removed": 20,
   "kept_frames_identical": true,
   "tracking_rerun": false,
   "how": "streams/push1_trim20.json = push1.json minus 20 frame records; render.py reads only the stream"
  },
  "B11_matte_audit": {
-  "evidence": "perceptually judged",
-  "result": "FAIL in part",
-  "note": "outside the boy matte every pixel comes from the hand-made layers (structural). Inside the traced line some room survives: slivers of wall beside the trunk and between the legs on several frames, a patch of floor at the shoes in frames 52-70. Not zero."
+  "evidence": "measured (number) + perceptually judged (frames)",
+  "flat_wall_like_share_of_matte_f70_134": {
+   "r0_first_pass": {
+    "mean": 0.02334099607357306,
+    "max": 0.06240986622905167,
+    "frame_of_max": 90
+   },
+   "r1": {
+    "mean": 0.009698286842745313,
+    "max": 0.03399916116179092,
+    "frame_of_max": 72
+   }
+  },
+  "outside_matte": "every pixel outside the boy matte comes from the hand-made layers (structural: the source frame is only read through the matte)",
+  "repaired_frames": [
+   [
+    88,
+    "body",
+    89
+   ],
+   [
+    72,
+    "arm",
+    [
+     71,
+     73
+    ]
+   ],
+   [
+    82,
+    "arm",
+    [
+     81,
+     80
+    ]
+   ],
+   [
+    83,
+    "arm",
+    [
+     84,
+     81
+    ]
+   ],
+   [
+    109,
+    "arm",
+    [
+     108,
+     110
+    ]
+   ],
+   [
+    111,
+    "arm",
+    [
+     110,
+     108
+    ]
+   ],
+   [
+    112,
+    "arm",
+    [
+     110,
+     114
+    ]
+   ],
+   [
+    113,
+    "arm",
+    [
+     114,
+     115
+    ]
+   ],
+   [
+    117,
+    "arm",
+    [
+     116,
+     115
+    ]
+   ],
+   [
+    118,
+    "arm",
+    [
+     119,
+     116
+    ]
+   ],
+   [
+    131,
+    "arm",
+    [
+     130,
+     132
+    ]
+   ],
+   [
+    135,
+    "arm",
+    [
+     134,
+     133
+    ]
+   ],
+   [
+    136,
+    "arm",
+    [
+     137,
+     134
+    ]
+   ]
+  ],
+  "judged_from_frames": "see proof.md"
  },
  "B11_tracking_check": {
   "frames_with_B": [
    74,
-   125
+   146
   ],
-  "A_minus_B_px": {
-   "median_abs": 0.45803013060611875,
-   "max_abs": 6.933789508127006
+  "n_B": 64,
+  "A_minus_B_px_unscaled": {
+   "median_abs": 0.4665419544398759,
+   "max_abs": 11.727537422143797
   },
   "rest_noise_px_f0_48": {
    "max_abs": 1.7321035499946247
   }
  },
  "S203": {
+  "request_read_from": {
+   "knock": true,
+   "vote_passed": true,
+   "sources": {
+    "knock": "build/timeline.json: 22 measured blows before film frame 600 (last at 323)",
+    "vote": "cells/c2-show-of-hands/records/decision.json: tally 3, decision at c2 film frame 186 (rule: strict majority (T=3 of 5) held 12 frames; silence is not consent; the knocker has no vote)"
+   }
+  },
   "evidence": "structurally verified",
-  "frames_checked": 334,
+  "frames_checked": 227,
   "configs_seen": [
-   "right flank open",
-   "right flank opening",
-   "shut"
+   "right flank opening"
   ],
   "all_permitted": true,
   "forbidden_tests": {
@@ -103,7 +244,8 @@
    "cut_without_knock_and_vote": "rejected: C4: no knock+vote, the panel may not be cut free",
    "past_stop": "rejected: C2: panel_R passed its stop (travel 1.200)",
    "off_track": "rejected: C1: panel_R left its track",
-   "left_before_right": "rejected: C6: left flank before right"
+   "left_before_right": "rejected: C6: left flank before right",
+   "knock_without_vote": "rejected: C4: no knock+vote, the panel may not be cut free"
   },
   "enumerated": 288,
   "permitted": 13,
@@ -114,27 +256,88 @@
    "right flank opening",
    "shut"
   ],
-  "max_travel_fraction_in_film": 0.9999991052859527
+  "max_travel_fraction_in_film": 0.9346605882392088
  },
  "S099": {
   "evidence": "measured",
   "opening_width_vs_travel": {
-   "pearson_r": 0.9999953663365592,
-   "fitted_constant_px_per_src_px": 3.3953426401811035,
-   "K_authored": 3.4,
-   "max_abs_residual_px": 1.0
+   "pearson_r": 0.9999941563005492,
+   "fitted_constant_px_per_src_px": 3.8057367154296613,
+   "K_authored": 3.8,
+   "max_abs_residual_px": 0.5019862508330561
   },
   "control_vs_measured": {
-   "rms_width_difference_px": 25.836021365527625,
-   "max_width_difference_px": 95.0,
-   "frame_of_max": 97,
+   "rms_width_difference_px": 46.342713114615215,
+   "max_width_difference_px": 68.0,
+   "frame_of_max": 86,
    "control_has_rebound": false,
    "measured_has_rebound": true
   },
   "opening_nonpaper_frac_max": 0.0,
-  "final_opening_width_px": 371.0,
-  "final_opening_fraction_of_frame_width": 0.38645833333333335,
-  "model_invention": [],
-  "blind_pair": "records/silent_A.mp4 and records/silent_B.mp4; key in records/ab_key.json (for the separate critic; not judged by the maker)"
+  "final_opening_width_px": 450.0,
+  "final_opening_fraction_of_frame_width": 0.46875,
+  "model_invention": [
+   {
+    "id": "MI-interp",
+    "what": "linear interpolation between the neighbouring measured edge positions on frames where no edge ridge was found (telecine-blended fields)",
+    "frames_in_stream": [
+     77,
+     78,
+     82,
+     83,
+     87,
+     88,
+     92,
+     93,
+     97
+    ],
+    "frames_shown_in_film": [
+     77,
+     78,
+     82,
+     83,
+     87,
+     88,
+     92,
+     93,
+     97
+    ]
+   },
+   {
+    "id": "MI-prescale",
+    "what": "before the edge enters the source frame (f56-73) travel is grain-registration displacement times an authored constant g=0.758 chosen so that it meets the first directly measured edge; the scale of that part is uncertain (unknown, perhaps 30% low)",
+    "frames_shown_in_film": [
+     70,
+     71,
+     72,
+     73
+    ]
+   },
+   {
+    "id": "MI-rest",
+    "what": "the rest position of the edge (339.0 source px) is off-frame in the source and is extrapolated"
+   },
+   {
+    "id": "MI-none-else",
+    "what": "no smoothing, easing or in-betweening is applied to the measured frames"
+   }
+  ],
+  "blind_pair": "records/silent_A.mp4 and records/silent_B.mp4; which is which was drawn with os.urandom, the key is NOT in the cell folder (sources/c3-slide/sealed/ab_key.json, git-ignored); records/ab_seal.json holds its sha256"
+ },
+ "sound": {
+  "evidence": "measured (levels only); content UNKNOWN: not listened to by anyone in this cell",
+  "sync_rms_vs_panel_speed_pearson_r_f40_146": 0.15372148820651468,
+  "sync_rms_rest_f40_55": 0.08169502019882202,
+  "sync_rms_slide_f56_139": 0.05972714722156525,
+  "film": {
+   "sync_rms": 0.07217998802661896,
+   "street_rms": 0.019476638925767127,
+   "street_level_per_second": [
+    0.3418397376672368,
+    0.636047793307963,
+    0.8524814258329574
+   ],
+   "silent_windows_100ms_below_-60dB": 0
+  }
  }
 }

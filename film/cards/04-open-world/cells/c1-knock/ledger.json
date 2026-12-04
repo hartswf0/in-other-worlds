@@ -11,7 +11,8 @@
    "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified (the archive site did not answer from the build session on 2026-12-04)",
    "source_url": "https://www.movingimagearchive.com/sources/door-to-heaven-the?clip=9199c819-2497-569f-80c0-9e096b58e8af",
    "start": 361.127,
-   "end": 372.105,
+   "end": 371.271,
+   "note_r1": "picture used for cell frames 0-243 only; blow timing read up to u 251",
    "clip_in_film_s": [
     359.292,
     380.647
@@ -85,7 +86,7 @@
    "op": "matte, frame by frame",
    "in": "src f0054-f0385 + plate",
    "out": "sources/c1-knock/matte/a%04d.png",
-   "tool": "build/matte.py: plate difference seeds, cv2.grabCut (2 iterations, mask init), hole fill, 1 px erode, feather; temporal vote of 3 frames on the coat-against-dark-wall side only",
+   "tool": "build/matte.py: plate difference seeds, cv2.grabCut (2 iterations, mask init), hole fill, 1 px erode, feather; r1: head and neck filled column by column between hat and collar, coat against the dark wall taken from the median-filtered plate difference, anything past the door groove kept only beside the dark sleeve; temporal vote of 3 frames on the coat-against-dark-wall side only",
    "keeps": "man: hat, coat, hand, neck",
    "discards": "door, wall, stars, sign, cast shadow (refused by strength, place and missing edges)",
    "note": "B30 SAM 2 not installed; GrabCut and cv2 only"
@@ -104,7 +105,7 @@
    "op": "measure blows",
    "in": "unique frames + mattes",
    "out": "build/blows.json",
-   "tool": "build/measure.py: Farneback optical flow on matted arm/hand ROI; speed peak then contact",
+   "tool": "build/measure.py: Farneback optical flow on matted arm/hand ROI; speed peak then contact; r1: four contacts at u 100, 105, 110, 115 marked by eye from a full-rate strip (flagged hand_marked, nominal speed 6.0); blows after u 251 are not used (source dissolves)",
    "adds": "contact frame, hand speed, hand position per blow"
   },
   {
@@ -130,6 +131,13 @@
    "tool": "build/render.py sound()"
   },
   {
+   "step": 8.5,
+   "op": "level",
+   "in": "c1.wav",
+   "out": "c1.wav",
+   "tool": "peak scaled to -3.1 dBFS; encoded max_volume -2.8 dB (ffmpeg volumedetect)"
+  },
+  {
    "step": 9,
    "op": "encode",
    "in": "frames + wav",
@@ -145,18 +153,19 @@
   }
  ],
  "outputs": {
-  "clip.mp4": "8fd1302c73d2756cf84dea125935f371cac889eb4c9f957533408e9837bdf90d",
-  "control.mp4": "0243524830c4ffb375aa32bc727e1970230f42b9082a505ac0c3ea90ad50fb53",
-  "sheet.jpg": "604e08393b704dfd63201bafa94a1e5e0aae81d0735ac26f76e40a7a2158f058",
-  "build/blows.json": "0002d636c788918823f4b03f7a8c247775932410fb7ab7c1aadcc9143d8f44be",
-  "build/trace.json": "903178ceac9ebf5510bd53fe0bb276c9f00e2ab79e4d8927ba0e1147e08a0768",
-  "build/timeline.json": "aceee7b5142845fcf05df67c36b83b9b107467bb0efcbed6b8cdc4e69a36f364",
-  "build/wall.py": "303af4ef48f2e7b5a83033de21d8fa255cb59f1ff6b2f909992ff1df8976c617",
+  "clip.mp4": "fb5a7ef2f7e02a2b1b43c755a7b47d6b163106e73a5f82cb9ddb6136c093171c",
+  "clip-r0.mp4": "8fd1302c73d2756cf84dea125935f371cac889eb4c9f957533408e9837bdf90d",
+  "control.mp4": "fad295541684f77b0125be75796f0622e05d7e79102a20016be5bc4678350618",
+  "sheet.jpg": "7e67e5e6a2f4ae2bd541dd5d24777e9dc96047e8fb8d2074fe580578727e2fff",
+  "build/blows.json": "ec866c4eb3c5564a40d9bbd45be6c0ed490c02850f90e7078b68937e47c63a19",
+  "build/trace.json": "395e36eff43e0b040eda9b6e605d7d2aa0d48ba56ac45a545d759233a53b015a",
+  "build/timeline.json": "bedf3b6801c482978ca08a10892f63a8400b42c2d3edca1ec61fcf62b4756c0e",
+  "build/wall.py": "6a997fc7293d3e4b5befde81c1c330f847105200bf4a94919ee59cf1742d1fdd",
   "build/machine.py": "375223dc38af4f19c4579f8f490dc6fae081ab423ed13be6fb26c5aa61d88581",
   "build/permissions.json": "6d2738b9b5b28175a4bcad23baa4cd8bba14aea32813825175357d5bf72a9225",
   "build/permissions_counterfactual.json": "476734b1294e61aad3fc3d9c789439104cf41f652a1e0412daa66090f4ac1509",
-  "build/proof_results.json": "cf394000b180fa36621cee10aa02956b5243c3473305966db859e26cde15c56d",
-  "layers/knocker_alpha.mp4": "583c29d10e4193534f47da8a2e0f305c3000ec8e9ee767d552e464d6b19c7658",
+  "build/proof_results.json": "4a484d51dcf8b7d0812c017ac5ca3f0c2a68dfc84db6caba625555296db62558",
+  "layers/knocker_alpha.mp4": "e46307053432a633bfd512632d72744cbdccd97ee1ab8a54cc1048d0dfa7e335",
   "layers/knocker_rgb.mp4": "3f80776e37f721d1d35f7e6e95bb24f8c356e93730433552aa849961fb9f6da2"
  },
  "shared_handoffs_written": [

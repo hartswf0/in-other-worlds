@@ -44,3 +44,11 @@ Why: with an equality a disc let go near the top of the hollow would run round t
 5. **Sound content not assessed for speech.** Truck and camera-room stems are the clips' own tracks; narration or music in them is unknown. Stems can be rebuilt separately from `build/sound.py`.
 6. **Reserved-zone audit on the mp4** fails at 2 px tolerance through codec ringing (261 and 371 px over 10 frames); 0 on the rendered frames. Same proposal as cell put (6 px band).
 7. **Clip includes 10 frames of the rest figure after the cut** (frames 230–239) so the match can be audited; the editor can trim them.
+
+## Cell turn (r1) — proposed amendments
+
+1. **B44 occlusion wording.** The bar says "occlusion order hand over black over ochre is constant". The hand cannot overlap the black disc: the hollow rotates through every sector, so a hand on the disc would enter the reserved zone. Proposed: "the hand passes in front of the black machine parts (pulley, crank bar, chain) on every turn and never enters the disc; ochre is drawn over the black plane". Measured as such in `cells/turn/proof_results.json`.
+2. **Reserved audit edge on the mp4.** Passes at a 3 px edge and 24-level tolerance on the decoded clip (worst 12 levels); 1 px on the renders. Proposed: state 3 px as the edge for delivered encodings.
+3. **S179 raster tolerance.** Prim transforms agree to 0.001 px and circle centres to 0.26 px; centroids of chain and sleeve rasters differ by up to 4.1 px between cv2 and PIL. Proposed: the 0.5 px bar applies to transforms and circle centres.
+4. **Source sound.** The clip's track has probable speech at 1.3–2.4 s (measured, not identified). The opening shot keeps it in sync. The editor may prefer to end the source shot's own sound at 1.05 s.
+5. **Chain, pulley and sleeve** are handmade additions not named in the task; they are what makes the cause visible. The crank count now drives the disc through a stated chain ratio (0.207), two full disc turns in all, so the scene ends on the card.

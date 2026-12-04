@@ -4,7 +4,7 @@ HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE)
 import wall as W, machine as M
 CELL=os.path.dirname(HERE); CARD=os.path.abspath(os.path.join(CELL,'../..')); SRC=f'{CARD}/sources/c1-knock'
 B=json.load(open(f'{HERE}/blows.json')); BLOWS=[b for b in B['blows'] if b['contact_u']<264]; N=264
-SHOTS=[('A_wide',0,24),('B_close',24,48),('A2_wide',48,137),('C_plan',137,171),('D_wide',171,264)]
+SHOTS=[('A_wide',0,24),('B_close',24,48),('A2_wide',48,137),('C_plan',137,171),('D_wide',171,244),('E_plan',244,264)]
 R={}
 REAL=f'{HERE}/permissions.json'; CF=f'{HERE}/permissions_counterfactual.json'
 # ---------- B25
@@ -20,7 +20,7 @@ for k in range(len(seq)-2):
 knocks=[e for e in w1.trace if e['input']=='knock']
 R['B25_refusal']={'knock_events':len(knocks),'all_answered_by_rule':sorted(set(e['rule'] for e in knocks)),'every_knock_to_STRUCK':all(e['to']=='STRUCK' for e in knocks),
   'STRUCK_SETTLING_SHUT_cycles':cycles,'states_visited':sorted(set(s1)),'ever_CUT_FREE_SLIDING_OPEN':any(s in ('CUT_FREE','SLIDING','OPEN') for s in s1),
-  'final_state':s1[-1],'pass':cycles>=3 and not any(s in ('CUT_FREE','SLIDING','OPEN') for s in s1),'evidence':'structurally verified'}
+  'final_state':s1[-1],'SHUT_from_cell_frame':max(i for i,s_ in enumerate(s1) if s_!='SHUT')+1,'hand_marked_knocks':sum(1 for b in BLOWS if b.get('hand_marked')),'pass':cycles>=3 and not any(s in ('CUT_FREE','SLIDING','OPEN') for s in s1),'evidence':'structurally verified'}
 # settle within 12 frames (model): for every blow, frames until |x|<=1 with no later blow in between
 cu=[b['contact_u'] for b in BLOWS]; settle=[]
 for j,u in enumerate(cu):
@@ -83,7 +83,7 @@ def recover(d):
             e=np.array([edge(u) for u in range(a,b)]); rec[a:b]=-(e-np.median(e))
     return rec
 rec=recover('frames-live'); recc=recover('frames-control')
-THR={'A_wide':2.2,'A2_wide':2.2,'D_wide':2.2,'B_close':1.2,'C_plan':1.6}
+THR={'A_wide':2.2,'A2_wide':2.2,'D_wide':2.2,'B_close':1.2,'C_plan':1.6,'E_plan':1.6}
 on=[]
 for name,a,b in SHOTS:
     dr=np.diff(rec[a:b],prepend=rec[a]); run=False
@@ -106,7 +106,7 @@ R['S107_recovery']={'method':'wide shots: sub-pixel top edge of the green, max o
 sm=[]
 for j,u in enumerate(cu):
     nxt=cu[j+1] if j+1<len(cu) else 10**9
-    if nxt-u<12 or u+12>=N or not any(n.endswith('wide') and a<=u and u+12<b for n,a,b in SHOTS): continue
+    if nxt-u<12 or u+12>=N or not any(n!='B_close' and a<=u and u+12<b for n,a,b in SHOTS): continue
     k=next((t for t in range(u+1,u+13) if np.all(np.abs(rec[t:u+13])<=1.0)),None)
     sm.append({'contact_u':u,'frames_to_stay_within_1px_from_picture':None if k is None else k-u,'abs_px_at_12_frames':float(abs(rec[u+12]))})
 R['B25_settle_measured_from_picture']={'blows_tested':sm,'pass':len(sm)>0 and all(s['frames_to_stay_within_1px_from_picture'] is not None for s in sm),
@@ -130,6 +130,8 @@ wv=wave.open(f'{SRC}/aud/c1.wav'); a=np.frombuffer(wv.readframes(wv.getnframes()
 run=0; best=0
 for z in q:
     run=run+1 if z else 0; best=max(best,run)
+vd=subprocess.run(['ffmpeg','-i',f'{CELL}/clip.mp4','-af','volumedetect','-vn','-f','null','-'],capture_output=True,text=True).stderr
+R['audio_levels']={k:float(l.split(':')[1].split()[0]) for l in vd.splitlines() for k in ('max_volume','mean_volume') if k in l}; R['audio_levels'].update({'wav_peak_dbfs':float(20*np.log10(np.abs(a).max()/32768)),'full_scale_samples':int((np.abs(a)>=32767).sum()),'evidence':'measured'})
 R['format']={'size':[v['width'],v['height']],'fps':v['r_frame_rate'],'vcodec':v['codec_name'],'acodec':au['codec_name'],'duration_s':float(pr['format']['duration']),
    'bytes':int(pr['format']['size']),'longest_digital_silence_s':best/48000,'evidence':'measured'}
 # scale
@@ -141,7 +143,7 @@ for u in range(24,48):
     if n>1:
         k=1+np.argmax(stt[1:,cv2.CC_STAT_AREA]); hs.append(int(max(stt[k,2],stt[k,3])))
 mh=[]
-for u in list(range(0,24,8))+list(range(48,137,8))+list(range(171,264,8)):
+for u in list(range(0,24,8))+list(range(48,137,8))+list(range(171,244,8)):
     al=cv2.imread(f'{SRC}/matte/a{B["unique_src_frames"][u]:04d}.png',0); ys=np.nonzero((al>128).any(1))[0]; mh.append(int((ys.max()-ys.min()+1)*2))
 R['scale']={'man_height_px_wide_shots_min_median':[int(min(mh)),int(np.median(mh))],'hand_lit_region_px_close_shot_median':int(np.median(hs)) if hs else None,
             'note':'hand size is the larger side of the largest grey (unsaturated, mid-luminance) region in each close frame','evidence':'measured'}
