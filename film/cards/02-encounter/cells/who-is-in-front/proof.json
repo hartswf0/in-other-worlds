@@ -1,0 +1,575 @@
+{
+ "B45": {
+  "evidence": "measured (pre-encode frames and layer masks); DAG structurally verified",
+  "frames": 336,
+  "frames_where_lens_fill_differs_from_trace_or_is_not_one_flat_value": [],
+  "overlap_change_frames": [
+   24,
+   108,
+   180,
+   188,
+   194,
+   198,
+   202
+  ],
+  "changes_without_logged_SHOVE_on_same_frame": [],
+  "naive_disc_graph_edges": [
+   [
+    "paper",
+    "ochre_disc"
+   ],
+   [
+    "paper",
+    "green_disc"
+   ],
+   [
+    "green_disc",
+    "ochre_disc"
+   ],
+   [
+    "ochre_disc",
+    "green_disc"
+   ]
+  ],
+  "naive_graph_has_cycle": true,
+  "split_layer_dag": [
+   [
+    "paper",
+    "ochre_crescent"
+   ],
+   [
+    "paper",
+    "green_crescent"
+   ],
+   [
+    "ochre_crescent",
+    "man"
+   ],
+   [
+    "green_crescent",
+    "mower"
+   ],
+   [
+    "mower",
+    "boy"
+   ],
+   [
+    "man",
+    "overlap"
+   ],
+   [
+    "boy",
+    "overlap"
+   ],
+   [
+    "mower",
+    "overlap"
+   ],
+   [
+    "ochre_crescent",
+    "overlap"
+   ],
+   [
+    "green_crescent",
+    "overlap"
+   ]
+  ],
+  "split_dag_has_cycle": false,
+  "alpha_valid_all_frames": true,
+  "figure_or_photo_px_inside_lens_total": 0,
+  "px_removed_by_holdout_total": {
+   "man": 466,
+   "boy": 0,
+   "mower": 73011
+  },
+  "frames_with_holdout_active": 252,
+  "encoded_clip_lens_interior_max_abs_dev_from_fill": 11,
+  "figure_height_px": {
+   "man": {
+    "min": 328,
+    "max": 368
+   },
+   "boy": {
+    "min": 320,
+    "max": 364
+   },
+   "mower": {
+    "min": 0,
+    "max": 262
+   }
+  },
+  "visible_fraction_min": {
+   "man": 0.896,
+   "boy": 0.957,
+   "mower": -0.004
+  },
+  "mean_luminance": {
+   "man": 41.5,
+   "boy": 151.0,
+   "mower": 70.4
+  },
+  "disc_luminance": {
+   "ochre": 150.1,
+   "green": 60.3
+  },
+  "not_done": "contact shadows (flat card, declared in plan.json not_enacted); independent spatial critic (left to the film critics)"
+ },
+ "S013": {
+  "evidence": "measured from the trace; replay structurally verified (simulated and rendered as a strip, not as a film)",
+  "state_records": "per frame: object id, events, phase, push, fatigue, latency countdown, disc position, figure front, pose, offset; shared: coupling weight, tempo tau, overlap state, order",
+  "response_timing": [
+   {
+    "f": 24,
+    "shover": "M",
+    "other_event": [
+     "HIT"
+    ],
+    "frames_to_other_next_shove": 84,
+    "other_fig_front_dx_on_impact": 16.53,
+    "other_fig_front_dx_after_5f": 20.3
+   },
+   {
+    "f": 36,
+    "shover": "M",
+    "other_event": [
+     "HIT"
+    ],
+    "frames_to_other_next_shove": 72,
+    "other_fig_front_dx_on_impact": 12.36,
+    "other_fig_front_dx_after_5f": 16.14
+   },
+   {
+    "f": 48,
+    "shover": "M",
+    "other_event": [
+     "HIT"
+    ],
+    "frames_to_other_next_shove": 60,
+    "other_fig_front_dx_on_impact": 12.36,
+    "other_fig_front_dx_after_5f": 16.14
+   },
+   {
+    "f": 60,
+    "shover": "M",
+    "other_event": [
+     "HIT"
+    ],
+    "frames_to_other_next_shove": 48,
+    "other_fig_front_dx_on_impact": 12.36,
+    "other_fig_front_dx_after_5f": 16.14
+   },
+   {
+    "f": 72,
+    "shover": "M",
+    "other_event": [
+     "HIT"
+    ],
+    "frames_to_other_next_shove": 36,
+    "other_fig_front_dx_on_impact": 12.36,
+    "other_fig_front_dx_after_5f": 16.14
+   },
+   {
+    "f": 84,
+    "shover": "M",
+    "other_event": [
+     "HIT"
+    ],
+    "frames_to_other_next_shove": 24,
+    "other_fig_front_dx_on_impact": 12.36,
+    "other_fig_front_dx_after_5f": 16.13
+   },
+   {
+    "f": 108,
+    "shover": "B",
+    "other_event": [
+     "DISLODGED"
+    ],
+    "frames_to_other_next_shove": 72,
+    "other_fig_front_dx_on_impact": 19.52,
+    "other_fig_front_dx_after_5f": 23.3
+   },
+   {
+    "f": 120,
+    "shover": "B",
+    "other_event": [
+     "HIT"
+    ],
+    "frames_to_other_next_shove": 60,
+    "other_fig_front_dx_on_impact": 12.36,
+    "other_fig_front_dx_after_5f": 16.14
+   },
+   {
+    "f": 132,
+    "shover": "B",
+    "other_event": [
+     "HIT"
+    ],
+    "frames_to_other_next_shove": 48,
+    "other_fig_front_dx_on_impact": 12.36,
+    "other_fig_front_dx_after_5f": 16.14
+   },
+   {
+    "f": 144,
+    "shover": "B",
+    "other_event": [
+     "HIT"
+    ],
+    "frames_to_other_next_shove": 36,
+    "other_fig_front_dx_on_impact": 12.36,
+    "other_fig_front_dx_after_5f": 16.14
+   },
+   {
+    "f": 156,
+    "shover": "B",
+    "other_event": [
+     "HIT"
+    ],
+    "frames_to_other_next_shove": 24,
+    "other_fig_front_dx_on_impact": 12.36,
+    "other_fig_front_dx_after_5f": 16.14
+   },
+   {
+    "f": 168,
+    "shover": "B",
+    "other_event": [
+     "HIT"
+    ],
+    "frames_to_other_next_shove": 12,
+    "other_fig_front_dx_on_impact": 12.36,
+    "other_fig_front_dx_after_5f": 16.13
+   },
+   {
+    "f": 180,
+    "shover": "M",
+    "other_event": [
+     "DISLODGED"
+    ],
+    "frames_to_other_next_shove": 8,
+    "other_fig_front_dx_on_impact": 12.22,
+    "other_fig_front_dx_after_5f": 11.22
+   },
+   {
+    "f": 188,
+    "shover": "B",
+    "other_event": [
+     "DISLODGED"
+    ],
+    "frames_to_other_next_shove": 6,
+    "other_fig_front_dx_on_impact": 12.87,
+    "other_fig_front_dx_after_5f": 11.87
+   },
+   {
+    "f": 194,
+    "shover": "M",
+    "other_event": [
+     "DISLODGED"
+    ],
+    "frames_to_other_next_shove": 4,
+    "other_fig_front_dx_on_impact": 13.75,
+    "other_fig_front_dx_after_5f": -5.25
+   },
+   {
+    "f": 198,
+    "shover": "B",
+    "other_event": [
+     "DISLODGED"
+    ],
+    "frames_to_other_next_shove": 4,
+    "other_fig_front_dx_on_impact": 15.5,
+    "other_fig_front_dx_after_5f": -3.5
+   },
+   {
+    "f": 202,
+    "shover": "M",
+    "other_event": [
+     "SHOVE",
+     "SAME_FRAME"
+    ],
+    "frames_to_other_next_shove": null,
+    "other_fig_front_dx_on_impact": -3.5,
+    "other_fig_front_dx_after_5f": 1.5
+   },
+   {
+    "f": 202,
+    "shover": "B",
+    "other_event": [
+     "SHOVE",
+     "SAME_FRAME"
+    ],
+    "frames_to_other_next_shove": null,
+    "other_fig_front_dx_on_impact": -16.5,
+    "other_fig_front_dx_after_5f": -11.5
+   }
+  ],
+  "exchange_latencies_frames": [
+   12,
+   8,
+   6,
+   4,
+   4,
+   null,
+   null
+  ],
+  "cross_object_effect": "a shove by one object moves the OTHER object: its disc arc is the stop for the other figure (15.05 px per advancing shove) and each impact knocks the other figure back 14 px (off), measured in other_fig_front_dx columns",
+  "baseline_runs_0_671": [
+   [
+    "NONE",
+    0,
+    23
+   ],
+   [
+    "OCHRE",
+    24,
+    107
+   ],
+   [
+    "GREEN",
+    108,
+    179
+   ],
+   [
+    "OCHRE",
+    180,
+    187
+   ],
+   [
+    "GREEN",
+    188,
+    193
+   ],
+   [
+    "OCHRE",
+    194,
+    197
+   ],
+   [
+    "GREEN",
+    198,
+    201
+   ],
+   [
+    "BLACK",
+    202,
+    372
+   ],
+   [
+    "GREEN",
+    373,
+    408
+   ],
+   [
+    "PAPER",
+    409,
+    671
+   ]
+  ],
+  "replay_runs_0_671": [
+   [
+    "NONE",
+    0,
+    23
+   ],
+   [
+    "OCHRE",
+    24,
+    107
+   ],
+   [
+    "GREEN",
+    108,
+    179
+   ],
+   [
+    "OCHRE",
+    180,
+    187
+   ],
+   [
+    "GREEN",
+    188,
+    193
+   ],
+   [
+    "OCHRE",
+    194,
+    197
+   ],
+   [
+    "GREEN",
+    198,
+    201
+   ],
+   [
+    "BLACK",
+    202,
+    372
+   ],
+   [
+    "GREEN",
+    373,
+    418
+   ],
+   [
+    "OCHRE",
+    419,
+    422
+   ],
+   [
+    "BLACK",
+    423,
+    553
+   ],
+   [
+    "GREEN",
+    554,
+    599
+   ],
+   [
+    "OCHRE",
+    600,
+    603
+   ],
+   [
+    "BLACK",
+    604,
+    671
+   ]
+  ],
+  "first_frame_traces_differ": 203,
+  "first_frame_overlap_state_differs": 409,
+  "replay_final_state_at_672": "BLACK",
+  "replay_PAPER_frames_in_672": 0,
+  "replay_PAPER_frames_in_4800": 0,
+  "baseline_first_PAPER_frame": 409,
+  "replay_leaves_BLACK": "yes, temporarily: the man tires and rests (GREEN), then returns (4 frames OCHRE wind-up state is his shove landing: BLACK). The replay never reaches PAPER. Its state at a given horizon depends on phase (BLACK about 72% of each cycle); 672 frames = two cell lengths was fixed as horizon and ends in BLACK.",
+  "replay_strip": "sources/who-is-in-front/replay_strip.jpg (frames 336..658 step 14)",
+  "baseline_strip": "sources/who-is-in-front/baseline_ext_strip.jpg",
+  "not_done": "no physical objects, sensors or spectator; one simulator only (no independent second model); timings are parameters set to the plan, not discoveries"
+ },
+ "S214": {
+  "evidence": "measured",
+  "coordination_record": "coordination.json",
+  "distinct_lens_values_pre_encode": [
+   [
+    30,
+    75,
+    64
+   ],
+   [
+    32,
+    29,
+    23
+   ],
+   [
+    196,
+    146,
+    51
+   ]
+  ],
+  "distinct_lens_values_encoded_median": {
+   "OCHRE": [
+    196,
+    145,
+    51
+   ],
+   "GREEN": [
+    29,
+    74,
+    64
+   ],
+   "BLACK": [
+    32,
+    28,
+    22
+   ]
+  },
+  "enactment_frames": {
+   "E_man": [
+    [
+     24,
+     107
+    ],
+    [
+     180,
+     187
+    ],
+    [
+     194,
+     197
+    ]
+   ],
+   "E_boy": [
+    [
+     108,
+     179
+    ],
+    [
+     188,
+     193
+    ],
+    [
+     198,
+     201
+    ]
+   ],
+   "E_printer": [
+    [
+     202,
+     335
+    ]
+   ]
+  },
+  "conflicts": 7,
+  "card_b_black_sampled_from_ref_card_b_png": [
+   30,
+   27,
+   22
+  ],
+  "not_done": "no independent visual/geometric/behavioural/experiential realisations by separate builders; a film analogue, not ethnography"
+ },
+ "S210": {
+  "evidence": "measured",
+  "artifact_pair": "D_O = ochre disc drawn over green disc; D_G = green over ochre; same trace row, figure layers excluded",
+  "comparison_method": "per-pixel max channel difference > 83 (half of the full ochre/green difference of 166)",
+  "frames_tested": 104,
+  "min_iou_all": 0.9855072463768116,
+  "min_iou_lens_over_2000px": 0.9961759082217974,
+  "frames_below_0.98": [],
+  "intervention_control": {
+   "what": "green disc moved +20 px at frame 240",
+   "iou_difference_set_vs_new_overlap": 0.9986117414635448,
+   "iou_new_difference_set_vs_old_overlap": 0.8448408218559494
+  },
+  "third_in_neither": {
+   "frame": 240,
+   "film_lens_rgb": [
+    32,
+    29,
+    23
+   ],
+   "D_O_lens_rgb": [
+    196,
+    146,
+    51
+   ],
+   "D_G_lens_rgb": [
+    30,
+    75,
+    64
+   ]
+  },
+  "picture": "sources/who-is-in-front/double_description.png (D_O | D_G | difference | film frame)",
+  "not_done": "no independent film/code/perceptual paths: both descriptions come from one renderer; the perceptual path is left to the critics"
+ },
+ "_backbone": {
+  "B29": "cv2.grabCut seeded by luminance key (man) and temporal-median background difference (boy, mower); failure masks in sources/who-is-in-front/fail/",
+  "B30": "not enacted: no SAM model installed",
+  "B31": "partial: key ramp in a 1 px boundary band, no matting solver",
+  "layers": "grey+alpha PNG at source resolution; origin = top-left of crop in the 640x480 source frame; boy and mower are NOT yet mirrored",
+  "mattes": {
+   "man": 25,
+   "boy": 36,
+   "mower": 36
+  }
+ }
+}

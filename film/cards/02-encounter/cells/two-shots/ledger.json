@@ -1,0 +1,100 @@
+{
+ "cell": "two-shots",
+ "foraged": [
+  {
+   "id": "CLIP-MAN",
+   "title": "THE PHOTOGRAPHER",
+   "year": 1948,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/the-photographer?clip=b51dad21-c55a-5eed-9e41-ddd50c11eba3",
+   "start": 617.749,
+   "end": 621.286,
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/b51dad21-c55a-5eed-9e41-ddd50c11eba3.mp4",
+   "sha1": "bfe7028346f8c718806e731126177be87ed9fdc3",
+   "what_it_shows": "a man in dark clothes on a dune ridge carries a view camera on a tripod, sets it down and bends to it",
+   "used_as": "the man: 53 cut-out poses (picture, own greys); his clip track as the ochre bed"
+  },
+  {
+   "id": "CLIP-BOY",
+   "title": "Health: Your Posture",
+   "year": 1953,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/health-your-posture?clip=0f8a091e-f966-5adb-831a-d3ad8f0eea94",
+   "start": 368.117,
+   "end": 370.919,
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/0f8a091e-f966-5adb-831a-d3ad8f0eea94.mp4",
+   "sha1": "1be6c385a53caf323e78ee209d47713c41e05db5",
+   "what_it_shows": "a boy in a white shirt pushes a reel lawn mower to the right over a dark lawn",
+   "used_as": "the boy (41 poses) and the mower (41 poses), separate layers, MIRRORED (declared); sound not used (narration)"
+  },
+  {
+   "id": "CLIP-BEDG",
+   "title": "A Place to Live",
+   "year": 1948,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/place-to-live-a-7f791137?clip=3f308fbb-c04f-53e9-974c-c55ad23a1adc",
+   "start": 258.325,
+   "end": 265.265,
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/3f308fbb-c04f-53e9-974c-c55ad23a1adc.mp4",
+   "sha1": "6ff69aab0c341f56e5006f85e20e6b36f6d5d830",
+   "what_it_shows": "(sound only) orchestral music, tonal peak about 236 Hz as measured by the director",
+   "used_as": "green world bed, looped; picture not used"
+  }
+ ],
+ "handmade": [
+  {
+   "id": "DISCS",
+   "what": "ochre and green discs and paper field, flat values from plan.json stage_contract",
+   "how": "build.py disc_mask(): 3x supersampled circle, no outline, no texture"
+  },
+  {
+   "id": "HEAD-HINGE",
+   "what": "the boy looks up in B2",
+   "how": "build.py head_tilt(): top 14.5% of the boy matte rotated about the neck by 20 then 40 degrees over two poses, then held to the cut"
+  },
+  {
+   "id": "STAGE-MOVES",
+   "what": "figures' stage positions",
+   "how": "A and B shots: the source's own travel, scaled 2.62 / 2.25, nothing added. W: each figure is at its source x scaled 1.56 / 1.55 (feet on a level line); each disc keeps a fixed offset from its inhabitant's body x (median x of the upper half of the matte, made monotone), so it moves when and as far as he does; 5 px recoil for 2 frames at impact"
+  },
+  {
+   "id": "SND-O-STEP / SND-G-MOW / SND-IMPACT",
+   "what": "footfalls, mower reel rattle, impact",
+   "how": "synthesized in build.py thump() and clatter() with numpy (no samples, no speech)"
+  }
+ ],
+ "derivation": [
+  "archive mp4 -> ffmpeg -ss 1.5 -t 11 (man) / -ss 17.5 -t 7.5 (boy) -> PNG frames at 29.97 fps in sources/two-shots/{man,boy}/",
+  "boy frames registered to f120 by phase correlation on the house (gate weave up to 1.4 px, measured)",
+  "clean plates: per-pixel max over f40-232 (man, dark on light), temporal median over f54-190 (boy)",
+  "seeds -> cv2.grabCut on a 3-channel image [frame, plate, difference] -> island removal",
+  "boy (r1): bright body core grown inside the cut; below the knee line dark pixels with no light pixel within 6 px above are removed as lawn shadow; face added in a head box where the plate is the white wall; 1 px erosion before matting",
+  "mower (r1): hands point -> best handle angle by a ray search on the plate difference -> 3 px line as sure foreground; reel = second cv2.grabCut inside an ellipse at the far end of the line; a pose whose reel is under 1500 or over 3600 px or whose handle is not found prints the mower of the nearest accepted frame, moved to its hands and turned to its handle angle (logged per pose in layers/layers.json)",
+  "trimap -> difference-matting alpha -> decontaminated luminance -> layers/<name>/<name>_<frame>.png (LA, straight alpha, bbox in layers/layers.json)",
+  "build.py: premultiply, mirror (boy, mower), scale with the matte, clip to own disc, premultiplied over flat colour -> frames -> libx264 crf 17 + AAC",
+  "colour: both sources are black-and-white; printed in their own greys, no tint"
+ ],
+ "rejected": [
+  "boy f57-99 (white shirt on white wall: fragmented cut)",
+  "boy f189 (past the source cut)",
+  "footfall-only disc advance for the boy (2 detected footfalls in 41 poses: jumps of about 100 px would push the mower out of its own disc)",
+  "r0 mower mattes (reel missing in many poses)",
+  "man f46-58 (feet fused with ridge shadow)",
+  "man f170+ (a woman passes behind him)",
+  "boy clip sound (narration)",
+  "max-plate seeding for the man over f40-300 (camera moves after f232: plate wrong)",
+  "boy close scale 3.0 (he is 240 px in source, not 180)"
+ ],
+ "outputs": {
+  "scene.mp4": "8c6acf390a4acf9ed739b59567352346e0dc917b",
+  "clip-r0.mp4": "b17cc5f3457756c4dc7718864bd0526ee753b6c3",
+  "sheet.jpg": "1d7795f3fdbd58765ace454d2917a9668159c69c",
+  "strip_alternating.jpg": "92490e29d7ab8f7ab248421bb277a627c4b1381a",
+  "strip_control.jpg": "81b8d3f8a4f89137fdbfb805d1e89df17ffdeeab",
+  "trace.json": "942ad065adfb0f8782912748e79e1454ee038ec9",
+  "layers/layers.json": "d940f60498fd4bd90d7617731b3686c2e88e0bf9"
+ }
+}

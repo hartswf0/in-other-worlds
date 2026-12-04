@@ -1,0 +1,31 @@
+# Branches from checkpoint r1 — card 02, The Encounter
+
+r1 did not pass independent review. The gap that persisted through r0 and r1: the two acts of letting go (the man stepping back from the overlap, then the boy) could not be seen as acts, or as the causes of GREEN and PAPER. Two branches were built from r1, each testing one explanation, and reviewed independently of their makers.
+
+## Hypothesis A (branch-a/) — dosage
+The two acts of letting go were right in kind and were never given room. Re-time, do not re-make.
+Repair: 60 static or slip frames taken out of the BLACK deadlock (194 to 156 frames) and given to the yields. The man gets a 52-frame close shot on a new camera (hand off the camera, 8 held frames, one 48 px step back, GREEN on the footfall F 622); the boy a 56-frame close shot (head lift, 10 held frames, walks back 35 px with the mower, PAPER on the footfall F 676). Pieces, mattes and the one-frame flip rule kept. Cell boundary 2|3 moves from F 600 to F 540. Blows re-laid on the re-timed acts.
+What its own maker recorded (branch-a/branch.md): 58.0 s, 7.38 MB; 1160 of 1392 pre-encode frames byte-identical to r1 (F 0–475, F 708–1391); the measured bars it re-ran hold (lens 11/255 against a limit of 12, all 9 overlap changes beside a figure's act, no blended frame at 36 cuts). Still weak: after his step the man's face is still next to the back of the camera in the one bent pose; the boy's four poses are all pushing poses and his hands never leave the handle; the camera is uncovered, not placed; the fast flips at F 420–466 untouched. records.py and page.py not re-run.
+
+## Hypothesis B (branch-b/) — grammar
+The material could not say "let go" (one bent-at-camera silhouette slid sideways; four pushing mattes slid sideways), and the fill changed by a rule-driven one-frame swap with nothing in the picture tying it to a body.
+Repair, F 648–711 only: 33 new foraged cut-outs of the man upright and clear of his camera (24 used: arm thrown up, eight backward steps, hand at his head); the boy's cell 2 mattes in reverse; the one-frame swap replaced by each figure's claim on the overlap, bounded by a copy of his disc's arc that is pulled 22.6 px out on each logged backward step; a blow on each of the 15 added steps.
+What its own maker recorded (branch-b/branch.md): 58.0 s, 7.57 MB; lens 11/255; all 16 edge moves on a logged step. Weak: the man can move only about 40 px and at F 674–676 his face is again close to the camera; the edge is tied to his steps by rule and timing, not rigidly; in close G the retreating green edge looks like the green disc itself sliding; the mower is drawn in the overlap for F 662–687 (81–3677 px per frame); the new cut-outs (GrabCut, blur alpha) had no independent critic; one render was lost to a script error and repeated.
+
+## Verdicts
+- Branch A: beat checkpoint r1 in independent review (as stated to the promotion editor by the review stage). The written verdict is not stored in this folder (only the reviewers' working frames: frames-reader-a-1, frames-reader-a-2, frames-critic-branch-a), so its wording and scores are not reproduced here.
+- Branch B: not promoted. The review stage gave the promotion editor no written verdict for B and none is stored in this folder (working frames: frames-reader-b-1, frames-reader-b-2, frames-critic-branch-b). Whether B also beat r1 and lost to A, or did not beat r1, is not known to the promotion editor.
+
+## Why A won
+The deciding fact is the review result above. The reviewers' reasons are not on disk; what follows is the promotion editor's reading of the two branch records, not the reviewers' words.
+- A changes when things happen and nothing else: every frame from F 708 and before F 476 is r1's, and the overlap is never anything but one flat fill. B puts new things in the picture that its own maker flags: a mower drawn inside the overlap for 26 frames (the card's reading is that nothing is ever shown there), a green edge that reads as the disc sliding, and uncriticised new cut-outs.
+- A gives each yield its own shot with holds before and after the step and one flip on one footfall; B spreads each yield over eight steps with a moving edge, tied to the body by rule only.
+- What A did not settle, by its own record: the man's bent pose can still be read as leaning into his camera, and the boy never takes his hands off the handle. A's maker wrote that if blind readers still cannot say who caused GREEN and PAPER, dosage is not the cause. "Beat r1" is the only result known here; it is not a statement that the gap is closed.
+
+## Promotion (r2)
+- Copied from branch-a/ into the card folder: build/ (film.py, shots.py, check.py, docs.py, records.py, page.py), film.mp4, credits.json, notes.txt, assembly.md, index.html. In film.py and check.py only the output paths were changed (branch-a/ to the card folder, sources/film/); no picture or sound code was changed. docs.py (one-time patch of r1's documents) was not run again; records.py and page.py were not run.
+- Re-render: `python3 build/film.py` from the card folder gives film.mp4 byte-identical to branch-a/film.mp4 (md5 aa18d857e20894a3b1c88a5f8a04e4f2, 7,378,517 bytes, 1392 frames, 58.0 s). All 1392 pre-encode frame hashes, trace.json and the sound report equal the branch's. `python3 build/check.py` re-run: checks.json equal to the branch's.
+- poster.jpg was rewritten by build/film.py (last pre-encode frame, F 1391). The end hold is unchanged from r1, so the poster is byte-identical to r1's and the branch's.
+- Documents: revision and verdict lines in index.html, assembly.md and notes.txt now say r2; index.html links to proofs.json and records/ point at the card folder; the branch's amendment was appended to amendments.md.
+- r1's working state that is not in checkpoints/r1 is kept in superseded/r1/ (trace.json, proofs.json, records/) and sources/superseded-r1/film/ (render intermediates; git-ignored). checkpoints/r0 and r1 are untouched. branch-a/ and branch-b/ are kept.
+- Still stale, declared in assembly.md: proofs.json and records/ in the card folder describe r1 (the checks table on the page is r1's); cells/two-shots and cells/passage ledgers; records/ledger.json A-PIC-3 and A-SND. Nobody has played the film in real time with sound.

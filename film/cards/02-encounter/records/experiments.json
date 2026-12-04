@@ -1,0 +1,137 @@
+{
+ "scion": "S198 Discriminating Experiment Engine: hypotheses and falsifiers as the cells fixed them before their runs; outcomes include failures. Predictions were not frozen by an independent party.",
+ "experiments": [
+  {
+   "id": "X1",
+   "name": "difference of two descriptions (S210, cell 2)",
+   "hypothesis": "the only place the ochre-in-front and green-in-front renders differ is the overlap",
+   "falsifier": "IoU of the difference set with the overlap under 0.98",
+   "outcome": {
+    "evidence": "measured",
+    "artifact_pair": "D_O = ochre disc drawn over green disc; D_G = green over ochre; same trace row, figure layers excluded",
+    "comparison_method": "per-pixel max channel difference > 83 (half of the full ochre/green difference of 166)",
+    "frames_tested": 104,
+    "min_iou_all": 0.9855072463768116,
+    "min_iou_lens_over_2000px": 0.9961759082217974,
+    "frames_below_0.98": [],
+    "intervention_control": {
+     "what": "green disc moved +20 px at frame 240",
+     "iou_difference_set_vs_new_overlap": 0.9986117414635448,
+     "iou_new_difference_set_vs_old_overlap": 0.8448408218559494
+    },
+    "third_in_neither": {
+     "frame": 240,
+     "film_lens_rgb": [
+      32,
+      29,
+      23
+     ],
+     "D_O_lens_rgb": [
+      196,
+      146,
+      51
+     ],
+     "D_G_lens_rgb": [
+      30,
+      75,
+      64
+     ]
+    },
+    "picture": "sources/who-is-in-front/double_description.png (D_O | D_G | difference | film frame)",
+    "not_done": "no independent film/code/perceptual paths: both descriptions come from one renderer; the perceptual path is left to the critics"
+   },
+   "verdict": "not falsified; weak: one renderer with two fill overrides (near-tautology, as the cell critic said)",
+   "evidence": "measured"
+  },
+  {
+   "id": "X2",
+   "name": "intervention replay (S013, cell 2)",
+   "hypothesis": "if the boy never tires, the overlap never becomes PAPER",
+   "falsifier": "any PAPER frame in the replay",
+   "outcome": {
+    "states": [
+     "BLACK",
+     "GREEN",
+     "NONE",
+     "OCHRE"
+    ],
+    "frames": 672
+   },
+   "verdict": "not falsified at the fixed horizon; the stronger wording \"never leaves BLACK\" IS falsified (the replay alternates BLACK and GREEN)",
+   "evidence": "structurally verified"
+  },
+  {
+   "id": "X3",
+   "name": "isolated and crossed sound (S229/S230, cells 3-4 and film)",
+   "hypothesis": "the third sound exists only when both beds sound and the lens is open",
+   "falsifier": "third above -60 dBFS with either bed muted, or before F 696",
+   "outcome": {
+    "film_crossed_dbfs": -29.5,
+    "ochre_muted": -240.0,
+    "green_muted": -240.0,
+    "before_PAPER": -240.0
+   },
+   "verdict": "not falsified (true by construction of a product). Whether it is perceived as belonging to the empty lens: unknown",
+   "evidence": "measured"
+  },
+  {
+   "id": "X4",
+   "name": "visible-crossing control (S220, cell 4)",
+   "hypothesis": "the film shows nothing in the lens during the 18-frame interval; a continuous crossing would",
+   "falsifier": "any non-paper lens pixel in the film during the interval",
+   "outcome": {
+    "film_lens_nonpaper_px_frames_912_1391": 0,
+    "control_max_lens_px": 12679,
+    "control_kept_at": "sources/passage/control/ (not in the film)",
+    "strip": "cells/passage/strip_interval_vs_crossing.jpg"
+   },
+   "verdict": "not falsified. Which version makes the passage more thinkable is a perceptual question: unknown",
+   "evidence": "measured"
+  },
+  {
+   "id": "X5",
+   "name": "alternate cut order (S123, cell 1)",
+   "hypothesis": "alternating A1 B1 A2 B2 gives opposed movement at every cut; the control order A1 A2 B1 B2 does not",
+   "falsifier": "fewer direction reversals in the alternating order than in the control",
+   "outcome": {
+    "reversals_alternating": "3 of 3",
+    "reversals_control": "1 of 3",
+    "strips": [
+     "cells/two-shots/strip_alternating.jpg",
+     "cells/two-shots/strip_control.jpg"
+    ]
+   },
+   "verdict": "not falsified; no meaning claimed",
+   "evidence": "measured"
+  },
+  {
+   "id": "X6",
+   "name": "partial against complete entry (B43, cell 4; re-run by the editor on current layers)",
+   "hypothesis": "a held object pushed part-way in returns unchanged with no arrival; a released object wholly inside is replaced",
+   "falsifier": "a graph event or type after the partial entry; or an entry with pixels outside the lens",
+   "outcome": {
+    "MOWER": {
+     "frame": 56,
+     "px_total": 10674,
+     "px_outside_lens": 0
+    },
+    "KIT": {
+     "frame": 258,
+     "px_total": 8161,
+     "px_outside_lens": 0
+    }
+   },
+   "verdict": "not falsified",
+   "evidence": "structurally verified"
+  },
+  {
+   "id": "X7",
+   "name": "state continuity at the cuts between cells (S220, editor)",
+   "hypothesis": "discs and figures agree across each cut",
+   "falsifier": "disc centres differ by more than 0.1 px, or figure pixels jump",
+   "outcome": "see records/edit_register.json intervals",
+   "verdict": "FALSIFIED for figures at F 264 (jump cut); small residual at F 600 and F 912",
+   "evidence": "measured"
+  }
+ ]
+}

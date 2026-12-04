@@ -1,0 +1,2570 @@
+{
+ "B29": {
+  "method": "cv2.grabCut (GC_INIT_WITH_MASK) seeded by a zone box plus sure-fg/sure-bg scribbles derived from thresholds and a clean background plate; no SAM model installed (B30 not enacted)",
+  "distinct_mattes_used": {
+   "man": 53,
+   "boy": 41,
+   "mower": 39
+  },
+  "mattes_exported": {
+   "man": 53,
+   "boy": 74,
+   "mower": 74
+  },
+  "failure_masks_exported": 127,
+  "components_per_matte": {
+   "man": {
+    "max_components": 15,
+    "mattes_with_detached_pieces": 33,
+    "max_detached_px_source": 19,
+    "note": "detached pieces are within 4 px of the main body (islands farther away are removed and logged in failure-masks/stats.json)"
+   },
+   "boy": {
+    "max_components": 3,
+    "mattes_with_detached_pieces": 4,
+    "max_detached_px_source": 21,
+    "note": "detached pieces are within 4 px of the main body (islands farther away are removed and logged in failure-masks/stats.json)"
+   },
+   "mower": {
+    "max_components": 1,
+    "mattes_with_detached_pieces": 0,
+    "max_detached_px_source": 0,
+    "note": "detached pieces are within 4 px of the main body (islands farther away are removed and logged in failure-masks/stats.json)"
+   }
+  },
+  "thin_structure_px": {
+   "man": {
+    "min": 356,
+    "median": 1040,
+    "note": "pixels removed by a 5x5 opening = legs, handle, hands, brim (source px)"
+   },
+   "boy": {
+    "min": 35,
+    "median": 71,
+    "note": "pixels removed by a 5x5 opening = legs, handle, hands, brim (source px)"
+   },
+   "mower": {
+    "min": 270,
+    "median": 540,
+    "note": "pixels removed by a 5x5 opening = legs, handle, hands, brim (source px)"
+   }
+  },
+  "mower_missing_in_boy_frames": [],
+  "mower_area_source_px": {
+   "min": 2597,
+   "median": 3590,
+   "max": 4288,
+   "poses_below_1500": []
+  },
+  "mower_poses_printed_from_own_frame": [
+   100,
+   102,
+   104,
+   106,
+   110,
+   112,
+   116,
+   118,
+   120,
+   122,
+   124,
+   126,
+   128,
+   130,
+   132,
+   134,
+   136,
+   138,
+   140,
+   142,
+   144,
+   146,
+   148,
+   150,
+   154,
+   156,
+   158,
+   160,
+   162,
+   164,
+   166,
+   170,
+   172,
+   174,
+   176,
+   178,
+   180,
+   182,
+   184
+  ],
+  "mower_poses_tracked_from_a_neighbour_frame": {
+   "108": "tracked from f106 (own cut rejected: handle cover 0.50, reel 1380 px), shifted (8,2), turned 0.0 deg",
+   "168": "tracked from f166 (own cut rejected: handle cover 0.41, reel 1304 px), shifted (7,2), turned 0.0 deg"
+  },
+  "boy_lawn_shadow_px_removed_per_frame": {
+   "100": 91,
+   "102": 217,
+   "104": 157,
+   "106": 346,
+   "108": 565,
+   "110": 410,
+   "112": 400,
+   "116": 764,
+   "118": 636,
+   "120": 737,
+   "122": 1080,
+   "124": 1125,
+   "126": 1215,
+   "128": 347,
+   "130": 399,
+   "132": 168,
+   "134": 143,
+   "136": 144,
+   "138": 201,
+   "140": 115,
+   "142": 94,
+   "144": 85,
+   "146": 300,
+   "148": 366,
+   "150": 505,
+   "154": 1022,
+   "156": 1211,
+   "158": 1297,
+   "160": 1275,
+   "162": 1129,
+   "164": 970,
+   "166": 969,
+   "168": 627,
+   "170": 951,
+   "172": 654,
+   "174": 784,
+   "176": 255,
+   "178": 325,
+   "180": 362,
+   "182": 244,
+   "184": 107
+  },
+  "man_frames_fused_with_ridge_shadow_and_cut_by_rule": [
+   60,
+   140,
+   150,
+   152,
+   154
+  ],
+  "removed_island_px_total": 25227,
+  "evidence": {
+   "counts": "measured",
+   "no background islands at playback size / legs, handle, hands retained": "perceptually judged from layers/edge_sheet_2x_*.jpg (every matte used, on its own backing) and sheet.jpg (see proof.md for what failed)"
+  },
+  "pass_count_ge_24": true
+ },
+ "B31": {
+  "method": "trimap (erode / dilate band around the grabCut mask), alpha in the band by difference matting a=(I-B)/(F-B) against the clean plate B with F the nearest sure-foreground value, F decontaminated as (I-(1-a)B)/a and clamped to the interior range, stored straight, premultiplied on load, composited premultiplied. No closed-form or learned solver is installed (declared in plan.json not_enacted).",
+  "fraction_of_matte_px_with_fractional_alpha": {
+   "man": 0.265,
+   "boy": 0.128,
+   "mower": 0.151
+  },
+  "edge_band_rows": [
+   {
+    "layer": "man",
+    "src_frame": 60,
+    "backing": "ochre",
+    "band_px": 11505,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 12.1,
+    "band_mean_rgb": [
+     151.6,
+     114.3,
+     43.5
+    ],
+    "dist_to_interior_mean": 129.6,
+    "dist_to_backing": 44.4,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 3.8,
+    "halo_px_frac": 0.0015
+   },
+   {
+    "layer": "man",
+    "src_frame": 60,
+    "backing": "green",
+    "band_px": 11505,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 12.1,
+    "band_mean_rgb": [
+     27.9,
+     61.4,
+     53.2
+    ],
+    "dist_to_interior_mean": 39.4,
+    "dist_to_backing": 13.6,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 3.8,
+    "halo_px_frac": 0.0045
+   },
+   {
+    "layer": "man",
+    "src_frame": 60,
+    "backing": "paper",
+    "band_px": 11505,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 12.1,
+    "band_mean_rgb": [
+     192.6,
+     186.6,
+     179.9
+    ],
+    "dist_to_interior_mean": 170.6,
+    "dist_to_backing": 58.4,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 3.8,
+    "halo_px_frac": 0.0003
+   },
+   {
+    "layer": "man",
+    "src_frame": 68,
+    "backing": "ochre",
+    "band_px": 12746,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 16.7,
+    "band_mean_rgb": [
+     149.3,
+     112.6,
+     42.8
+    ],
+    "dist_to_interior_mean": 126.0,
+    "dist_to_backing": 46.7,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 5.0,
+    "halo_px_frac": 0.0022
+   },
+   {
+    "layer": "man",
+    "src_frame": 68,
+    "backing": "green",
+    "band_px": 12746,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 16.7,
+    "band_mean_rgb": [
+     27.4,
+     60.4,
+     52.4
+    ],
+    "dist_to_interior_mean": 37.1,
+    "dist_to_backing": 14.6,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 5.0,
+    "halo_px_frac": 0.0147
+   },
+   {
+    "layer": "man",
+    "src_frame": 68,
+    "backing": "paper",
+    "band_px": 12746,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 16.7,
+    "band_mean_rgb": [
+     189.7,
+     183.8,
+     177.2
+    ],
+    "dist_to_interior_mean": 166.4,
+    "dist_to_backing": 61.3,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 5.0,
+    "halo_px_frac": 0.0002
+   },
+   {
+    "layer": "man",
+    "src_frame": 76,
+    "backing": "ochre",
+    "band_px": 11972,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 11.1,
+    "band_mean_rgb": [
+     153.9,
+     116.2,
+     44.6
+    ],
+    "dist_to_interior_mean": 129.4,
+    "dist_to_backing": 42.1,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 3.9,
+    "halo_px_frac": 0.0003
+   },
+   {
+    "layer": "man",
+    "src_frame": 76,
+    "backing": "green",
+    "band_px": 11972,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 11.1,
+    "band_mean_rgb": [
+     28.8,
+     62.7,
+     54.4
+    ],
+    "dist_to_interior_mean": 38.1,
+    "dist_to_backing": 12.3,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 3.9,
+    "halo_px_frac": 0.0026
+   },
+   {
+    "layer": "man",
+    "src_frame": 76,
+    "backing": "paper",
+    "band_px": 11972,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 11.1,
+    "band_mean_rgb": [
+     195.4,
+     189.3,
+     182.5
+    ],
+    "dist_to_interior_mean": 170.8,
+    "dist_to_backing": 55.6,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 3.9,
+    "halo_px_frac": 0.0
+   },
+   {
+    "layer": "man",
+    "src_frame": 84,
+    "backing": "ochre",
+    "band_px": 15267,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 5.8,
+    "band_mean_rgb": [
+     152.0,
+     114.7,
+     43.9
+    ],
+    "dist_to_interior_mean": 128.6,
+    "dist_to_backing": 44.0,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 4.1,
+    "halo_px_frac": 0.0001
+   },
+   {
+    "layer": "man",
+    "src_frame": 84,
+    "backing": "green",
+    "band_px": 15267,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 5.8,
+    "band_mean_rgb": [
+     28.2,
+     61.8,
+     53.6
+    ],
+    "dist_to_interior_mean": 38.4,
+    "dist_to_backing": 13.2,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 4.1,
+    "halo_px_frac": 0.0037
+   },
+   {
+    "layer": "man",
+    "src_frame": 84,
+    "backing": "paper",
+    "band_px": 15267,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 5.8,
+    "band_mean_rgb": [
+     193.0,
+     187.0,
+     180.3
+    ],
+    "dist_to_interior_mean": 169.6,
+    "dist_to_backing": 58.0,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 4.1,
+    "halo_px_frac": 0.0
+   },
+   {
+    "layer": "man",
+    "src_frame": 92,
+    "backing": "ochre",
+    "band_px": 14781,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 9.4,
+    "band_mean_rgb": [
+     152.4,
+     115.0,
+     44.0
+    ],
+    "dist_to_interior_mean": 127.9,
+    "dist_to_backing": 43.6,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 4.2,
+    "halo_px_frac": 0.0008
+   },
+   {
+    "layer": "man",
+    "src_frame": 92,
+    "backing": "green",
+    "band_px": 14781,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 9.4,
+    "band_mean_rgb": [
+     28.3,
+     62.0,
+     53.7
+    ],
+    "dist_to_interior_mean": 37.4,
+    "dist_to_backing": 13.0,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 4.2,
+    "halo_px_frac": 0.006
+   },
+   {
+    "layer": "man",
+    "src_frame": 92,
+    "backing": "paper",
+    "band_px": 14781,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 9.4,
+    "band_mean_rgb": [
+     193.6,
+     187.6,
+     180.8
+    ],
+    "dist_to_interior_mean": 169.0,
+    "dist_to_backing": 57.4,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 4.2,
+    "halo_px_frac": 0.0004
+   },
+   {
+    "layer": "man",
+    "src_frame": 100,
+    "backing": "ochre",
+    "band_px": 14151,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 13.6,
+    "band_mean_rgb": [
+     153.1,
+     115.7,
+     44.5
+    ],
+    "dist_to_interior_mean": 127.4,
+    "dist_to_backing": 42.9,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 4.6,
+    "halo_px_frac": 0.0035
+   },
+   {
+    "layer": "man",
+    "src_frame": 100,
+    "backing": "green",
+    "band_px": 14151,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 13.6,
+    "band_mean_rgb": [
+     28.8,
+     62.5,
+     54.3
+    ],
+    "dist_to_interior_mean": 36.7,
+    "dist_to_backing": 12.5,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 4.6,
+    "halo_px_frac": 0.0083
+   },
+   {
+    "layer": "man",
+    "src_frame": 100,
+    "backing": "paper",
+    "band_px": 14151,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 13.6,
+    "band_mean_rgb": [
+     194.3,
+     188.4,
+     181.6
+    ],
+    "dist_to_interior_mean": 168.6,
+    "dist_to_backing": 56.7,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 4.6,
+    "halo_px_frac": 0.0013
+   },
+   {
+    "layer": "man",
+    "src_frame": 108,
+    "backing": "ochre",
+    "band_px": 12139,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 11.8,
+    "band_mean_rgb": [
+     150.5,
+     113.7,
+     43.8
+    ],
+    "dist_to_interior_mean": 124.7,
+    "dist_to_backing": 45.5,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 4.6,
+    "halo_px_frac": 0.0029
+   },
+   {
+    "layer": "man",
+    "src_frame": 108,
+    "backing": "green",
+    "band_px": 12139,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 11.8,
+    "band_mean_rgb": [
+     28.4,
+     61.5,
+     53.4
+    ],
+    "dist_to_interior_mean": 35.6,
+    "dist_to_backing": 13.5,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 4.6,
+    "halo_px_frac": 0.0114
+   },
+   {
+    "layer": "man",
+    "src_frame": 108,
+    "backing": "paper",
+    "band_px": 12139,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 11.8,
+    "band_mean_rgb": [
+     191.0,
+     185.1,
+     178.5
+    ],
+    "dist_to_interior_mean": 165.2,
+    "dist_to_backing": 60.0,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 4.6,
+    "halo_px_frac": 0.0007
+   },
+   {
+    "layer": "man",
+    "src_frame": 116,
+    "backing": "ochre",
+    "band_px": 11369,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 12.7,
+    "band_mean_rgb": [
+     150.6,
+     113.6,
+     43.1
+    ],
+    "dist_to_interior_mean": 124.0,
+    "dist_to_backing": 45.4,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 5.5,
+    "halo_px_frac": 0.0018
+   },
+   {
+    "layer": "man",
+    "src_frame": 116,
+    "backing": "green",
+    "band_px": 11369,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 12.7,
+    "band_mean_rgb": [
+     27.6,
+     60.9,
+     52.8
+    ],
+    "dist_to_interior_mean": 34.3,
+    "dist_to_backing": 14.1,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 5.5,
+    "halo_px_frac": 0.0121
+   },
+   {
+    "layer": "man",
+    "src_frame": 116,
+    "backing": "paper",
+    "band_px": 11369,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 12.7,
+    "band_mean_rgb": [
+     191.4,
+     185.5,
+     178.8
+    ],
+    "dist_to_interior_mean": 164.8,
+    "dist_to_backing": 59.6,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 5.5,
+    "halo_px_frac": 0.0006
+   },
+   {
+    "layer": "man",
+    "src_frame": 126,
+    "backing": "ochre",
+    "band_px": 10627,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 11.5,
+    "band_mean_rgb": [
+     149.2,
+     113.0,
+     44.3
+    ],
+    "dist_to_interior_mean": 122.0,
+    "dist_to_backing": 46.8,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 5.5,
+    "halo_px_frac": 0.0032
+   },
+   {
+    "layer": "man",
+    "src_frame": 126,
+    "backing": "green",
+    "band_px": 10627,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 11.5,
+    "band_mean_rgb": [
+     29.1,
+     61.6,
+     53.7
+    ],
+    "dist_to_interior_mean": 34.4,
+    "dist_to_backing": 13.4,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 5.5,
+    "halo_px_frac": 0.0148
+   },
+   {
+    "layer": "man",
+    "src_frame": 126,
+    "backing": "paper",
+    "band_px": 10627,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 11.5,
+    "band_mean_rgb": [
+     189.0,
+     183.2,
+     176.7
+    ],
+    "dist_to_interior_mean": 161.8,
+    "dist_to_backing": 62.0,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 5.5,
+    "halo_px_frac": 0.0011
+   },
+   {
+    "layer": "man",
+    "src_frame": 134,
+    "backing": "ochre",
+    "band_px": 9463,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 15.8,
+    "band_mean_rgb": [
+     147.8,
+     111.2,
+     41.8
+    ],
+    "dist_to_interior_mean": 120.0,
+    "dist_to_backing": 48.2,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 6.5,
+    "halo_px_frac": 0.004
+   },
+   {
+    "layer": "man",
+    "src_frame": 134,
+    "backing": "green",
+    "band_px": 9463,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 15.8,
+    "band_mean_rgb": [
+     26.5,
+     59.4,
+     51.3
+    ],
+    "dist_to_interior_mean": 31.6,
+    "dist_to_backing": 15.6,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 6.5,
+    "halo_px_frac": 0.0132
+   },
+   {
+    "layer": "man",
+    "src_frame": 134,
+    "backing": "paper",
+    "band_px": 9463,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 15.8,
+    "band_mean_rgb": [
+     187.9,
+     182.1,
+     175.5
+    ],
+    "dist_to_interior_mean": 160.1,
+    "dist_to_backing": 63.1,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 6.5,
+    "halo_px_frac": 0.0023
+   },
+   {
+    "layer": "man",
+    "src_frame": 142,
+    "backing": "ochre",
+    "band_px": 6373,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 11.5,
+    "band_mean_rgb": [
+     149.9,
+     113.2,
+     43.5
+    ],
+    "dist_to_interior_mean": 121.2,
+    "dist_to_backing": 46.1,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 4.7,
+    "halo_px_frac": 0.0064
+   },
+   {
+    "layer": "man",
+    "src_frame": 142,
+    "backing": "green",
+    "band_px": 6373,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 11.5,
+    "band_mean_rgb": [
+     28.1,
+     61.1,
+     53.1
+    ],
+    "dist_to_interior_mean": 32.5,
+    "dist_to_backing": 13.9,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 4.7,
+    "halo_px_frac": 0.0121
+   },
+   {
+    "layer": "man",
+    "src_frame": 142,
+    "backing": "paper",
+    "band_px": 6373,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 11.5,
+    "band_mean_rgb": [
+     190.2,
+     184.4,
+     177.8
+    ],
+    "dist_to_interior_mean": 161.6,
+    "dist_to_backing": 60.8,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 4.7,
+    "halo_px_frac": 0.003
+   },
+   {
+    "layer": "man",
+    "src_frame": 150,
+    "backing": "ochre",
+    "band_px": 8710,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 12.4,
+    "band_mean_rgb": [
+     147.4,
+     110.9,
+     41.7
+    ],
+    "dist_to_interior_mean": 120.2,
+    "dist_to_backing": 48.6,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 4.9,
+    "halo_px_frac": 0.0009
+   },
+   {
+    "layer": "man",
+    "src_frame": 150,
+    "backing": "green",
+    "band_px": 8710,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 12.4,
+    "band_mean_rgb": [
+     26.4,
+     59.2,
+     51.2
+    ],
+    "dist_to_interior_mean": 32.0,
+    "dist_to_backing": 15.8,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 4.9,
+    "halo_px_frac": 0.0031
+   },
+   {
+    "layer": "man",
+    "src_frame": 150,
+    "backing": "paper",
+    "band_px": 8710,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 12.4,
+    "band_mean_rgb": [
+     187.5,
+     181.7,
+     175.1
+    ],
+    "dist_to_interior_mean": 160.3,
+    "dist_to_backing": 63.5,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 4.9,
+    "halo_px_frac": 0.0005
+   },
+   {
+    "layer": "man",
+    "src_frame": 158,
+    "backing": "ochre",
+    "band_px": 9965,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 12.7,
+    "band_mean_rgb": [
+     150.7,
+     113.2,
+     42.0
+    ],
+    "dist_to_interior_mean": 122.6,
+    "dist_to_backing": 45.3,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 4.9,
+    "halo_px_frac": 0.0
+   },
+   {
+    "layer": "man",
+    "src_frame": 158,
+    "backing": "green",
+    "band_px": 9965,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 12.7,
+    "band_mean_rgb": [
+     26.3,
+     60.0,
+     51.7
+    ],
+    "dist_to_interior_mean": 32.0,
+    "dist_to_backing": 15.0,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 4.9,
+    "halo_px_frac": 0.0036
+   },
+   {
+    "layer": "man",
+    "src_frame": 158,
+    "backing": "paper",
+    "band_px": 9965,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 12.7,
+    "band_mean_rgb": [
+     191.9,
+     185.9,
+     179.1
+    ],
+    "dist_to_interior_mean": 163.9,
+    "dist_to_backing": 59.1,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 4.9,
+    "halo_px_frac": 0.0
+   },
+   {
+    "layer": "man",
+    "src_frame": 166,
+    "backing": "ochre",
+    "band_px": 9066,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 4.1,
+    "band_mean_rgb": [
+     152.0,
+     114.7,
+     43.7
+    ],
+    "dist_to_interior_mean": 124.1,
+    "dist_to_backing": 44.0,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 5.2,
+    "halo_px_frac": 0.0003
+   },
+   {
+    "layer": "man",
+    "src_frame": 166,
+    "backing": "green",
+    "band_px": 9066,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 4.1,
+    "band_mean_rgb": [
+     28.1,
+     61.7,
+     53.5
+    ],
+    "dist_to_interior_mean": 33.8,
+    "dist_to_backing": 13.3,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 5.2,
+    "halo_px_frac": 0.0067
+   },
+   {
+    "layer": "man",
+    "src_frame": 166,
+    "backing": "paper",
+    "band_px": 9066,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 4.1,
+    "band_mean_rgb": [
+     193.1,
+     187.1,
+     180.4
+    ],
+    "dist_to_interior_mean": 165.2,
+    "dist_to_backing": 57.9,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 5.2,
+    "halo_px_frac": 0.0
+   },
+   {
+    "layer": "boy",
+    "src_frame": 100,
+    "backing": "ochre",
+    "band_px": 3796,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 12.0,
+    "band_mean_rgb": [
+     178.1,
+     144.3,
+     80.2
+    ],
+    "dist_to_interior_mean": 96.1,
+    "dist_to_backing": 29.2,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 5.9,
+    "halo_px_frac": 0.0021
+   },
+   {
+    "layer": "boy",
+    "src_frame": 100,
+    "backing": "green",
+    "band_px": 3796,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 12.0,
+    "band_mean_rgb": [
+     66.0,
+     96.4,
+     89.0
+    ],
+    "dist_to_interior_mean": 110.2,
+    "dist_to_backing": 36.0,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 5.9,
+    "halo_px_frac": 0.0013
+   },
+   {
+    "layer": "boy",
+    "src_frame": 100,
+    "backing": "paper",
+    "band_px": 3796,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 12.0,
+    "band_mean_rgb": [
+     215.2,
+     209.8,
+     203.7
+    ],
+    "dist_to_interior_mean": 38.9,
+    "dist_to_backing": 35.8,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 5.9,
+    "halo_px_frac": 0.0018
+   },
+   {
+    "layer": "boy",
+    "src_frame": 106,
+    "backing": "ochre",
+    "band_px": 5021,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 14.4,
+    "band_mean_rgb": [
+     174.6,
+     141.6,
+     78.8
+    ],
+    "dist_to_interior_mean": 99.1,
+    "dist_to_backing": 27.8,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 6.3,
+    "halo_px_frac": 0.01
+   },
+   {
+    "layer": "boy",
+    "src_frame": 106,
+    "backing": "green",
+    "band_px": 5021,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 14.4,
+    "band_mean_rgb": [
+     64.9,
+     94.6,
+     87.4
+    ],
+    "dist_to_interior_mean": 113.0,
+    "dist_to_backing": 34.9,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 6.3,
+    "halo_px_frac": 0.0028
+   },
+   {
+    "layer": "boy",
+    "src_frame": 106,
+    "backing": "paper",
+    "band_px": 5021,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 14.4,
+    "band_mean_rgb": [
+     210.9,
+     205.7,
+     199.7
+    ],
+    "dist_to_interior_mean": 33.1,
+    "dist_to_backing": 40.1,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 6.3,
+    "halo_px_frac": 0.006
+   },
+   {
+    "layer": "boy",
+    "src_frame": 112,
+    "backing": "ochre",
+    "band_px": 4316,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 16.0,
+    "band_mean_rgb": [
+     175.1,
+     141.8,
+     78.4
+    ],
+    "dist_to_interior_mean": 96.5,
+    "dist_to_backing": 27.4,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 7.1,
+    "halo_px_frac": 0.0153
+   },
+   {
+    "layer": "boy",
+    "src_frame": 112,
+    "backing": "green",
+    "band_px": 4316,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 16.0,
+    "band_mean_rgb": [
+     64.4,
+     94.4,
+     87.1
+    ],
+    "dist_to_interior_mean": 110.5,
+    "dist_to_backing": 34.4,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 7.1,
+    "halo_px_frac": 0.0005
+   },
+   {
+    "layer": "boy",
+    "src_frame": 112,
+    "backing": "paper",
+    "band_px": 4316,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 16.0,
+    "band_mean_rgb": [
+     211.8,
+     206.4,
+     200.4
+    ],
+    "dist_to_interior_mean": 36.8,
+    "dist_to_backing": 39.2,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 7.1,
+    "halo_px_frac": 0.0086
+   },
+   {
+    "layer": "boy",
+    "src_frame": 120,
+    "backing": "ochre",
+    "band_px": 3688,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 13.0,
+    "band_mean_rgb": [
+     174.5,
+     141.2,
+     77.9
+    ],
+    "dist_to_interior_mean": 100.0,
+    "dist_to_backing": 26.9,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 6.5,
+    "halo_px_frac": 0.0038
+   },
+   {
+    "layer": "boy",
+    "src_frame": 120,
+    "backing": "green",
+    "band_px": 3688,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 13.0,
+    "band_mean_rgb": [
+     63.9,
+     93.9,
+     86.6
+    ],
+    "dist_to_interior_mean": 114.0,
+    "dist_to_backing": 33.9,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 6.5,
+    "halo_px_frac": 0.0041
+   },
+   {
+    "layer": "boy",
+    "src_frame": 120,
+    "backing": "paper",
+    "band_px": 3688,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 13.0,
+    "band_mean_rgb": [
+     211.2,
+     205.9,
+     199.9
+    ],
+    "dist_to_interior_mean": 33.3,
+    "dist_to_backing": 39.8,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 6.5,
+    "halo_px_frac": 0.0035
+   },
+   {
+    "layer": "boy",
+    "src_frame": 126,
+    "backing": "ochre",
+    "band_px": 3853,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 12.6,
+    "band_mean_rgb": [
+     172.4,
+     139.0,
+     75.7
+    ],
+    "dist_to_interior_mean": 106.1,
+    "dist_to_backing": 24.7,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 5.9,
+    "halo_px_frac": 0.0073
+   },
+   {
+    "layer": "boy",
+    "src_frame": 126,
+    "backing": "green",
+    "band_px": 3853,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 12.6,
+    "band_mean_rgb": [
+     61.7,
+     91.7,
+     84.3
+    ],
+    "dist_to_interior_mean": 120.1,
+    "dist_to_backing": 31.7,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 5.9,
+    "halo_px_frac": 0.0031
+   },
+   {
+    "layer": "boy",
+    "src_frame": 126,
+    "backing": "paper",
+    "band_px": 3853,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 12.6,
+    "band_mean_rgb": [
+     209.1,
+     203.7,
+     197.7
+    ],
+    "dist_to_interior_mean": 27.3,
+    "dist_to_backing": 41.9,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 5.9,
+    "halo_px_frac": 0.0034
+   },
+   {
+    "layer": "boy",
+    "src_frame": 132,
+    "backing": "ochre",
+    "band_px": 4326,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 9.1,
+    "band_mean_rgb": [
+     168.4,
+     136.8,
+     76.6
+    ],
+    "dist_to_interior_mean": 104.9,
+    "dist_to_backing": 27.6,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 6.3,
+    "halo_px_frac": 0.0083
+   },
+   {
+    "layer": "boy",
+    "src_frame": 132,
+    "backing": "green",
+    "band_px": 4326,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 9.1,
+    "band_mean_rgb": [
+     63.3,
+     91.8,
+     84.9
+    ],
+    "dist_to_interior_mean": 118.2,
+    "dist_to_backing": 33.3,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 6.3,
+    "halo_px_frac": 0.0025
+   },
+   {
+    "layer": "boy",
+    "src_frame": 132,
+    "backing": "paper",
+    "band_px": 4326,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 9.1,
+    "band_mean_rgb": [
+     203.2,
+     198.1,
+     192.4
+    ],
+    "dist_to_interior_mean": 21.7,
+    "dist_to_backing": 47.8,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 6.3,
+    "halo_px_frac": 0.0053
+   },
+   {
+    "layer": "boy",
+    "src_frame": 138,
+    "backing": "ochre",
+    "band_px": 4134,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 11.2,
+    "band_mean_rgb": [
+     172.2,
+     139.1,
+     76.4
+    ],
+    "dist_to_interior_mean": 107.3,
+    "dist_to_backing": 25.4,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 6.3,
+    "halo_px_frac": 0.0097
+   },
+   {
+    "layer": "boy",
+    "src_frame": 138,
+    "backing": "green",
+    "band_px": 4134,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 11.2,
+    "band_mean_rgb": [
+     62.5,
+     92.2,
+     85.0
+    ],
+    "dist_to_interior_mean": 121.2,
+    "dist_to_backing": 32.5,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 6.3,
+    "halo_px_frac": 0.0044
+   },
+   {
+    "layer": "boy",
+    "src_frame": 138,
+    "backing": "paper",
+    "band_px": 4134,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 11.2,
+    "band_mean_rgb": [
+     208.5,
+     203.2,
+     197.2
+    ],
+    "dist_to_interior_mean": 24.8,
+    "dist_to_backing": 42.5,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 6.3,
+    "halo_px_frac": 0.0053
+   },
+   {
+    "layer": "boy",
+    "src_frame": 144,
+    "backing": "ochre",
+    "band_px": 4428,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 11.1,
+    "band_mean_rgb": [
+     170.8,
+     138.9,
+     78.3
+    ],
+    "dist_to_interior_mean": 107.5,
+    "dist_to_backing": 27.3,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 5.6,
+    "halo_px_frac": 0.0126
+   },
+   {
+    "layer": "boy",
+    "src_frame": 144,
+    "backing": "green",
+    "band_px": 4428,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 11.1,
+    "band_mean_rgb": [
+     64.9,
+     93.6,
+     86.6
+    ],
+    "dist_to_interior_mean": 120.9,
+    "dist_to_backing": 34.9,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 5.6,
+    "halo_px_frac": 0.0027
+   },
+   {
+    "layer": "boy",
+    "src_frame": 144,
+    "backing": "paper",
+    "band_px": 4428,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 11.1,
+    "band_mean_rgb": [
+     205.9,
+     200.8,
+     195.0
+    ],
+    "dist_to_interior_mean": 20.1,
+    "dist_to_backing": 45.1,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 5.6,
+    "halo_px_frac": 0.0052
+   },
+   {
+    "layer": "boy",
+    "src_frame": 150,
+    "backing": "ochre",
+    "band_px": 5282,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 11.4,
+    "band_mean_rgb": [
+     173.6,
+     141.5,
+     80.5
+    ],
+    "dist_to_interior_mean": 98.1,
+    "dist_to_backing": 29.5,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 7.2,
+    "halo_px_frac": 0.0204
+   },
+   {
+    "layer": "boy",
+    "src_frame": 150,
+    "backing": "green",
+    "band_px": 5282,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 11.4,
+    "band_mean_rgb": [
+     67.0,
+     95.9,
+     88.8
+    ],
+    "dist_to_interior_mean": 111.6,
+    "dist_to_backing": 37.0,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 7.2,
+    "halo_px_frac": 0.01
+   },
+   {
+    "layer": "boy",
+    "src_frame": 150,
+    "backing": "paper",
+    "band_px": 5282,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 11.4,
+    "band_mean_rgb": [
+     209.0,
+     203.8,
+     198.1
+    ],
+    "dist_to_interior_mean": 30.4,
+    "dist_to_backing": 42.0,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 7.2,
+    "halo_px_frac": 0.0117
+   },
+   {
+    "layer": "boy",
+    "src_frame": 158,
+    "backing": "ochre",
+    "band_px": 4848,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 9.4,
+    "band_mean_rgb": [
+     171.4,
+     139.0,
+     77.4
+    ],
+    "dist_to_interior_mean": 94.1,
+    "dist_to_backing": 26.4,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 5.5,
+    "halo_px_frac": 0.008
+   },
+   {
+    "layer": "boy",
+    "src_frame": 158,
+    "backing": "green",
+    "band_px": 4848,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 9.4,
+    "band_mean_rgb": [
+     63.8,
+     93.0,
+     85.8
+    ],
+    "dist_to_interior_mean": 107.7,
+    "dist_to_backing": 33.8,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 5.5,
+    "halo_px_frac": 0.0043
+   },
+   {
+    "layer": "boy",
+    "src_frame": 158,
+    "backing": "paper",
+    "band_px": 4848,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 9.4,
+    "band_mean_rgb": [
+     207.1,
+     201.9,
+     196.1
+    ],
+    "dist_to_interior_mean": 35.6,
+    "dist_to_backing": 43.9,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 5.5,
+    "halo_px_frac": 0.0056
+   },
+   {
+    "layer": "boy",
+    "src_frame": 164,
+    "backing": "ochre",
+    "band_px": 5269,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 9.0,
+    "band_mean_rgb": [
+     172.6,
+     140.2,
+     78.6
+    ],
+    "dist_to_interior_mean": 98.7,
+    "dist_to_backing": 27.6,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 5.2,
+    "halo_px_frac": 0.0102
+   },
+   {
+    "layer": "boy",
+    "src_frame": 164,
+    "backing": "green",
+    "band_px": 5269,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 9.0,
+    "band_mean_rgb": [
+     65.0,
+     94.2,
+     87.1
+    ],
+    "dist_to_interior_mean": 112.3,
+    "dist_to_backing": 35.0,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 5.2,
+    "halo_px_frac": 0.0011
+   },
+   {
+    "layer": "boy",
+    "src_frame": 164,
+    "backing": "paper",
+    "band_px": 5269,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 9.0,
+    "band_mean_rgb": [
+     208.3,
+     203.1,
+     197.2
+    ],
+    "dist_to_interior_mean": 30.9,
+    "dist_to_backing": 42.7,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 5.2,
+    "halo_px_frac": 0.007
+   },
+   {
+    "layer": "boy",
+    "src_frame": 170,
+    "backing": "ochre",
+    "band_px": 5405,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 11.4,
+    "band_mean_rgb": [
+     171.9,
+     139.2,
+     77.2
+    ],
+    "dist_to_interior_mean": 105.0,
+    "dist_to_backing": 26.2,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 6.6,
+    "halo_px_frac": 0.0152
+   },
+   {
+    "layer": "boy",
+    "src_frame": 170,
+    "backing": "green",
+    "band_px": 5405,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 11.4,
+    "band_mean_rgb": [
+     63.5,
+     92.9,
+     85.7
+    ],
+    "dist_to_interior_mean": 118.7,
+    "dist_to_backing": 33.5,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 6.6,
+    "halo_px_frac": 0.0081
+   },
+   {
+    "layer": "boy",
+    "src_frame": 170,
+    "backing": "paper",
+    "band_px": 5405,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 11.4,
+    "band_mean_rgb": [
+     207.8,
+     202.5,
+     196.7
+    ],
+    "dist_to_interior_mean": 25.5,
+    "dist_to_backing": 43.2,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 6.6,
+    "halo_px_frac": 0.0061
+   },
+   {
+    "layer": "boy",
+    "src_frame": 176,
+    "backing": "ochre",
+    "band_px": 5491,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 13.5,
+    "band_mean_rgb": [
+     174.5,
+     142.1,
+     80.6
+    ],
+    "dist_to_interior_mean": 100.6,
+    "dist_to_backing": 29.6,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 6.8,
+    "halo_px_frac": 0.0144
+   },
+   {
+    "layer": "boy",
+    "src_frame": 176,
+    "backing": "green",
+    "band_px": 5491,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 13.5,
+    "band_mean_rgb": [
+     67.0,
+     96.1,
+     89.0
+    ],
+    "dist_to_interior_mean": 114.3,
+    "dist_to_backing": 37.0,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 6.8,
+    "halo_px_frac": 0.0055
+   },
+   {
+    "layer": "boy",
+    "src_frame": 176,
+    "backing": "paper",
+    "band_px": 5491,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 13.5,
+    "band_mean_rgb": [
+     210.1,
+     205.0,
+     199.1
+    ],
+    "dist_to_interior_mean": 28.9,
+    "dist_to_backing": 40.9,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 6.8,
+    "halo_px_frac": 0.0076
+   },
+   {
+    "layer": "boy",
+    "src_frame": 182,
+    "backing": "ochre",
+    "band_px": 4301,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 15.6,
+    "band_mean_rgb": [
+     171.0,
+     139.7,
+     80.3
+    ],
+    "dist_to_interior_mean": 112.8,
+    "dist_to_backing": 29.3,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 7.9,
+    "halo_px_frac": 0.047
+   },
+   {
+    "layer": "boy",
+    "src_frame": 182,
+    "backing": "green",
+    "band_px": 4301,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 15.6,
+    "band_mean_rgb": [
+     67.1,
+     95.3,
+     88.4
+    ],
+    "dist_to_interior_mean": 126.0,
+    "dist_to_backing": 37.1,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 7.9,
+    "halo_px_frac": 0.0053
+   },
+   {
+    "layer": "boy",
+    "src_frame": 182,
+    "backing": "paper",
+    "band_px": 4301,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 15.6,
+    "band_mean_rgb": [
+     205.4,
+     200.4,
+     194.8
+    ],
+    "dist_to_interior_mean": 12.3,
+    "dist_to_backing": 45.6,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 7.9,
+    "halo_px_frac": 0.0142
+   },
+   {
+    "layer": "mower",
+    "src_frame": 100,
+    "backing": "ochre",
+    "band_px": 3962,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 6.7,
+    "band_mean_rgb": [
+     138.7,
+     113.0,
+     64.0
+    ],
+    "dist_to_interior_mean": 73.2,
+    "dist_to_backing": 57.3,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 7.7,
+    "halo_px_frac": 0.0106
+   },
+   {
+    "layer": "mower",
+    "src_frame": 100,
+    "backing": "green",
+    "band_px": 3962,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 6.7,
+    "band_mean_rgb": [
+     53.2,
+     76.4,
+     70.7
+    ],
+    "dist_to_interior_mean": 12.3,
+    "dist_to_backing": 23.2,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 7.7,
+    "halo_px_frac": 0.0406
+   },
+   {
+    "layer": "mower",
+    "src_frame": 100,
+    "backing": "paper",
+    "band_px": 3962,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 6.7,
+    "band_mean_rgb": [
+     167.0,
+     162.9,
+     158.3
+    ],
+    "dist_to_interior_mean": 101.5,
+    "dist_to_backing": 84.0,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 7.7,
+    "halo_px_frac": 0.004
+   },
+   {
+    "layer": "mower",
+    "src_frame": 108,
+    "backing": "ochre",
+    "band_px": 3661,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 7.2,
+    "band_mean_rgb": [
+     130.3,
+     105.9,
+     59.5
+    ],
+    "dist_to_interior_mean": 73.6,
+    "dist_to_backing": 65.7,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 12.6,
+    "halo_px_frac": 0.0885
+   },
+   {
+    "layer": "mower",
+    "src_frame": 108,
+    "backing": "green",
+    "band_px": 3661,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 7.2,
+    "band_mean_rgb": [
+     49.3,
+     71.2,
+     65.9
+    ],
+    "dist_to_interior_mean": 14.5,
+    "dist_to_backing": 19.3,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 12.6,
+    "halo_px_frac": 0.0483
+   },
+   {
+    "layer": "mower",
+    "src_frame": 108,
+    "backing": "paper",
+    "band_px": 3661,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 7.2,
+    "band_mean_rgb": [
+     157.2,
+     153.3,
+     148.9
+    ],
+    "dist_to_interior_mean": 100.5,
+    "dist_to_backing": 93.8,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 12.6,
+    "halo_px_frac": 0.0743
+   },
+   {
+    "layer": "mower",
+    "src_frame": 118,
+    "backing": "ochre",
+    "band_px": 3551,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 2.8,
+    "band_mean_rgb": [
+     138.0,
+     111.8,
+     61.9
+    ],
+    "dist_to_interior_mean": 72.3,
+    "dist_to_backing": 58.0,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 7.6,
+    "halo_px_frac": 0.0135
+   },
+   {
+    "layer": "mower",
+    "src_frame": 118,
+    "backing": "green",
+    "band_px": 3551,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 2.8,
+    "band_mean_rgb": [
+     50.9,
+     74.5,
+     68.8
+    ],
+    "dist_to_interior_mean": 14.8,
+    "dist_to_backing": 20.9,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 7.6,
+    "halo_px_frac": 0.0296
+   },
+   {
+    "layer": "mower",
+    "src_frame": 118,
+    "backing": "paper",
+    "band_px": 3551,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 2.8,
+    "band_mean_rgb": [
+     166.9,
+     162.7,
+     158.0
+    ],
+    "dist_to_interior_mean": 101.1,
+    "dist_to_backing": 84.1,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 7.6,
+    "halo_px_frac": 0.0062
+   },
+   {
+    "layer": "mower",
+    "src_frame": 126,
+    "backing": "ochre",
+    "band_px": 3123,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 0.2,
+    "band_mean_rgb": [
+     139.4,
+     112.9,
+     62.5
+    ],
+    "dist_to_interior_mean": 77.0,
+    "dist_to_backing": 56.6,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 9.3,
+    "halo_px_frac": 0.0477
+   },
+   {
+    "layer": "mower",
+    "src_frame": 126,
+    "backing": "green",
+    "band_px": 3123,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 0.2,
+    "band_mean_rgb": [
+     51.3,
+     75.2,
+     69.4
+    ],
+    "dist_to_interior_mean": 12.8,
+    "dist_to_backing": 21.3,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 9.3,
+    "halo_px_frac": 0.0621
+   },
+   {
+    "layer": "mower",
+    "src_frame": 126,
+    "backing": "paper",
+    "band_px": 3123,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 0.2,
+    "band_mean_rgb": [
+     168.6,
+     164.3,
+     159.5
+    ],
+    "dist_to_interior_mean": 106.2,
+    "dist_to_backing": 82.4,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 9.3,
+    "halo_px_frac": 0.0343
+   },
+   {
+    "layer": "mower",
+    "src_frame": 134,
+    "backing": "ochre",
+    "band_px": 2995,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 2.1,
+    "band_mean_rgb": [
+     140.0,
+     113.7,
+     63.8
+    ],
+    "dist_to_interior_mean": 77.8,
+    "dist_to_backing": 56.0,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 6.8,
+    "halo_px_frac": 0.017
+   },
+   {
+    "layer": "mower",
+    "src_frame": 134,
+    "backing": "green",
+    "band_px": 2995,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 2.1,
+    "band_mean_rgb": [
+     52.8,
+     76.4,
+     70.7
+    ],
+    "dist_to_interior_mean": 14.3,
+    "dist_to_backing": 22.8,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 6.8,
+    "halo_px_frac": 0.018
+   },
+   {
+    "layer": "mower",
+    "src_frame": 134,
+    "backing": "paper",
+    "band_px": 2995,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 2.1,
+    "band_mean_rgb": [
+     168.8,
+     164.6,
+     159.9
+    ],
+    "dist_to_interior_mean": 106.7,
+    "dist_to_backing": 82.2,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 6.8,
+    "halo_px_frac": 0.01
+   },
+   {
+    "layer": "mower",
+    "src_frame": 142,
+    "backing": "ochre",
+    "band_px": 3087,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 1.0,
+    "band_mean_rgb": [
+     138.1,
+     112.0,
+     62.6
+    ],
+    "dist_to_interior_mean": 78.5,
+    "dist_to_backing": 57.9,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 7.8,
+    "halo_px_frac": 0.0227
+   },
+   {
+    "layer": "mower",
+    "src_frame": 142,
+    "backing": "green",
+    "band_px": 3087,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 1.0,
+    "band_mean_rgb": [
+     51.6,
+     75.1,
+     69.3
+    ],
+    "dist_to_interior_mean": 15.4,
+    "dist_to_backing": 21.6,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 7.8,
+    "halo_px_frac": 0.0188
+   },
+   {
+    "layer": "mower",
+    "src_frame": 142,
+    "backing": "paper",
+    "band_px": 3087,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 1.0,
+    "band_mean_rgb": [
+     166.8,
+     162.6,
+     157.9
+    ],
+    "dist_to_interior_mean": 107.1,
+    "dist_to_backing": 84.2,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 7.8,
+    "halo_px_frac": 0.0159
+   },
+   {
+    "layer": "mower",
+    "src_frame": 150,
+    "backing": "ochre",
+    "band_px": 2909,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 0.2,
+    "band_mean_rgb": [
+     137.2,
+     111.1,
+     61.6
+    ],
+    "dist_to_interior_mean": 72.4,
+    "dist_to_backing": 58.8,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 7.6,
+    "halo_px_frac": 0.01
+   },
+   {
+    "layer": "mower",
+    "src_frame": 150,
+    "backing": "green",
+    "band_px": 2909,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 0.2,
+    "band_mean_rgb": [
+     50.6,
+     74.1,
+     68.4
+    ],
+    "dist_to_interior_mean": 14.1,
+    "dist_to_backing": 20.6,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 7.6,
+    "halo_px_frac": 0.032
+   },
+   {
+    "layer": "mower",
+    "src_frame": 150,
+    "backing": "paper",
+    "band_px": 2909,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 0.2,
+    "band_mean_rgb": [
+     165.8,
+     161.7,
+     157.0
+    ],
+    "dist_to_interior_mean": 101.1,
+    "dist_to_backing": 85.2,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 7.6,
+    "halo_px_frac": 0.0062
+   },
+   {
+    "layer": "mower",
+    "src_frame": 160,
+    "backing": "ochre",
+    "band_px": 2827,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 0.5,
+    "band_mean_rgb": [
+     132.8,
+     107.2,
+     58.5
+    ],
+    "dist_to_interior_mean": 72.5,
+    "dist_to_backing": 63.2,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 6.3,
+    "halo_px_frac": 0.0103
+   },
+   {
+    "layer": "mower",
+    "src_frame": 160,
+    "backing": "green",
+    "band_px": 2827,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 0.5,
+    "band_mean_rgb": [
+     47.7,
+     70.8,
+     65.1
+    ],
+    "dist_to_interior_mean": 12.6,
+    "dist_to_backing": 17.7,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 6.3,
+    "halo_px_frac": 0.0099
+   },
+   {
+    "layer": "mower",
+    "src_frame": 160,
+    "backing": "paper",
+    "band_px": 2827,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 0.5,
+    "band_mean_rgb": [
+     161.0,
+     156.9,
+     152.3
+    ],
+    "dist_to_interior_mean": 100.8,
+    "dist_to_backing": 90.0,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 6.3,
+    "halo_px_frac": 0.0046
+   },
+   {
+    "layer": "mower",
+    "src_frame": 168,
+    "backing": "ochre",
+    "band_px": 3410,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 1.4,
+    "band_mean_rgb": [
+     130.2,
+     104.3,
+     55.0
+    ],
+    "dist_to_interior_mean": 64.3,
+    "dist_to_backing": 65.8,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 5.4,
+    "halo_px_frac": 0.0161
+   },
+   {
+    "layer": "mower",
+    "src_frame": 168,
+    "backing": "green",
+    "band_px": 3410,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 1.4,
+    "band_mean_rgb": [
+     44.1,
+     67.4,
+     61.7
+    ],
+    "dist_to_interior_mean": 21.8,
+    "dist_to_backing": 14.1,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 5.4,
+    "halo_px_frac": 0.0126
+   },
+   {
+    "layer": "mower",
+    "src_frame": 168,
+    "backing": "paper",
+    "band_px": 3410,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 1.4,
+    "band_mean_rgb": [
+     158.8,
+     154.6,
+     149.9
+    ],
+    "dist_to_interior_mean": 92.8,
+    "dist_to_backing": 92.2,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 5.4,
+    "halo_px_frac": 0.0067
+   },
+   {
+    "layer": "mower",
+    "src_frame": 176,
+    "backing": "ochre",
+    "band_px": 3078,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 1.7,
+    "band_mean_rgb": [
+     129.5,
+     102.4,
+     51.1
+    ],
+    "dist_to_interior_mean": 70.2,
+    "dist_to_backing": 66.5,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 6.3,
+    "halo_px_frac": 0.0166
+   },
+   {
+    "layer": "mower",
+    "src_frame": 176,
+    "backing": "green",
+    "band_px": 3078,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 1.7,
+    "band_mean_rgb": [
+     39.8,
+     64.1,
+     58.1
+    ],
+    "dist_to_interior_mean": 19.5,
+    "dist_to_backing": 10.9,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 6.3,
+    "halo_px_frac": 0.0149
+   },
+   {
+    "layer": "mower",
+    "src_frame": 176,
+    "backing": "paper",
+    "band_px": 3078,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 1.7,
+    "band_mean_rgb": [
+     159.2,
+     154.9,
+     150.0
+    ],
+    "dist_to_interior_mean": 100.0,
+    "dist_to_backing": 91.8,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 6.3,
+    "halo_px_frac": 0.0107
+   },
+   {
+    "layer": "mower",
+    "src_frame": 184,
+    "backing": "ochre",
+    "band_px": 2704,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 1.7,
+    "band_mean_rgb": [
+     132.9,
+     105.1,
+     52.4
+    ],
+    "dist_to_interior_mean": 76.1,
+    "dist_to_backing": 63.1,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 6.7,
+    "halo_px_frac": 0.0152
+   },
+   {
+    "layer": "mower",
+    "src_frame": 184,
+    "backing": "green",
+    "band_px": 2704,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 1.7,
+    "band_mean_rgb": [
+     40.8,
+     65.8,
+     59.7
+    ],
+    "dist_to_interior_mean": 16.0,
+    "dist_to_backing": 10.8,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 6.7,
+    "halo_px_frac": 0.0178
+   },
+   {
+    "layer": "mower",
+    "src_frame": 184,
+    "backing": "paper",
+    "band_px": 2704,
+    "opaque_edge_2px_foreground_lum_minus_adjacent_interior": 1.7,
+    "band_mean_rgb": [
+     163.4,
+     159.0,
+     154.0
+    ],
+    "dist_to_interior_mean": 106.6,
+    "dist_to_backing": 87.6,
+    "mean_abs_dev_from_alpha_mix_of_adjacent_interior_and_backing": 6.7,
+    "halo_px_frac": 0.0118
+   }
+  ],
+  "summary": {
+   "rows": 117,
+   "max_halo_px_frac": 0.0885,
+   "max_mean_abs_dev_from_alpha_mix": 12.6,
+   "worst_row": {
+    "layer": "mower",
+    "src_frame": 108,
+    "backing": "ochre"
+   },
+   "max_opaque_edge_foreground_dev_from_adjacent_interior": 16.7,
+   "by_layer_opaque_edge_dev": {
+    "man": 16.7,
+    "boy": 16.0,
+    "mower": 7.2
+   },
+   "by_layer_max_halo_frac": {
+    "man": 0.0148,
+    "boy": 0.047,
+    "mower": 0.0885
+   },
+   "rows_where_band_mean_within_25_of_interior_or_backing": 30,
+   "rows_failing_that_literal_test": 87
+  },
+  "premultiplication": {
+   "max_error_CA_minus_CB_vs_(1-a)(A-B)": 2.288818359375e-05,
+   "max_error_premultiplied_vs_straight_over": 0.0,
+   "pass": true
+  },
+  "edge_sheets": [
+   {
+    "file": "layers/edge_sheet_2x_man_1.jpg",
+    "src_frames": [
+     60,
+     62,
+     64,
+     66,
+     68,
+     70,
+     72,
+     74,
+     76,
+     78,
+     80,
+     82,
+     84,
+     86,
+     88,
+     90,
+     92,
+     94
+    ]
+   },
+   {
+    "file": "layers/edge_sheet_2x_man_2.jpg",
+    "src_frames": [
+     96,
+     98,
+     100,
+     102,
+     104,
+     106,
+     108,
+     110,
+     112,
+     114,
+     116,
+     118,
+     120,
+     124,
+     126,
+     128,
+     130,
+     132
+    ]
+   },
+   {
+    "file": "layers/edge_sheet_2x_man_3.jpg",
+    "src_frames": [
+     134,
+     136,
+     138,
+     140,
+     142,
+     144,
+     146,
+     148,
+     150,
+     152,
+     154,
+     156,
+     158,
+     160,
+     162,
+     164,
+     166
+    ]
+   },
+   {
+    "file": "layers/edge_sheet_2x_boy_1.jpg",
+    "src_frames": [
+     100,
+     102,
+     104,
+     106,
+     108,
+     110,
+     112,
+     116,
+     118,
+     120,
+     122,
+     124
+    ]
+   },
+   {
+    "file": "layers/edge_sheet_2x_boy_2.jpg",
+    "src_frames": [
+     126,
+     128,
+     130,
+     132,
+     134,
+     136,
+     138,
+     140,
+     142,
+     144,
+     146,
+     148
+    ]
+   },
+   {
+    "file": "layers/edge_sheet_2x_boy_3.jpg",
+    "src_frames": [
+     150,
+     154,
+     156,
+     158,
+     160,
+     162,
+     164,
+     166,
+     168,
+     170,
+     172,
+     174
+    ]
+   },
+   {
+    "file": "layers/edge_sheet_2x_boy_4.jpg",
+    "src_frames": [
+     176,
+     178,
+     180,
+     182,
+     184
+    ]
+   }
+  ],
+  "evidence": "measured (band statistics, premultiplication); halo at playback size perceptually judged from layers/edge_sheet_2x*.jpg; fine hair strands are not resolved by the 640x480 source and are not reconstructed"
+ },
+ "S127": {
+  "register": "register.json",
+  "clips": 3,
+  "shots": 5,
+  "sound_rows": 5,
+  "cues": 20,
+  "frames_checked": 264,
+  "unresolved_rows": [],
+  "pass": true,
+  "evidence": "structurally verified",
+  "not_done": "rights are as listed by the archive, not independently cleared; no second motif search or alternative edit plan beyond the one control order"
+ },
+ "S123": {
+  "shot_vectors": {
+   "A1": {
+    "mean_flow_x_px_per_pose": 5.69,
+    "pairs": 29
+   },
+   "B1": {
+    "mean_flow_x_px_per_pose": -5.69,
+    "pairs": 23
+   },
+   "A2": {
+    "mean_flow_x_px_per_pose": 1.53,
+    "pairs": 17
+   },
+   "B2": {
+    "mean_flow_x_px_per_pose": -1.49,
+    "pairs": 6
+   }
+  },
+  "man_positive": true,
+  "boy_negative": true,
+  "cuts_alternating": [
+   {
+    "cut_at_frame": 60,
+    "from": "A1",
+    "to": "B1",
+    "outgoing_len": 60,
+    "relation": "opposition of direction (rightward / leftward), dark-on-light / light-on-dark, two unrelated films",
+    "vector_from": {
+     "mean_flow_x_px_per_pose": 5.69,
+     "pairs": 29
+    },
+    "vector_to": {
+     "mean_flow_x_px_per_pose": -5.69,
+     "pairs": 23
+    },
+    "opposed_x_sign": true,
+    "mean_abs_pixel_change_across_cut": 69.2
+   },
+   {
+    "cut_at_frame": 108,
+    "from": "B1",
+    "to": "A2",
+    "outgoing_len": 48,
+    "relation": "opposition of direction; walking against setting down (travel against arrest)",
+    "vector_from": {
+     "mean_flow_x_px_per_pose": -5.69,
+     "pairs": 23
+    },
+    "vector_to": {
+     "mean_flow_x_px_per_pose": 1.53,
+     "pairs": 17
+    },
+    "opposed_x_sign": true,
+    "mean_abs_pixel_change_across_cut": 71.1
+   },
+   {
+    "cut_at_frame": 144,
+    "from": "A2",
+    "to": "B2",
+    "outgoing_len": 36,
+    "relation": "rhyme of arrest: each stops and attends (he to the ground glass, the boy upward); directions still opposed",
+    "vector_from": {
+     "mean_flow_x_px_per_pose": 1.53,
+     "pairs": 17
+    },
+    "vector_to": {
+     "mean_flow_x_px_per_pose": -1.49,
+     "pairs": 6
+    },
+    "opposed_x_sign": true,
+    "mean_abs_pixel_change_across_cut": 70.6
+   },
+   {
+    "cut_at_frame": 168,
+    "from": "B2",
+    "to": "W",
+    "outgoing_len": 24,
+    "relation": "scale jump close -> card scale; two separate frames become one frame with two moving fields",
+    "vector_from": {
+     "mean_flow_x_px_per_pose": -1.49,
+     "pairs": 6
+    },
+    "vector_to": null,
+    "opposed_x_sign": null,
+    "mean_abs_pixel_change_across_cut": 122.9
+   }
+  ],
+  "cuts_control": [
+   {
+    "cut_at_frame": 60,
+    "from": "A1",
+    "to": "A2",
+    "outgoing_len": 60,
+    "relation": "CONTROL: continuity of one figure (same world, same direction)",
+    "vector_from": {
+     "mean_flow_x_px_per_pose": 5.69,
+     "pairs": 29
+    },
+    "vector_to": {
+     "mean_flow_x_px_per_pose": 1.53,
+     "pairs": 17
+    },
+    "opposed_x_sign": false,
+    "mean_abs_pixel_change_across_cut": 7.5
+   },
+   {
+    "cut_at_frame": 96,
+    "from": "A2",
+    "to": "B1",
+    "outgoing_len": 36,
+    "relation": "CONTROL: single change of world",
+    "vector_from": {
+     "mean_flow_x_px_per_pose": 1.53,
+     "pairs": 17
+    },
+    "vector_to": {
+     "mean_flow_x_px_per_pose": -5.69,
+     "pairs": 23
+    },
+    "opposed_x_sign": true,
+    "mean_abs_pixel_change_across_cut": 69.0
+   },
+   {
+    "cut_at_frame": 144,
+    "from": "B1",
+    "to": "B2",
+    "outgoing_len": 48,
+    "relation": "CONTROL: continuity of one figure",
+    "vector_from": {
+     "mean_flow_x_px_per_pose": -5.69,
+     "pairs": 23
+    },
+    "vector_to": {
+     "mean_flow_x_px_per_pose": -1.49,
+     "pairs": 6
+    },
+    "opposed_x_sign": false,
+    "mean_abs_pixel_change_across_cut": 14.9
+   },
+   {
+    "cut_at_frame": 168,
+    "from": "B2",
+    "to": "W",
+    "outgoing_len": 24,
+    "relation": "scale jump close -> card scale; two separate frames become one frame with two moving fields",
+    "vector_from": {
+     "mean_flow_x_px_per_pose": -1.49,
+     "pairs": 6
+    },
+    "vector_to": null,
+    "opposed_x_sign": null,
+    "mean_abs_pixel_change_across_cut": 122.9
+   }
+  ],
+  "strips": [
+   "strip_alternating.jpg",
+   "strip_control.jpg"
+  ],
+  "control_video": "sources/two-shots/control_A1A2B1B2.mp4",
+  "direction_reversals": {
+   "alternating": 3,
+   "control": 1
+  },
+  "evidence": "measured (Farneback flow on rendered pose pairs, pixels moving more than 1 px); the perceptual difference between the two orders is offered on the strips and not decided here",
+  "not_done": "the Kino-Fot / 1922-1984 textual inquiry is not carried out (plan.json not_enacted)"
+ },
+ "stage_contract": {
+  "figure_height_px_per_shot": {
+   "A1": {
+    "min_px": 622,
+    "max_px": 669
+   },
+   "B1": {
+    "min_px": 512,
+    "max_px": 537
+   },
+   "A2": {
+    "min_px": 556,
+    "max_px": 632
+   },
+   "B2": {
+    "min_px": 523,
+    "max_px": 531
+   },
+   "W": {
+    "min_px": 356,
+    "max_px": 386
+   }
+  },
+  "wide_impact_frame_heights_px": {
+   "man": 345,
+   "boy_with_mower": 354
+  },
+  "luminance_contrast": {
+   "man_mean_lum": 27.9,
+   "ochre_lum": 150.1,
+   "boy_and_mower_mean_lum": 166.0,
+   "green_lum": 60.3,
+   "man_contrast": 122.2,
+   "boy_contrast": 105.7
+  },
+  "disc_moves_without_logged_step": [],
+  "photographic_px_inside_overlap_all_frames": 0,
+  "max_overlap_px": 0,
+  "final_centre_distance": 429.02,
+  "tangent_target": 429.0,
+  "impact_frame": 248,
+  "hold_frames_after_impact": 15,
+  "detected_footfalls_wide_pose_index": {
+   "man": [
+    9,
+    12,
+    24,
+    32
+   ],
+   "boy": [
+    4,
+    26
+   ]
+  },
+  "wide_start_centres": [
+   155.7,
+   931.8
+  ],
+  "static_frame_transitions": 143,
+  "sound": {
+   "decoded_peak_dBFS": -3.0,
+   "half_second_windows_dBFS_min": -33.5,
+   "windows": [
+    -31.0,
+    -28.3,
+    -27.6,
+    -28.0,
+    -27.6,
+    -28.1,
+    -26.6,
+    -25.4,
+    -26.8,
+    -27.9,
+    -27.2,
+    -28.0,
+    -28.8,
+    -29.1,
+    -28.1,
+    -27.4,
+    -27.4,
+    -29.3,
+    -33.5,
+    -28.0,
+    -27.2,
+    -28.6,
+    -28.0,
+    -28.2,
+    -28.5,
+    -29.3,
+    -31.1,
+    -28.3,
+    -25.1,
+    -25.3,
+    -25.3,
+    -23.8,
+    -24.3,
+    -26.2,
+    -26.9,
+    -24.7,
+    -24.3,
+    -24.3,
+    -24.3,
+    -25.4,
+    -22.2,
+    -22.5,
+    -26.1
+   ],
+   "stem_levels_per_shot": {
+    "A1": {
+     "ochre_dBFS": -27.7,
+     "green_dBFS": -180.0
+    },
+    "B1": {
+     "ochre_dBFS": -180.0,
+     "green_dBFS": -27.8
+    },
+    "A2": {
+     "ochre_dBFS": -28.8,
+     "green_dBFS": -180.0
+    },
+    "B2": {
+     "ochre_dBFS": -180.0,
+     "green_dBFS": -29.6
+    },
+    "W": {
+     "ochre_dBFS": -27.5,
+     "green_dBFS": -27.9
+    }
+   },
+   "note": "in the four close shots the other world's stem is digital silence (-180 dBFS floor of the measure); both stems are present only in W"
+  },
+  "hard_cuts_encoded": [
+   {
+    "frame": 59,
+    "mean_abs_diff_encoded_vs_rendered": 0.72
+   },
+   {
+    "frame": 60,
+    "mean_abs_diff_encoded_vs_rendered": 0.83
+   },
+   {
+    "frame": 107,
+    "mean_abs_diff_encoded_vs_rendered": 0.9
+   },
+   {
+    "frame": 108,
+    "mean_abs_diff_encoded_vs_rendered": 0.64
+   },
+   {
+    "frame": 143,
+    "mean_abs_diff_encoded_vs_rendered": 0.73
+   },
+   {
+    "frame": 144,
+    "mean_abs_diff_encoded_vs_rendered": 0.83
+   },
+   {
+    "frame": 167,
+    "mean_abs_diff_encoded_vs_rendered": 0.83
+   },
+   {
+    "frame": 168,
+    "mean_abs_diff_encoded_vs_rendered": 1.28
+   }
+  ],
+  "encode": {
+   "programs": [],
+   "streams": [
+    {
+     "codec_name": "h264",
+     "width": 960,
+     "height": 960,
+     "r_frame_rate": "24/1",
+     "nb_frames": "264"
+    },
+    {
+     "codec_name": "aac",
+     "r_frame_rate": "0/0",
+     "nb_frames": "517"
+    }
+   ],
+   "format": {
+    "duration": "11.000000",
+    "size": "1292323"
+   }
+  },
+  "evidence": "measured"
+ }
+}

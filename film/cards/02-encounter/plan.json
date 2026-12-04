@@ -1,0 +1,298 @@
+{
+ "card": {
+  "number": "02",
+  "name": "The Encounter",
+  "sentence": "Two worlds make a third.",
+  "plate": "field-atlas/media/V057.webp",
+  "ref": "ref/card.png",
+  "counterpart": "ref/card-b.png (V059: Where worlds touch, something new begins.)",
+  "geometry": "ref/geometry.json"
+ },
+ "frozen": "Written by the director on 2026-12-04. Fixed. Makers propose changes in amendments.md and keep working to this bar.",
+ "thesis": "When two worlds overlap, the overlap has to be settled. A man with a camera in an ochre world and a boy with a lawn mower in a green world settle it three wrong ways by pushing (his on top, the boy's on top, both at once and black) and one right way by both stepping back: the overlap falls to bare paper that belongs to neither. Nothing can be shown in it and neither can reach across it, but what is let go into it completely comes out on the other side as something else, and leaves a remainder that neither sent.",
+ "marks": [
+  "77 Translate, and look for what appears that neither side had",
+  "62 Hold a place open without filling it",
+  "92 Let two forms shape each other's edge",
+  "80 Leave a difference standing instead of resolving it",
+  "87 Suspend the usual order between two structures",
+  "58 Keep the alternative visible under the statement that was made",
+  "78 Notice where an image promises an action it cannot support",
+  "93 Share a point of contact without sharing a voice",
+  "75 Move a fragment over a boundary and build it into what is there"
+ ],
+ "otherwise": "Three things are seen to go more than one way. (1) The overlap is settled four ways in front of the viewer, each on the frame of a visible act: the man shoves and it is ochre; the boy shoves and it is green; both shove and it is black; the man steps back and then the boy pulls his mower back and it is bare paper. If either had kept pushing there would be no third, and the viewer has just seen what that looks like. (2) A thing pushed part-way into the paper and pulled back comes back unchanged (both try); a thing let go of completely does not come back, and something else arrives on the far side. (3) The man hesitates: he pushes his camera half in, pulls it back and keeps it, and nothing happens; only on his second go does he let it go.",
+ "defining_beat": "About 0:27-0:30 (cell 3). After three seconds of black deadlock with both straining, the man takes his hands off the camera and steps back, and the overlap goes green; the boy looks at him, stops, and pulls the mower back one step, and on the frame his foot lands the overlap drops to bare paper. Nobody moves for 12 frames. A sound that neither world was making starts.",
+ "aesthetic": "Sampled from the plate: paper (251,243,234), ochre (196,146,51), green (30,75,64), ink (20,20,18); the black of the counterpart card (32,29,23) is used only for the both-push state in cell 2. Two flat discs of radius 214 px on a 960 stage, mostly paper. No shadow, glow, vignette, gradient or added grain; no outline strokes. The only texture is archive film inside cut-outs, printed in its own greys (colour sources are printed in luminance only and this is declared in the ledger). Dark figure on ochre, light figure on green. Stepped movement: 12 poses/s for figures, 8 poses/s for worlds, on 24 fps, with held impact frames. Hard cuts only. Type only from 0:41, only the card's own three lines cut from the plate crop, only in the card's positions. Red is not used: this card carries none.",
+ "stage_contract": {
+  "frame": [
+   960,
+   960
+  ],
+  "fps": 24,
+  "colours": {
+   "paper": [
+    251,
+    243,
+    234
+   ],
+   "ochre": [
+    196,
+    146,
+    51
+   ],
+   "green": [
+    30,
+    75,
+    64
+   ],
+   "ink": [
+    20,
+    20,
+    18
+   ],
+   "both_black": [
+    32,
+    29,
+    23
+   ]
+  },
+  "ochre_disc": {
+   "registered_c": [
+    352.9,
+    410.3
+   ],
+   "r": 214.1,
+   "apart_c": [
+    -40.0,
+    410.3
+   ]
+  },
+  "green_disc": {
+   "registered_c": [
+    601.3,
+    406.3
+   ],
+   "r": 214.9,
+   "apart_c": [
+    1000.0,
+    406.3
+   ]
+  },
+  "tangent_centre_distance": 429.0,
+  "registered_centre_distance": 248.4,
+  "lens_width_registered": 180.5,
+  "overlap": "O∩G computed per frame from the two disc positions. Its fill is a world state, one of: OCHRE (man pushing alone), GREEN (boy pushing alone), BLACK (both pushing), PAPER (neither). It changes only on a frame where the trace logs an act by a figure.",
+  "holdout_rule": "In every frame of the film, in every overlap state, no photographic pixel, figure, object, outline or type is drawn inside O∩G. The overlap holds one flat value only. From the frame the overlap becomes PAPER in cell 3 to the last frame of the film, the discs stay at registered positions and the overlap equals the paper value.",
+  "figure_rule": "A figure lives inside its own disc and is clipped to (own disc minus overlap). Wide shots: figure at least 320 px tall. Close shots (cell 1): at least 480 px tall. Mean luminance of each cut-out differs from its disc by at least 60/255 (measured); if not, choose another source.",
+  "agency_rule": "A disc moves only on frames where its inhabitant's pose advances a push or a step. An overlap state changes only on a logged act. An object moves only while held, pushed or after being visibly released.",
+  "passage_rule": "An object is in transit when all of its pixels lie inside O∩G; it is then not drawn. A complete entry (released by its owner) is rewritten: after an interval of 18 frames a different object leaves from the far arc. A partial entry returns unchanged.",
+  "sound_rule": "Each world has a bed (foraged) and action sounds tied to its inhabitant's acts. Covered world ducked 12 dB while the other is in front; both full in BLACK. third(t) = normalised product bed_O(t)*bed_G(t), gain proportional to lens area, present only while the overlap is PAPER. No 0.5 s window below -45 dBFS RMS before the last 0.5 s. No text-to-speech.",
+  "type_rule": "The three lines are cut from ref/card.png (ink mask, scaled by 960/361), not set in a font, and land at the card's positions. Wordmark and sentence leave the lower cusp of the lens (about (477,583)) and are drawn only once wholly outside O∩G. The header appears on the editor's last hard cut."
+ },
+ "timeline": [
+  {
+   "cell": "1 two-shots",
+   "t": "0:00-0:11"
+  },
+  {
+   "cell": "2 who-is-in-front",
+   "t": "0:11-0:25"
+  },
+  {
+   "cell": "3 the-third-opens",
+   "t": "0:25-0:38"
+  },
+  {
+   "cell": "4 passage",
+   "t": "0:38-0:53"
+  },
+  {
+   "cell": "editor end hold",
+   "t": "0:53-0:58"
+  }
+ ],
+ "footage": {
+  "looked_at": "Six contact sheets of all 405 archive clips (sources/sheets/all0-5.jpg) and frame strips of 20 candidates (sources/strips/). Choices below were made from frames (perceptually judged).",
+  "ochre_inhabitant": {
+   "title": "THE PHOTOGRAPHER (1948)",
+   "clip": "b51dad21-c55a-5eed-9e41-ddd50c11eba3",
+   "source_url": "https://www.movingimagearchive.com/sources/the-photographer?clip=b51dad21-c55a-5eed-9e41-ddd50c11eba3",
+   "start": 614.247,
+   "end": 638.905,
+   "what": "640x480. A man in dark clothes, a dark silhouette against bright sky on a dune ridge, walks to the right carrying a view camera on a tripod over his shoulder (clip 2-6 s), sets it down, bends and looks through it (7-12 s). About 200 px tall. A woman joins at 12 s: not used.",
+   "audio": "present, quiet (median -40 dBFS, measured)",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified"
+  },
+  "green_inhabitant": {
+   "title": "Health: Your Posture (1953)",
+   "clip": "0f8a091e-f966-5adb-831a-d3ad8f0eea94",
+   "source_url": "https://www.movingimagearchive.com/sources/health-your-posture?clip=0f8a091e-f966-5adb-831a-d3ad8f0eea94",
+   "start": 347.28,
+   "end": 401.334,
+   "what": "640x480. A boy in white shirt and light trousers pushes a reel lawn mower to the right across dark grass (clip 18-24 s), about 180 px tall, light on dark. Used mirrored (the cut paper is turned over; declared). Same clip 25-34 s: a woman throws a white sheet over a washing line (the sheet for cell 4).",
+   "audio": "present, narration (median -31 dBFS, measured)",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified"
+  },
+  "arrival_in_ochre": {
+   "title": "Bosque del Apache National Wildlife Refuge (2005)",
+   "clip": "ad58742c-4044-5fed-b962-e2d0c7143e3a",
+   "source_url": "https://www.movingimagearchive.com/sources/bosque-del-apache-national-wildlife-refuge-2c75717f?clip=ad58742c-4044-5fed-b962-e2d0c7143e3a",
+   "what": "cranes spreading wings and flying (frame-by-frame wing cycle). Colour source, printed in luminance. No audio. If its contrast on ochre is under 60/255, cell 4 forages another bird and records why.",
+   "license": "US Fish and Wildlife Service film; Rights as listed by movingimagearchive.com (largely public domain); not independently verified"
+  },
+  "sound_candidates_measured": "Tonal beds (peak-to-mean spectrum ratio, measured): Big Train, The (Part I) 31227b20 (93, peak about 830 Hz); A Place to Live 3f308fbb music (81, about 236 Hz); Mirror of America 497f7a8c music (51, 215 Hz, -20 dBFS); Broadway Limited 51ce11f9 music (49, 156 Hz, -21 dBFS); Men, Steel and Earthquakes 3e715a85 work noise (-27 dBFS). The inhabitant's own clip track is tried first for each world.",
+  "do_not_reuse_from_card_01": [
+   "Door to Heaven, The (1941) 9199c819",
+   "Let Yourself Go (1940) 46874a7c",
+   "Ivan Besse collection cd47717f",
+   "Brooklyn Goes to San Francisco 03ee79a6",
+   "Valley Town whistle a11ba534",
+   "Wings of a Century diver 55c605ed"
+  ]
+ },
+ "cell_deliverables": "Each cell folder cells/<name>/ holds: build.py (renders the scene from sources/ and committed mattes), scene.mp4 (960x960, 24 fps, with sound), trace.json (per-frame world state and logged acts), proof.json (each SCION run: primitives used, state kept, the proof test and its measured result, evidence label), ledger.json (every element FORAGED or HANDMADE with source, interval, hash and operations), and mattes as PNG under 6 MB per cell. Raw frames, downloads and wavs go under sources/ or frames-*/. No branch copies.",
+ "cells": [
+  {
+   "name": "two-shots",
+   "t": "0:00-0:11",
+   "scions": [
+    "B29",
+    "B31",
+    "S127",
+    "S123"
+   ],
+   "task": "Introduce two worlds that are not yet in one frame. Four close shots, hard cut, alternating and shortening (60, 48, 36, 24 frames): the ochre disc fills the frame and the man, a dark cut-out at least 480 px tall, walks to the right with the camera and tripod on his shoulder; the green disc fills the frame and the boy, a light cut-out at least 480 px tall (mirrored), pushes his mower to the left; the man sets the tripod down and bends to the camera; the boy stops and looks up. Each shot carries only its own world's sound, cut hard with the picture. Then one wide shot at card scale (96 frames): both discs come in from the frame edges, each advancing only on the frames where its inhabitant steps, and stop touching at one point, on a held impact frame, with both sounds together for the first time. B29: cut the man with camera and tripod, the boy and the mower as separate layers from every source frame used (cv2.grabCut with box and scribble seeds; no SAM model is installed) and export failure masks. B31: trimap and fractional alpha for the tripod legs, the mower handle and hair, foreground colour decontaminated, premultiplied compositing, tested on ochre, green and paper. S127: a shot-level source and edit register (clip, permitted interval, motif, cut, sound cue, revision) for two films that never met. S123: every cut is a typed interval record (shot ids, movement vectors, relation); the alternating order is rendered and so is a control order A1 A2 B1 B2 from the same shots.",
+   "proof": "B29: at playback size the cut-outs have no background islands, the tripod legs, mower handle and hands are retained, and failure masks are exported; at least 24 distinct mattes per figure (measured count; edges perceptually judged on a 2x contact sheet). B31: no halo of source sky or lawn on ochre, green or paper at playback size; measured mean colour of the outer 2 px edge band stays within 25/255 of the cut-out interior or the backing colour; premultiplication verified by re-compositing a matte on two backings. S127: every shot and sound cue in the scene resolves to a register row with clip id, source interval and archive page (structurally verified: zero unresolved rows). S123: each of the four cuts traces to a declared interval relation with opposed movement vectors (measured mean optical-flow x-sign: man positive, boy negative), and the alternating cut and the control cut are both rendered as contact strips so the difference can be judged without claiming one meaning."
+  },
+  {
+   "name": "who-is-in-front",
+   "t": "0:11-0:25",
+   "scions": [
+    "B45",
+    "S013",
+    "S214",
+    "S210"
+   ],
+   "task": "One frame, both worlds, card scale, figures at least 320 px tall. The overlap is fought over. The man leans into his camera and shoves: the ochre disc advances to the registered position in front of the green one, the overlap is OCHRE, and the boy and mower are driven back by the advancing arc, heels digging in (frame by frame). The boy shoves back: on his impact frame the order flips, the overlap is GREEN, and the man drags his tripod out of the way. Four faster exchanges (12, 8, 6, 4 frames), each flip on a shove. Then both shove on the same frame and hold: the overlap is BLACK, the two beds are both at full level, and for 3 s nothing moves except the two of them straining (a three-pose strain cycle each, at 12 poses/s). B45: RGBA layers and an explicit occlusion order per frame; the order ochre-over-green and green-over-ochre form a cycle, which is resolved the way the SCION prescribes, by splitting the overlap off as its own sublayer with a holdout mask against both discs and all figure layers. S013: the two worlds are a two-object feedback system: each has a drive, a response latency and a fatigue; pushes are events; the per-frame trace (object id, event, state, coupling, overlap state) drives the animation; the same control graph is replayed with one intervention (the boy's fatigue set to zero) to show a run that never leaves BLACK. S214: the overlap is one object enacted three ways by three practices (his, the boy's, the printer's black of the other card); the coordination record says which version held when and that none has authority. S210: the ochre-in-front and green-in-front renders of the same frame are differenced.",
+   "proof": "B45: layer order is correct in every frame against trace.json; order changes only on a frame with a logged shove; the layer graph has no cycle after the overlap is split out; alpha valid; zero figure or photographic pixels inside O∩G in every frame (measured). S013: response timing is measured from the trace (frames between one figure's shove and the other's response, and the cross-object effect on position); the intervention replay yields a different trace that ends in BLACK and never reaches PAPER (structurally verified; replay strip kept in sources/). S214: the coordination record lists the three enactments with frame ranges and conflicts, and at least three distinct overlap values are measured in the rendered frames. S210: the set of pixels where the two descriptions disagree (figure layers excluded) equals the geometric overlap with intersection-over-union of at least 0.98 (measured): the third region is found as the difference of two descriptions and is in neither."
+  },
+  {
+   "name": "the-third-opens",
+   "t": "0:25-0:38",
+   "scions": [
+    "B1",
+    "S229",
+    "S230"
+   ],
+   "task": "The defining beat and what the paper refuses. From the BLACK deadlock: the man straightens, takes his hands off the camera and steps back one step; on the frame his foot lands the overlap goes GREEN and his action sound stops. The boy looks at him (head turn), stops, and pulls the mower back one step; on the frame his foot lands the overlap goes to PAPER. Hold 12 frames with nobody moving; the third sound enters. Then each tries the paper: the man pushes a tripod leg and then his arm across the arc and the part that crosses is simply not there; he pulls back and looks at his hand, whole. The boy pushes the mower nose in: gone to the arc; pulls it back: whole. Then three trials on the lens edge: the man raps the tripod on his arc alone; the boy bumps the mower on his arc alone; both on the same frame, and on that frame only a burst of the third sound, and both freeze and turn their heads to the paper. B1: hinged cut-outs (torso, head, arm, leg pieces with pivots cut from the source frames), expectation and reversal (they expect to meet; the smallest fragment that crosses vanishes), held frames, impact sounds. S229: picture and sound produce one another: the lens area measured from the rendered picture sets the gain of the third sound, and the product of the two sound beds is the only thing the lens contains. S230: isolated and crossed routes from the same brief: the third sound is rendered with the ochre bed muted, with the green bed muted, and with both.",
+   "proof": "B1: each beat reads on a 240 px contact sheet without explanation; the overlap changes on the exact frames of the two footfalls and the vanish boundary is the arc (measured against trace.json, within 1 frame and 2 px); pivots and source crops are recorded; whether it is funny or tender is perceptually judged. S229: with the picture's lens area forced to zero the third sound is absent, and with either bed removed it is absent: the third sound exists only through both media (measured RMS under -60 dBFS in the three control renders, above -30 dBFS in the film render). S230: the crossed render contains spectral components at sum or difference frequencies that are not among the ten strongest peaks of either bed (measured, peak list in proof.json); the two isolated controls are kept as negative cases; lens equals paper within tolerance in every frame from opening (measured)."
+  },
+  {
+   "name": "passage",
+   "t": "0:38-0:53",
+   "scions": [
+    "B43",
+    "B3",
+    "S220",
+    "S241"
+   ],
+   "task": "What the third does when something is given up to it. The boy pushes the mower in to the handle, hesitates over two held frames, and lets go: the handle slides in and nothing of it is drawn. He stands with empty hands. For 18 frames nothing is seen; the third sound swells. A crane comes out of the ochre side of the lens, wings working frame by frame, and lands on the man's camera; the man recoils, then looks. On the frame it lands, the card's wordmark leaves the lower cusp of the lens and drops with weight to its place on the paper. The man pushes his camera and tripod half in, stops, pulls it back and keeps it: nothing comes out and nothing drops. He tries again and lets go. 18 frames. A white sheet comes out of the green side, billowing frame by frame, and the boy catches it over both arms. On that frame the card's sentence drops from the cusp to its place. Both look at the paper. B43: a typed entity graph with enter, exit and replace rules and scene-event contracts (precondition: overlap PAPER, object released, all pixels inside; effect: a different entity exits the far arc after the interval; a partial entry has no effect). B3: the two rewrites are chosen by shape and motion rhyme from different films (reel and handle to wings; camera cloth and legs to a sheet), with seams at the arcs deliberately hard, and the arrival takes a place in the other world. S220: the interval is treated as the operation: the same entry is rendered with the 18-frame unseen interval and, as a control, with a continuous visible crossing. S241: the two lines of type are records with text span, image region, juxtaposition and operation: they are the remainder of a transit, they leave the place they name, and that place stays empty; three matched endings are rendered (image only, type only, both).",
+   "proof": "B43: every rewrite in trace.json meets its preconditions; the partial entry produces no exit and no type (structurally verified); source and identity relations are kept for each entity; a viewer of the contact sheet can say what went in and what came out (perceptually judged). B3: the seam is the arc, to within 2 px, on every transit frame (measured); the arrival is still in the far world at the end of the scene and is used by its inhabitant (perceptually judged); each fragment has a rights row. S220: the control with a visible crossing necessarily puts a picture in the lens and is kept in sources/ as the failing case; the film version has zero non-paper pixels in the lens on every frame (measured), and the two versions are set side by side on one strip. S241: no type pixel is ever inside O∩G or over a disc (measured); each line appears within 2 frames of a logged landing; the three matched endings exist as frames and the record states what the combined version does that neither does alone, without claiming lossless translation."
+  }
+ ],
+ "editor_scions": [
+  "B54",
+  "S183",
+  "S215",
+  "S273",
+  "S274",
+  "S198",
+  "S127",
+  "S123",
+  "S220"
+ ],
+ "editor_task": "Assemble the four scenes in order with hard cuts only, at 960x960, 24 fps, H.264 and AAC, 58 s (allowed 40-75 s), under 8 MB. Continuity across cuts is state continuity: cell 2 starts from cell 1's tangent positions, cell 3 from cell 2's BLACK deadlock frame, cell 4 from cell 3's registered PAPER frame; check the last and first trace rows of neighbours agree. End hold 0:53-0:58: one hard cut on which the header 02 THE ENCOUNTER is in place; the crane and the sheet keep moving for 2 s; then all hold; the last 48 frames match the card (discs within 4 px, type in the card's positions). One continuous sound mix from the cell stems: both beds run through every cut after 0:07; no dissolves in picture, no fade longer than 6 frames in sound except the last 12 frames. B54: one provenance graph for the film (content hashes, source ids, derivative steps, crop masks, rights status, render dependencies), with a rebuild of one shot from the records alone. S183: derivation ledger of what was made from what and what was rejected. S215: for three chosen frames, the chain from archive page to clip interval to source frame to matte to stage pixel, checked at each link. S273: each blocking condition restated as a constraint with its check script and measured result. S274: the cell briefs as issued, kept beside what was delivered. S198: the discriminating experiments named in the cells are collected (difference of two descriptions; intervention replay; isolated and crossed sound; visible-crossing control; alternate cut order) with outcome, including failures. S127 and S123 at film level: the edit register and one interval record per cut between cells. S220: the cuts between cells are checked as intervals with state continuity. Write credits.json in the required form and proofs.json. Keep the committed folder under 50 MB: no wavs, no frame dumps, no copies of cells.",
+ "not_enacted": [
+  "B30 SAM 2 (backbone): no SAM model is installed. Segmentation is cv2.grabCut with box and scribble seeds plus hand-corrected mattes; no model proposals, no tracking. Object ids and source-frame linkage are kept by hand.",
+  "B31 Alpha Matting: enacted only in part. No closed-form or learned matting solver is installed; fractional alpha comes from a trimap with a guided or feathered estimate and foreground decontamination, and is labelled reconstruction where the 640x480 source cannot show fine strands.",
+  "B45 Occlusion Compositing: contact shadows are not enacted. The card is flat paper with no shadows and adding them would break the aesthetic; the occlusion order, holdout masks and overlap events are enacted.",
+  "S013 Colloquy of Responsive Objects: no physical mobiles, sensors or actuators and no spectator in the loop. Enacted as a virtual two-object control graph with a logged trace and one replayed intervention; no claim of fidelity to the 1968 circuitry.",
+  "S210, S214, S229, S230: each asks for independent film, code and perceptual paths and an independent critic. Here the code and render paths are run by the cell that built them; the independent perceptual verdict is left to the critics and blind readers after assembly and is not claimed by the cells.",
+  "S123, S220, S241: their historical inquiries (collating Kino-Fot pages, reading and screening Deleuze's examples, retrieving Mitchell's distinctions) are not carried out. Only the operative part is enacted: typed interval records with a control cut, the unseen interval with a visible-crossing control, and typed text-image records with three matched endings.",
+  "S127 Found Footage Relation Engine: rights are recorded as listed by the archive and are not independently cleared.",
+  "B1 and B3 name an independent critic for the proof scene: not available inside a cell; deferred to the film's critics."
+ ],
+ "acceptance": [
+  {
+   "id": "B1",
+   "kind": "blocking",
+   "evidence": "perceptually judged",
+   "text": "The sentence is enacted, not captioned. From frames alone a viewer can say that two parties pressed on a shared region until both let go, that the region then became empty, and that things given up to it came out on the other side as something else. No type is on screen before 0:41, and no type other than the card's own three lines ever."
+  },
+  {
+   "id": "B2",
+   "kind": "blocking",
+   "evidence": "structurally verified",
+   "text": "Something could go otherwise and is seen to. The overlap is rendered in four states (OCHRE, GREEN, BLACK, PAPER) and every change falls within 2 frames of a logged act by a figure in trace.json; a partial entry and a complete entry of the same kind of object have different logged and visible outcomes; a replay with one changed parameter that never reaches PAPER exists."
+  },
+  {
+   "id": "B3",
+   "kind": "blocking",
+   "evidence": "measured",
+   "text": "The reserved absence stays empty. In every frame of the film there are zero photographic, figure, object, outline or type pixels inside O∩G (checked on the pre-encode frames against the layer masks). From the frame the overlap becomes PAPER to the last frame, every lens pixel more than 3 px from the arcs is within 12/255 of the paper value in the encoded film, and the discs do not move."
+  },
+  {
+   "id": "B4",
+   "kind": "blocking",
+   "evidence": "measured",
+   "text": "Material is real, cut and animated, and somebody does everything. Every picture and sound element has a ledger row marked FORAGED (with source page and interval) or HANDMADE (with the script that made it). Each cell has at least one sequence of 24 or more distinct hand-checked mattes animated frame by frame. Figures are at least 320 px tall in wide shots and 480 px in close shots, with luminance contrast of at least 60/255 against their disc. No disc, overlap state or object changes on a frame without a logged act. Picture has hard cuts only (no frame is a blend of its neighbours across a cut)."
+  },
+  {
+   "id": "B5",
+   "kind": "blocking",
+   "evidence": "measured",
+   "text": "It holds beside the card and meets the format. In the last 48 frames the two disc centres and radii are within 4 px of ref/geometry.json, the disc, paper and ink colours are within 12/255 of the sampled values, and the three lines of type sit at the card's positions. 960x960, 24 fps, H.264 and AAC, 40-75 s, under 8 MB."
+  },
+  {
+   "id": "B6",
+   "kind": "blocking",
+   "evidence": "structurally verified",
+   "text": "The SCIONs were run, not named, and the sound is real and continuous. Every cell ships proof.json with the measured result of each proof test in plan.json, and anything not run is declared. No 0.5 s window of the mix is below -45 dBFS RMS before the last 0.5 s. The third sound is absent (under -60 dBFS) in the control renders with either bed muted."
+  },
+  {
+   "id": "A1",
+   "kind": "advisory",
+   "evidence": "perceptually judged",
+   "text": "The four cells read as four different operations (cutting between, layering over, holding out, passing through) and not as one mechanic with new pictures."
+  },
+  {
+   "id": "A2",
+   "kind": "advisory",
+   "evidence": "perceptually judged",
+   "text": "The two inhabitants act with weight: pushes land on held frames, recoils show effort, the hesitation before each letting-go can be seen, and neither figure stands still at the edge of its disc for more than 3 s."
+  },
+  {
+   "id": "A3",
+   "kind": "advisory",
+   "evidence": "measured",
+   "text": "The third sound contains sum or difference components that are not among the ten strongest peaks of either bed."
+  },
+  {
+   "id": "A4",
+   "kind": "advisory",
+   "evidence": "measured",
+   "text": "The committed folder is under 50 MB with no wav files, no frame dumps and no duplicate cell copies."
+  }
+ ],
+ "reader_questions": [
+  "Who is in the film, and what is each of them doing in the first twenty seconds?",
+  "There is a region where the two round areas overlap. List, in order, each different way that region looks during the film, and say what you see happen just before each change.",
+  "From about the middle of the film to the end, what is shown inside that overlapping region?",
+  "What happens when someone pushes a thing only part of the way into that region? What happens when someone lets go of a thing so that it goes all the way in?",
+  "Did anything in the film look as if it could have turned out differently? Say what, and what in the film made you think so.",
+  "Words appear late in the film. Where do they come from, and what happens just before each line appears?",
+  "In one sentence of your own, what is this film about?"
+ ],
+ "intended_reading": "Two people from two unrelated films each move a round coloured world: a dark man with a camera on a tripod in an ochre one, a boy in white with a lawn mower in a green one. Cutting between them makes them approach; in one frame they touch. They fight over the overlap by pushing: when he pushes it is ochre, when the boy pushes it is green, when both push it is black and nothing moves. The man steps back, then the boy pulls back, and the overlap becomes bare paper. From then on nothing is ever shown in it. Each tries to reach into it and the part that goes in is not there; pulled back, it is whole. When the boy lets go of his mower entirely it disappears into the paper and, after a pause, a bird comes out on the man's side and lands on his camera, and the words in other worlds drop out of the bottom of the empty shape. The man first pushes his camera half in and takes it back, and nothing happens; then he lets it go, a white sheet comes out on the boy's side, and the sentence drops out. Two worlds made a third place that belongs to neither, stays empty, and gives back something neither of them sent. It could have gone otherwise: either could have kept pushing, and either could have kept his tool."
+}

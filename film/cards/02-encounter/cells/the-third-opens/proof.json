@@ -1,0 +1,1010 @@
+{
+ "B1": {
+  "overlap_change_frames_trace": [
+   60,
+   96
+  ],
+  "overlap_change_frames_measured_from_pre_encode_frames": [
+   60,
+   96
+  ],
+  "footfall_act_frames": [
+   60,
+   96
+  ],
+  "exact_frame_match": true,
+  "fill_by_state_pre_encode": {
+   "BLACK": [
+    32,
+    29,
+    23
+   ],
+   "GREEN": [
+    30,
+    75,
+    64
+   ],
+   "PAPER": [
+    251,
+    243,
+    234
+   ]
+  },
+  "lens_interior_unique_colours_max": 1,
+  "vanish_boundary": {
+   "frames_with_a_crossing_piece": 68,
+   "pieces": [
+    "kit",
+    "marm",
+    "mower"
+   ],
+   "max_dist_to_arc_px": 1.97,
+   "max_held_out_px": {
+    "mower": 3912,
+    "kit": 1473,
+    "marm": 1672
+   },
+   "first_crossing_frame": {
+    "kit": 112,
+    "marm": 146,
+    "mower": 188
+   },
+   "within_2px": true
+  },
+  "whole_again": {
+   "kit_held_out_px_f140": 0,
+   "marm_held_out_px_f176": 0,
+   "mower_held_out_px_f210": 0,
+   "marm_visible_px_f158_vs_f176": [
+    2124,
+    3808
+   ],
+   "mower_visible_px_f196_vs_f210": [
+    5206,
+    9198
+   ],
+   "kit_visible_px_f126_vs_f140": [
+    1728,
+    3208
+   ]
+  },
+  "truncation": {
+   "kit": {
+    "cut_hold_frames": [
+     118,
+     133
+    ],
+    "hold_len": 16,
+    "pose_constant_in_hold": true,
+    "share_held_out_min": 0.46,
+    "held_out_px": 1473,
+    "visible_px_cut": 1728,
+    "visible_px_whole_f140": 3208
+   },
+   "marm": {
+    "cut_hold_frames": [
+     150,
+     165
+    ],
+    "hold_len": 16,
+    "pose_constant_in_hold": true,
+    "share_held_out_min": 0.44,
+    "held_out_px": 1672,
+    "visible_px_cut": 2124,
+    "visible_px_whole_f176": 3808
+   },
+   "mower": {
+    "cut_hold_frames": [
+     190,
+     203
+    ],
+    "hold_len": 14,
+    "pose_constant_in_hold": true,
+    "share_held_out_min": 0.429,
+    "held_out_px": 3912,
+    "visible_px_cut": 5206,
+    "visible_px_whole_f210": 9198
+   }
+  },
+  "knocks": {
+   "changed_px_at_impact_frames": {
+    "216": 40757,
+    "240": 61064,
+    "264": 98600
+   },
+   "changed_px_at_recoil_frames": {
+    "222": 40676,
+    "246": 56325,
+    "270": 97001
+   },
+   "max_changed_px_on_idle_frames": 0,
+   "idle_frames": 170,
+   "median_changed_px_on_other_pose_changes_108_311": 20070,
+   "impact_hold_frames": {
+    "216": 6,
+    "240": 6,
+    "264": 6
+   },
+   "wind_up": {
+    "man_tripod_px": 40,
+    "man_tripod_deg": 22,
+    "man_body_deg": 17,
+    "man_body_px": 22,
+    "boy_px": 63
+   },
+   "recoil": {
+    "man_body_px": -26,
+    "man_body_deg": -17,
+    "boy_px": 59
+   },
+   "which_side_changed": {
+    "216": {
+     "ochre_side_px": 38275,
+     "green_side_px": 2482
+    },
+    "240": {
+     "ochre_side_px": 739,
+     "green_side_px": 60325
+    },
+    "264": {
+     "ochre_side_px": 38275,
+     "green_side_px": 60325
+    }
+   }
+  },
+  "tile_240": {
+   "lens_px_on_tile": 2665,
+   "tripod": {
+    "tile_px_changed_cut_vs_whole": 1599,
+    "max_dev_from_paper_in_lens_on_cut_tile": 8
+   },
+   "arm": {
+    "tile_px_changed_cut_vs_whole": 2118,
+    "max_dev_from_paper_in_lens_on_cut_tile": 8
+   },
+   "mower": {
+    "tile_px_changed_cut_vs_whole": 4752,
+    "max_dev_from_paper_in_lens_on_cut_tile": 8
+   }
+  },
+  "switch_to_pieces_f47_f48": {
+   "changed_px_f48_vs_f47_ochre_side": 1409,
+   "changed_px_f48_vs_f47_whole_frame_incl_boy_strain_pulse_ending": 13400,
+   "changed_px_f50_camera_lowered": 1868,
+   "changed_px_f52_camera_lands": 3433,
+   "scale_change": 1.0
+  },
+  "piece_connected_components": {
+   "cam": 1,
+   "kit": 1,
+   "mhead": 1,
+   "mbody": 1,
+   "marm": 1
+  },
+  "trials": {
+   "f216": [
+    "RAP"
+   ],
+   "f240": [
+    "BUMP"
+   ],
+   "f264": [
+    "RAP",
+    "BUMP"
+   ],
+   "held_out_px_at_impacts": {
+    "216": {},
+    "240": {},
+    "264": {}
+   }
+  },
+  "hold_after_paper": {
+   "frames": [
+    96,
+    107
+   ],
+   "pose_changes_in_hold": 0
+  },
+  "pivots_and_source_crops": "layers/pieces.json (13 pieces)",
+  "figure_height_px": {
+   "man_min": 309,
+   "man_max": 360,
+   "boy_min": 343,
+   "boy_max": 370
+  },
+  "mean_luminance": {
+   "man_body": 32.0,
+   "ochre_disc": 150.1,
+   "boy_body": 161.4,
+   "green_disc": 60.3,
+   "mower": 72.6
+  },
+  "frame_by_frame_mattes": "24 distinct grabCut mattes of the man (m073..m050) on frames 0-47, two frames each",
+  "boy_mattes_used": [
+   13,
+   14,
+   15,
+   16
+  ],
+  "evidence": "measured (frames, trace); funny or tender: perceptually judged, see proof.md"
+ },
+ "continuity_with_cell_2": {
+  "cell2_last_frame_vs_our_frame_0": {
+   "pixels_differing_by_more_than_8": 59,
+   "max_abs_diff": 174
+  },
+  "evidence": "measured"
+ },
+ "S229": {
+  "lens_area_measured_from_rendered_frames_px": {
+   "f0": 0,
+   "f60": 0,
+   "f95": 0,
+   "f96": 42876,
+   "min_from_96": 42876,
+   "max_from_96": 42876,
+   "geometric_lens_px": 44257
+  },
+  "third_gain_from_picture": {
+   "f95": 0.0,
+   "f96": 1.0
+  },
+  "third_rms_db_over_PAPER_frames": {
+   "film_crossed": -17.3,
+   "ochre_muted": -240.0,
+   "green_muted": -240.0,
+   "lens_forced_shut": -240.0
+  },
+  "third_rms_db_before_PAPER": -240.0,
+  "pass_film_above_minus30": true,
+  "pass_controls_below_minus60": true,
+  "lens_contains_only_the_product": {
+   "non_paper_pixels_in_lens_interior_from_opening_pre_encode": 0,
+   "what_sounds": "bed_O*bed_G/C + act_M*act_B/C2, times the measured area ratio"
+  },
+  "burst": {
+   "frame": 264,
+   "rms_db_frame_264": -14.7,
+   "peak_abs_264_271": 1.308,
+   "rms_db_frames_256_263_before": -19.1,
+   "rms_db_frames_216_223_man_alone": -16.7,
+   "rms_db_frames_240_247_boy_alone": -19.4,
+   "rms_db_frames_280_311_after": -16.7,
+   "act_product_rms_db_216_223": -240.0,
+   "act_product_rms_db_240_247": -240.0,
+   "act_product_rms_db_264_271": -38.5
+  },
+  "evidence": "measured"
+ },
+ "S230": {
+  "routes": [
+   "crossed (film)",
+   "ochre muted (isolated green)",
+   "green muted (isolated ochre)",
+   "lens forced shut"
+  ],
+  "third_rms_db": {
+   "film_crossed": -17.3,
+   "ochre_muted": -240.0,
+   "green_muted": -240.0,
+   "lens_forced_shut": -240.0
+  },
+  "peaks_ochre_bed_top10_hz_db": [
+   [
+    161.1,
+    0.0
+   ],
+   [
+    92.3,
+    -3.4
+   ],
+   [
+    109.9,
+    -6.0
+   ],
+   [
+    191.9,
+    -7.4
+   ],
+   [
+    142.1,
+    -8.0
+   ],
+   [
+    127.4,
+    -8.3
+   ],
+   [
+    271.0,
+    -8.5
+   ],
+   [
+    257.8,
+    -9.4
+   ],
+   [
+    79.1,
+    -9.8
+   ],
+   [
+    216.8,
+    -10.6
+   ]
+  ],
+  "peaks_green_bed_top10_hz_db": [
+   [
+    240.2,
+    0.0
+   ],
+   [
+    263.7,
+    -0.1
+   ],
+   [
+    216.8,
+    -0.6
+   ],
+   [
+    312.0,
+    -2.1
+   ],
+   [
+    191.9,
+    -2.2
+   ],
+   [
+    168.5,
+    -4.5
+   ],
+   [
+    288.6,
+    -5.1
+   ],
+   [
+    360.4,
+    -5.9
+   ],
+   [
+    335.4,
+    -6.0
+   ],
+   [
+    480.5,
+    -6.5
+   ]
+  ],
+  "peaks_third_top24_hz_db": [
+   [
+    79.1,
+    0.0
+   ],
+   [
+    376.5,
+    -0.1
+   ],
+   [
+    424.8,
+    -0.6
+   ],
+   [
+    102.5,
+    -1.1
+   ],
+   [
+    399.9,
+    -1.4
+   ],
+   [
+    353.0,
+    -1.8
+   ],
+   [
+    124.5,
+    -1.8
+   ],
+   [
+    328.1,
+    -2.0
+   ],
+   [
+    152.3,
+    -2.6
+   ],
+   [
+    60.1,
+    -2.7
+   ],
+   [
+    473.1,
+    -2.8
+   ],
+   [
+    304.7,
+    -3.0
+   ],
+   [
+    448.2,
+    -3.2
+   ],
+   [
+    172.9,
+    -3.2
+   ],
+   [
+    139.2,
+    -3.6
+   ],
+   [
+    197.8,
+    -3.9
+   ],
+   [
+    524.4,
+    -4.0
+   ],
+   [
+    496.6,
+    -4.0
+   ],
+   [
+    556.6,
+    -4.4
+   ],
+   [
+    244.6,
+    -4.5
+   ],
+   [
+    281.2,
+    -4.8
+   ],
+   [
+    268.1,
+    -4.9
+   ],
+   [
+    596.2,
+    -4.9
+   ],
+   [
+    511.2,
+    -5.0
+   ]
+  ],
+  "sum_or_difference_components_not_in_either_top10": [
+   {
+    "hz": 376.5,
+    "rel_db": -0.1,
+    "kind": "sum",
+    "ochre_peak_hz": 161.1,
+    "green_peak_hz": 216.8,
+    "predicted_hz": 377.9,
+    "level_in_ochre_bed_rel_db": -15.6,
+    "level_in_green_bed_rel_db": -26.6,
+    "level_in_third_rel_db": -0.1
+   },
+   {
+    "hz": 376.5,
+    "rel_db": -0.1,
+    "kind": "sum",
+    "ochre_peak_hz": 109.9,
+    "green_peak_hz": 263.7,
+    "predicted_hz": 373.6,
+    "level_in_ochre_bed_rel_db": -15.6,
+    "level_in_green_bed_rel_db": -26.6,
+    "level_in_third_rel_db": -0.1
+   },
+   {
+    "hz": 424.8,
+    "rel_db": -0.6,
+    "kind": "sum",
+    "ochre_peak_hz": 161.1,
+    "green_peak_hz": 263.7,
+    "predicted_hz": 424.8,
+    "level_in_ochre_bed_rel_db": -25.8,
+    "level_in_green_bed_rel_db": -26.9,
+    "level_in_third_rel_db": -0.6
+   },
+   {
+    "hz": 424.8,
+    "rel_db": -0.6,
+    "kind": "sum",
+    "ochre_peak_hz": 92.3,
+    "green_peak_hz": 335.4,
+    "predicted_hz": 427.7,
+    "level_in_ochre_bed_rel_db": -25.8,
+    "level_in_green_bed_rel_db": -26.9,
+    "level_in_third_rel_db": -0.6
+   },
+   {
+    "hz": 424.8,
+    "rel_db": -0.6,
+    "kind": "sum",
+    "ochre_peak_hz": 109.9,
+    "green_peak_hz": 312.0,
+    "predicted_hz": 421.9,
+    "level_in_ochre_bed_rel_db": -25.8,
+    "level_in_green_bed_rel_db": -26.9,
+    "level_in_third_rel_db": -0.6
+   },
+   {
+    "hz": 424.8,
+    "rel_db": -0.6,
+    "kind": "sum",
+    "ochre_peak_hz": 257.8,
+    "green_peak_hz": 168.5,
+    "predicted_hz": 426.3,
+    "level_in_ochre_bed_rel_db": -25.8,
+    "level_in_green_bed_rel_db": -26.9,
+    "level_in_third_rel_db": -0.6
+   },
+   {
+    "hz": 102.5,
+    "rel_db": -1.1,
+    "kind": "difference",
+    "ochre_peak_hz": 161.1,
+    "green_peak_hz": 263.7,
+    "predicted_hz": 102.6,
+    "level_in_ochre_bed_rel_db": -5.6,
+    "level_in_green_bed_rel_db": -36.0,
+    "level_in_third_rel_db": -1.1
+   },
+   {
+    "hz": 102.5,
+    "rel_db": -1.1,
+    "kind": "difference",
+    "ochre_peak_hz": 92.3,
+    "green_peak_hz": 191.9,
+    "predicted_hz": 99.6,
+    "level_in_ochre_bed_rel_db": -5.6,
+    "level_in_green_bed_rel_db": -36.0,
+    "level_in_third_rel_db": -1.1
+   },
+   {
+    "hz": 102.5,
+    "rel_db": -1.1,
+    "kind": "difference",
+    "ochre_peak_hz": 271.0,
+    "green_peak_hz": 168.5,
+    "predicted_hz": 102.5,
+    "level_in_ochre_bed_rel_db": -5.6,
+    "level_in_green_bed_rel_db": -36.0,
+    "level_in_third_rel_db": -1.1
+   },
+   {
+    "hz": 102.5,
+    "rel_db": -1.1,
+    "kind": "difference",
+    "ochre_peak_hz": 257.8,
+    "green_peak_hz": 360.4,
+    "predicted_hz": 102.6,
+    "level_in_ochre_bed_rel_db": -5.6,
+    "level_in_green_bed_rel_db": -36.0,
+    "level_in_third_rel_db": -1.1
+   },
+   {
+    "hz": 399.9,
+    "rel_db": -1.4,
+    "kind": "sum",
+    "ochre_peak_hz": 161.1,
+    "green_peak_hz": 240.2,
+    "predicted_hz": 401.3,
+    "level_in_ochre_bed_rel_db": -14.3,
+    "level_in_green_bed_rel_db": -26.0,
+    "level_in_third_rel_db": -1.4
+   },
+   {
+    "hz": 399.9,
+    "rel_db": -1.4,
+    "kind": "sum",
+    "ochre_peak_hz": 109.9,
+    "green_peak_hz": 288.6,
+    "predicted_hz": 398.5,
+    "level_in_ochre_bed_rel_db": -14.3,
+    "level_in_green_bed_rel_db": -26.0,
+    "level_in_third_rel_db": -1.4
+   },
+   {
+    "hz": 399.9,
+    "rel_db": -1.4,
+    "kind": "difference",
+    "ochre_peak_hz": 79.1,
+    "green_peak_hz": 480.5,
+    "predicted_hz": 401.4,
+    "level_in_ochre_bed_rel_db": -14.3,
+    "level_in_green_bed_rel_db": -26.0,
+    "level_in_third_rel_db": -1.4
+   },
+   {
+    "hz": 353.0,
+    "rel_db": -1.8,
+    "kind": "sum",
+    "ochre_peak_hz": 161.1,
+    "green_peak_hz": 191.9,
+    "predicted_hz": 353.0,
+    "level_in_ochre_bed_rel_db": -15.9,
+    "level_in_green_bed_rel_db": -22.9,
+    "level_in_third_rel_db": -1.8
+   },
+   {
+    "hz": 353.0,
+    "rel_db": -1.8,
+    "kind": "sum",
+    "ochre_peak_hz": 92.3,
+    "green_peak_hz": 263.7,
+    "predicted_hz": 356.0,
+    "level_in_ochre_bed_rel_db": -15.9,
+    "level_in_green_bed_rel_db": -22.9,
+    "level_in_third_rel_db": -1.8
+   },
+   {
+    "hz": 353.0,
+    "rel_db": -1.8,
+    "kind": "sum",
+    "ochre_peak_hz": 109.9,
+    "green_peak_hz": 240.2,
+    "predicted_hz": 350.1,
+    "level_in_ochre_bed_rel_db": -15.9,
+    "level_in_green_bed_rel_db": -22.9,
+    "level_in_third_rel_db": -1.8
+   },
+   {
+    "hz": 353.0,
+    "rel_db": -1.8,
+    "kind": "difference",
+    "ochre_peak_hz": 127.4,
+    "green_peak_hz": 480.5,
+    "predicted_hz": 353.1,
+    "level_in_ochre_bed_rel_db": -15.9,
+    "level_in_green_bed_rel_db": -22.9,
+    "level_in_third_rel_db": -1.8
+   },
+   {
+    "hz": 328.1,
+    "rel_db": -2.0,
+    "kind": "sum",
+    "ochre_peak_hz": 161.1,
+    "green_peak_hz": 168.5,
+    "predicted_hz": 329.6,
+    "level_in_ochre_bed_rel_db": -12.0,
+    "level_in_green_bed_rel_db": -24.8,
+    "level_in_third_rel_db": -2.0
+   },
+   {
+    "hz": 328.1,
+    "rel_db": -2.0,
+    "kind": "sum",
+    "ochre_peak_hz": 109.9,
+    "green_peak_hz": 216.8,
+    "predicted_hz": 326.7,
+    "level_in_ochre_bed_rel_db": -12.0,
+    "level_in_green_bed_rel_db": -24.8,
+    "level_in_third_rel_db": -2.0
+   },
+   {
+    "hz": 152.3,
+    "rel_db": -2.6,
+    "kind": "difference",
+    "ochre_peak_hz": 161.1,
+    "green_peak_hz": 312.0,
+    "predicted_hz": 150.9,
+    "level_in_ochre_bed_rel_db": -8.1,
+    "level_in_green_bed_rel_db": -32.1,
+    "level_in_third_rel_db": -2.6
+   },
+   {
+    "hz": 152.3,
+    "rel_db": -2.6,
+    "kind": "difference",
+    "ochre_peak_hz": 109.9,
+    "green_peak_hz": 263.7,
+    "predicted_hz": 153.8,
+    "level_in_ochre_bed_rel_db": -8.1,
+    "level_in_green_bed_rel_db": -32.1,
+    "level_in_third_rel_db": -2.6
+   },
+   {
+    "hz": 60.1,
+    "rel_db": -2.7,
+    "kind": "difference",
+    "ochre_peak_hz": 109.9,
+    "green_peak_hz": 168.5,
+    "predicted_hz": 58.6,
+    "level_in_ochre_bed_rel_db": -19.9,
+    "level_in_green_bed_rel_db": -39.2,
+    "level_in_third_rel_db": -2.7
+   },
+   {
+    "hz": 473.1,
+    "rel_db": -2.8,
+    "kind": "sum",
+    "ochre_peak_hz": 161.1,
+    "green_peak_hz": 312.0,
+    "predicted_hz": 473.1,
+    "level_in_ochre_bed_rel_db": -24.4,
+    "level_in_green_bed_rel_db": -21.0,
+    "level_in_third_rel_db": -2.8
+   },
+   {
+    "hz": 473.1,
+    "rel_db": -2.8,
+    "kind": "sum",
+    "ochre_peak_hz": 109.9,
+    "green_peak_hz": 360.4,
+    "predicted_hz": 470.3,
+    "level_in_ochre_bed_rel_db": -24.4,
+    "level_in_green_bed_rel_db": -21.0,
+    "level_in_third_rel_db": -2.8
+   },
+   {
+    "hz": 473.1,
+    "rel_db": -2.8,
+    "kind": "sum",
+    "ochre_peak_hz": 257.8,
+    "green_peak_hz": 216.8,
+    "predicted_hz": 474.6,
+    "level_in_ochre_bed_rel_db": -24.4,
+    "level_in_green_bed_rel_db": -21.0,
+    "level_in_third_rel_db": -2.8
+   },
+   {
+    "hz": 304.7,
+    "rel_db": -3.0,
+    "kind": "sum",
+    "ochre_peak_hz": 109.9,
+    "green_peak_hz": 191.9,
+    "predicted_hz": 301.8,
+    "level_in_ochre_bed_rel_db": -17.5,
+    "level_in_green_bed_rel_db": -22.6,
+    "level_in_third_rel_db": -3.0
+   },
+   {
+    "hz": 448.2,
+    "rel_db": -3.2,
+    "kind": "sum",
+    "ochre_peak_hz": 161.1,
+    "green_peak_hz": 288.6,
+    "predicted_hz": 449.7,
+    "level_in_ochre_bed_rel_db": -17.7,
+    "level_in_green_bed_rel_db": -25.2,
+    "level_in_third_rel_db": -3.2
+   },
+   {
+    "hz": 448.2,
+    "rel_db": -3.2,
+    "kind": "sum",
+    "ochre_peak_hz": 109.9,
+    "green_peak_hz": 335.4,
+    "predicted_hz": 445.3,
+    "level_in_ochre_bed_rel_db": -17.7,
+    "level_in_green_bed_rel_db": -25.2,
+    "level_in_third_rel_db": -3.2
+   },
+   {
+    "hz": 448.2,
+    "rel_db": -3.2,
+    "kind": "sum",
+    "ochre_peak_hz": 257.8,
+    "green_peak_hz": 191.9,
+    "predicted_hz": 449.7,
+    "level_in_ochre_bed_rel_db": -17.7,
+    "level_in_green_bed_rel_db": -25.2,
+    "level_in_third_rel_db": -3.2
+   },
+   {
+    "hz": 524.4,
+    "rel_db": -4.0,
+    "kind": "sum",
+    "ochre_peak_hz": 161.1,
+    "green_peak_hz": 360.4,
+    "predicted_hz": 521.5,
+    "level_in_ochre_bed_rel_db": -16.8,
+    "level_in_green_bed_rel_db": -15.0,
+    "level_in_third_rel_db": -4.0
+   },
+   {
+    "hz": 524.4,
+    "rel_db": -4.0,
+    "kind": "sum",
+    "ochre_peak_hz": 191.9,
+    "green_peak_hz": 335.4,
+    "predicted_hz": 527.3,
+    "level_in_ochre_bed_rel_db": -16.8,
+    "level_in_green_bed_rel_db": -15.0,
+    "level_in_third_rel_db": -4.0
+   },
+   {
+    "hz": 524.4,
+    "rel_db": -4.0,
+    "kind": "sum",
+    "ochre_peak_hz": 257.8,
+    "green_peak_hz": 263.7,
+    "predicted_hz": 521.5,
+    "level_in_ochre_bed_rel_db": -16.8,
+    "level_in_green_bed_rel_db": -15.0,
+    "level_in_third_rel_db": -4.0
+   },
+   {
+    "hz": 496.6,
+    "rel_db": -4.0,
+    "kind": "sum",
+    "ochre_peak_hz": 161.1,
+    "green_peak_hz": 335.4,
+    "predicted_hz": 496.5,
+    "level_in_ochre_bed_rel_db": -19.6,
+    "level_in_green_bed_rel_db": -23.5,
+    "level_in_third_rel_db": -4.0
+   },
+   {
+    "hz": 496.6,
+    "rel_db": -4.0,
+    "kind": "sum",
+    "ochre_peak_hz": 257.8,
+    "green_peak_hz": 240.2,
+    "predicted_hz": 498.0,
+    "level_in_ochre_bed_rel_db": -19.6,
+    "level_in_green_bed_rel_db": -23.5,
+    "level_in_third_rel_db": -4.0
+   },
+   {
+    "hz": 556.6,
+    "rel_db": -4.4,
+    "kind": "sum",
+    "ochre_peak_hz": 271.0,
+    "green_peak_hz": 288.6,
+    "predicted_hz": 559.6,
+    "level_in_ochre_bed_rel_db": -18.7,
+    "level_in_green_bed_rel_db": -15.7,
+    "level_in_third_rel_db": -4.4
+   },
+   {
+    "hz": 556.6,
+    "rel_db": -4.4,
+    "kind": "sum",
+    "ochre_peak_hz": 79.1,
+    "green_peak_hz": 480.5,
+    "predicted_hz": 559.6,
+    "level_in_ochre_bed_rel_db": -18.7,
+    "level_in_green_bed_rel_db": -15.7,
+    "level_in_third_rel_db": -4.4
+   },
+   {
+    "hz": 281.2,
+    "rel_db": -4.8,
+    "kind": "sum",
+    "ochre_peak_hz": 92.3,
+    "green_peak_hz": 191.9,
+    "predicted_hz": 284.2,
+    "level_in_ochre_bed_rel_db": -11.7,
+    "level_in_green_bed_rel_db": -22.9,
+    "level_in_third_rel_db": -4.8
+   },
+   {
+    "hz": 281.2,
+    "rel_db": -4.8,
+    "kind": "sum",
+    "ochre_peak_hz": 109.9,
+    "green_peak_hz": 168.5,
+    "predicted_hz": 278.4,
+    "level_in_ochre_bed_rel_db": -11.7,
+    "level_in_green_bed_rel_db": -22.9,
+    "level_in_third_rel_db": -4.8
+   },
+   {
+    "hz": 281.2,
+    "rel_db": -4.8,
+    "kind": "difference",
+    "ochre_peak_hz": 79.1,
+    "green_peak_hz": 360.4,
+    "predicted_hz": 281.3,
+    "level_in_ochre_bed_rel_db": -11.7,
+    "level_in_green_bed_rel_db": -22.9,
+    "level_in_third_rel_db": -4.8
+   },
+   {
+    "hz": 596.2,
+    "rel_db": -4.9,
+    "kind": "sum",
+    "ochre_peak_hz": 257.8,
+    "green_peak_hz": 335.4,
+    "predicted_hz": 593.2,
+    "level_in_ochre_bed_rel_db": -19.7,
+    "level_in_green_bed_rel_db": -11.5,
+    "level_in_third_rel_db": -4.9
+   },
+   {
+    "hz": 511.2,
+    "rel_db": -5.0,
+    "kind": "sum",
+    "ochre_peak_hz": 271.0,
+    "green_peak_hz": 240.2,
+    "predicted_hz": 511.2,
+    "level_in_ochre_bed_rel_db": -17.2,
+    "level_in_green_bed_rel_db": -23.8,
+    "level_in_third_rel_db": -4.9
+   }
+  ],
+  "pass": true,
+  "lens_equals_paper_from_opening": {
+   "frames": [
+    96,
+    311
+   ],
+   "pre_encode_max_abs_dev_interior": 0,
+   "encoded_max_abs_dev_interior_3px_inside": 9,
+   "tolerance": 12,
+   "pass": true
+  },
+  "negative_cases_kept": [
+   "sources/the-third-opens/stems/third_control_ochre_muted.wav",
+   "sources/the-third-opens/stems/third_control_green_muted.wav",
+   "sources/the-third-opens/stems/third_control_lens_forced_shut.wav",
+   "sources/the-third-opens/picture_nolens.mp4"
+  ],
+  "evidence": "measured"
+ },
+ "holdout": {
+  "figure_or_object_px_in_lens_all_frames": 0,
+  "frames": 312,
+  "evidence": "measured on layer masks, pre-encode"
+ },
+ "sound": {
+  "mix_rms_db": -23.2,
+  "min_half_second_rms_db": -26.7,
+  "bed_rms_db_by_state": {
+   "BLACK": {
+    "bed_ochre": -20.1,
+    "bed_green": -19.6
+   },
+   "GREEN": {
+    "bed_ochre": -31.7,
+    "bed_green": -19.9
+   },
+   "PAPER": {
+    "bed_ochre": -26.0,
+    "bed_green": -26.1
+   }
+  },
+  "man_action_sound_last_event_frame": 60,
+  "act_man_rms_db_frames_66_95": -43.8,
+  "evidence": "measured"
+ },
+ "format": {
+  "streams": [
+   {
+    "codec_name": "h264",
+    "width": 960,
+    "height": 960,
+    "r_frame_rate": "24/1",
+    "nb_frames": "312"
+   },
+   {
+    "codec_name": "aac",
+    "r_frame_rate": "0/0",
+    "nb_frames": "611"
+   }
+  ],
+  "format": {
+   "duration": "13.000000",
+   "size": "920015"
+  },
+  "decoded_frames": 312
+ },
+ "film_level": {
+  "mix_scale_factor": 0.4528,
+  "mix_scale_db": -6.88,
+  "peak_before_scaling": 2.142,
+  "third_stem_as_mixed_rms_db_over_PAPER_frames": -24.2,
+  "third_before_scaling_rms_db": -17.3,
+  "own_tracks_whole_clip_rms_db": {
+   "THE PHOTOGRAPHER b51dad21": -29.9,
+   "Health: Your Posture 0f8a091e": -19.2
+  }
+ },
+ "not_enacted": [
+  "B30 SAM 2: no model installed; grabCut mattes (cell 2) plus hand-placed polygon cuts.",
+  "B1 independent gag critic and 3 alternate final beats: not done in the cell.",
+  "S229/S230 independent perceptual verdict: not available in the cell.",
+  "B1 operator page with one-tap preview: not made."
+ ]
+}

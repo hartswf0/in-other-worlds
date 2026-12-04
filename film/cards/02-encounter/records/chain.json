@@ -1,0 +1,119 @@
+{
+ "scion": "S215 Chain of Reference: three frames, each link checked with the tool named; losses recorded. A link marked \"not fetched\" was not checked.",
+ "chains": [
+  {
+   "frame_F": 24,
+   "t": 1.0,
+   "claim": "the dark figure on ochre at F 24 is the man of THE PHOTOGRAPHER",
+   "links": [
+    {
+     "link": "archive page",
+     "value": "https://www.movingimagearchive.com/sources/the-photographer?clip=b51dad21-c55a-5eed-9e41-ddd50c11eba3",
+     "check": "recorded by the cell; not fetched by the editor (unknown whether the page is reachable today)"
+    },
+    {
+     "link": "clip interval",
+     "value": [
+      617.749,
+      621.286
+     ],
+     "check": "cached clip sha1 bfe7028346f8c718806e731126177be87ed9fdc3 equals the cell ledger: True"
+    },
+    {
+     "link": "source frame",
+     "value": "sources/two-shots/man/f0084.png",
+     "check": "exists: True (git-ignored extraction frame 84)"
+    },
+    {
+     "link": "matte",
+     "value": "cells/two-shots/layers/man/man_0084.png",
+     "check": "exists, sha1 21669059943043d0cca367a7a790af11e8456679, opaque px 12200"
+    },
+    {
+     "link": "stage pixel",
+     "value": "pre-encode frame F 24",
+     "check": "dark (<70) pixels on stage: 76388; matte opaque px x close scale 2.62^2 = 83745 (ratio 0.91)"
+    }
+   ],
+   "preserved": "outline and grey values of the figure",
+   "added": "ochre disc, scale 2.62",
+   "discarded": "the dune, the sky, the woman, colourless background; his clip sound is kept only in 0:00-0:11"
+  },
+  {
+   "frame_F": 300,
+   "t": 12.5,
+   "claim": "the light figure on green at F 300 is the boy of Health: Your Posture, turned over",
+   "links": [
+    {
+     "link": "archive page",
+     "value": "https://www.movingimagearchive.com/sources/health-your-posture?clip=0f8a091e-f966-5adb-831a-d3ad8f0eea94",
+     "check": "recorded; not fetched"
+    },
+    {
+     "link": "clip interval",
+     "value": [
+      367.7,
+      370.7
+     ],
+     "check": "clip file present: True, sha1 1be6c385a53caf323e78ee209d47713c41e05db5"
+    },
+    {
+     "link": "source frame",
+     "value": "sources/who-is-in-front/boy/b089.png",
+     "check": "exists: True (12 fps extraction, frame 89)"
+    },
+    {
+     "link": "matte",
+     "value": "cells/who-is-in-front/layers/boy_089.png",
+     "check": "pose index 35 in the trace row; sha1 fa67feef1d4c3ab3b2abd6b5e152f2cd3c79e38c; area 17000 source px"
+    },
+    {
+     "link": "stage pixel",
+     "value": "pre-encode frame F 300",
+     "check": "light non-paper pixels in the green half: 11865; matte area x 1.5^2 = 38250"
+    }
+   ],
+   "preserved": "the boy's outline and greys",
+   "added": "mirroring (declared), green disc, clipping by his own disc and the overlap",
+   "discarded": "lawn, house, narration track, the part of the mower under the overlap"
+  },
+  {
+   "frame_F": 1300,
+   "t": 54.17,
+   "claim": "the bird on the man's arm is one frame of a crane from Bosque del Apache NWR",
+   "hash_note": "the clip hash given below is sha1; cells/passage/ledger.json records the same file by sha256 (first 16 hex): eefd2bcd3cb81c7e",
+   "links": [
+    {
+     "link": "archive page",
+     "value": "https://www.movingimagearchive.com/sources/bosque-del-apache-national-wildlife-refuge-2c75717f?clip=ad58742c-4044-5fed-b962-e2d0c7143e3a",
+     "check": "recorded; not fetched"
+    },
+    {
+     "link": "clip interval",
+     "value": [
+      268.788
+     ],
+     "check": "one frame at clip t 5.625 s; clip sha1 36bf60c5b2e55eaa8f2128b05ce83bb213ce0c26"
+    },
+    {
+     "link": "source frame",
+     "value": "sources/passage/crane/c136.png",
+     "check": "exists: True"
+    },
+    {
+     "link": "matte",
+     "value": "cells/passage/layers/crane_body.png, crane_wl.png, crane_wr.png",
+     "check": "three hand polygons in roi [150, 15, 290, 85]; body sha1 faf13ee20870558708f84821b74434ada4b17ddc"
+    },
+    {
+     "link": "stage pixel",
+     "value": "pre-encode frame F 1296/1308 and trace rig_frame",
+     "check": "trace row F 1300 rig_frame 388; crane entity visible px in cell 4 trace last row: 4878"
+    }
+   ],
+   "preserved": "the silhouette of one bird",
+   "added": "hinges at the shoulders, a wing beat and a flight path made by hand, scale 1.7",
+   "discarded": "colour (printed in luminance), sky, the flock, the fact that the source shot is a freeze frame: the motion is not the bird's"
+  }
+ ]
+}

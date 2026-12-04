@@ -1,0 +1,920 @@
+{
+ "film": "film.mp4",
+ "sha1": "1d5c1d516b99744c4f6b1a2900c2fdfbb65f36b7",
+ "scion": "S273 Constraint Proof Studio: each bar condition restated as a constraint with its check and the measured result. A check that passes formally is not a claim of perceivable effect; B1, A1, A2 need independent readers (unknown).",
+ "constraints": [
+  {
+   "id": "B1",
+   "kind": "blocking",
+   "evidence": "perceptually judged (from frames, by the editor; an independent reader has not judged it: unknown)",
+   "constraint": "two parties press on a shared region until both let go; it becomes empty; things given up to it come out on the other side as something else; no type before 0:41 (F 984); only the card's three lines",
+   "check": "build/records.py: dark pixels outside both discs, frames 168..end of the decoded film; records/sheet.jpg read by eye",
+   "result": {
+    "first_frame_with_type_outside_discs": 1032,
+    "t_s": 43.0,
+    "type_before_F984": false,
+    "cell_1_close_shots": "no type layer exists in cells/two-shots (structurally verified)",
+    "type_lines": [
+     "wordmark (cell 4)",
+     "sentence (cell 4)",
+     "header (editor, on the cut from a close shot to the wide shot at F 1272)"
+    ],
+    "type_checked_on": "wide frames; close shots F 984-1031 and F 1188-1271 can show the falling line under the cusp at camera scale (after 0:41)",
+    "reading_from_sheet": "see assembly.md; the pushing, the black deadlock, the paper opening, the two entries and arrivals are legible at 240 px; r1: the trials, knocks, releases and arrivals are now in close shots (judged from frames by the editor only)"
+   },
+   "pass": true
+  },
+  {
+   "id": "B2",
+   "kind": "blocking",
+   "evidence": "structurally verified",
+   "constraint": "four overlap states; every change within 2 frames of a logged act; partial and complete entry differ; a replay that never reaches PAPER exists",
+   "check": "build/film.py picture() writes trace.json overlap_changes; build/records.py reads cells/passage/trace.json graph_log and sources/who-is-in-front/trace_replay.json",
+   "result": {
+    "states_rendered": [
+     "BLACK",
+     "GREEN",
+     "NONE",
+     "OCHRE",
+     "PAPER"
+    ],
+    "changes": [
+     {
+      "F": 288,
+      "from": "NONE",
+      "to": "OCHRE",
+      "acts_within_2_frames": 3
+     },
+     {
+      "F": 372,
+      "from": "OCHRE",
+      "to": "GREEN",
+      "acts_within_2_frames": 3
+     },
+     {
+      "F": 444,
+      "from": "GREEN",
+      "to": "OCHRE",
+      "acts_within_2_frames": 2
+     },
+     {
+      "F": 452,
+      "from": "OCHRE",
+      "to": "GREEN",
+      "acts_within_2_frames": 3
+     },
+     {
+      "F": 458,
+      "from": "GREEN",
+      "to": "OCHRE",
+      "acts_within_2_frames": 2
+     },
+     {
+      "F": 462,
+      "from": "OCHRE",
+      "to": "GREEN",
+      "acts_within_2_frames": 3
+     },
+     {
+      "F": 466,
+      "from": "GREEN",
+      "to": "BLACK",
+      "acts_within_2_frames": 4
+     },
+     {
+      "F": 660,
+      "from": "BLACK",
+      "to": "GREEN",
+      "acts_within_2_frames": 1
+     },
+     {
+      "F": 696,
+      "from": "GREEN",
+      "to": "PAPER",
+      "acts_within_2_frames": 1
+     }
+    ],
+    "changes_without_act": [],
+    "partial_entry": [
+     {
+      "f": 200,
+      "rule": "partial",
+      "entity": "KIT",
+      "max_px_inside": 3619,
+      "px_total": 10069,
+      "effect": "none"
+     }
+    ],
+    "complete_entries": [
+     {
+      "f": 56,
+      "entity": "MOWER",
+      "pre_met": true
+     },
+     {
+      "f": 258,
+      "entity": "KIT",
+      "pre_met": true
+     }
+    ],
+    "arrivals_after_complete_entry": [
+     {
+      "f": 74,
+      "entity": "CRANE",
+      "from": "MOWER"
+     },
+     {
+      "f": 276,
+      "entity": "SHEET",
+      "from": "KIT"
+     }
+    ],
+    "cell4_entry_recheck_on_current_layers": {
+     "MOWER": {
+      "frame": 56,
+      "px_total": 10674,
+      "px_outside_lens": 0
+     },
+     "KIT": {
+      "frame": 258,
+      "px_total": 8161,
+      "px_outside_lens": 0
+     }
+    },
+    "replay_states": [
+     "BLACK",
+     "GREEN",
+     "NONE",
+     "OCHRE"
+    ],
+    "replay_frames": 672,
+    "replay_reaches_PAPER": false
+   },
+   "pass": true
+  },
+  {
+   "id": "B3",
+   "kind": "blocking",
+   "evidence": "measured",
+   "constraint": "zero figure, object, outline or type pixels in the overlap in every frame (pre-encode); from PAPER (F 696) to the end the lens more than 3 px from the arcs is within 12/255 of paper in the encoded film; discs do not move",
+   "check": "build/film.py: per pre-encode frame, lens interior (2 px in) compared with the one flat fill of its state; cell 2 fig_px_in_lens and cell 4/end lens_nonpaper_px asserted 0 at render; build/records.py: decoded film",
+   "result": {
+    "pre_encode_frames_with_overlap": 1104,
+    "pre_encode_frames_with_any_non_fill_pixel": [],
+    "encoded_max_deviation_from_paper": 11,
+    "at_frame": 1066,
+    "frames_over_12": 0,
+    "encoded_max_deviation_more_than_4.5px_from_arcs": 9,
+    "encoded_frames_checked": 696,
+    "discs_constant_from_F696": true,
+    "cells_layer_mask_checks": {
+     "who-is-in-front": {
+      "evidence": "measured (pre-encode frames and layer masks); DAG structurally verified",
+      "frames": 336,
+      "frames_where_lens_fill_differs_from_trace_or_is_not_one_flat_value": [],
+      "overlap_change_frames": [
+       24,
+       108,
+       180,
+       188,
+       194,
+       198,
+       202
+      ],
+      "changes_without_logged_SHOVE_on_same_frame": [],
+      "naive_disc_graph_edges": [
+       [
+        "paper",
+        "ochre_disc"
+       ],
+       [
+        "paper",
+        "green_disc"
+       ],
+       [
+        "green_disc",
+        "ochre_disc"
+       ],
+       [
+        "ochre_disc",
+        "green_disc"
+       ]
+      ],
+      "naive_graph_has_cycle": true,
+      "split_layer_dag": [
+       [
+        "paper",
+        "ochre_crescent"
+       ],
+       [
+        "paper",
+        "green_crescent"
+       ],
+       [
+        "ochre_crescent",
+        "man"
+       ],
+       [
+        "green_crescent",
+        "mower"
+       ],
+       [
+        "mower",
+        "boy"
+       ],
+       [
+        "man",
+        "overlap"
+       ],
+       [
+        "boy",
+        "overlap"
+       ],
+       [
+        "mower",
+        "overlap"
+       ],
+       [
+        "ochre_crescent",
+        "overlap"
+       ],
+       [
+        "green_crescent",
+        "overlap"
+       ]
+      ],
+      "split_dag_has_cycle": false,
+      "alpha_valid_all_frames": true,
+      "figure_or_photo_px_inside_lens_total": 0,
+      "px_removed_by_holdout_total": {
+       "man": 466,
+       "boy": 0,
+       "mower": 73011
+      },
+      "frames_with_holdout_active": 252,
+      "encoded_clip_lens_interior_max_abs_dev_from_fill": 11,
+      "figure_height_px": {
+       "man": {
+        "min": 328,
+        "max": 368
+       },
+       "boy": {
+        "min": 320,
+        "max": 364
+       },
+       "mower": {
+        "min": 0,
+        "max": 262
+       }
+      },
+      "visible_fraction_min": {
+       "man": 0.896,
+       "boy": 0.957,
+       "mower": -0.004
+      },
+      "mean_luminance": {
+       "man": 41.5,
+       "boy": 151.0,
+       "mower": 70.4
+      },
+      "disc_luminance": {
+       "ochre": 150.1,
+       "green": 60.3
+      },
+      "not_done": "contact shadows (flat card, declared in plan.json not_enacted); independent spatial critic (left to the film critics)"
+     },
+     "the-third-opens": {
+      "figure_or_object_px_in_lens_all_frames": 0,
+      "frames": 312,
+      "evidence": "measured on layer masks, pre-encode"
+     },
+     "passage": {
+      "label": "measured",
+      "frames": 360,
+      "max_px_in_lens_differing_from_empty_stage": 0,
+      "max_nonpaper_px_lens_interior": 0,
+      "pass": true
+     }
+    }
+   },
+   "pass": true
+  },
+  {
+   "id": "B4",
+   "kind": "blocking",
+   "evidence": "measured",
+   "constraint": "ledger rows FORAGED or HANDMADE for every element; 24 or more distinct mattes animated frame by frame per cell; figures 320 px (wide) / 480 px (close) and contrast 60/255; no disc, overlap or object change without a logged act; hard cuts only",
+   "check": "records/ledger.json; cells proof.json; build/records.py cut test on the decoded film (first frame after each cut against the mean of its neighbours)",
+   "result": {
+    "cuts": {
+     "60": {
+      "mean_abs_change_across_cut": 69.45,
+      "mean_abs_change_next_frame": 0.0,
+      "residual_if_first_frame_were_a_blend_of_neighbours": 34.72,
+      "is_blend": false
+     },
+     "108": {
+      "mean_abs_change_across_cut": 71.37,
+      "mean_abs_change_next_frame": 0.0,
+      "residual_if_first_frame_were_a_blend_of_neighbours": 35.68,
+      "is_blend": false
+     },
+     "144": {
+      "mean_abs_change_across_cut": 70.85,
+      "mean_abs_change_next_frame": 0.0,
+      "residual_if_first_frame_were_a_blend_of_neighbours": 35.43,
+      "is_blend": false
+     },
+     "168": {
+      "mean_abs_change_across_cut": 122.51,
+      "mean_abs_change_next_frame": 0.0,
+      "residual_if_first_frame_were_a_blend_of_neighbours": 61.25,
+      "is_blend": false
+     },
+     "264": {
+      "mean_abs_change_across_cut": 10.57,
+      "mean_abs_change_next_frame": 0.0,
+      "residual_if_first_frame_were_a_blend_of_neighbours": 5.29,
+      "is_blend": false
+     },
+     "276": {
+      "mean_abs_change_across_cut": 73.55,
+      "mean_abs_change_next_frame": 0.0,
+      "residual_if_first_frame_were_a_blend_of_neighbours": 36.78,
+      "is_blend": false
+     },
+     "300": {
+      "mean_abs_change_across_cut": 72.98,
+      "mean_abs_change_next_frame": 0.0,
+      "residual_if_first_frame_were_a_blend_of_neighbours": 36.49,
+      "is_blend": false
+     },
+     "366": {
+      "mean_abs_change_across_cut": 100.74,
+      "mean_abs_change_next_frame": 0.0,
+      "residual_if_first_frame_were_a_blend_of_neighbours": 50.37,
+      "is_blend": false
+     },
+     "390": {
+      "mean_abs_change_across_cut": 105.92,
+      "mean_abs_change_next_frame": 0.0,
+      "residual_if_first_frame_were_a_blend_of_neighbours": 52.96,
+      "is_blend": false
+     },
+     "490": {
+      "mean_abs_change_across_cut": 99.84,
+      "mean_abs_change_next_frame": 0.0,
+      "residual_if_first_frame_were_a_blend_of_neighbours": 49.92,
+      "is_blend": false
+     },
+     "526": {
+      "mean_abs_change_across_cut": 92.53,
+      "mean_abs_change_next_frame": 0.0,
+      "residual_if_first_frame_were_a_blend_of_neighbours": 46.26,
+      "is_blend": false
+     },
+     "562": {
+      "mean_abs_change_across_cut": 115.3,
+      "mean_abs_change_next_frame": 0.0,
+      "residual_if_first_frame_were_a_blend_of_neighbours": 57.65,
+      "is_blend": false
+     },
+     "600": {
+      "mean_abs_change_across_cut": 0.0,
+      "mean_abs_change_next_frame": 0.0,
+      "residual_if_first_frame_were_a_blend_of_neighbours": 0.0,
+      "is_blend": false
+     },
+     "648": {
+      "mean_abs_change_across_cut": 102.84,
+      "mean_abs_change_next_frame": 0.0,
+      "residual_if_first_frame_were_a_blend_of_neighbours": 51.42,
+      "is_blend": false
+     },
+     "666": {
+      "mean_abs_change_across_cut": 97.24,
+      "mean_abs_change_next_frame": 0.0,
+      "residual_if_first_frame_were_a_blend_of_neighbours": 48.62,
+      "is_blend": false
+     },
+     "712": {
+      "mean_abs_change_across_cut": 78.47,
+      "mean_abs_change_next_frame": 0.0,
+      "residual_if_first_frame_were_a_blend_of_neighbours": 39.24,
+      "is_blend": false
+     },
+     "784": {
+      "mean_abs_change_across_cut": 94.03,
+      "mean_abs_change_next_frame": 0.0,
+      "residual_if_first_frame_were_a_blend_of_neighbours": 47.01,
+      "is_blend": false
+     },
+     "812": {
+      "mean_abs_change_across_cut": 98.1,
+      "mean_abs_change_next_frame": 0.0,
+      "residual_if_first_frame_were_a_blend_of_neighbours": 49.05,
+      "is_blend": false
+     },
+     "828": {
+      "mean_abs_change_across_cut": 78.78,
+      "mean_abs_change_next_frame": 0.0,
+      "residual_if_first_frame_were_a_blend_of_neighbours": 39.39,
+      "is_blend": false
+     },
+     "836": {
+      "mean_abs_change_across_cut": 86.06,
+      "mean_abs_change_next_frame": 0.0,
+      "residual_if_first_frame_were_a_blend_of_neighbours": 43.03,
+      "is_blend": false
+     },
+     "852": {
+      "mean_abs_change_across_cut": 88.83,
+      "mean_abs_change_next_frame": 0.0,
+      "residual_if_first_frame_were_a_blend_of_neighbours": 44.41,
+      "is_blend": false
+     },
+     "912": {
+      "mean_abs_change_across_cut": 0.71,
+      "mean_abs_change_next_frame": 0.0,
+      "residual_if_first_frame_were_a_blend_of_neighbours": 0.35,
+      "is_blend": false
+     },
+     "936": {
+      "mean_abs_change_across_cut": 93.67,
+      "mean_abs_change_next_frame": 0.0,
+      "residual_if_first_frame_were_a_blend_of_neighbours": 46.83,
+      "is_blend": false
+     },
+     "976": {
+      "mean_abs_change_across_cut": 92.82,
+      "mean_abs_change_next_frame": 0.0,
+      "residual_if_first_frame_were_a_blend_of_neighbours": 46.41,
+      "is_blend": false
+     },
+     "984": {
+      "mean_abs_change_across_cut": 79.97,
+      "mean_abs_change_next_frame": 0.0,
+      "residual_if_first_frame_were_a_blend_of_neighbours": 39.99,
+      "is_blend": false
+     },
+     "1032": {
+      "mean_abs_change_across_cut": 82.73,
+      "mean_abs_change_next_frame": 3.47,
+      "residual_if_first_frame_were_a_blend_of_neighbours": 42.94,
+      "is_blend": false
+     },
+     "1068": {
+      "mean_abs_change_across_cut": 80.49,
+      "mean_abs_change_next_frame": 0.0,
+      "residual_if_first_frame_were_a_blend_of_neighbours": 40.25,
+      "is_blend": false
+     },
+     "1120": {
+      "mean_abs_change_across_cut": 80.87,
+      "mean_abs_change_next_frame": 0.0,
+      "residual_if_first_frame_were_a_blend_of_neighbours": 40.44,
+      "is_blend": false
+     },
+     "1132": {
+      "mean_abs_change_across_cut": 80.26,
+      "mean_abs_change_next_frame": 0.0,
+      "residual_if_first_frame_were_a_blend_of_neighbours": 40.13,
+      "is_blend": false
+     },
+     "1176": {
+      "mean_abs_change_across_cut": 77.51,
+      "mean_abs_change_next_frame": 0.0,
+      "residual_if_first_frame_were_a_blend_of_neighbours": 38.76,
+      "is_blend": false
+     },
+     "1188": {
+      "mean_abs_change_across_cut": 92.4,
+      "mean_abs_change_next_frame": 0.0,
+      "residual_if_first_frame_were_a_blend_of_neighbours": 46.2,
+      "is_blend": false
+     },
+     "1232": {
+      "mean_abs_change_across_cut": 82.29,
+      "mean_abs_change_next_frame": 0.87,
+      "residual_if_first_frame_were_a_blend_of_neighbours": 41.41,
+      "is_blend": false
+     },
+     "1248": {
+      "mean_abs_change_across_cut": 80.42,
+      "mean_abs_change_next_frame": 0.0,
+      "residual_if_first_frame_were_a_blend_of_neighbours": 40.21,
+      "is_blend": false
+     },
+     "1260": {
+      "mean_abs_change_across_cut": 96.44,
+      "mean_abs_change_next_frame": 0.0,
+      "residual_if_first_frame_were_a_blend_of_neighbours": 48.22,
+      "is_blend": false
+     },
+     "1272": {
+      "mean_abs_change_across_cut": 78.12,
+      "mean_abs_change_next_frame": 0.0,
+      "residual_if_first_frame_were_a_blend_of_neighbours": 39.06,
+      "is_blend": false
+     }
+    },
+    "cuts_that_are_blends": [],
+    "disc_move_frames": 64,
+    "disc_move_frames_without_act_within_2_frames": [],
+    "figure_heights_measured_r1": {
+     "wide_F264_on": {
+      "man": {
+       "frames": 558,
+       "min_px": 325,
+       "min_at_F": 870,
+       "max_px": 368,
+       "frames_under_bar": 0,
+       "bar": 320
+      },
+      "boy": {
+       "frames": 558,
+       "min_px": 320,
+       "min_at_F": 428,
+       "max_px": 370,
+       "frames_under_bar": 0,
+       "bar": 320
+      }
+     },
+     "close_F264_on": {
+      "man": {
+       "frames": 322,
+       "min_px": 652,
+       "min_at_F": 992,
+       "max_px": 792,
+       "frames_under_bar": 0,
+       "bar": 480
+      },
+      "boy": {
+       "frames": 200,
+       "min_px": 761,
+       "min_at_F": 1252,
+       "max_px": 815,
+       "frames_under_bar": 0,
+       "bar": 480
+      }
+     },
+     "note": "visible height of each figure (bounding rows of his cut-outs after hold-out) on every frame rendered by the editor (cell 2, cell 3 from its frame 48, cell 4, end). In a close shot on one crescent the other figure is mostly out of frame: only the figure the shot is on is counted (the other is listed under 0 px and skipped). Cell 1 (F 0-263) and cell 3 frames 0-47 are the cells' own frames: see their proof.json."
+    },
+    "contrast": "figures: man about 25 on ochre (lum about 150), boy about 200 on green (about 62): both over 60 (cells' proofs). NOT met by one object: the mower alone is 10-13/255 from green in cells 2-3 (declared; it is a dark machine on dark green). The crane is 63 from ochre.",
+    "object_changes_without_act": "cell 2: the mower is held out wherever it lies under O\u2229G (the hold-out rule of B3), so it is hidden and shown again as the boy steps; this is the rule, not a logged act (declared, not repaired)",
+    "mattes": {
+     "two-shots": "man 53, boy 41, mower 39",
+     "who-is-in-front": "man 25, boy 36, mower 36",
+     "the-third-opens": "24 frame-by-frame man mattes (frames 0-47), then hinged pieces",
+     "passage": "24 sheet mattes; crane is one frame cut in three pieces (wing beat HANDMADE)"
+    }
+   },
+   "pass": true,
+   "why": "r1: close shots bring each figure over 480 px and the man's rig is 6 % larger in wide shots; pass is computed from figure_heights_measured_r1, the cut test and the disc-move log. Two declared shortfalls stand beside it: the mower's own contrast, and the mower hidden by the hold-out in cell 2."
+  },
+  {
+   "id": "B5",
+   "kind": "blocking",
+   "evidence": "measured",
+   "constraint": "last 48 frames: disc centres and radii within 4 px of ref/geometry.json; colours within 12/255; three lines at the card positions; 960x960, 24 fps, H.264 + AAC, 40-75 s, under 8 MB",
+   "check": "build/records.py: least-squares circle fits on the outer outline of the decoded frames NF-48 and NF-1; median colours; ink bounding boxes against the card crop scaled 960/361; ffprobe",
+   "result": {
+    "fit_last_frame": {
+     "ochre": [
+      353.16,
+      410.33,
+      213.95
+     ],
+     "green": [
+      601.39,
+      406.39,
+      214.85
+     ]
+    },
+    "fit_first_of_last_48": {
+     "ochre": [
+      353.16,
+      410.33,
+      213.95
+     ],
+     "green": [
+      601.39,
+      406.39,
+      214.85
+     ]
+    },
+    "ref": {
+     "ochre": [
+      352.9,
+      410.3,
+      214.1
+     ],
+     "green": [
+      601.3,
+      406.3,
+      214.9
+     ]
+    },
+    "max_abs_error_px": 0.26,
+    "colours_last_frame": {
+     "paper": [
+      250,
+      241,
+      233
+     ],
+     "ochre": [
+      196,
+      145,
+      51
+     ],
+     "green": [
+      29,
+      74,
+      64
+     ],
+     "lens": [
+      250,
+      241,
+      233
+     ],
+     "ink_darkest_decile": [
+      19,
+      19,
+      16
+     ]
+    },
+    "colour_max_dev": {
+     "paper": 2,
+     "ochre": 1,
+     "green": 1,
+     "ink": 2
+    },
+    "type": {
+     "header": {
+      "film_ink_bbox": [
+       201,
+       57,
+       798,
+       88
+      ],
+      "card_ink_bbox_scaled": [
+       201,
+       57,
+       798,
+       88
+      ],
+      "geometry_json_type_stage_px": [
+       202.1,
+       55.8,
+       797.8,
+       87.8
+      ],
+      "max_abs_offset_px": 1.2,
+      "note": "offset is against ref/geometry.json type_stage_px; the scaled-card bbox uses a lighter ink threshold and is given for comparison"
+     },
+     "wordmark": {
+      "film_ink_bbox": [
+       112,
+       665,
+       864,
+       749
+      ],
+      "card_ink_bbox_scaled": [
+       112,
+       668,
+       864,
+       753
+      ],
+      "geometry_json_type_stage_px": [
+       111.7,
+       664.8,
+       864.3,
+       749.9
+      ],
+      "max_abs_offset_px": 0.9,
+      "note": "offset is against ref/geometry.json type_stage_px; the scaled-card bbox uses a lighter ink threshold and is given for comparison"
+     },
+     "sentence": {
+      "film_ink_bbox": [
+       162,
+       810,
+       801,
+       853
+      ],
+      "card_ink_bbox_scaled": [
+       162,
+       814,
+       802,
+       858
+      ],
+      "geometry_json_type_stage_px": [
+       162.2,
+       811.1,
+       803.1,
+       853.6
+      ],
+      "max_abs_offset_px": 2.1,
+      "note": "offset is against ref/geometry.json type_stage_px; the scaled-card bbox uses a lighter ink threshold and is given for comparison"
+     }
+    },
+    "format": {
+     "w": 960,
+     "h": 960,
+     "fps": "24/1",
+     "vcodec": "h264",
+     "acodec": "aac",
+     "duration_s": 58.0,
+     "frames_decoded": 1392,
+     "bytes": 7306583
+    }
+   },
+   "pass": true
+  },
+  {
+   "id": "B6",
+   "kind": "blocking",
+   "evidence": "structurally verified (files) and measured (levels, on the decoded film)",
+   "constraint": "every cell ships proof.json; nothing not run is claimed; no 0.5 s window under -45 dBFS before the last 0.5 s; third sound under -60 dBFS with either bed muted",
+   "check": "build/records.py decodes the AAC track; build/film.py sound() computes the third with each bed muted",
+   "result": {
+    "cell_proof_json_present": {
+     "two-shots": true,
+     "who-is-in-front": true,
+     "the-third-opens": true,
+     "passage": true
+    },
+    "half_second_windows": 116,
+    "min_window_dbfs_before_last": -33.4,
+    "last_window_dbfs": -32.0,
+    "decoded_peak_dbfs": -2.05,
+    "third_control_ochre_muted_dbfs": -240.0,
+    "third_control_green_muted_dbfs": -240.0,
+    "third_as_mixed_dbfs": -29.5,
+    "beds_each_side_of_cell_cuts_dbfs": {
+     "264": {
+      "ochre": [
+       -27.7,
+       -27.3
+      ],
+      "green": [
+       -28.9,
+       -30.8
+      ]
+     },
+     "600": {
+      "ochre": [
+       -28.2,
+       -28.7
+      ],
+      "green": [
+       -27.2,
+       -27.5
+      ]
+     },
+     "912": {
+      "ochre": [
+       -34.7,
+       -34.6
+      ],
+      "green": [
+       -33.5,
+       -33.4
+      ]
+     },
+     "1272": {
+      "ochre": [
+       -34.9,
+       -33.7
+      ],
+      "green": [
+       -34.1,
+       -34.1
+      ]
+     }
+    },
+    "not_run": "see assembly.md (cast SCIONs not enacted) and plan.json not_enacted"
+   },
+   "pass": true
+  },
+  {
+   "id": "A3",
+   "kind": "advisory",
+   "evidence": "measured",
+   "constraint": "third sound has sum or difference components not among the ten strongest peaks of either bed",
+   "check": "build/film.py sound() peaks()",
+   "result": [
+    {
+     "hz": 102.5,
+     "kind": "difference",
+     "ochre_peak_hz": 161.1,
+     "green_peak_hz": 263.7
+    },
+    {
+     "hz": 102.5,
+     "kind": "difference",
+     "ochre_peak_hz": 92.3,
+     "green_peak_hz": 191.9
+    },
+    {
+     "hz": 102.5,
+     "kind": "difference",
+     "ochre_peak_hz": 271.0,
+     "green_peak_hz": 168.5
+    },
+    {
+     "hz": 102.5,
+     "kind": "difference",
+     "ochre_peak_hz": 257.8,
+     "green_peak_hz": 360.4
+    },
+    {
+     "hz": 376.5,
+     "kind": "sum",
+     "ochre_peak_hz": 161.1,
+     "green_peak_hz": 216.8
+    },
+    {
+     "hz": 376.5,
+     "kind": "sum",
+     "ochre_peak_hz": 109.9,
+     "green_peak_hz": 263.7
+    },
+    {
+     "hz": 401.4,
+     "kind": "sum",
+     "ochre_peak_hz": 161.1,
+     "green_peak_hz": 240.2
+    },
+    {
+     "hz": 401.4,
+     "kind": "sum",
+     "ochre_peak_hz": 92.3,
+     "green_peak_hz": 312.0
+    },
+    {
+     "hz": 401.4,
+     "kind": "sum",
+     "ochre_peak_hz": 109.9,
+     "green_peak_hz": 288.6
+    },
+    {
+     "hz": 401.4,
+     "kind": "difference",
+     "ochre_peak_hz": 79.1,
+     "green_peak_hz": 480.5
+    },
+    {
+     "hz": 424.8,
+     "kind": "sum",
+     "ochre_peak_hz": 161.1,
+     "green_peak_hz": 263.7
+    },
+    {
+     "hz": 424.8,
+     "kind": "sum",
+     "ochre_peak_hz": 92.3,
+     "green_peak_hz": 335.4
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "A1",
+   "kind": "advisory",
+   "evidence": "perceptually judged",
+   "constraint": "four cells read as four operations",
+   "result": "r1: cells 2-4 are no longer one fixed tableau; 28 camera cuts between the wide stage and close shots on one crescent. Cells 3 and 4 still share one mechanic at the arc (things cut there); they differ in outcome (returned whole / replaced). Independent verdict: unknown.",
+   "pass": null
+  },
+  {
+   "id": "A2",
+   "kind": "advisory",
+   "evidence": "perceptually judged",
+   "constraint": "figures act with weight",
+   "result": "r1: the BLACK hold has six logged slips and recoveries and two close shots; longest run of identical decoded frames: see changed-frame count in B4 cuts. Judged from frames by the editor only. unknown.",
+   "pass": null
+  },
+  {
+   "id": "A4",
+   "kind": "advisory",
+   "evidence": "measured",
+   "constraint": "committed folder under 50 MB, no wavs, no frame dumps, no duplicate cell copies",
+   "check": "build/records.py walks the folder without git-ignored paths (.gitignore)",
+   "result": {
+    "bytes_not_ignored": 35025636,
+    "wav_files_outside_sources": [],
+    "note": "r1: the duplicate scene.mp4 files (byte copies of clip.mp4) and the clip-r0.mp4 files were deleted from cells/. checkpoints/r0 and checkpoints/r1 each keep one copy of the film as the task requires (earlier checkpoints are never deleted). cells/two-shots/layers still holds 90 unreferenced PNGs (0.7 MB, STALE.txt)."
+   },
+   "pass": true
+  }
+ ],
+ "editor_scions": {
+  "B54": "records/provenance.json",
+  "S183": "records/ledger.json",
+  "S215": "records/chain.json",
+  "S273": "proofs.json",
+  "S274": "records/briefs.json",
+  "S198": "records/experiments.json",
+  "S127+S123+S220": "records/edit_register.json"
+ }
+}

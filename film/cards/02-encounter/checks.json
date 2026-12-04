@@ -1,0 +1,457 @@
+{
+ "format": {
+  "evidence": "measured",
+  "w": 960,
+  "h": 960,
+  "fps": "24/1",
+  "vcodec": "h264",
+  "acodec": "aac",
+  "duration_s": 58.0,
+  "bytes": 7378517
+ },
+ "B2_overlap_changes": {
+  "evidence": "structurally verified",
+  "n": 9,
+  "all_within_2_frames_of_a_figure_act": true,
+  "states_seen": [
+   "BLACK",
+   "GREEN",
+   "NONE",
+   "OCHRE",
+   "PAPER"
+  ],
+  "changes": [
+   {
+    "F": 288,
+    "from": "NONE",
+    "to": "OCHRE",
+    "figure_acts_within_2_frames": [
+     [
+      288,
+      "M",
+      "SHOVE"
+     ],
+     [
+      288,
+      "M",
+      "PUSH_STEP"
+     ],
+     [
+      288,
+      "B",
+      "HIT"
+     ]
+    ],
+    "ok": true
+   },
+   {
+    "F": 372,
+    "from": "OCHRE",
+    "to": "GREEN",
+    "figure_acts_within_2_frames": [
+     [
+      372,
+      "M",
+      "DISLODGED"
+     ],
+     [
+      372,
+      "B",
+      "SHOVE"
+     ],
+     [
+      372,
+      "B",
+      "PUSH_STEP"
+     ]
+    ],
+    "ok": true
+   },
+   {
+    "F": 444,
+    "from": "GREEN",
+    "to": "OCHRE",
+    "figure_acts_within_2_frames": [
+     [
+      444,
+      "M",
+      "SHOVE"
+     ],
+     [
+      444,
+      "B",
+      "DISLODGED"
+     ]
+    ],
+    "ok": true
+   },
+   {
+    "F": 452,
+    "from": "OCHRE",
+    "to": "GREEN",
+    "figure_acts_within_2_frames": [
+     [
+      452,
+      "M",
+      "DISLODGED"
+     ],
+     [
+      452,
+      "B",
+      "SHOVE"
+     ],
+     [
+      454,
+      "M",
+      "WINDUP"
+     ]
+    ],
+    "ok": true
+   },
+   {
+    "F": 458,
+    "from": "GREEN",
+    "to": "OCHRE",
+    "figure_acts_within_2_frames": [
+     [
+      458,
+      "M",
+      "SHOVE"
+     ],
+     [
+      458,
+      "B",
+      "DISLODGED"
+     ]
+    ],
+    "ok": true
+   },
+   {
+    "F": 462,
+    "from": "OCHRE",
+    "to": "GREEN",
+    "figure_acts_within_2_frames": [
+     [
+      462,
+      "M",
+      "DISLODGED"
+     ],
+     [
+      462,
+      "B",
+      "SHOVE"
+     ],
+     [
+      462,
+      "B",
+      "ANTICIPATES"
+     ]
+    ],
+    "ok": true
+   },
+   {
+    "F": 466,
+    "from": "GREEN",
+    "to": "BLACK",
+    "figure_acts_within_2_frames": [
+     [
+      466,
+      "M",
+      "SHOVE"
+     ],
+     [
+      466,
+      "M",
+      "SAME_FRAME"
+     ],
+     [
+      466,
+      "B",
+      "SHOVE"
+     ],
+     [
+      466,
+      "B",
+      "SAME_FRAME"
+     ]
+    ],
+    "ok": true
+   },
+   {
+    "F": 622,
+    "from": "BLACK",
+    "to": "GREEN",
+    "figure_acts_within_2_frames": [
+     [
+      622,
+      "M",
+      "FOOTFALL_YIELD"
+     ]
+    ],
+    "ok": true
+   },
+   {
+    "F": 676,
+    "from": "GREEN",
+    "to": "PAPER",
+    "figure_acts_within_2_frames": [
+     [
+      676,
+      "B",
+      "FOOTFALL_YIELD"
+     ]
+    ],
+    "ok": true
+   }
+  ]
+ },
+ "B3_pre_encode": {
+  "evidence": "measured",
+  "frames_with_lens_pixels_not_the_flat_fill": 0,
+  "note": "film.py also asserts fig_px_in_lens == 0 on every rendered frame"
+ },
+ "B3_encoded": {
+  "evidence": "measured",
+  "paper_from_F": 676,
+  "frames_checked": 716,
+  "frames_decoded": 1392,
+  "max_deviation_from_paper_over_lens_pixels_more_than_3px_inside": 11,
+  "limit": 12
+ },
+ "B4_cuts": {
+  "evidence": "measured",
+  "n_cuts": 36,
+  "blends": [],
+  "new_or_moved_cuts": {
+   "476": {
+    "change_across_cut": 100.65,
+    "change_next_frame": 0.0,
+    "blend_residual": 50.32,
+    "is_blend": false
+   },
+   "496": {
+    "change_across_cut": 92.21,
+    "change_next_frame": 0.0,
+    "blend_residual": 46.11,
+    "is_blend": false
+   },
+   "516": {
+    "change_across_cut": 114.53,
+    "change_next_frame": 0.0,
+    "blend_residual": 57.27,
+    "is_blend": false
+   },
+   "540": {
+    "change_across_cut": 3.06,
+    "change_next_frame": 0.0,
+    "blend_residual": 1.53,
+    "is_blend": false
+   },
+   "588": {
+    "change_across_cut": 87.13,
+    "change_next_frame": 0.0,
+    "blend_residual": 43.56,
+    "is_blend": false
+   },
+   "640": {
+    "change_across_cut": 85.49,
+    "change_next_frame": 0.0,
+    "blend_residual": 42.75,
+    "is_blend": false
+   },
+   "696": {
+    "change_across_cut": 89.12,
+    "change_next_frame": 0.0,
+    "blend_residual": 44.56,
+    "is_blend": false
+   }
+  }
+ },
+ "against_r1_pre_encode": {
+  "evidence": "measured",
+  "frames_byte_identical_to_r1_at_the_same_F": 1160,
+  "identical_ranges": [
+   [
+    0,
+    475
+   ],
+   [
+    708,
+    1391
+   ]
+  ],
+  "first_differing_F": 476,
+  "last_differing_F": 707,
+  "consequence": "B5 (end frame beside the card) and everything from F 708 are r1's pre-encode pictures unchanged; r1 measured the end geometry within 0.3 px"
+ },
+ "B4_heights_F466_707": {
+  "evidence": "measured",
+  "min_px": {
+   "wide_man": 328,
+   "wide_boy": 353,
+   "close_man": 653,
+   "close_boy": 775
+  },
+  "note": "in a close shot only the figure the shot is on is counted (the other is mostly out of frame)"
+ },
+ "yields": {
+  "evidence": "measured (from the trace keys and frame hashes)",
+  "man": {
+   "shot": [
+    588,
+    639
+   ],
+   "shot_frames": 52,
+   "camera": "OY scale 2.0, whole ochre disc and whole lens",
+   "hand_on_camera": [
+    592,
+    595
+   ],
+   "hand_comes_off": [
+    596,
+    601
+   ],
+   "held_before_step": {
+    "F": [
+     602,
+     609
+    ],
+    "frames_with_no_key_of_his_changing": 8,
+    "identical_whole_frames_longest_run_note": "the boy strains at F 606 in the corner of this shot, so whole frames are not all identical"
+   },
+   "step_frames": [
+    610,
+    622
+   ],
+   "displacement_px_stage": 48,
+   "displacement_px_at_close_scale": 96.0,
+   "flip_F": 622,
+   "frames_in_shot_after_flip": 18,
+   "identical_frames_at_end_of_shot": 12
+  },
+  "boy": {
+   "shot": [
+    640,
+    695
+   ],
+   "shot_frames": 56,
+   "camera": "G scale 2.2",
+   "look": [
+    648,
+    653
+   ],
+   "held_before_step": {
+    "F": [
+     654,
+     663
+    ],
+    "identical_frames": 10
+   },
+   "step_frames": [
+    664,
+    676
+   ],
+   "displacement_px_stage": 35,
+   "displacement_px_at_close_scale": 77.0,
+   "flip_F": 676,
+   "frames_in_shot_after_flip": 20,
+   "identical_frames_at_end_of_shot": 8
+  },
+  "black_F": [
+   466,
+   621
+  ],
+  "black_frames": 156,
+  "black_frames_r1": 194
+ },
+ "B6_sound": {
+  "evidence": "measured (decoded AAC)",
+  "min_half_second_rms_dbfs_before_last_half_second": -33.4,
+  "at_s": 4.5,
+  "limit": -45,
+  "third_rms_db_with_ochre_bed_muted": -240.0,
+  "third_rms_db_with_green_bed_muted": -240.0,
+  "third_rms_db_before_PAPER": -240.0,
+  "A3_sum_or_difference_components": 49,
+  "mix_rms_db": -26.0,
+  "mix_peak_dbfs": -2.0,
+  "cell3_acts_laid": [
+   [
+    546,
+    "B",
+    "STRAIN"
+   ],
+   [
+    552,
+    "M",
+    "EASE_OFF"
+   ],
+   [
+    558,
+    "B",
+    "STRAIN"
+   ],
+   [
+    564,
+    "M",
+    "EASE_OFF"
+   ],
+   [
+    570,
+    "B",
+    "STRAIN"
+   ],
+   [
+    576,
+    "M",
+    "EASE_OFF"
+   ],
+   [
+    582,
+    "B",
+    "STRAIN"
+   ],
+   [
+    592,
+    "M",
+    "HANDS_OFF"
+   ],
+   [
+    594,
+    "B",
+    "STRAIN"
+   ],
+   [
+    606,
+    "B",
+    "STRAIN"
+   ],
+   [
+    618,
+    "B",
+    "STRAIN"
+   ],
+   [
+    622,
+    "M",
+    "FOOTFALL_YIELD"
+   ],
+   [
+    630,
+    "B",
+    "STRAIN"
+   ],
+   [
+    640,
+    "B",
+    "STRAIN"
+   ]
+  ]
+ },
+ "not_re_measured_here": [
+  "B5 geometry fit on decoded frames (r1 records.py; pictures unchanged before encode)",
+  "B4 luminance contrast (pieces unchanged)",
+  "replay that never reaches PAPER (cell 2 record, unchanged)",
+  "cell proof.json files (describe the cells as delivered)"
+ ]
+}

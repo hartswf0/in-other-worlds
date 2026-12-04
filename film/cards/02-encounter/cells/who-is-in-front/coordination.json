@@ -1,0 +1,182 @@
+{
+ "object_hypothesis": "the overlap O\u2229G is one object",
+ "enactments": {
+  "E_man": {
+   "practice": "the man shoves with his camera: ochre laid over green",
+   "value": "OCHRE",
+   "rgb": [
+    196,
+    146,
+    51
+   ],
+   "held_frames": [
+    [
+     24,
+     107
+    ],
+    [
+     180,
+     187
+    ],
+    [
+     194,
+     197
+    ]
+   ],
+   "total_frames": 96
+  },
+  "E_boy": {
+   "practice": "the boy shoves with his mower: green laid over ochre",
+   "value": "GREEN",
+   "rgb": [
+    30,
+    75,
+    64
+   ],
+   "held_frames": [
+    [
+     108,
+     179
+    ],
+    [
+     188,
+     193
+    ],
+    [
+     198,
+     201
+    ]
+   ],
+   "total_frames": 82
+  },
+  "E_printer": {
+   "practice": "the printer of the counterpart card (V059) overprints both inks",
+   "value": "BLACK",
+   "rgb": [
+    32,
+    29,
+    23
+   ],
+   "held_frames": [
+    [
+     202,
+     335
+    ]
+   ],
+   "total_frames": 134
+  }
+ },
+ "coordination_edges": [
+  {
+   "f": 24,
+   "from": "NONE",
+   "to": "OCHRE",
+   "act": {
+    "M": [
+     "SHOVE",
+     "PUSH_STEP"
+    ],
+    "B": [
+     "HIT"
+    ]
+   },
+   "kind": "one enactment displaces the other"
+  },
+  {
+   "f": 108,
+   "from": "OCHRE",
+   "to": "GREEN",
+   "act": {
+    "M": [
+     "DISLODGED"
+    ],
+    "B": [
+     "SHOVE",
+     "PUSH_STEP"
+    ]
+   },
+   "kind": "one enactment displaces the other"
+  },
+  {
+   "f": 180,
+   "from": "GREEN",
+   "to": "OCHRE",
+   "act": {
+    "M": [
+     "SHOVE"
+    ],
+    "B": [
+     "DISLODGED"
+    ]
+   },
+   "kind": "one enactment displaces the other"
+  },
+  {
+   "f": 188,
+   "from": "OCHRE",
+   "to": "GREEN",
+   "act": {
+    "M": [
+     "DISLODGED"
+    ],
+    "B": [
+     "SHOVE"
+    ]
+   },
+   "kind": "one enactment displaces the other"
+  },
+  {
+   "f": 194,
+   "from": "GREEN",
+   "to": "OCHRE",
+   "act": {
+    "M": [
+     "SHOVE"
+    ],
+    "B": [
+     "DISLODGED"
+    ]
+   },
+   "kind": "one enactment displaces the other"
+  },
+  {
+   "f": 198,
+   "from": "OCHRE",
+   "to": "GREEN",
+   "act": {
+    "M": [
+     "DISLODGED"
+    ],
+    "B": [
+     "SHOVE",
+     "ANTICIPATES"
+    ]
+   },
+   "kind": "one enactment displaces the other"
+  },
+  {
+   "f": 202,
+   "from": "GREEN",
+   "to": "BLACK",
+   "act": {
+    "M": [
+     "SHOVE",
+     "SAME_FRAME"
+    ],
+    "B": [
+     "SHOVE",
+     "SAME_FRAME"
+    ]
+   },
+   "kind": "both claim the front on one frame: neither description is used, the third practice is"
+  }
+ ],
+ "authority": "none: every enactment in this cell is ended by an act of a figure or is still contested when the cell ends; none persists unopposed (see held_frames), and BLACK holds only while both keep pushing",
+ "open_question": "Which version has authority when the versions disagree? Not answered here; cell 3 answers by both withdrawing (PAPER), which is a fourth version and not one of these three.",
+ "card_b_black_sampled_from_ref": [
+  30,
+  27,
+  22
+ ],
+ "evidence": "structurally verified (record from trace); colours measured"
+}

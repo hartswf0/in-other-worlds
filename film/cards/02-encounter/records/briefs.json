@@ -1,0 +1,104 @@
+{
+ "scion": "S274 Swarm System Instruction Foundry: the briefs as issued (plan.json, frozen) kept beside what came back. No brief is promoted to \"validated\": two cells did not pass their critic.",
+ "briefs": [
+  {
+   "cell": "two-shots",
+   "t": "0:00-0:11",
+   "scions": [
+    "B29",
+    "B31",
+    "S127",
+    "S123"
+   ],
+   "brief_as_issued": "Introduce two worlds that are not yet in one frame. Four close shots, hard cut, alternating and shortening (60, 48, 36, 24 frames): the ochre disc fills the frame and the man, a dark cut-out at least 480 px tall, walks to the right with the camera and tripod on his shoulder; the green disc fills the frame and the boy, a light cut-out at least 480 px tall (mirrored), pushes his mower to the left; the man sets the tripod down and bends to the camera; the boy stops and looks up. Each shot carries only its own world's sound, cut hard with the picture. Then one wide shot at card scale (96 frames): both discs come in from the frame edges, each advancing only on the frames where its inhabitant steps, and stop touching at one point, on a held impact frame, with both sounds together for the first time. B29: cut the man with camera and tripod, the boy and the mower as separate layers from every source frame used (cv2.grabCut with box and scribble seeds; no SAM model is installed) and export failure masks. B31: trimap and fractional alpha for the tripod legs, the mower handle and hair, foreground colour decontaminated, premultiplied compositing, tested on ochre, green and paper. S127: a shot-level source and edit register (clip, permitted interval, motif, cut, sound cue, revision) for two films that never met. S123: every cut is a typed interval record (shot ids, movement vectors, relation); the alternating order is rendered and so is a control order A1 A2 B1 B2 from the same shots.",
+   "proof_asked": "B29: at playback size the cut-outs have no background islands, the tripod legs, mower handle and hands are retained, and failure masks are exported; at least 24 distinct mattes per figure (measured count; edges perceptually judged on a 2x contact sheet). B31: no halo of source sky or lawn on ochre, green or paper at playback size; measured mean colour of the outer 2 px edge band stays within 25/255 of the cut-out interior or the backing colour; premultiplication verified by re-compositing a matte on two backings. S127: every shot and sound cue in the scene resolves to a register row with clip id, source interval and archive page (structurally verified: zero unresolved rows). S123: each of the four cuts traces to a declared interval relation with opposed movement vectors (measured mean optical-flow x-sign: man positive, boy negative), and the alternating cut and the control cut are both rendered as contact strips so the difference can be judged without claiming one meaning.",
+   "proof_json_keys": [
+    "B29",
+    "B31",
+    "S127",
+    "S123",
+    "stage_contract"
+   ],
+   "proof_md": "cells/two-shots/proof.md",
+   "critic_pass": false,
+   "delivered": "r1 repair; mower retained in 39 poses; B31 literal band test still fails (87 of 117 rows); 143 of 263 transitions held (twos); look-up reads as a head tipped back"
+  },
+  {
+   "cell": "who-is-in-front",
+   "t": "0:11-0:25",
+   "scions": [
+    "B45",
+    "S013",
+    "S214",
+    "S210"
+   ],
+   "brief_as_issued": "One frame, both worlds, card scale, figures at least 320 px tall. The overlap is fought over. The man leans into his camera and shoves: the ochre disc advances to the registered position in front of the green one, the overlap is OCHRE, and the boy and mower are driven back by the advancing arc, heels digging in (frame by frame). The boy shoves back: on his impact frame the order flips, the overlap is GREEN, and the man drags his tripod out of the way. Four faster exchanges (12, 8, 6, 4 frames), each flip on a shove. Then both shove on the same frame and hold: the overlap is BLACK, the two beds are both at full level, and for 3 s nothing moves except the two of them straining (a three-pose strain cycle each, at 12 poses/s). B45: RGBA layers and an explicit occlusion order per frame; the order ochre-over-green and green-over-ochre form a cycle, which is resolved the way the SCION prescribes, by splitting the overlap off as its own sublayer with a holdout mask against both discs and all figure layers. S013: the two worlds are a two-object feedback system: each has a drive, a response latency and a fatigue; pushes are events; the per-frame trace (object id, event, state, coupling, overlap state) drives the animation; the same control graph is replayed with one intervention (the boy's fatigue set to zero) to show a run that never leaves BLACK. S214: the overlap is one object enacted three ways by three practices (his, the boy's, the printer's black of the other card); the coordination record says which version held when and that none has authority. S210: the ochre-in-front and green-in-front renders of the same frame are differenced.",
+   "proof_asked": "B45: layer order is correct in every frame against trace.json; order changes only on a frame with a logged shove; the layer graph has no cycle after the overlap is split out; alpha valid; zero figure or photographic pixels inside O\u2229G in every frame (measured). S013: response timing is measured from the trace (frames between one figure's shove and the other's response, and the cross-object effect on position); the intervention replay yields a different trace that ends in BLACK and never reaches PAPER (structurally verified; replay strip kept in sources/). S214: the coordination record lists the three enactments with frame ranges and conflicts, and at least three distinct overlap values are measured in the rendered frames. S210: the set of pixels where the two descriptions disagree (figure layers excluded) equals the geometric overlap with intersection-over-union of at least 0.98 (measured): the third region is found as the difference of two descriptions and is in neither.",
+   "proof_json_keys": [
+    "B45",
+    "S013",
+    "S214",
+    "S210",
+    "_backbone"
+   ],
+   "proof_md": "cells/who-is-in-front/proof.md",
+   "critic_pass": true,
+   "delivered": "four SCION proofs pass; mower does not read as one object; last 134 frames hold BLACK"
+  },
+  {
+   "cell": "the-third-opens",
+   "t": "0:25-0:38",
+   "scions": [
+    "B1",
+    "S229",
+    "S230"
+   ],
+   "brief_as_issued": "The defining beat and what the paper refuses. From the BLACK deadlock: the man straightens, takes his hands off the camera and steps back one step; on the frame his foot lands the overlap goes GREEN and his action sound stops. The boy looks at him (head turn), stops, and pulls the mower back one step; on the frame his foot lands the overlap goes to PAPER. Hold 12 frames with nobody moving; the third sound enters. Then each tries the paper: the man pushes a tripod leg and then his arm across the arc and the part that crosses is simply not there; he pulls back and looks at his hand, whole. The boy pushes the mower nose in: gone to the arc; pulls it back: whole. Then three trials on the lens edge: the man raps the tripod on his arc alone; the boy bumps the mower on his arc alone; both on the same frame, and on that frame only a burst of the third sound, and both freeze and turn their heads to the paper. B1: hinged cut-outs (torso, head, arm, leg pieces with pivots cut from the source frames), expectation and reversal (they expect to meet; the smallest fragment that crosses vanishes), held frames, impact sounds. S229: picture and sound produce one another: the lens area measured from the rendered picture sets the gain of the third sound, and the product of the two sound beds is the only thing the lens contains. S230: isolated and crossed routes from the same brief: the third sound is rendered with the ochre bed muted, with the green bed muted, and with both.",
+   "proof_asked": "B1: each beat reads on a 240 px contact sheet without explanation; the overlap changes on the exact frames of the two footfalls and the vanish boundary is the arc (measured against trace.json, within 1 frame and 2 px); pivots and source crops are recorded; whether it is funny or tender is perceptually judged. S229: with the picture's lens area forced to zero the third sound is absent, and with either bed removed it is absent: the third sound exists only through both media (measured RMS under -60 dBFS in the three control renders, above -30 dBFS in the film render). S230: the crossed render contains spectral components at sum or difference frequencies that are not among the ten strongest peaks of either bed (measured, peak list in proof.json); the two isolated controls are kept as negative cases; lens equals paper within tolerance in every frame from opening (measured).",
+   "proof_json_keys": [
+    "B1",
+    "continuity_with_cell_2",
+    "S229",
+    "S230",
+    "holdout",
+    "sound",
+    "format",
+    "film_level",
+    "not_enacted"
+   ],
+   "proof_md": "cells/the-third-opens/proof.md",
+   "critic_pass": false,
+   "delivered": "r1 repair; trials and knocks enlarged; arm trial weak at 240 px; independent gag critic and alternate beats not done. Film r1: the editor shows the trials and single knocks in close shots"
+  },
+  {
+   "cell": "passage",
+   "t": "0:38-0:53",
+   "scions": [
+    "B43",
+    "B3",
+    "S220",
+    "S241"
+   ],
+   "brief_as_issued": "What the third does when something is given up to it. The boy pushes the mower in to the handle, hesitates over two held frames, and lets go: the handle slides in and nothing of it is drawn. He stands with empty hands. For 18 frames nothing is seen; the third sound swells. A crane comes out of the ochre side of the lens, wings working frame by frame, and lands on the man's camera; the man recoils, then looks. On the frame it lands, the card's wordmark leaves the lower cusp of the lens and drops with weight to its place on the paper. The man pushes his camera and tripod half in, stops, pulls it back and keeps it: nothing comes out and nothing drops. He tries again and lets go. 18 frames. A white sheet comes out of the green side, billowing frame by frame, and the boy catches it over both arms. On that frame the card's sentence drops from the cusp to its place. Both look at the paper. B43: a typed entity graph with enter, exit and replace rules and scene-event contracts (precondition: overlap PAPER, object released, all pixels inside; effect: a different entity exits the far arc after the interval; a partial entry has no effect). B3: the two rewrites are chosen by shape and motion rhyme from different films (reel and handle to wings; camera cloth and legs to a sheet), with seams at the arcs deliberately hard, and the arrival takes a place in the other world. S220: the interval is treated as the operation: the same entry is rendered with the 18-frame unseen interval and, as a control, with a continuous visible crossing. S241: the two lines of type are records with text span, image region, juxtaposition and operation: they are the remainder of a transit, they leave the place they name, and that place stays empty; three matched endings are rendered (image only, type only, both).",
+   "proof_asked": "B43: every rewrite in trace.json meets its preconditions; the partial entry produces no exit and no type (structurally verified); source and identity relations are kept for each entity; a viewer of the contact sheet can say what went in and what came out (perceptually judged). B3: the seam is the arc, to within 2 px, on every transit frame (measured); the arrival is still in the far world at the end of the scene and is used by its inhabitant (perceptually judged); each fragment has a rights row. S220: the control with a visible crossing necessarily puts a picture in the lens and is kept in sources/ as the failing case; the film version has zero non-paper pixels in the lens on every frame (measured), and the two versions are set side by side on one strip. S241: no type pixel is ever inside O\u2229G or over a disc (measured); each line appears within 2 frames of a logged landing; the three matched endings exist as frames and the record states what the combined version does that neither does alone, without claiming lossless translation.",
+   "proof_json_keys": [
+    "lens_pre_encode",
+    "lens_encoded",
+    "seam",
+    "rewrites",
+    "type",
+    "interval_control",
+    "figures",
+    "agency",
+    "continuity_cell3",
+    "format",
+    "sound"
+   ],
+   "proof_md": "cells/passage/proof.md",
+   "critic_pass": true,
+   "delivered": "built with two declared failures: hand-animated wing beat (source is a freeze frame); man under 320 px on 296 of 360 frames"
+  }
+ ],
+ "editor_brief_as_issued": "Assemble the four scenes in order with hard cuts only, at 960x960, 24 fps, H.264 and AAC, 58 s (allowed 40-75 s), under 8 MB. Continuity across cuts is state continuity: cell 2 starts from cell 1's tangent positions, cell 3 from cell 2's BLACK deadlock frame, cell 4 from cell 3's registered PAPER frame; check the last and first trace rows of neighbours agree. End hold 0:53-0:58: one hard cut on which the header 02 THE ENCOUNTER is in place; the crane and the sheet keep moving for 2 s; then all hold; the last 48 frames match the card (discs within 4 px, type in the card's positions). One continuous sound mix from the cell stems: both beds run through every cut after 0:07; no dissolves in picture, no fade longer than 6 frames in sound except the last 12 frames. B54: one provenance graph for the film (content hashes, source ids, derivative steps, crop masks, rights status, render dependencies), with a rebuild of one shot from the records alone. S183: derivation ledger of what was made from what and what was rejected. S215: for three chosen frames, the chain from archive page to clip interval to source frame to matte to stage pixel, checked at each link. S273: each blocking condition restated as a constraint with its check script and measured result. S274: the cell briefs as issued, kept beside what was delivered. S198: the discriminating experiments named in the cells are collected (difference of two descriptions; intervention replay; isolated and crossed sound; visible-crossing control; alternate cut order) with outcome, including failures. S127 and S123 at film level: the edit register and one interval record per cut between cells. S220: the cuts between cells are checked as intervals with state continuity. Write credits.json in the required form and proofs.json. Keep the committed folder under 50 MB: no wavs, no frame dumps, no copies of cells.",
+ "editor_delivered": "see assembly.md; deviations: cell 4 re-rendered from current layers with its first 12 frames re-keyed; one sound mix recomputed; 0:11 jump cut not repaired"
+}

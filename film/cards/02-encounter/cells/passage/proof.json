@@ -1,0 +1,350 @@
+{
+ "lens_pre_encode": {
+  "label": "measured",
+  "frames": 360,
+  "max_px_in_lens_differing_from_empty_stage": 0,
+  "max_nonpaper_px_lens_interior": 0,
+  "pass": true
+ },
+ "lens_encoded": {
+  "label": "measured",
+  "frames": 360,
+  "max_abs_dev_from_paper_more_than_3px_inside": 10,
+  "limit": 12,
+  "pass": true
+ },
+ "seam": {
+  "label": "measured",
+  "transit_frames_measured": 232,
+  "max_px_from_arc": 1.9201558896220092,
+  "by_entity": {
+   "MOWER": {
+    "frames": 39,
+    "max": 1.3523149098194551
+   },
+   "KIT": {
+    "frames": 89,
+    "max": 1.3937354617557673
+   },
+   "CRANE": {
+    "frames": 78,
+    "max": 1.9201558896220092
+   },
+   "SHEET": {
+    "frames": 26,
+    "max": 1.30589592673644
+   }
+  },
+  "limit": 2,
+  "pass": true
+ },
+ "rewrites": {
+  "label": "structurally verified",
+  "graph_events": 11,
+  "all_preconditions_met": true,
+  "enter_events": [
+   {
+    "f": 56,
+    "rule": "enter",
+    "entity": "MOWER",
+    "pre": {
+     "overlap_is_PAPER": true,
+     "released": true,
+     "px_outside_lens": 0,
+     "px_total": 10674
+    },
+    "pre_met": true
+   },
+   {
+    "f": 258,
+    "rule": "enter",
+    "entity": "KIT",
+    "pre": {
+     "overlap_is_PAPER": true,
+     "released": true,
+     "px_outside_lens": 0,
+     "px_total": 8716
+    },
+    "pre_met": true
+   }
+  ],
+  "partial_entry": {
+   "frames": [
+    160,
+    200
+   ],
+   "max_px_inside": 3619,
+   "px_total": 10069,
+   "fraction_inside": 0.359,
+   "graph_events_during_and_after": 0,
+   "new_type_frames": [],
+   "kit_back_at_same_pose": true,
+   "entities_before_after": [
+    [
+     "MAN",
+     "BOY",
+     "KIT",
+     "CRANE",
+     "WORDMARK"
+    ],
+    [
+     "MAN",
+     "BOY",
+     "KIT",
+     "CRANE",
+     "WORDMARK"
+    ]
+   ]
+  },
+  "identity": {
+   "MOWER": {
+    "owner": "BOY",
+    "source": "F2 Health: Your Posture (1953) 0f8a091e, matte mower_058"
+   },
+   "KIT": {
+    "owner": "MAN",
+    "source": "F1 THE PHOTOGRAPHER (1948) b51dad21, pieces kit+cam of man_050"
+   },
+   "CRANE": {
+    "owner": null,
+    "source": "F5 Bosque del Apache NWR (2005) ad58742c, frame c136",
+    "rewritten_from": "MOWER"
+   },
+   "SHEET": {
+    "owner": null,
+    "source": "F2 Health: Your Posture (1953) 0f8a091e, frames s037-s060",
+    "rewritten_from": "KIT"
+   },
+   "WORDMARK": {
+    "source": "ref/card.png ink mask",
+    "remainder_of": "MOWER->CRANE"
+   },
+   "SENTENCE": {
+    "source": "ref/card.png ink mask",
+    "remainder_of": "KIT->SHEET"
+   }
+  },
+  "pass": true
+ },
+ "type": {
+  "label": "measured",
+  "max_type_px_inside_lens_or_over_a_disc": 0,
+  "first_visible_frame": {
+   "wordmark": 112,
+   "sentence": 313
+  },
+  "logged_landing_of_arrival": {
+   "wordmark": 112,
+   "sentence": 312
+  },
+  "frames_after_landing": {
+   "wordmark": 0,
+   "sentence": 1
+  },
+  "type_rests_at_frame": {
+   "wordmark": 124,
+   "sentence": 327
+  },
+  "first_type_film_t": 42.67,
+  "final_y": {
+   "wordmark": 657,
+   "sentence": 803
+  },
+  "card_y": {
+   "wordmark": 657,
+   "sentence": 803
+  },
+  "pass": true
+ },
+ "interval_control": {
+  "label": "measured",
+  "control_max_nonpaper_px_in_lens": 12679,
+  "control_frames_with_picture_in_lens": 34,
+  "film_max_nonpaper_px_in_lens": 0,
+  "control_file": "sources/passage/control/control_visible_crossing.mp4",
+  "strip": "strip_interval_vs_crossing.jpg",
+  "pass": true
+ },
+ "figures": {
+  "label": "measured",
+  "min_height_px": {
+   "man": 287,
+   "boy": 349
+  },
+  "disc_lum": {
+   "ochre": 150.1,
+   "green": 60.3
+  },
+  "mean_lum": {
+   "CRANE": 86.9,
+   "SHEET": 213.3,
+   "mbody": 30.7,
+   "bbody": 159.1
+  },
+  "contrast": {
+   "CRANE_on_ochre": 63.2,
+   "SHEET_on_green": 153.0,
+   "man_on_ochre": 119.4,
+   "boy_on_green": 98.9
+  },
+  "limit": 60,
+  "distinct_frames": 165,
+  "sheet_cut_frames_used": 24,
+  "crane": "ONE source frame (freeze frame in the clip); 3 hinged pieces; 8 wing poses, handmade",
+  "frames_man_under_320": 296,
+  "man_height_at_frame_0_inherited_from_cell3": 317,
+  "pass_contrast": true,
+  "pass": false
+ },
+ "agency": {
+  "label": "structurally verified",
+  "mower_moves_frames": [
+   12,
+   56
+  ],
+  "mower_owner_acts": "LIFT 12, PUSH 24, HESITATE 42, RELEASE 48 (moves alone 48-56 after the logged release)",
+  "kit_moves_frames": [
+   [
+    148,
+    200
+   ],
+   [
+    220,
+    258
+   ]
+  ],
+  "kit_owner_acts": "LIFT 148, PUSH 160, STOP 174, PULL_BACK 184, SET_DOWN 200; FOLD 208, LIFT 220, PUSH 228, HESITATE 246, RELEASE 250",
+  "overlap_state_changes": 0,
+  "disc_moves": 0
+ },
+ "continuity_cell3": {
+  "label": "structurally verified",
+  "pairs_cell3_last_vs_this_first": {
+   "m_dx": [
+    -10,
+    -10
+   ],
+   "m_dy": [
+    0,
+    0
+   ],
+   "m_rot": [
+    5,
+    5
+   ],
+   "arm": [
+    -48,
+    -48
+   ],
+   "mhead": [
+    -12,
+    -12
+   ],
+   "kit_dx": [
+    10,
+    10
+   ],
+   "kit_rot": [
+    5,
+    5
+   ],
+   "b_pose": [
+    15,
+    15
+   ],
+   "b_dx": [
+    -4,
+    -4
+   ],
+   "bhead": [
+    17,
+    17
+   ],
+   "mow_rot": [
+    42,
+    42
+   ]
+  },
+  "pass": true
+ },
+ "format": {
+  "label": "measured",
+  "ffprobe": {
+   "programs": [],
+   "streams": [
+    {
+     "codec_name": "h264",
+     "width": 960,
+     "height": 960,
+     "r_frame_rate": "24/1",
+     "nb_frames": "360"
+    },
+    {
+     "codec_name": "aac",
+     "r_frame_rate": "0/0",
+     "nb_frames": "705"
+    }
+   ],
+   "format": {
+    "duration": "15.000000",
+    "size": "1160426"
+   }
+  }
+ },
+ "sound": {
+  "evidence": "measured",
+  "sr": 48000,
+  "dur_s": 15.0,
+  "mix_rms_db": -23.64323476105944,
+  "min_half_second_rms_db": -25.921774736523176,
+  "half_second_rms_db": [
+   -24.0,
+   -24.4,
+   -24.0,
+   -24.3,
+   -22.9,
+   -21.2,
+   -24.3,
+   -25.9,
+   -24.8,
+   -23.7,
+   -21.4,
+   -24.1,
+   -24.0,
+   -24.3,
+   -24.1,
+   -24.2,
+   -24.3,
+   -24.2,
+   -24.5,
+   -25.9,
+   -25.1,
+   -22.4,
+   -21.0,
+   -23.7,
+   -24.1,
+   -24.3,
+   -23.8,
+   -21.3,
+   -24.0,
+   -24.8
+  ],
+  "mix_scale": 0.40577041580117446,
+  "third_rms_db": {
+   "whole_scene": -23.9,
+   "inside_the_two_intervals": -16.6,
+   "outside_intervals": -26.8
+  },
+  "third_control_rms_db": {
+   "ochre_bed_muted": -240.0,
+   "green_bed_muted": -240.0
+  },
+  "hit_onsets_s_in_source": [
+   0.0,
+   5.4796875,
+   3.1647291666666666
+  ],
+  "handmade": "wing and cloth bursts are synthesized band-limited noise (numpy), not foraged",
+  "longest_gain_ramp_frames": 4
+ }
+}
