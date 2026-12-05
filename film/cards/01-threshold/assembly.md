@@ -1,3 +1,33 @@
+# Assembly — card 01, The Threshold (branch-global: re-edit of r2 after the two global critics)
+
+film.mp4 (branch-global/): 960x960, 24 fps, H.264 + AAC, 37.79 s, 907 frames, 2 149 048 bytes (measured, ffprobe). Built by `branch-global/build/film.py`,
+which renders the r2 timeline and encodes only the ranges in its EDIT list. Changes, timecoded before and after, are in `changes.md`.
+Nothing was played in real time with sound.
+
+## Sequence (branch-global)
+
+| time | r2 frames | camera | what happens |
+|---|---|---|---|
+| 0:00-0:03.0 | 40-112 | wide | KNOCK: the man raises his fist and raps three times at one rim point (118 deg), and the lean begins. |
+| 0:03.0-0:07.8 | 294-410 | wide | RUN A of the push: the ring slides under the disc; dull stop; slip; arms drop. |
+| 0:07.8 | 462 | wide | HARD CUT BACK to the identical frame (pre-encode max abs diff 0 between 294 and 462). |
+| 0:07.8-0:11.9 | 462-560 | wide | RUN B: the same push; the lens opens as bare paper. |
+| 0:11.9-0:22.7 | 640-898 | medium, 1.4x on (508, 412) | CALL: the child's hand at the lens edge; whistle; the light woman crosses, the dark one halts at the edge and steps back; contour in the ring; the child looks at us; whistle again. |
+| 0:22.7-0:26.4 | 960-1049 | wide | LAW: the first dive. |
+| 0:26.4-0:30.6 | 1068-1170 | wide | LAW: the ring turns; the same dive ends otherwise. |
+| 0:30.6-0:33.8 | 1224-1300 | wide | CODA: three raps at the same point, stopped; hard cut on the fist at the rim. |
+| 0:33.8-0:37.8 | 1366-1462 | wide | END CARD, unchanged (type from ref/card.png, the plate V057 crop), 4.0 s. |
+
+Sound: one continuous grain bed of the foraged optical-track hiss under the whole film, so there is no digital zero (silencedetect -60 dB/0.2 s: none). Body sounds are
+still gated out while a body is in the lens. Compressor plus gain gives -23.3 LUFS, LRA 13.5 LU, peak -5.4 dBFS (measured). No speech.
+
+Checks re-run in film_trace.json: man 0 rejected moves, 0 matte px inside the disc; boy 0 px inside ring or disc; px under the man not paper 0;
+run A and run B first frames identical before encoding. proofs.py was NOT re-run for this branch.
+
+---
+
+The r2 assembly this branch was cut from follows, unchanged (its times refer to the 60.9 s r2 film).
+
 # Assembly — card 01, The Threshold (r2: branch B, from checkpoint r1, promoted)
 
 film.mp4: 960x960, 24 fps, H.264 + AAC, 60.9 s, 1462 frames. Built by `build/film.py` (with `build/push.py`); proofs by `build/proofs.py` (results in `proofs.json`). Cells call and law in `cells/` are the branch-B copies (re-run in `branch-b/cells/`, copied here at promotion; their r1 state is in `superseded/r1/cells/`); cells knock and twins are unchanged.

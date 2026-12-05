@@ -1,32 +1,30 @@
-# Card 03, The Nested World: assembly (checkpoint r1, repair round 1)
+# Card 03, The Nested World: assembly (branch-global, pacing repair after the global critics)
 
-film.mp4: 1289 frames, 53.71 s, 960x960, 24 fps, H.264 (crf 9.0) + AAC, 7.48 MB. Hard cuts only. Built by `build/film.py` (geometry in `build/geom.py`); audited by `build/audit.py`; ledger and proofs by `build/ledger.py`.
+branch-global/film.mp4: 836 frames, 34.83 s, 960x960, 24 fps, H.264 High (crf 6) + AAC mono, 6.73 MB; -27.6 LUFS, LRA 16.9 LU, peak -2.4 dBFS (measured). Hard cuts only. Built by `branch-global/build/film.py` (inputs read from the card root). Changes, timecoded: changes.md. The B-bar tables below are r1's and were NOT re-run on this branch (build/audit.py and build/ledger.py were not run here); the reserved-zone and end-card frames are the same frames as r1's, re-timed.
 
-Evidence labels: measured / structurally verified / perceptually judged / unknown. Nobody played the film in real time or listened to it. Checkpoint r0 was read from frames by two blind readers, a critic and a rights reviewer; nobody independent has seen r1.
+Evidence labels: measured / structurally verified / perceptually judged / unknown. Nobody played the film in real time or listened to it.
 
-## Sequence
+## Sequence (branch-global; see changes.md for before and after)
 
-| time | id | cell | on screen (perceptually judged from frames) | ledger ids (ledger.json) | SCIONs enacted there |
-|---|---|---|---|---|---|
-| 0:00.00-0:02.00 | H1 | house | Source shot, full frame: a woman from behind holds a keypad remote, facing a television in her room. | src:5c34a4f6 | B20 (establish node) |
-| 0:02.00-0:05.00 | H2 | house | The same shot and the same room. Her hand lifts to the keys and comes down; at each press the picture in the set is replaced (kitchen, then press 1: curtained room, press 2: living room). Wall, chair, telephone, set and woman do not change. | src:5c34a4f6, d2156bef, 491529e4, 1f03935f; matte:house_screen; code:house | B20 xsheet and inset matte, S093 tour steps 3-5, S061 score |
-| 0:05.00-0:07.00 | H3 | house | Hard cut to the cell's paper stage, CLOSE: the set and her two hands with the remote as cut-outs. Presses 3 and 4 (front hall, telephone booth). | src:5c34a4f6, a267fee7, 575666be; layers:house | B20 node network, S093 steps 6-7 |
-| 0:07.00-0:09.50 | H4 | house | Hard cut back to her room. Press 5: the empty dining table. The sixth press finds no room: the screen of the set is bare paper for 36 frames, inside the unchanged room; the hand lifts and hovers. | src:5c34a4f6, 45ace48f; matte:house_screen | S093 step 9 has no legal move; B20 matte node outputs nothing |
-| 0:09.50-0:12.00 | P1 | put | Source shot, full frame: a woman sets a cup on the wheel dish and takes her hand away. | src:163bcd54 | - |
-| 0:12.00-0:18.67 | P2 | put | Hard cut to paper, CLOSE: the black disc with its paper hollow. A hand carries the ochre disc in by its rim, lowers it, draws back, returns, opens; the disc drops, strikes the wall left of the bottom, rocks four times. | src:e617813e; layers:put; code:put | B32 rig, S144 runtime (grab, move, release, refusal check), S155 world |
-| 0:18.67-0:20.00 | P3 | put | Hard cut to WIDE: the disc at rest; the card figure with nothing else in frame. | code:put; world | S155 world.json written here |
-| 0:20.00-0:22.83 | R.A | refuse | Run A, two shots: both discs on the ground; the hand takes the ochre disc, carries it over the black one, lets go; it drops and rocks in the hollow. | src:e617813e; code:refuse; world | S226, B54 |
-| 0:22.83-0:23.42 | R.hold | refuse | Hard cut to the identical first frame, held 14 frames: the two discs side by side again, the hand above. | code:refuse | S198 twin start (mean absolute difference 0 before encode) |
-| 0:23.42-0:28.58 | R.B | refuse | Run B, three shots: the hand takes the black disc, sets it on the ochre disc's rim; refused; pressed, lifted and rammed three times; the grip fails, the disc leaves the rim, hits the ground and rolls out left. The ochre disc is left with its middle empty. | src:e617813e; code:refuse | S226 fork at the command tick, S086 instrument, S198 preregistered falsifier |
-| 0:28.58-0:29.79 | R.T1 | refuse | One held-out trial with real round things: the hand mirror with a face goes into the port ring; it fits, drops and strikes. (The cell's two refused trials, a record on the ring and the mirror on a teacup, are cut: neither object could be named from frames.) | src:983d6d92, ce9c888a, e617813e; layers:refuse | S086 held-out trial (one of three shown), B54 |
-| 0:29.79-0:32.29 | T.src | turn | Source shot, full frame: a woman cranks a film rewind. | src:77a0080e | - |
-| 0:32.29-0:37.71 | T.wide | turn | Hard cut to paper, WIDE: her fist in a paper sleeve cranks a pulley; a chain rolls the black disc along the ground. Gentle crank and brake: the ochre disc lags, rides up the wall, swings back, settles. The hard crank begins. | src:77a0080e; layers:turn; code:turn; frames:turn_r1 | B44 planes, S179 scene (derived edit list), S226 retained world at tick 118 |
-| 0:37.71-0:41.04 | T.close | turn | Hard cut to CLOSE 12 ticks into the hard crank: the ochre disc, about half the frame wide, goes once round the inside after the brake and settles at the bottom. The hand is out of frame here. | code:turn; frames:turn_r1 | S226 same world, other camera |
-| 0:41.04-0:41.79 | L.A | look-in | Source shot, full frame: a truck wheel rolls past behind a round port. | src:ce9c888a | - |
-| 0:41.79-0:42.33 | L.B1 | look-in | Hard cut to paper: three port rings nested at the bottom, their openings empty, as the camera goes in (13 frames). | src:ce9c888a; layers:look-in | B5 planes |
-| 0:42.33-0:44.88 | L.B2 | look-in | Hard cut: a hand mirror alone on bare paper, a face moving in its glass, approached until the glass is most of the frame. (The cell's reveal of the face from behind the innermost ring is cut: r0 readers took it for something filling the empty centre.) | src:983d6d92; layers:look-in | B5 planes, S117 spans |
-| 0:44.88-0:48.71 | L.C | look-in | Hard cut inside the glass to a wooden box camera's dark lens; a hand comes in with a white cap and puts it on. | src:7102b861 | S122 shot record, S117 |
-| 0:48.71-0:53.71 | E | end | Hard cut: the rest figure from world.json where the cap was. Black, paper, ochre, paper; nothing else, fixed for the whole 5 s. From 20 frames in, the plate's type is laid piece by piece, one cut piece every 2 frames on a hard step: "03 THE NESTED WORLD", "in other worlds", "A world within a world." Hard out. | world; plate | S155 (state reused), editor |
+| time | id | on screen (judged from frames) | cell frames |
+|---|---|---|---|
+| 0:00.00-0:01.50 | H1 | woman from behind with keypad remote, facing a television | house 12-47 |
+| 0:01.50-0:04.50 | H2 | her room stays; presses 1-2 change the room in the set | house 48-119 |
+| 0:04.50-0:06.50 | H3 | paper CLOSE: set and hands as cut-outs, presses 3-4 | house 120-167 |
+| 0:06.50-0:09.00 | H4 | her room: press 5, then the sixth press finds bare paper in the set | house 168-227 |
+| 0:09.00-0:10.79 | P2a | paper CLOSE: hand carries the ochre disc in and lowers it | put 68-110 |
+| 0:10.79-0:12.88 | P2b | same shot (hesitation removed at a matched frame): opens, drop, strike, rock | put 134-183 |
+| 0:12.88-0:13.29 | R.hold | reset tableau: both discs on the ground, the hand above (10 frames) | refuse 68 x10 |
+| 0:13.29-0:18.21 | R.B | the black disc onto the ochre disc's hollow: refused, pressed, rolls off left; the ochre middle is left empty | refuse 68-185 (re-rendered, hollow steadied as in r1) |
+| 0:18.21-0:19.46 | T.src | woman cranks a film rewind | turn source 0-29 |
+| 0:19.46-0:22.96 | T.wide | paper WIDE: fist cranks the pulley, the ochre lags, rides up, swings back | turn 0-83 |
+| 0:22.96-0:25.04 | T.close | CLOSE in the hard crank: once round, large | turn 130-179 |
+| 0:25.04-0:25.58 | L.B1 | three port rings nested, openings empty, camera going in | look-in 18-30 |
+| 0:25.58-0:26.17 | L.C1 | a ring opens round the lens | look-in 139-152 |
+| 0:26.17-0:28.42 | L.C2 | lens, hand brings the white cap, cap on | look-in 164-217 |
+| 0:28.42-0:34.83 | E | rest figure; plate type laid one piece per frame from 0:28.92; full card from 0:30.79, held 4.04 s; sound fades over the last 0.75 s | handmade + plate |
+
+## r1 notes (kept for history; the r1 sequence is in ../assembly.md)
 
 ## What repair round 1 changed
 

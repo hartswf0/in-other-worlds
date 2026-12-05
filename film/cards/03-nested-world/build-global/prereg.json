@@ -1,0 +1,16 @@
+{
+ "scion": "S198 Discriminating Experiment Engine",
+ "written": "2026-12-04, before build/film.py existed and before any frame of film.mp4 was rendered",
+ "hypothesis": "H: in the film the same world takes either command, and the two runs of the twin (cell refuse, run A and run B) differ only by the command and end differently.",
+ "rival": "R: the twin is two unrelated drawings; either the starts differ, or the ends are the same state shown twice.",
+ "prediction": "On the frames assembled into the film (pre-encode), the first frame of run A and the first frame of run B are identical (mean absolute difference 0). At the last frame of each run in the film, run A has the ochre disc centre inside the black hollow at rest distance (within 1.5 px of R_hollow - r_ochre) and run B has the black disc centre off frame or further than its own radius from the ochre disc, with the ochre middle holding only paper.",
+ "falsifiers": [
+  "F1: mean absolute difference between the two first frames > 0 on the assembled pre-encode frames: B2 fails.",
+  "F2: final logged states of A and B put the same disc inside the same hollow (same outcome): B2 fails.",
+  "F3: in the film's cut, the frames between rim contact and the roll-off show fewer than 12 frames of the hand bearing (trace mode 'bearing'): the press clause of B2 fails.",
+  "F4: the editor's cut removes the frames in which the disc leaves the rim, so that the roll-off begins across a cut: reported as refusal-in-the-edit, B2 fails on that clause."
+ ],
+ "control": "Decoded first frames of A and B from film.mp4 are compared as well; a non-zero difference there is codec loss and is reported separately, not counted as F1.",
+ "inconclusive": "Whether blind readers describe both outcomes: this agent has no blind reader; reported as unknown, not as confirmed.",
+ "cause_tests": "Before assembly each cell gets a silent textless strip of its cause frames at full rate (build/cause_strips.py -> frames-cause/<cell>.jpg) and the editor writes what the strip shows without the cell report; the editor has read the cell reports, so this is not blind and is labelled perceptually judged, non-blind."
+}

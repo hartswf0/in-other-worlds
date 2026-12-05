@@ -1,0 +1,334 @@
+{
+ "sample_rate": 48000,
+ "replacements": [
+  {
+   "where": "house 0-2.0 s (source shot)",
+   "with_": "clip 5c34a4f6 own track 12.80-14.80 s (least voiced 2 s window), level matched",
+   "voiced_before": 0.32653061224489793,
+   "voiced_after": 0.04081632653061224,
+   "sync": "lost"
+  },
+  {
+   "where": "turn 1.05-2.5 s (source shot)",
+   "with_": "clip 77a0080e own track 0.234-1.034 s repeated",
+   "voiced_before": 0.5,
+   "voiced_after": 0.0,
+   "sync": "lost after 1.05 s"
+  },
+  {
+   "where": "look-in 5.75-9.58 s (cap shot)",
+   "with_": "clip 7102b861 own track 4.40-8.23 s (least voiced window), level matched",
+   "voiced_before": 0.22105263157894736,
+   "voiced_after": 0.042105263157894736,
+   "sync": "lost"
+  },
+  {
+   "where": "look-in cell frames 18-31 (film L.B1)",
+   "with_": "clip 7102b861 own track 12.35-13.45 s (tail hum, no formant stacks seen), palindromed, level matched",
+   "voiced_before": 0.3076923076923077,
+   "voiced_after": 0.15384615384615385,
+   "sync": "lost"
+  },
+  {
+   "where": "look-in cell frames 139-153 (film L.C1)",
+   "with_": "clip 7102b861 own track 12.35-13.45 s (tail hum, no formant stacks seen), palindromed, level matched",
+   "voiced_before": 0.21428571428571427,
+   "voiced_after": 0.14285714285714285,
+   "sync": "lost"
+  },
+  {
+   "where": "look-in cell frames 164-218 (film L.C2)",
+   "with_": "clip 7102b861 own track 12.35-13.45 s (tail hum, no formant stacks seen), palindromed, level matched",
+   "voiced_before": 0.03571428571428571,
+   "voiced_after": 0.10714285714285714,
+   "sync": "lost"
+  },
+  {
+   "where": "house cell 2.0-9.5 s (film H2-H4): the six inner rooms' sound",
+   "with_": "each room clip's least voiced 1.0 s window of its own track; handmade clicks as in the cell; rooms that kept voiced frames and the cell floor dropped (the bed remains)",
+   "rooms": [
+    {
+     "clip": "d2156bef",
+     "window_s": [
+      5.5,
+      6.5
+     ],
+     "voiced": 0.0,
+     "used": true
+    },
+    {
+     "clip": "491529e4",
+     "window_s": [
+      7.4,
+      8.4
+     ],
+     "voiced": 0.25,
+     "used": false
+    },
+    {
+     "clip": "1f03935f",
+     "window_s": [
+      1.25,
+      2.25
+     ],
+     "voiced": 0.20833333333333334,
+     "used": false
+    },
+    {
+     "clip": "a267fee7",
+     "window_s": [
+      7.95,
+      8.95
+     ],
+     "voiced": 0.0,
+     "used": true
+    },
+    {
+     "clip": "575666be",
+     "window_s": [
+      17.0,
+      18.0
+     ],
+     "voiced": 0.08333333333333333,
+     "used": false
+    },
+    {
+     "clip": "45ace48f",
+     "window_s": [
+      0.75,
+      1.75
+     ],
+     "voiced": 0.125,
+     "used": false
+    }
+   ],
+   "voiced_before": 0.29411764705882354,
+   "voiced_after": 0.0,
+   "sync": "lost (room tone, not the room under the picture)"
+  }
+ ],
+ "segments": [
+  {
+   "id": "H1",
+   "t": [
+    0.0,
+    1.5
+   ],
+   "stem": "house",
+   "cell_s": [
+    0.5,
+    2.0
+   ],
+   "rms_db": -27.567726135253906,
+   "floor_db": -39.76407241821289,
+   "voiced_fraction": 0.0
+  },
+  {
+   "id": "H2",
+   "t": [
+    1.5,
+    4.5
+   ],
+   "stem": "house",
+   "cell_s": [
+    2.0,
+    5.0
+   ],
+   "rms_db": -32.386173248291016,
+   "floor_db": -180.0,
+   "voiced_fraction": 0.0
+  },
+  {
+   "id": "H3",
+   "t": [
+    4.5,
+    6.5
+   ],
+   "stem": "house",
+   "cell_s": [
+    5.0,
+    7.0
+   ],
+   "rms_db": -30.680435180664062,
+   "floor_db": -180.0,
+   "voiced_fraction": 0.0
+  },
+  {
+   "id": "H4",
+   "t": [
+    6.5,
+    9.0
+   ],
+   "stem": "house",
+   "cell_s": [
+    7.0,
+    9.5
+   ],
+   "rms_db": -45.45142364501953,
+   "floor_db": -180.0,
+   "voiced_fraction": 0.0
+  },
+  {
+   "id": "P2a",
+   "t": [
+    9.0,
+    10.792
+   ],
+   "stem": "put",
+   "cell_s": [
+    2.8333333333333335,
+    4.625
+   ],
+   "rms_db": -36.39015579223633,
+   "floor_db": -43.675210571289064,
+   "voiced_fraction": 0.0
+  },
+  {
+   "id": "P2b",
+   "t": [
+    10.792,
+    12.875
+   ],
+   "stem": "put",
+   "cell_s": [
+    5.583333333333333,
+    7.666666666666667
+   ],
+   "rms_db": -37.34686279296875,
+   "floor_db": -43.06699485778809,
+   "voiced_fraction": 0.019230769230769232
+  },
+  {
+   "id": "R.B",
+   "t": [
+    13.292,
+    18.208
+   ],
+   "stem": "refuse",
+   "cell_s": [
+    2.8333333333333335,
+    7.75
+   ],
+   "rms_db": -16.716941833496094,
+   "floor_db": -30.34270477294922,
+   "voiced_fraction": 0.05737704918032787
+  },
+  {
+   "id": "T.src",
+   "t": [
+    18.208,
+    19.458
+   ],
+   "stem": "turn",
+   "cell_s": [
+    0.0,
+    1.25
+   ],
+   "rms_db": -30.0046443939209,
+   "floor_db": -32.05865268707275,
+   "voiced_fraction": 0.0
+  },
+  {
+   "id": "T.wide",
+   "t": [
+    19.458,
+    22.958
+   ],
+   "stem": "turn",
+   "cell_s": [
+    0.0,
+    3.5
+   ],
+   "rms_db": -30.209638595581055,
+   "floor_db": -32.99254875183105,
+   "voiced_fraction": 0.0
+  },
+  {
+   "id": "T.close",
+   "t": [
+    22.958,
+    25.042
+   ],
+   "stem": "turn",
+   "cell_s": [
+    5.416666666666667,
+    7.5
+   ],
+   "rms_db": -39.35182189941406,
+   "floor_db": -44.860613632202146,
+   "voiced_fraction": 0.0
+  },
+  {
+   "id": "L.B1",
+   "t": [
+    25.042,
+    25.583
+   ],
+   "stem": "look-in",
+   "cell_s": [
+    0.75,
+    1.2916666666666667
+   ],
+   "rms_db": -33.91230010986328,
+   "floor_db": -34.86995391845703,
+   "voiced_fraction": 0.15384615384615385
+  },
+  {
+   "id": "L.C1",
+   "t": [
+    25.583,
+    26.167
+   ],
+   "stem": "look-in",
+   "cell_s": [
+    5.791666666666667,
+    6.375
+   ],
+   "rms_db": -33.30168914794922,
+   "floor_db": -33.70198440551758,
+   "voiced_fraction": 0.07142857142857142
+  },
+  {
+   "id": "L.C2",
+   "t": [
+    26.167,
+    28.417
+   ],
+   "stem": "look-in",
+   "cell_s": [
+    6.833333333333333,
+    9.083333333333334
+   ],
+   "rms_db": -35.737335205078125,
+   "floor_db": -36.58519439697265,
+   "voiced_fraction": 0.10714285714285714
+  }
+ ],
+ "cell_gain_db": {
+  "house": -2.885,
+  "put": -6.660770416259766,
+  "refuse": -3.0,
+  "turn": -6.0644615173339815,
+  "look-in": -14.0
+ },
+ "cell_floor_db_before_gain": {
+  "house": -180.0,
+  "put": -36.339229583740234,
+  "refuse": -27.34270477294922,
+  "turn": -36.93553848266602,
+  "look-in": -22.92583122253418
+ },
+ "bed": {
+  "clip": "156dc09e All My Babies (1953) 0.3-9.3 s",
+  "gain_db": 14.261474609375,
+  "level_db": -37.343936920166016,
+  "voiced_fraction": 0.0,
+  "palindrome_period_s": 18.0,
+  "note": "room tone bridge across every cut; the only sound under the end card; hard out"
+ },
+ "end_fade_s": 0.75,
+ "peak_before_scale": 0.7432454824447632,
+ "min_100ms_rms_db": -75.77615356445312,
+ "max_100ms_rms_db": -9.195328712463379,
+ "longest_run_below_-60dB_s": 0.2
+}
