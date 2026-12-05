@@ -1,0 +1,171 @@
+{
+ "card": {
+  "number": "10",
+  "name": "The Constellation",
+  "sentence": "Many worlds, in relation.",
+  "plate": "field-atlas/media/V057.webp",
+  "ref": "ref/card.png",
+  "counterpart": "ref/card-b.png (V059 has no Constellation; nearest is 10 The Common Ground, 'Other worlds illuminate this one.')",
+  "geometry": "ref/geometry.json"
+ },
+ "frozen": "Written by the director on 2026-12-05. Fixed, together with ref/geometry.json. Makers propose changes in amendments.md and keep working to this bar.",
+ "thesis": "Four groups of people from four unrelated films, at four very different sizes, each lay hands on one and the same line: firemen haul it, a hand with a marker draws it, a small child presses a palm to it, a policeman's raised hand halts it. The line is a simulated springy band (a closed chain with stretch and bending stiffness), handmade in code; it is round only while all four hold it, and what any one of them does to it arrives, computed frame by frame, in the hands of the other three. One lets go and the ring springs out of true and throws the others; the hand returns and it rounds. Nobody stands in the middle and the middle stays bare paper. What remains is the card: one line, four unequal worlds on it, nothing else joining them.",
+ "marks": [
+  "95 Put different forms in one space without one rule over them",
+  "93 Share a point of contact without sharing a voice",
+  "82 Take one piece away and watch the whole field change",
+  "80 Leave a difference standing instead of resolving it",
+  "62 Hold a place open without filling it",
+  "89 Arrange the same parts into a different order",
+  "60 Find the one joint everything depends on, and move it (here: every one of the four is that joint)"
+ ],
+ "otherwise": "Whether the ring holds. The band's shape is computed each frame from where the four pairs of hands are and whether each is gripping; it is a circle only when all four grip at their card positions. In cell C the smallest holder turns away and takes its hand off: over about a second the band springs out of round toward the gap, and the three remaining groups are displaced by the computed reaction at their grips (the firemen go back on their heels). The same hand comes back and the band rounds. The viewer sees it could go otherwise because both outcomes are shown with the same bodies on the same line, and because in cell B the drawn line first fails to close. The outcome is read from simulation state logged per frame, not chosen by the editor. A second thing that could be otherwise, the order of the worlds round the ring, is counted exactly (6 circular orders) and one alternative is rendered in cell D.",
+ "defining_beat": "Cell C, about 31 to 37 s. Close: the near fireman's two hands and braced body, at least a third of frame height, heave the line for 2 s or more, the line moving with his hands in every frame. Cut wide to the card's framing: the ring is pulled egg-shaped toward him and the three other groups are dragged in along it. Cut close on the smallest holder, large in frame: it turns away and its hand comes off the line. Wide: the ring springs out of true into the gap it left and the firemen go back on their heels. Close again: the hand returns to the line. Wide: the ring is round, four on it, the middle bare.",
+ "aesthetic": "A hauling yard on paper, not a disc-and-cutout tableau. Paper (251,244,232), ink (30,30,24), ochre (185,134,41), green (26,65,59), sampled from ref/card.png. One ink line about 2 card px wide, made in code, drawn as a material band with slight thickness and no shadow. The four worlds are photographic cut-outs kept in their own greys, grain and colour (one source is 1947 black and white, one 2008 colour video, and so on): the difference between them is left standing, never tinted to the palette. Scale is the card's: one group very large, one very small, two between, in the ratio of the disc radii (23.5 : 13.8 : 9.5 : 6.6). The flat colour discs appear only in the last shot, by a hard cut, at the grips' positions. Cuts only; wide (card framing) against close (hands at 6 to 8 times). Type once, in the last shot, in the card's positions. No tint, halftone, grain overlay, vignette, drop shadow or gradient.",
+ "stage_contract": {
+  "world_units": "pixels of ref/card.png",
+  "wide": "card framing: ring centre (179.7,143.6), r 79.2, scaled so the card's 361 px maps to 960",
+  "grips": "W1 49 deg, W2 170 deg, W3 221 deg, W4 320 deg (ccw from east) on the ring",
+  "band": "closed chain of >=120 nodes, rest shape the card circle, stretch and bending springs, damped; each grip is a constraint that follows the holder's tracked hand point while gripping and is released otherwise; per-frame log of node positions, grip states, reaction force at each grip, roundness (max radial deviation / r)",
+  "holders": "W1 (largest) firemen on a hose, 'Fire and Police Service' 1947, clip a1ae303e; W-marker hand drawing a circle on a board, 'Surviving Forced Landings' 2008, clip 6022db06; W-child toddler with palm on a door who turns away, Ivan Besse collection 1938, clip cd47717f; W-halt policeman's raised arm, 'Duck and Cover' 1951, clip 814e3e9c. Alternates seen on sheets: people passing a load hand to hand ('Inside the Fed' 1994, 9970bcd5), hands across a table ('De Joodsche invalide' 1939, 28329221), hand pressing a button ('Key to Our Horizons' 1952, 7102b861). Cell C owns the cut-outs and the band (cells/C/stage.py); the other cells import them and do not re-cut.",
+  "sound": "foraged clip sound first, with no intelligible sentence repeated and no stretch of 1 s or more used twice; handmade: the band is also a string, each of the four arcs (121, 51, 99, 89 deg) sounding a synthesized pitch inversely proportional to its current length, struck when a grip acts, so the chord detunes when the ring is out of round"
+ },
+ "acceptance": [
+  {
+   "id": "B1",
+   "kind": "blocking",
+   "evidence": "perceptually judged",
+   "text": "Relation is enacted, not captioned: shown the film silent, at least two of three fresh readers say unprompted that the separate groups are all holding or touching one line and that when one group pulls or lets go the others are moved. No arrow, label, chord line or explanatory type appears anywhere; type only in the last shot in the card's positions."
+  },
+  {
+   "id": "B2",
+   "kind": "blocking",
+   "evidence": "measured",
+   "text": "It could go otherwise and is seen to: the per-frame band log shows roundness deviation under 2% of r while four grips hold, over 12% for at least 18 consecutive frames after one grip releases, and under 2% again after it returns; the release and the return are each carried by a body in close shot (decisive hand or body at least a third of frame height for 2 s or more), and the change in the band unfolds over 12 frames or more, never in a cut or a single frame."
+  },
+  {
+   "id": "B3",
+   "kind": "blocking",
+   "evidence": "measured",
+   "text": "The reserved absence stays empty: in every frame where the band is on screen, the region it encloses, shrunk by 6 px at 960, differs from paper (251,244,232) by a mean of less than 4 per channel and contains no pixel belonging to any cut-out, line or type; no figure or object is ever at the ring's centre and nothing but the band joins the groups."
+  },
+  {
+   "id": "B4",
+   "kind": "blocking",
+   "evidence": "structurally verified",
+   "text": "Material is real, cut and animated: every picture element is a GrabCut/cv2 cut-out from a credited archive clip or handmade in code; at least four different source films are on screen together in the wide shots, untinted; each cell has a sequence of 24 or more distinct frames animated frame by frame; no loop of fewer than 24 distinct frames, no dissolves; credits.json and the provenance graph rebuild every shot from source id, time range, mask and transform with no orphan layer."
+  },
+  {
+   "id": "B5",
+   "kind": "blocking",
+   "evidence": "perceptually judged",
+   "text": "It holds beside the card: the last shot, set next to ref/card.png, matches it in ring position and radius (within 3%), disc positions and radii (within 5%), colours (within 12 per channel) and type placement; and in the wide shots the four groups are visibly unequal in size in the card's order and none is larger than a third of the ring's diameter except the largest."
+  },
+  {
+   "id": "B6",
+   "kind": "blocking",
+   "evidence": "perceptually judged",
+   "text": "No ruler: readers asked who is in charge name nobody, or disagree; each of the four is seen at least once as the one whose act moves the others (four views in cell D), and the largest group is itself thrown at least once by the smallest."
+  },
+  {
+   "id": "A1",
+   "kind": "advisory",
+   "evidence": "measured",
+   "text": "Sound is continuous (no gap over 0.5 s below -50 dBFS), no clip audio stretch of 1 s or more occurs twice, and each of the four worlds has its own sound when it acts."
+  },
+  {
+   "id": "A2",
+   "kind": "advisory",
+   "evidence": "measured",
+   "text": "Shot scale varies: no single framing held longer than 8 s; at least a third of running time is close work."
+  },
+  {
+   "id": "A3",
+   "kind": "advisory",
+   "evidence": "structurally verified",
+   "text": "The alternative order of the four worlds round the ring is counted exactly (6 circular orders), simulated for all six, and at least one alternative is rendered and kept beside the selected one."
+  },
+  {
+   "id": "A4",
+   "kind": "advisory",
+   "evidence": "measured",
+   "text": "960x960, 24 fps, H.264 + AAC, 50 to 62 s, under 8 MB; committed folder under 50 MB."
+  }
+ ],
+ "reader_questions": [
+  "How many separate groups of people or things are there, and do they seem to come from the same place and time?",
+  "What, if anything, do they have in common or share?",
+  "Around 30 to 37 seconds something changes. Who does what, and what happens to the others because of it?",
+  "Is anyone or anything in charge? Is there anything in the middle?",
+  "Could it have gone differently? What in the film makes you say so?",
+  "Describe the last image and say how it follows from what came before."
+ ],
+ "intended_reading": "Four unlike groups from different films and times, at very different sizes, all have hold of one line bent into a ring. What one does to the line reaches the others through it: when the firemen heave, the rest are dragged; when the small child lets go, the ring loses its shape and the big men stagger; when the child takes hold again it is round. Nobody is in the middle and nobody is in charge; the middle is empty paper throughout. The last image is that arrangement reduced to a line with four unequal dots on it and the words of the card.",
+ "cells": [
+  {
+   "name": "four-sheets",
+   "time": "0-11 s",
+   "scions": [
+    "B4",
+    "S120",
+    "S121",
+    "S046"
+   ],
+   "task": "Opening. The four worlds before any relation, as a fast cut-paper atlas: 28 to 40 cut-outs and frames from the four holder clips (hands, helmets, a marker tip, a child's palm, a raised arm, and each world's own piece of line: hose, ink stroke, door edge, kerb), each world on its own sheet of paper at its own scale, hard cuts in a rhythm with two deliberate holds (the firemen's grip; the child's palm). S120: keep an image-ID table and build three recorded arrangements of the same cut-outs (by film, by kind of touch, by size), all three used on screen, with every cut-out's movement between arrangements tracked. S121: every fragment carries its source time range; the fragment record is kept separate from the three arrangements; say which fragments were left unassigned. S046: the same clip intervals under two taggings (kind of touch versus scale) yield two different cutting orders by an explicit rule; both orders are rendered and one is used. B4 Mouris: recurrence of the motif 'a hand on a line' makes the density legible; foraged clip sound cut with the picture. The cell ends on the four pieces of line lying apart, not joined. No ring yet; nothing in the middle because there is no middle yet.",
+   "proof": "B4: a 10 s torrent of 25 to 50 images with two holds in which a silent viewer can name the recurring thing (hands on a line) after one pass; source references kept for every image (the spoken-word pivot is not enacted, see not_enacted). S120: image identity and position tracked across three arrangements, with the abandoned placements listed. S121: excerpt provenance and arrangements stored as separate records; no fragment without a source span. S046: an audit table showing the same clips produce two different montage orders under two taggings."
+  },
+  {
+   "name": "drawn-trail",
+   "time": "11-23 s",
+   "scions": [
+    "B18",
+    "S118",
+    "S095"
+   ],
+   "task": "The line is drawn and comes up short. The marker hand (cut frame by frame from 'Surviving Forced Landings', arm large in frame) draws the ring: handmade ink appears exactly at the tracked marker tip in each frame and nowhere ahead of it. The stroke passes through the place of each world in turn, and each world's own piece of line (hose, door edge, kerb) is taken up into it as the tip reaches it. The arm's reach, as it is in the footage, ends; the stroke stops short across the longest arc (the 121 degree side between W2 and W1) and the hand goes back for another try and stops at the same place. The line is open and the open end sags (the band simulation is already live with one free end). S118: the stroke is a recorded trail of edges item to item (source location, edge, revision) that can be replayed and branched; replay it from the log to reproduce the shot, and keep the branch drawn the other way round. S095: the same four tokens read clockwise and anticlockwise give different sequences of touch; both traversals are stored, one is on screen, and the shot shows the token order mattering (which world's line piece is picked up first changes where the stroke runs out). B18 Cartoon Saloon: the hand keeps its photographic identity at every pose, the handmade stroke has one authored line quality throughout, and replacement frames are cut where interpolation would smear the hand; a style contract for line weight and colour is written and checked.",
+   "proof": "S118: the trail replays from its log to the same frames (hash-equal stroke geometry) and a branch exists. S095: two traversals of the same four tokens recorded with their different outcomes; nothing claimed about authorial intent. B18: at every sampled frame the ink end lies within 6 px of the tracked marker tip and never ahead of it; line weight constant within 10%; a silent reader says the hand is drawing the line and that it does not close."
+  },
+  {
+   "name": "held-ring",
+   "time": "23-39 s",
+   "scions": [
+    "B20",
+    "B26",
+    "S195",
+    "S269"
+   ],
+   "task": "The defining cell. Owns cells/C/stage.py: the cut-outs of all four holders, their tracked hand points, and the band simulation. The firemen take the open end and haul; the line closes into a ring through the four grips. Then the defining beat as written in plan.json: heave close, drag wide, the child lets go close, the ring springs out and throws the firemen wide, the hand returns close, round wide. B20 Toon Boom: a written node graph (pegs per holder, drawing substitutions from the cut frame sequences, exposure sheet at 24 fps, anchors at the grips) from which the shot renders and to which a revision can be localized. B26 PixiJS: enacted as a Python scene graph, not on a GPU: containers, per-layer transform matrices, alpha masks, z-order and pivot contracts asserted per frame, render time and memory measured. S195: the four holders are four different operators on one shared state (HAUL moves the grip along and outward, MARK extends the line, PRESS holds a point, HALT pins a point); run the matched ablations (each operator removed in turn, and all four alone) and log what each contributes; no operator reads another's state except through the band. S269: count exactly the 16 hold/release configurations and the 6 circular orders, simulate all 96, record which are round, which are stable but deformed and which collapse; say which few are rendered. The centre stays bare paper in every frame, including while the ring is deformed.",
+   "proof": "B20: no broken node dependencies; substitution drawings align to the grip anchors within 4 px; the scene re-renders identically from the package. B26: z-order and pivot assertions true in every frame; frame time and peak memory reported as measured; masks crisp at 960. S195: ablation table in which removing any one operator changes the ring's roundness by more than 12%, with the holders coupled only through the band. S269: exact integer counts (16, 6, 96) with the simulated outcome of each and the rendered subset named separately from the counted space. Scene: bar B2 and B3 pass on this cell's log and frames; a silent reader says who let go and what happened to the others."
+  },
+  {
+   "name": "four-views",
+   "time": "39-52 s",
+   "scions": [
+    "B53",
+    "S248",
+    "S233",
+    "S012"
+   ],
+   "task": "One moment, four viewpoints, and one variant. The same simulated interval (one heave travelling round the ring, from the cell C log, same timebase) is shown four times in close shot, once from each world's place on the ring, so that each of the four is seen receiving what another did and each is seen once as the one who acts: the policeman's arm halts the travelling bulge; the marker hand is dragged off its line; the child's arm is pulled straight; the firemen are thrown by the child. S248: a table of the four views with capture time on the shared simulation clock, viewpoint and event relation; an alternative selection from the same interval is cut and kept; nothing is shown that the log does not contain. S233: one variant arrangement, the same four worlds in a different circular order, is rendered for 2 to 3 s as a hard-cut alternative and behaves differently (the heave reaches the child before the policeman can halt it); the difference is recorded as a comparison, not explained on screen. S012: write the film's four worlds as an installation graph (work id, what each needs from the band to operate, what it supplies, what fails without it) from which the variant was generated; the absent thing, a centre, is recorded as absent. B53 Atlanta: in one shot an unmodified rectangular archive frame of the firemen is shown as found, then the paper cut-out steps out of it over its edge, so the documentary source and the new animation are distinguishable; source timecodes and stated context kept, no invented place or event.",
+   "proof": "S248: the selected four-view sequence and one alternate selection from the same logged interval both exist and are compared; every view maps to logged frames. S233: the variant order produces a measurably different outcome in the log and the comparison is kept without claiming lineage. S012: the installation graph regenerates both the selected and the variant arrangement and lists what fails when a world is absent. B53: the unmodified archive segment is distinguishable from the animation in the frames; source and timecode accurate; no fabricated attribution. Scene: bar B6 is met by this cell's frames."
+  }
+ ],
+ "editor_scions": [
+  "B54",
+  "S183",
+  "S215",
+  "S273",
+  "S198",
+  "S274",
+  "B29",
+  "B31"
+ ],
+ "editor_task": "Assemble by hard cuts: A 0-11, B 11-23, C 23-39, D 39-52, then the end card 52-58 s: a hard cut from the last wide shot to the handmade card (ring, four flat discs at the grips' positions in the card's colours and radii, the card's type in its positions), held clean. Sound: one continuous track from the cells' foraged clip sound plus the handmade arc pitches; check that no stretch of 1 s or more repeats and that no narration sentence loops. B54 Provenance Graph and S183 Derivation Ledger: ledger.json with content hashes, source ids, time ranges, masks, operations and parent links for every layer, and a rebuild of one final shot from the ledger alone. S215 Chain of Reference: chain.json from each on-screen element back to its archive page and from each bar condition to the frames or log lines that support it. S273 Constraint Proof Studio: run the measured bar conditions (B2, B3, B5 geometry, A1, A2, A4) as scripts and store the outputs. S198 Discriminating Experiment Engine: the silent, textless frame-run test of each cause (heave, let go, return) on fresh readers before assembly, and the three-reader test of B1 and B6 after. S274: the cell briefs in plan.json are the instruction set; record where a cell departed from its brief. B29 GrabCut and B31 alpha matting are used by every cell for cutting; say in the ledger that no SAM model was used. Encode 960x960, 24 fps, H.264 + AAC, under 8 MB. Write credits.json in the required form.",
+ "not_enacted": [
+  "B30 SAM 2: no SAM model is installed; all segmentation is cv2.grabCut with hand-set rectangles and matte clean-up, and the ledger says so.",
+  "B4 Mouris, in part: its proof scene needs a voice pivoting between three meanings of one word. No text-to-speech is allowed and no cached clip is known to speak the needed word, so the spoken autobiography is not enacted; the image torrent, recurrence, rhythm slots and two holds are.",
+  "B26 PixiJS, in part: no GPU, browser runtime, touch targets or mobile profiling here. Its scene graph, transform, mask, pivot and z-order contracts are enacted in Python and timed; the JavaScript engine itself is not run.",
+  "S120, S121, S012, S233, S095, S118, S248, in part: each is run on this film's own corpus (four clips, their cut-outs, the band log). None of their historical reconstructions (Warburg's panels, the Arcades convolutes, the 1968 exhibition checklist, the Variantology essays, Calvino's card layouts, Bush's text, Claerbout's photographs) is attempted, and nothing in the film is claimed as evidence about those works.",
+  "S195, in part: the operators are four small deterministic procedures coupled through one simulation, with ablations. No claim is made about cognition or about independent agents."
+ ]
+}

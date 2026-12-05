@@ -1,0 +1,194 @@
+{
+ "kind": "installation graph (S012), run on this film only; no claim about the 1968 exhibition",
+ "slots": [
+  {
+   "slot": "W1",
+   "angle_deg": 410.0,
+   "node": 96
+  },
+  {
+   "slot": "W2",
+   "angle_deg": 170.0,
+   "node": 0
+  },
+  {
+   "slot": "W3",
+   "angle_deg": 220.0,
+   "node": 20
+  },
+  {
+   "slot": "W4",
+   "angle_deg": 320.0,
+   "node": 60
+  }
+ ],
+ "works": [
+  {
+   "work_id": "W-fire",
+   "operator": "HAUL",
+   "clip": "a1ae303e",
+   "film": "Fire and Police Service (1947)",
+   "disc": "W1",
+   "disc_r": 23.5,
+   "needs_from_band": "a point of the band in the hand, and something on the far side that does not give (it hauls against the others)",
+   "supplies_to_band": "displacement: carries its point outward (the heave); a heavy compliant hold"
+  },
+  {
+   "work_id": "W-mark",
+   "operator": "MARK",
+   "clip": "6022db06",
+   "film": "Surviving Forced Landings (2008)",
+   "disc": "W2",
+   "disc_r": 9.5,
+   "needs_from_band": "both ends of the line within reach of one hand",
+   "supplies_to_band": "the join: carries the end to the start and holds them together; pays out line while taut"
+  },
+  {
+   "work_id": "W-child",
+   "operator": "PRESS",
+   "clip": "cd47717f",
+   "film": "Ivan Besse collection, Britton, South Dakota (1938)",
+   "disc": "W3",
+   "disc_r": 6.6,
+   "needs_from_band": "a point to lay a palm on",
+   "supplies_to_band": "a light hold on one point, which it can take away"
+  },
+  {
+   "work_id": "W-halt",
+   "operator": "HALT",
+   "clip": "814e3e9c",
+   "film": "Duck and Cover (1951)",
+   "disc": "W4",
+   "disc_r": 13.8,
+   "needs_from_band": "a point to stop",
+   "supplies_to_band": "an absolute pin: takes the reaction and does not yield"
+  }
+ ],
+ "relation": {
+  "id": "band",
+  "what": "one closed chain of 144 segments; the only edge type in the graph",
+  "edges": "each work is joined to its two neighbours along the band and to nothing else"
+ },
+ "absent": [
+  {
+   "id": "centre",
+   "status": "absent",
+   "evidence": "no work, slot, node or edge in this graph has the ring centre as an endpoint; the renderer measures the enclosed region per frame (checks.json)"
+  }
+ ],
+ "constraint": "MARK stays in slot W2 because the band begins and ends there (stage.py joins node 0 to node 144); with one work fixed, the 3! = 6 placements of the other three are exactly the 6 circular orders of four works",
+ "selected": {
+  "W1": "HAUL",
+  "W2": "MARK",
+  "W3": "PRESS",
+  "W4": "HALT"
+ },
+ "generated": {
+  "arrangements": [
+   {
+    "name": "fire-mark-child-halt",
+    "order": {
+     "W1": "HAUL",
+     "W2": "MARK",
+     "W3": "PRESS",
+     "W4": "HALT"
+    }
+   },
+   {
+    "name": "fire-mark-halt-child",
+    "order": {
+     "W1": "HAUL",
+     "W2": "MARK",
+     "W3": "HALT",
+     "W4": "PRESS"
+    }
+   },
+   {
+    "name": "child-mark-fire-halt",
+    "order": {
+     "W1": "PRESS",
+     "W2": "MARK",
+     "W3": "HAUL",
+     "W4": "HALT"
+    }
+   },
+   {
+    "name": "child-mark-halt-fire",
+    "order": {
+     "W1": "PRESS",
+     "W2": "MARK",
+     "W3": "HALT",
+     "W4": "HAUL"
+    }
+   },
+   {
+    "name": "halt-mark-fire-child",
+    "order": {
+     "W1": "HALT",
+     "W2": "MARK",
+     "W3": "HAUL",
+     "W4": "PRESS"
+    }
+   },
+   {
+    "name": "halt-mark-child-fire",
+    "order": {
+     "W1": "HALT",
+     "W2": "MARK",
+     "W3": "PRESS",
+     "W4": "HAUL"
+    }
+   }
+  ],
+  "selected": "fire-mark-child-halt",
+  "variant": "halt-mark-fire-child",
+  "variant_rule": "of the five other circular orders, the one whose logged shift of the hauler's node (frame before the palm comes off to frame before it returns) differs most from the selected order's"
+ },
+ "ablations": [
+  {
+   "absent": "W-fire",
+   "operator": "HAUL",
+   "joined": true,
+   "outcome": "SPRUNG",
+   "roundness_before_heave": 0.45384203530948514,
+   "roundness_with_all_four": 0.011868224732404042,
+   "round_peak_from_heave_on": 0.545994102202542,
+   "what_fails": "nothing is hauled: no heave travels, peak deviation 54.6% of r"
+  },
+  {
+   "absent": "W-mark",
+   "operator": "MARK",
+   "joined": false,
+   "outcome": "OPEN",
+   "roundness_before_heave": 0.28991964325696656,
+   "roundness_with_all_four": 0.011868224732404042,
+   "round_peak_from_heave_on": 0.28390519658685814,
+   "what_fails": "no one brings the end to the start: the line is never a ring (joined=False)"
+  },
+  {
+   "absent": "W-child",
+   "operator": "PRESS",
+   "joined": true,
+   "outcome": "SPRUNG",
+   "roundness_before_heave": 0.21628169576965647,
+   "roundness_with_all_four": 0.011868224732404042,
+   "round_peak_from_heave_on": 0.21192046330946138,
+   "what_fails": "nobody can let go: the ring is never released; peak deviation 21.2% of r, outcome SPRUNG"
+  },
+  {
+   "absent": "W-halt",
+   "operator": "HALT",
+   "joined": true,
+   "outcome": "SPRUNG",
+   "roundness_before_heave": 0.09018845281957255,
+   "roundness_with_all_four": 0.011868224732404042,
+   "round_peak_from_heave_on": 0.31463110786460513,
+   "what_fails": "nothing stops the heave: peak deviation 31.5% of r, outcome SPRUNG"
+  }
+ ],
+ "stage": {
+  "path": "cells/held-ring/build/stage.py",
+  "sha256": "c2a0963cb255aaf084cf05b8710781e0b814c55fcf59d07b89e1fb47491e549e",
+  "read_at_build_start": true
+ }
+}

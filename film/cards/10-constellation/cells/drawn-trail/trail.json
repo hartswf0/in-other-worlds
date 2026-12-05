@@ -1,0 +1,278 @@
+{
+ "scion": "S118/S095",
+ "revision": 2,
+ "params": {
+  "VMAX": 3.0,
+  "CX": 179.7,
+  "CY": 143.6,
+  "R": 79.2,
+  "START": 170.0,
+  "WORLDS": {
+   "W1": 49.0,
+   "W2": 170.0,
+   "W3": 221.0,
+   "W4": 320.0
+  },
+  "BAND_DEG": 300.0,
+  "DRAW_END": 156,
+  "LEAD": 12.0,
+  "PULL_RATE": 0.4,
+  "SLIP_STRAIN": 0.115,
+  "RET_AFTER": 13,
+  "RET_LEN": 18,
+  "LIFT_LEN": 8,
+  "S_H": 0.4583333333333333,
+  "PHI0": 218.0,
+  "G": [
+   0.0,
+   0.075
+  ],
+  "KB": 0.13,
+  "KS": 0.8,
+  "DAMP": 0.93
+ },
+ "items": [
+  {
+   "id": "W2",
+   "kind": "token",
+   "token": "marker ink (the stroke itself)",
+   "source": {
+    "clip": "6022db06-27a3-55ab-a513-03d450c8e5d7",
+    "film": "Surviving Forced Landings (2008)",
+    "span_s": [
+     2377.41,
+     2379.28
+    ],
+    "note": "hand source frames 6..62"
+   },
+   "ring_angle": 170.0
+  },
+  {
+   "id": "W3",
+   "kind": "token",
+   "token": "child_door",
+   "source": {
+    "clip": "cd47717f-5187-5c9f-a94b-4336c872ccf6",
+    "time_s": 91.292,
+    "rect_x0y0x1y1": [
+     118,
+     14,
+     254,
+     118
+    ],
+    "frame": 29
+   },
+   "ring_angle": 221.0,
+   "artifact_sha": "3645bcb1462e0711"
+  },
+  {
+   "id": "W4",
+   "kind": "token",
+   "token": "cop_halt",
+   "source": {
+    "clip": "814e3e9c-8cee-567f-a8b8-63531e36fd1b",
+    "time_s": 126.917,
+    "rect_x0y0x1y1": [
+     640,
+     170,
+     1340,
+     560
+    ],
+    "frame": 9
+   },
+   "ring_angle": 320.0,
+   "artifact_sha": "2532fa6f63b1097a"
+  },
+  {
+   "id": "W1",
+   "kind": "token",
+   "token": "men_row",
+   "source": {
+    "clip": "a1ae303e-48f4-5f26-b72f-95387e00539a",
+    "time_s": 550.284,
+    "rect_x0y0x1y1": [
+     60,
+     88,
+     300,
+     216
+    ],
+    "frame": 89
+   },
+   "ring_angle": 49.0,
+   "artifact_sha": "4c4dd87b0da2fa4c"
+  }
+ ],
+ "shown": {
+  "direction": "acw",
+  "frames": 288,
+  "sequence": [
+   "W2",
+   "W3",
+   "W4",
+   "W1"
+  ],
+  "edges": [
+   {
+    "frm": "W2",
+    "to": "W3",
+    "arc_deg": 51.0,
+    "frames": [
+     0,
+     30
+    ],
+    "carried_from_frame": 18,
+    "placed_while": "drawing",
+    "status": "made"
+   },
+   {
+    "frm": "W3",
+    "to": "W4",
+    "arc_deg": 99.0,
+    "frames": [
+     30,
+     81
+    ],
+    "carried_from_frame": 70,
+    "placed_while": "drawing",
+    "status": "made"
+   },
+   {
+    "frm": "W4",
+    "to": "W1",
+    "arc_deg": 89.0,
+    "frames": [
+     81,
+     129
+    ],
+    "carried_from_frame": 117,
+    "placed_while": "drawing",
+    "status": "made"
+   },
+   {
+    "frm": "W1",
+    "to": "W2",
+    "arc_deg": 121.0,
+    "status": "unresolved",
+    "drawn_deg": 61.0,
+    "missing_deg": 60.0
+   }
+  ],
+  "revisions": [
+   {
+    "rev": 1,
+    "slip_frame": 182,
+    "max_travel_deg": 310.8,
+    "stops_at_ring_angle": 120.8
+   },
+   {
+    "rev": 2,
+    "slip_frame": 247,
+    "max_travel_deg": 310.8,
+    "stops_at_ring_angle": 120.8
+   }
+  ],
+  "outcome": {
+   "band_rest_end_ring_angle": 110.0,
+   "last_world_band_reaches_at_rest": "W1",
+   "worlds_band_does_not_reach_at_rest": [],
+   "gap_deg_at_rest": 60.0,
+   "free_tail_hangs_from": "W1",
+   "free_tail_deg": 61.0,
+   "last_token_placed_while": "drawing",
+   "end_world_last_frame": [
+    153.708,
+    83.627
+   ],
+   "end_radial_dev_last_frame": -13.837
+  },
+  "geom_hash": "c1ae3725077bb5cd4a46e47f92a33fbdda399cd0cae50287d1dc8f7f6425cdf2"
+ },
+ "branch": {
+  "direction": "cw",
+  "frames": 340,
+  "sequence": [
+   "W2",
+   "W1",
+   "W4",
+   "W3"
+  ],
+  "edges": [
+   {
+    "frm": "W2",
+    "to": "W1",
+    "arc_deg": 121.0,
+    "frames": [
+     0,
+     62
+    ],
+    "carried_from_frame": 51,
+    "placed_while": "drawing",
+    "status": "made"
+   },
+   {
+    "frm": "W1",
+    "to": "W4",
+    "arc_deg": 89.0,
+    "frames": [
+     62,
+     112
+    ],
+    "carried_from_frame": 100,
+    "placed_while": "drawing",
+    "status": "made"
+   },
+   {
+    "frm": "W4",
+    "to": "W3",
+    "arc_deg": 99.0,
+    "frames": [
+     112,
+     178
+    ],
+    "carried_from_frame": 154,
+    "placed_while": "stretched",
+    "status": "made"
+   },
+   {
+    "frm": "W3",
+    "to": "W2",
+    "arc_deg": 51.0,
+    "status": "unresolved",
+    "drawn_deg": -9.0,
+    "missing_deg": 60.0
+   }
+  ],
+  "revisions": [
+   {
+    "rev": 1,
+    "slip_frame": 223,
+    "max_travel_deg": 327.2,
+    "stops_at_ring_angle": 202.8
+   },
+   {
+    "rev": 2,
+    "slip_frame": 329,
+    "max_travel_deg": 327.2,
+    "stops_at_ring_angle": 202.8
+   }
+  ],
+  "outcome": {
+   "band_rest_end_ring_angle": 230.0,
+   "last_world_band_reaches_at_rest": "W4",
+   "worlds_band_does_not_reach_at_rest": [
+    "W3"
+   ],
+   "gap_deg_at_rest": 60.0,
+   "free_tail_hangs_from": "W4",
+   "free_tail_deg": 90.0,
+   "last_token_placed_while": "stretched",
+   "end_world_last_frame": [
+    130.002,
+    173.058
+   ],
+   "end_radial_dev_last_frame": -21.427
+  },
+  "geom_hash": "3634571b6cd79efb50c8cded9e3d9f30bfa655790bfbdf63d86963e56e539586"
+ },
+ "note": "Edges are associative connections made by the stroke, not factual claims about the source films. The cw branch is stored and replayable; it is not in clip.mp4. Nothing here is claimed about Bush or Calvino."
+}

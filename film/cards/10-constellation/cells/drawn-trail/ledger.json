@@ -1,0 +1,137 @@
+{
+ "cell": "drawn-trail",
+ "card": "10 The Constellation",
+ "segmentation": "cv2.grabCut + colour gates + feathered alpha; SAM 2 not installed and not used",
+ "rebuild": "build/build.sh (cut_hand.py, cut_pieces.py, render.py, trail.py, trail.py --replay, sound.py, checks.py, ffmpeg)",
+ "foraged": [
+  {
+   "id": "6022db06-27a3-55ab-a513-03d450c8e5d7",
+   "title": "Surviving Forced Landings",
+   "year": 2008,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/surviving-forced-landings-f7b25485?clip=6022db06-27a3-55ab-a513-03d450c8e5d7",
+   "start": 2377.21,
+   "end": 2381.61,
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/6022db06-27a3-55ab-a513-03d450c8e5d7.mp4",
+   "what_it_shows": "an arm reaches in from the left and draws a short arrow with a marker on a flip chart on which a circle is already drawn, then withdraws",
+   "used_as": "the marker hand: 57 per-frame cut-outs (clip frames 6..62, 2377.41-2379.28 s), layers/hand/h_NNNN.png, placed at 44 card px per 96 source px; its whole audio track once (0-4.4 s of the cell)"
+  },
+  {
+   "id": "a1ae303e-48f4-5f26-b72f-95387e00539a",
+   "title": "Fire and Police Service",
+   "year": 1947,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/fire-and-police-service-525c31a5?clip=a1ae303e-48f4-5f26-b72f-95387e00539a",
+   "start": 547.314,
+   "end": 552.286,
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/a1ae303e-48f4-5f26-b72f-95387e00539a.mp4",
+   "what_it_shows": "a long row of helmeted men, crouched, arms out, firing pistols (smoke); NOT men hauling a hose as plan.md says",
+   "used_as": "W1's hold on the line: a straight rectangular cut of the row of crouched men (bodies, legs, the nearest pistol hand and smoke are inside the cut), clip frame 89 (550.284 s), source rect x 60-300, y 88-216, layers/pieces/men_row.png, 90 card px wide; 0.9 s of its audio (2.0-2.9 s) when the piece is taken up"
+  },
+  {
+   "id": "814e3e9c-8cee-567f-a8b8-63531e36fd1b",
+   "title": "Duck and Cover",
+   "year": 1951,
+   "author": "via movingimagearchive.com",
+   "license": "Public domain (US Federal Civil Defense Administration film); as listed by movingimagearchive.com, not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/duck-and-cover?clip=814e3e9c-8cee-567f-a8b8-63531e36fd1b",
+   "start": 126.542,
+   "end": 133.667,
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/814e3e9c-8cee-567f-a8b8-63531e36fd1b.mp4",
+   "what_it_shows": "a policeman raises his flat palm to halt traffic; children cross at a corner",
+   "used_as": "W4's hold on the line: a rectangular cut of the policeman with his palm raised to halt, clip frame 9 (126.917 s), source rect x 640-1340, y 170-560 of 1440x1080, layers/pieces/cop_halt.png, 52 card px wide; 0.9 s of its audio (0.3-1.2 s) when the piece is taken up"
+  },
+  {
+   "id": "cd47717f-5187-5c9f-a94b-4336c872ccf6",
+   "title": "[Amateur films: Ivan Besse collection: Britton, South Dakota 1938-39] (Part I)",
+   "year": 1938,
+   "author": "via movingimagearchive.com",
+   "license": "Rights as listed by movingimagearchive.com (largely public domain); not independently verified",
+   "source_url": "https://www.movingimagearchive.com/sources/amateur-films-ivan-besse-collection-britton-south-dakota-1938-39-part-i-24dfd9e6?clip=cd47717f-5187-5c9f-a94b-4336c872ccf6",
+   "start": 90.324,
+   "end": 95.462,
+   "local_path": "/home/user/hartswf0/cineosis-lab/lab/clips/cd47717f-5187-5c9f-a94b-4336c872ccf6.mp4",
+   "what_it_shows": "a toddler with a palm on a dark door turns to the camera; silent (track measured at -57 dBFS)",
+   "used_as": "W3's hold on the line: a rectangular cut of the toddler's head and the palm on the door, clip frame 29 (91.292 s), source rect x 118-254, y 14-118, layers/pieces/child_door.png, 26 card px wide; no sound (track silent)"
+  }
+ ],
+ "handmade": [
+  {
+   "what": "ink line / band",
+   "how": "build/stage.py + build/render.py: flat-ended ribbon polygon 2.0 card px wide, colour (30,30,24), centre line resampled every 0.5 card px, filled at 4x and area-averaged (exact coverage, no edge fattening); while the fist holds it, ink within 8 card px of the tracked tip and beyond it (along the band's end or along the ring) is not drawn; beyond the last world it is a simulated chain (stretch, hinge bending, gravity, damping, free-node speed limit 3 card px/frame; 20 segments)"
+  },
+  {
+   "what": "paper",
+   "how": "flat (251,244,232), sampled from ref/card.png"
+  },
+  {
+   "what": "camera moves",
+   "how": "similarity transforms of one world, paper upright and still in every shot, each camera fixed for the length of its shot: close 3x the card framing, medium 2x and 2.6x, wide = card framing (361 px -> 960). Cuts at frames 38, 66, 100, 132, 188, 221, 252"
+  },
+  {
+   "what": "sound: marker rub, three plucked arc pitches (880, 453.3, 504.3 Hz = 44880/arc degrees), tail string following logged strain, slip snap, sagging pitch, room tone",
+   "how": "build/sound.py, numpy synthesis (Karplus-Strong, sines, filtered noise), driven by framelog.json"
+  },
+  {
+   "what": "style contract",
+   "how": "build/style_contract.json, checked by build/checks.py into checks.json"
+  }
+ ],
+ "derivation": [
+  {
+   "n": 1,
+   "op": "ffmpeg decode clips to PNG frames and 48 kHz mono wav",
+   "out": "sources/drawn-trail/{mk,fire,child,cop}/, *.wav"
+  },
+  {
+   "n": 2,
+   "op": "build/cut_hand.py: clean plate (median of clip frames 80-125), Lab difference seed, cv2.grabCut (mask init, 3 iterations), colour gate to drop the cast shadow, largest component, straight scissor cut 96 src px behind the tip, Gaussian feathered alpha; tip = extreme matte point along the forearm axis. No SAM model is installed; none used.",
+   "out": "layers/hand/h_0006..0062.png, track.json, plate.png"
+  },
+  {
+   "n": 3,
+   "op": "build/cut_pieces.py: axis-aligned rectangular scissor cuts at source resolution (no matting, no rotation, no tint)",
+   "out": "layers/pieces/*.png, pieces.json"
+  },
+  {
+   "n": 4,
+   "op": "build/stage.py: trail engine (schedule, carrying of pieces, band tail simulation, slip rule)",
+   "out": "per-frame state"
+  },
+  {
+   "n": 5,
+   "op": "build/render.py: compose paper < ink < pieces < hand with similarity transforms only (no mirroring; each source pose of the hand held about 4.5 frames, placement interpolated, never cross-faded); pieces reduced by area averaging before placing",
+   "out": "sources/drawn-trail/frames-out/f_0000..0287.png, framelog.json"
+  },
+  {
+   "n": 6,
+   "op": "build/sound.py: mix driven by framelog.json, peak normalised to -2 dBFS before encoding (decoded AAC peak measured -0.92 dBFS)",
+   "out": "sources/drawn-trail/sound.wav, soundlog.json"
+  },
+  {
+   "n": 7,
+   "op": "ffmpeg libx264 crf 17 yuv420p + AAC 160k",
+   "out": "clip.mp4, sheet.jpg"
+  },
+  {
+   "n": 8,
+   "op": "build/trail.py (trail + branch, --replay), build/checks.py",
+   "out": "trail.json, branch_cw_last.png, checks.json"
+  }
+ ],
+ "hashes": {
+  "clip.mp4": "31eee13ba11fdc6c",
+  "clip-r0.mp4": "0f3b97daa65575f7",
+  "trail.json": "93ace38266fdfd3e",
+  "framelog.json": "bb893e58ce36e25a",
+  "checks.json": "f562ba4ddcbb1c97",
+  "layers/pieces/men_row.png": "4c4dd87b0da2fa4c",
+  "layers/pieces/cop_halt.png": "2532fa6f63b1097a",
+  "layers/pieces/child_door.png": "3645bcb1462e0711",
+  "layers/hand/track.json": "b3a3802abea7d0cf",
+  "build/style_contract.json": "90162d805cf2d4e2"
+ },
+ "revision": "r1 (repair after the first critic); r0 is kept as clip-r0.mp4"
+}
