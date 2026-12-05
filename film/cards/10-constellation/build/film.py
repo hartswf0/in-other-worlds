@@ -29,7 +29,7 @@ HOLD = dict(haul=dict(op='HAUL', flip=False, rot=-25.0, height=79.9, src_h=400.0
 ZORD = ['halt', 'mark', 'haul', 'child']
 CUT = json.load(open(f'{LAYD}/cutouts.json')); REC = {w: {d['frame']: d for d in CUT[w]} for w in CUT}
 GOOD = [191, 192, 193, 194, 205, 206, 207, 211, 212, 213, 214, 215, 217, 218, 219, 220, 221]   # climber drawings with the fist inside the matte (cell C)
-MARKD = [d for d in REC['mark'] if d <= 50]; HALTD = sorted(REC['halt'])
+MARKD = [d for d in REC['mark'] if d <= 50]; HALTD = sorted(d for d in REC['halt'] if d <= 22)   # later drawings: he turns away and the cut loses the arm (not used)
 THR = 1.8; TOL = 0.6
 def sha(p): return hashlib.sha256(open(p, 'rb').read()).hexdigest()[:16]
 def pp(seq, k): n = len(seq); k %= (2 * n - 2); return seq[k] if k < n else seq[2 * n - 2 - k]
@@ -70,7 +70,7 @@ def xs_haul(f):
     return GOOD[min((f - HAUL_ON) // 2, 8)] if f < HAUL_ON + 18 else pp(GOOD[4:9], (f - HAUL_ON) // 3)
 def xs_halt(f):
     if f < 60: return HALTD[0]
-    if f < 114: return HALTD[min((f - 60) // 2, len(HALTD) - 1)]      # A2: the arm goes up, on twos
+    if f < 114: return HALTD[min(f - 60, len(HALTD) - 1)] if f < 82 else pp(HALTD[-4:], (f - 82) // 3)   # A2: the arm goes up, then holds
     if SIM0 <= f < SIM0 + 22: return HALTD[min(f - SIM0, len(HALTD) - 1)]
     return pp(HALTD[-4:], f // 4)
 def xs_mark(f): return pp(MARKD, f if (114 <= f < 162 or SIM0 + 110 <= f < SIM0 + 192) else f // 2)
@@ -91,7 +91,7 @@ def simulate():
             u = S.ease(S.ramp(f, st['re'][0], st['re'][0] + BD.REACH)); st['peg'] = (1 - u) * st['re'][1] + u * home
         st['pegs'].append(st['peg'].copy()); st['grips'].append(bool(st['grip']))
         return st['grip'], st['peg']
-    L = BD.run(press_cb); L['child_peg'] = np.array(st['pegs'][80:]); L['release'] = st['first_off']; L['regrip'] = st['first_on']
+    L = BD.run(press_cb); L['child_peg'] = np.array(st['pegs']); L['release'] = st['first_off']; L['regrip'] = st['first_on']
     return L
 
 def pegs_at(f, L):
@@ -282,7 +282,8 @@ def sound(L, recs_k):
 def main(crf=24):
     t0 = time.time(); os.makedirs(OUT, exist_ok=True)
     for p in glob.glob(OUT + '/*.png'): os.remove(p)
-    L = simulate(); print('sim', round(time.time() - t0, 1), 's  release', L['release'], 'regrip', L['regrip'])
+    L = simulate(); L['x'] = L['x'].astype(np.float32).astype(np.float64); L['child_peg'] = L['child_peg'].astype(np.float32).astype(np.float64)   # render from the stored precision so the ledger rebuild is exact
+    print('sim', round(time.time() - t0, 1), 's  release', L['release'], 'regrip', L['regrip'])
     np.savez_compressed(f'{HERE}/band_log.npz', x=L['x'].astype(np.float32), n=np.array(L['n']), joined=np.array(L['joined']), shape=np.array(L['shape']),
                         grip=np.array([[L['grip'][s][o] for o in S.OPS] for s in range(BD.NS)]), child_peg=L['child_peg'].astype(np.float32),
                         react=np.array([[L['react'][s][o] for o in S.OPS] for s in range(BD.NS)], np.float32))

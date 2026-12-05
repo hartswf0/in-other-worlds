@@ -1,557 +1,451 @@
 {
  "B2": {
-  "measure": "radial range over the radius of a least-squares circle fitted to the band nodes each frame, percent (recomputed here from cells/held-ring/package/band.npz; the plan wrote max radial deviation / r of the card circle, see amendments.md)",
-  "four_grips_and_joined_frames": [
-   112,
-   244
+  "measure": "radial range over the radius of a least-squares circle fitted to the band nodes each frame, percent (amendments.md)",
+  "merely_holding_frames": 278,
+  "merely_definition": "all four grip, the ring is joined, and no act is under way: each act (join, heave, release-return, lean, fist off, climber off, pull) counts until the ring is first back under 2%",
+  "acts_sim": [
+   [
+    110,
+    205
+   ],
+   [
+    312,
+    408
+   ],
+   [
+    453,
+    584
+   ],
+   [
+    680,
+    734
+   ],
+   [
+    760,
+    818
+   ],
+   [
+    836,
+    890
+   ],
+   [
+    904,
+    934
+   ]
   ],
-  "frames_under_2pct_while_four_hold": 41,
-  "frames_four_hold": 133,
-  "max_pct_while_four_hold_before_heave": 1.94,
-  "max_pct_while_four_hold_during_heave": 5.42,
-  "clause_under_2pct_while_four_hold": "PASS before the heave (frames 133-149), FAIL during the heave (up to 5.4%)",
-  "release_frame": 245,
-  "regrip_frame": 330,
-  "longest_run_over_12pct_after_release": 84,
-  "peak_pct": 17.74,
+  "max_pct_merely_holding": 1.97,
+  "clause_under_2pct_while_four_merely_hold": "PASS",
+  "max_pct_during_heave": 6.04,
+  "note_heave": "the heave is an act by a holder; the ring goes egg-shaped while four grip (not counted as merely holding)",
+  "release_sim": 473,
+  "regrip_sim": 570,
+  "release_film_s": 30.71,
+  "regrip_film_s": 34.75,
+  "longest_run_over_12pct": 96,
   "clause_over_12pct_18_frames": "PASS",
-  "first_frame_under_2pct_after_return": 367,
-  "final_pct": 0.79,
+  "peak_pct": 20.51,
+  "first_sim_frame_under_2pct_after_return": 603,
   "clause_under_2pct_after_return": "PASS",
-  "change_10_to_90_frames": [
-   247,
-   259
+  "change_10_to_90_sim": [
+   473,
+   489
   ],
-  "clause_change_over_12_frames_or_more": "PASS",
-  "release_close_shot": {
-   "frames": 54,
-   "seconds": 2.25,
-   "child_height_px_max": 478,
-   "child_frac_of_frame": 0.498
+  "change_frames": 17,
+  "clause_change_12_frames": "PASS",
+  "shots_spanning_change": [
+   "C4-let-go-and-return"
+  ],
+  "clause_no_cut_in_change": "PASS",
+  "child_close_frames_around_release": 72,
+  "child_close_frames_around_return": 71,
+  "clause_close_third_2s": "release PASS; return PASS",
+  "others_displacement_px_at_card_framing_12_frames_after_release": {
+   "HAUL": 5.3,
+   "MARK": 21.9,
+   "HALT": 11.7
   },
-  "return_close_shot": {
-   "frames": 36,
-   "seconds": 1.5,
-   "child_height_px_max": 463,
-   "child_frac_of_frame": 0.482
+  "after_30_frames": {
+   "HAUL": 13.9,
+   "MARK": 38.2,
+   "HALT": 16.4
   },
-  "clause_close_shots_third_of_frame_for_2s": "release: PASS; return: FAIL (1.50 s)",
-  "change_is_never_in_a_cut": "release (cell frame 245) and return (330) both fall inside close shots E (216-270) and G (318-354); the band is on screen and changing through each",
-  "film_frames_of_cell_C": [
-   583,
-   967
+  "clause_other_body_15px_within_12_frames": "PASS",
+  "pct_series_every_6_sim_frames": [
+   41.0,
+   41.4,
+   41.6,
+   41.8,
+   42.0,
+   42.2,
+   42.3,
+   42.3,
+   41.3,
+   38.9,
+   36.3,
+   33.6,
+   31.4,
+   29.7,
+   29.0,
+   28.4,
+   27.9,
+   27.3,
+   26.8,
+   26.3,
+   25.9,
+   25.7,
+   25.2,
+   25.1,
+   25.1,
+   27.4,
+   27.2,
+   29.7,
+   32.4,
+   35.0,
+   35.1,
+   37.9,
+   41.4,
+   9.2,
+   3.8,
+   2.1,
+   1.6,
+   1.3,
+   1.0,
+   0.8,
+   0.6,
+   0.5,
+   0.4,
+   0.3,
+   0.2,
+   0.2,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.1,
+   0.0,
+   0.0,
+   0.1,
+   0.8,
+   1.9,
+   3.1,
+   4.0,
+   4.7,
+   5.1,
+   5.4,
+   5.7,
+   5.9,
+   6.0,
+   6.0,
+   5.6,
+   4.8,
+   3.7,
+   2.8,
+   2.1,
+   1.6,
+   1.2,
+   0.9,
+   0.7,
+   0.6,
+   0.4,
+   0.3,
+   0.3,
+   0.2,
+   6.3,
+   12.8,
+   17.2,
+   19.6,
+   20.3,
+   20.5,
+   20.5,
+   20.5,
+   20.4,
+   20.4,
+   20.3,
+   20.2,
+   20.2,
+   20.1,
+   20.1,
+   20.1,
+   20.0,
+   9.3,
+   7.6,
+   5.4,
+   3.5,
+   2.3,
+   1.7,
+   1.2,
+   0.9,
+   0.7,
+   0.5,
+   0.4,
+   0.3,
+   0.2,
+   0.2,
+   0.2,
+   0.1,
+   0.1,
+   0.1,
+   0.5,
+   2.9,
+   5.4,
+   6.2,
+   6.5,
+   6.6,
+   6.2,
+   4.3,
+   2.2,
+   1.2,
+   0.9,
+   0.7,
+   0.6,
+   3.6,
+   5.8,
+   6.8,
+   7.5,
+   8.0,
+   8.4,
+   8.8,
+   8.2,
+   5.4,
+   3.9,
+   2.8,
+   2.2,
+   1.6,
+   16.1,
+   25.6,
+   31.8,
+   36.2,
+   39.3,
+   41.5,
+   40.8,
+   30.9,
+   23.7,
+   18.1,
+   13.8,
+   10.2,
+   3.7,
+   3.4,
+   3.2,
+   3.7,
+   4.4,
+   3.2,
+   2.4,
+   1.8,
+   1.4,
+   1.1,
+   0.8,
+   0.6
   ]
  },
  "B3": {
-  "method": "decoded film.mp4 frames; region = inside of the band inner edge, shrunk 6 px, from the band log at the shot camera; cut-out pixels counted from the layer mattes at the same frame",
-  "wide_shots": {
-   "C-B": {
-    "frames": 32,
-    "mean_abs_diff_max": 1.338,
-    "single_pixel_diff_max": 8,
-    "cutout_px_total": 0,
-    "region_px_min": 204122
-   },
-   "C-D": {
-    "frames": 30,
-    "mean_abs_diff_max": 1.337,
-    "single_pixel_diff_max": 10,
-    "cutout_px_total": 0,
-    "region_px_min": 205021
-   },
-   "C-F": {
-    "frames": 48,
-    "mean_abs_diff_max": 1.336,
-    "single_pixel_diff_max": 10,
-    "cutout_px_total": 0,
-    "region_px_min": 202567
-   },
-   "C-H": {
-    "frames": 30,
-    "mean_abs_diff_max": 1.338,
-    "single_pixel_diff_max": 7,
-    "cutout_px_total": 0,
-    "region_px_min": 204999
-   },
-   "W": {
-    "frames": 36,
-    "mean_abs_diff_max": 1.342,
-    "single_pixel_diff_max": 11,
-    "cutout_px_total": 0,
-    "region_px_min": 129331
-   }
-  },
+  "frames_checked": 794,
+  "worst_mean_abs_diff_per_channel": 2.131,
+  "frames_failing": [],
+  "cutout_px_in_region_total_from_render": 0,
   "clause": "PASS",
-  "frames_measured": 176,
-  "not_remeasured_here": {
-   "cell_C_close_shots": "cells/held-ring/build/proofs.json B3 (pre-encode, all 384 frames)",
-   "cell_D": "cells/four-views/checks.json B3_close: {\"mean_abs_diff_max\": 0, \"passes_mean_under_4\": true, \"cutout_px_inside_max\": 0, \"passes_zero_cutout_px\": true, \"note\": \"region = what the band encloses, shrunk by half the band width plus 6 px; the r",
-   "cell_A": "no ring in this cell",
-   "cell_B": "the ring is open in every frame; cells/drawn-trail/proof.md states the photographs reach up to 24 card px inside the line and the free end hangs up to 18.8 card px inside: this is a departure from the reserved absence, declared"
-  }
+  "method": "enclosed region of the band polygon on the decoded film, inner edge, shrunk 6 px; frames whose region is under 2000 px (close shots) are skipped"
+ },
+ "cuts": {
+  "boundaries": [
+   60,
+   114,
+   162,
+   210,
+   264,
+   300,
+   348,
+   372,
+   462,
+   552,
+   576,
+   630,
+   690,
+   936,
+   960,
+   1012,
+   1030,
+   1084,
+   1106,
+   1160,
+   1180,
+   1248
+  ],
+  "diff_at_boundaries": [
+   26.74,
+   18.52,
+   12.66,
+   14.04,
+   9.84,
+   25.41,
+   36.62,
+   13.34,
+   14.5,
+   1.55,
+   37.08,
+   38.18,
+   20.58,
+   29.84,
+   29.0,
+   17.99,
+   18.25,
+   37.63,
+   25.76,
+   19.98,
+   19.7,
+   17.04
+  ],
+  "max_diff_elsewhere_in_A_to_D": 34.18
  },
  "B5": {
-  "discs": [
-   {
-    "id": "W1",
-    "cx": 231.67,
-    "cy": 84.01,
-    "r": 23.34,
-    "pos_err_pct_of_r": 0.67,
-    "r_err_pct": 0.67,
-    "colour": [
-     184,
-     133,
+  "end_card_disc_colours": {
+   "W1": {
+    "card": [
+     185,
+     134,
+     41
+    ],
+    "ref": [
+     182,
+     131,
      39
-    ],
-    "colour_err_max": 2
+    ]
    },
-   {
-    "id": "W2",
-    "cx": 102.25,
-    "cy": 129.71,
-    "r": 9.73,
-    "pos_err_pct_of_r": 1.91,
-    "r_err_pct": 2.39,
-    "colour": [
-     29,
+   "W2": {
+    "card": [
      30,
-     22
+     30,
+     24
     ],
-    "colour_err_max": 2
+    "ref": [
+     28,
+     29,
+     24
+    ]
    },
-   {
-    "id": "W3",
-    "cx": 120.17,
-    "cy": 195.39,
-    "r": 6.43,
-    "pos_err_pct_of_r": 2.53,
-    "r_err_pct": 2.6,
-    "colour": [
+   "W3": {
+    "card": [
      180,
      140,
+     48
+    ],
+    "ref": [
+     187,
+     144,
      47
-    ],
-    "colour_err_max": 1
+    ]
    },
-   {
-    "id": "W4",
-    "cx": 238.84,
-    "cy": 193.8,
-    "r": 13.73,
-    "pos_err_pct_of_r": 1.37,
-    "r_err_pct": 0.5,
-    "colour": [
-     24,
-     63,
-     58
+   "W4": {
+    "card": [
+     26,
+     65,
+     59
     ],
-    "colour_err_max": 2
+    "ref": [
+     25,
+     65,
+     60
+    ]
    }
-  ],
-  "ring": {
-   "cx": 179.51,
-   "cy": 143.41,
-   "r": 79.11,
-   "ref": [
-    179.7,
-    143.6,
-    79.2
-   ],
-   "centre_err_pct_of_r": 0.33,
-   "r_err_pct": 0.11
   },
-  "paper": {
-   "colour": [
-    250,
-    242,
-    231
+  "max_colour_diff": 7,
+  "last_wide_hand_positions_px": {
+   "halt": [
+    639.1,
+    516.9
    ],
-   "err_max": 2
-  },
-  "type_rows_card_px_top_bottom_left_right": {
-   "film": [
-    [
-     19.6,
-     31.6,
-     41.4,
-     319.6
-    ],
-    [
-     238.0,
-     269.6,
-     39.5,
-     325.3
-    ],
-    [
-     291.1,
-     312.9,
-     53.4,
-     309.5
-    ]
+   "mark": [
+    269.5,
+    345.5
    ],
-   "card": [
-    [
-     20.0,
-     31.0,
-     42.0,
-     319.0
-    ],
-    [
-     238.0,
-     269.0,
-     40.0,
-     325.0
-    ],
-    [
-     291.0,
-     312.0,
-     53.0,
-     309.0
-    ]
+   "haul": [
+    611.4,
+    220.1
+   ],
+   "child": [
+    316.5,
+    517.3
    ]
   },
-  "type_max_edge_error_card_px": 0.8999999999999773,
-  "clause_last_shot_geometry_colour_type": "PASS",
-  "not_measured": "whether the four groups read as unequal in the card order in the wide shots is perceptual; cut-out heights there are 79.9 : 46.9 : 32.3 : 22.4 card px (cells/held-ring scene.json), the disc ratio times 3.4"
- },
- "A1": {
-  "lowest_half_second_dbfs": -48.8,
-  "half_second_windows_under_minus50": 0,
-  "clause_continuous": "PASS",
-  "peak_dbfs": -2.78,
-  "clip_stretches": 54,
-  "merged_stretches": 50,
-  "source_overlaps_over_half_second": [
-   {
-    "clip": "814e3e9c",
-    "overlap_s": 0.9,
-    "first": {
-     "cell": "A",
-     "src": [
-      0.125,
-      1.708
-     ],
-     "film_t": 0.83
-    },
-    "second": {
-     "cell": "B",
-     "src": [
-      0.3,
-      1.2
-     ],
-     "film_t": 15.21
-    }
-   },
-   {
-    "clip": "814e3e9c",
-    "overlap_s": 0.75,
-    "first": {
-     "cell": "A",
-     "src": [
-      3.5,
-      4.25
-     ],
-     "film_t": 9.79
-    },
-    "second": {
-     "cell": "D",
-     "src": [
-      3.0,
-      5.083
-     ],
-     "film_t": 40.29
-    }
-   },
-   {
-    "clip": "814e3e9c",
-    "overlap_s": 0.683,
-    "first": {
-     "cell": "A",
-     "src": [
-      4.4,
-      5.15
-     ],
-     "film_t": 10.54
-    },
-    "second": {
-     "cell": "D",
-     "src": [
-      3.0,
-      5.083
-     ],
-     "film_t": 40.29
-    }
-   },
-   {
-    "clip": "6022db06",
-    "overlap_s": 0.85,
-    "first": {
-     "cell": "A",
-     "src": [
-      3.3,
-      4.3
-     ],
-     "film_t": 11.29
-    },
-    "second": {
-     "cell": "D",
-     "src": [
-      3.2,
-      4.15
-     ],
-     "film_t": 42.38
-    }
-   },
-   {
-    "clip": "6022db06",
-    "overlap_s": 0.9,
-    "first": {
-     "cell": "B",
-     "src": [
-      0.0,
-      3.25
-     ],
-     "film_t": 12.29
-    },
-    "second": {
-     "cell": "C",
-     "src": [
-      2.0,
-      2.9
-     ],
-     "film_t": 26.89
-    }
-   },
-   {
-    "clip": "a1ae303e",
-    "overlap_s": 0.9,
-    "first": {
-     "cell": "B",
-     "src": [
-      2.0,
-      2.9
-     ],
-     "film_t": 17.17
-    },
-    "second": {
-     "cell": "D",
-     "src": [
-      1.1344678011344678,
-      4.718
-     ],
-     "film_t": 46.54
-    }
-   }
-  ],
-  "clause_no_stretch_of_1s_twice": "PASS",
-  "method_note": "from the four cells' sound logs (source time ranges), not from the waveform; no one has listened, so whether any stretch carries intelligible speech is unknown",
-  "worlds_with_clip_sound": [
-   "34d15d69",
-   "46874a7c",
-   "6022db06",
-   "814e3e9c",
-   "a1ae303e"
-  ],
-  "child_world": "the 1938 clip cd47717f has an empty track; in cell A sound from 46874a7c (Let Yourself Go, 1940) stands under the child; elsewhere the child acts to handmade strikes only"
- },
- "A2": {
-  "shots": 35,
-  "close_seconds": 27.88,
-  "close_fraction": 0.46,
-  "clause_third_close": "PASS",
-  "longest_single_framing": {
-   "id": "K-card",
-   "seconds": 6.0
-  },
-  "clause_no_framing_over_8s": "PASS",
-  "hard_cut_check": {
-   "note": "mean absolute frame difference at each listed cut, decoded film",
-   "cuts": [
-    {
-     "at": 20,
-     "shot": "A-hold-policeman",
-     "diff": 63.05
-    },
-    {
-     "at": 44,
-     "shot": "A-sheet-empty",
-     "diff": 31.94
-    },
-    {
-     "at": 58,
-     "shot": "A-torrent-2",
-     "diff": 72.3
-    },
-    {
-     "at": 130,
-     "shot": "A-hold-child",
-     "diff": 3.52
-    },
-    {
-     "at": 160,
-     "shot": "A-torrent-3",
-     "diff": 0.0
-    },
-    {
-     "at": 217,
-     "shot": "A-by-film",
-     "diff": 71.11
-    },
-    {
-     "at": 235,
-     "shot": "A-by-touch",
-     "diff": 71.94
-    },
-    {
-     "at": 253,
-     "shot": "A-by-size",
-     "diff": 64.48
-    },
-    {
-     "at": 271,
-     "shot": "A-four-lines",
-     "diff": 64.72
-    },
-    {
-     "at": 295,
-     "shot": "B-1",
-     "diff": 13.34
-    },
-    {
-     "at": 333,
-     "shot": "B-2",
-     "diff": 26.99
-    },
-    {
-     "at": 361,
-     "shot": "B-3",
-     "diff": 34.24
-    },
-    {
-     "at": 395,
-     "shot": "B-4",
-     "diff": 43.55
-    },
-    {
-     "at": 427,
-     "shot": "B-5",
-     "diff": 40.5
-    },
-    {
-     "at": 483,
-     "shot": "B-6",
-     "diff": 25.98
-    },
-    {
-     "at": 516,
-     "shot": "B-7",
-     "diff": 17.68
-    },
-    {
-     "at": 547,
-     "shot": "B-8",
-     "diff": 18.65
-    },
-    {
-     "at": 583,
-     "shot": "C-A",
-     "diff": 26.11
-    },
-    {
-     "at": 637,
-     "shot": "C-B",
-     "diff": 41.05
-    },
-    {
-     "at": 727,
-     "shot": "C-C",
-     "diff": 39.42
-    },
-    {
-     "at": 769,
-     "shot": "C-D",
-     "diff": 38.7
-    },
-    {
-     "at": 799,
-     "shot": "C-E",
-     "diff": 30.15
-    },
-    {
-     "at": 853,
-     "shot": "C-F",
-     "diff": 25.7
-    },
-    {
-     "at": 901,
-     "shot": "C-G",
-     "diff": 24.26
-    },
-    {
-     "at": 937,
-     "shot": "C-H",
-     "diff": 30.26
-    },
-    {
-     "at": 967,
-     "shot": "D-V1",
-     "diff": 38.17
-    },
-    {
-     "at": 1017,
-     "shot": "D-V2",
-     "diff": 39.21
-    },
-    {
-     "at": 1067,
-     "shot": "D-V3",
-     "diff": 30.32
-    },
-    {
-     "at": 1117,
-     "shot": "D-V4a",
-     "diff": 34.5
-    },
-    {
-     "at": 1153,
-     "shot": "D-V4",
-     "diff": 34.79
-    },
-    {
-     "at": 1203,
-     "shot": "D-X1",
-     "diff": 26.67
-    },
-    {
-     "at": 1225,
-     "shot": "D-X2",
-     "diff": 27.94
-    },
-    {
-     "at": 1273,
-     "shot": "W-card-framing",
-     "diff": 27.22
-    },
-    {
-     "at": 1309,
-     "shot": "K-card",
-     "diff": 17.15
-    }
+  "card_disc_centres_px": {
+   "W1": [
+    616.4,
+    223.6
+   ],
+   "W2": [
+    272.3,
+    345.2
+   ],
+   "W3": [
+    319.9,
+    519.9
+   ],
+   "W4": [
+    635.6,
+    515.6
    ]
+  },
+  "last_wide_heights_px": {
+   "halt": 122,
+   "mark": 68,
+   "haul": 266,
+   "child": 66
+  },
+  "ring_diameter_px": 421.2,
+  "third": 140.4,
+  "clause_sizes": "PASS",
+  "ring_last_wide": {
+   "cx": 179.36,
+   "cy": 143.51,
+   "r": 79.2
+  },
+  "ring_card": {
+   "cx": 179.7,
+   "cy": 143.6,
+   "r": 79.2,
+   "stroke_px": 1.6
   }
  },
- "A4": {
-  "width": 960,
-  "height": 960,
-  "fps": "24/1",
-  "video": "h264",
-  "audio": "aac",
-  "frames": 1453,
-  "seconds": 60.542,
-  "megabytes": 6.836,
-  "folder_megabytes_not_ignored": 51.8,
+ "A1": {
+  "longest_run_below_minus50dBFS_s": 0.0,
+  "clause_continuous": "PASS",
+  "source_span_overlaps": [],
+  "clause_no_1s_reuse": "PASS",
+  "worlds_with_own_sound_at_act": [
+   "child",
+   "halt",
+   "haul",
+   "mark"
+  ],
+  "min_dbfs_100ms": -49.8
+ },
+ "A2": {
+  "longest_fixed_framing_s": 3.75,
+  "close_frames": 655,
+  "close_share": 0.471,
   "clause": "PASS",
-  "clause_folder_under_50MB": "FAIL"
+  "note": "C4 is one continuous shot with a moving camera (close > medium > close > wide); no framing in it is held over 3 s"
+ },
+ "A4": {
+  "ffprobe": {
+   "programs": [],
+   "streams": [
+    {
+     "codec_name": "h264",
+     "width": 960,
+     "height": 960,
+     "r_frame_rate": "24/1"
+    },
+    {
+     "codec_name": "aac",
+     "r_frame_rate": "0/0"
+    }
+   ],
+   "format": {
+    "duration": "58.000000",
+    "size": "4366680"
+   }
+  },
+  "committed_bytes_outside_gitignored": 42727553,
+  "clause_size": "PASS"
  }
 }

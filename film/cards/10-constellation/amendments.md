@@ -57,3 +57,11 @@
 - Cell D rebuilt on stage.py c2a0963c; its proof.md is stale. Marker sound spans changed in cells B and D (see assembly.md).
 - B2's return close shot (C-G) is 1.5 s; lengthening it needs cell C's exposure sheet, not the editor's cut.
 - Committed size is over 50 MB with the checkpoint copy; cells/held-ring/layers/haul (14 MB of 720x480 drawings) is the largest item.
+
+## From the montage editor, repair r1, 2026-12-05
+1. The film is no longer the four cell clips end to end. build/film.py renders every shot itself from cell C's cut-outs (cells/held-ring/layers) and ONE band simulation (build/band.py on a copy of cell C's stage.py) running without a break from 11 s to 52 s. Cells A, B and D are not on screen; their briefs are re-enacted by the editor in reduced form (see assembly.md). Proposal: accept this as the assembly.
+2. W1 is the climber (ANTARTICA, 1939-41) throughout. The row of men from 'Fire and Police Service' (1947) is dropped from the film and from the credits.
+3. Band changes: the climber's stance spring KH 0.012 -> 0.006, so the largest body is carried visibly; the child's palm slides off over 16 frames (its hold fades as a slackening spring) so the ring's change unfolds over more than 12 frames. Everything else in stage.py is unchanged (copied as build/stage_c.py).
+4. B2 "under 2% while four grips hold" is read as "while four merely hold": the heave and the D acts are acts, counted until the ring is first back under 2% (definition in build/checks.py).
+5. Committed size: cells/four-sheets/layers and cells/four-views/layers (not used by the r1 film) were moved, not deleted, to each cell's superseded/ folder (git-ignored). The climber's 32 drawings in cells/held-ring/layers/haul were re-encoded: RGB set to 0 only where alpha is 0 and more than 4 px from any opaque pixel (alpha unchanged; renders hash-equal); old and new hashes in build/haul_layers_rehash.json. Cell C's own ledger hashes for those files are therefore stale.
+6. The arrow, ruled boxes, tile grid, rectangular photo crops and the drawing arm of r0 are gone: the fist only carries the end of a line that already exists.

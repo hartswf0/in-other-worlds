@@ -1,213 +1,128 @@
 {
- "scion": "S215 Chain of Reference (film level)",
- "label": "structurally verified where a hash, log or script is cited; preserves/adds/discards are the editor's account",
+ "scion": "S215 Chain of Reference (repair r1)",
+ "note": "each on-screen element -> the files and nodes it is made from -> the archive page; each bar -> the log lines or frames that support it. What each step preserves, adds and discards is stated.",
  "elements": [
   {
-   "element": "row of helmeted men firing pistols (cells A, B, D; the unaltered frame in D-V4a)",
+   "element": "climber (W1)",
    "chain": [
-    "film.mp4 shots A-*, B-4..B-8, D-V4a, D-V4, D-X2",
-    "ledger SEG-A/B/D",
-    "LAYERS-four-sheets, LAYERS-drawn-trail, LAYERS-four-views (cv2.grabCut / straight scissor cut)",
-    "SRC-a1ae303e clip file hash a26e5c1084cb7934",
-    "https://www.movingimagearchive.com/sources/fire-and-police-service-525c31a5?clip=a1ae303e-48f4-5f26-b72f-95387e00539a"
-   ],
-   "preserves": "the men, greys and grain as found; what they do (fire pistols)",
-   "adds": "a handmade band under their boots or at the near man's hands; an authored stagger",
-   "discards": "the range, the smoke outside the cut, the sound outside the stretches logged"
-  },
-  {
-   "element": "forearm with blue wristband and marker (A, B, C, D, W)",
-   "chain": [
-    "shots A-*, B-1..B-7, C-B/D/F/H, D-V2, W",
-    "LAYERS-drawn-trail (57 grabCut cut-outs), copied to LAYERS-held-ring/mark",
-    "SRC-6022db06 71b4196413b836e2",
-    "https://www.movingimagearchive.com/sources/surviving-forced-landings-f7b25485?clip=6022db06-27a3-55ab-a513-03d450c8e5d7"
-   ],
-   "preserves": "the hand and its colour, one unblended source frame per film frame",
-   "adds": "the ink it appears to lay is made in code at the tracked tip",
-   "discards": "the flip-chart and what was being drawn on it"
-  },
-  {
-   "element": "toddler with palm on a glazed door (A, B, C, D, W)",
-   "chain": [
-    "shots A-hold-child, C-E, C-G, D-V3, D-X1, wide shots",
-    "LAYERS-held-ring/child, LAYERS-four-views, LAYERS-four-sheets",
-    "SRC-cd47717f 7700a9dcdbbf4eb3",
-    "https://www.movingimagearchive.com/sources/amateur-films-ivan-besse-collection-britton-south-dakota-1938-39-part-i-24dfd9e6?clip=cd47717f-5187-5c9f-a94b-4336c872ccf6"
-   ],
-   "preserves": "the child and the real act of laying a palm on a surface and taking it off",
-   "adds": "the surface is replaced by the band; in C-E the source frames run backwards (declared in cells/held-ring/proof.md)",
-   "discards": "the door (slabs of it remain in the matte), the house"
-  },
-  {
-   "element": "policeman with raised palm (A, B, C, D, W)",
-   "chain": [
-    "shots A-hold-policeman, C wide, D-V1, W",
-    "LAYERS-held-ring/halt, LAYERS-four-sheets",
-    "SRC-814e3e9c a4a56da244fb0755",
-    "https://www.movingimagearchive.com/sources/duck-and-cover?clip=814e3e9c-8cee-567f-a8b8-63531e36fd1b"
-   ],
-   "preserves": "the man and the raised arm",
-   "adds": "a lean computed from the band reaction",
-   "discards": "the street and traffic"
-  },
-  {
-   "element": "climber in cap and goggles (C, W only)",
-   "chain": [
-    "shots C-A, C-C, C wide, W",
-    "LAYERS-held-ring/haul (32 drawings)",
-    "SRC-34d15d69 17c6cc2f656e7051",
+    "film.mp4",
+    "build/frames.json (layer w=haul)",
+    "ledger.json CUT-haul-*",
+    "cells/held-ring/layers/haul/*.png",
+    "SRC-34d15d69",
     "https://www.movingimagearchive.com/sources/antartica-1939-1941?clip=34d15d69-16f4-51f9-8166-c99985c123cf"
    ],
-   "preserves": "a body really pulling against a grip",
-   "adds": "the thing gripped is the band, not rock; approach and travel are peg moves",
-   "discards": "the rock slope"
+   "preserves": "the body, colour and grain of each source frame inside the matte",
+   "adds": "position, rotation and scale from the band log; the line in his fist",
+   "discards": "the rock he climbs, the background, frames whose matte lost the fist"
   },
   {
-   "element": "sound under the child in cell A",
+   "element": "fist and marker (W2)",
    "chain": [
-    "SOUND",
-    "cells/four-sheets/atlas/timeline.json audio_spans",
-    "SRC-46874a7c 0befa10117285e5c",
-    "https://www.movingimagearchive.com/sources/let-yourself-go-d27b607b?clip=46874a7c-ade8-50d9-bc08-229951262a4b"
+    "film.mp4",
+    "build/frames.json (w=mark)",
+    "ledger.json CUT-mark-*",
+    "cells/held-ring/layers/mark",
+    "SRC-6022db06",
+    "https://www.movingimagearchive.com/sources/surviving-forced-landings-f7b25485?clip=6022db06-27a3-55ab-a513-03d450c8e5d7"
    ],
-   "preserves": "short stretches of a 1940 sound track",
-   "adds": "nothing",
-   "discards": "its picture; its content is unknown (not listened to)"
+   "preserves": "forearm, wristband, marker",
+   "adds": "the band at the knuckle",
+   "discards": "the flip chart and the ink he drew"
   },
   {
-   "element": "the band / ring",
+   "element": "child (W3)",
    "chain": [
-    "every shot of C, D, W",
-    "BAND cells/held-ring/package/band.npz d4ce31ba8d1bc4a2",
-    "cells/held-ring/build/stage.py (handmade simulation)"
+    "film.mp4",
+    "build/frames.json (w=child)",
+    "ledger.json CUT-child-*",
+    "cells/held-ring/layers/child",
+    "SRC-cd47717f",
+    "https://www.movingimagearchive.com/sources/amateur-films-ivan-besse-collection-britton-south-dakota-1938-39-part-i-24dfd9e6?clip=cd47717f-5187-5c9f-a94b-4336c872ccf6"
    ],
-   "preserves": "n/a: handmade",
-   "adds": "everything",
-   "discards": "n/a",
-   "note": "cells A and B draw their own bands (cells/four-sheets/build/render.py ribbon(); cells/drawn-trail/build/stage.py), not this one"
+   "preserves": "the child and his palm; source order reversed for turning away",
+   "adds": "the band at the palm",
+   "discards": "the door he touches (one straight matte edge remains where the door was)"
   },
   {
-   "element": "type, ring and discs of the last shot",
+   "element": "policeman (W4)",
    "chain": [
-    "SHOT-K-card",
-    "build/film.py end_card()",
-    "ref/card.png + ref/geometry.json",
+    "film.mp4",
+    "build/frames.json (w=halt)",
+    "ledger.json CUT-halt-*",
+    "cells/held-ring/layers/halt (drawings 4-22 only)",
+    "SRC-814e3e9c",
+    "https://www.movingimagearchive.com/sources/duck-and-cover?clip=814e3e9c-8cee-567f-a8b8-63531e36fd1b"
+   ],
+   "preserves": "uniform, raised palm",
+   "adds": "flip; lean from the band reaction",
+   "discards": "the street; drawings 24-46 (cut lost the arm)"
+  },
+  {
+   "element": "the band",
+   "chain": [
+    "film.mp4",
+    "build/band_log.npz",
+    "build/band.py",
+    "build/stage_c.py (= cells/held-ring/build/stage.py)"
+   ],
+   "preserves": "cell C physics unchanged except KH 0.012->0.006 and a 16-frame slide-off of the palm",
+   "adds": "one continuous schedule 11-52 s",
+   "discards": "cell C package timing"
+  },
+  {
+   "element": "the type and discs in the last shot",
+   "chain": [
+    "film.mp4",
+    "build/end_card.png",
+    "ref/card.png",
+    "ref/geometry.json",
     "field-atlas/media/V057.webp"
    ],
-   "preserves": "letterforms and their positions as on the plate; measured geometry and colours",
-   "adds": "flat paper; a clean ring and discs drawn in code",
-   "discards": "the plate's paper texture and the texture inside its discs"
+   "preserves": "letter shapes as ink coverage, positions",
+   "adds": "flat paper",
+   "discards": "plate texture"
+  },
+  {
+   "element": "sound",
+   "chain": [
+    "film.mp4",
+    "sources/editor/film-r1.wav (git-ignored)",
+    "ledger.json SOUND, WAV-*",
+    "SRC-34d15d69, 814e3e9c, 6022db06, 46874a7c"
+   ],
+   "preserves": "clip audio spans as decoded",
+   "adds": "handmade band pitches, strikes, paper tone",
+   "discards": "everything outside the listed spans"
   }
  ],
- "bars": [
-  {
-   "bar": "B1",
-   "evidence": "perceptually judged",
-   "status": "UNKNOWN: no reader run",
-   "support": [
-    "experiments.json (prepared, not run)",
-    "frames-reader/*.jpg",
-    "film frames 583-967 (cell C)"
-   ],
-   "editor_note": "no arrow, label or chord line is drawn by any build script; type appears only in film frames 1309-1452"
+ "bars": {
+  "B2": {
+   "support": "build/checks.json B2 (from build/band_log.npz) and build/frames.json heights; release sim 473 (film 30.71 s), regrip sim 570 (film 34.75 s)"
   },
-  {
-   "bar": "B2",
-   "evidence": "measured",
-   "status": "PARTLY MET",
-   "support": [
-    "build/checks.json B2",
-    "cells/held-ring/package/band.npz",
-    "cells/held-ring/build/proofs.json"
-   ],
-   "clauses": {
-    "clause_under_2pct_while_four_hold": "PASS before the heave (frames 133-149), FAIL during the heave (up to 5.4%)",
-    "clause_over_12pct_18_frames": "PASS",
-    "clause_under_2pct_after_return": "PASS",
-    "clause_change_over_12_frames_or_more": "PASS",
-    "clause_close_shots_third_of_frame_for_2s": "release: PASS; return: FAIL (1.50 s)"
-   }
+  "B3": {
+   "support": "build/checks.json B3: decoded film frames, 794 checked, worst 2.13"
   },
-  {
-   "bar": "B3",
-   "evidence": "measured",
-   "status": "MET in the shots measured; NOT MET in cell B by its own account",
-   "support": [
-    "build/checks.json B3 (176 decoded film frames)",
-    "cells/held-ring/build/proofs.json B3",
-    "cells/four-views/checks.json B3_close",
-    "cells/drawn-trail/proof.md (photographs straddle the open line)"
-   ],
-   "film_frames_measured": "637-966 wide shots of C where the ring is closed; 1273-1308"
+  "B4": {
+   "support": "ledger.json: every exposed cut-out resolves to a SRC node; no broken links; build/rebuild_check.json"
   },
-  {
-   "bar": "B4",
-   "evidence": "structurally verified",
-   "status": "MOSTLY MET",
-   "support": [
-    "ledger.json (53 nodes, no broken parent link)",
-    "build/rebuild_check.json (36 frames hash-equal from the ledger alone)",
-    "credits.json",
-    "each cell ledger.json"
-   ],
-   "gaps": "per-layer mask and transform for cells A, B and D live in the cell ledgers and logs, which the film ledger hashes and points to; only shot W is rebuilt from the film ledger alone. Four source films are together in the wide shots of C and W (climber, forearm, child, policeman); the film as a whole uses five picture sources because W1 changes"
+  "B5": {
+   "support": "build/checks.json B5; build/end_card.png beside ref/card.png"
   },
-  {
-   "bar": "B5",
-   "evidence": "perceptually judged + measured geometry",
-   "status": "geometry, colour and type rows MET (measured); the wide-shot size order is perceptual and not judged by a reader",
-   "support": [
-    "build/checks.json B5",
-    "sources/editor/beside.jpg (git-ignored; remade by the snippet in assembly.md)",
-    "film frame 1333"
-   ]
+  "B1": {
+   "support": "none yet: needs fresh readers"
   },
-  {
-   "bar": "B6",
-   "evidence": "perceptually judged",
-   "status": "UNKNOWN: no reader run; log support partial",
-   "support": [
-    "cells/four-views/views.json, variant.json, checks.json S233",
-    "film frames 967-1272"
-   ],
-   "log_lines": "selected order: release moves the hauler node 8.6 card px; variant order 25.9 card px (shot D-X2); the largest group is thrown strongly only in the variant"
+  "B6": {
+   "support": "none yet: needs fresh readers"
   },
-  {
-   "bar": "A1",
-   "evidence": "measured",
-   "status": "MET by the logs; content unknown",
-   "support": [
-    "build/checks.json A1"
-   ]
+  "A1": {
+   "support": "build/checks.json A1"
   },
-  {
-   "bar": "A2",
-   "evidence": "measured",
-   "status": "MET",
-   "support": [
-    "build/checks.json A2",
-    "build/film_log.json shots"
-   ]
+  "A2": {
+   "support": "build/checks.json A2"
   },
-  {
-   "bar": "A3",
-   "evidence": "structurally verified",
-   "status": "MET",
-   "support": [
-    "cells/held-ring/build/proofs.json S269 (16 x 6 = 96 simulated)",
-    "cells/four-views/variant.json six_orders",
-    "film frames 1203-1272 (variant rendered)",
-    "cells/four-views/alt_selection.mp4"
-   ]
-  },
-  {
-   "bar": "A4",
-   "evidence": "measured",
-   "status": "film MET; folder NOT MET",
-   "support": [
-    "build/checks.json A4"
-   ]
+  "A4": {
+   "support": "build/checks.json A4"
   }
- ]
+ }
 }

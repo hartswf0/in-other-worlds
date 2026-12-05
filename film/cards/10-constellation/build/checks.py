@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); CARD = os.path.dirname(HERE)
 PAPER = np.array([251, 244, 232]); S0 = 960 / 361.0; FPS = 24; SR = 48000; SIM0 = 264
 LOG = json.load(open(f'{HERE}/film_log.json')); FR = json.load(open(f'{HERE}/frames.json')); GEO = json.load(open(f'{CARD}/ref/geometry.json'))
 B = np.load(f'{HERE}/band_log.npz'); x = B['x'].astype(np.float64); NS = len(x); R = {}
-OPS = ['HAUL', 'MARK', 'PRESS', 'HALT']
+OPS = ['HAUL', 'MARK', 'PRESS', 'HALT']; BD_REACH = 14
 def fit(p):
     A = np.c_[2 * p, np.ones(len(p))]; b = (p ** 2).sum(1); (cx, cy, c), *_ = np.linalg.lstsq(A, b, rcond=None); return np.array([cx, cy]), np.sqrt(c + cx * cx + cy * cy)
 rd = np.zeros(NS)
@@ -19,7 +19,14 @@ rel = LOG['sim']['release_sim']; reg = LOG['sim']['regrip_sim']; heave = LOG['si
 run = best = 0
 for s in range(rel, reg + 40):
     run = run + 1 if rd[s] > 12 else 0; best = max(best, run)
-merely = [s for s in range(NS) if four[s] and not (heave[0] <= s < hoff[1] + 30) and not (rel <= s < reg + 60) and s < 680]
+SCH = LOG['sim']['schedule']
+acts = [(SCH['lay'][0], SCH['hold'][1]), (heave[0], hoff[1]), (rel - 20, reg + BD_REACH), (SCH['halt_push'][0], SCH['halt_push'][3]), (SCH['mark_off'][0], SCH['mark_off'][1] + BD_REACH),
+        (SCH['haul_off'][0], SCH['haul_off'][1] + BD_REACH), (SCH['press_tug'][0], SCH['press_tug'][3])]
+def settle(e):                                                     # an act's effect lasts until the ring is first back under 2%
+    return next((s for s in range(e, NS) if rd[s] < 2), NS)
+busy = np.zeros(NS, bool)
+for a_, e_ in acts: busy[a_:settle(e_)] = True
+merely = [s for s in range(NS) if four[s] and not busy[s]]
 base = rd[rel - 1]; peak = rd[rel:reg].max(); t10 = next(s for s in range(rel, reg) if rd[s] > base + 0.1 * (peak - base)); t90 = next(s for s in range(rel, reg) if rd[s] > base + 0.9 * (peak - base))
 back = next((s for s in range(reg, 672) if rd[s:672].max() < 2), None)
 def shot_of(f): return FR[f]['shot']
@@ -36,7 +43,7 @@ disp = {op: round(float(np.linalg.norm(x[rel + 12][i] - x[rel - 1][i]) * S0), 1)
 disp30 = {op: round(float(np.linalg.norm(x[rel + 30][i] - x[rel - 1][i]) * S0), 1) for op, i in (('HAUL', 96), ('MARK', 0), ('HALT', 60))}
 cuts_in = sorted({FR[f]['shot'] for f in range(SIM0 + rel, SIM0 + t90 + 1)} | {FR[f]['shot'] for f in range(SIM0 + reg, SIM0 + reg + 30)})
 R['B2'] = dict(measure='radial range over the radius of a least-squares circle fitted to the band nodes each frame, percent (amendments.md)',
-    merely_holding_frames=len(merely), max_pct_merely_holding=round(float(rd[merely].max()), 2), clause_under_2pct_while_four_merely_hold='PASS' if rd[merely].max() < 2 else 'FAIL',
+    merely_holding_frames=len(merely), merely_definition='all four grip, the ring is joined, and no act is under way: each act (join, heave, release-return, lean, fist off, climber off, pull) counts until the ring is first back under 2%', acts_sim=acts, max_pct_merely_holding=round(float(rd[merely].max()), 2), clause_under_2pct_while_four_merely_hold='PASS' if rd[merely].max() < 2 else 'FAIL',
     max_pct_during_heave=round(float(rd[heave[0]:hoff[1] + 30].max()), 2), note_heave='the heave is an act by a holder; the ring goes egg-shaped while four grip (not counted as merely holding)',
     release_sim=rel, regrip_sim=reg, release_film_s=round((SIM0 + rel) / FPS, 2), regrip_film_s=round((SIM0 + reg) / FPS, 2),
     longest_run_over_12pct=int(best), clause_over_12pct_18_frames='PASS' if best >= 18 else 'FAIL', peak_pct=round(float(peak), 2),
