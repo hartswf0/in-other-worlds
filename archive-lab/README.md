@@ -36,3 +36,24 @@ Then open `http://localhost:8000/index.html`.
 - A passing test shows the behaviour of a reconstruction. It does not show historical truth.
 - No synthetic image stands in for an archive image. No archive file went to an external AI service.
 - Attribution for Sound & Vision items: Polygoon-Profilti (producent) / Nederlands Instituut voor Beeld en Geluid (beheerder). Frames from CC BY-SA items keep that licence.
+
+## Cycle 2 (2026-12-09): TEXAL, and the link to the Cineosis Lab
+
+The user supplied two scans: the TEXAL listing (pp. 163–164) and part 1 of *A Literatura Cibernética 1*. The PERMUTA listing is still missing.
+
+- `ARCHIVE-POEX/POEX-TEXAL-1977/` — the rule of the 1976 listing, restated and tested. Open `reconstruction/index.html`.
+- `cineosis/` — ten Sound & Vision films cut into 101 shots and labelled with CLIP, in the Cineosis Lab data shape. `cineosis/index.html` lets TEXAL choose shots and exports a Cineosis EDL. Read `cineosis/README.md`.
+- Main finding: TEXAL chooses with replacement. The 2014 web edition uses the same family of rule. Sampling is historical. See `ARCHIVE-POEX/POEX-TEXAL-1977/theory.md`.
+
+Run all checks:
+
+```bash
+(cd ARCHIVE-POEX/POEX-PERMUTA-1977/reconstruction && node tests/run_tests.mjs)
+(cd ARCHIVE-POEX/POEX-TEXAL-1977/reconstruction && node tests/run_tests.mjs)
+(cd ARCHIVE-NISV/NISV-1927-ONKANTELBARE-REDDINGSBOOT/reconstruction && node tests/run_tests.mjs)
+(cd cineosis && node tests/run_tests.mjs)
+python3 tools/build_records.py && python3 tools/build_audit.py
+node tools/browser_check.cjs /tmp/shots
+```
+
+To make `cineosis/shots.json` again: run `tools/reacquire.sh`, then `python3 tools/cineosis_ingest.py`, then `node tools/clip_shots.mjs <archive-lab> <cineosis-lab>` (needs `@huggingface/transformers` and network access to the model host).

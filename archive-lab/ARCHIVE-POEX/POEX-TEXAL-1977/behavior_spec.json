@@ -1,0 +1,20 @@
+{
+  "item": "POEX-TEXAL-1977",
+  "inputs": {
+    "NT": "1..10 sections",
+    "IT": "fixed string, 0..24 characters",
+    "NTL": "2..99 alternatives per section",
+    "alternative": "0..24 characters",
+    "NEXC": "1..60 executions",
+    "key": "operator sets console key; loop count gives K"
+  },
+  "outputs": "lines of at most 144 buffered characters, printed when the buffer passes 120",
+  "stops": {
+    "1": "NT outside 1..10",
+    "2": "fixed string too long",
+    "3": "NTL outside 2..99",
+    "4": "alternative too long",
+    "5": "NEXC outside 1..60"
+  },
+  "checked_against_scan": "2026-12-09, pp. 163–164"
+}

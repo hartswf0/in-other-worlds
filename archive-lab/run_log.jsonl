@@ -1,16 +1,26 @@
-{"seq":1,"agent":"A00","event":"start","detail":"Read ARCHIVE-SWARM.poml. Workspace in-other-worlds/archive-lab/. Roles ran in sequence with two delegated sub-tasks."}
-{"seq":2,"agent":"A01","event":"probe","detail":"All archive hosts refused by the environment network policy (proxy 403)."}
-{"seq":3,"agent":"A00","event":"environment-change","detail":"User approved six hosts: po-ex.net, www.po-ex.net, collection.eliterature.org, peertube.beeldengeluid.nl, www.openbeelden.nl, openbeelden.nl."}
-{"seq":4,"agent":"A01","event":"blocker","detail":"po-ex.net origin answers HTTP 403. Recorded as B-POEX-01. Two workaround attempts were denied by the permission system and abandoned."}
-{"seq":5,"agent":"A02","event":"acquire","detail":"ELC3 Cyberliterature: page, Poemario.js, 14 XML matrices, metadata. Licence CC BY-NC-ND 4.0; engine GPL v3+."}
-{"seq":6,"agent":"A03","event":"inspect","detail":"Poemario.js lines 362-391: random slot substitution; no permutation routine."}
-{"seq":7,"agent":"A01","event":"forage","detail":"PeerTube API: 9 seeds resolved by Dutch search terms, 1 extra record. candidates.jsonl written."}
-{"seq":8,"agent":"A02","event":"acquire","detail":"3 films (1927, 1942, 1954), 19.0 MB, SHA-256 logged. 10 preview images."}
-{"seq":9,"agent":"A03","event":"inspect","detail":"Contact sheets (30 frames each) and a 2 fps sheet of 112-127 s for the 1927 film. Observations in evidence.jsonl."}
-{"seq":10,"agent":"A04","event":"theory","detail":"theory.md written for both builds before implementation."}
-{"seq":11,"agent":"A06","event":"build","detail":"M01: engine.js (direct + register machine + slot substitution), page, 19 test records, 0 failed."}
-{"seq":12,"agent":"A06","event":"build","detail":"M02 (delegated): hydrostatic section engine, page, 6 tests, 0 failed. Builder changed default damping 0.012 -> 0.03 after the first run."}
-{"seq":13,"agent":"A07","event":"failure","detail":"First browser check failed: port already in use by the builder's server. Repaired: check starts its own server."}
-{"seq":14,"agent":"A07","event":"audit","detail":"Browser check at 390 and 1280 px; tests re-run; independent reviewer task (delegated) for gate G6."}
-{"seq":15,"agent":"A00","event":"stop","detail":"Cycle 1 of 3 complete. M03 partial, M04 not started, secondary archives not attempted. No publication."}
-{"seq":16,"agent":"A07","event":"repair","detail":"Independent reviewer: 6 of 6 predictions correct, both modifications worked. Reviewer found that the two PERMUTA engines diverged for swap positions outside 0..2. Repaired with a range check and test T-NEG-1."}
+{"seq": 1, "agent": "A00", "event": "start", "detail": "Read ARCHIVE-SWARM.poml. Workspace in-other-worlds/archive-lab/. Roles ran in sequence with two delegated sub-tasks."}
+{"seq": 2, "agent": "A01", "event": "probe", "detail": "All archive hosts refused by the environment network policy (proxy 403)."}
+{"seq": 3, "agent": "A00", "event": "environment-change", "detail": "User approved six hosts: po-ex.net, www.po-ex.net, collection.eliterature.org, peertube.beeldengeluid.nl, www.openbeelden.nl, openbeelden.nl."}
+{"seq": 4, "agent": "A01", "event": "blocker", "detail": "po-ex.net origin answers HTTP 403. Recorded as B-POEX-01. Two workaround attempts were denied by the permission system and abandoned."}
+{"seq": 5, "agent": "A02", "event": "acquire", "detail": "ELC3 Cyberliterature: page, Poemario.js, 14 XML matrices, metadata. Licence CC BY-NC-ND 4.0; engine GPL v3+."}
+{"seq": 6, "agent": "A03", "event": "inspect", "detail": "Poemario.js lines 362-391: random slot substitution; no permutation routine."}
+{"seq": 7, "agent": "A01", "event": "forage", "detail": "PeerTube API: 9 seeds resolved by Dutch search terms, 1 extra record. candidates.jsonl written."}
+{"seq": 8, "agent": "A02", "event": "acquire", "detail": "3 films (1927, 1942, 1954), 19.0 MB, SHA-256 logged. 10 preview images."}
+{"seq": 9, "agent": "A03", "event": "inspect", "detail": "Contact sheets (30 frames each) and a 2 fps sheet of 112-127 s for the 1927 film. Observations in evidence.jsonl."}
+{"seq": 10, "agent": "A04", "event": "theory", "detail": "theory.md written for both builds before implementation."}
+{"seq": 11, "agent": "A06", "event": "build", "detail": "M01: engine.js (direct + register machine + slot substitution), page, 19 test records, 0 failed."}
+{"seq": 12, "agent": "A06", "event": "build", "detail": "M02 (delegated): hydrostatic section engine, page, 6 tests, 0 failed. Builder changed default damping 0.012 -> 0.03 after the first run."}
+{"seq": 13, "agent": "A07", "event": "failure", "detail": "First browser check failed: port already in use by the builder's server. Repaired: check starts its own server."}
+{"seq": 14, "agent": "A07", "event": "audit", "detail": "Browser check at 390 and 1280 px; tests re-run; independent reviewer task (delegated) for gate G6."}
+{"seq": 15, "agent": "A00", "event": "stop", "detail": "Cycle 1 of 3 complete. M03 partial, M04 not started, secondary archives not attempted. No publication."}
+{"seq": 16, "agent": "A07", "event": "repair", "detail": "Independent reviewer: 6 of 6 predictions correct, both modifications worked. Reviewer found that the two PERMUTA engines diverged for swap positions outside 0..2. Repaired with a range check and test T-NEG-1."}
+{"seq": 17, "cycle": 2, "agent": "A02", "event": "action", "detail": "Cycle 2. User supplied two scans by upload: pb_lc1_programatexal_1977.pdf and pb_lc1_1977_parte1.pdf. Copied unchanged to originals/. SHA-256 logged. No rights statement read.", "at": "2026-12-09T21:13:47+00:00"}
+{"seq": 18, "cycle": 2, "agent": "A02", "event": "action", "detail": "Downloaded the 7 other NISV films through the PeerTube API. All 10 seed films are local.", "at": "2026-12-09T21:13:47+00:00"}
+{"seq": 19, "cycle": 2, "agent": "A03", "event": "action", "detail": "Read TEXAL listing pp. 163–164 from page images. Read book part 1 pp. 7–15. Pages after 15 not read.", "at": "2026-12-09T21:13:47+00:00"}
+{"seq": 20, "cycle": 2, "agent": "A03", "event": "action", "detail": "tools/cineosis_ingest.py: 101 shots from 10 films in the Cineosis shot shape. Cuts not checked by a person.", "at": "2026-12-09T21:13:47+00:00"}
+{"seq": 21, "cycle": 2, "agent": "A03", "event": "action", "detail": "tools/clip_shots.mjs: CLIP ViT-B/16 in the container. Subjects, scale, 45-sign text affinity, 2-PC map.", "at": "2026-12-09T21:13:47+00:00"}
+{"seq": 22, "cycle": 2, "agent": "A06", "event": "action", "detail": "Built POEX-TEXAL-1977 restatement engine, page and 16 test records (0 failed).", "at": "2026-12-09T21:13:47+00:00"}
+{"seq": 23, "cycle": 2, "agent": "A06", "event": "action", "detail": "Built cineosis/operator.js and page. TEXAL and PERMUTA candidate order shots. Exports cineosis-edl/1. 9 test records (0 failed).", "at": "2026-12-09T21:13:47+00:00"}
+{"seq": 24, "cycle": 2, "agent": "A07", "event": "action", "detail": "Browser check at 390 and 1280 px: 5 pages, 0 console errors, 0 overflow, 0 dead local links. Playback from the archive server NOT_TESTED.", "at": "2026-12-09T21:13:47+00:00"}
+{"seq": 25, "cycle": 2, "agent": "A07", "event": "not_tested", "detail": "G6 independent reviewer task for TEXAL and the shot operator: not run.", "at": "2026-12-09T21:13:47+00:00"}
+{"seq": 26, "cycle": 2, "agent": "A00", "event": "blocked", "detail": "PERMUTA listing still not inspected. po-ex.net still refuses requests from this container.", "at": "2026-12-09T21:13:47+00:00"}

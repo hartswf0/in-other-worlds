@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T20:41:12+00:00",
+  "generated_at": "2026-12-09T21:13:22+00:00",
   "tasks": [
     {
       "id": "T01",
@@ -176,14 +176,53 @@
     {
       "id": "T15",
       "agent": "A00",
-      "title": "M03 The Museum of Dead Programs",
+      "title": "M03 The Museum of Dead Programs: TEXAL restatement from the user-supplied scan",
       "depends_on": [
         "T06"
       ],
-      "status": "partial",
+      "status": "done",
       "outputs": [
-        "slot-substitution engine and tests inside the M01 build; no separate artifact"
+        "ARCHIVE-POEX/POEX-TEXAL-1977/reconstruction/"
       ]
+    },
+    {
+      "id": "T18",
+      "agent": "A03",
+      "title": "Cineosis method on 10 NISV films: scene cuts, thumbs, CLIP subject, scale, sign affinity",
+      "depends_on": [
+        "T03"
+      ],
+      "status": "done",
+      "outputs": [
+        "cineosis/shots.json",
+        "tools/cineosis_ingest.py",
+        "tools/clip_shots.mjs"
+      ]
+    },
+    {
+      "id": "T19",
+      "agent": "A06",
+      "title": "Cross-habitat instrument: TEXAL and PERMUTA as shot operators, Cineosis EDL export",
+      "depends_on": [
+        "T15",
+        "T18"
+      ],
+      "status": "done",
+      "outputs": [
+        "cineosis/index.html",
+        "cineosis/operator.js",
+        "cineosis/test_results.json"
+      ]
+    },
+    {
+      "id": "T20",
+      "agent": "A07",
+      "title": "Independent reviewer task (G6) for the TEXAL build and the shot operator",
+      "depends_on": [
+        "T19"
+      ],
+      "status": "not-started",
+      "outputs": []
     },
     {
       "id": "T16",

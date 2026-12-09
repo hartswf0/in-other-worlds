@@ -1,0 +1,260 @@
+[
+  {
+    "test_id": "M-CLASS-1",
+    "engine": "classes(subject)",
+    "input": "101 shots",
+    "expected": null,
+    "actual": {
+      "crowd": 9,
+      "vehicle": 44,
+      "birds": 7,
+      "machine": 24,
+      "plants": 3,
+      "water": 2,
+      "object": 3,
+      "text": 3,
+      "animal": 2,
+      "sky": 1,
+      "landscape": 2,
+      "person": 1
+    },
+    "status": "MEASURED",
+    "note": "Class sizes from the CLIP top subject. A pointer, not a reading.",
+    "execution_environment": {
+      "node": "v22.23.5",
+      "platform": "linux x64",
+      "date": "2026-12-09T21:12:31.657Z",
+      "operator_version": "shot-operator/1.0.0",
+      "shots": 101
+    }
+  },
+  {
+    "test_id": "T-CUT-1",
+    "engine": "texalCut",
+    "input": {
+      "sections": [
+        {
+          "by": "subject",
+          "label": "crowd"
+        },
+        {
+          "by": "subject",
+          "label": "machine"
+        },
+        {
+          "by": "subject",
+          "label": "vehicle"
+        }
+      ],
+      "nexc": 12,
+      "keyWaitPasses": 988
+    },
+    "expected": {
+      "cuts": 12,
+      "eventsPerCut": 3,
+      "everyShotFromItsClass": true
+    },
+    "actual": {
+      "cuts": 12,
+      "eventsPerCut": 3,
+      "everyShotFromItsClass": true
+    },
+    "status": "PASS",
+    "note": null,
+    "execution_environment": {
+      "node": "v22.23.5",
+      "platform": "linux x64",
+      "date": "2026-12-09T21:12:31.657Z",
+      "operator_version": "shot-operator/1.0.0",
+      "shots": 101
+    }
+  },
+  {
+    "test_id": "T-CUT-2",
+    "engine": "texalCut",
+    "input": {
+      "twice": true
+    },
+    "expected": {
+      "identical": true,
+      "differentSeedDiffers": true
+    },
+    "actual": {
+      "identical": true,
+      "differentSeedDiffers": true
+    },
+    "status": "PASS",
+    "note": null,
+    "execution_environment": {
+      "node": "v22.23.5",
+      "platform": "linux x64",
+      "date": "2026-12-09T21:12:31.657Z",
+      "operator_version": "shot-operator/1.0.0",
+      "shots": 101
+    }
+  },
+  {
+    "test_id": "T-STOP-3",
+    "engine": "buildMatrix",
+    "input": {
+      "section": "subject=person (1 shot)"
+    },
+    "expected": {
+      "stop": 3
+    },
+    "actual": {
+      "stop": 3
+    },
+    "status": "PASS",
+    "note": "Class 'person' holds 1 shot(s). The 1976 limit refuses it.",
+    "execution_environment": {
+      "node": "v22.23.5",
+      "platform": "linux x64",
+      "date": "2026-12-09T21:12:31.657Z",
+      "operator_version": "shot-operator/1.0.0",
+      "shots": 101
+    }
+  },
+  {
+    "test_id": "T-STOP-1",
+    "engine": "buildMatrix",
+    "input": {
+      "sections": 11
+    },
+    "expected": {
+      "stop": 1
+    },
+    "actual": {
+      "stop": 1
+    },
+    "status": "PASS",
+    "note": null,
+    "execution_environment": {
+      "node": "v22.23.5",
+      "platform": "linux x64",
+      "date": "2026-12-09T21:12:31.657Z",
+      "operator_version": "shot-operator/1.0.0",
+      "shots": 101
+    }
+  },
+  {
+    "test_id": "T-REPEAT-1",
+    "engine": "texalCut",
+    "input": {
+      "sections": "crowd, crowd",
+      "nexc": 60
+    },
+    "expected": {
+      "someCutRepeatsAShot": true
+    },
+    "actual": {
+      "someCutRepeatsAShot": true
+    },
+    "status": "PASS",
+    "note": "This is the capacity that separates TEXAL from a permutation.",
+    "execution_environment": {
+      "node": "v22.23.5",
+      "platform": "linux x64",
+      "date": "2026-12-09T21:12:31.657Z",
+      "operator_version": "shot-operator/1.0.0",
+      "shots": 101
+    }
+  },
+  {
+    "test_id": "T-PERM-1",
+    "engine": "permutaCut",
+    "input": {
+      "sections": [
+        {
+          "by": "subject",
+          "label": "crowd"
+        },
+        {
+          "by": "subject",
+          "label": "machine"
+        },
+        {
+          "by": "subject",
+          "label": "vehicle"
+        }
+      ],
+      "keyWaitPasses": 988
+    },
+    "expected": {
+      "cuts": 6,
+      "distinctCuts": 6,
+      "distinctShots": 3,
+      "cutsWithARepeatedShot": 0
+    },
+    "actual": {
+      "cuts": 6,
+      "distinctCuts": 6,
+      "distinctShots": 3,
+      "cutsWithARepeatedShot": 0
+    },
+    "status": "PASS",
+    "note": "The swap order is the candidate from the brief, not a verified 1977 order.",
+    "execution_environment": {
+      "node": "v22.23.5",
+      "platform": "linux x64",
+      "date": "2026-12-09T21:12:31.657Z",
+      "operator_version": "shot-operator/1.0.0",
+      "shots": 101
+    }
+  },
+  {
+    "test_id": "T-EDL-1",
+    "engine": "toEDL",
+    "input": {
+      "operator": "TEXAL",
+      "nexc": 4
+    },
+    "expected": {
+      "format": "cineosis-edl/1",
+      "events": 12,
+      "contiguous": true,
+      "srcInsideShot": true,
+      "durationMatches": true
+    },
+    "actual": {
+      "format": "cineosis-edl/1",
+      "events": 12,
+      "contiguous": true,
+      "srcInsideShot": true,
+      "durationMatches": true
+    },
+    "status": "PASS",
+    "note": null,
+    "execution_environment": {
+      "node": "v22.23.5",
+      "platform": "linux x64",
+      "date": "2026-12-09T21:12:31.657Z",
+      "operator_version": "shot-operator/1.0.0",
+      "shots": 101
+    }
+  },
+  {
+    "test_id": "T-ABL-1",
+    "engine": "texalCut with classes by film (CLIP removed)",
+    "input": {
+      "nexc": 6
+    },
+    "expected": {
+      "runs": true,
+      "onlyChosenFilms": true
+    },
+    "actual": {
+      "runs": true,
+      "onlyChosenFilms": true
+    },
+    "status": "PASS",
+    "note": "The operator does not need CLIP. CLIP only supplies one way to form classes.",
+    "execution_environment": {
+      "node": "v22.23.5",
+      "platform": "linux x64",
+      "date": "2026-12-09T21:12:31.657Z",
+      "operator_version": "shot-operator/1.0.0",
+      "shots": 101
+    }
+  }
+]

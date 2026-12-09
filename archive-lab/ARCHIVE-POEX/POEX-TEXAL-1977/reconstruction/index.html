@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TEXAL study — archive-lab</title><link rel="stylesheet" href="../../../lab.css">
+<style>
+textarea{width:100%;min-height:150px;font:15px/1.5 var(--mono);color:var(--ink);background:var(--card);border:2px solid var(--ink);padding:10px}
+.out{list-style:none;padding:0;margin:0}.out li{display:grid;grid-template-columns:2.4em 1fr;gap:8px;padding:8px 6px;border-bottom:1px solid var(--line);font:18px/1.35 var(--serif);cursor:pointer}
+.out li.rep{color:var(--dim)}.out li.cur{background:color-mix(in srgb,var(--c) 18%,var(--paper))}.out .n{font:700 12px var(--mono);color:var(--dim);padding-top:5px}
+.small{font-size:14px;color:var(--dim)}.reg{font:13px/1.6 var(--mono)}
+</style></head><body>
+<a class="home" href="../../../index.html">← archive-lab index</a>
+<main class="wrap">
+<p class="kick">ARCHIVE-POEX · POEX-TEXAL-1977 · mission M03</p>
+<h1>TEXAL: one choice for each section</h1>
+<p class="lede">This page is a contemporary study (2026). It restates the rule of a FORTRAN listing dated 12/05/76. It is not the 1976 program and it does not emulate the NCR-Elliott 4130.</p>
+<p class="note"><span class="pill OBSERVED">OBSERVED</span> The lab read the listing on pages 163–164 of a scan that the user supplied. <span class="pill SYNTHESIZED">SYNTHESIZED</span> The random function below is a stand-in: the body of ALETOR is not in the listing. The sample text is new.</p>
+
+<h2>Instrument</h2>
+<label for="m">Matrix — one section per line: fixed part <b>|</b> alternative <b>/</b> alternative … (1 to 10 sections, 2 to 99 alternatives, 24 characters each)</label>
+<textarea id="m" spellcheck="false">the water | remembers / forgets / carries / refuses
+ the | boat / tape / city / hand
+ | . / , again. / , and waits.</textarea>
+<div class="grid" style="margin-top:10px">
+<label>Key wait — loop passes before the operator sets the key<input type="text" id="kw" value="988" inputmode="numeric" autocomplete="off"></label>
+<label>Executions NEXC (1 to 60)<input type="text" id="nexc" value="12" inputmode="numeric" autocomplete="off"></label>
+<label>Random function<select id="rnd"><option value="std">Stand-in for ALETOR (seed K)</option><option value="0">Ablation: always 0</option><option value="1">Edge: always 1</option></select></label>
+</div>
+<label class="chk"><input type="checkbox" id="guard" checked> Keep the factor .999999999 (clear this box for the mutation)</label>
+<div class="ctl"><button class="go" id="run">Run</button><button id="wait">Hold to set the key</button><button id="export">Export run (JSON)</button></div>
+<ul class="state" id="state" aria-live="polite"></ul>
+<p class="note warn" id="stop" hidden></p>
+<div class="grid" style="margin-top:12px">
+<div class="card"><p class="tag">Printed texts</p><ol class="out" id="out"></ol></div>
+<div class="card"><p class="tag">Choices of the selected execution</p><div class="scroll"><table id="trace"></table></div></div>
+</div>
+
+<h2>What the evidence supports</h2>
+<div class="scroll"><table><thead><tr><th>Type</th><th>Claim</th><th>Pointer</th></tr></thead><tbody>
+<tr><td><span class="pill OBSERVED">OBSERVED</span></td><td><code>ITO = ALETOR(K) * NTL(NO) * .999999999</code>, then <code>ITO = ITO + 1</code>. Each section gets one alternative. A choice does not depend on another choice.</td><td>Listing p. 164, label 30. <a href="../evidence.jsonl">TX-03</a></td></tr>
+<tr><td><span class="pill OBSERVED">OBSERVED</span></td><td><code>K</code> counts until <code>NCHAVE(2) .EQ. 1</code>. Then <code>K = IABS(2 * K + 1)</code>.</td><td>Listing p. 163, labels 53, 52. TX-06</td></tr>
+<tr><td><span class="pill INFERRED">INFERRED</span></td><td>NCHAVE reads a console key. Thus the time that the operator waits sets the seed.</td><td>NCHAVE is external. TX-06, TX-07</td></tr>
+<tr><td><span class="pill ENACTED">ENACTED</span></td><td>Without the factor, a random value of 1 gives an index above the list. With the factor, it gives the last alternative.</td><td><a href="../test_results.json">test_results.json</a>: T-MUT-1, T-ITO-1</td></tr>
+<tr><td><span class="pill OBSERVED">OBSERVED</span></td><td>The 2014 web engine of the ELC3 edition also chooses with replacement from a list.</td><td>Poemario.js, lines 384–391 (PX-05)</td></tr>
+<tr><td><span class="pill UNKNOWN">UNKNOWN</span></td><td>The bodies of ALETOR and NCHAVE. The data of the 1976 runs. Which poems came from TEXAL.</td><td>TX-07</td></tr>
+</tbody></table></div>
+<p class="note">The same rule orders film shots in <a href="../../../cineosis/index.html"><b>TEXAL cuts film</b></a>. There a class of shots stands for a list of alternatives.</p>
+<p class="small" style="margin-top:18px">Rights: the rights statement of the scan was not read. The scan is not in this repository. This page quotes two statements of the listing as evidence. See <a href="../rights.json">rights.json</a>.</p>
+</main>
+<script type="module">
+import {ENGINE_VERSION,TRUNC,texal,aletorStandIn,spaceSize} from "./engine.js";
+const $=id=>document.getElementById(id),el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+let last=null;
+const parse=()=>$("m").value.split("\n").filter(l=>l.includes("|")).map(l=>{const i=l.indexOf("|");return{fixed:l.slice(0,i).replace(/^\s+$/,""),alternatives:l.slice(i+1).split("/").map(a=>a.replace(/^ | $/g,""))}});
+function run(){$("stop").hidden=true;const matrix=parse(),kw=parseInt($("kw").value)||0,nexc=parseInt($("nexc").value)||0,mode=$("rnd").value,trunc=$("guard").checked?TRUNC:1;
+  try{const r=texal(matrix,{nexc,keyWaitPasses:kw,trunc,aletor:mode==="std"?null:()=>+mode});const seen=new Map();$("out").replaceChildren();
+    r.executions.forEach((x,i)=>{const t=x.lines.join(" ⏎ "),rep=seen.has(t);seen.set(t,1);const li=el("li",{className:rep?"rep":""},el("span",{className:"n",textContent:x.nex+(rep?" =":"")}),el("span",{textContent:t}));li.onclick=()=>trace(r,i);$("out").append(li)});
+    $("state").replaceChildren(...[`K = ${r.K}`,`space ${spaceSize(matrix)} texts`,`${r.executions.length} executions`,`${seen.size} distinct`,`${r.executions.length-seen.size} repeats`,ENGINE_VERSION].map(t=>el("li",{textContent:t})));
+    last={engine:ENGINE_VERSION,matrix,keyWaitPasses:kw,nexc,random:mode,factor:trunc,K:r.K,executions:r.executions};trace(r,0)}
+  catch(e){last=null;$("out").replaceChildren();$("trace").replaceChildren();$("state").replaceChildren();$("stop").hidden=false;$("stop").textContent=e.code?e.message:`Run-time error — ${e.message}`}}
+function trace(r,i){[...$("out").children].forEach((li,j)=>li.classList.toggle("cur",j===i));const t=$("trace");t.replaceChildren(el("tr",{},...["Sec.","Part","ALETOR","ITO","Text"].map(h=>el("th",{textContent:h}))));
+  for(const x of r.executions[i].trace)t.append(el("tr",{},...[x.section,x.kind,x.r==null?"":x.r.toFixed(6),x.ito??"",JSON.stringify(x.value)].map(v=>el("td",{className:"reg",textContent:v}))))}
+let t0=0,timer=null;const w=$("wait");
+const down=()=>{t0=performance.now();w.textContent="Counting… release to set the key";timer=setInterval(()=>{$("kw").value=Math.round((performance.now()-t0)*7)},50)};
+const up=()=>{if(!timer)return;clearInterval(timer);timer=null;w.textContent="Hold to set the key";run()};
+w.addEventListener("pointerdown",down);w.addEventListener("pointerup",up);w.addEventListener("pointerleave",up);w.addEventListener("keydown",e=>{if((e.key===" "||e.key==="Enter")&&!timer)down()});w.addEventListener("keyup",up);
+$("run").onclick=run;for(const id of ["rnd","guard"])$(id).onchange=run;
+$("export").onclick=()=>{if(!last)return;el("a",{href:URL.createObjectURL(new Blob([JSON.stringify(last,null,2)],{type:"application/json"})),download:"texal-run.json"}).click()};
+run();window.__ready=true;
+</script></body></html>

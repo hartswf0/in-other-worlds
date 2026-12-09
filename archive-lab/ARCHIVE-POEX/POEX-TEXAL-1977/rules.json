@@ -1,0 +1,25 @@
+{
+  "item": "POEX-TEXAL-1977",
+  "rules": [
+    {
+      "id": "R1",
+      "type": "OBSERVED",
+      "rule": "ITO = trunc(ALETOR(K) * NTL(NO) * .999999999) + 1"
+    },
+    {
+      "id": "R2",
+      "type": "OBSERVED",
+      "rule": "K = |2K + 1| after the key wait"
+    },
+    {
+      "id": "R3",
+      "type": "OBSERVED",
+      "rule": "flush LINHA when length > 120"
+    },
+    {
+      "id": "R4",
+      "type": "SYNTHESIZED",
+      "rule": "ALETOR stand-in: mulberry32 seeded with K"
+    }
+  ]
+}

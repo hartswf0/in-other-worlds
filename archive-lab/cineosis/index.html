@@ -1,0 +1,95 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TEXAL cuts film — archive-lab × Cineosis</title><link rel="stylesheet" href="../lab.css">
+<style>
+select{width:100%;min-width:0;max-width:100%}.grid>label{min-width:0}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:4px}
+.wall button{padding:0;border:1px solid var(--line);min-height:0;background:#000;position:relative;aspect-ratio:4/3;overflow:hidden}
+.wall img,.cut img{display:block;width:100%;height:100%;object-fit:cover}
+.wall button[aria-pressed=true]{outline:3px solid var(--c);outline-offset:-3px}
+.wall .l{position:absolute;left:0;bottom:0;font:700 10px var(--mono);background:#000a;color:#fff;padding:2px 4px}
+.sec{display:grid;grid-template-columns:2em minmax(0,1fr) minmax(0,1.4fr) 46px;gap:6px;align-items:center;margin-top:6px}
+.sec .n{font:700 13px var(--mono)}.sec button{padding:0}
+.cut{display:flex;gap:4px;align-items:stretch;padding:6px 0;border-bottom:1px solid var(--line)}
+.cut .k{flex:none;width:2.6em;font:700 12px var(--mono);color:var(--dim);padding-top:4px}
+.cut button{flex:1 1 0;min-width:0;max-width:150px;padding:0;border:1px solid var(--line);min-height:0;background:#000;aspect-ratio:4/3;position:relative}
+.cut button.rep{outline:3px solid var(--no);outline-offset:-3px}.cut button.cur{outline:4px solid var(--c);outline-offset:-4px}
+.cut.dup .k{color:var(--no)}
+video{width:100%;max-height:52vh;background:#000;display:block}
+.info{font:13px/1.5 var(--mono);overflow-wrap:anywhere}.small{font-size:14px;color:var(--dim)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+</style></head><body>
+<a class="home" href="../index.html">← archive-lab index</a>
+<main class="wrap">
+<p class="kick">ARCHAIVE × Cineosis Lab · cross-habitat instrument</p>
+<h1>TEXAL cuts film</h1>
+<p class="lede">A 1976 text program chooses shots from ten Polygoon newsreels. The shots were cut and labelled with the Cineosis Lab method. This page is a contemporary experiment (2026). It is not a historical work.</p>
+<p class="note"><span class="pill OBSERVED">OBSERVED</span> The TEXAL listing gives one rule: for each section, print a fixed part, then choose one of 2 to 99 alternatives at random. <span class="pill SYNTHESIZED">SYNTHESIZED</span> Here an alternative is a shot, and a list of alternatives is a class of shots. <span class="pill INFERRED">INFERRED</span> The classes come from CLIP. They point to a shot. They do not read it.</p>
+
+<h2>1 · Matrix</h2>
+<div class="grid">
+<label>Operator<select id="op"><option value="texal">TEXAL · choose with replacement (observed rule)</option><option value="permuta">PERMUTA · six orders of three shots (candidate rule)</option></select></label>
+<label>Key wait — passes before the operator sets the key<input type="text" id="kw" value="988" inputmode="numeric" autocomplete="off"></label>
+<label>Executions (1 to 60)<input type="text" id="nexc" value="6" inputmode="numeric" autocomplete="off"></label>
+</div>
+<div id="secs"></div>
+<div class="ctl" style="margin-top:10px"><button id="add">Add section</button><button class="go" id="run">Run</button><button id="play">Play cut</button><button id="export">Export EDL (JSON)</button></div>
+<ul class="state" id="state" aria-live="polite"></ul>
+<p class="note warn" id="stop" hidden></p>
+
+<h2>2 · Cuts</h2>
+<div class="two"><div><div id="cuts"></div></div>
+<div><video id="v" controls playsinline muted preload="none"></video><p class="info" id="info">Select a shot or press Play cut. The film plays from the Sound &amp; Vision server. This page stores no film.</p></div></div>
+
+<h2>3 · Shot wall</h2>
+<div class="grid">
+<label>Film<select id="fFilm"></select></label><label>CLIP top subject<select id="fSub"></select></label><label>Nearest Deleuze sign (CLIP text affinity)<select id="fSign"></select></label>
+</div>
+<p class="small" id="count" style="margin:8px 0"></p>
+<div class="wall" id="wall"></div>
+
+<h2>What the evidence supports</h2>
+<div class="scroll"><table><thead><tr><th>Type</th><th>Claim</th><th>Pointer</th></tr></thead><tbody>
+<tr><td><span class="pill OBSERVED">OBSERVED</span></td><td>TEXAL chooses with <code>ITO = ALETOR(K)*NTL(NO)*.999999999</code>, then <code>ITO = ITO+1</code>. It has 1 to 10 sections and 2 to 99 alternatives.</td><td><a href="../ARCHIVE-POEX/POEX-TEXAL-1977/evidence.jsonl">TEXAL evidence</a>, book pp. 163–164</td></tr>
+<tr><td><span class="pill OBSERVED">OBSERVED</span></td><td>The seed K counts loop passes until the operator sets a console key. Then K = |2K+1|.</td><td>Same listing</td></tr>
+<tr><td><span class="pill SYNTHESIZED">SYNTHESIZED</span></td><td>The random function on this page is a stand-in. The body of ALETOR is not in the listing.</td><td><a href="../ARCHIVE-POEX/POEX-TEXAL-1977/reconstruction/engine.js">engine.js</a></td></tr>
+<tr><td><span class="pill ENACTED">ENACTED</span></td><td>101 shots from 10 films. ffmpeg found the cuts. CLIP ViT-B/16 gave subject, scale and sign affinity. No person checked the cuts.</td><td><a href="shots.json">shots.json</a></td></tr>
+<tr><td><span class="pill ENACTED">ENACTED</span></td><td>With one class in two sections, TEXAL repeats a shot inside a cut. The permutation cannot.</td><td><a href="test_results.json">test_results.json</a>: T-REPEAT-1, T-PERM-1</td></tr>
+<tr><td><span class="pill UNKNOWN">UNKNOWN</span></td><td>The printed PERMUTA order. The lab has not seen that listing.</td><td><a href="../blocked.json">blocked.json</a></td></tr>
+</tbody></table></div>
+<p class="small" style="margin-top:18px">Rights: film frames and films © their makers, from the open collection of the Netherlands Institute for Sound and Vision. Each shot in shots.json keeps its licence and attribution. A cut that uses a CC BY-SA film is CC BY-SA. The exported EDL holds pointers only.</p>
+</main>
+<script type="module">
+import {classes,texalCut,permutaCut,analyze,toEDL} from "./operator.js";
+const $=id=>document.getElementById(id),el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const data=await (await fetch("shots.json")).json(),shots=data.shots,byId=Object.fromEntries(shots.map(s=>[s.id,s]));
+const signs=Object.fromEntries((await (await fetch("signs.json")).json()).map(s=>[String(s.n),s]));
+const BY={subject:"CLIP subject",sign:"nearest sign",scale:"CLIP scale",film:"source film"};
+const lab=(by,k)=>by==="sign"?(signs[k]?`${k} · ${signs[k].name}`:k):by==="film"?k.replace("NISV-","").replaceAll("-"," ").toLowerCase():k;
+let sections=[{by:"subject",label:"crowd"},{by:"subject",label:"machine"},{by:"subject",label:"vehicle"}],result=null,flat=[],cur=-1;
+function drawSecs(){const box=$("secs");box.replaceChildren();sections.forEach((s,i)=>{
+  const by=el("select",{ariaLabel:`Section ${i+1} class type`});for(const k in BY)by.append(el("option",{value:k,textContent:BY[k],selected:k===s.by}));
+  const m=classes(shots,s.by);if(!m.has(s.label))s.label=[...m.keys()][0];
+  const l=el("select",{ariaLabel:`Section ${i+1} class`});for(const [k,v] of [...m].sort((a,b)=>b[1].length-a[1].length))l.append(el("option",{value:k,textContent:`${lab(s.by,k)} (${v.length})`,selected:k===s.label}));
+  by.onchange=()=>{s.by=by.value;s.label=null;drawSecs()};l.onchange=()=>{s.label=l.value};
+  const x=el("button",{textContent:"×",ariaLabel:`Remove section ${i+1}`});x.onclick=()=>{sections.splice(i,1);drawSecs()};
+  box.append(el("div",{className:"sec"},el("span",{className:"n",textContent:i+1}),by,l,x))})}
+function run(){$("stop").hidden=true;try{const o={nexc:parseInt($("nexc").value)||0,keyWaitPasses:parseInt($("kw").value)||0};
+  result=$("op").value==="texal"?texalCut(shots,sections,o):permutaCut(shots,sections,o)}catch(e){result=null;$("stop").hidden=false;$("stop").textContent=e.message;$("cuts").replaceChildren();$("state").replaceChildren();return}
+  const a=analyze(result),seen=new Set();flat=[];cur=-1;$("cuts").replaceChildren();
+  for(const c of result.cuts){const key=c.events.map(e=>e.shot).join(">"),row=el("div",{className:"cut"+(seen.has(key)?" dup":"")},el("span",{className:"k",textContent:c.nex+(seen.has(key)?" =":"")}));seen.add(key);const inCut=new Set();
+    for(const e of c.events){const s=byId[e.shot],b=el("button",{className:inCut.has(e.shot)?"rep":"",title:e.why},el("img",{src:s.thumb,alt:`${s.title}, ${s.year}, shot at ${s.start.toFixed(1)} s`,loading:"lazy"}));inCut.add(e.shot);const n=flat.length;flat.push({e,c,b});b.onclick=()=>show(n,false);row.append(b)}
+    $("cuts").append(row)}
+  $("state").replaceChildren(...[`K = ${result.K}`,`${a.cuts} cuts`,`${a.distinctCuts} distinct`,`${a.distinctShots} shots used`,`${a.cutsWithARepeatedShot} cuts repeat a shot`].map(t=>el("li",{textContent:t})))}
+const v=$("v");let stopAt=null,chain=false;
+function show(n,auto){if(n<0||n>=flat.length){chain=false;return}cur=n;chain=auto;flat.forEach((f,i)=>f.b.classList.toggle("cur",i===n));const {e,c}=flat[n],s=byId[e.shot];info(s,`execution ${c.nex} · ${e.why}`);playShot(s)}
+function playShot(s){stopAt=Math.min(s.end,s.start+6);const go=()=>{v.currentTime=s.start;v.play().catch(()=>{})};if(v.dataset.src!==s.video){v.dataset.src=s.video;v.src=s.video;v.addEventListener("loadedmetadata",go,{once:true})}else go()}
+v.ontimeupdate=()=>{if(stopAt!=null&&v.currentTime>=stopAt){v.pause();stopAt=null;if(chain)show(cur+1,true)}};
+function info(s,why){const top=s.aff_top?.[0];$("info").replaceChildren(el("b",{textContent:`${s.title} (${s.year})`}),el("br"),`${s.start.toFixed(1)}–${s.end.toFixed(1)} s · CLIP: ${s.subjects.map(x=>x.label+" "+x.p.toFixed(2)).join(", ")} · ${s.scale}`,el("br"),top?`nearest sign: ${lab("sign",top[0])} (${top[1]} %) — a pointer`:"",el("br"),why??"",el("br"),`${s.rights?.license??""} · ${s.rights?.attribution??""} · `,el("a",{href:s.page,textContent:"source record"}))}
+function fill(sel,by){sel.append(el("option",{value:"",textContent:"all"}));for(const [k,vv] of [...classes(shots,by)].sort((a,b)=>b[1].length-a[1].length))sel.append(el("option",{value:k,textContent:`${lab(by,k)} (${vv.length})`}))}
+function wall(){const f={film:$("fFilm").value,subject:$("fSub").value,sign:$("fSign").value};const keep=shots.filter(s=>(!f.film||s.source_item===f.film)&&(!f.subject||s.subjects[0]?.label===f.subject)&&(!f.sign||s.aff_top?.[0]?.[0]===f.sign)).sort((a,b)=>a.sim-b.sim);
+  $("count").textContent=`${keep.length} of ${shots.length} shots. Order: CLIP similarity.`;$("wall").replaceChildren(...keep.map(s=>{const b=el("button",{},el("img",{src:s.thumb,alt:`${s.title}, ${s.year}, ${s.subjects[0]?.label}`,loading:"lazy"}),el("span",{className:"l",textContent:s.year}));b.onclick=()=>{chain=false;info(s);playShot(s)};return b}))}
+fill($("fFilm"),"film");fill($("fSub"),"subject");fill($("fSign"),"sign");for(const id of ["fFilm","fSub","fSign"])$(id).onchange=wall;
+$("add").onclick=()=>{sections.push({by:"subject",label:"crowd"});drawSecs()};$("run").onclick=run;$("play").onclick=()=>{if(!result)run();show(0,true)};
+$("export").onclick=()=>{if(!result)run();if(!result)return;const a=el("a",{href:URL.createObjectURL(new Blob([JSON.stringify(toEDL(result,shots),null,2)],{type:"application/json"})),download:"archaive-cut.edl.json"});a.click()};
+drawSecs();wall();run();window.__ready=true;
+</script></body></html>

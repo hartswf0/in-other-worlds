@@ -58,6 +58,41 @@ const server = http.createServer((req, res) => {
     };
     await p.screenshot({ path: path.join(shots, `m02_${name}.png`), fullPage: true });
 
+    await p.goto(base + 'ARCHIVE-POEX/POEX-TEXAL-1977/reconstruction/index.html');
+    await p.waitForFunction(() => window.__ready === true, null, { timeout: 8000 });
+    r.texal = { rows: await p.locator('#out li').count(), traceRows: await p.locator('#trace tr').count() };
+    await p.selectOption('#rnd', '0');
+    r.texal.ablationState = await p.locator('#state').innerText();
+    await p.selectOption('#rnd', '1');
+    r.texal.edgeWithFactor = await p.locator('#stop').isHidden() ? 'runs' : await p.locator('#stop').innerText();
+    await p.uncheck('#guard');
+    r.texal.edgeWithoutFactor = await p.locator('#stop').isHidden() ? 'runs' : await p.locator('#stop').innerText();
+    await p.check('#guard'); await p.selectOption('#rnd', 'std');
+    await p.fill('#nexc', '61'); await p.click('#run');
+    r.texal.nexc61 = await p.locator('#stop').isHidden() ? 'runs' : await p.locator('#stop').innerText();
+    r.texal.overflowX = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    await p.screenshot({ path: path.join(shots, `m03_${name}.png`), fullPage: true });
+
+    await p.goto(base + 'cineosis/index.html');
+    await p.waitForFunction(() => window.__ready === true, null, { timeout: 8000 });
+    await p.evaluate(async () => { for (const i of document.images) i.loading = 'eager'; });
+    await p.waitForTimeout(1200);
+    r.cineosis = { wall: await p.locator('#wall button').count(), cuts: await p.locator('#cuts .cut').count(), thumbsInCuts: await p.locator('#cuts img').count(),
+      brokenImages: await p.evaluate(() => [...document.images].filter((i) => !i.complete || i.naturalWidth === 0).length), state: await p.locator('#state').innerText() };
+    await p.selectOption('#op', 'permuta'); await p.click('#run');
+    r.cineosis.permutaCuts = await p.locator('#cuts .cut').count();
+    await p.selectOption('#fSub', 'crowd');
+    r.cineosis.wallCrowd = await p.locator('#wall button').count();
+    await p.selectOption('#op', 'texal');
+    await p.locator('#secs .sec').first().locator('select').nth(1).selectOption('person'); await p.click('#run');
+    r.cineosis.oneShotClass = await p.locator('#stop').isHidden() ? 'runs' : await p.locator('#stop').innerText();
+    const [dl2] = await Promise.all([p.waitForEvent('download'), (async () => { await p.locator('#secs .sec').first().locator('select').nth(1).selectOption('crowd'); await p.click('#run'); await p.click('#export'); })()]);
+    const edl = JSON.parse(fs.readFileSync(await dl2.path(), 'utf8'));
+    r.cineosis.edl = { format: edl.format, events: edl.events.length, duration: edl.clock.duration };
+    r.cineosis.overflowX = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    await p.evaluate(() => window.scrollTo(0, 0));
+    await p.screenshot({ path: path.join(shots, `cineosis_${name}.png`), fullPage: false });
+
     await p.goto(base + 'index.html');
     await p.evaluate(async () => { for (const i of document.images) { i.loading = 'eager'; } window.scrollTo(0, document.body.scrollHeight); });
     await p.waitForTimeout(800);

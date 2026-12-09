@@ -1,0 +1,369 @@
+[
+  {
+    "test_id": "T-BASE-1",
+    "engine": "texal",
+    "input": {
+      "matrix": "2 sections, 3 and 4 alternatives",
+      "nexc": 60,
+      "keyWaitPasses": 988
+    },
+    "expected": {
+      "executions": 60,
+      "everyLineStartsWithFixed": true,
+      "everyChoiceFromItsOwnSection": true,
+      "K": 1977
+    },
+    "actual": {
+      "executions": 60,
+      "everyLineStartsWithFixed": true,
+      "everyChoiceFromItsOwnSection": true,
+      "K": 1977
+    },
+    "status": "PASS",
+    "note": null,
+    "execution_environment": {
+      "node": "v22.23.5",
+      "platform": "linux x64",
+      "date": "2026-12-09T21:12:31.588Z",
+      "engine_version": "texal-study/1.0.0"
+    }
+  },
+  {
+    "test_id": "T-BASE-2",
+    "engine": "texal",
+    "input": {
+      "nexc": 60,
+      "twice": true
+    },
+    "expected": {
+      "identical": true
+    },
+    "actual": {
+      "identical": true
+    },
+    "status": "PASS",
+    "note": "The same seed gives the same run. The stand-in generator is not the historical ALETOR.",
+    "execution_environment": {
+      "node": "v22.23.5",
+      "platform": "linux x64",
+      "date": "2026-12-09T21:12:31.588Z",
+      "engine_version": "texal-study/1.0.0"
+    }
+  },
+  {
+    "test_id": "T-BASE-3",
+    "engine": "spaceSize",
+    "input": {
+      "matrix": "3 × 4"
+    },
+    "expected": {
+      "space": "12",
+      "distinctIn60LessOrEqual12": true
+    },
+    "actual": {
+      "space": "12",
+      "distinctIn60LessOrEqual12": true
+    },
+    "status": "PASS",
+    "note": null,
+    "execution_environment": {
+      "node": "v22.23.5",
+      "platform": "linux x64",
+      "date": "2026-12-09T21:12:31.588Z",
+      "engine_version": "texal-study/1.0.0"
+    }
+  },
+  {
+    "test_id": "M-REPEAT-1",
+    "engine": "texal",
+    "input": {
+      "nexc": 60,
+      "keyWaitPasses": 988
+    },
+    "expected": null,
+    "actual": {
+      "distinctTexts": 12,
+      "space": 12,
+      "repeatedTexts": 48
+    },
+    "status": "MEASURED",
+    "note": "TEXAL samples. Sixty executions over a space of 12 must repeat. A permutation program lists each arrangement once.",
+    "execution_environment": {
+      "node": "v22.23.5",
+      "platform": "linux x64",
+      "date": "2026-12-09T21:12:31.588Z",
+      "engine_version": "texal-study/1.0.0"
+    }
+  },
+  {
+    "test_id": "T-ITO-1",
+    "engine": "chooseIndex",
+    "input": {
+      "r": [
+        0,
+        0.5,
+        0.999999,
+        1
+      ],
+      "ntl": [
+        2,
+        3,
+        24,
+        99
+      ]
+    },
+    "expected": {
+      "min": 1,
+      "neverAboveNtl": true
+    },
+    "actual": {
+      "min": 1,
+      "neverAboveNtl": true
+    },
+    "status": "PASS",
+    "note": "With the factor .999999999, ALETOR = 1 still gives ITO = NTL.",
+    "execution_environment": {
+      "node": "v22.23.5",
+      "platform": "linux x64",
+      "date": "2026-12-09T21:12:31.588Z",
+      "engine_version": "texal-study/1.0.0"
+    }
+  },
+  {
+    "test_id": "T-MUT-1",
+    "engine": "chooseIndex without the factor .999999999",
+    "input": {
+      "r": 1,
+      "ntl": 4,
+      "trunc": 1
+    },
+    "expected": {
+      "ito": 5,
+      "executeThrows": true
+    },
+    "actual": {
+      "ito": 5,
+      "executeThrows": true
+    },
+    "status": "PASS",
+    "note": "INFERRED purpose of the constant: to keep the index inside the list if ALETOR can return exactly 1. Whether ALETOR could return 1 is UNKNOWN.",
+    "execution_environment": {
+      "node": "v22.23.5",
+      "platform": "linux x64",
+      "date": "2026-12-09T21:12:31.588Z",
+      "engine_version": "texal-study/1.0.0"
+    }
+  },
+  {
+    "test_id": "T-ABL-1",
+    "engine": "texal with ALETOR fixed at 0",
+    "input": {
+      "nexc": 60
+    },
+    "expected": {
+      "distinctTexts": 1,
+      "text": "the water remembers nothing"
+    },
+    "actual": {
+      "distinctTexts": 1,
+      "text": "the water remembers nothing"
+    },
+    "status": "PASS",
+    "note": null,
+    "execution_environment": {
+      "node": "v22.23.5",
+      "platform": "linux x64",
+      "date": "2026-12-09T21:12:31.588Z",
+      "engine_version": "texal-study/1.0.0"
+    }
+  },
+  {
+    "test_id": "T-STOP-1",
+    "engine": "validate",
+    "input": "0 sections; 11 sections",
+    "expected": [
+      1,
+      1
+    ],
+    "actual": [
+      1,
+      1
+    ],
+    "status": "PASS",
+    "note": null,
+    "execution_environment": {
+      "node": "v22.23.5",
+      "platform": "linux x64",
+      "date": "2026-12-09T21:12:31.588Z",
+      "engine_version": "texal-study/1.0.0"
+    }
+  },
+  {
+    "test_id": "T-STOP-2",
+    "engine": "validate",
+    "input": "fixed string of 25 characters",
+    "expected": 2,
+    "actual": 2,
+    "status": "PASS",
+    "note": null,
+    "execution_environment": {
+      "node": "v22.23.5",
+      "platform": "linux x64",
+      "date": "2026-12-09T21:12:31.588Z",
+      "engine_version": "texal-study/1.0.0"
+    }
+  },
+  {
+    "test_id": "T-STOP-3",
+    "engine": "validate",
+    "input": "1 alternative; 100 alternatives; 99 alternatives",
+    "expected": [
+      3,
+      3,
+      null
+    ],
+    "actual": [
+      3,
+      3,
+      null
+    ],
+    "status": "PASS",
+    "note": null,
+    "execution_environment": {
+      "node": "v22.23.5",
+      "platform": "linux x64",
+      "date": "2026-12-09T21:12:31.588Z",
+      "engine_version": "texal-study/1.0.0"
+    }
+  },
+  {
+    "test_id": "T-STOP-4",
+    "engine": "validate",
+    "input": "alternative of 25 characters",
+    "expected": 4,
+    "actual": 4,
+    "status": "PASS",
+    "note": null,
+    "execution_environment": {
+      "node": "v22.23.5",
+      "platform": "linux x64",
+      "date": "2026-12-09T21:12:31.588Z",
+      "engine_version": "texal-study/1.0.0"
+    }
+  },
+  {
+    "test_id": "T-STOP-5",
+    "engine": "validate",
+    "input": "0 executions; 61 executions; 60 executions",
+    "expected": [
+      5,
+      5,
+      null
+    ],
+    "actual": [
+      5,
+      5,
+      null
+    ],
+    "status": "PASS",
+    "note": null,
+    "execution_environment": {
+      "node": "v22.23.5",
+      "platform": "linux x64",
+      "date": "2026-12-09T21:12:31.588Z",
+      "engine_version": "texal-study/1.0.0"
+    }
+  },
+  {
+    "test_id": "T-LINE-1",
+    "engine": "printExecution",
+    "input": "6 strings of 24 characters (144 characters)",
+    "expected": {
+      "lines": 2,
+      "first": 120,
+      "second": 24
+    },
+    "actual": {
+      "lines": 2,
+      "first": 120,
+      "second": 24
+    },
+    "status": "PASS",
+    "note": "The sixth string would make 144. The program prints the first 120 and keeps the last string for the next line.",
+    "execution_environment": {
+      "node": "v22.23.5",
+      "platform": "linux x64",
+      "date": "2026-12-09T21:12:31.588Z",
+      "engine_version": "texal-study/1.0.0"
+    }
+  },
+  {
+    "test_id": "T-LINE-2",
+    "engine": "printExecution",
+    "input": "5 strings of 24 characters (exactly 120)",
+    "expected": {
+      "lines": 1,
+      "first": 120
+    },
+    "actual": {
+      "lines": 1,
+      "first": 120
+    },
+    "status": "PASS",
+    "note": "The test in the listing is NI .LE. 120, so exactly 120 does not flush.",
+    "execution_environment": {
+      "node": "v22.23.5",
+      "platform": "linux x64",
+      "date": "2026-12-09T21:12:31.588Z",
+      "engine_version": "texal-study/1.0.0"
+    }
+  },
+  {
+    "test_id": "T-SEED-1",
+    "engine": "seedFromKeyWait",
+    "input": [
+      0,
+      1,
+      988
+    ],
+    "expected": [
+      1,
+      3,
+      1977
+    ],
+    "actual": [
+      1,
+      3,
+      1977
+    ],
+    "status": "PASS",
+    "note": "K = IABS(2*K + 1): always odd.",
+    "execution_environment": {
+      "node": "v22.23.5",
+      "platform": "linux x64",
+      "date": "2026-12-09T21:12:31.588Z",
+      "engine_version": "texal-study/1.0.0"
+    }
+  },
+  {
+    "test_id": "T-OBS-1",
+    "engine": "executeOnce / printExecution",
+    "input": {
+      "keyWaitPasses": 988
+    },
+    "expected": {
+      "sameChoices": true
+    },
+    "actual": {
+      "sameChoices": true
+    },
+    "status": "PASS",
+    "note": null,
+    "execution_environment": {
+      "node": "v22.23.5",
+      "platform": "linux x64",
+      "date": "2026-12-09T21:12:31.588Z",
+      "engine_version": "texal-study/1.0.0"
+    }
+  }
+]

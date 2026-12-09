@@ -210,7 +210,7 @@ jdump(L / "zettel.json", [
 P = LAB / "ARCHIVE-POEX"
 POEX_HOST_NOTE = "po-ex.net answered HTTP 403 ('Access to this page is forbidden') to 4 of 4 requests from this container. The run did not retry with other headers or other routes."
 blocked.append({"id": "B-POEX-01", "archive_id": "ARCHIVE-POEX", "what": "All files on po-ex.net and www.po-ex.net, including the 1977 PERMUTA listing (pages 157–159 and 162)",
-                "cause": POEX_HOST_NOTE, "attempts": [a["source_url"] for a in acq if a["acquisition_status"] == "failed"], "consequence": "The P3 swap order and the acceptance function identifier remain unverified.",
+                "cause": POEX_HOST_NOTE, "attempts": [a["source_url"] for a in acq if a["acquisition_status"] == "failed"], "consequence": "The P3 swap order and the acceptance function identifier remain unverified. In cycle 2 the user supplied two other scans by upload: the TEXAL listing and part 1 of the book. The PERMUTA listing is still missing.",
                 "next_action": "A person downloads pb_lc1_programapermuta_1977.pdf in a browser and puts it in ARCHIVE-POEX/POEX-PERMUTA-1977/originals/."})
 blocked.append({"id": "B-POEX-02", "archive_id": "ARCHIVE-POEX", "what": "Sharing an adapted version of Barbosa's text matrices", "cause": "The ELC3 edition is CC BY-NC-ND 4.0.",
                 "attempts": [], "consequence": "The reconstruction page uses new sample text only. The matrices stay in originals/ and are not in the git tree.", "next_action": "Ask the rights holders before any adapted publication."})
@@ -258,7 +258,7 @@ cy_ev = [
   ev("PX-06", "OBSERVED", "The engine contains no permutation routine and no acceptance function.", "originals/js/Poemario.js", "whole file; search for 'swap', 'permut', 'serve' gives no match", "Absence in the 2014 engine says nothing about the 1977 program."),
   ev("PX-07", "OBSERVED", "The poems passed through Syntext (C++, 1996) before the XML adaptation (2014).", "originals/aveiro-en.xml", "line 50 (element 'explicacao')", "An editorial statement."),
   ev("PX-08", "ENACTED", "The English Porto matrix has 4 slots and one category of 24 phrases. Slot substitution allows 331,776 lines.", "M-ELC3-1", "POEX-PERMUTA-1977/test_results.json", "A count from the file. Not a count of lines in the 1977 book."),
-  ev("PX-09", "UNKNOWN", "Whether the 1976 Porto poem came from PERMUTA or from TEXAL, and whether the original sampled or permuted.", "none", "none", "The PO.EX pages that may answer this were not reachable."),
+  ev("PX-09", "UNKNOWN", "Whether the 1976 Porto poem came from PERMUTA or from TEXAL.", "none", "none", "Revised in cycle 2: the TEXAL listing (POEX-TEXAL-1977, TX-03) chooses with replacement, so sampling is a 1976 rule and not a 2014 invention. Which program made which poem stays open."),
 ]
 jl(C / "evidence.jsonl", cy_ev); cyb["evidence"] = [e["claim_id"] for e in cy_ev]
 jdump(C / "rights.json", {"item": "POEX-BARBOSA-CYBERLIT", **cyb["rights"], "checked_at": RUN_DATE,
@@ -350,8 +350,8 @@ jdump(M / "zettel.json", [
    "DEEPER_QUESTION": "Does the listing hold the general N-group routine, and is P3 a special case or a separate subroutine?", "TENSION": "The engine passes every test, and none of the tests can confirm the historical order.",
    "MISSING": "Page images of pages 157–159 and 162.", "BOUNDARY": "HTTP 403 from po-ex.net.", "CITATION_TRAIL": ["evidence.jsonl PM-01", "evidence.jsonl PM-03", "blocked.json B-POEX-01"],
    "TEST": "Put the PDF in originals/. Render the four pages. Compare the DO loop and the exchange statements with CANDIDATE_SWAPS, line by line.", "NEXT_ACTION": "Obtain the PDF by hand. Then set PM-03 to OBSERVED or correct the fixture."},
-  {"ID": "Z-POEX-02", "SOURCE": cyb["record_url"], "OBSERVATION": "The 2014 engine samples with replacement. A permutation does not repeat a group in a line.", "QUESTION": "Did the 1976 Porto poem come from exhaustive permutation or from sampling?",
-   "DEEPER_QUESTION": "When a translation changes the rule and keeps the vocabulary, which one is the poem?", "TENSION": "The edition presents itself as the same poems. Its generator admits lines that a permutation excludes.",
+  {"ID": "Z-POEX-02", "SOURCE": cyb["record_url"], "OBSERVATION": "The 2014 engine samples with replacement. A permutation does not repeat a group in a line. Cycle 2: the 1976 TEXAL listing also samples with replacement (POEX-TEXAL-1977, TX-03).", "QUESTION": "Did the 1976 Porto poem come from PERMUTA or from TEXAL?",
+   "DEEPER_QUESTION": "When a translation changes the rule and keeps the vocabulary, which one is the poem?", "TENSION": "Cycle 1 read sampling as a change made by the 2014 edition. The TEXAL listing shows that sampling is historical. The edition keeps one of the two 1976 rules and drops the other.",
    "MISSING": "The 1977 printed outputs (PO.EX 'textos' page).", "BOUNDARY": "Text matrices are CC BY-NC-ND 4.0.", "CITATION_TRAIL": ["POEX-BARBOSA-CYBERLIT/evidence.jsonl PX-05", "PX-06", "PX-09", "test_results.json T-SLOT-1"],
    "TEST": "Count repeated phrases inside single lines of the 1977 printout. A permutation predicts zero.", "NEXT_ACTION": "Acquire the 1977 text scans and run the count."},
   {"ID": "Z-POEX-03", "SOURCE": "test_results.json T-DUP-3", "OBSERVATION": "With duplicate groups the text filter accepts 4 rows, not 2.", "QUESTION": "Does an acceptance rule belong to positions or to text?",
@@ -367,6 +367,106 @@ perm["next_questions"] = ["Z-POEX-01", "Z-POEX-02", "Z-POEX-03"]
 perm["links"] = {"artifact": "ARCHIVE-POEX/POEX-PERMUTA-1977/reconstruction/index.html", "tests": "ARCHIVE-POEX/POEX-PERMUTA-1977/test_results.json", "evidence": "ARCHIVE-POEX/POEX-PERMUTA-1977/evidence.jsonl",
                  "rights": "ARCHIVE-POEX/POEX-PERMUTA-1977/rights.json", "theory": "ARCHIVE-POEX/POEX-PERMUTA-1977/theory.md", "audit": "ARCHIVE-POEX/POEX-PERMUTA-1977/audit.md", "zettel": "ARCHIVE-POEX/POEX-PERMUTA-1977/zettel.json"}
 
+
+# ============================================================ cycle 2: TEXAL listing and book part 1 (user uploads)
+X = P / "POEX-TEXAL-1977"
+xt = load_tests(X)
+UP = "Supplied by the user as an upload on 2026-12-09. The lab did not download it. Its PO.EX URL was not confirmed by a request."
+tex = poex("POEX-TEXAL-1977", "TEXAL program listing (in Literatura Cibernética 1, 1977)", U + "images/stories/pedrobarbosa/lc1/pb_lc1_programatexal_1977.pdf", "built",
+           "random choice of one alternative per text section", files_under("ARCHIVE-POEX/POEX-TEXAL-1977/"), creator="Azevedo Machado (program); Pedro Barbosa (book)", date="1976-05-12 (job line 12/05/76, day-first reading INFERRED); printed 1977", media="program listing (scan)", note=UP)
+tex["asset_urls"] = []; tex["record_url"] = "https://po-ex.net/taxonomia/materialidades/digitais/azevedo-machado-texal/"
+SRC = "originals/pb_lc1_programatexal_1977.pdf"
+tx_ev = [
+  ev("TX-01", "OBSERVED", "The scan has two pages with printed page numbers 163 and 164. They hold a FORTRAN listing under the heading «O PROGRAMA TEXAL». Its first line is \"& JOB; TEXAL; 12/05/76;\".", SRC, "pp. 163–164; job line p. 163", "The scan has no text layer. The lab read the characters from page images on 2026-12-09. INFERRED: 12/05/76 is 12 May 1976 (day first)."),
+  ev("TX-02", "OBSERVED", "The program reads a number of sections NT (1 to 10). Each section has a fixed string IT of 0 to 24 characters and NTL alternatives (2 to 99), each of 0 to 24 characters.", SRC, "p. 163, from READ(4, 100) NT to label 51; DIMENSION line", "The test is NTLI .GE. 100, so 99 is the highest count. An alternative of 0 characters is permitted."),
+  ev("TX-03", "OBSERVED", "For each section the program computes ITO = ALETOR(K)*NTL(NO)*.999999999, then ITO = ITO+1, and writes alternative ITO. One choice does not change the next choice.", SRC, "p. 164, label 30 and the next line", "The body of ALETOR is not in the listing."),
+  ev("TX-04", "OBSERVED", "The program collects output in a buffer LINHA of 144 characters and when the count passes 120 it prints the characters before the last piece and moves the last piece to the start.", SRC, "p. 164, labels 20, 56, 40, 58, 200", "FORMAT(1X, 120A1) sets a line of 120 characters."),
+  ev("TX-05", "OBSERVED", "The number of executions NEXC is 1 to 60. The program has five STOP statements with codes 1 to 5 for input outside the limits.", SRC, "STOP 1 to 4 on p. 163; STOP 5 on p. 164", "None."),
+  ev("TX-06", "OBSERVED", "The seed K counts loop passes until the function NCHAVE(2) returns 1. Then K = IABS(2*K+1).", SRC, "p. 163, labels 53 and 52", "NCHAVE is external. INFERRED: it reads a console key, so the time the operator waits sets the seed."),
+  ev("TX-07", "UNKNOWN", "The bodies of ALETOR and NCHAVE, the input medium, and the exact data of any 1976 run.", "none", "none", "Not in the two pages."),
+  ev("TX-08", "ENACTED", "A matrix with 12 possible texts gives 12 distinct texts and 48 repeats in 60 executions.", "M-REPEAT-1", "test_results.json", "Uses a stand-in for ALETOR (SYNTHESIZED)."),
+  ev("TX-09", "ENACTED", "Without the factor .999999999 a random value of 1 gives an index one above the list. With the factor it does not.", "T-MUT-1; T-ITO-1", "test_results.json", "Shows what the factor prevents in this restatement. Whether ALETOR could return 1 is UNKNOWN."),
+  ev("TX-10", "ENACTED", "A random function fixed at 0 gives one text in every execution.", "T-ABL-1", "test_results.json", "None."),
+  ev("TX-11", "ENACTED", "The same rule orders film shots: 12 executions over three CLIP classes give 12 cuts of 3 shots, each from its class.", "T-CUT-1", "../../cineosis/test_results.json", "Contemporary experiment (2026). Not a historical use."),
+]
+jl(X / "evidence.jsonl", tx_ev); tex["evidence"] = [e["claim_id"] for e in tx_ev]
+jdump(X / "rights.json", {"item": "POEX-TEXAL-1977", **RIGHTS["UNK"], "rights_source": None, "attribution": "Listing: Azevedo Machado, program TEXAL (1976), printed in Pedro Barbosa, Literatura Cibernética 1 (1977), pp. 163–164", "checked_at": RUN_DATE,
+      "note": "The lab did not read a rights statement for the scan. The scan and page images stay in originals/ and are not in the git tree. The reconstruction is new code (2026) that restates the rule. It quotes three short statements from the listing as evidence. Sample text and film use are new."})
+text(X / "theory.md", """
+# Theory — TEXAL
+
+Language: STE-style controlled English. This text is not certified ASD-STE100.
+
+## Status
+The lab read the two-page listing (pp. 163–164) in a scan that the user supplied. Statements about the listing are OBSERVED. Statements about its use are INFERRED or UNKNOWN.
+
+## The artifact and its world
+Part 1 of the book says the programs ran on an NCR-Elliott 4130 at LACA, Faculty of Sciences, Porto, and that Eng. Azevedo Machado wrote them (OBSERVED, POEX-LC1-PARTE1-1977).
+The book speaks of two methods and two programs. PERMUTA is one. TEXAL is the other.
+
+## The rule
+A text is a row of sections. Each section has a fixed part and a list of alternatives. For each execution the program writes each fixed part and one alternative.
+The alternative comes from ALETOR, a random function. One choice does not depend on another choice. Thus the same alternative can come again, in the next execution or in the next section.
+
+## Three small parts that carry theory
+1. The factor .999999999. It keeps the index inside the list if the random value is 1. The programmer knew the edge and closed it.
+2. The seed. K counts until the operator sets a key. The wait of a person becomes the start of the series. The body of NCHAVE is UNKNOWN.
+3. The line buffer. The program prints when the buffer passes 120 characters. A text has no line ends of its own. The printer width makes them.
+
+## What this changes in the lab
+Cycle 1 said: the 2014 edition samples, and a permutation does not. It asked if sampling was a change by the edition.
+The listing answers a part of this. Sampling with replacement is a 1976 rule. The 2014 engine keeps the TEXAL rule. The PERMUTA rule has no successor in that edition.
+
+## Transfer to film (contemporary experiment)
+Replace "alternative string" with "shot". Replace "list of alternatives" with "class of shots". The rule runs without change (cineosis/operator.js).
+The class comes from CLIP, from a sign affinity, or from the source film. CLIP gives a pointer. It does not give a reading. A person reads the shot.
+
+## Unknowns
+ALETOR. NCHAVE. The input medium. Which poems came from which program. The PERMUTA listing.
+""")
+jdump(X / "behavior_spec.json", {"item": "POEX-TEXAL-1977", "inputs": {"NT": "1..10 sections", "IT": "fixed string, 0..24 characters", "NTL": "2..99 alternatives per section", "alternative": "0..24 characters", "NEXC": "1..60 executions", "key": "operator sets console key; loop count gives K"},
+      "outputs": "lines of at most 144 buffered characters, printed when the buffer passes 120", "stops": {"1": "NT outside 1..10", "2": "fixed string too long", "3": "NTL outside 2..99", "4": "alternative too long", "5": "NEXC outside 1..60"}, "checked_against_scan": "2026-12-09, pp. 163–164"})
+jdump(X / "rules.json", {"item": "POEX-TEXAL-1977", "rules": [
+      {"id": "R1", "type": "OBSERVED", "rule": "ITO = trunc(ALETOR(K) * NTL(NO) * .999999999) + 1"}, {"id": "R2", "type": "OBSERVED", "rule": "K = |2K + 1| after the key wait"},
+      {"id": "R3", "type": "OBSERVED", "rule": "flush LINHA when length > 120"}, {"id": "R4", "type": "SYNTHESIZED", "rule": "ALETOR stand-in: mulberry32 seeded with K"}]})
+jdump(X / "translation_matrix.json", {"item": "POEX-TEXAL-1977", "rows": [
+      {"from": "FORTRAN listing (1976)", "to": "engine.js (2026)", "preserved": ["limits", "choice formula", "seed formula", "line flush rule", "STOP codes"], "lost": ["ALETOR number series", "console key", "printer"], "gained": ["trace of each choice", "replaceable random function"], "type": "restatement from a reading of the scan; not an emulation", "claim_of_equivalence": False},
+      {"from": "TEXAL rule on strings", "to": "TEXAL rule on film shots (cineosis/operator.js)", "preserved": ["sections", "2..99 alternatives", "independent choice", "seed"], "lost": ["24-character limit", "line buffer"], "gained": ["classes from CLIP or from source film", "EDL export"], "type": "contemporary transfer of an operation to another medium", "claim_of_equivalence": False},
+      {"from": "TEXAL (1976)", "to": "Poemario.js (2014)", "preserved": ["choice with replacement from a list"], "lost": ["fixed parts as separate fields", "seed from operator"], "gained": ["word slots inside verse templates", "continuous stream"], "type": "same family of rule (compare PX-05 with TX-03); lineage through Syntext not inspected", "claim_of_equivalence": False}]})
+jdump(X / "zettel.json", [
+  {"ID": "Z-TEXAL-01", "SOURCE": SRC, "OBSERVATION": "The seed is a count of loop passes until the operator sets a key.", "QUESTION": "Is the operator's wait the only source of difference between two runs with the same data?",
+   "DEEPER_QUESTION": "Where is the author when a hand on a console key starts the series?", "TENSION": "The book speaks of the machine that writes. The listing puts a human time at the start.", "MISSING": "The body of NCHAVE and the NCR-Elliott 4130 console manual.",
+   "BOUNDARY": "Two pages only.", "CITATION_TRAIL": ["evidence.jsonl TX-06", "TX-07"], "TEST": "Find the 4130 FORTRAN library documentation. Check what NCHAVE(2) reads.", "NEXT_ACTION": "Forage for NCR-Elliott 4130 documentation."},
+  {"ID": "Z-TEXAL-02", "SOURCE": "../../cineosis/test_results.json", "OBSERVATION": "The rule cuts film when a class of shots stands for a list of alternatives.", "QUESTION": "Which classes make a cut that a person can read: CLIP subject, sign affinity, or source film?",
+   "DEEPER_QUESTION": "Is a Deleuze sign a class (many shots can fill it) or a reading (one viewer, one shot)?", "TENSION": "TEXAL needs lists. Cineosis says a sign is read, not detected.", "MISSING": "Human readings of the 101 shots.",
+   "BOUNDARY": "Sign affinity here uses text prototypes only.", "CITATION_TRAIL": ["evidence.jsonl TX-11", "cineosis/shots.json clip block"], "TEST": "Three people read 30 shots in the Cineosis reader. Build classes from readings. Compare cuts with CLIP classes at the same seed.", "NEXT_ACTION": "Load collection archaive-nisv into the Cineosis Lab reader."},
+  {"ID": "Z-TEXAL-03", "SOURCE": "POEX-BARBOSA-CYBERLIT/evidence.jsonl PX-05", "OBSERVATION": "The 1976 TEXAL rule and the 2014 Poemario rule both choose with replacement.", "QUESTION": "Did Syntext (1996) carry the TEXAL rule to 2014, and where did PERMUTA go?",
+   "DEEPER_QUESTION": "Why does one of two sibling programs get a lineage and the other does not?", "TENSION": "The edition names both programs and runs one rule.", "MISSING": "Syntext source. PERMUTA listing.", "BOUNDARY": "po-ex.net refused requests.",
+   "CITATION_TRAIL": ["TX-03", "PX-05", "PX-07"], "TEST": "Read the PERMUTA listing. Search Syntext documentation for a permutation mode.", "NEXT_ACTION": "Obtain pb_lc1_programapermuta_1977.pdf."}])
+tex["theory"] = {"purpose": "Generate texts by one random choice per section (OBSERVED).", "mechanism": "Independent choice with replacement; seed from operator key wait.", "invariants": ["one alternative per section per execution", "index always inside 1..NTL"], "unknowns": ["ALETOR", "NCHAVE", "input medium"]}
+tex["translations"] = [{"from": "FORTRAN listing", "to": "engine.js", "kind": "restatement"}, {"from": "strings", "to": "film shots", "kind": "contemporary transfer"}]
+tex["tests"] = [t["test_id"] for t in xt]
+tex["new_capacities"] = ["Read every choice with its random value.", "Remove the .999999999 factor and see the failure.", "Fix the random function.", "Order film shots with the same rule."]
+tex["lost_capacities"] = ["The ALETOR number series.", "The console key and the operator's wait.", "The line printer."]
+tex["next_questions"] = ["Z-TEXAL-01", "Z-TEXAL-02", "Z-TEXAL-03"]; tex["blockers"] = []
+b = "ARCHIVE-POEX/POEX-TEXAL-1977/"
+tex["links"] = {"artifact": b + "reconstruction/index.html", "tests": b + "test_results.json", "evidence": b + "evidence.jsonl", "rights": b + "rights.json", "theory": b + "theory.md", "audit": b + "audit.md", "zettel": b + "zettel.json"}
+
+B1 = P / "POEX-LC1-PARTE1-1977"
+bk = poex("POEX-LC1-PARTE1-1977", "Pedro Barbosa — A Literatura Cibernética 1, part 1 (scan)", U + "images/stories/pedrobarbosa/lc1/pb_lc1_1977_parte1.pdf", "evidence", "none (book text about the programs)",
+          files_under("ARCHIVE-POEX/POEX-LC1-PARTE1-1977/"), creator="Pedro Barbosa", date="1977", media="book (scan)", note=UP + " The lab read pages 7 to 15 only.")
+bk["asset_urls"] = []
+bk_ev = [
+  ev("LC-01", "OBSERVED", "The text says the programs ran on an NCR-Elliott 4130 computer at LACA, Faculdade de Ciências do Porto.", "originals/pb_lc1_1977_parte1.pdf", "pp. 7–15 (exact page not recorded)", "Read by eye from a scan with no text layer."),
+  ev("LC-02", "OBSERVED", "The text names Eng. Azevedo Machado as the author of the programs.", "originals/pb_lc1_1977_parte1.pdf", "pp. 7–15 (exact page not recorded)", "None."),
+  ev("LC-03", "OBSERVED", "The text speaks of two methods and two programs, and gives a rate of 5 200 verses per hour.", "originals/pb_lc1_1977_parte1.pdf", "pp. 7–15 (exact page not recorded)", "Which program the rate belongs to was not recorded."),
+  ev("LC-04", "UNKNOWN", "Everything after page 15 of the scan.", "none", "none", "Not read in this run."),
+]
+jl(B1 / "evidence.jsonl", bk_ev); bk["evidence"] = [e["claim_id"] for e in bk_ev]
+jdump(B1 / "rights.json", {"item": "POEX-LC1-PARTE1-1977", **RIGHTS["UNK"], "rights_source": None, "attribution": "Pedro Barbosa, A Literatura Cibernética 1 (1977)", "checked_at": RUN_DATE,
+      "note": "Rights statement not read. The scan stays in originals/ and is not in the git tree. The lab holds short paraphrases only."})
+bk["links"] = {"evidence": "ARCHIVE-POEX/POEX-LC1-PARTE1-1977/evidence.jsonl", "rights": "ARCHIVE-POEX/POEX-LC1-PARTE1-1977/rights.json"}; bk["blockers"] = []
+
 # ============================================================ gates
 g6 = json.loads((LAB / "g6_results.json").read_text()) if (LAB / "g6_results.json").exists() else {}
 def gates(item, tests, base):
@@ -374,17 +474,19 @@ def gates(item, tests, base):
 perm["gates"] = gates("POEX-PERMUTA-1977", mt, {"G1": "BLOCKED", "G2": "BLOCKED", "G3": "PASS", "G4": "PASS", "G7": "PASS", "G8": "PASS"})
 perm["gate_notes"] = {"G1": "Source identity known from the brief; item rights not read (host refused).", "G2": "Source file not acquired; record is reference-only.", "G3": "Every historical claim carries INFERRED or UNKNOWN.",
                       "G4": "Two engines execute; controls change execution.", "G6": g6.get("POEX-PERMUTA-1977", {}).get("note")}
+tex["gates"] = gates("POEX-TEXAL-1977", xt, {"G1": "BLOCKED", "G2": "PASS", "G3": "PASS", "G4": "PASS", "G7": "PASS", "G8": "PASS"})
+tex["gate_notes"] = {"G1": "Source identity read from the scan; rights statement not read.", "G2": "User upload; PDF signature, size and SHA-256 recorded.", "G6": g6.get("POEX-TEXAL-1977", {}).get("note") or "No independent reviewer task ran for this build."}
 lrec["gates"] = gates(BUILT_NISV, lt, {"G1": "PASS", "G2": "PASS", "G3": "PASS", "G4": "PASS" if lrec["status"] == "built" else "NOT_TESTED", "G7": "PASS", "G8": "PASS"})
 lrec["gate_notes"] = {"G1": "Licence label read from the API record.", "G2": "MP4 signature, size and SHA-256 recorded.", "G6": g6.get(BUILT_NISV, {}).get("note")}
 
 # ============================================================ manifest, blocked, task graph
 total_bytes = sum(a["bytes"] or 0 for a in acq)
 manifest = {"lab": "archive-lab", "generated_at": NOW, "language": "STE-style controlled English (not certified ASD-STE100)",
-            "limits": {"download_budget_mb": 500, "downloaded_mb": round(total_bytes / 1e6, 2), "max_cycles": 3, "cycles_run": 1},
+            "limits": {"download_budget_mb": 500, "downloaded_mb": round(total_bytes / 1e6, 2), "max_cycles": 3, "cycles_run": 2},
             "runtime_limitations": ["Pages that import engine.js need a static HTTP server.", "originals/ directories are not in the git tree. Run tools/reacquire.sh.",
                                     "No external AI service received archival material."],
             "counts": {"candidates": len(records), "by_archive": {a: sum(r["archive_id"] == a for r in records) for a in ("ARCHIVE-POEX", "ARCHIVE-NISV")},
-                       "files_acquired": sum(a["acquisition_status"] == "acquired" for a in acq), "requests_failed": sum(a["acquisition_status"] == "failed" for a in acq),
+                       "files_acquired": sum(a["acquisition_status"].startswith("acquired") for a in acq), "requests_failed": sum(a["acquisition_status"] == "failed" for a in acq),
                        "built": sum(r["status"] == "built" for r in records)},
             "records": records}
 jdump(LAB / "manifest.json", manifest)
@@ -405,7 +507,10 @@ jdump(LAB / "task_graph.json", {"generated_at": NOW, "tasks": [
   T("T12", "A06", "Build M02: hydrostatic engine, page, tests", ["T10"], "done" if lrec["status"] == "built" else "pending", [f"ARCHIVE-NISV/{BUILT_NISV}/reconstruction/"]),
   T("T13", "A07", "Audit: run tests, browser check on phone and desktop sizes, independent reviewer task", ["T11", "T12"], "done" if g6 else "pending", ["*/audit.md", "g6_results.json"]),
   T("T14", "A00", "Visual index, manifest, blocked list", ["T13"], "done", ["index.html", "manifest.json", "blocked.json"]),
-  T("T15", "A00", "M03 The Museum of Dead Programs", ["T06"], "partial", ["slot-substitution engine and tests inside the M01 build; no separate artifact"]),
+  T("T15", "A00", "M03 The Museum of Dead Programs: TEXAL restatement from the user-supplied scan", ["T06"], "done", ["ARCHIVE-POEX/POEX-TEXAL-1977/reconstruction/"]),
+  T("T18", "A03", "Cineosis method on 10 NISV films: scene cuts, thumbs, CLIP subject, scale, sign affinity", ["T03"], "done", ["cineosis/shots.json", "tools/cineosis_ingest.py", "tools/clip_shots.mjs"]),
+  T("T19", "A06", "Cross-habitat instrument: TEXAL and PERMUTA as shot operators, Cineosis EDL export", ["T15", "T18"], "done", ["cineosis/index.html", "cineosis/operator.js", "cineosis/test_results.json"]),
+  T("T20", "A07", "Independent reviewer task (G6) for the TEXAL build and the shot operator", ["T19"], "not-started", []),
   T("T16", "A00", "M04 The Memory of Water", ["T03"], "not-started", ["blocked.json#B-M04-01"]),
   T("T17", "A01", "Secondary archives, reference forage", [], "not-started", ["blocked.json#B-SEC-01"])]})
 
@@ -431,6 +536,7 @@ def card(r):
 order = {"built": 0, "evidence": 1, "candidate": 2, "blocked": 3}
 cards = "\n".join(card(r) for r in sorted(records, key=lambda r: (order[r["status"]], r["archive_id"], r.get("date") or "")))
 cnt = manifest["counts"]
+n_shots = len(json.loads((LAB / "cineosis" / "shots.json").read_text())["shots"])
 index = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>archive-lab — operative archaeology index</title><link rel="stylesheet" href="lab.css">
 <style>.item img{{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--ink);margin-bottom:8px;background:#000}}
@@ -438,10 +544,11 @@ index = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta nam
 .t{{font:700 18px/1.25 system-ui,sans-serif;letter-spacing:0;text-transform:none;color:var(--ink);margin:4px 0}}.links{{margin-top:8px;font-size:15px;line-height:2}}.links a.art{{font-weight:700;color:var(--c)}}
 .gates{{margin-top:6px;line-height:1.9}}.filters{{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}}.filters select{{width:100%}}[hidden]{{display:none!important}}</style></head><body>
 <a class="home" href="../index.html">← In Other Worlds</a><main class="wrap">
-<p class="kick">archive-lab · cycle 1 · {RUN_DATE}</p><h1>Operative archaeology</h1>
+<p class="kick">archive-lab · cycle 2 · {RUN_DATE}</p><h1>Operative archaeology</h1>
 <p class="lede">This index lists {cnt["candidates"]} candidate records from two archives. {cnt["built"]} have a working instrument with tests. Each image below is a preview image published by the archive with its record. No image is synthetic.</p>
 <ul class="state"><li>candidates {cnt["candidates"]}</li><li>files acquired {cnt["files_acquired"]}</li><li>requests refused {cnt["requests_failed"]}</li><li>instruments built {cnt["built"]}</li><li>downloaded {manifest["limits"]["downloaded_mb"]} MB of 500</li></ul>
-<p class="note warn"><b>Blocked:</b> po-ex.net refused every request. The 1977 PERMUTA listing was not inspected. See <a href="blocked.json">blocked.json</a>.</p>
+<p class="note warn"><b>Blocked:</b> po-ex.net refused every request. The 1977 PERMUTA listing was not inspected. The TEXAL listing came from the user by upload. See <a href="blocked.json">blocked.json</a>.</p>
+<h2>Across the archives</h2><div class="card"><p class="tag">ARCHIVE-POEX × ARCHIVE-NISV × Cineosis Lab · contemporary experiment</p><h3 class="t">TEXAL cuts film</h3><p class="small">The 1976 choice rule orders {n_shots} CLIP-labelled shots from 10 Polygoon films and exports a Cineosis EDL.</p><p class="links"><a class="art" href="cineosis/index.html">Open the instrument</a> · <a href="cineosis/shots.json">shots.json</a> · <a href="cineosis/test_results.json">Test results</a> · <a href="cineosis/README.md">Method</a></p></div>
 <h2>Browse</h2><div class="filters">
 <label>Archive<select id="f-archive"><option value="">All</option><option>ARCHIVE-POEX</option><option>ARCHIVE-NISV</option></select></label>
 <label>Decade<select id="f-year"><option value="">All</option>{"".join(f"<option value={d}>{d}0s</option>" for d in sorted({(r.get("date") or "")[:3] for r in records if r.get("date")}))}</select></label>

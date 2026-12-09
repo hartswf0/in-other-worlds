@@ -8,7 +8,7 @@ import json, subprocess, hashlib, pathlib
 seen = {}
 for l in open("acquisition_log.jsonl", encoding="utf-8"):
     r = json.loads(l)
-    if r["acquisition_status"] == "acquired": seen[r["local_path"]] = r
+    if r["acquisition_status"] == "acquired" and r.get("source_url"): seen[r["local_path"]] = r  # user uploads have no URL; a person must supply them again
 for path, r in seen.items():
     p = pathlib.Path(path)
     if not p.exists():
