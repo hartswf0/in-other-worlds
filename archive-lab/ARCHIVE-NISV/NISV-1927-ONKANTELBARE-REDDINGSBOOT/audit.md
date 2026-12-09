@@ -11,7 +11,7 @@ Auditor role: A07. Language: STE-style controlled English (not certified ASD-STE
 | G3 | PASS |  |
 | G4 | PASS |  |
 | G5 | PASS |  |
-| G6 | NOT_TESTED |  |
+| G6 | PASS | An independent agent read only engine.js. 3 of 3 predictions correct; modification worked. Limit: the reviewer is an AI agent, not a person. |
 | G7 | PASS |  |
 | G8 | PASS |  |
 
@@ -28,7 +28,14 @@ Auditor role: A07. Language: STE-style controlled English (not certified ASD-STE
 
 ## Independent reviewer (gate G6)
 
-NOT_TESTED.
+Status: PASS. An independent agent read only engine.js. 3 of 3 predictions correct; modification worked. Limit: the reviewer is an AI agent, not a person.
+
+- B-a: correct
+- B-b: correct
+- B-c: correct
+- Modification: Added exported rangeOfPositiveStability(config,{stepDeg,eps}): scans GZ on the same half-step-offset 0.5 degree grid that equilibria() uses, on the first positive-to-negative sign change refines by 50 bisections and returns the angle; returns 180 if no such crossing.
+
+Reviewer difficulties: None blocking; the header conventions were enough to predict everything. Points that needed care: (1) one 'stable <=> dGZ/dtheta > 0' rule is used at every angle including 180, which is right but only after noticing that the torque is -displacement*GZ and theta is unwrapped; the header sentence 'GZ > 0 for theta in (0,180) is a torque toward upright' could lead a reader to think the sign convention flips past 180. (2) The equilibria() docstring says 'angles where GZ = 0' but 0 and 180 are inserted by symmetry without checking, and interior roots are found only via sign changes on a 0.5 degree grid, so tangential or closely paired roots would be missed. (3) The comment on SUPER_HALF 'deck -> top' with first point x=0.27 (narrower than the 0.5 deck) left it to the reader to infer that the superstructure is a separate polygon sitting on the deck; the two polygons share the segment on y=0.45, which is fine for area clipping. (4) maxRightingArm searches only 0..180 on a grid, so its angle is quantised to 0.5 degrees. (5) waterplane() comment says 'waterplane' for what is a waterline width in 2D (it does say so in parentheses).
 
 ## Findings and untested conditions
 

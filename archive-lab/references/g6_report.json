@@ -1,0 +1,36 @@
+{
+ "reviewer": "independent agent, no access to theory or tests",
+ "date": "2026-12-09",
+ "items": {
+  "POEX-PERMUTA-1977": {
+   "explanation": "Three text groups sit in positions 0,1,2. The engine emits the starting order, then for each entry j of a swap list exchanges the middle position (1, the pivot) with position j and emits the new order, giving len(swaps)+1 lines; the default list [2,0,2,0,2] walks through all 6 orders of three distinct groups. A second, independent engine does the same on integers 1..3 in registers R0-R2 (SET/MOV/DEC/JZ/JMP/OUT/HALT) and decodes the integers back to strings afterwards. analyze() counts lines, distinct texts, and lines passing a named acceptance filter.",
+   "predictions": [
+    {"id": "A-a", "prediction": ["x y z","y x z","y z x","z y x","z x y","x z y"], "actual": ["x y z","y x z","y z x","z y x","z x y","x z y"], "correct": true},
+    {"id": "A-b", "prediction": {"uniqueTexts": 3, "accepted": 4, "uniqueAccepted": 2}, "actual": {"uniqueTexts": 3, "accepted": 4, "uniqueAccepted": 2}, "correct": true},
+    {"id": "A-c", "prediction": "smaller: 30 steps for [1,1,1,1,1] vs 44 for [2,0,2,0,2] (per swap j=1 costs 5, j=0 costs 6, j=2 costs 9; plus 4 preamble and 1 HALT)", "actual": {"swaps_11111": 30, "swaps_20202": 44}, "correct": true}
+   ],
+   "modification": {
+    "description": "Added FILTERS.noAdjacentRepeat with test (row) => row.order.every((t,i) => i===0 || t !== row.order[i-1]). One entry in the FILTERS table; analyze() needed no change.",
+    "prediction": "accepted = 2 for [a,a,b] with default swaps (only the two 'a b a' lines pass)",
+    "actual": {"accepted": 2, "acceptedFlags": [false,true,false,false,true,false], "sameViaRegisterEngine": 2, "distinctGroupsXYZ": 6},
+    "worked": true
+   },
+   "difficulties": "None blocking. Minor: (1) 'Position 1 is the pivot' is zero-based (the middle group), while the filter 'group1First' uses one-based naming for groups[0]; a reader can momentarily confuse the two. (2) With swapEnabled=false the compiler still emits the unreachable swap code after the JMP, so programLength does not shrink; harmless but surprising. (3) A swap index outside 0..2 behaves differently in the two engines (direct engine would write a[j] and grow the array; register machine treats any j>=2 as 2); no validation. (4) group1First compares text, not identity, so with duplicate groups 'group 1 first' also accepts lines where the other copy of the same text is first."
+  },
+  "NISV-1927-ONKANTELBARE-REDDINGSBOOT": {
+   "explanation": "A 2D cross-section (hull polygon, optionally plus a watertight superstructure polygon) is rotated by the roll angle; the waterline height is found by bisection so that the clipped submerged area equals the fixed displacement. The righting arm is GZ = xG - xB (horizontal offset of the centre of gravity from the centroid of the submerged area), positive meaning a torque back toward upright; equilibria are the zeros of GZ, stable where dGZ/dtheta > 0. Roll dynamics integrate I*domega/dt = -displacement*GZ + winchTorque - damping*omega with semi-implicit Euler, heave being quasi-static. All numbers are declared synthetic and dimensionless.",
+   "predictions": [
+    {"id": "B-a", "prediction": "larger (GZ(theta) = GZ_shape(theta) - cgHeight*sin(theta), so lowering G raises GZ everywhere in (0,180))", "actual": {"cg0.08": {"maxGZ": 0.2746, "at": 48.5}, "cg0.14_default": {"maxGZ": 0.2311, "at": 44.5}, "cg0.20": {"maxGZ": 0.1905, "at": 40.5}}, "correct": true},
+    {"id": "B-b", "prediction": "default has only 0 (stable) and 180 (unstable); with superstructure off, 180 becomes stable and an unstable pair appears at theta* and 360-theta*, theta* guessed about 115 (range 100-130)", "actual": {"default": [[0,"stable"],[180,"unstable"]], "superstructureOff": [[0,"stable"],[115.673,"unstable"],[180,"stable"],[244.327,"unstable"]]}, "correct": true},
+    {"id": "B-c", "prediction": "no change (equilibria depend only on GZ, i.e. geometry, displacement and cgHeight)", "actual": {"damping0.06": [[0,"stable"],[180,"unstable"]]}, "correct": true}
+   ],
+   "modification": {
+    "description": "Added exported rangeOfPositiveStability(config,{stepDeg,eps}): scans GZ on the same half-step-offset 0.5 degree grid that equilibria() uses, on the first positive-to-negative sign change refines by 50 bisections and returns the angle; returns 180 if no such crossing.",
+    "prediction": "default 180; superstructure off = theta* (about 100-130, same as the unstable equilibrium)",
+    "actual": {"default": 180, "superstructureOff": 115.6731, "check_GZ_1deg_before_after": [0.0044, -0.0044]},
+    "worked": true
+   },
+   "difficulties": "None blocking; the header conventions were enough to predict everything. Points that needed care: (1) one 'stable <=> dGZ/dtheta > 0' rule is used at every angle including 180, which is right but only after noticing that the torque is -displacement*GZ and theta is unwrapped; the header sentence 'GZ > 0 for theta in (0,180) is a torque toward upright' could lead a reader to think the sign convention flips past 180. (2) The equilibria() docstring says 'angles where GZ = 0' but 0 and 180 are inserted by symmetry without checking, and interior roots are found only via sign changes on a 0.5 degree grid, so tangential or closely paired roots would be missed. (3) The comment on SUPER_HALF 'deck -> top' with first point x=0.27 (narrower than the 0.5 deck) left it to the reader to infer that the superstructure is a separate polygon sitting on the deck; the two polygons share the segment on y=0.45, which is fine for area clipping. (4) maxRightingArm searches only 0..180 on a grid, so its angle is quantised to 0.5 degrees. (5) waterplane() comment says 'waterplane' for what is a waterline width in 2D (it does say so in parentheses)."
+  }
+ }
+}

@@ -13,8 +13,8 @@ Language: STE-style controlled English (not certified ASD-STE100).
 
 | Item | G1 | G2 | G3 | G4 | G5 | G6 | G7 | G8 |
 |---|---|---|---|---|---|---|---|---|
-| NISV-1927-ONKANTELBARE-REDDINGSBOOT | PASS | PASS | PASS | PASS | PASS | NOT_TESTED | PASS | PASS |
-| POEX-PERMUTA-1977 | BLOCKED | BLOCKED | PASS | PASS | PASS | NOT_TESTED | PASS | PASS |
+| NISV-1927-ONKANTELBARE-REDDINGSBOOT | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
+| POEX-PERMUTA-1977 | BLOCKED | BLOCKED | PASS | PASS | PASS | PASS | PASS | PASS |
 
 ## Browser check (headless Chromium)
 

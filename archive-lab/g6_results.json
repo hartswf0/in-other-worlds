@@ -1,0 +1,44 @@
+{
+  "POEX-PERMUTA-1977": {
+    "status": "PASS",
+    "note": "An independent agent read only engine.js. 3 of 3 predictions correct; modification worked. Limit: the reviewer is an AI agent, not a person.",
+    "predictions": [
+      {
+        "id": "A-a",
+        "correct": true
+      },
+      {
+        "id": "A-b",
+        "correct": true
+      },
+      {
+        "id": "A-c",
+        "correct": true
+      }
+    ],
+    "modification": "Added FILTERS.noAdjacentRepeat with test (row) => row.order.every((t,i) => i===0 || t !== row.order[i-1]). One entry in the FILTERS table; analyze() needed no change.",
+    "difficulties": "None blocking. Minor: (1) 'Position 1 is the pivot' is zero-based (the middle group), while the filter 'group1First' uses one-based naming for groups[0]; a reader can momentarily confuse the two. (2) With swapEnabled=false the compiler still emits the unreachable swap code after the JMP, so programLength does not shrink; harmless but surprising. (3) A swap index outside 0..2 behaves differently in the two engines (direct engine would write a[j] and grow the array; register machine treats any j>=2 as 2); no validation. (4) group1First compares text, not identity, so with duplicate groups 'group 1 first' also accepts lines where the other copy of the same text is first.",
+    "report": "references/g6_report.json"
+  },
+  "NISV-1927-ONKANTELBARE-REDDINGSBOOT": {
+    "status": "PASS",
+    "note": "An independent agent read only engine.js. 3 of 3 predictions correct; modification worked. Limit: the reviewer is an AI agent, not a person.",
+    "predictions": [
+      {
+        "id": "B-a",
+        "correct": true
+      },
+      {
+        "id": "B-b",
+        "correct": true
+      },
+      {
+        "id": "B-c",
+        "correct": true
+      }
+    ],
+    "modification": "Added exported rangeOfPositiveStability(config,{stepDeg,eps}): scans GZ on the same half-step-offset 0.5 degree grid that equilibria() uses, on the first positive-to-negative sign change refines by 50 bisections and returns the angle; returns 180 if no such crossing.",
+    "difficulties": "None blocking; the header conventions were enough to predict everything. Points that needed care: (1) one 'stable <=> dGZ/dtheta > 0' rule is used at every angle including 180, which is right but only after noticing that the torque is -displacement*GZ and theta is unwrapped; the header sentence 'GZ > 0 for theta in (0,180) is a torque toward upright' could lead a reader to think the sign convention flips past 180. (2) The equilibria() docstring says 'angles where GZ = 0' but 0 and 180 are inserted by symmetry without checking, and interior roots are found only via sign changes on a 0.5 degree grid, so tangential or closely paired roots would be missed. (3) The comment on SUPER_HALF 'deck -> top' with first point x=0.27 (narrower than the 0.5 deck) left it to the reader to infer that the superstructure is a separate polygon sitting on the deck; the two polygons share the segment on y=0.45, which is fine for area clipping. (4) maxRightingArm searches only 0..180 on a grid, so its angle is quantised to 0.5 degrees. (5) waterplane() comment says 'waterplane' for what is a waterline width in 2D (it does say so in parentheses).",
+    "report": "references/g6_report.json"
+  }
+}

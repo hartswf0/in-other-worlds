@@ -49,6 +49,12 @@ test("T-XENG-2", "B:register-machine vs A:direct", { cases: "all 3^5 = 243 swap 
       n++; if (!eq(texts(permutaRegister(G, { swaps: s }).rows), texts(permutaDirect(G, { swaps: s })))) bad++; }
     return { cases: n, disagreements: bad }; });
 
+// Repair after the independent review: both engines must refuse a swap position outside 0..2.
+test("T-NEG-1", "A:direct and B:register-machine", { groups: W, swaps: [3, 0, 2, 0, 2] }, { directThrows: true, registerThrows: true },
+  () => { const thr = (f) => { try { f(); return false; } catch (e) { return e instanceof RangeError; } };
+    return { directThrows: thr(() => permutaDirect(W, { swaps: [3, 0, 2, 0, 2] })), registerThrows: thr(() => permutaRegister(W, { swaps: [3, 0, 2, 0, 2] })) }; },
+  "Before the repair the direct engine grew the array and the register machine treated 3 as 2.");
+
 // Measured, not predicted: resource overhead of engine B (RULIAL dimension).
 const rm = permutaRegister(W);
 results.push({ test_id: "M-RULIAL-1", engine: "B:register-machine", input: { groups: W, swaps: CANDIDATE_SWAPS },

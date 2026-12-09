@@ -8,10 +8,18 @@ export const ENGINE_VERSION = "permuta-study/1.0.0";
 // Candidate P3 swap order (source: ARCHIVE-SWARM.poml test fixture; epistemic type: INFERRED until the scan confirms it).
 export const CANDIDATE_SWAPS = [2, 0, 2, 0, 2];
 
+// Both engines accept only positions 0, 1, 2 in a swap list. (Defect found by the independent reviewer:
+// without this check the two engines diverged for other values.)
+export function checkSwaps(swaps) {
+  for (const j of swaps) if (![0, 1, 2].includes(j)) throw new RangeError(`swap position must be 0, 1 or 2; got ${j}`);
+  return swaps;
+}
+
 // ---------------------------------------------------------------- Engine A: direct array exchange
+// Positions count from 0. "Group 1" in the filter name means the group that starts at position 0.
 // Works on the strings themselves. Position 1 is the pivot. Each step exchanges position 1 with position j.
 export function permutaDirect(groups, opts = {}) {
-  const swaps = opts.swaps ?? CANDIDATE_SWAPS;
+  const swaps = checkSwaps(opts.swaps ?? CANDIDATE_SWAPS);
   const swapEnabled = opts.swapEnabled ?? true; // ablation switch
   const a = [...groups];
   const rows = [{ step: 0, swap: null, order: [...a] }];
@@ -28,6 +36,7 @@ export function permutaDirect(groups, opts = {}) {
 // Decoding: each OUT emits (R0,R1,R2); the decoder maps integer k back to groups[k-1].
 // The machine never sees a string.
 export function compileRegisterProgram(swaps = CANDIDATE_SWAPS, swapEnabled = true) {
+  checkSwaps(swaps);
   const p = [
     ["SET", "R0", 1], ["SET", "R1", 2], ["SET", "R2", 3],
     ["OUT"],
