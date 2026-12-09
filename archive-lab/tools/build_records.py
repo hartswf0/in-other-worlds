@@ -482,7 +482,7 @@ lrec["gate_notes"] = {"G1": "Licence label read from the API record.", "G2": "MP
 # ============================================================ manifest, blocked, task graph
 total_bytes = sum(a["bytes"] or 0 for a in acq)
 manifest = {"lab": "archive-lab", "generated_at": NOW, "language": "STE-style controlled English (not certified ASD-STE100)",
-            "limits": {"download_budget_mb": 500, "downloaded_mb": round(total_bytes / 1e6, 2), "max_cycles": 3, "cycles_run": 2},
+            "limits": {"download_budget_mb": 500, "downloaded_mb": round(total_bytes / 1e6, 2), "max_cycles": 3, "cycles_run": 3},
             "runtime_limitations": ["Pages that import engine.js need a static HTTP server.", "originals/ directories are not in the git tree. Run tools/reacquire.sh.",
                                     "No external AI service received archival material."],
             "counts": {"candidates": len(records), "by_archive": {a: sum(r["archive_id"] == a for r in records) for a in ("ARCHIVE-POEX", "ARCHIVE-NISV")},
@@ -544,10 +544,15 @@ index = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta nam
 .t{{font:700 18px/1.25 system-ui,sans-serif;letter-spacing:0;text-transform:none;color:var(--ink);margin:4px 0}}.links{{margin-top:8px;font-size:15px;line-height:2}}.links a.art{{font-weight:700;color:var(--c)}}
 .gates{{margin-top:6px;line-height:1.9}}.filters{{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}}.filters select{{width:100%}}[hidden]{{display:none!important}}</style></head><body>
 <a class="home" href="../index.html">← In Other Worlds</a><main class="wrap">
-<p class="kick">archive-lab · cycle 2 · {RUN_DATE}</p><h1>Operative archaeology</h1>
+<p class="kick">ARCHAIVE lab · cycle 3 · {RUN_DATE}</p><h1>ARCHAIVE lab</h1>
 <p class="lede">This index lists {cnt["candidates"]} candidate records from two archives. {cnt["built"]} have a working instrument with tests. Each image below is a preview image published by the archive with its record. No image is synthetic.</p>
 <ul class="state"><li>candidates {cnt["candidates"]}</li><li>files acquired {cnt["files_acquired"]}</li><li>requests refused {cnt["requests_failed"]}</li><li>instruments built {cnt["built"]}</li><li>downloaded {manifest["limits"]["downloaded_mb"]} MB of 500</li></ul>
 <p class="note warn"><b>Blocked:</b> po-ex.net refused every request. The 1977 PERMUTA listing was not inspected. The TEXAL listing came from the user by upload. See <a href="blocked.json">blocked.json</a>.</p>
+<h2>Start here</h2><div class="grid">
+<a class="card" href="films.html" style="text-decoration:none"><p class="tag">Watch</p><h3 class="t">The ten films</h3><p class="small">Ten Polygoon items, 1927–1970, with every shot the lab cut. Plays from the Sound &amp; Vision server.</p></a>
+<a class="card" href="cineosis/index.html" style="text-decoration:none"><p class="tag">Cut</p><h3 class="t">TEXAL cuts film</h3><p class="small">A 1976 text program and three SCION clauses order {n_shots} shots and export a Cineosis edit list.</p></a>
+<a class="card" href="scion/index.html" style="text-decoration:none"><p class="tag">Assign</p><h3 class="t">SCION board</h3><p class="small">443 instructions, eight stations, and the material that the archive must make next.</p></a>
+</div>
 <h2>Across the archives</h2><div class="card"><p class="tag">ARCHIVE-POEX × ARCHIVE-NISV × Cineosis Lab · contemporary experiment</p><h3 class="t">TEXAL cuts film</h3><p class="small">The 1976 choice rule orders {n_shots} CLIP-labelled shots from 10 Polygoon films and exports a Cineosis EDL.</p><p class="links"><a class="art" href="cineosis/index.html">Open the instrument</a> · <a href="cineosis/shots.json">shots.json</a> · <a href="cineosis/test_results.json">Test results</a> · <a href="cineosis/README.md">Method</a></p></div>
 <h2>Browse</h2><div class="filters">
 <label>Archive<select id="f-archive"><option value="">All</option><option>ARCHIVE-POEX</option><option>ARCHIVE-NISV</option></select></label>

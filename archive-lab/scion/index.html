@@ -1,0 +1,90 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SCION board — how 443 instructions can work on the archive</title><link rel="stylesheet" href="../lab.css">
+<style>
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:8px}
+.st button{text-align:left;display:block;width:100%;min-height:118px;font-weight:400;padding:12px}
+.st b{display:block;font:900 30px/1 system-ui,sans-serif;letter-spacing:-.03em}.st .nm{font:700 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;display:block;margin:4px 0}
+.st small{font-size:13px;line-height:1.35;display:block;opacity:.85}
+.bar{display:grid;grid-template-columns:8.5em 1fr 9em;gap:8px;align-items:center;font-size:14px;margin-top:6px}.bar i{display:block;height:14px;background:var(--c)}.bar i.one{background:var(--ink)}
+.bar .t{border:1px solid var(--line);display:flex}
+.sc{border:1px solid var(--ink);background:var(--card);padding:12px;min-width:0}.sc h3{font:700 16.5px/1.25 system-ui,sans-serif;letter-spacing:0;text-transform:none;color:var(--ink);margin:4px 0}
+.sc p{font-size:14.5px;margin-top:5px}.sc .m{color:var(--warn)}.sc .ctl{margin-top:8px}.sc button{min-height:40px;padding:5px 10px;font-size:14px}
+.pill.enacted{background:#1d4f8f}.pill.ready{background:#17705c}.pill.needs{background:#8a5a00}.pill.transfer{background:#5a3d8a}.pill.unread{background:#5d5d55}
+.small{font-size:14px;color:var(--dim)}select,input[type=text]{width:100%}pre{font:12.5px/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid var(--ink);background:var(--card);padding:12px;max-height:420px;overflow:auto;margin:10px 0 0}
+#picked li{display:flex;gap:8px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0;font-size:15px}#picked{list-style:none;padding:0;margin:6px 0}
+</style></head><body>
+<a class="home" href="../index.html">← ARCHAIVE lab</a>
+<main class="wrap">
+<p class="kick">SCION × ARCHAIVE · dispatch board · 2026-12-09</p>
+<h1>443 instructions, one archive</h1>
+<p class="lede">A SCION is a written instruction. It is not a running agent. This board gives each SCION of the Atlas a place in the archive work, and states what it needs from the archive before it can start.</p>
+<p class="note warn"><span class="pill INFERRED">INFERRED</span> The place comes from the family of the SCION. The missing material comes from words in its own list of primitives. No person checked the 443 rows. <b>Three</b> SCIONs have one clause that runs here with a test. The others did not run.</p>
+
+<h2>1 · What the archive must make next</h2>
+<p class="lede">The archive is the habitat. A SCION can work only if its material exists. The bars show how many SCIONs name a material that the archive does not hold. The dark part is the number that this one material alone would release.</p>
+<div id="unlock"></div>
+<p class="small" style="margin-top:8px">Read this as an order of work for the archive, not as a result about the SCIONs.</p>
+
+<h2>2 · Eight stations</h2>
+<div class="st" id="stations"></div>
+
+<h2>3 · The SCIONs</h2>
+<div class="grid">
+<label>Registry<select id="fNs"><option value="">all</option></select></label>
+<label>State<select id="fState"><option value="">all</option></select></label>
+<label>Habitat<select id="fHab"><option value="">all</option><option value="NISV">films (Sound &amp; Vision)</option><option value="POEX">text programs (PO.EX)</option><option value="POEX+NISV">both</option><option value="ALL">whole archive</option></select></label>
+<label>Search<input type="text" id="q" autocomplete="off" placeholder="title, family, statement"></label>
+</div>
+<p class="small" id="count" style="margin:8px 0" aria-live="polite"></p>
+<div class="grid" id="list"></div>
+<div class="ctl" style="margin-top:10px"><button id="more">Show more</button></div>
+
+<h2>4 · Work packet</h2>
+<p class="lede">Choose one archive item and up to three SCIONs. The packet gives pointers, rights limits and the tests that the SCION states itself. It does not start anything.</p>
+<label>Archive item<select id="item"></select></label>
+<ul id="picked"></ul>
+<div class="ctl"><button id="copy">Copy packet</button><button id="save">Save packet (JSON)</button><button id="clear">Clear</button></div>
+<pre id="packet" tabindex="0"></pre>
+
+<h2>How to read the states</h2>
+<div class="scroll"><table><tbody id="states"></tbody></table></div>
+<p class="links" style="margin-top:14px;line-height:2"><a href="atlas.html">SCION Atlas (snapshot 2026-12-09)</a> · <a href="dispatch.json">dispatch.json</a> · <a href="../cineosis/index.html?op=pairing">Run the three enacted clauses</a> · <a href="../films.html">The ten films</a></p>
+<p class="small" style="margin-top:10px">The instruction texts stay in their registries (PAELEO, ALLWAYS, Oulipo, MESA CHIP, VIDEOTEXT in <i>bolas</i>; In Other Worlds). This board quotes one sentence of each. A named artist or studio in a title is a lineage. It is not an endorsement.</p>
+</main>
+<script type="module">
+const $=id=>document.getElementById(id),el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const D=await (await fetch("dispatch.json")).json(),S=D.scions,NS={META:"SCION 000",PAE:"PAELEO",ALL:"ALLWAYS",OUL:"Oulipo",MESA:"MESA CHIP",VID:"VIDEOTEXT",IOW:"In Other Worlds"};
+let station="",limit=24,picks=[];
+const max=Math.max(...Object.values(D.counts.blocked_by_material));
+for(const [k,n] of Object.entries(D.counts.blocked_by_material).sort((a,b)=>b[1]-a[1])){const one=D.counts.unlocked_by_one_material_alone[k]||0;
+  $("unlock").append(el("div",{className:"bar"},el("span",{textContent:k==="words"?"transcripts":k==="people"?"participants":k==="readings"?"human readings":k}),el("span",{className:"t",title:D.missing_material[k]},el("i",{className:"one",style:`width:${one/max*100}%`}),el("i",{style:`width:${(n-one)/max*100}%`})),el("span",{textContent:`${n} name it · ${one} alone`})))}
+for(const [k,v] of Object.entries(D.stations)){const b=el("button",{ariaPressed:"false"},el("b",{textContent:D.counts.by_station[k]||0}),el("span",{className:"nm",textContent:v.name}),el("small",{textContent:v.does}));
+  b.onclick=()=>{station=station===k?"":k;[...$("stations").children].forEach(x=>x.ariaPressed=String(x===b&&station===k));limit=24;draw()};$("stations").append(b)}
+for(const k in NS)$("fNs").append(el("option",{value:k,textContent:`${NS[k]} (${S.filter(s=>s.ns===k).length})`}));
+for(const [k,n] of Object.entries(D.counts.by_state))$("fState").append(el("option",{value:k,textContent:`${k} (${n})`}));
+for(const [k,t] of Object.entries(D.states))$("states").append(el("tr",{},el("td",{},el("span",{className:"pill "+k,textContent:k})),el("td",{textContent:t})));
+for(const h of D.holdings)$("item").append(el("option",{value:h.id,textContent:`${h.id} · ${h.status}${h.shots?` · ${h.shots} shots`:""}`}));
+$("item").value="NISV-1927-ONKANTELBARE-REDDINGSBOOT";
+function draw(){const q=$("q").value.trim().toLowerCase(),f=S.filter(s=>(!station||s.station===station)&&(!$("fNs").value||s.ns===$("fNs").value)&&(!$("fState").value||s.state===$("fState").value)&&(!$("fHab").value||s.habitat===$("fHab").value)&&(!q||`${s.title} ${s.family} ${s.says} ${s.id}`.toLowerCase().includes(q)))
+    .sort((a,b)=>(a.state==="enacted"?0:1)-(b.state==="enacted"?0:1));
+  $("count").textContent=`${f.length} of ${S.length} SCIONs${station?` at station “${D.stations[station].name}”`:""}.`;$("more").hidden=f.length<=limit;
+  $("list").replaceChildren(...f.slice(0,limit).map(s=>{const c=el("article",{className:"sc"},el("p",{className:"tag",textContent:`${s.id} · ${NS[s.ns]} · ${s.family}`}),el("h3",{textContent:s.title}),
+    el("p",{},el("span",{className:"pill "+s.state,textContent:s.state})," ",el("span",{className:"small",textContent:`${D.stations[s.station].name} · ${s.habitat}`})));
+    if(s.says)c.append(el("p",{textContent:s.says}));if(s.missing.length)c.append(el("p",{className:"m",textContent:"Needs: "+s.missing.map(m=>m.what.split(" (")[0]).join("; ")+"."}));
+    if(s.enacted)c.append(el("p",{className:"small",textContent:"Runs here: "+s.enacted}));
+    const add=el("button",{textContent:picks.includes(s.id)?"In packet":"Add to packet",disabled:picks.includes(s.id)||picks.length>=3});add.onclick=()=>{picks.push(s.id);draw();packet()};
+    c.append(el("div",{className:"ctl"},add,el("a",{href:s.instruction,textContent:"Instruction ↗"})));return c}))}
+function packet(){const h=D.holdings.find(x=>x.id===$("item").value),ps=picks.map(id=>S.find(s=>s.id===id));
+  $("picked").replaceChildren(...ps.map(s=>{const x=el("button",{textContent:"Remove",ariaLabel:`Remove ${s.title}`});x.onclick=()=>{picks=picks.filter(i=>i!==s.id);draw();packet()};return el("li",{},el("span",{textContent:`${s.id} · ${s.title}`}),x)}));
+  const p={format:"archaive-scion-packet/1",made:new Date().toISOString(),status:"NOT RUN — a packet is an order of work, not a result",
+    item:{id:h.id,archive:h.archive,title:h.title,date:h.date,record_url:h.record_url,license:h.license,adaptation:h.adaptation,shots:h.shots,shot_data:h.shots?"cineosis/shots.json (source_item = "+h.id+")":null,records:`${h.archive}/${h.id}/`},
+    scions:ps.map((s,i)=>({order:i+1,role:i?"supporting":"primary",id:s.id,title:s.title,station:s.station,instruction:s.instruction,statement:s.says,missing_material:s.missing.map(m=>m.what),tests_from_the_instruction:s.invariants})),
+    rules:["Keep source identifier, URL, date, licence and attribution in every output.","Keep original files unchanged. Put transformations in a separate directory.","Mark new synthetic material as synthetic.","Do not send restricted archive material to an external AI service.","Public access is not permission to redistribute, adapt or train.",h.license?null:"The licence of this item was not read. Do not adapt or redistribute it."].filter(Boolean),
+    outputs:["evidence.jsonl with OBSERVED / INFERRED / SYNTHESIZED / ENACTED / UNKNOWN","tests with a prediction before the run","an edit list (cineosis-edl/1) or a model that runs","audit with failures"],
+    stop_if:ps.flatMap(s=>s.missing.map(m=>`${s.id}: ${m.what}`))};
+  $("packet").textContent=JSON.stringify(p,null,2);return p}
+for(const id of ["fNs","fState","fHab"])$(id).onchange=()=>{limit=24;draw()};$("q").oninput=()=>{limit=24;draw()};$("more").onclick=()=>{limit+=48;draw()};$("item").onchange=packet;
+$("clear").onclick=()=>{picks=[];draw();packet()};$("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("packet").textContent);$("copy").textContent="Copied"}catch{$("copy").textContent="Select the text below"}setTimeout(()=>$("copy").textContent="Copy packet",1600)};
+$("save").onclick=()=>el("a",{href:URL.createObjectURL(new Blob([JSON.stringify(packet(),null,2)],{type:"application/json"})),download:"scion-packet.json"}).click();
+draw();packet();window.__ready=true;
+</script></body></html>

@@ -23,7 +23,7 @@
     "execution_environment": {
       "node": "v22.23.5",
       "platform": "linux x64",
-      "date": "2026-12-09T21:12:31.657Z",
+      "date": "2026-12-09T22:21:40.294Z",
       "operator_version": "shot-operator/1.0.0",
       "shots": 101
     }
@@ -64,7 +64,7 @@
     "execution_environment": {
       "node": "v22.23.5",
       "platform": "linux x64",
-      "date": "2026-12-09T21:12:31.657Z",
+      "date": "2026-12-09T22:21:40.294Z",
       "operator_version": "shot-operator/1.0.0",
       "shots": 101
     }
@@ -88,7 +88,7 @@
     "execution_environment": {
       "node": "v22.23.5",
       "platform": "linux x64",
-      "date": "2026-12-09T21:12:31.657Z",
+      "date": "2026-12-09T22:21:40.294Z",
       "operator_version": "shot-operator/1.0.0",
       "shots": 101
     }
@@ -110,7 +110,7 @@
     "execution_environment": {
       "node": "v22.23.5",
       "platform": "linux x64",
-      "date": "2026-12-09T21:12:31.657Z",
+      "date": "2026-12-09T22:21:40.294Z",
       "operator_version": "shot-operator/1.0.0",
       "shots": 101
     }
@@ -132,7 +132,7 @@
     "execution_environment": {
       "node": "v22.23.5",
       "platform": "linux x64",
-      "date": "2026-12-09T21:12:31.657Z",
+      "date": "2026-12-09T22:21:40.294Z",
       "operator_version": "shot-operator/1.0.0",
       "shots": 101
     }
@@ -155,7 +155,7 @@
     "execution_environment": {
       "node": "v22.23.5",
       "platform": "linux x64",
-      "date": "2026-12-09T21:12:31.657Z",
+      "date": "2026-12-09T22:21:40.294Z",
       "operator_version": "shot-operator/1.0.0",
       "shots": 101
     }
@@ -197,7 +197,7 @@
     "execution_environment": {
       "node": "v22.23.5",
       "platform": "linux x64",
-      "date": "2026-12-09T21:12:31.657Z",
+      "date": "2026-12-09T22:21:40.294Z",
       "operator_version": "shot-operator/1.0.0",
       "shots": 101
     }
@@ -228,7 +228,7 @@
     "execution_environment": {
       "node": "v22.23.5",
       "platform": "linux x64",
-      "date": "2026-12-09T21:12:31.657Z",
+      "date": "2026-12-09T22:21:40.294Z",
       "operator_version": "shot-operator/1.0.0",
       "shots": 101
     }
@@ -252,7 +252,162 @@
     "execution_environment": {
       "node": "v22.23.5",
       "platform": "linux x64",
-      "date": "2026-12-09T21:12:31.657Z",
+      "date": "2026-12-09T22:21:40.294Z",
+      "operator_version": "shot-operator/1.0.0",
+      "shots": 101
+    }
+  },
+  {
+    "test_id": "T-SCION-PAIR-1",
+    "engine": "pairingCut (ALL:056)",
+    "input": {
+      "pairs": 3,
+      "keyWaitPasses": 988
+    },
+    "expected": {
+      "pairs": 3,
+      "everyPairCrossesFilms": true,
+      "noShotTwice": true,
+      "oneDeclaredMismatch": true,
+      "mismatchIsLeastSimilar": true
+    },
+    "actual": {
+      "pairs": 3,
+      "everyPairCrossesFilms": true,
+      "noShotTwice": true,
+      "oneDeclaredMismatch": true,
+      "mismatchIsLeastSimilar": true
+    },
+    "status": "PASS",
+    "note": "Invariant from the instruction: every panel has a different source identity; one pair keeps a conspicuous mismatch. 'Agreement' is CLIP similarity here, which is this lab's reduction.",
+    "execution_environment": {
+      "node": "v22.23.5",
+      "platform": "linux x64",
+      "date": "2026-12-09T22:21:40.294Z",
+      "operator_version": "shot-operator/1.0.0",
+      "shots": 101
+    }
+  },
+  {
+    "test_id": "T-SCION-PAL-1",
+    "engine": "palindromeCut (OUL:cercle-vicieux)",
+    "input": {
+      "unique": 9,
+      "keyWaitPasses": 988
+    },
+    "expected": {
+      "occurrences": 17,
+      "unique": 9,
+      "mirrored": true,
+      "hingeOnce": true
+    },
+    "actual": {
+      "occurrences": 17,
+      "unique": 9,
+      "mirrored": true,
+      "hingeOnce": true
+    },
+    "status": "PASS",
+    "note": "The proof scene of the instruction asks for nine unique panels and 17 occurrences.",
+    "execution_environment": {
+      "node": "v22.23.5",
+      "platform": "linux x64",
+      "date": "2026-12-09T22:21:40.294Z",
+      "operator_version": "shot-operator/1.0.0",
+      "shots": 101
+    }
+  },
+  {
+    "test_id": "T-SCION-PAL-2",
+    "engine": "palindrome fixture",
+    "input": {
+      "changed": "B → B′ in the mirrored half"
+    },
+    "expected": {
+      "passesBefore": true,
+      "passesAfter": false
+    },
+    "actual": {
+      "passesBefore": true,
+      "passesAfter": false
+    },
+    "status": "PASS",
+    "note": "Fixture from section 7 of the instruction: [A,B,C,X,C,B′,A] fails.",
+    "execution_environment": {
+      "node": "v22.23.5",
+      "platform": "linux x64",
+      "date": "2026-12-09T22:21:40.294Z",
+      "operator_version": "shot-operator/1.0.0",
+      "shots": 101
+    }
+  },
+  {
+    "test_id": "T-SCION-SLOT-1",
+    "engine": "slotTable (IOW:S064)",
+    "input": {
+      "slots": 7
+    },
+    "expected": {
+      "films": 9,
+      "cardinality": "4782969",
+      "slotOrderKept": true
+    },
+    "actual": {
+      "films": 9,
+      "cardinality": "4782969",
+      "slotOrderKept": true
+    },
+    "status": "PASS",
+    "note": "Nine films have 7 or more shots. 9^7 = 4,782,969 cuts. The 1940 film has 4 shots and stays out.",
+    "execution_environment": {
+      "node": "v22.23.5",
+      "platform": "linux x64",
+      "date": "2026-12-09T22:21:40.294Z",
+      "operator_version": "shot-operator/1.0.0",
+      "shots": 101
+    }
+  },
+  {
+    "test_id": "M-SCION-SLOT-2",
+    "engine": "slotsCut (IOW:S064)",
+    "input": {
+      "slots": 7,
+      "nexc": 60
+    },
+    "expected": null,
+    "actual": {
+      "cardinality": "4782969",
+      "distinctCutsIn60": 60,
+      "meanFilmsPerCut": 5.07,
+      "shotsEverUsed": 63,
+      "shotsInTable": 63
+    },
+    "status": "MEASURED",
+    "note": "The instruction asks to distinguish numerical cardinality from experienced diversity. The space is 4.78 million cuts; all of them are made from 63 shots.",
+    "execution_environment": {
+      "node": "v22.23.5",
+      "platform": "linux x64",
+      "date": "2026-12-09T22:21:40.294Z",
+      "operator_version": "shot-operator/1.0.0",
+      "shots": 101
+    }
+  },
+  {
+    "test_id": "T-SCION-EDL-1",
+    "engine": "toEDL over SCION cuts",
+    "input": {},
+    "expected": {
+      "allValid": true
+    },
+    "actual": {
+      "allValid": true
+    },
+    "status": "PASS",
+    "note": null,
+    "execution_environment": {
+      "node": "v22.23.5",
+      "platform": "linux x64",
+      "date": "2026-12-09T22:21:40.294Z",
       "operator_version": "shot-operator/1.0.0",
       "shots": 101
     }

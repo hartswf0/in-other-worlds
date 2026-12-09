@@ -93,6 +93,36 @@ const server = http.createServer((req, res) => {
     await p.evaluate(() => window.scrollTo(0, 0));
     await p.screenshot({ path: path.join(shots, `cineosis_${name}.png`), fullPage: false });
 
+    await p.goto(base + 'cineosis/index.html?op=palindrome');
+    await p.waitForFunction(() => window.__ready === true, null, { timeout: 8000 });
+    r.scionOps = { palindromeThumbs: await p.locator('#cuts img').count() };
+    await p.selectOption('#op', 'pairing'); await p.waitForTimeout(700);
+    r.scionOps.pairingThumbs = await p.locator('#cuts img').count();
+    await p.selectOption('#op', 'slots'); await p.waitForTimeout(300);
+    r.scionOps.slotsState = await p.locator('#state').innerText();
+    r.scionOps.overflowX = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+
+    await p.goto(base + 'films.html');
+    await p.waitForFunction(() => window.__ready === true, null, { timeout: 8000 });
+    await p.evaluate(async () => { for (const i of document.images) i.loading = 'eager'; }); await p.waitForTimeout(1000);
+    r.films = { films: await p.locator('.film').count(), videos: await p.locator('video').count(), shotButtons: await p.locator('.strip button').count(),
+      brokenImages: await p.evaluate(() => [...document.images].filter((i) => !i.complete || i.naturalWidth === 0).length),
+      postersMissing: await p.evaluate(async () => { let n = 0; for (const v of document.querySelectorAll('video')) { const x = await fetch(v.poster); if (!x.ok) n++; } return n; }),
+      overflowX: await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth) };
+    await p.screenshot({ path: path.join(shots, `films_${name}.png`), fullPage: false });
+
+    await p.goto(base + 'scion/index.html');
+    await p.waitForFunction(() => window.__ready === true, null, { timeout: 8000 });
+    r.scion = { stations: await p.locator('#stations button').count(), bars: await p.locator('#unlock .bar').count(), cardsShown: await p.locator('#list .sc').count(), count: await p.locator('#count').innerText() };
+    await p.selectOption('#fState', 'enacted'); r.scion.enacted = await p.locator('#list .sc').count();
+    await p.locator('#list .sc button').first().click();
+    r.scion.packet = await p.evaluate(() => { const j = JSON.parse(document.getElementById('packet').textContent); return { format: j.format, status: j.status.slice(0, 7), scions: j.scions.length, item: j.item.id }; });
+    await p.selectOption('#fState', ''); await p.fill('#q', 'gilliam'); r.scion.searchGilliam = await p.locator('#list .sc').count(); await p.fill('#q', '');
+    r.scion.overflowX = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    const sh = await p.evaluate(() => [...document.querySelectorAll('a[href]')].map((a) => a.getAttribute('href')).filter((x) => !/^https?:/.test(x)));
+    r.scion.deadLinks = []; for (const x of new Set(sh)) { const resp = await p.request.get(new URL(x, base + 'scion/').href); if (resp.status() !== 200) r.scion.deadLinks.push(x); }
+    await p.screenshot({ path: path.join(shots, `scion_${name}.png`), fullPage: true });
+
     await p.goto(base + 'index.html');
     await p.evaluate(async () => { for (const i of document.images) { i.loading = 'eager'; } window.scrollTo(0, document.body.scrollHeight); });
     await p.waitForTimeout(800);

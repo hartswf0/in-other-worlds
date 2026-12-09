@@ -57,3 +57,10 @@ node tools/browser_check.cjs /tmp/shots
 ```
 
 To make `cineosis/shots.json` again: run `tools/reacquire.sh`, then `python3 tools/cineosis_ingest.py`, then `node tools/clip_shots.mjs <archive-lab> <cineosis-lab>` (needs `@huggingface/transformers` and network access to the model host).
+
+## Cycle 3 (2026-12-09): films page, SCION board, publication
+
+- `films.html` — watch the ten films, with every shot the lab cut.
+- `scion/index.html` — 443 SCION instructions of the Atlas snapshot (`scion/atlas.html`), each with a station in the archive work and the material it needs. Data: `scion/dispatch.json`, made by `python3 tools/scion_dispatch.py PATH_TO_BOLAS_REPO`. The assignment is INFERRED and was not checked by a person.
+- `cineosis/operator.js` — three SCION clauses run as shot operators: `pairingCut` (ALL:056), `palindromeCut` (OUL:cercle-vicieux), `slotsCut` (IOW:S064). Each is one clause, not the full instruction.
+- The user authorized publication on the main branch of this repository.

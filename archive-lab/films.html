@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The ten films — ARCHAIVE lab</title><link rel="stylesheet" href="lab.css">
+<style>
+.film{border-top:4px solid var(--ink);padding:16px 0 22px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@media(min-width:860px){.film{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+video{width:100%;aspect-ratio:4/3;background:#000;display:block}
+.film h2{border:0;padding:0;margin:0 0 4px;text-transform:none;letter-spacing:-.02em}
+.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:3px;margin-top:8px}
+.strip button{padding:0;min-height:0;border:1px solid var(--line);aspect-ratio:4/3;background:#000;overflow:hidden}
+.strip button[aria-pressed=true]{outline:3px solid var(--c);outline-offset:-3px}.strip img{width:100%;height:100%;object-fit:cover;display:block}
+.small{font-size:14px;color:var(--dim)}.links{font-size:15px;line-height:2}.jump{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.jump a{font:700 12px var(--mono);border:1px solid var(--ink);padding:8px 9px;text-decoration:none;background:var(--card)}
+</style></head><body>
+<a class="home" href="index.html">← ARCHAIVE lab</a>
+<main class="wrap">
+<p class="kick">ARCHIVE-NISV · Netherlands Institute for Sound and Vision · open collection</p>
+<h1>The ten films</h1>
+<p class="lede">Ten Polygoon newsreel items, 1927 to 1970. Each film plays from the Sound &amp; Vision server. This site stores no film. Below each film: the shots that the lab cut, in order. Select a shot to go to it.</p>
+<p class="note">The lab found the cuts with ffmpeg. No person checked them. The labels under a shot come from CLIP. A label points to a shot. It does not read it. Titles are the archive's Dutch titles.</p>
+<nav class="jump" id="jump" aria-label="Films"></nav>
+<div id="films"></div>
+<p class="small" style="margin-top:18px">Attribution: Polygoon-Profilti / Polygoon Hollands Nieuws (producer) / Nederlands Instituut voor Beeld en Geluid (keeper). Licence for each film as shown. Frames from CC BY-SA films stay CC BY-SA.</p>
+</main>
+<script type="module">
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const shots=(await (await fetch("cineosis/shots.json")).json()).shots,man=(await (await fetch("manifest.json")).json()).records.filter(r=>r.archive_id==="ARCHIVE-NISV").sort((a,b)=>(a.date||"").localeCompare(b.date||""));
+for(const r of man){const ss=shots.filter(s=>s.source_item===r.id).sort((a,b)=>a.start-b.start);if(!ss.length)continue;const y=(r.date||"").slice(0,4);
+  document.getElementById("jump").append(el("a",{href:"#"+r.id,textContent:y}));
+  const v=el("video",{controls:true,playsInline:true,preload:"none",poster:r.thumbnail||ss[0].thumb,src:ss[0].video});v.setAttribute("aria-label",`${r.title}, ${y}`);
+  const info=el("p",{className:"small",textContent:`${ss.length} shots.`}),strip=el("div",{className:"strip"});
+  for(const s of ss){const b=el("button",{ariaPressed:"false",title:`${s.start.toFixed(1)}–${s.end.toFixed(1)} s`},el("img",{src:"cineosis/"+s.thumb,loading:"lazy",alt:`Shot at ${s.start.toFixed(1)} seconds`}));
+    b.onclick=()=>{strip.querySelectorAll("button").forEach(x=>x.ariaPressed="false");b.ariaPressed="true";info.textContent=`Shot ${s.start.toFixed(1)}–${s.end.toFixed(1)} s · CLIP: ${s.subjects.map(x=>x.label).join(", ")} · ${s.scale} (pointers)`;
+      const go=()=>{v.currentTime=s.start;v.play().catch(()=>{})};v.readyState>0?go():(v.addEventListener("loadedmetadata",go,{once:true}),v.load())};strip.append(b)}
+  const links=el("p",{className:"links"},el("a",{href:r.record_url,textContent:"Source record ↗"}));
+  const add=(h,t)=>links.append(" · ",el("a",{href:h,textContent:t}));
+  if(r.links?.artifact)add(r.links.artifact,"Open the mechanism model");if(r.links?.evidence)add(r.links.evidence,"Evidence");if(r.links?.contact_sheet)add(r.links.contact_sheet,"Contact sheet");
+  add("cineosis/index.html","Cut with these shots");
+  document.getElementById("films").append(el("section",{className:"film",id:r.id},el("div",{},v),el("div",{},el("p",{className:"tag",textContent:`${y} · ${r.mechanism}`}),el("h2",{textContent:r.title}),
+    el("p",{className:"small",textContent:`${r.rights.license} · ${r.rights.attribution||""}`}),links,info,strip)))}
+window.__ready=true;
+</script></body></html>

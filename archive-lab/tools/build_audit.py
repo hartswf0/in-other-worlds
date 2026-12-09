@@ -76,6 +76,13 @@ L += ["", "## Cycle 2: Cineosis method and shot operator", "",
       "- The Cineosis Lab repository was read only. Its lab-data.json was not changed.",
       f"- Shot operator tests: {sum(t['status'] == 'PASS' for t in ct)} PASS, {sum(t['status'] == 'FAIL' for t in ct)} FAIL, {sum(t['status'] == 'MEASURED' for t in ct)} measured.", "",
       "| Test | Status | Actual |", "|---|---|---|"] + [f"| {t['test_id']} | {t['status']} | `{short(t['actual'])}` |" for t in ct]
+if bc:
+    L += ["", "## Cycle 3: films page and SCION board", ""]
+    for vp, v in bc["viewports"].items():
+        if v.get("films"): L.append(f"- {vp} px: films page {v['films']}; SCION board {v['scion']}; SCION operators {v['scionOps']}.")
+    L += ["- The SCION board assigns 443 instructions by family and keyword. The assignment is INFERRED. No person checked it.",
+          "- Three SCION clauses run as shot operators with tests. Each is one clause of an instruction, not the instruction. 440 SCIONs did not run.",
+          "- Similarity in the pairing operator is CLIP similarity. That is this lab's reduction of 'correspondence'. A person did not judge the pairs."]
 L += ["", "## Failures and refusals in this run", "",
       "- po-ex.net refused 4 of 4 requests (HTTP 403). The PERMUTA listing, the cover scan and the TEXAL page were not acquired.",
       "- The run made one request with a browser-style client name and one lookup for an archived copy of the PO.EX files. The session's permission system denied both. Neither produced data.",
