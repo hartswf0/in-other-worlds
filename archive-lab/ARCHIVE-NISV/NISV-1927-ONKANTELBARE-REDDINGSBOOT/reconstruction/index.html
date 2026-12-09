@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The lifeboat that will not stay capsized — a mechanism study</title>
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+:root{color-scheme:light dark;--paper:#f5f2ea;--ink:#181815;--dim:#5d5d55;--line:#cfcabb;--card:#fbf9f3;--c:#17705c;--no:#b8392b;--water:#c9dedb;--sub:#8fb9b1;--hull:#ffffff;
+--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--serif:Georgia,'Times New Roman',serif}
+@media (prefers-color-scheme:dark){:root{--paper:#161918;--ink:#efeee5;--dim:#a5b0a7;--line:#3c4942;--card:#202623;--c:#63c2aa;--no:#ee8273;--water:#1f3a38;--sub:#2f6a62;--hull:#2c332f}}
+body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+a{color:inherit;text-underline-offset:.18em}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0}
+.wrap{max-width:1120px;margin:auto;padding:0 clamp(14px,4vw,40px) 60px}
+.kick{font:700 12px/1.5 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--c);margin-top:22px}
+h1{font:900 clamp(30px,7vw,58px)/.95 system-ui,sans-serif;letter-spacing:-.04em;text-transform:uppercase;margin:.18em 0 .3em;overflow-wrap:break-word}
+.say{font:italic clamp(18px,3.6vw,23px)/1.3 var(--serif);max-width:46ch}
+h2{font:900 clamp(20px,4.2vw,26px)/1.05 system-ui,sans-serif;letter-spacing:-.03em;text-transform:uppercase;border-top:4px solid var(--ink);padding-top:12px;margin:30px 0 12px}
+.tag{font:700 11.5px/1.4 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--dim)}
+.card{border:1px solid var(--ink);background:var(--card);padding:12px;min-width:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:22px}
+@media(min-width:900px){.two{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}}
+button{font:inherit;font-weight:700;font-size:15px;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:0;min-height:46px;min-width:46px;padding:8px 14px;cursor:pointer;touch-action:manipulation}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+button.go{background:var(--c);border-color:var(--c);color:var(--paper)}
+button.go.on{background:var(--no);border-color:var(--no)}
+button:disabled{opacity:.4;cursor:not-allowed}
+#winch{user-select:none;-webkit-user-select:none;touch-action:none;flex:1 1 150px}
+.frame img{display:block;width:100%;height:auto;aspect-ratio:352/288;object-fit:cover;border:1px solid var(--ink);background:#000;image-rendering:auto}
+.stepper{display:flex;align-items:center;gap:8px;margin-top:8px}
+.stepper .tc{flex:1;text-align:center;font:700 13px/1.3 var(--mono);letter-spacing:.04em}
+.stepper .tc span{display:block;font-weight:400;color:var(--dim);letter-spacing:0}
+figcaption{font-size:13.5px;color:var(--dim);margin-top:10px;padding-top:8px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+canvas{display:block;width:100%;border:1px solid var(--ink);background:var(--card)}
+#sec{height:300px}#plot{height:150px;margin-top:8px}
+.views[data-emph=plot] #sec{height:170px}.views[data-emph=plot] #plot{height:280px}
+@media(min-width:900px){#sec{height:380px}#plot{height:170px}.views[data-emph=plot] #sec{height:200px}.views[data-emph=plot] #plot{height:350px}}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.viewbar{margin-bottom:8px}.viewbar .tag{flex:1 1 100%}.viewbar button{flex:1 1 0}
+@media(min-width:600px){.viewbar .tag{flex:1 1 auto}.viewbar button{flex:0 0 auto}}
+.ctl{display:grid;gap:10px;margin-top:12px}
+.sl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:center}
+.sl label{font-weight:700;font-size:15px}
+.sl output{font:700 13px var(--mono)}
+.sl input[type=range]{grid-column:1/-1;width:100%;min-height:44px;margin:0;accent-color:var(--c)}
+.chk{display:flex;align-items:center;gap:10px;min-height:46px;font-weight:700;font-size:15px;cursor:pointer}
+.chk input{width:26px;height:26px;flex:none;accent-color:var(--c);margin:0}
+.hint{font-size:13.5px;color:var(--dim)}
+.state{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:12px}
+@media(min-width:600px){.state{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.state div{border:1px solid var(--line);padding:6px 8px;min-width:0}
+.state dt{font:700 10.5px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.state dd{font:700 16px/1.3 var(--mono);overflow-wrap:anywhere}
+#status{margin-top:8px;font-size:14.5px;min-height:3em}
+.rule{border:3px solid var(--c);background:var(--card);padding:14px;margin-top:14px}
+.rule code{display:block;font:700 14px/1.6 var(--mono);margin:8px 0;overflow-wrap:anywhere}
+.rule p{max-width:70ch}.rule p+p{margin-top:8px}
+.epi{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.epi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pill{display:inline-block;font:700 11.5px var(--mono);letter-spacing:.08em;padding:4px 7px;color:var(--paper);background:var(--dim);margin-bottom:6px}
+.pill.obs{background:var(--ink)}.pill.inf{background:var(--no)}.pill.syn{background:var(--dim)}.pill.ena{background:var(--c)}
+.epi ul{padding-left:1.1em;font-size:15px}.epi li+li{margin-top:4px}
+.epi a{display:inline-block;padding:10px 0;font-weight:700}
+.plain{border-left:4px solid var(--no);padding:8px 12px;margin-top:14px;font-weight:700;max-width:70ch}
+footer{margin-top:30px;font-size:13.5px;color:var(--dim)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="kick">Archive lab · NISV-1927-ONKANTELBARE-REDDINGSBOOT · mechanism study</p>
+  <h1>The lifeboat that will not stay capsized — a mechanism study</h1>
+  <p class="say">This is a contemporary reconstruction of a mechanism, computed in your browser. It is not the 1927 boat.</p>
+</header>
+
+<div class="two">
+  <figure class="card frame">
+    <div class="tag">Archival frame · source</div>
+    <img id="frame" src="../extracted/frame_109s.png" width="352" height="288" alt="">
+    <div class="stepper">
+      <button id="prev" type="button" aria-label="Previous frame">&larr;</button>
+      <div class="tc" id="tc" aria-live="polite"></div>
+      <button id="next" type="button" aria-label="Next frame">&rarr;</button>
+    </div>
+    <figcaption>Demonstratie onkantelbare reddingsboot (1927). Polygoon-Profilti (producent) / Nederlands Instituut voor Beeld en Geluid (beheerder). Free of known copyright restrictions. <a href="https://peertube.beeldengeluid.nl/videos/watch/3825fbb5-87ad-4aeb-bc82-42995d7ce54f">Watch the film at Beeld en Geluid</a></figcaption>
+  </figure>
+
+  <section class="card" aria-label="Model">
+    <div class="row viewbar">
+      <span class="tag">Model · synthesized section</span>
+      <button type="button" id="vSec" aria-pressed="true">Section</button>
+      <button type="button" id="vPlot" aria-pressed="false">GZ curve</button>
+    </div>
+    <div class="views" id="views" data-emph="sec">
+      <canvas id="sec" role="img" aria-label="Transverse section of the model boat at the current roll angle, with waterline, centre of gravity G, centre of buoyancy B and the righting arm."></canvas>
+      <canvas id="plot" role="img" aria-label="Righting arm GZ against roll angle from 0 to 360 degrees, with a marker at the current angle."></canvas>
+    </div>
+    <p class="hint" id="legend">Two views of one engine state. Solid dots on the curve: stable rest angles. Hollow: unstable.</p>
+
+    <div class="ctl">
+      <div class="row">
+        <button type="button" id="winch" class="go">Pull winch (hold)</button>
+        <button type="button" id="release">Release</button>
+        <button type="button" id="reset">Reset</button>
+      </div>
+      <label class="chk"><input type="checkbox" id="sup" checked> Watertight superstructure</label>
+      <div class="sl"><label for="cg">Centre-of-gravity height</label><output id="cgO"></output>
+        <input type="range" id="cg" min="0.05" max="0.75" step="0.01"></div>
+      <div class="sl"><label for="damp">Damping</label><output id="dampO"></output>
+        <input type="range" id="damp" min="0.005" max="0.08" step="0.001"></div>
+      <div class="sl"><label for="wt">Winch torque</label><output id="wtO"></output>
+        <input type="range" id="wt" min="0.005" max="0.08" step="0.001"></div>
+      <div class="row"><button type="button" id="export">Export run (JSON)</button></div>
+    </div>
+
+    <dl class="state" aria-label="Engine state">
+      <div><dt>Roll angle</dt><dd id="sA">–</dd></div>
+      <div><dt>GZ (beams)</dt><dd id="sG">–</dd></div>
+      <div><dt>Draft (beams)</dt><dd id="sD">–</dd></div>
+      <div><dt>Submerged area</dt><dd id="sS">–</dd></div>
+      <div><dt>Model time (units)</dt><dd id="sT">–</dd></div>
+      <div><dt>Winch torque now</dt><dd id="sW">–</dd></div>
+    </dl>
+    <p id="status" aria-live="polite"></p>
+  </section>
+</div>
+
+<div class="rule" id="rule">
+  <div class="tag">The rule this page executes</div>
+  <p>The water pushes up through <b>B</b>, the centre of the part of the section that is under water. The boat's weight pulls down through <b>G</b>. When B and G are not on the same vertical line, the pair twists the boat. The sideways gap between them is the righting arm, GZ. The boat is at rest only where GZ is zero, and stays there only if a small push makes GZ grow against the push.</p>
+  <code>GZ = horizontal offset between B and G (positive = toward upright)<br>torque = −displacement·GZ + winch − damping·ω<br>ω ← ω + (torque / inertia)·dt, &nbsp; θ ← θ + ω·dt</code>
+  <p class="hint">At every step the draft is re-solved so that the submerged area equals the displacement (quasi-static heave). No waves, no added mass, no flooding, no crew. Fixed step dt = 0.02 model units, so a run is deterministic.</p>
+</div>
+
+<h2>What is known, and how</h2>
+<div class="epi">
+  <div class="card"><span class="pill obs">OBSERVED</span> <span class="tag">film and catalogue</span>
+    <ul>
+      <li>Winches pull the boat over in a harbour (about 0:50–1:55).</li>
+      <li>Catalogue text: “mbv lieren wordt de boot omgetrokken, waarna hij uit zichzelf doordraaid en weer recht komt” (it then turns on through by itself and comes upright).</li>
+      <li>The fast recovery spans roughly 120.5–123.5 s. The boat then rocks and settles (124–127 s).</li>
+      <li>A man is locked inside before the test.</li>
+    </ul></div>
+  <div class="card"><span class="pill inf">INFERRED</span> <span class="tag">mechanism</span>
+    <ul>
+      <li>Self-righting comes from a low centre of gravity plus a buoyant watertight superstructure. This is the standard naval-architecture explanation. This film does not document it, and gives no statement by the designer.</li>
+    </ul></div>
+  <div class="card"><span class="pill syn">SYNTHESIZED</span> <span class="tag">invented for the model</span>
+    <ul>
+      <li>Hull shape and superstructure shape (two polygons, beam = 1).</li>
+      <li>Displacement, centre-of-gravity height, roll inertia, damping, winch torque.</li>
+      <li>The time scale. One model unit is drawn as one second only for convenience.</li>
+    </ul></div>
+  <div class="card"><span class="pill ena">ENACTED</span> <span class="tag">executed tests</span>
+    <ul>
+      <li>Six tests run this same engine in Node: baseline, film sequence, raised centre of gravity, superstructure removed, observer change, sanity checks.</li>
+    </ul>
+    <a href="../test_results.json">Open test_results.json</a></div>
+</div>
+<p class="plain">Model time is not film time. No dimensions were measured from the film.</p>
+
+<footer><span id="ver"></span> · No network requests beyond this folder and the extracted frames. Nothing here is scored or timed; leaving it alone is fine.</footer>
+</div>
+
+<script type="module">
+import * as E from './engine.js';
+
+const $ = id => document.getElementById(id);
+const DT = 0.02, SAMPLE_EVERY = 5, MAX_SAMPLES = 6000;
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+// ---- archival frames -------------------------------------------------------
+const FRAMES = [
+  ['026', '0:26', 'upright, before the test'],
+  ['057', '0:57', 'being heeled by the winches'],
+  ['068', '1:08', 'on its side, propellers out of the water'],
+  ['088', '1:28', 'far over, bottom toward the camera'],
+  ['109', '1:49', 'far over, held'],
+  ['120', '2:00', 'recovery begins'],
+  ['122', '2:02', 'snapping back'],
+  ['125', '2:05', 'upright, rocking'],
+];
+let fi = 4;
+function showFrame() {
+  const [n, tc, what] = FRAMES[fi];
+  $('frame').src = `../extracted/frame_${n}s.png`;
+  $('frame').alt = `Film frame at ${tc}: lifeboat ${what}.`;
+  $('tc').innerHTML = `${tc} (${Number(n)} s) · ${fi + 1}/${FRAMES.length}<span>${what}</span>`;
+}
+$('prev').onclick = () => { fi = (fi + FRAMES.length - 1) % FRAMES.length; showFrame(); };
+$('next').onclick = () => { fi = (fi + 1) % FRAMES.length; showFrame(); };
+showFrame();
+
+// ---- engine state and run log ---------------------------------------------
+let cfg, state, hash, winchOn, log, curve, refCurve, eq, raf = 0, lastTs = 0, acc = 0, lastDraw = 0;
+refCurve = E.rightingCurve(E.makeConfig(), { from: 0, to: 360, stepDeg: 2 });
+
+function recompute() {
+  curve = E.rightingCurve(cfg, { from: 0, to: 360, stepDeg: 2 });
+  eq = E.equilibria(cfg);
+}
+function event(type, value) { log.events.push({ step: state.steps, t: +state.t.toFixed(2), type, value }); }
+function sample() {
+  const d = E.stateDeg(state);
+  log.samples.push({ t: +state.t.toFixed(2), angleDeg: +d.toFixed(4), omega: +state.omega.toFixed(6), GZ: +E.GZ(cfg, d).toFixed(6), winchTorque: winchOn ? cfg.winchTorque : 0 });
+  if (log.samples.length > MAX_SAMPLES) { log.samples.shift(); log.samplesTruncated = true; }
+}
+function reset() {
+  cfg = E.makeConfig();
+  state = E.initialState(0);
+  hash = E.hashState(state);
+  winchOn = false;
+  log = { initialConfig: { ...cfg }, initialState: { ...state }, events: [], samples: [], samplesTruncated: false };
+  $('sup').checked = cfg.superstructure; $('cg').value = cfg.cgHeight; $('damp').value = cfg.damping; $('wt').value = cfg.winchTorque;
+  recompute(); sample(); syncUI(); draw();
+}
+function setParam(key, value) {
+  cfg = E.makeConfig({ ...cfg, [key]: value });
+  event('param', { [key]: value });
+  if (key === 'cgHeight' || key === 'superstructure') recompute();
+  syncUI(); wake();
+}
+function setWinch(on) {
+  if (on === winchOn) return;
+  winchOn = on; event('winch', on ? 'pull' : 'release');
+  syncUI(); wake();
+}
+function advance(n) {
+  for (let i = 0; i < n; i++) {
+    state = E.step(cfg, state, DT, winchOn ? cfg.winchTorque : 0);
+    hash = E.hashState(state, hash);
+    if (state.steps % SAMPLE_EVERY === 0) sample();
+  }
+}
+function atRest() {
+  return !winchOn && Math.abs(state.omega) < 2e-4 && Math.abs(cfg.displacement * E.GZ(cfg, E.stateDeg(state))) < 2e-5;
+}
+function tick(ts) {
+  raf = 0;
+  if (!lastTs) lastTs = ts;
+  acc += Math.min(0.1, (ts - lastTs) / 1000); lastTs = ts;   // 1 model unit drawn per second
+  const n = Math.floor(acc / DT); acc -= n * DT;
+  if (n) advance(n);
+  const settled = atRest();
+  if (!reduceMotion.matches || settled || ts - lastDraw > 250) { draw(); lastDraw = ts; }
+  if (!settled) raf = requestAnimationFrame(tick); else lastTs = 0;
+}
+function wake() { draw(); if (!raf && !atRest()) { lastTs = 0; acc = 0; raf = requestAnimationFrame(tick); } }
+
+// ---- controls --------------------------------------------------------------
+const wb = $('winch');
+wb.addEventListener('pointerdown', e => { if (e.button) return; e.preventDefault(); wb.focus(); try { wb.setPointerCapture(e.pointerId); } catch {} setWinch(true); });
+for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) wb.addEventListener(t, () => setWinch(false));
+wb.addEventListener('contextmenu', e => e.preventDefault());
+wb.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); setWinch(true); } });
+wb.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') setWinch(false); });
+wb.addEventListener('blur', () => setWinch(false));
+$('release').onclick = () => setWinch(false);
+$('reset').onclick = reset;
+$('sup').onchange = e => setParam('superstructure', e.target.checked);
+$('cg').oninput = e => setParam('cgHeight', +e.target.value);
+$('damp').oninput = e => setParam('damping', +e.target.value);
+$('wt').oninput = e => setParam('winchTorque', +e.target.value);
+function setView(v) { $('views').dataset.emph = v; $('vSec').setAttribute('aria-pressed', v === 'sec'); $('vPlot').setAttribute('aria-pressed', v === 'plot'); draw(); }
+$('vSec').onclick = () => setView('sec'); $('vPlot').onclick = () => setView('plot');
+
+function exportRun() {
+  return {
+    title: 'Lifeboat mechanism study — exported run',
+    engineVersion: E.ENGINE_VERSION,
+    exportedAt: new Date().toISOString(),
+    note: 'SYNTHESIZED model run. Model time is not film time; no dimensions were measured from the film. Deterministic: replay initialConfig/initialState with fixed dt, applying events at their step index, reproduces finalState and stateHash.',
+    dt: DT, sampleEverySteps: SAMPLE_EVERY,
+    initialConfig: log.initialConfig, initialState: log.initialState,
+    currentConfig: { ...cfg },
+    events: log.events,
+    finalState: { ...state, angleDeg: E.stateDeg(state) },
+    stateHash: E.hashHex(hash),
+    samplesTruncated: log.samplesTruncated,
+    samples: log.samples,
+  };
+}
+$('export').onclick = () => {
+  const blob = new Blob([JSON.stringify(exportRun(), null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = `lifeboat_run_step${state.steps}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+
+// ---- drawing ---------------------------------------------------------------
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function prep(cv) {
+  const r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+  const w = Math.max(1, Math.round(r.width)), h = Math.max(1, Math.round(r.height));
+  if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+  const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
+  return [g, w, h];
+}
+function fmt(x, n = 3) { const s = x.toFixed(n); return /^-0\.0*$/.test(s) ? s.slice(1) : s; }
+
+function drawSection(sol) {
+  const [g, w, h] = prep($('sec'));
+  const C = { ink: css('--ink'), dim: css('--dim'), water: css('--water'), sub: css('--sub'), hull: css('--hull'), c: css('--c'), no: css('--no') };
+  const sc = Math.min(w / 1.9, h / 1.75), ox = w / 2, oy = h * 0.5;
+  const X = x => ox + x * sc, Y = y => oy - (y - sol.waterline) * sc;
+  g.fillStyle = C.water; g.fillRect(0, oy, w, h - oy);
+  const path = poly => { g.beginPath(); poly.forEach((p, i) => i ? g.lineTo(X(p[0]), Y(p[1])) : g.moveTo(X(p[0]), Y(p[1]))); g.closePath(); };
+  g.lineJoin = 'round';
+  sol.polygonsWorld.forEach(poly => { path(poly); g.fillStyle = C.hull; g.fill(); });
+  sol.polygonsWorld.forEach(poly => { const cl = E.clipBelow(poly, sol.waterline); if (cl.length > 2) { path(cl); g.fillStyle = C.sub; g.fill(); } });
+  sol.polygonsWorld.forEach((poly, i) => { path(poly); g.strokeStyle = C.ink; g.lineWidth = i ? 1.5 : 2.5; g.stroke(); });
+  g.strokeStyle = C.ink; g.lineWidth = 1; g.setLineDash([6, 4]); g.beginPath(); g.moveTo(0, oy); g.lineTo(w, oy); g.stroke(); g.setLineDash([]);
+  g.font = '700 11px ui-monospace,Consolas,monospace'; g.fillStyle = C.dim; g.textAlign = 'left'; g.textBaseline = 'bottom'; g.fillText('WATERLINE', 6, oy - 3);
+  const gx = X(sol.G[0]), gy = Y(sol.G[1]), bx = X(sol.B[0]), by = Y(sol.B[1]);
+  // lines of action: weight down through G, buoyancy up through B
+  g.lineWidth = 1; g.setLineDash([2, 3]);
+  g.strokeStyle = C.no; g.beginPath(); g.moveTo(gx, gy); g.lineTo(gx, Math.min(h - 4, gy + 0.45 * sc)); g.stroke();
+  g.strokeStyle = C.c; g.beginPath(); g.moveTo(bx, by); g.lineTo(bx, Math.max(4, Math.min(by, gy) - 0.45 * sc)); g.stroke();
+  g.setLineDash([]);
+  // righting arm: horizontal from G to the buoyancy line
+  if (Math.abs(bx - gx) > 1) {
+    g.strokeStyle = C.ink; g.lineWidth = 4; g.beginPath(); g.moveTo(gx, gy); g.lineTo(bx, gy); g.stroke();
+    g.fillStyle = C.ink; g.textAlign = 'center'; g.textBaseline = 'top';
+    g.fillText('GZ ' + fmt(sol.GZ), Math.min(w - 40, Math.max(40, (gx + bx) / 2)), gy + 8);
+  }
+  const dot = (x, y, col, label, dy) => { g.beginPath(); g.arc(x, y, 6, 0, 7); g.fillStyle = col; g.fill(); g.strokeStyle = C.hull; g.lineWidth = 2; g.stroke();
+    g.fillStyle = C.ink; g.font = '700 13px ui-monospace,Consolas,monospace'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(label, x + 9, y + dy); g.font = '700 11px ui-monospace,Consolas,monospace'; };
+  dot(bx, by, C.c, 'B', 9); dot(gx, gy, C.no, 'G', -9);
+  g.fillStyle = C.dim; g.textAlign = 'right'; g.textBaseline = 'top';
+  g.fillText('SYNTHESIZED SECTION', w - 6, 6);
+  if (winchOn) { g.fillStyle = C.no; g.textAlign = 'left'; g.fillText('WINCH PULLING ↺', 6, 6); }
+}
+
+function drawPlot(deg) {
+  const [g, w, h] = prep($('plot'));
+  const C = { ink: css('--ink'), dim: css('--dim'), line: css('--line'), c: css('--c'), no: css('--no'), card: css('--card') };
+  const L = 38, R = 10, T = 16, Bm = 22, pw = w - L - R, ph = h - T - Bm;
+  let m = 0.05; for (const p of curve) m = Math.max(m, Math.abs(p.GZ)); for (const p of refCurve) m = Math.max(m, Math.abs(p.GZ));
+  m *= 1.12;
+  const X = d => L + d / 360 * pw, Y = v => T + ph / 2 - v / m * ph / 2;
+  g.font = '700 10.5px ui-monospace,Consolas,monospace';
+  g.strokeStyle = C.line; g.lineWidth = 1; g.fillStyle = C.dim; g.textAlign = 'center'; g.textBaseline = 'top';
+  for (const d of [0, 90, 180, 270, 360]) { g.beginPath(); g.moveTo(X(d), T); g.lineTo(X(d), T + ph); g.stroke(); g.fillText(d + '°', Math.min(w - 14, X(d)), T + ph + 5); }
+  g.strokeStyle = C.dim; g.beginPath(); g.moveTo(L, Y(0)); g.lineTo(L + pw, Y(0)); g.stroke();
+  g.textAlign = 'right'; g.textBaseline = 'middle'; g.fillText('0', L - 5, Y(0)); g.fillText('+' + m.toFixed(2), L - 3, T + 4); g.fillText('−' + m.toFixed(2), L - 3, T + ph - 4);
+  g.textAlign = 'left'; g.textBaseline = 'top'; g.fillText('GZ vs roll angle', L + 4, 2);
+  const line = (pts, col, lw, dash) => { g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(X(p.thetaDeg), Y(p.GZ)) : g.moveTo(X(p.thetaDeg), Y(p.GZ))); g.strokeStyle = col; g.lineWidth = lw; g.setLineDash(dash); g.stroke(); g.setLineDash([]); };
+  const changed = cfg.cgHeight !== E.DEFAULTS.cgHeight || cfg.superstructure !== E.DEFAULTS.superstructure;
+  if (changed) { line(refCurve, C.dim, 1.5, [4, 4]); g.fillStyle = C.dim; g.textAlign = 'right'; g.textBaseline = 'top'; g.fillText('dashed: default boat', w - R - 2, 2); }
+  line(curve, C.c, 2.5, []);
+  for (const e of eq) for (const d of e.thetaDeg === 0 ? [0, 360] : [e.thetaDeg]) {
+    g.beginPath(); g.arc(X(d), Y(0), 5, 0, 7); g.fillStyle = e.stability === 'stable' ? C.c : C.card; g.fill(); g.strokeStyle = C.c; g.lineWidth = 2; g.stroke();
+  }
+  const md = ((deg % 360) + 360) % 360, gz = E.GZ(cfg, md);
+  g.strokeStyle = C.no; g.lineWidth = 1.5; g.beginPath(); g.moveTo(X(md), T); g.lineTo(X(md), T + ph); g.stroke();
+  g.beginPath(); g.arc(X(md), Y(gz), 6, 0, 7); g.fillStyle = C.no; g.fill(); g.strokeStyle = C.card; g.lineWidth = 2; g.stroke();
+}
+
+function describe(deg) {
+  const md = ((deg % 360) + 360) % 360;
+  const turns = Math.trunc(deg / 360);
+  const list = eq.map(e => `${e.thetaDeg.toFixed(1)}° ${e.stability}`).join(', ');
+  let s = '';
+  if (winchOn) s = 'Winch pulling. ';
+  else if (atRest()) {
+    const near = eq.find(e => Math.abs(E.foldDeg(e.thetaDeg - md)) < 0.5);
+    const where = Math.abs(E.foldDeg(md)) < 3 ? 'upright' : Math.abs(Math.abs(E.foldDeg(md)) - 180) < 3 ? 'capsized' : `at ${md.toFixed(1)}°`;
+    s = `At rest, ${where}${near ? ` (${near.stability} equilibrium)` : ''}${turns ? `, after ${Math.abs(turns)} full turn${Math.abs(turns) > 1 ? 's' : ''}` : ''}. `;
+  } else s = 'Moving freely. ';
+  return s + `Rest angles for this configuration: ${list}.`;
+}
+
+function draw() {
+  const deg = E.stateDeg(state), sol = E.solve(cfg, deg);
+  drawSection(sol); drawPlot(deg);
+  const md = ((deg % 360) + 360) % 360;
+  $('sA').textContent = fmt(md, 1) + '°' + (Math.abs(deg) >= 360 ? ` (total ${fmt(deg, 0)}°)` : '');
+  $('sG').textContent = fmt(sol.GZ, 4);
+  $('sD').textContent = fmt(sol.draft, 4);
+  $('sS').textContent = fmt(sol.submergedArea, 4);
+  $('sT').textContent = fmt(state.t, 2);
+  $('sW').textContent = fmt(winchOn ? cfg.winchTorque : 0, 3);
+  const st = describe(deg);
+  if ($('status').textContent !== st) $('status').textContent = st;
+}
+function syncUI() {
+  $('cgO').textContent = cfg.cgHeight.toFixed(2) + ' (deck at 0.45)';
+  $('dampO').textContent = cfg.damping.toFixed(3);
+  $('wtO').textContent = cfg.winchTorque.toFixed(3);
+  wb.classList.toggle('on', winchOn); wb.setAttribute('aria-pressed', winchOn);
+  wb.textContent = winchOn ? 'Pulling…' : 'Pull winch (hold)';
+}
+
+$('ver').textContent = 'Engine: ' + E.ENGINE_VERSION;
+new ResizeObserver(() => draw()).observe($('views'));
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => draw());
+reset();
+// Read-only inspection hook (used by the page check; does not drive the engine).
+window.__lifeboat = { get state() { return { ...state, angleDeg: E.stateDeg(state) }; }, get config() { return { ...cfg }; },
+  get curve() { return curve.map(p => p.GZ); }, get equilibria() { return eq; }, exportRun, get running() { return !!raf; } };
+</script>
+</body>
+</html>

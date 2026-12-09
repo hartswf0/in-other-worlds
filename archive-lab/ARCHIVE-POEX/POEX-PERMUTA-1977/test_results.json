@@ -1,0 +1,587 @@
+[
+  {
+    "test_id": "T-BASE-1",
+    "engine": "A:direct",
+    "input": {
+      "groups": [
+        "water",
+        "remembers",
+        "nothing"
+      ],
+      "swaps": [
+        2,
+        0,
+        2,
+        0,
+        2
+      ]
+    },
+    "expected": {
+      "positional": 6,
+      "uniqueTexts": 6,
+      "coversAllOrders": true
+    },
+    "actual": {
+      "positional": 6,
+      "uniqueTexts": 6,
+      "coversAllOrders": true
+    },
+    "status": "PASS",
+    "note": null,
+    "execution_environment": {
+      "node": "v22.23.5",
+      "platform": "linux x64",
+      "date": "2026-12-09T20:32:34.418Z",
+      "engine_version": "permuta-study/1.0.0"
+    }
+  },
+  {
+    "test_id": "T-BASE-2",
+    "engine": "A:direct",
+    "input": {
+      "groups": [
+        "water",
+        "remembers",
+        "nothing"
+      ],
+      "swaps": [
+        2,
+        0,
+        2,
+        0,
+        2
+      ]
+    },
+    "expected": [
+      "water remembers nothing",
+      "water nothing remembers",
+      "nothing water remembers",
+      "nothing remembers water",
+      "remembers nothing water",
+      "remembers water nothing"
+    ],
+    "actual": [
+      "water remembers nothing",
+      "water nothing remembers",
+      "nothing water remembers",
+      "nothing remembers water",
+      "remembers nothing water",
+      "remembers water nothing"
+    ],
+    "status": "PASS",
+    "note": "Order produced by the candidate swap sequence. It is NOT checked against the 1977 scan.",
+    "execution_environment": {
+      "node": "v22.23.5",
+      "platform": "linux x64",
+      "date": "2026-12-09T20:32:34.418Z",
+      "engine_version": "permuta-study/1.0.0"
+    }
+  },
+  {
+    "test_id": "T-XENG-1",
+    "engine": "B:register-machine vs A:direct",
+    "input": {
+      "groups": [
+        "water",
+        "remembers",
+        "nothing"
+      ],
+      "swaps": [
+        2,
+        0,
+        2,
+        0,
+        2
+      ]
+    },
+    "expected": {
+      "sameSequence": true
+    },
+    "actual": {
+      "sameSequence": true
+    },
+    "status": "PASS",
+    "note": "Same output sequence under the declared encoding. This shows agreement on this input, not equivalence of the engines.",
+    "execution_environment": {
+      "node": "v22.23.5",
+      "platform": "linux x64",
+      "date": "2026-12-09T20:32:34.418Z",
+      "engine_version": "permuta-study/1.0.0"
+    }
+  },
+  {
+    "test_id": "T-XENG-2",
+    "engine": "B:register-machine vs A:direct",
+    "input": {
+      "cases": "all 3^5 = 243 swap sequences over {0,1,2}, groups a|b|c"
+    },
+    "expected": {
+      "cases": 243,
+      "disagreements": 0
+    },
+    "actual": {
+      "cases": 243,
+      "disagreements": 0
+    },
+    "status": "PASS",
+    "note": null,
+    "execution_environment": {
+      "node": "v22.23.5",
+      "platform": "linux x64",
+      "date": "2026-12-09T20:32:34.418Z",
+      "engine_version": "permuta-study/1.0.0"
+    }
+  },
+  {
+    "test_id": "M-RULIAL-1",
+    "engine": "B:register-machine",
+    "input": {
+      "groups": [
+        "water",
+        "remembers",
+        "nothing"
+      ],
+      "swaps": [
+        2,
+        0,
+        2,
+        0,
+        2
+      ]
+    },
+    "expected": null,
+    "actual": {
+      "machineSteps": 44,
+      "programLength": 65,
+      "directExchanges": 5
+    },
+    "status": "MEASURED",
+    "note": "Register-machine instruction steps for one run, against 5 exchanges in engine A.",
+    "execution_environment": {
+      "node": "v22.23.5",
+      "platform": "linux x64",
+      "date": "2026-12-09T20:32:34.418Z",
+      "engine_version": "permuta-study/1.0.0"
+    }
+  },
+  {
+    "test_id": "T-FILTER-1",
+    "engine": "A:direct + filter group1First",
+    "input": {
+      "groups": [
+        "water",
+        "remembers",
+        "nothing"
+      ],
+      "filter": "group1First"
+    },
+    "expected": {
+      "accepted": 2,
+      "acceptedTexts": [
+        "water remembers nothing",
+        "water nothing remembers"
+      ]
+    },
+    "actual": {
+      "accepted": 2,
+      "acceptedTexts": [
+        "water remembers nothing",
+        "water nothing remembers"
+      ]
+    },
+    "status": "PASS",
+    "note": null,
+    "execution_environment": {
+      "node": "v22.23.5",
+      "platform": "linux x64",
+      "date": "2026-12-09T20:32:34.418Z",
+      "engine_version": "permuta-study/1.0.0"
+    }
+  },
+  {
+    "test_id": "T-FILTER-2",
+    "engine": "B:register-machine + filter group1First",
+    "input": {
+      "groups": [
+        "water",
+        "remembers",
+        "nothing"
+      ],
+      "filter": "group1First"
+    },
+    "expected": {
+      "accepted": 2
+    },
+    "actual": {
+      "accepted": 2
+    },
+    "status": "PASS",
+    "note": null,
+    "execution_environment": {
+      "node": "v22.23.5",
+      "platform": "linux x64",
+      "date": "2026-12-09T20:32:34.418Z",
+      "engine_version": "permuta-study/1.0.0"
+    }
+  },
+  {
+    "test_id": "T-DUP-1",
+    "engine": "A:direct",
+    "input": {
+      "groups": [
+        "water",
+        "water",
+        "nothing"
+      ]
+    },
+    "expected": {
+      "positional": 6,
+      "uniqueTexts": 3
+    },
+    "actual": {
+      "positional": 6,
+      "uniqueTexts": 3
+    },
+    "status": "PASS",
+    "note": null,
+    "execution_environment": {
+      "node": "v22.23.5",
+      "platform": "linux x64",
+      "date": "2026-12-09T20:32:34.418Z",
+      "engine_version": "permuta-study/1.0.0"
+    }
+  },
+  {
+    "test_id": "T-DUP-2",
+    "engine": "A:direct",
+    "input": {
+      "groups": [
+        "water",
+        "water",
+        "water"
+      ]
+    },
+    "expected": {
+      "positional": 6,
+      "uniqueTexts": 1
+    },
+    "actual": {
+      "positional": 6,
+      "uniqueTexts": 1
+    },
+    "status": "PASS",
+    "note": null,
+    "execution_environment": {
+      "node": "v22.23.5",
+      "platform": "linux x64",
+      "date": "2026-12-09T20:32:34.418Z",
+      "engine_version": "permuta-study/1.0.0"
+    }
+  },
+  {
+    "test_id": "T-DUP-3",
+    "engine": "A:direct + filter group1First",
+    "input": {
+      "groups": [
+        "water",
+        "water",
+        "nothing"
+      ],
+      "filter": "group1First"
+    },
+    "expected": {
+      "accepted": 4,
+      "uniqueAccepted": 2
+    },
+    "actual": {
+      "accepted": 4,
+      "uniqueAccepted": 2
+    },
+    "status": "PASS",
+    "note": "The filter compares text, so a duplicate of group 1 also passes. Positional identity is lost at the filter.",
+    "execution_environment": {
+      "node": "v22.23.5",
+      "platform": "linux x64",
+      "date": "2026-12-09T20:32:34.418Z",
+      "engine_version": "permuta-study/1.0.0"
+    }
+  },
+  {
+    "test_id": "T-MUT-1",
+    "engine": "A:direct",
+    "input": {
+      "groups": [
+        "water",
+        "remembers",
+        "nothing"
+      ],
+      "swaps": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    "expected": {
+      "positional": 6,
+      "uniqueTexts": 2
+    },
+    "actual": {
+      "positional": 6,
+      "uniqueTexts": 2
+    },
+    "status": "PASS",
+    "note": null,
+    "execution_environment": {
+      "node": "v22.23.5",
+      "platform": "linux x64",
+      "date": "2026-12-09T20:32:34.418Z",
+      "engine_version": "permuta-study/1.0.0"
+    }
+  },
+  {
+    "test_id": "T-MUT-2",
+    "engine": "A:direct",
+    "input": {
+      "groups": [
+        "water",
+        "remembers",
+        "nothing"
+      ],
+      "swaps": [
+        0,
+        2,
+        0,
+        2,
+        0
+      ]
+    },
+    "expected": {
+      "uniqueTexts": 6,
+      "sameSequenceAsCandidate": false
+    },
+    "actual": {
+      "uniqueTexts": 6,
+      "sameSequenceAsCandidate": false
+    },
+    "status": "PASS",
+    "note": null,
+    "execution_environment": {
+      "node": "v22.23.5",
+      "platform": "linux x64",
+      "date": "2026-12-09T20:32:34.418Z",
+      "engine_version": "permuta-study/1.0.0"
+    }
+  },
+  {
+    "test_id": "T-ABL-1",
+    "engine": "A:direct",
+    "input": {
+      "groups": [
+        "water",
+        "remembers",
+        "nothing"
+      ],
+      "swapEnabled": false
+    },
+    "expected": {
+      "positional": 6,
+      "uniqueTexts": 1
+    },
+    "actual": {
+      "positional": 6,
+      "uniqueTexts": 1
+    },
+    "status": "PASS",
+    "note": null,
+    "execution_environment": {
+      "node": "v22.23.5",
+      "platform": "linux x64",
+      "date": "2026-12-09T20:32:34.418Z",
+      "engine_version": "permuta-study/1.0.0"
+    }
+  },
+  {
+    "test_id": "T-ABL-2",
+    "engine": "B:register-machine",
+    "input": {
+      "groups": [
+        "water",
+        "remembers",
+        "nothing"
+      ],
+      "swapEnabled": false
+    },
+    "expected": {
+      "positional": 6,
+      "uniqueTexts": 1
+    },
+    "actual": {
+      "positional": 6,
+      "uniqueTexts": 1
+    },
+    "status": "PASS",
+    "note": null,
+    "execution_environment": {
+      "node": "v22.23.5",
+      "platform": "linux x64",
+      "date": "2026-12-09T20:32:34.418Z",
+      "engine_version": "permuta-study/1.0.0"
+    }
+  },
+  {
+    "test_id": "T-OBS-1",
+    "engine": "A:direct",
+    "input": {
+      "groups": [
+        "water",
+        "remembers",
+        "nothing"
+      ],
+      "views": [
+        "text lines",
+        "index tuples"
+      ]
+    },
+    "expected": {
+      "engineRowsIdentical": true
+    },
+    "actual": {
+      "engineRowsIdentical": true
+    },
+    "status": "PASS",
+    "note": "Two views read the same rows. The view changes what a reader sees, not what the engine does.",
+    "execution_environment": {
+      "node": "v22.23.5",
+      "platform": "linux x64",
+      "date": "2026-12-09T20:32:34.418Z",
+      "engine_version": "permuta-study/1.0.0"
+    }
+  },
+  {
+    "test_id": "T-STRUCT-1",
+    "engine": "A:direct",
+    "input": {
+      "groups": [
+        "water",
+        "remembers",
+        "nothing"
+      ],
+      "swaps": [
+        2,
+        0,
+        2,
+        0,
+        2
+      ]
+    },
+    "expected": {
+      "everyStepMovesTwo": true,
+      "closesAfterOneMore": true
+    },
+    "actual": {
+      "everyStepMovesTwo": true,
+      "closesAfterOneMore": true
+    },
+    "status": "PASS",
+    "note": "A sixth exchange returns to the start. The six orders form one closed cycle under the two alternating exchanges.",
+    "execution_environment": {
+      "node": "v22.23.5",
+      "platform": "linux x64",
+      "date": "2026-12-09T20:32:34.418Z",
+      "engine_version": "permuta-study/1.0.0"
+    }
+  },
+  {
+    "test_id": "T-SLOT-1",
+    "engine": "C:slot-substitution (seeded)",
+    "input": {
+      "verse": "water remembers nothing",
+      "orders": [
+        1,
+        2,
+        3
+      ],
+      "taxons": [
+        "L1",
+        "L1",
+        "L1"
+      ],
+      "categories": {
+        "L1": [
+          "water",
+          "remembers",
+          "nothing"
+        ]
+      },
+      "seed": 1977,
+      "draws": 600
+    },
+    "expected": {
+      "allWordsFromCategory": true,
+      "repeatsWithinALineOccur": true,
+      "deterministic": true
+    },
+    "actual": {
+      "allWordsFromCategory": true,
+      "repeatsWithinALineOccur": true,
+      "deterministic": true
+    },
+    "status": "PASS",
+    "note": "Sampling with replacement can repeat a group inside one line. A permutation never does. The two mechanisms differ.",
+    "execution_environment": {
+      "node": "v22.23.5",
+      "platform": "linux x64",
+      "date": "2026-12-09T20:32:34.418Z",
+      "engine_version": "permuta-study/1.0.0"
+    }
+  },
+  {
+    "test_id": "M-SLOT-2",
+    "engine": "C:slot-substitution (seeded)",
+    "input": {
+      "seed": 1977,
+      "draws": 600
+    },
+    "expected": null,
+    "actual": {
+      "distinctLines": 27,
+      "possibleLines": 27,
+      "permutationLines": 6
+    },
+    "status": "MEASURED",
+    "note": "3 slots × 3 phrases give 27 possible lines. Permutation gives 6.",
+    "execution_environment": {
+      "node": "v22.23.5",
+      "platform": "linux x64",
+      "date": "2026-12-09T20:32:34.418Z",
+      "engine_version": "permuta-study/1.0.0"
+    }
+  },
+  {
+    "test_id": "M-ELC3-1",
+    "engine": "inspection of local original porto_en.xml",
+    "input": {
+      "file": "ARCHIVE-POEX/POEX-BARBOSA-CYBERLIT/originals/porto_en.xml"
+    },
+    "expected": null,
+    "actual": {
+      "slots": 4,
+      "categories": [
+        "L1"
+      ],
+      "phrasesInCategory": 24,
+      "distinctPhrases": 24,
+      "possibleLinesUnderSlotSubstitution": 331776
+    },
+    "status": "MEASURED",
+    "note": "Counts only. The matrix text stays in originals/ (CC BY-NC-ND 4.0).",
+    "execution_environment": {
+      "node": "v22.23.5",
+      "platform": "linux x64",
+      "date": "2026-12-09T20:32:34.418Z",
+      "engine_version": "permuta-study/1.0.0"
+    }
+  }
+]

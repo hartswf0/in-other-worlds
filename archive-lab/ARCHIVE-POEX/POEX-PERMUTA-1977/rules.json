@@ -1,0 +1,42 @@
+{
+  "item": "POEX-PERMUTA-1977",
+  "models_used": [
+    {
+      "id": "DIRECT",
+      "primitive": "array element",
+      "operation": "exchange",
+      "kind": "functional reconstruction (candidate)",
+      "engine": "permutaDirect"
+    },
+    {
+      "id": "REG",
+      "primitive": "integer register",
+      "operation": "SET, MOV, DEC, JZ, JMP, OUT, HALT",
+      "kind": "formal translation of the candidate rule",
+      "engine": "RegisterMachine + compileRegisterProgram"
+    },
+    {
+      "id": "SLOT",
+      "primitive": "word slot",
+      "operation": "seeded random substitution",
+      "kind": "restatement of the mechanism observed in Poemario.js",
+      "engine": "slotSubstitute"
+    }
+  ],
+  "models_not_used": {
+    "CA": "no local-neighbourhood structure in the behaviour",
+    "TM": "not built in this cycle",
+    "SK": "not built in this cycle",
+    "GRAPH": "not built in this cycle; T-STRUCT-1 shows the six orders form one cycle, which a later graph engine can use"
+  },
+  "filters": [
+    {
+      "id": "acceptAll",
+      "status": "reported, not verified"
+    },
+    {
+      "id": "group1First",
+      "status": "contemporary experiment (2026)"
+    }
+  ]
+}

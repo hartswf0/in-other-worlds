@@ -1,0 +1,353 @@
+[
+  {
+    "test_id": "T-BASE-1",
+    "engine": "lifeboat-section-hydrostatics/1.0.0",
+    "input": {
+      "config": {
+        "cgHeight": 0.14,
+        "superstructure": true,
+        "displacement": 0.15,
+        "gyrationRadius": 0.32,
+        "damping": 0.03,
+        "winchTorque": 0.045
+      },
+      "sample": "theta = 1..179 deg, step 1",
+      "release": {
+        "fromDeg": 175,
+        "omega": 0,
+        "dt": 0.02,
+        "steps": 15000
+      }
+    },
+    "expected": {
+      "gzPositiveOnOpenInterval": true,
+      "stableEquilibriaDeg": [
+        0
+      ],
+      "settlesWithinDegOfUpright": 3
+    },
+    "actual": {
+      "minGZ": 0.007209,
+      "minGZAtDeg": 179,
+      "maxGZ": {
+        "thetaDeg": 44.5,
+        "GZ": 0.23112
+      },
+      "equilibria": [
+        {
+          "thetaDeg": 0,
+          "stability": "stable",
+          "dGZdTheta": 0.4506
+        },
+        {
+          "thetaDeg": 180,
+          "stability": "unstable",
+          "dGZdTheta": -0.41307
+        }
+      ],
+      "stableEquilibriaDeg": [
+        0
+      ],
+      "release": {
+        "finalDeg": 0,
+        "finalFoldedDeg": 0,
+        "finalOmega": 0,
+        "modelTime": 300.0000000000171,
+        "hash": "efaf7305"
+      }
+    },
+    "status": "PASS",
+    "execution_environment": {
+      "node": "v22.23.5",
+      "platform": "linux x64",
+      "date": "2026-12-09T20:39:21.272Z"
+    }
+  },
+  {
+    "test_id": "T-BASE-2",
+    "engine": "lifeboat-section-hydrostatics/1.0.0",
+    "input": {
+      "config": {
+        "cgHeight": 0.14,
+        "superstructure": true,
+        "displacement": 0.15,
+        "gyrationRadius": 0.32,
+        "damping": 0.03,
+        "winchTorque": 0.045
+      },
+      "quasiStatic": "holding torque = displacement*GZ at theta from angle of max GZ to 175 deg, step 1",
+      "simulation": {
+        "start": "upright at rest",
+        "winchTorque": 0.045,
+        "winchUntilDeg": 150,
+        "thenRelease": true,
+        "dt": 0.02,
+        "steps": 20000
+      }
+    },
+    "expected": {
+      "holdingTorquePositiveEverywherePastMaxGZ": true,
+      "winchTorqueExceedsMaxHoldingTorque": true,
+      "boatReaches150DegUnderWinch": true,
+      "afterReleaseSettlesWithinDegOfUpright": 3
+    },
+    "actual": {
+      "angleOfMaxGZDeg": 44.5,
+      "maxHoldingTorque": 0.034668,
+      "winchTorque": 0.045,
+      "minHoldingTorquePastMax": 0.005372,
+      "minHoldingTorqueAtDeg": 175,
+      "released": true,
+      "releaseModelTime": 4.52,
+      "releaseDeg": 150.624,
+      "peakDeg": 158.658,
+      "finalDeg": 0,
+      "finalFoldedDeg": 0,
+      "wentRightThrough360": false,
+      "hash": "242f660e"
+    },
+    "status": "PASS",
+    "execution_environment": {
+      "node": "v22.23.5",
+      "platform": "linux x64",
+      "date": "2026-12-09T20:39:21.272Z"
+    },
+    "note": "Film sequence: winched over, released, comes upright. The model does not decide whether the 1927 boat came back the way it went or turned on through; actual.wentRightThrough360 reports what this run did."
+  },
+  {
+    "test_id": "T-MUT-1",
+    "engine": "lifeboat-section-hydrostatics/1.0.0",
+    "input": {
+      "change": {
+        "cgHeight": {
+          "from": 0.14,
+          "to": 0.62
+        }
+      },
+      "everythingElse": "default",
+      "releases": [
+        {
+          "fromDeg": 5
+        },
+        {
+          "fromDeg": 175
+        }
+      ],
+      "dt": 0.02,
+      "steps": 15000
+    },
+    "expected": {
+      "which": "BOTH: upright (0 deg) becomes unstable AND a stable equilibrium appears at 180 deg",
+      "equilibriumAt0": "unstable",
+      "equilibriumAt180": "stable",
+      "releasedFrom5DegEndsWithinDegOf180": 3,
+      "releasedFrom175DegEndsWithinDegOf180": 3
+    },
+    "actual": {
+      "equilibria": [
+        {
+          "thetaDeg": 0,
+          "stability": "unstable",
+          "dGZdTheta": -0.0294
+        },
+        {
+          "thetaDeg": 180,
+          "stability": "stable",
+          "dGZdTheta": 0.06693
+        }
+      ],
+      "GM_upright": -0.0294,
+      "GM_inverted": 0.06693,
+      "releaseFrom5": {
+        "finalFoldedDeg": -180,
+        "degFrom180": 0
+      },
+      "releaseFrom175": {
+        "finalFoldedDeg": 180,
+        "degFrom180": 0
+      }
+    },
+    "status": "PASS",
+    "execution_environment": {
+      "node": "v22.23.5",
+      "platform": "linux x64",
+      "date": "2026-12-09T20:39:21.272Z"
+    },
+    "note": "Disclosure: the value 0.62 was chosen after an exploratory scan of cgHeight (0.3..0.7) with this engine, so this is a check of a prediction informed by the engine, not a blind one. In that scan intermediate values behaved differently: 0.40 kept the upright stable and added a stable equilibrium near 154 deg with 180 deg still unstable."
+  },
+  {
+    "test_id": "T-ABL-1",
+    "engine": "lifeboat-section-hydrostatics/1.0.0",
+    "input": {
+      "change": {
+        "superstructure": {
+          "from": true,
+          "to": false
+        }
+      },
+      "everythingElse": "default",
+      "release": {
+        "fromDeg": 175,
+        "omega": 0,
+        "dt": 0.02,
+        "steps": 15000
+      }
+    },
+    "expected": {
+      "stableEquilibriumWithinDegOf180": 5,
+      "releasedFrom175StaysCapsized": true,
+      "finalWithinDegOf180": 5,
+      "uprightStillStable": true
+    },
+    "actual": {
+      "equilibria": [
+        {
+          "thetaDeg": 0,
+          "stability": "stable",
+          "dGZdTheta": 0.4506
+        },
+        {
+          "thetaDeg": 115.67,
+          "stability": "unstable",
+          "dGZdTheta": -0.25123
+        },
+        {
+          "thetaDeg": 180,
+          "stability": "stable",
+          "dGZdTheta": 0.32056
+        },
+        {
+          "thetaDeg": 244.33,
+          "stability": "unstable",
+          "dGZdTheta": -0.25123
+        }
+      ],
+      "minGZ": -0.11445,
+      "minGZAtDeg": 153,
+      "release": {
+        "finalFoldedDeg": 180,
+        "degFrom180": 0,
+        "finalOmega": 0
+      }
+    },
+    "status": "PASS",
+    "execution_environment": {
+      "node": "v22.23.5",
+      "platform": "linux x64",
+      "date": "2026-12-09T20:39:21.272Z"
+    }
+  },
+  {
+    "test_id": "T-OBS-1",
+    "engine": "lifeboat-section-hydrostatics/1.0.0",
+    "input": {
+      "config": {
+        "cgHeight": 0.14,
+        "superstructure": true,
+        "displacement": 0.15,
+        "gyrationRadius": 0.32,
+        "damping": 0.03,
+        "winchTorque": 0.045
+      },
+      "run": {
+        "start": "upright at rest",
+        "winchTorque": 0.045,
+        "winchSteps": 150,
+        "totalSteps": 3000,
+        "dt": 0.02
+      },
+      "observers": [
+        "angle trace (theta in deg every 100 steps)",
+        "GZ-curve position (theta folded to 0..180 and GZ every 100 steps)",
+        "none"
+      ]
+    },
+    "expected": {
+      "engineStateHashesIdentical": true,
+      "observationsDiffer": true
+    },
+    "actual": {
+      "hashAngleTraceView": "ce524f18",
+      "hashGZCurveView": "ce524f18",
+      "hashNoObserver": "ce524f18",
+      "finalStateIdentical": true,
+      "angleTraceHead": [
+        64.193,
+        77.406,
+        -8.768,
+        1.547,
+        -0.184,
+        0.013
+      ],
+      "gzCurveHead": [
+        {
+          "curveDeg": 64.193,
+          "GZ": 0.20721
+        },
+        {
+          "curveDeg": 77.406,
+          "GZ": 0.18858
+        },
+        {
+          "curveDeg": 8.768,
+          "GZ": 0.06916
+        }
+      ],
+      "observationCounts": [
+        30,
+        30,
+        0
+      ]
+    },
+    "status": "PASS",
+    "execution_environment": {
+      "node": "v22.23.5",
+      "platform": "linux x64",
+      "date": "2026-12-09T20:39:21.272Z"
+    }
+  },
+  {
+    "test_id": "T-NEG-1",
+    "engine": "lifeboat-section-hydrostatics/1.0.0",
+    "input": {
+      "configs": [
+        "default",
+        "superstructure off",
+        "cgHeight 0.62"
+      ],
+      "angles": "0..360 deg step 0.5",
+      "tolerances": {
+        "area": 1e-9,
+        "gz0": 1e-9,
+        "gmVsSlope": 0.001
+      }
+    },
+    "expected": {
+      "maxAreaErrorBelow": 1e-9,
+      "absGZat0Below": 1e-9,
+      "absGZat180Below": 1e-9,
+      "oddSymmetryErrorBelow": 1e-9,
+      "slopeOfGZat0MatchesMetacentricGMWithin": 0.001,
+      "twoRunsIdentical": true,
+      "sinkingDisplacementThrows": true
+    },
+    "actual": {
+      "maxAreaError": 1.3877787807814457e-16,
+      "maxAbsGZat0": 1.927470528863119e-18,
+      "maxAbsGZat180": 7.392484045876023e-17,
+      "maxOddSymmetryError": 2.7755575615628914e-16,
+      "maxSlopeVsGMError": 0,
+      "GM_upright_default": 0.4506,
+      "run1Hash": "149575e3",
+      "run2Hash": "149575e3",
+      "twoRunsIdentical": true,
+      "sinkingDisplacementThrows": true
+    },
+    "status": "PASS",
+    "execution_environment": {
+      "node": "v22.23.5",
+      "platform": "linux x64",
+      "date": "2026-12-09T20:39:21.272Z"
+    }
+  }
+]

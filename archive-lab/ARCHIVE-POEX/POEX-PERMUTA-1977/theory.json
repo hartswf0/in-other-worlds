@@ -1,0 +1,36 @@
+{
+  "item": "POEX-PERMUTA-1977",
+  "inputs": [
+    "three text groups",
+    "swap list",
+    "filter"
+  ],
+  "outputs": [
+    "ordered list of lines",
+    "accepted flags"
+  ],
+  "states": [
+    "array of three positions",
+    "step counter"
+  ],
+  "transitions": [
+    "exchange position 1 with position j"
+  ],
+  "invariants": [
+    "each line holds each positional group exactly once",
+    "rows = swaps + 1"
+  ],
+  "dependencies": [],
+  "purposes": "Enumerate the arrangements of text groups for a combinatory poem (INFERRED).",
+  "documented_mechanisms": [],
+  "plausible_alternatives": [
+    "another swap order",
+    "a recursive permutation",
+    "random sampling as in the 2014 edition"
+  ],
+  "unknowns": [
+    "printed P3 order",
+    "acceptance function",
+    "group delimiters and input format"
+  ]
+}

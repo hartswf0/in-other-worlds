@@ -1,0 +1,91 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PERMUTA three-group study — archive-lab</title><link rel="stylesheet" href="../../../lab.css">
+<style>
+.out li{display:grid;grid-template-columns:2.2em 1fr auto;gap:8px;align-items:baseline;padding:8px 6px;border-bottom:1px solid var(--line);font:18px/1.3 var(--serif)}
+.out{list-style:none;padding:0;margin:0}.out li.cur{background:color-mix(in srgb,var(--c) 18%,var(--paper))}.out li.rej{color:var(--dim);text-decoration:line-through}
+.out .n{font:700 12px var(--mono);color:var(--dim)}.big{font:italic clamp(24px,7vw,44px)/1.15 var(--serif);min-height:2.4em;margin:8px 0}
+.reg{font:13px/1.5 var(--mono)}.prog{max-height:260px;overflow:auto;border:1px solid var(--line);padding:8px}.prog .pc{background:var(--ink);color:var(--paper)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+</style></head><body>
+<a class="home" href="../../../index.html">← archive-lab index</a>
+<main class="wrap">
+<p class="kick">ARCHIVE-POEX · POEX-PERMUTA-1977 · mission M01</p>
+<h1>PERMUTA: three groups, six orders</h1>
+<p class="lede">This page is a contemporary study (2026). It is not the 1977 program. Two independent engines exchange three text groups. You can change the exchange rule, disable it, and add a filter.</p>
+<p class="note warn"><span class="pill BLOCKED">BLOCKED</span> The lab did not inspect the 1977 PERMUTA listing. The server po-ex.net refused the request (HTTP 403). The exchange order below is a <b>candidate</b> from the project brief. No test on this page confirms the historical order.</p>
+
+<h2>Instrument</h2>
+<div class="three">
+<label>Group 1<input type="text" id="g0" value="water" autocomplete="off"></label>
+<label>Group 2<input type="text" id="g1" value="remembers" autocomplete="off"></label>
+<label>Group 3<input type="text" id="g2" value="nothing" autocomplete="off"></label>
+</div>
+<p class="small">Sample text “water | remembers | nothing” is new (2026). <span class="pill SYNTHESIZED">SYNTHESIZED</span></p>
+<div class="grid" style="margin-top:12px">
+<label>Engine<select id="engine"><option value="A">A · direct array exchange</option><option value="B">B · register machine</option></select></label>
+<label>Exchange order (position 1 exchanges with…)<input type="text" id="swaps" value="2,0,2,0,2" inputmode="numeric" autocomplete="off"></label>
+<label>Acceptance filter<select id="filter"><option value="acceptAll">Accept every arrangement</option><option value="group1First">Require group 1 first — contemporary</option></select></label>
+</div>
+<label class="chk"><input type="checkbox" id="swapOn" checked> Exchange mechanism enabled (clear this box for the ablation)</label>
+<div class="ctl" style="margin-top:8px">
+<button class="go" id="next">Next step</button><button id="runAll">Run all</button><button id="reset">Reset</button>
+<button id="view" aria-pressed="false">View: text</button><button id="export">Export run (JSON)</button>
+</div>
+<p class="big" id="big" aria-live="polite"></p>
+<ul class="state" id="state"></ul>
+<div class="grid" style="margin-top:12px">
+<div class="card"><p class="tag">Outputs</p><ol class="out" id="out"></ol></div>
+<div class="card"><p class="tag">Rule in force</p><div id="rule" class="reg"></div>
+<div id="machine" hidden><h3>Register machine</h3><ul class="state" id="regs"></ul><div class="prog reg" id="prog"></div></div></div>
+</div>
+
+<h2>What the evidence supports</h2>
+<div class="scroll"><table><thead><tr><th>Type</th><th>Claim</th><th>Pointer</th></tr></thead><tbody>
+<tr><td><span class="pill OBSERVED">OBSERVED</span></td><td>The ELC3 edition states that Barbosa programmed the poems in 1976 with the programs «Permuta» and «Texal».</td><td><a href="https://collection.eliterature.org/3/works/cyberliterature/PB_ELC3.html">ELC3 work</a>, file intro_en.xml, line 2</td></tr>
+<tr><td><span class="pill OBSERVED">OBSERVED</span></td><td>The 2014 web engine does not permute. It puts a random phrase from a category list into each word slot.</td><td>Poemario.js, lines 384–391</td></tr>
+<tr><td><span class="pill INFERRED">INFERRED</span></td><td>P3 exchanges position 1 with positions 2, 0, 2, 0, 2. The acceptance function accepts every arrangement.</td><td>Project brief only. Scan not inspected.</td></tr>
+<tr><td><span class="pill ENACTED">ENACTED</span></td><td>Under the candidate order, three distinct groups give six unique lines. Engines A and B agree on all 243 exchange orders.</td><td><a href="../test_results.json">test_results.json</a>: T-BASE-1, T-XENG-2</td></tr>
+<tr><td><span class="pill UNKNOWN">UNKNOWN</span></td><td>The printed P3 order, the name and body of the acceptance function, and which 1976 poems used PERMUTA.</td><td><a href="../../../blocked.json">blocked.json</a>: B-POEX-01</td></tr>
+</tbody></table></div>
+<details><summary>How to read and change the rule</summary><div>
+<p>The engine holds three groups in positions 0, 1, 2. Position 1 is the pivot. At each step the pivot exchanges with one named position. The list “2,0,2,0,2” names those positions.</p>
+<p style="margin-top:8px">Predict before you change it. Two alternating exchanges visit all six orders. One repeated exchange visits only two. An exchange with position 1 itself changes nothing.</p>
+<p style="margin-top:8px">The filter runs after generation. It removes lines. It does not change the generator. Source: <code>engine.js</code>. Tests: <code>node tests/run_tests.mjs</code>.</p>
+</div></details>
+<p class="small" style="margin-top:18px">Rights: this page contains no text from Barbosa's works. The ELC3 edition is CC BY-NC-ND 4.0. Poemario.js © 2014 Nuno Ferreira, GNU GPL v3 or later. See <a href="../rights.json">rights.json</a>.</p>
+</main>
+<script type="module">
+import {ENGINE_VERSION,permutaDirect,permutaRegister,compileRegisterProgram,RegisterMachine,FILTERS,analyze} from "./engine.js";
+const $=id=>document.getElementById(id);let shown=1,view="text",log=[];
+const groups=()=>[0,1,2].map(i=>$("g"+i).value.trim()||"∅");
+const swaps=()=>$("swaps").value.split(/[,\s]+/).filter(s=>s!=="").map(Number).filter(n=>[0,1,2].includes(n)).slice(0,12);
+function compute(){const g=groups(),s=swaps(),on=$("swapOn").checked;
+  if($("engine").value==="A")return{g,s,on,rows:permutaDirect(g,{swaps:s,swapEnabled:on}),extra:null};
+  const r=permutaRegister(g,{swaps:s,swapEnabled:on});return{g,s,on,rows:r.rows,extra:r};}
+function machineAt(n,s,on){const m=new RegisterMachine(compileRegisterProgram(s,on));while(!m.halted&&m.out.length<n)m.step();return m;}
+function render(){const c=compute(),f=$("filter").value,a=analyze(c.rows,c.g,f);shown=Math.min(shown,c.rows.length);
+  const txt=r=>view==="text"?r.order.join(" "):r.order.map(x=>c.g.indexOf(x)+1).join(" · ");
+  $("out").innerHTML=c.rows.slice(0,shown).map((r,i)=>`<li class="${i===shown-1?"cur":""} ${a.acceptedFlags[i]?"":"rej"}"><span class="n">${String(i+1).padStart(2,"0")}</span><span>${esc(txt(r))}</span><span class="pill ${a.acceptedFlags[i]?"PASS":"FAIL"}">${a.acceptedFlags[i]?"accepted":"rejected"}</span></li>`).join("");
+  const cur=c.rows[shown-1];$("big").textContent=txt(cur);
+  const part=c.rows.slice(0,shown),pa=analyze(part,c.g,f);
+  $("state").innerHTML=[`step ${shown-1} / ${c.rows.length-1}`,`last exchange: ${cur.swap===null?"none":"1 ↔ "+cur.swap}`,`rows ${pa.positional}`,`unique lines ${pa.uniqueTexts}`,`accepted ${pa.accepted}`,`engine ${$("engine").value}`].map(x=>`<li>${x}</li>`).join("");
+  $("rule").innerHTML=`<p>pivot = position 1</p><p>order = [${c.s.join(", ")}]${c.on?"":"  — exchange DISABLED"}</p><p>filter = ${esc(FILTERS[f].label)}</p><p class="small" style="margin-top:6px">Full run: ${a.positional} rows, ${a.uniqueTexts} unique lines, ${a.accepted} accepted.${c.extra?` Register machine: ${c.extra.machineSteps} instruction steps.`:""}</p>`;
+  $("machine").hidden=$("engine").value!=="B";
+  if($("engine").value==="B"){const m=machineAt(shown,c.s,c.on);
+    $("regs").innerHTML=Object.entries(m.reg).map(([k,v])=>`<li>${k}=${v}</li>`).join("")+`<li>pc=${m.pc}</li><li>steps=${m.steps}</li>`;
+    $("prog").innerHTML=m.program.map((ins,i)=>`<div class="${i===m.pc?"pc":""}">${String(i).padStart(2,"0")} ${ins.join(" ")}</div>`).join("");
+    const pc=$("prog").querySelector(".pc");if(pc)$("prog").scrollTop=pc.offsetTop-$("prog").offsetTop-60;}
+  $("view").textContent="View: "+(view==="text"?"text":"position numbers");$("view").setAttribute("aria-pressed",view!=="text");
+  return{c,a};}
+const esc=s=>String(s).replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
+function note(action){log.push({action,at:new Date().toISOString(),engine:$("engine").value,groups:groups(),swaps:swaps(),swapEnabled:$("swapOn").checked,filter:$("filter").value,shown});}
+$("next").onclick=()=>{const n=compute().rows.length;shown=shown>=n?1:shown+1;note("next");render();};
+$("runAll").onclick=()=>{shown=compute().rows.length;note("runAll");render();};
+$("reset").onclick=()=>{["water","remembers","nothing"].forEach((w,i)=>$("g"+i).value=w);$("swaps").value="2,0,2,0,2";$("swapOn").checked=true;$("filter").value="acceptAll";$("engine").value="A";shown=1;view="text";log=[];render();};
+$("view").onclick=()=>{view=view==="text"?"idx":"text";note("view");render();};
+["g0","g1","g2","swaps"].forEach(id=>$(id).addEventListener("input",()=>{shown=1;render();}));
+["engine","filter","swapOn"].forEach(id=>$(id).addEventListener("change",()=>{note("change "+id);render();}));
+$("export").onclick=()=>{const {c,a}=render();const blob=new Blob([JSON.stringify({kind:"archive-lab research object",item:"POEX-PERMUTA-1977",engine_version:ENGINE_VERSION,epistemic_type:"ENACTED (behaviour of this reconstruction only)",historical_status:"swap order is a candidate; 1977 scan not inspected",groups:c.g,groups_provenance:"entered by the user; default sample text is synthetic (2026)",swaps:c.s,swapEnabled:c.on,engine:$("engine").value,filter:$("filter").value,rows:c.rows,analysis:a,register_machine:c.extra?{machineSteps:c.extra.machineSteps,programLength:c.extra.programLength}:null,interaction_log:log},null,2)],{type:"application/json"});
+  const u=URL.createObjectURL(blob),l=document.createElement("a");l.href=u;l.download="permuta-run.json";l.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};
+render();window.__lab={compute,render};
+</script></body></html>

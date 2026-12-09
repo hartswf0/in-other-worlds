@@ -1,0 +1,50 @@
+{
+  "item": "POEX-PERMUTA-1977",
+  "rows": [
+    {
+      "from": "DIRECT",
+      "to": "REG",
+      "encoding": "group at start position p → integer p+1 in register Rp",
+      "decoding": "OUT tuple (R0,R1,R2) → groups[k−1]",
+      "preserved": [
+        "output sequence for every swap list of length 5 over {0,1,2} (T-XENG-2)"
+      ],
+      "permitted_differences": [
+        "instruction count",
+        "no access to text inside the machine"
+      ],
+      "type": "formal emulation over a finite test set",
+      "claim_of_equivalence": false
+    },
+    {
+      "from": "permutation (candidate 1977 rule)",
+      "to": "SLOT (2014 edition rule)",
+      "preserved": [
+        "vocabulary",
+        "line length"
+      ],
+      "lost": [
+        "each group once per line",
+        "finite exhaustive list"
+      ],
+      "gained": [
+        "unbounded stream",
+        "larger line space"
+      ],
+      "type": "different mechanism; not a translation",
+      "claim_of_equivalence": false
+    }
+  ],
+  "operative_distance": {
+    "RULIAL": {
+      "machineSteps": 44,
+      "programLength": 65,
+      "directExchanges": 5
+    },
+    "NAURIAN": "see audit.md, gate G6",
+    "MEDIAL": "printed listing and printout → phone screen with stepped display",
+    "MATERIAL": "static page, one JS module, no network; 1977 hardware requirements UNKNOWN",
+    "OPERATIVE": "before (2014 edition): stop, resume, change speed, read matrix. after: enter groups, edit swap list, disable exchange, filter, step, export",
+    "INSTITUTIONAL": "source scan blocked; ELC3 text is NoDerivatives, so the study uses new text"
+  }
+}

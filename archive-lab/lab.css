@@ -1,0 +1,45 @@
+/* archive-lab shared sheet. Palette follows experiments/lab.css in this repository. */
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+:root{--paper:#f5f2ea;--ink:#181815;--dim:#5d5d55;--line:#cfcabb;--card:#fbf9f3;--c:#17705c;--no:#b8392b;--warn:#8a5a00;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--serif:Georgia,'Times New Roman',serif}
+@media(prefers-color-scheme:dark){:root{--paper:#161815;--ink:#efeee5;--dim:#a5a99c;--line:#3c4038;--card:#1f221e;--c:#5cc2a8;--no:#f08a7c;--warn:#e2b25a}}
+body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+a{color:inherit;text-underline-offset:.18em}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+h1,h2,h3,p,ol,ul{margin:0}
+.home{display:flex;align-items:center;min-height:46px;padding:8px 16px;background:#181815;color:#f5f2ea;font:700 12px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+.wrap{max-width:1040px;margin:auto;padding:0 clamp(14px,4vw,40px) 60px}
+.kick{font:700 12px/1.5 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--c);margin-top:22px}
+h1{font:900 clamp(30px,8vw,64px)/.95 system-ui,sans-serif;letter-spacing:-.04em;text-transform:uppercase;margin:.18em 0 .22em;overflow-wrap:anywhere}
+.lede{max-width:64ch;margin-top:10px}
+h2{font:900 clamp(20px,4.6vw,28px)/1.05 system-ui,sans-serif;letter-spacing:-.03em;text-transform:uppercase;border-top:4px solid var(--ink);padding-top:14px;margin:32px 0 12px}
+h3{font:700 12px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:14px 0 6px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,select,input[type=text]{font:inherit;font-size:15px;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:0;min-height:46px;padding:8px 12px}
+button{font-weight:700;cursor:pointer}
+button[aria-pressed=true],button.solid{background:var(--ink);color:var(--paper)}
+button.go{background:var(--c);border-color:var(--c);color:#fff}
+@media(prefers-color-scheme:dark){button.go{color:#10201b}}
+label{display:block;font-size:14px;color:var(--dim)}
+label.chk{display:flex;gap:10px;align-items:center;min-height:46px;color:var(--ink);font-size:15px}
+label.chk input{width:22px;height:22px;flex:none}
+input[type=text]{width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.card{border:1px solid var(--ink);background:var(--card);padding:14px;min-width:0}
+.tag{font:700 11.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.pill{display:inline-block;font:700 11px/1 var(--mono);letter-spacing:.07em;padding:4px 6px;color:#fff;background:#5d5d55;white-space:nowrap;vertical-align:middle}
+.pill.OBSERVED,.pill.PASS{background:#17705c}.pill.INFERRED,.pill.BLOCKED,.pill.NOT_TESTED{background:#8a5a00}.pill.SYNTHESIZED{background:#5a3d8a}.pill.ENACTED,.pill.MEASURED{background:#1d4f8f}.pill.UNKNOWN,.pill.FAIL{background:#b8392b}
+.state{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;padding:0;list-style:none}
+.state li{font:700 12px var(--mono);border:1px solid var(--ink);padding:5px 7px;background:var(--paper)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:700 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);border-bottom:2px solid var(--ink)}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.note{border-left:5px solid var(--ink);background:color-mix(in srgb,var(--ink) 8%,var(--paper));padding:12px 14px;font-size:15px;margin-top:14px;max-width:74ch}
+.note.warn{border-left-color:var(--warn)}
+details{margin-top:12px;border:1px solid var(--ink);background:var(--card)}
+summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:center;padding:8px 14px}
+details>div,details>pre{padding:0 14px 14px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.55 var(--mono);margin:0}
+code{font:13.5px var(--mono);overflow-wrap:anywhere}
+img{max-width:100%;height:auto}
+.small{font-size:14px;color:var(--dim)}

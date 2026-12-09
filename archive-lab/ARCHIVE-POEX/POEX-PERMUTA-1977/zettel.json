@@ -1,0 +1,52 @@
+[
+  {
+    "ID": "Z-POEX-01",
+    "SOURCE": "https://po-ex.net/images/stories/pedrobarbosa/lc1/pb_lc1_programapermuta_1977.pdf",
+    "OBSERVATION": "The run could not read the listing. The brief supplies a swap order.",
+    "QUESTION": "Does the printed P3 exchange in the order 2, 0, 2, 0, 2 around position 1?",
+    "DEEPER_QUESTION": "Does the listing hold the general N-group routine, and is P3 a special case or a separate subroutine?",
+    "TENSION": "The engine passes every test, and none of the tests can confirm the historical order.",
+    "MISSING": "Page images of pages 157–159 and 162.",
+    "BOUNDARY": "HTTP 403 from po-ex.net.",
+    "CITATION_TRAIL": [
+      "evidence.jsonl PM-01",
+      "evidence.jsonl PM-03",
+      "blocked.json B-POEX-01"
+    ],
+    "TEST": "Put the PDF in originals/. Render the four pages. Compare the DO loop and the exchange statements with CANDIDATE_SWAPS, line by line.",
+    "NEXT_ACTION": "Obtain the PDF by hand. Then set PM-03 to OBSERVED or correct the fixture."
+  },
+  {
+    "ID": "Z-POEX-02",
+    "SOURCE": "https://collection.eliterature.org/3/works/cyberliterature/PB_ELC3.html",
+    "OBSERVATION": "The 2014 engine samples with replacement. A permutation does not repeat a group in a line.",
+    "QUESTION": "Did the 1976 Porto poem come from exhaustive permutation or from sampling?",
+    "DEEPER_QUESTION": "When a translation changes the rule and keeps the vocabulary, which one is the poem?",
+    "TENSION": "The edition presents itself as the same poems. Its generator admits lines that a permutation excludes.",
+    "MISSING": "The 1977 printed outputs (PO.EX 'textos' page).",
+    "BOUNDARY": "Text matrices are CC BY-NC-ND 4.0.",
+    "CITATION_TRAIL": [
+      "POEX-BARBOSA-CYBERLIT/evidence.jsonl PX-05",
+      "PX-06",
+      "PX-09",
+      "test_results.json T-SLOT-1"
+    ],
+    "TEST": "Count repeated phrases inside single lines of the 1977 printout. A permutation predicts zero.",
+    "NEXT_ACTION": "Acquire the 1977 text scans and run the count."
+  },
+  {
+    "ID": "Z-POEX-03",
+    "SOURCE": "test_results.json T-DUP-3",
+    "OBSERVATION": "With duplicate groups the text filter accepts 4 rows, not 2.",
+    "QUESTION": "Does an acceptance rule belong to positions or to text?",
+    "DEEPER_QUESTION": "Does the same question decide what counts as 'the same shot' when the operation moves to film editing?",
+    "TENSION": "The generator knows positions. The filter knows only strings.",
+    "MISSING": "The original acceptance function.",
+    "BOUNDARY": "Contemporary experiment.",
+    "CITATION_TRAIL": [
+      "evidence.jsonl PM-07"
+    ],
+    "TEST": "Add a positional filter. Predict 2 accepted rows for water | water | nothing. Run both filters.",
+    "NEXT_ACTION": "Carry the positional/textual distinction into the first cross-habitat test."
+  }
+]

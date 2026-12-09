@@ -1,0 +1,44 @@
+{
+  "item": "NISV-1927-ONKANTELBARE-REDDINGSBOOT",
+  "inputs": [
+    "hull polygon",
+    "superstructure polygon",
+    "displacement",
+    "cgHeight",
+    "winchTorque",
+    "damping"
+  ],
+  "outputs": [
+    "roll angle over time",
+    "righting arm GZ(θ)",
+    "equilibria"
+  ],
+  "states": [
+    "theta",
+    "omega",
+    "heave"
+  ],
+  "transitions": [
+    "torque = −displacement·GZ(θ) + winch − damping·ω"
+  ],
+  "invariants": [
+    "submerged area = displacement",
+    "GZ(0) = 0 by symmetry"
+  ],
+  "dependencies": [
+    "2D section assumption",
+    "quasi-static heave"
+  ],
+  "purposes": "Show a crowd that the boat returns upright from a capsize with a man inside.",
+  "documented_mechanisms": [],
+  "plausible_alternatives": [
+    "moving water ballast",
+    "residual line pull",
+    "3D hull form effect"
+  ],
+  "unknowns": [
+    "Hull dimensions and mass distribution",
+    "The designer's stated mechanism",
+    "Roll direction during recovery"
+  ]
+}

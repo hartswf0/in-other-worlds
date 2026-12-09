@@ -1,0 +1,54 @@
+[
+  {
+    "id": "B-POEX-01",
+    "archive_id": "ARCHIVE-POEX",
+    "what": "All files on po-ex.net and www.po-ex.net, including the 1977 PERMUTA listing (pages 157–159 and 162)",
+    "cause": "po-ex.net answered HTTP 403 ('Access to this page is forbidden') to 4 of 4 requests from this container. The run did not retry with other headers or other routes.",
+    "attempts": [
+      "https://po-ex.net/images/stories/pedrobarbosa/lc1/pb_lc1_programapermuta_1977.pdf",
+      "https://po-ex.net/images/stories/capas/pb_lc1_1977_capa.jpg",
+      "https://po-ex.net/taxonomia/materialidades/digitais/azevedo-machado-texal/",
+      "https://www.po-ex.net/pedrobarbosa/PB_ELC3.html"
+    ],
+    "consequence": "The P3 swap order and the acceptance function identifier remain unverified.",
+    "next_action": "A person downloads pb_lc1_programapermuta_1977.pdf in a browser and puts it in ARCHIVE-POEX/POEX-PERMUTA-1977/originals/."
+  },
+  {
+    "id": "B-POEX-02",
+    "archive_id": "ARCHIVE-POEX",
+    "what": "Sharing an adapted version of Barbosa's text matrices",
+    "cause": "The ELC3 edition is CC BY-NC-ND 4.0.",
+    "attempts": [],
+    "consequence": "The reconstruction page uses new sample text only. The matrices stay in originals/ and are not in the git tree.",
+    "next_action": "Ask the rights holders before any adapted publication."
+  },
+  {
+    "id": "B-NISV-01",
+    "archive_id": "ARCHIVE-NISV",
+    "what": "Search and browse pages on www.openbeelden.nl",
+    "cause": "The site answers 'Cookies required' to a client without cookies.",
+    "attempts": [
+      "https://www.openbeelden.nl/media.en?q=…"
+    ],
+    "consequence": "The run resolved the seeds through the PeerTube API instead. The Open Images record of item 54180 loaded without cookies.",
+    "next_action": "None needed."
+  },
+  {
+    "id": "B-SEC-01",
+    "archive_id": "ARCHIVE-SECONDARY",
+    "what": "Connecting Cities, MEET, NEWART, Ob.EMMA, ARCHAIVE",
+    "cause": "Not attempted in this run. Priority 2; the hosts are not on the environment allowlist.",
+    "attempts": [],
+    "consequence": "No record, no rights check, no claim about holdings.",
+    "next_action": "Start a reference-only forage in a later cycle."
+  },
+  {
+    "id": "B-M04-01",
+    "archive_id": null,
+    "what": "Mission M04 (The Memory of Water)",
+    "cause": "Not started. Resources went to M01 and M02.",
+    "attempts": [],
+    "consequence": "No attention instrument exists.",
+    "next_action": "The 1927 lifeboat film and the 1939 Veraart film are acquired or resolved candidates for water and weather."
+  }
+]

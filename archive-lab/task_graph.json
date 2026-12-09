@@ -1,0 +1,211 @@
+{
+  "generated_at": "2026-12-09T20:40:29+00:00",
+  "tasks": [
+    {
+      "id": "T01",
+      "agent": "A01",
+      "title": "Forage ARCHIVE-NISV: resolve 9 seeds + 1 extra through the PeerTube API",
+      "depends_on": [],
+      "status": "done",
+      "outputs": [
+        "ARCHIVE-NISV/candidates.jsonl",
+        "ARCHIVE-NISV/_catalog/"
+      ]
+    },
+    {
+      "id": "T02",
+      "agent": "A01",
+      "title": "Forage ARCHIVE-POEX: probe listed URLs",
+      "depends_on": [],
+      "status": "done-with-blocker",
+      "outputs": [
+        "blocked.json#B-POEX-01"
+      ]
+    },
+    {
+      "id": "T03",
+      "agent": "A02",
+      "title": "Rights and acquisition, NISV: 3 films, 10 preview images",
+      "depends_on": [
+        "T01"
+      ],
+      "status": "done",
+      "outputs": [
+        "acquisition_log.jsonl"
+      ]
+    },
+    {
+      "id": "T04",
+      "agent": "A02",
+      "title": "Rights and acquisition, POEX: ELC3 edition files",
+      "depends_on": [
+        "T02"
+      ],
+      "status": "done",
+      "outputs": [
+        "ARCHIVE-POEX/POEX-BARBOSA-CYBERLIT/rights.json"
+      ]
+    },
+    {
+      "id": "T05",
+      "agent": "A03",
+      "title": "Contact sheets and timecoded observations for 3 films",
+      "depends_on": [
+        "T03"
+      ],
+      "status": "done",
+      "outputs": [
+        "ARCHIVE-NISV/*/extracted/",
+        "ARCHIVE-NISV/*/evidence.jsonl"
+      ]
+    },
+    {
+      "id": "T06",
+      "agent": "A03",
+      "title": "Read Poemario.js and the XML matrices",
+      "depends_on": [
+        "T04"
+      ],
+      "status": "done",
+      "outputs": [
+        "ARCHIVE-POEX/POEX-BARBOSA-CYBERLIT/evidence.jsonl"
+      ]
+    },
+    {
+      "id": "T07",
+      "agent": "A03",
+      "title": "Inspect PERMUTA pages 157–159 and 162",
+      "depends_on": [
+        "T02"
+      ],
+      "status": "blocked",
+      "outputs": [
+        "blocked.json#B-POEX-01"
+      ]
+    },
+    {
+      "id": "T08",
+      "agent": "A04",
+      "title": "Theory and behaviour specification, PERMUTA study",
+      "depends_on": [
+        "T06"
+      ],
+      "status": "done",
+      "outputs": [
+        "ARCHIVE-POEX/POEX-PERMUTA-1977/theory.md"
+      ]
+    },
+    {
+      "id": "T09",
+      "agent": "A04",
+      "title": "Theory and behaviour specification, lifeboat",
+      "depends_on": [
+        "T05"
+      ],
+      "status": "done",
+      "outputs": [
+        "ARCHIVE-NISV/NISV-1927-ONKANTELBARE-REDDINGSBOOT/theory.md"
+      ]
+    },
+    {
+      "id": "T10",
+      "agent": "A05",
+      "title": "Rules and translation matrix, both builds",
+      "depends_on": [
+        "T08",
+        "T09"
+      ],
+      "status": "done",
+      "outputs": [
+        "*/rules.json",
+        "*/translation_matrix.json"
+      ]
+    },
+    {
+      "id": "T11",
+      "agent": "A06",
+      "title": "Build M01: two engines, page, tests",
+      "depends_on": [
+        "T10"
+      ],
+      "status": "done",
+      "outputs": [
+        "ARCHIVE-POEX/POEX-PERMUTA-1977/reconstruction/"
+      ]
+    },
+    {
+      "id": "T12",
+      "agent": "A06",
+      "title": "Build M02: hydrostatic engine, page, tests",
+      "depends_on": [
+        "T10"
+      ],
+      "status": "done",
+      "outputs": [
+        "ARCHIVE-NISV/NISV-1927-ONKANTELBARE-REDDINGSBOOT/reconstruction/"
+      ]
+    },
+    {
+      "id": "T13",
+      "agent": "A07",
+      "title": "Audit: run tests, browser check on phone and desktop sizes, independent reviewer task",
+      "depends_on": [
+        "T11",
+        "T12"
+      ],
+      "status": "pending",
+      "outputs": [
+        "*/audit.md",
+        "g6_results.json"
+      ]
+    },
+    {
+      "id": "T14",
+      "agent": "A00",
+      "title": "Visual index, manifest, blocked list",
+      "depends_on": [
+        "T13"
+      ],
+      "status": "done",
+      "outputs": [
+        "index.html",
+        "manifest.json",
+        "blocked.json"
+      ]
+    },
+    {
+      "id": "T15",
+      "agent": "A00",
+      "title": "M03 The Museum of Dead Programs",
+      "depends_on": [
+        "T06"
+      ],
+      "status": "partial",
+      "outputs": [
+        "slot-substitution engine and tests inside the M01 build; no separate artifact"
+      ]
+    },
+    {
+      "id": "T16",
+      "agent": "A00",
+      "title": "M04 The Memory of Water",
+      "depends_on": [
+        "T03"
+      ],
+      "status": "not-started",
+      "outputs": [
+        "blocked.json#B-M04-01"
+      ]
+    },
+    {
+      "id": "T17",
+      "agent": "A01",
+      "title": "Secondary archives, reference forage",
+      "depends_on": [],
+      "status": "not-started",
+      "outputs": [
+        "blocked.json#B-SEC-01"
+      ]
+    }
+  ]
+}
