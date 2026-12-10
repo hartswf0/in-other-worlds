@@ -1,0 +1,21 @@
+// Editorial routes through the research. An operator-level reading applies to
+// the proposed action; it makes no claim about the origin of an individual glyph.
+const actionReadings = {
+  evidence: ['Voyagers and Voyeurs','Heer, Viégas & Wattenberg · CHI, 2007','https://vis.stanford.edu/papers/senseus.html','Compare the trace left on a mark with an annotation or bookmark trail that remains available after an interaction.','S215'],
+  reverse: ['Undoing Actions in Collaborative Work','Prakash & Knister · CSCW, 1992','https://web.eecs.umich.edu/~aprakash/papers/prakash-knister-cscw92.pdf','Use undo as a comparison case. Ask what state a second operation can actually restore.','S270'],
+  index: ['Brushing Scatterplots','Becker & Cleveland · Technometrics, 1987','https://doi.org/10.1080/00401706.1987.10488204','A selection in one view identifies the same observations in another. Try the same identity test on the mark and its entry.','S118'],
+  facet: ['Brushing Scatterplots','Becker & Cleveland · Technometrics, 1987','https://doi.org/10.1080/00401706.1987.10488204','Use linked views to ask what stays identifiable as the viewer changes facets.','S120'],
+  door: ['Technology Affordances','William W. Gaver · CHI, 1991','https://doi.org/10.1145/108844.108856','Distinguish the visible invitation to cross from the conditions that actually permit passage.','S219'],
+  branch: ['Subjunctive Interfaces: Extending Applications to Support Parallel Setup, Viewing and Control of Alternative Scenarios','Lunzer & Hornbæk · ACM TOCHI','https://www.kasperhornbaek.dk/papers/TOCHI2008_SubjunctiveInterfaces.pdf','Compare parallel scenarios from a common starting point while keeping the alternative available.','S091'],
+  translate: ['Parameter Mapping Sonification','Florian Grond & Jonathan Berger · The Sonification Handbook, 2011','https://w2.mat.ucsb.edu/240/F/notes/Parameter_Mapping.html','An example of specifying which property travels across media, from a data feature to a sound parameter.','S234'],
+  return: ['Designing as Reflective Conversation with the Materials of a Design Situation','Donald Schön · 1992','https://www.sciencedirect.com/science/article/pii/095070519290020G','Ask how a result changes the designer’s next move or the rule used to produce it.','S231'],
+  compare: ['Considerations for Visualizing Comparison','Michael Gleicher · IEEE TVCG','https://pubmed.ncbi.nlm.nih.gov/28866530/','Specify the objects, the relationship of interest and the condition under which a difference can be seen.','S198'],
+  register: ['Sorting Things Out: Classification and Its Consequences','Geoffrey C. Bowker & Susan Leigh Star · MIT Press','https://mitpress.mit.edu/9780262522953/sorting-things-out/','Examine which distinctions the catalog preserves when a specimen, edition detail or variation receives a record.','S120'],
+  sequence: ['Animated Transitions in Statistical Data Graphics','Jeffrey Heer & George Robertson · IEEE TVCG, 2007','https://idl.uw.edu/papers/animated-transitions','Compare staged transitions with the mark’s proposed order. Look for a feature you can follow from frame to frame.','S068']
+};
+const motifReadings = [
+  [/word \/ deed|the performative/i,'How to Do Things with Words, Lecture XI','J. L. Austin','https://academic.oup.com/book/5162/chapter-abstract/147783582','The distinction between describing something and performing an act gives this mark a specific linguistic comparison.'],
+  [/compound (optic|eye|lens)|lens array/i,'Digital cameras with designs inspired by the arthropod eye','Song et al. · Nature, 2013','https://www.nature.com/articles/nature12083','A physical camera offers a concrete comparison for the mark’s many optical elements.'],
+  [/database/i,'Database as Symbolic Form','Lev Manovich · Convergence, 1999','https://doi.org/10.1177/135485659900500206','The named database motif raises the question of how an arranged collection gives material its form.'],
+  [/splice|film strips|montage/i,'The Kuleshov Effect: the influence of contextual framing on emotional attributions','Mobbs et al. · Social Cognitive and Affective Neuroscience, 2006','https://academic.oup.com/scan/article/1/2/95/2362814','Compare what one film segment appears to mean when a neighboring segment changes.']
+];
