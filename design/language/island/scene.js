@@ -102,6 +102,16 @@ function islandScene(canvas){
   person('nell',0xbc5a40,0xbd8666);person('ivo',0x436e85,0x986e55);animal('pip',false,0xa9663b);animal('moss',false,0x4d5145);animal('dot',true,0xe3d9ba);animal('fern',true,0xcdbf9d);
   for(const fig of Object.values(figures))orb(0x788557,0,.025,0,.37,.012,.36,fig.root);
   for(const {type,c,items} of batch.values()){const mesh=new T.InstancedMesh(geo[type],mat(c),items.length);items.forEach((m,i)=>mesh.setMatrixAt(i,m));scene.add(mesh)}
+  const beds=Array.from({length:40},(_,i)=>{
+    const p=IslandActs.xy(i),root=group(scene);root.position.set(p[0],.035,p[1]);
+    const earth=box(0xa38d61,0,0,0,.49,.045,.49,root);
+    const material=box(0x76974d,0,.1,0,.32,.19,.3,root);
+    const sprout=rock(0x6e9046,0,.27,0,.20,.24,.18,root);
+    return {root,earth,material,sprout};
+  });
+  const stains={soil:0xa79065,core:0x776449,furrow:0x8e714e,water:0x64a8ac,channel:0x83a697,path:0xd2bd89,void:0x665c48};
+  const solids={crop:[0x748e48,.24,.15,.24],orchard:[0x73543e,.1,.32,.1],fence:[0xa58459,.46,.43,.09],stake:[0xbc6750,.08,.55,.08],bridge:[0xbc9b72,.46,.12,.40],mould:[0x9c5f41,.40,.23,.30],cast:[0xcd9a6a,.31,.13,.26]};
+  let lastGarden=null,lastRevision=-1;
   const prints=new T.InstancedMesh(geo.ball,mat(0x916d47),160);prints.count=0;scene.add(prints);
   const ring=new T.Mesh(new T.RingGeometry(.36,.43,32),new T.MeshBasicMaterial({color:0xffcb6f,side:T.DoubleSide}));ring.rotation.x=-Math.PI/2;scene.add(ring);
   const birds=Array.from({length:4},()=>{const g=group(scene);for(const side of [-1,1])box(0xf6ead1,side*.12,0,0,.28,.035,.08,g,0,0,side*.25);return g});
@@ -128,6 +138,17 @@ function islandScene(canvas){
     if(follow){const [x,z]=s.actors[follow].p;wish.set(x,.65,z)}else wish.set(0,.45,0);
     target.lerp(wish,.12);
     camera.position.set(28*Math.sin(yaw)*Math.cos(pitch),28*Math.sin(pitch),28*Math.cos(yaw)*Math.cos(pitch)).add(target);camera.lookAt(target);
+    const garden=s.garden;
+    if(garden!==lastGarden||garden?.revision!==lastRevision){
+      lastGarden=garden;lastRevision=garden?.revision;
+      beds.forEach(({root,earth,material,sprout},i)=>{
+        root.visible=!!garden;if(!garden)return;
+        const v=garden.tiles[i],solid=solids[v];earth.material=mat(stains[v]||0xa58a60);material.visible=!!solid;
+        if(solid){material.material=mat(solid[0]);material.scale.set(solid[1],solid[2],solid[3]);material.position.y=solid[2]/2}
+        sprout.visible=v==='orchard'||v==='crop';sprout.position.y=v==='orchard'?.5:.2;
+        const k=v==='orchard'?1.4:Math.max(.2,garden.remaining[i]);sprout.scale.set(.14*k,.16*k,.15*k);
+      });
+    }
     const indoors=Object.values(s.actors).some(a=>a.p[0]>-3.85&&a.p[0]<-.15&&a.p[1]<-.3&&a.p[1]>-3.95);
     roof.visible=front.visible=!(indoors||s.shutter);shutter.rotation.y=s.shutter?1.45:0;door.rotation.y=s.door?-1.55:0;
     for(const [i,[id,a]] of Object.entries(s.actors).entries()){
@@ -138,7 +159,7 @@ function islandScene(canvas){
       if(fig.tail){fig.tail.rotation.y=Math.sin(t*7+i)*.41;fig.head.rotation.x=a.walking?0:(id==='dot'||id==='fern'?(.35+.35*Math.sin(t*.9+i)):Math.sin(t*1.5+i)*.07)}
     }
     figures.pip.collar.material=mat(s.swapped?0x5398b0:0xf4894c);figures.moss.collar.material=mat(s.swapped?0xf4894c:0x5398b0);
-    const cp=s.carrier?s.actors[s.carrier].p:P[s.cargo];cargo.position.set(cp[0]+(s.carrier?.31:0),s.carrier?.67:.05,cp[1]);
+    const onTrestle=garden?.parcelCell!=null&&!s.carrier;const cp=s.carrier?s.actors[s.carrier].p:onTrestle?IslandActs.xy(garden.parcelCell):P[s.cargo];cargo.position.set(cp[0]+(s.carrier?.31:0),s.carrier?.67:onTrestle&&garden.support?.25:.05,cp[1]);
     if(s.flour==='nell')flour.position.set(s.actors.nell.p[0]+.28,.89,s.actors.nell.p[1]);else if(s.flour==='porch')flour.position.set(-2.8,.34,.74);else flour.position.set(-2.95,1.04,-2.3);
     sign.rotation.y=s.sign==='orchard'?Math.PI:.65;bell.rotation.z=s.signal?.mode==='bell'?Math.sin(t*12)*.39:0;
     ring.visible=!!s.address;if(s.address){const p=s.actors[s.address].p;ring.position.set(p[0],.085,p[1])}
