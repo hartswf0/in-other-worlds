@@ -275,9 +275,8 @@ LADDER_SVG = """<svg viewBox="0 0 340 420" role="img" aria-label="Five levels fr
 
 
 def index():
-    nav = '<a class="brand" href="#top">IOW</a>' + "".join(
-        '<a href="#%s" style="--k:%s"><i></i>%s</a>' % (s, c, n) for n, t, c, tg, s in FAM) + \
-        '<a href="#archive">Archive</a><a href="presentation/index.html">Deck</a><a href="atlas/index.html">Plates</a><a href="field-atlas/index.html">Visual field atlas</a><a href="design/language/catalog.html">Marks &amp; SCIONs</a><a href="#everything">Everything</a>'
+    nav = '<a class="brand" href="index.html">← Home</a>' + "".join(
+        '<a href="#%s">%s</a>' % (slug, title) for number, title, color, tagline, slug in FAM)
     out = [HEAD % {"up": "", "css": CSS, "title": "In Other Worlds — A workshop of potential media",
                    "desc": "A world is a word with time in it. A worldtext in six families, twenty plates read through SCION 000, and an archive of 274 sites."}]
     out.append('<nav class="top" aria-label="Chapters"><div class="wrap">%s</div></nav>' % nav)
@@ -408,7 +407,7 @@ def index():
 <p class="note"><strong>Evidence boundary.</strong> 273 preliminary source-checked dossiers and one unresolved identity (S252). The analyses are interpretations. The 274 SCIONs and SCION 000 are proposed architectures, not executed or validated swarms. The plates are generated images supplied by the author; quotations on them have not been checked against primary texts here. Word/world is poetic typography, not etymology. Check rights and sources before reuse.</p></div></section></main>
 <footer class="end"><div class="wrap"><p class="say">In other words, the same thing.</p><p class="say">In other worlds, not quite.</p>
 <small>IN OTHER WORLDS · a workshop of potential media · <a href="https://github.com/hartswf0/in-other-worlds">source repository</a> · <a href="#top">back to top ↑</a></small></div></footer></body></html>''')
-    (ROOT / "index.html").write_text("\n".join(out), encoding="utf-8")
+    (ROOT / "worldtext.html").write_text("\n".join(out), encoding="utf-8")
 
 
 ATLAS_CSS = CSS + """
