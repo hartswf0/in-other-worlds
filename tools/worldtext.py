@@ -277,7 +277,7 @@ LADDER_SVG = """<svg viewBox="0 0 340 420" role="img" aria-label="Five levels fr
 def index():
     nav = '<a class="brand" href="#top">IOW</a>' + "".join(
         '<a href="#%s" style="--k:%s"><i></i>%s</a>' % (s, c, n) for n, t, c, tg, s in FAM) + \
-        '<a href="#archive">Archive</a><a href="presentation/index.html">Deck</a><a href="atlas/index.html">Plates</a><a href="field-atlas/index.html">Visual field atlas</a><a href="#everything">Everything</a>'
+        '<a href="#archive">Archive</a><a href="presentation/index.html">Deck</a><a href="atlas/index.html">Plates</a><a href="field-atlas/index.html">Visual field atlas</a><a href="design/language/catalog.html">Marks &amp; SCIONs</a><a href="#everything">Everything</a>'
     out = [HEAD % {"up": "", "css": CSS, "title": "In Other Worlds — A workshop of potential media",
                    "desc": "A world is a word with time in it. A worldtext in six families, twenty plates read through SCION 000, and an archive of 274 sites."}]
     out.append('<nav class="top" aria-label="Chapters"><div class="wrap">%s</div></nav>' % nav)
@@ -368,6 +368,7 @@ def index():
 <a class="card" href="disassembly/index.html"><span class="tag">Five sheets · 52 parts · 22 rebuilt</span><h3>Taken apart</h3><p>The big composite sheets cut into numbered parts, named as components, rebuilt in code and put back together as pages.</p><span class="go">OPEN →</span></a>
 <a class="card" href="film/index.html"><span class="tag">Six marks · eight endings</span><h3>It rains. The roof leaks.</h3><p>A short playable film built from the marks and shapes, passing through all five worlds.</p><span class="go">PLAY →</span></a>
 <a class="card" href="language/table.html"><span class="tag">13 shapes · 8 operators · 48 marks</span><h3>Periodic table</h3><p>Every defined mark with what to do, how to tell it is done, a blind reading and its nearest instruments.</p><span class="go">OPEN →</span></a>
+<a class="card" href="design/language/catalog.html"><span class="tag">413 marks · 274 SCIONs</span><h3>Marks and SCIONs</h3><p>Inspect every symbol, find its source and see which procedures you can try.</p><span class="go">OPEN CATALOG →</span></a>
 <a class="card" href="design/language/index.html"><span class="tag">100 studies · 413 traced marks</span><h3>The visual language</h3><p>Follow one circle from a leaking roof to a reversed world and the index of Tlön. Run each relation and assemble your own.</p><span class="go">OPEN →</span></a>
 <a class="card" href="language/index.html"><span class="tag">79 marks · read blind · buildable</span><h3>Mark language</h3><p>The marks as a language: thirteen shapes, eight operators, what two blind readers made of each mark, and a bench for building new ones in code.</p><span class="go">OPEN →</span></a>
 <a class="card" href="design/index.html"><span class="tag">Five worlds · 53 marks · 8 diagrams</span><h3>Design language</h3><p>The hundred images turned into rules and code: colours for five worlds, marks cut out to be repainted, diagrams that change world.</p><span class="go">OPEN →</span></a>
