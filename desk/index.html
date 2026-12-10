@@ -1,77 +1,91 @@
 <!doctype html>
 <html lang="en" data-edition="vellum"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Operating Room · In Other Worlds</title>
+<title>Field Desk · In Other Worlds</title>
 <style>
 :root{--serif:"Iowan Old Style","Palatino Linotype",Georgia,serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:"JetBrains Mono","SF Mono",ui-monospace,Menlo,Consolas,monospace}
-html[data-edition=vellum]{--ground:#f4f0e7;--sheet:#faf7f0;--wall:#ebe5d6;--ink:#181815;--soft:rgba(24,24,21,.76);--muted:rgba(24,24,21,.5);--hair:rgba(24,24,21,.16);--focus:#2550cc;--f0:#5d5d55;--f1:#b8392b;--f2:#2550cc;--f3:#7a54a6;--f4:#17705c;--f5:#b9691c;--f6:#333a78}
-html[data-edition=dusk]{--ground:#151a23;--sheet:#1c2330;--wall:#222b3b;--ink:#f1ede4;--soft:rgba(241,237,228,.82);--muted:rgba(174,179,189,.6);--hair:rgba(143,166,224,.22);--focus:#f6c56f;--f0:#aeb3bd;--f1:#ff5a48;--f2:#8fa6e0;--f3:#c4a4e8;--f4:#2fd1bd;--f5:#f6c56f;--f6:#9aa4f2}
+html[data-edition=vellum]{--ground:#f4f0e7;--sheet:rgba(250,247,240,.97);--ink:#181815;--soft:rgba(24,24,21,.76);--muted:rgba(24,24,21,.5);--hair:rgba(24,24,21,.14);--rim:rgba(24,24,21,.28);--focus:#2550cc;--f0:#5d5d55;--f1:#b8392b;--f2:#2550cc;--f3:#7a54a6;--f4:#17705c;--f5:#b9691c;--f6:#333a78;--shadow:0 10px 26px rgba(40,34,20,.2);--grid:rgba(24,24,21,.1)}
+html[data-edition=dusk]{--ground:#151a23;--sheet:rgba(24,30,41,.97);--ink:#f1ede4;--soft:rgba(241,237,228,.82);--muted:rgba(174,179,189,.6);--hair:rgba(143,166,224,.18);--rim:rgba(143,166,224,.34);--focus:#f6c56f;--f0:#aeb3bd;--f1:#ff5a48;--f2:#8fa6e0;--f3:#c4a4e8;--f4:#2fd1bd;--f5:#f6c56f;--f6:#9aa4f2;--shadow:0 18px 44px rgba(2,3,8,.6);--grid:rgba(143,166,224,.13)}
+html[data-edition=glass]{--ground:#0e1923;--sheet:rgba(16,29,41,.95);--ink:#f4f2ec;--soft:rgba(240,244,248,.82);--muted:rgba(176,214,230,.6);--hair:rgba(164,226,244,.16);--rim:rgba(132,224,246,.34);--focus:#5ce6ff;--f0:#b0d6e6;--f1:#ff6b5a;--f2:#6f93ff;--f3:#b99be0;--f4:#3fc7a6;--f5:#f0a24b;--f6:#8f98f0;--shadow:0 20px 50px rgba(0,5,14,.6);--grid:rgba(164,226,244,.12)}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;overflow:hidden;background:var(--ground);color:var(--ink);font:14px/1.4 var(--sans);overscroll-behavior:none}
-a{color:var(--focus)}:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
-/* Three spaces. SEE is the room. DO is the table. STORE is the shelf. No space covers a different space. */
-#or{position:fixed;inset:0;display:grid;grid-template-rows:minmax(0,44fr) minmax(0,28fr) auto;touch-action:none;user-select:none;-webkit-user-select:none}
-#room,#table,#shelf{position:relative;min-width:0;min-height:0}
-#table{border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
-.zl{position:absolute;left:22px;top:6px;font:700 9px var(--mono);letter-spacing:.14em;color:var(--muted);pointer-events:none;z-index:2}
-.hint{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:0 40px;font:italic 15px var(--serif);color:var(--muted);pointer-events:none}
-.zone-on{background:color-mix(in srgb,var(--focus) 7%,transparent)}
-#room{display:grid;grid-template-rows:minmax(0,1fr) auto}
-#view{position:relative;overflow:hidden;cursor:grab}
-#cap{padding:4px 26px 8px;max-height:7.6em;overflow:auto;touch-action:pan-y;font-size:12.5px;line-height:1.35}
-#cap h2{display:inline;margin:0 8px 0 0;font:italic 16px var(--serif)}#cap p{margin:3px 0;color:var(--soft)}
-.lab{font:700 9.5px var(--mono);letter-spacing:.06em;padding:2px 5px;border:1px solid var(--hair);border-radius:2px;cursor:pointer;color:var(--muted);white-space:nowrap}
-.lab.OBSERVED{background:#17705c;color:#fff}.lab.INFERRED{background:#8a5a00;color:#fff}.lab.SYNTHESIZED{background:#5a3d8a;color:#fff}.lab.ENACTED{background:#1d4f8f;color:#fff}.lab.UNKNOWN{background:#b8392b;color:#fff}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}.chip{cursor:pointer;border:1px dashed var(--hair);border-radius:3px;padding:2px}
-[contenteditable=true]{user-select:text;-webkit-user-select:text;cursor:text;outline:none;touch-action:auto}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--ground);color:var(--ink);font:14.5px/1.4 var(--sans);overscroll-behavior:none}
+a{color:var(--focus)}:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+/* The field is the whole page. It starts empty. The page has no bars, no panels and no menus. */
+#field{position:fixed;inset:0;overflow:hidden;background:var(--ground);touch-action:none;user-select:none;-webkit-user-select:none}
+#grid{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#items{position:absolute;inset:0;perspective:1100px}
+.it,.seed,.mem{position:absolute;left:0;top:0;width:0;height:0;cursor:grab;--fc:var(--f0)}.it:focus,.seed:focus,.mem:focus{outline:none}
+.body{position:absolute;left:0;top:0;transform-origin:50% 50%;will-change:transform}
+.it:focus-visible .body,.seed:focus-visible .g,.mem:focus-visible .g{outline:3px solid var(--focus);outline-offset:4px}
+.it.drop .body{outline:3px solid var(--focus);outline-offset:6px;border-radius:6px}
+.full,.gly{position:absolute;inset:0;display:grid;place-items:center}
+.full .iow-lego,.gly .iow-lego,.g .iow-lego,.part .iow-lego,.cont .iow-lego{width:100%;height:100%}.gly .iow-lego{color:var(--fc)}
+.gly{opacity:0;pointer-events:none}
+.full img,.part img,.g img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;border-radius:3px}.full img{box-shadow:var(--shadow)}.plate .full img,.image .full img{object-fit:contain;box-shadow:none}
+.note .full,.scion .full,.link .full{display:block;background:var(--sheet);border:1px solid var(--hair);border-radius:3px;box-shadow:var(--shadow);padding:10px 12px;font:14.5px/1.42 var(--serif);overflow:hidden;white-space:pre-wrap}
+.scion .full{font:13.5px/1.4 var(--sans)}.scion .full b,.note .full b{display:block;font:italic 15px/1.25 var(--serif);margin-bottom:5px}
+[contenteditable=true]{user-select:text;-webkit-user-select:text;cursor:text;outline:none}
 [contenteditable=true]:empty::before{content:attr(data-ph);color:var(--muted)}
-/* The room. It is a synthetic picture of the thing that you selected. */
+.it.held .full img,.it.held.note .full{box-shadow:0 22px 50px rgba(0,0,0,.34)}
+/* A built thing. A row reads from the first part to the last part. A window holds its parts. */
+.rowm{display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:6px 0;align-items:center}
+.part{width:78px;height:78px;flex:none;display:grid;place-items:center;position:relative}.part.txt{font:11px/1.2 var(--serif);text-align:center;padding:6px;background:var(--sheet);border:1px solid var(--hair);border-radius:3px;overflow:hidden}
+.arr{width:24px;height:24px;flex:none;opacity:.55}.arr .iow-lego{width:100%;height:100%}
+.winm .cont{position:absolute;inset:0}.winm .in{position:absolute;inset:23%;display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:center;align-content:center}.winm .part{width:44%;height:44%;max-width:78px;max-height:78px}.winm .in.one .part{width:74%;height:74%;max-width:none;max-height:none}
+.it.open .part{cursor:grab;outline:1px dashed var(--rim);outline-offset:1px}
+/* A room. A frame that holds things shows as a room in the centre. The room is a synthetic picture. */
 .world{position:absolute;left:50%;top:50%;perspective:900px}
 .stage,.box{position:absolute;left:0;top:0;transform-style:preserve-3d}
-.wall{position:absolute;background:var(--wall);border:1.5px solid var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4%;padding:6%;text-align:center;font-family:var(--serif);overflow:hidden}
-.wall.floor{background:color-mix(in srgb,var(--wall) 82%,var(--ink))}.wall.back{background:color-mix(in srgb,var(--wall) 94%,var(--ink))}
-.dash .wall{border-style:dashed;background:color-mix(in srgb,var(--wall) 45%,transparent)}
-.accent .wall{background:color-mix(in srgb,var(--fc) 26%,var(--wall))}
-.grid .wall{background-image:linear-gradient(var(--hair) 1px,transparent 1px),linear-gradient(90deg,var(--hair) 1px,transparent 1px);background-size:12.5% 12.5%}
-.wall img{max-width:70%;max-height:60%;border:2px solid var(--ink);object-fit:cover}
+.wall{position:absolute;background:color-mix(in srgb,var(--ground) 90%,var(--ink));border:1.5px solid var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4%;padding:6%;text-align:center;font-family:var(--serif);overflow:hidden}
+.wall.floor{background:color-mix(in srgb,var(--ground) 76%,var(--ink))}.wall.back{background:color-mix(in srgb,var(--ground) 85%,var(--ink))}
+.world.dash .wall{border-style:dashed;background:color-mix(in srgb,var(--ground) 60%,transparent)}
+.world.accent .wall{background:color-mix(in srgb,var(--fc) 26%,var(--ground))}
+.world.grid .wall,.box.grid .wall{background-image:linear-gradient(var(--hair) 1px,transparent 1px),linear-gradient(90deg,var(--hair) 1px,transparent 1px);background-size:12.5% 12.5%}
+.wall img{max-width:70%;max-height:60%;border:2px solid var(--ink);object-fit:cover;box-shadow:none!important}
 .gap{position:absolute;left:36%;right:36%;bottom:0;top:34%;background:var(--ground);border:1.5px solid var(--ink);border-bottom:0}
-.stand{position:absolute;transform-style:preserve-3d}.stand .iow-lego{width:100%;height:100%;display:block}
-.flat{position:absolute;inset:0;display:grid;place-items:center}.flat>.mini{filter:drop-shadow(0 8px 16px rgba(0,0,0,.14))}
-.sheet{width:min(84%,420px);max-height:86%;min-height:40%;overflow:auto;touch-action:pan-y;background:var(--sheet);border:1px solid var(--hair);padding:14px 16px;font:17px/1.5 var(--serif);white-space:pre-wrap;box-shadow:0 10px 26px rgba(0,0,0,.14)}
-/* A small picture of a thing. The table and the shelf use it. */
-.mini{position:relative;display:grid;place-items:center;flex:none;--fc:var(--f0)}.mini .iow-lego{width:100%;height:100%;display:block}
-.mini img{width:100%;height:100%;object-fit:cover;border-radius:2px;display:block;pointer-events:none}
-.mini.txt{background:var(--sheet);border:1px solid var(--hair);border-radius:2px;font:8.5px/1.2 var(--serif);padding:3px;overflow:hidden;text-align:left;place-items:start;white-space:pre-wrap}
-.mini.win>.c{position:absolute;inset:0}.mini.win>.in{position:absolute;inset:24%;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;align-content:center;gap:1px}
-.mini.row{display:flex;align-items:center;gap:1px;width:auto!important}.mini.row .ar{width:12px;height:12px;opacity:.5}
-.it{position:absolute;transform:translate(-50%,-50%);cursor:grab;padding:4px;border-radius:6px}
-.it.sel{outline:2px solid var(--focus);outline-offset:1px}.it.tgt{outline:3px solid var(--focus);background:color-mix(in srgb,var(--focus) 14%,transparent)}
-.it.gone{opacity:.25}
-#ghost{position:fixed;z-index:99;pointer-events:none;transform:translate(-50%,-70%) scale(1.15);opacity:.92;display:none}
-/* The shelf. A family opens here only. */
-#shelf{padding:18px 22px max(34px,env(safe-area-inset-bottom));min-height:186px}
-#tray{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px 4px;justify-items:center;align-content:start;}
-.cell{width:46px;display:grid;justify-items:center;gap:1px;cursor:grab;padding:3px 0;border-radius:4px}.cell.fam{cursor:pointer}.cell.on{background:color-mix(in srgb,var(--ink) 9%,transparent)}
-.cell span{font:8.5px/1.1 var(--sans);color:var(--muted);text-align:center;max-width:46px;max-height:1.1em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.cell.fam .mini::after{content:"";position:absolute;left:15%;right:15%;bottom:-3px;height:2px;background:var(--fc)}
-#find{grid-column:1/-1;width:100%;font:italic 17px var(--serif);color:var(--ink);background:transparent;border:0;border-bottom:1.5px solid var(--ink);padding:2px;outline:none;user-select:text;-webkit-user-select:text;touch-action:auto}
-@media (min-width:900px){#or{grid-template-rows:minmax(0,1fr);grid-template-columns:250px minmax(0,1fr) minmax(0,1.15fr)}#shelf{order:1;padding:30px 18px}#table{order:2;border:0;border-left:1px solid var(--hair);border-right:1px solid var(--hair)}#room{order:3}}
+.stand{position:absolute}.stand .iow-lego{width:100%;height:100%;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.chip{cursor:pointer;border:1px dashed var(--rim);border-radius:3px;padding:2px}.chip .part{width:34px;height:34px;font-size:7px;padding:2px}
+/* The text of an open thing. It is a part of the thing. */
+.info{position:absolute;left:50%;top:calc(100% - var(--up,0px));width:290px;margin:10px 0 0 -145px;padding:10px 12px;background:var(--sheet);border:1px solid var(--hair);border-radius:3px;box-shadow:var(--shadow);font:13.5px/1.4 var(--sans);cursor:default}
+.info h2{margin:0 0 4px;font:italic 17px/1.2 var(--serif)}.info p{margin:5px 0}.info .mine{margin-top:8px;padding-top:8px;border-top:1px solid var(--hair);min-height:34px;font:14px/1.4 var(--serif);white-space:pre-wrap}
+.info .row{display:flex;gap:8px;align-items:center;margin-top:8px}
+.lab,.fam{font:700 10px var(--mono);letter-spacing:.06em;padding:3px 6px;border:1px solid var(--rim);border-radius:2px;cursor:pointer;color:var(--muted)}
+.lab.OBSERVED{background:#17705c;color:#fff}.lab.INFERRED{background:#8a5a00;color:#fff}.lab.SYNTHESIZED{background:#5a3d8a;color:#fff}.lab.ENACTED{background:#1d4f8f;color:#fff}.lab.UNKNOWN{background:#b8392b;color:#fff}
+.fam{border-color:var(--fc);color:var(--fc)}.rm{margin-left:auto;width:26px;height:26px;cursor:pointer;--size:22px;display:grid;place-items:center}
+.cap{position:absolute;left:0;top:0;font:11px/1.2 var(--sans);color:var(--soft);white-space:nowrap;pointer-events:none;opacity:0;padding:1px 5px;background:color-mix(in srgb,var(--ground) 82%,transparent);border-radius:2px;max-width:170px;overflow:hidden;text-overflow:ellipsis}
+.it.small .cap,.seed.out .cap{opacity:1}
+.seed:hover .cap,.mem:hover .cap,.mem.held .cap,.seed.held .cap{opacity:1;background:var(--ink);color:var(--ground);padding:3px 7px;z-index:3}
+/* A seed is one family. It stays on the rim. Its members come out when it moves toward the centre. */
+.g{position:absolute;display:grid;place-items:center}.seed .g .iow-lego{color:var(--ink)}
+.seed .g::after{content:"";position:absolute;left:18%;right:18%;bottom:-5px;height:2px;background:var(--fc)}
+.seed.on .g .iow-lego,.seed.on2 .g .iow-lego{color:var(--focus)}.seed.drop .g{outline:3px solid var(--focus);outline-offset:4px;border-radius:50%}
+.mem .g.txt{font:10px/1.15 var(--serif);text-align:center;background:var(--sheet);border:1px solid var(--hair);border-radius:3px;overflow:hidden;padding:2px}
+#hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:italic 17px var(--serif);color:var(--muted);pointer-events:none;text-align:center;transition:opacity .3s}
+/* The Find seed makes a line for a word. The results are icons on the field. */
+#lens{position:absolute;display:none;pointer-events:none}
+#lens input{pointer-events:auto;width:100%;font:italic 22px var(--serif);color:var(--ink);background:transparent;border:0;border-bottom:2px solid var(--ink);padding:4px 2px;outline:none;text-align:center;user-select:text;-webkit-user-select:text}
+#lens .rs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 6px;margin-top:14px}
+.r{pointer-events:auto;width:74px;cursor:pointer;display:grid;justify-items:center;gap:3px;--size:44px}.r img{width:52px;height:40px;object-fit:cover;border-radius:2px}
+.r span{font:10.5px/1.15 var(--sans);text-align:center;color:var(--soft);max-height:2.3em;overflow:hidden}
+#field.lens .it{opacity:.1;pointer-events:none}
+#fh{position:absolute;width:26px;height:26px;margin:-13px;cursor:nwse-resize;--size:12px;display:grid;place-items:center;opacity:.45}
+.rip{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;border:2px solid var(--focus);pointer-events:none;animation:rip .55s ease-out forwards}@keyframes rip{to{transform:scale(5);opacity:0}}
+@media (prefers-reduced-motion:reduce){.rip{display:none}}
 </style></head><body>
-<div id="or">
- <section id="room" aria-label="See. The room shows the thing that you selected."><div class="zl">SEE</div><div id="view"></div><div id="cap"></div></section>
- <section id="table" aria-label="Do. Put things on the table. Drop a thing on a different thing to operate."><div class="zl">DO</div></section>
- <section id="shelf" aria-label="Store. The shelf holds the families and the things that you made."><div class="zl">STORE</div><div id="tray"></div></section>
-</div><div id="ghost"></div>
+<div id="field" aria-label="The field. The field starts empty. The icons on the rim are families. Move a family toward the centre to see its members.">
+ <canvas id="grid"></canvas><div id="hint">Tap an icon on the rim.</div><div id="items"></div><div id="lens"><input type="search" aria-label="Type a word to find a thing" autocomplete="off" placeholder="type a word"><div class="rs"></div></div><div id="fh" title="Drag to change the size of the centre."></div>
+</div>
 <input id="file" type="file" multiple hidden>
 <script src="../language/marks.js"></script><script src="../language/lego.js"></script>
 <script>
 (async()=>{'use strict';
 const $=s=>document.querySelector(s),el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k.filter(x=>x!=null));return e};
-const KEY='iow_field_desk_v6',LABELS=['','OBSERVED','INFERRED','SYNTHESIZED','ENACTED','UNKNOWN'],HOLDS=['frame','circle','hex','door','grid'],MADE=/note|mol|image|link/,GL=/mark|shape|op/;
-const GLYPH={note:'letter',shot:'film',plate:'frame',image:'circle',scion:'line',link:'door'};
-const EFFECT={open:'The back wall gets a gap.',cut:'One side wall goes away.',double:'A second room stands behind.',nest:'A small room stands inside.',dash:'The walls become dashed lines.',turn:'The room is reversed.',repeat:'Three rooms stand in a line.',accent:'The walls get colour.'};
-const uid=()=>Math.random().toString(36).slice(2,10),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-const view=$('#view'),cap=$('#cap'),table=$('#table'),tray=$('#tray'),shelf=$('#shelf'),room=$('#room'),ghost=$('#ghost');
+const KEY='iow_field_desk_v7';
+const FAM=['No family','Fiction / Fact','Alternity','Verse / Version','Carry Across','In Play / Situation','World / Worlding'],LABELS=['','OBSERVED','INFERRED','SYNTHESIZED','ENACTED','UNKNOWN'];
+const BASE={mark:[130,130],shape:[120,120],op:[100,100],plate:[230,190],shot:[200,150],note:[250,176],scion:[250,150],image:[220,180],link:[220,64],mol:[180,84]};
+const GLYPH={note:'letter',shot:'film',plate:'frame',image:'circle',scion:'line',link:'door',mol:'hex+repeat'},HOLDS=['frame','circle','hex','door','grid'],MADE=/note|mol|image|link/;
+const uid=()=>Math.random().toString(36).slice(2,10),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
+const field=$('#field'),itemsEl=$('#items'),cv=$('#grid'),lens=$('#lens'),lensIn=$('#lens input'),lensRs=$('#lens .rs'),fh=$('#fh'),hint=$('#hint');
 
 /* ---------- read-only collections from the site ---------- */
 const J=async u=>{try{const r=await fetch(u);return r.ok?await r.json():null}catch{return null}};
@@ -90,10 +104,28 @@ const LIB={
 const by=a=>Object.fromEntries((a||[]).map(s=>[s.id,s])),shotBy=by(shotsDoc?.shots),scionBy=by(disp?.scions),plateBy=by(cat?.records),libBy={};
 for(const k in LIB)for(const i of LIB[k])libBy[k+'|'+i.ref]=i;
 const pic=x=>x.kind==='plate'?`../field-atlas/media/${x.ref}.webp`:x.kind==='shot'&&shotBy[x.ref]?`../archive-lab/cineosis/${shotBy[x.ref].thumb}`:'';
-const glyph=x=>x.kind==='mark'?IOW.mark(x.ref):x.kind==='shape'?IOW.shape(x.ref):x.kind==='op'?IOW.shape('frame+'+x.ref):IOW.shape(GLYPH[x.kind]||'dot');
+const glyph=x=>x.kind==='mark'?IOW.mark(x.ref):x.kind==='shape'?IOW.shape(x.ref):x.kind==='op'?IOW.shape('frame+'+x.ref):x.kind==='mol'&&x.form==='win'?IOW.shape(x.parts[0].ref):IOW.shape(GLYPH[x.kind]||'dot');
 const nameOf=x=>x.title||libBy[x.kind+'|'+x.ref]?.title||(x.kind==='note'?(x.body||'').split('\n')[0].slice(0,30)||'Note':x.kind==='mol'?(x.form==='win'?'Room':'Row'):x.ref)||x.kind;
-const textOf=x=>x.kind==='note'?(x.body||''):x.kind==='scion'?(scionBy[x.ref]?.says||''):'';
-const baseOf=r=>(r||'').split(/[+|]/)[0];
+const textOf=x=>x.kind==='note'?(x.body||''):x.kind==='scion'?(scionBy[x.ref]?.says||''):'',baseOf=r=>(r||'').split(/[+|]/)[0];
+const isHold=x=>x.kind==='shape'&&HOLDS.includes(baseOf(x.ref)),isRoom=x=>isHold(x)||(x.kind==='mol'&&x.form==='win');
+const EFFECT={open:'The back wall gets a gap.',cut:'One side wall goes away.',double:'A second room stands behind.',nest:'A small room stands inside.',dash:'The walls become dashed lines.',turn:'The room is reversed.',repeat:'Three rooms stand in a line.',accent:'The walls get colour.'};
+function world(ref,inner,th,size){const [outer,nested]=ref.split('|'),[base,...ops]=outer.split('+'),has=o=>ops.includes(o),s=Math.round(size*(has('repeat')?.3:.6)),h=s/2;
+ const w=el('div',{className:'world '+base+(has('dash')?' dash':'')+(has('accent')?' accent':'')+(base==='grid'?' grid':'')});w.style.setProperty('--fc',`var(--f${th.fam||1})`);
+ const stage=el('div',{className:'stage'});stage.style.transform=`rotateX(-9deg) rotateY(-20deg)${has('turn')?' scaleX(-1)':''}`;w.append(stage);
+ const lines=[],pics=[],stands=[];for(const p of inner){const t=textOf(p);if(t)lines.push(...t.split('\n').map(x=>x.trim()).filter(Boolean));else if(pic(p)||p.kind==='image')pics.push(p);else if(p.kind==='mol')stands.push(...p.parts);else stands.push(p)}
+ const order=['back','left','right','floor','ceil'].filter(n=>!(n==='right'&&has('cut'))),per=Math.max(1,Math.ceil(lines.length/order.length));
+ const T={back:`translateZ(${-h}px)`,left:`rotateY(90deg) translateZ(${-h}px)`,right:`rotateY(-90deg) translateZ(${-h}px)`,floor:`rotateX(90deg) translateZ(${-h}px)`,ceil:`rotateX(-90deg) translateZ(${-h}px)`};
+ const box=(tf,full,cls,op)=>{const b=el('div',{className:'box '+(cls||'')});b.style.transform=tf;if(op)b.style.opacity=op;
+  order.forEach((nm,i)=>{const wl=el('div',{className:'wall '+nm});wl.style.cssText=`width:${s}px;height:${s}px;left:${-h}px;top:${-h}px;transform:${T[nm]};font-size:${Math.max(7,s*(per>2?.046:.058))}px`;
+   if(full){for(const l of lines.slice(i*per,(i+1)*per))wl.append(el('div',{textContent:l}));
+    if(nm!=='floor'&&nm!=='ceil'){const p=pics[['back','left','right'].indexOf(nm)];if(p){const im=el('img',{alt:'',draggable:false});if(p.kind==='image')urlFor(p.ref).then(u=>im.src=u);else im.src=pic(p);wl.append(im)}}}
+   if(nm==='back'&&(has('open')||base==='door'||cls==='door'))wl.append(el('div',{className:'gap'}));b.append(wl)});
+  if(full)stands.slice(0,6).forEach((p,i)=>{const z=s*.26,n=Math.min(stands.length,6),st=el('div',{className:'stand'});st.innerHTML=glyph(p);st.style.cssText=`width:${z}px;height:${z}px;left:${-z/2}px;top:${h-z}px;transform:translate3d(${(n>1?i/(n-1)-.5:0)*s*.6}px,0,${(i%2?-.12:.12)*s}px)`;b.append(st)});
+  return b};
+ if(has('repeat'))stage.append(box(`translateX(${-s*1.12}px)`,false),box('',true),box(`translateX(${s*1.12}px)`,false));else stage.append(box('',true));
+ if(has('double'))stage.append(box(`translate3d(${s*.16}px,${-s*.1}px,${-s*1.05}px)`,false,'',.5));
+ if(nested||has('nest'))stage.append(box('scale3d(.34,.34,.34)',false,nested?baseOf(nested):''));
+ return w}
 
 /* ---------- uploaded images stay in this browser (IndexedDB) ---------- */
 const idb=await new Promise(r=>{try{const o=indexedDB.open('iow_field_desk',1);o.onupgradeneeded=()=>o.result.createObjectStore('blobs');o.onsuccess=()=>r(o.result);o.onerror=()=>r(null)}catch{r(null)}});
@@ -102,185 +134,272 @@ const putBlob=(k,b)=>new Promise(r=>{if(!idb)return r();const t=idb.transaction(
 const getBlob=k=>new Promise(r=>{if(!idb)return r(null);const g=idb.transaction('blobs').objectStore('blobs').get(k);g.onsuccess=()=>r(g.result||null);g.onerror=()=>r(null)});
 async function urlFor(k){if(!blobUrl[k]){const b=await getBlob(k);if(b)blobUrl[k]=URL.createObjectURL(b)}return blobUrl[k]||''}
 
-/* ---------- state ---------- */
-let S,undo=[];
-function seed(){const id=uid();return{v:6,edition:'vellum',sel:null,fam:null,rot:{x:-8,y:-18},items:{[id]:{id,kind:'note',in:true,title:'First steps',body:'1. Tap a family on the shelf.\n2. Pull a thing to the table.\n3. Tap a thing to see it in the room.\n4. Drop an operator on a shape to change the shape.\n5. Drop a thing on a frame to put it in a room.\n6. Drop a thing on a different thing to make a row.\n7. Pull a thing to the shelf to store it.'}}}}
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===6&&s.items)return s}catch{}return seed()}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+/* ---------- state. The field holds free things. The Made family holds the things that you made and put away. ---------- */
+let S,undo=[],W=1,H=1,lensOn=false;
+const A={},N={},SA={},SN={},MN={},V={};
+const blank=()=>({v:7,edition:'vellum',focus:.56,bowl:false,top:1,seeds:{},items:{}});
+function seed(){const s=blank(),I=(o)=>{const id=uid();s.items[id]={id,kind:'note',ref:null,nx:.5,ny:.5,o:s.top++,in:true,...o}};
+ I({w:250,h:190,title:'The field',body:'The field starts empty.\nEach icon on the rim is a family.\nA family shows its members when it moves toward the centre.\nA thing that goes to the rim goes back to its family.'});
+ I({w:290,h:330,title:'First steps',body:'1. Tap an icon on the rim.\n2. Pull a member out of the family.\n3. Tap the family icon to put it back.\n4. Tap a thing in the centre to open it.\n5. Drop an operator on a shape to change the shape.\n6. Drop a frame on a note to make a room.\n7. Drop a thing on a different thing to make a row.\n8. Throw a thing to the rim to put it away.'});
+ return s}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===7&&s.items)return s}catch{}return seed()}
+let saveT;const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}},250)};
 const snap=()=>{undo.push(JSON.stringify(S));if(undo.length>40)undo.shift()};
-const all=()=>Object.values(S.items),onTable=()=>all().filter(i=>!i.in);
+const all=()=>Object.values(S.items),free=()=>all().filter(i=>!i.in);
+const dim=it=>isHold(it)?[380,380]:[it.w||BASE[it.kind][0],it.h||BASE[it.kind][1]];
 
-/* ---------- the families on the shelf ---------- */
-const TOOLS=[['note','letter','New note'],['undo','arrow+turn','Undo'],['clear','wave','Clear the table'],['remove','frame+cut','Remove'],['edition','split','Edition'],['file','door+open','Add a file'],['export','arrow','Export'],['reset','frame+dash','First desk'],['home','step','Site home']];
-const FAMS=[];let found=[],findQ='';
-{for(const f of cat?.families||[]){const ms=Object.entries(MARKS).filter(([,m])=>m.f===f.id).map(([id])=>({kind:'mark',ref:id,fam:f.id}));
-  FAMS.push({id:'f'+f.id,name:f.name,fam:f.id,g:ms[0]?IOW.mark(ms[0].ref):IOW.shape('dot'),members:()=>[...ms,...(f.sheet?[{kind:'plate',ref:f.sheet,fam:f.id}]:[])]})}
+/* ---------- the families on the rim ---------- */
+const TOOLS=[['undo','arrow+turn','Undo'],['shake','wave','Clear the field'],['gather','dot+repeat','Gather'],['edition','split','Edition'],['bowl','hex','Bowl'],['file','door+open','Add a file'],['export','arrow','Export'],['reset','frame+dash','First desk'],['home','step','Site home']];
+const SEEDS=[];
+{const fams=cat?.families||[];fams.forEach((f,i)=>{const ms=Object.entries(MARKS).filter(([,m])=>m.f===f.id).map(([id])=>({kind:'mark',ref:id,fam:f.id}));
+  SEEDS.push({id:'f'+f.id,name:f.name,fam:f.id,g:ms[0]?IOW.mark(ms[0].ref):IOW.shape('dot'),edge:i<3?'left':'right',pos:.27+.23*(i%3),members:()=>[...ms,...(f.sheet?[{kind:'plate',ref:f.sheet,fam:f.id}]:[])]})});
  const seen={},films=[];for(const x of shotsDoc?.shots||[]){if(seen[x.source_item])continue;seen[x.source_item]=1;const g=shotsDoc.shots.filter(y=>y.source_item===x.source_item);films.push({kind:'shot',ref:g[g.length>>1].id,label:'OBSERVED'})}
- FAMS.push({id:'shapes',name:'Shapes',g:IOW.shape('frame'),members:()=>IOW.shapes.map(s=>({kind:'shape',ref:s}))},
-  {id:'ops',name:'Operators',g:IOW.shape('frame+cut'),members:()=>IOW.ops.map(o=>({kind:'op',ref:o}))},
-  {id:'film',name:'Films',g:IOW.shape('film'),members:()=>films},
-  {id:'scion',name:'SCIONs',g:IOW.shape('line'),members:()=>['ALL:056','OUL:cercle-vicieux','IOW:S064'].filter(r=>scionBy[r]).map(r=>({kind:'scion',ref:r,label:'ENACTED'}))},
-  {id:'made',name:'Made',g:IOW.shape('letter'),members:()=>all().filter(i=>i.in).map(i=>({...i,item:i.id}))},
-  {id:'find',name:'Find',g:IOW.shape('circle+cut'),members:()=>found},
-  {id:'tools',name:'Tools',g:IOW.shape('step'),members:()=>TOOLS.map(([k,g,name])=>({tool:k,g,title:name}))})}
+ SEEDS.push({id:'film',name:'ARCHAIVE films',g:IOW.shape('film'),edge:'top',pos:.17,members:()=>films},
+  {id:'lego',name:'Shapes',g:IOW.shape('frame'),edge:'top',pos:.39,members:()=>IOW.shapes.map(s=>({kind:'shape',ref:s}))},
+  {id:'ops',name:'Operators',g:IOW.shape('frame+cut'),edge:'top',pos:.61,members:()=>IOW.ops.map(o=>({kind:'op',ref:o}))},
+  {id:'scion',name:'SCIONs that ran',g:IOW.shape('line'),edge:'top',pos:.83,members:()=>['ALL:056','OUL:cercle-vicieux','IOW:S064'].filter(r=>scionBy[r]).map(r=>({kind:'scion',ref:r,label:'ENACTED'}))},
+  {id:'made',name:'Made',g:IOW.shape('letter'),edge:'bottom',pos:.22,members:()=>all().filter(i=>i.in).sort((a,b)=>a.o-b.o).map(i=>({item:i.id,kind:i.kind,ref:i.ref,title:nameOf(i)}))},
+  {id:'find',name:'Find',g:IOW.shape('circle+cut'),edge:'bottom',pos:.5,members:()=>[]},
+  {id:'tools',name:'Tools',g:IOW.shape('step'),edge:'bottom',pos:.78,members:()=>TOOLS.map(([k,g,name])=>({tool:k,g,title:name}))})}
+const seedBy=Object.fromEntries(SEEDS.map(s=>[s.id,s]));
+const homeSeed=it=>MADE.test(it.kind)?seedBy.made:it.kind==='mark'||it.kind==='plate'?(seedBy['f'+(it.fam||libBy[it.kind+'|'+it.ref]?.fam)]||seedBy.lego):it.kind==='shot'?seedBy.film:it.kind==='scion'?seedBy.scion:it.kind==='op'?seedBy.ops:seedBy.lego;
 
-/* ---------- a small picture of a thing ---------- */
-function mini(x,z){const n=el('div',{className:'mini'});n.style.width=n.style.height=z+'px';n.style.setProperty('--fc',`var(--f${x.fam||0})`);
- if(x.tool){n.innerHTML=IOW.shape(x.g);return n}
- if(x.kind==='mol'&&x.form==='win'){n.classList.add('win');const k=x.parts.length-1,iz=z*.5/Math.ceil(Math.sqrt(k));n.append(Object.assign(el('div',{className:'c'}),{innerHTML:IOW.shape(x.parts[0].ref)}),el('div',{className:'in'},...x.parts.slice(1,5).map(p=>mini(p,iz))));return n}
- if(x.kind==='mol'){n.classList.add('row');n.style.height='';const pz=Math.max(18,z*(x.parts.length>3?.5:.66));x.parts.forEach((p,i)=>{if(i)n.append(Object.assign(el('div',{className:'ar'}),{innerHTML:IOW.shape('arrow')}));n.append(mini(p,pz))});return n}
- if(GL.test(x.kind)){n.innerHTML=glyph(x);return n}
- const src=pic(x);if(src){n.append(el('img',{src,alt:'',draggable:false}));return n}
- if(x.kind==='image'){const im=el('img',{alt:'',draggable:false});urlFor(x.ref).then(u=>{if(u)im.src=u});n.append(im);return n}
- n.classList.add('txt');n.textContent=x.kind==='link'?x.ref:(x.title?x.title+'\n':'')+textOf(x).slice(0,90);return n}
+/* ---------- the metric. The rim is inside the screen, away from the swipe zones of a phone. ---------- */
+function metrics(){const p=W<700,f=S.focus,sx=p?.72:f,sy=p?f-.08:Math.min(.86,f+.08),l=W*(1-sx)/2,t=H*(1-sy)/2;
+ return{p,l,r:W-l,t,b:H-t,U:clamp(W/520,.72,1),IN:p?{left:46,right:46,top:40,bottom:70}:{left:34,right:34,top:34,bottom:40}}}
+function metric(x,y,m){const D={left:x-m.IN.left,right:W-m.IN.right-x,top:y-m.IN.top,bottom:H-m.IN.bottom-y};let edge='left';for(const e in D)if(D[e]<D[edge])edge=e;const min=D[edge];
+ const dx=x<m.l?(x-m.l)/m.l:x>m.r?(x-m.r)/(W-m.r):0,dy=y<m.t?(y-m.t)/m.t:y>m.b?(y-m.b)/(H-m.b):0,d=clamp(Math.hypot(dx,dy),0,1);
+ return{edge,min,dx,dy,d,scale:m.U*(1-.6*Math.pow(d,.8)),rim:min<30}}
+const homeXY=(s,m)=>s.edge==='left'?{x:m.IN.left,y:s.pos*H}:s.edge==='right'?{x:W-m.IN.right,y:s.pos*H}:s.edge==='top'?{x:s.pos*W,y:m.IN.top}:{x:s.pos*W,y:H-m.IN.bottom};
+const cl=(p,m)=>({x:clamp(p.x,m.IN.left,W-m.IN.right),y:clamp(p.y,m.IN.top,H-m.IN.bottom)});
+let gctx=null,gdpr=1;
+function drawGrid(m,anch){if(!gctx)return;const g=gctx;g.setTransform(gdpr,0,0,gdpr,0,0);g.clearRect(0,0,W,H);
+ const cs=getComputedStyle(document.documentElement);g.strokeStyle=cs.getPropertyValue('--grid');g.lineWidth=1;
+ const axis=(a,b,len)=>{const v=[];for(let x=a;x<=b+.5;x+=36)v.push(x);for(let i=1;i<9;i++){const u=Math.pow(i/9,.55);v.push(a*(1-u),b+(len-b)*u)}return v};
+ const bend=(v,arr,t)=>{let best=null,d=150;for(const a of arr){const k=Math.abs(a-v);if(k<d){d=k;best=a}}if(best==null)return v;return v+(best-v)*Math.pow(t,1.7)*.8*(1-d/150)};
+ g.beginPath();
+ for(const y of axis(m.t,m.b,H)){g.moveTo(0,bend(y,anch.left,1));for(let i=1;i<=8;i++)g.lineTo(m.l*i/8,bend(y,anch.left,1-i/8));for(let i=0;i<=8;i++)g.lineTo(m.r+(W-m.r)*i/8,bend(y,anch.right,i/8))}
+ for(const x of axis(m.l,m.r,W)){g.moveTo(bend(x,anch.top,1),0);for(let i=1;i<=8;i++)g.lineTo(bend(x,anch.top,1-i/8),m.t*i/8);for(let i=0;i<=8;i++)g.lineTo(bend(x,anch.bottom,i/8),m.b+(H-m.b)*i/8)}
+ g.stroke();g.strokeStyle=cs.getPropertyValue('--focus');g.globalAlpha=.4;g.lineWidth=1.2;g.beginPath();g.roundRect(m.l,m.t,m.r-m.l,m.b-m.t,14);g.stroke();g.globalAlpha=1}
+function ripple(x,y){const r=el('div',{className:'rip'});r.style.left=x+'px';r.style.top=y+'px';field.append(r);setTimeout(()=>r.remove(),600)}
 
-/* ---------- SEE: the room ---------- */
-function wallsFor(inner){const lines=[],pics=[],stands=[];
- for(const p of inner){const t=textOf(p);if(t)lines.push(...t.split('\n').map(s=>s.trim()).filter(Boolean));else if(pic(p)||p.kind==='image')pics.push(p);else if(p.kind==='mol')stands.push(...p.parts);else stands.push(p)}
- return{lines,pics,stands}}
-function world(ref,inner,th){const [outer,nested]=ref.split('|'),[base,...ops]=outer.split('+'),has=o=>ops.includes(o);
- const vw=view.clientWidth,vh=view.clientHeight,s=Math.round(Math.min(vw,vh)*(has('repeat')?.32:.5)),h=s/2;
- const w=el('div',{className:'world '+base+(has('dash')?' dash':'')+(has('accent')?' accent':'')});w.style.setProperty('--fc',`var(--f${th.fam||1})`);
- const stage=el('div',{className:'stage'});w.append(stage);
- const {lines,pics,stands}=wallsFor(inner),order=['back','left','right','floor','ceil'].filter(n=>!(n==='right'&&has('cut'))),per=Math.max(1,Math.ceil(lines.length/order.length));
- const T={back:`translateZ(${-h}px)`,left:`rotateY(90deg) translateZ(${-h}px)`,right:`rotateY(-90deg) translateZ(${-h}px)`,floor:`rotateX(90deg) translateZ(${-h}px)`,ceil:`rotateX(-90deg) translateZ(${-h}px)`};
- const box=(tf,full,cls,op)=>{const b=el('div',{className:'box '+(cls||'')});b.style.transform=tf;if(op)b.style.opacity=op;
-  order.forEach((nm,i)=>{const wl=el('div',{className:'wall '+nm});wl.style.cssText=`width:${s}px;height:${s}px;left:${-h}px;top:${-h}px;transform:${T[nm]};font-size:${Math.max(9,s*(per>2?.046:.058))}px`;
-   if(full){for(const l of lines.slice(i*per,(i+1)*per))wl.append(el('div',{textContent:l}));
-    if(nm!=='floor'&&nm!=='ceil'){const p=pics[['back','left','right'].indexOf(nm)];if(p){const im=el('img',{alt:''});if(p.kind==='image')urlFor(p.ref).then(u=>im.src=u);else im.src=pic(p);wl.append(im)}}}
-   if(nm==='back'&&(has('open')||base==='door'||cls==='door'))wl.append(el('div',{className:'gap'}));b.append(wl)});
-  if(full)stands.slice(0,6).forEach((p,i)=>{const z=s*.26,n=Math.min(stands.length,6),st=el('div',{className:'stand'});st.innerHTML=glyph(p);st.style.cssText=`width:${z}px;height:${z}px;left:${-z/2}px;top:${h-z}px;transform:translate3d(${(n>1?i/(n-1)-.5:0)*s*.6}px,0,${(i%2?-.12:.12)*s}px)`;b.append(st)});
-  return b};
- if(has('repeat'))stage.append(box(`translateX(${-s*1.12}px)`,false),box('',true),box(`translateX(${s*1.12}px)`,false));else stage.append(box('',true));
- if(has('double'))stage.append(box(`translate3d(${s*.16}px,${-s*.1}px,${-s*1.05}px)`,false,'',.5));
- if(nested||has('nest'))stage.append(box('scale3d(.34,.34,.34)',false,(nested?baseOf(nested):'')+(nested==='grid'?' grid':'')));
- if(base==='grid')w.classList.add('grid');
- w._stage=stage;w._turn=has('turn');if(base==='circle')view.style.clipPath='circle(47% at 50% 50%)';else if(base==='hex')view.style.clipPath='polygon(25% 2%,75% 2%,100% 50%,75% 98%,25% 98%,0 50%)';
- return w}
-let stageEl=null;
-const applyRot=()=>{if(stageEl)stageEl.style.transform=`rotateX(${S.rot.x}deg) rotateY(${S.rot.y}deg)${stageEl._t?' scaleX(-1)':''}`};
-function drawRoom(){const th=S.items[S.sel];view.replaceChildren();view.style.clipPath='';cap.replaceChildren();stageEl=null;
- if(!th||th.in){view.append(el('div',{className:'hint',textContent:onTable().length?'Tap a thing on the table to see it here.':'The room is empty. Tap a family on the shelf. Then pull a thing to the table.'}));return}
- const isWin=th.kind==='mol'&&th.form==='win',isCont=isHold(th);
- if(isWin||isCont){const w=world(isWin?th.parts[0].ref:th.ref,isWin?th.parts.slice(1):[],th);view.append(w);stageEl=w._stage;stageEl._t=w._turn;applyRot()}
- else if(th.kind==='note'){const sh=el('div',{className:'sheet',textContent:th.body||''});sh.contentEditable='true';sh.dataset.ph='Write here. Each line can become a wall.';sh.spellcheck=false;sh.addEventListener('focus',snap,{once:true});sh.oninput=()=>{th.body=sh.innerText.replace(/\n$/,'');save();drawTable()};view.append(el('div',{className:'flat'},sh))}
- else view.append(el('div',{className:'flat'},mini(th,Math.min(view.clientWidth,view.clientHeight)*(th.kind==='mol'?.3:.6))));
- /* the text of the thing */
- const h=el('h2',{textContent:th.title||(th.kind==='note'?'':nameOf(th))});h.contentEditable='true';h.dataset.ph='Title';h.spellcheck=false;h.addEventListener('focus',snap,{once:true});h.oninput=()=>{th.title=h.innerText.trim();save()};
- const lab=el('span',{className:'lab '+(th.label||''),textContent:th.label||'NO LABEL',title:'Tap to change the evidence label.'});lab.onclick=()=>{snap();th.label=LABELS[(LABELS.indexOf(th.label||'')+1)%LABELS.length];draw()};
- cap.append(h,lab);const P=(...k)=>cap.append(el('p',{},...k));
- if(isWin||isCont){const ref=isWin?th.parts[0].ref:th.ref,ops=ref.split('|')[0].split('+').slice(1);
-  P(`${baseOf(ref)}: ${IOW.meaning[baseOf(ref)]||''}.`);for(const o of ops)P(`${o}: ${IOW.opMeaning[o]||''}. ${EFFECT[o]||''}`);
-  if(isCont)P('This room is empty. Drop a note, a mark or a film shot on it.')}
- if(th.kind==='mol'){const ch=el('div',{className:'chips'});th.parts.forEach((p,i)=>{if(isWin&&!i)return;const c=el('span',{className:'chip',title:'Take out: '+nameOf(p)},mini(p,26));c.onclick=()=>{snap();takePart(th,i);draw()};ch.append(c)});P('Tap a part to take it out.');cap.append(ch)}
- if(isWin||isCont)P('This room is a synthetic picture. It is not archival evidence. Drag the room to turn it.');
- if(th.kind==='mark'){const mk=MARKS[th.ref],df=defs[th.ref];P(`${mk?.s||''}${gloss[th.ref]?': '+gloss[th.ref]:''}`);if(df){P(el('b',{textContent:'Do: '}),df.todo);P(el('b',{textContent:'Done when: '}),df.done)}}
- if(th.kind==='shape'&&!isCont)P(th.ref.split(/[+|]/).map(x=>IOW.meaning[x]||IOW.opMeaning[x]||x).join(' · '));
- if(th.kind==='op')P(`${IOW.opMeaning[th.ref]||''}. Drop this operator on a shape or on a room. ${EFFECT[th.ref]||''}`);
- if(th.kind==='note')P('Drop a frame on this note to make a room from it.');
- if(th.kind==='plate'){const r=plateBy[th.ref];if(r){P((r.transcription||'').slice(0,300));P(el('a',{href:`../field-atlas/index.html#${r.id}`,textContent:'Open in the field atlas'}))}}
- if(th.kind==='shot'){const s=shotBy[th.ref];if(s){P(`${s.title} (${s.year}) · ${s.start.toFixed(1)}–${s.end.toFixed(1)} s`);P(`A machine made these labels. The labels are not a reading: ${s.subjects.map(x=>x.label).join(', ')} · ${s.scale}`);P(`${s.rights?.license||''} · ${s.rights?.attribution||''}`);P(el('a',{href:'../archive-lab/films.html#'+s.source_item,textContent:'Watch the film'}))}}
- if(th.kind==='scion'){const s=scionBy[th.ref];if(s){P(s.says||'');P(`${disp.stations?.[s.station]?.name||s.station} · ${s.state}`);P(el('a',{href:s.instruction,textContent:'Instruction',target:'_blank',rel:'noopener'}))}}
- if(th.kind==='link')P(el('a',{href:th.ref,textContent:th.ref,target:'_blank',rel:'noopener'}))}
+/* ---------- a thing ---------- */
+function partNode(p,i){const big=/mark|shape|op/.test(p.kind),src=pic(p),n=el('div',{className:'part'+(big||src?'':' txt')});n.dataset.i=i;
+ if(big)n.innerHTML=glyph(p);else if(src)n.append(el('img',{src,alt:'',draggable:false}));else n.textContent=nameOf(p);return n}
+function fullOf(it){const f=el('div',{className:'full'});
+ if(isRoom(it)){const mol=it.kind==='mol';f.append(world(mol?it.parts[0].ref:it.ref,mol?it.parts.slice(1):[],it,dim(it)[0]));return f}
+ if(it.kind==='mol'){if(it.form==='win'){f.classList.add('winm');f.append(Object.assign(el('div',{className:'cont'}),{innerHTML:IOW.shape(it.parts[0].ref)}),el('div',{className:'in'+(it.parts.length===2?' one':'')},...it.parts.slice(1).map((p,i)=>partNode(p,i+1))))}
+  else{f.classList.add('rowm');it.parts.forEach((p,i)=>{if(i)f.append(Object.assign(el('div',{className:'arr'}),{innerHTML:IOW.shape('arrow')}));f.append(partNode(p,i))})}}
+ else if(/mark|shape|op/.test(it.kind))f.innerHTML=glyph(it);
+ else if(pic(it))f.append(el('img',{src:pic(it),alt:'',draggable:false}));
+ else if(it.kind==='image'){const im=el('img',{alt:'',draggable:false});urlFor(it.ref).then(u=>{if(u)im.src=u;else f.textContent='This browser does not have this image.'});f.append(im)}
+ else if(it.kind==='scion'){const s=scionBy[it.ref];f.append(el('b',{textContent:nameOf(it)}),s?s.says||'':it.ref)}
+ else if(it.kind==='link')f.textContent=it.ref;
+ else{if(it.title)f.append(el('b',{textContent:it.title}));f.append(el('span',{textContent:it.body||''}))}
+ return f}
+function build(it){const n=el('div',{className:'it '+it.kind,tabIndex:0});n.dataset.id=it.id;n.style.setProperty('--fc',`var(--f${it.fam||0})`);const [w,h]=dim(it);if(isRoom(it))n.style.setProperty('--up','60px');
+ const body=el('div',{className:'body'},fullOf(it),/mark|shape|op/.test(it.kind)&&!isRoom(it)?null:Object.assign(el('div',{className:'gly'}),{innerHTML:glyph(it)}));
+ body.style.width=w+'px';body.style.height=h+'px';body.style.marginLeft=-w/2+'px';body.style.marginTop=-h/2+'px';
+ n.append(body,el('div',{className:'cap',textContent:nameOf(it)}));n.setAttribute('aria-label',`${it.kind}: ${nameOf(it)}`);return n}
+const rebuild=id=>{N[id]?.remove();delete N[id];kick()};
+/* An open thing shows its text. Each thing opens alone. A thing closes when it goes out of the centre. */
+function info(it){const d=el('div',{className:'info'}),ed=(tag,cls,val,ph,fn)=>{const e=el(tag,{className:cls,textContent:val||''});e.contentEditable='true';e.dataset.ph=ph;e.spellcheck=false;e.addEventListener('focus',snap,{once:true});e.addEventListener('input',()=>{fn(e.innerText.replace(/\n$/,''));save()});return e};
+ d.append(ed('h2','',it.title||(it.kind==='note'?'':nameOf(it)),'Title',v=>{it.title=v.trim();const c=N[it.id]?.querySelector('.cap');if(c)c.textContent=nameOf(it)}));
+ const P=(...k)=>d.append(el('p',{},...k));
+ if(it.kind==='mark'){const mk=MARKS[it.ref],df=defs[it.ref];P(`${mk?.s||''}${gloss[it.ref]?': '+gloss[it.ref]:''}`);if(df){P(el('b',{textContent:'Do: '}),df.todo);P(el('b',{textContent:'Done when: '}),df.done)}}
+ if(isRoom(it)){const ref=it.kind==='mol'?it.parts[0].ref:it.ref;P(`${baseOf(ref)}: ${IOW.meaning[baseOf(ref)]||''}.`);for(const o of ref.split('|')[0].split('+').slice(1))P(`${o}: ${IOW.opMeaning[o]||''}. ${EFFECT[o]||''}`);if(it.kind!=='mol')P('This room is empty. Drop a note, a mark or a film shot on it.');P('The room is a synthetic picture. It is not archival evidence.')}
+ if(it.kind==='shape'&&!isRoom(it))P(it.ref.split(/[+|]/).map(x=>IOW.meaning[x]||IOW.opMeaning[x]||x).join(' · '));
+ if(it.kind==='op')P(`${IOW.opMeaning[it.ref]||''}. Drop this operator on a shape.`);
+ if(it.kind==='mol'){P(it.form==='win'?`${nameOf(it.parts[0])} holds: ${it.parts.slice(1).map(nameOf).join(', ')}.`:it.parts.map(nameOf).join(' → '));const ch=el('div',{className:'chips'});it.parts.forEach((p,i)=>{if(it.form==='win'&&!i)return;const c=el('span',{className:'chip',title:'Take out: '+nameOf(p)},partNode(p,i));c.onclick=()=>{snap();const a=A[it.id];takePart(it,i,{x:a.x+(i%2?90:-90),y:a.y-70});after()};ch.append(c)});P('Tap a part to take it out.');d.append(ch)}
+ if(it.kind==='plate'){const r=plateBy[it.ref];if(r){P((r.transcription||'').slice(0,400));P(el('a',{href:`../field-atlas/index.html#${r.id}`,textContent:'Open in the field atlas'}))}}
+ if(it.kind==='shot'){const s=shotBy[it.ref];if(s){P(`${s.title} (${s.year}) · ${s.start.toFixed(1)}–${s.end.toFixed(1)} s`);P(`A machine made these labels. The labels are not a reading: ${s.subjects.map(x=>x.label).join(', ')} · ${s.scale}`);P(`${s.rights?.license||''} · ${s.rights?.attribution||''}`);P(el('a',{href:'../archive-lab/films.html#'+s.source_item,textContent:'Watch the film'}))}}
+ if(it.kind==='scion'){const s=scionBy[it.ref];if(s){P(`${disp.stations?.[s.station]?.name||s.station} · ${s.state}${s.missing?.length?' · needs '+s.missing.map(x=>x.what.split(' (')[0]).join('; '):''}`);P(el('a',{href:s.instruction,textContent:'Instruction',target:'_blank',rel:'noopener'}))}}
+ if(it.kind==='link')P(el('a',{href:it.ref,textContent:'Open the link',target:'_blank',rel:'noopener'}));
+ if(it.kind!=='note')d.append(ed('div','mine',it.body,'Write your note about this thing here.',v=>{it.body=v}));
+ const lab=el('span',{className:'lab '+(it.label||''),textContent:it.label||'NO LABEL',title:'Tap to change the evidence label.'});
+ lab.onclick=()=>{snap();it.label=LABELS[(LABELS.indexOf(it.label||'')+1)%LABELS.length];lab.className='lab '+it.label;lab.textContent=it.label||'NO LABEL';save()};
+ const fam=el('span',{className:'fam',textContent:FAM[it.fam||0],title:'Tap to change the family.'});
+ fam.onclick=()=>{snap();it.fam=((it.fam||0)+1)%FAM.length;fam.textContent=FAM[it.fam];N[it.id].style.setProperty('--fc',`var(--f${it.fam})`);save()};
+ const rm=Object.assign(el('span',{className:'rm',title:'Remove this thing.'}),{innerHTML:IOW.shape('frame+cut')});rm.setAttribute('role','button');rm.setAttribute('aria-label','Remove this thing');
+ rm.onclick=()=>{snap();delete S.items[it.id];after()};
+ d.append(el('div',{className:'row'},lab,fam,rm));return d}
+function syncOpen(it,n){const body=n.firstChild,has=body.querySelector('.info');n.classList.toggle('open',!!it.open);
+ if(it.open&&!has){body.append(info(it));if(it.kind==='note'){const f=body.firstChild;f.replaceChildren();f.contentEditable='true';f.dataset.ph='Write the note here.';f.textContent=it.body||'';f.addEventListener('focus',snap,{once:true});f.oninput=()=>{it.body=f.innerText.replace(/\n$/,'');save()}}}
+ else if(!it.open&&has){has.remove();if(/note|scion/.test(it.kind))body.firstChild.replaceWith(fullOf(it))}}
 
-/* ---------- DO: the table ---------- */
-const IT={};
-function drawTable(){for(const n of table.querySelectorAll('.it,.hint'))n.remove();for(const k in IT)delete IT[k];
- const its=onTable();if(!its.length)table.append(el('div',{className:'hint',textContent:'The table is empty.'}));
- for(const it of its){const n=el('div',{className:'it'+(S.sel===it.id?' sel':''),tabIndex:0},mini(it,it.kind==='mol'&&it.form==='win'?64:54));n.dataset.id=it.id;n.style.left=it.x*100+'%';n.style.top=it.y*100+'%';n.setAttribute('aria-label',nameOf(it));n.title=nameOf(it);table.append(n);IT[it.id]=n}}
-function spot(){const used=onTable();for(let r=0;r<3;r++)for(let c=0;c<5;c++){const x=.14+c*.18,y=.3+r*.27;if(!used.some(i=>Math.abs(i.x-x)<.13&&Math.abs(i.y-y)<.2))return{x,y}}return{x:.5,y:.5}}
-function put(mb,pos){let id;if(mb.item){id=mb.item;S.items[id].in=false}else{id=uid();S.items[id]={id,kind:mb.kind,ref:mb.ref,fam:mb.fam||libBy[mb.kind+'|'+mb.ref]?.fam||0,label:mb.label||''}}
- Object.assign(S.items[id],pos||spot());S.sel=id;return id}
-/* Things operate on things. a goes onto b. */
-const partOf=x=>({kind:x.kind,ref:x.ref,title:x.title,body:x.body,fam:x.fam,parts:x.parts,form:x.form}),partsOf=x=>x.kind==='mol'&&x.form==='row'?x.parts:[partOf(x)];
+/* ---------- things operate on things ---------- */
+const partOf=it=>({kind:it.kind,ref:it.ref,title:it.title,body:it.body,fam:it.fam,parts:it.parts,form:it.form}),partsOf=it=>it.kind==='mol'&&it.form==='row'?it.parts:[partOf(it)];
+function sizeMol(it){if(it.form==='win'){it.w=380;it.h=380}else{const n=it.parts.length,c=Math.min(n,3),r=Math.ceil(n/3);it.w=c*78+(c-1)*24;it.h=r*84}}
 const addOp=(ref,op)=>{const [a,b]=ref.split('|'),ps=a.split('+');if(!ps.includes(op))ps.push(op);return ps.join('+')+(b?'|'+b:'')};
-function isHold(x){return x.kind==='shape'&&HOLDS.includes(baseOf(x.ref))}
-const toMol=(b,form,parts)=>{Object.assign(b,{kind:'mol',form,parts,ref:null,title:'',label:'SYNTHESIZED'});delete b.body};
+const toMol=(b,form,parts)=>{Object.assign(b,{kind:'mol',form,parts,ref:null,title:'',label:'SYNTHESIZED'});delete b.body;sizeMol(b)};
+/* a goes onto b. An operator changes a shape or a room. A frame and a thing make a room. All other pairs make a row. */
 function combine(a,b){const bWin=b.kind==='mol'&&b.form==='win';
  if(a.kind==='op'&&b.kind==='shape')b.ref=addOp(b.ref,a.ref);
  else if(a.kind==='op'&&bWin)b.parts[0].ref=addOp(b.parts[0].ref,a.ref);
  else if(bWin)b.parts.push(...partsOf(a));
  else if(isHold(b)){if(isHold(a)&&!b.ref.includes('|')&&!a.ref.includes('|'))b.ref+='|'+a.ref;else toMol(b,'win',[partOf(b),...partsOf(a)])}
  else if(isHold(a)&&b.kind!=='op')toMol(b,'win',[partOf(a),...partsOf(b)]);
- else if(b.kind==='mol')b.parts.push(...partsOf(a));
+ else if(b.kind==='mol'){b.parts.push(...partsOf(a));sizeMol(b)}
  else toMol(b,'row',[partOf(b),...partsOf(a)]);
- if(a.id&&S.items[a.id])delete S.items[a.id];S.sel=b.id}
-function takePart(it,i){const part=it.parts.splice(i,1)[0],id=uid();S.items[id]={...part,id,...spot()};
- if(it.parts.length===1){const l=it.parts[0];delete it.parts;delete it.form;Object.assign(it,l,{id:it.id,label:''})}}
-function store(it){if(MADE.test(it.kind))it.in=true;else delete S.items[it.id];if(S.sel===it.id)S.sel=null}
+ delete S.items[a.id];b.open=false;raise(b);if(isRoom(b)){b.nx=.5;b.ny=.5}rebuild(b.id);const p=A[b.id];if(p)ripple(p.x,p.y)}
+function takePart(it,i,p){const part=it.parts.splice(i,1)[0],id=uid();S.items[id]={id,...part,nx:p.x/W,ny:p.y/H};raise(S.items[id]);
+ if(it.parts.length===1){const last=it.parts[0];Object.assign(it,{kind:last.kind,ref:last.ref,title:last.title,body:last.body,fam:last.fam,parts:last.parts,form:last.form,w:undefined,h:undefined,label:''});if(it.kind==='mol')sizeMol(it)}else sizeMol(it);
+ it.open=false;rebuild(it.id);return id}
+function dropTarget(it,p){let best=null,bo=-1;for(const o of free()){if(o.id===it.id)continue;const a=A[o.id];if(!a)continue;const [w,h]=dim(o),hw=Math.max(26,w*a.s*.42),hh=Math.max(26,h*a.s*.42);
+  if(Math.abs(p.x-a.x)<hw&&Math.abs(p.y-a.y)<hh&&(o.o||0)>bo){best=o;bo=o.o||0}}return best}
 
-/* ---------- STORE: the shelf ---------- */
-function drawShelf(){const f=FAMS.find(x=>x.id===S.fam),cells=[];
- for(const x of f?[f]:FAMS){const c=el('div',{className:'cell fam'+(f?' on':''),tabIndex:0},Object.assign(mini({fam:x.fam},f?30:34),{innerHTML:x.g}),el('span',{textContent:f?'‹ '+x.name:x.name}));c.dataset.fam=x.id;c.setAttribute('role','button');cells.push(c)}
- tray.replaceChildren(...cells);if(!f)return;
- const fill=()=>{for(const n of tray.querySelectorAll('.mem'))n.remove();const ms=f.members();for(const mb of ms){const c=el('div',{className:'cell mem',tabIndex:0},mini(mb,34),el('span',{textContent:mb.tool?mb.title:nameOf(mb)}));c._mb=mb;c.setAttribute('role','button');tray.append(c)}
-  if(f.id==='made'&&!ms.length)tray.append(el('div',{className:'cell mem',style:'width:auto;grid-column:1/-1;cursor:default'},el('span',{textContent:'Nothing is stored. Pull a thing from the table to the shelf.',style:'max-width:none;font-size:11px'})))};
- if(f.id==='find'){const inp=el('input',{id:'find',type:'search',placeholder:'type a word',value:findQ,autocomplete:'off'});inp.setAttribute('aria-label','Type a word to find a thing');
-  inp.oninput=()=>{findQ=inp.value;const s=findQ.trim().toLowerCase();found=[];if(s.length>1)for(const k in LIB)for(const i of LIB[k]){if(found.length>=(innerWidth<700?13:24))break;if(i.text.toLowerCase().includes(s))found.push({kind:k,ref:i.ref})}fill()};tray.append(inp)}
- fill()}
-function draw(){document.documentElement.dataset.edition=S.edition;drawShelf();drawTable();drawRoom();save()}
+/* ---------- the loop ---------- */
+let raf=0,drag=null;const kick=()=>{if(!raf)raf=requestAnimationFrame(tick)};
+function goHome(it,from){const s=homeSeed(it),h=SA[s.id];if(MADE.test(it.kind)){it.in=true;it.open=false}else delete S.items[it.id];if(h)ripple(h.x,h.y)}
+function memNode(s,mb,key){const n=el('div',{className:'mem',tabIndex:0});n.dataset.seed=s.id;n.dataset.key=key;const src=pic(mb),g=el('span',{className:'g'});
+ if(mb.tool)g.innerHTML=IOW.shape(mb.g);else if(/mark|shape|op/.test(mb.kind))g.innerHTML=glyph(mb);else if(src)g.append(el('img',{src,alt:''}));else{g.classList.add('txt');g.textContent=nameOf(mb).slice(0,26)}
+ n.append(g,el('div',{className:'cap',textContent:mb.tool?mb.title:nameOf(mb)}));n.setAttribute('role','button');n.setAttribute('aria-label',mb.tool?mb.title:nameOf(mb));itemsEl.append(n);return n}
+function tick(){raf=0;const m=metrics();let moving=false,changed=false;const anch={left:[],right:[],top:[],bottom:[]},liveM=new Set();
+ /* A thrown thing keeps its speed and slows down. At the rim, it goes back to its family. */
+ for(const id in V){const it=S.items[id],v=V[id];if(!it||it.in){delete V[id];continue}
+  const q=cl({x:it.nx*W+v.x,y:it.ny*H+v.y},m);it.nx=q.x/W;it.ny=q.y/H;v.x*=.912;v.y*=.912;const g=metric(q.x,q.y,m);
+  if(g.rim){goHome(it);delete V[id];changed=true}else if(Math.hypot(v.x,v.y)<.35){delete V[id];changed=true}else moving=true}
+ /* The families. k is 0 on the rim and 1 in the centre. The number of members in view follows k. */
+ for(const s of SEEDS){let n=SN[s.id];if(!n){n=SN[s.id]=el('div',{className:'seed',tabIndex:0},Object.assign(el('span',{className:'g'}),{innerHTML:s.g}),el('div',{className:'cap',textContent:s.name}));n.dataset.seed=s.id;n.setAttribute('role','button');n.setAttribute('aria-label',s.name);n.style.setProperty('--fc',`var(--f${s.fam||0})`);itemsEl.append(n)}
+  const h=homeXY(s,m),out=S.seeds[s.id],held=drag?.type==='seed'&&drag.id===s.id&&drag.moved,tx=h.x,ty=h.y,a=SA[s.id]||(SA[s.id]={x:h.x,y:h.y,k:0});
+  if(held){a.x=tx;a.y=ty}else{a.x+=(tx-a.x)*.24;a.y+=(ty-a.y)*.24;if(Math.abs(tx-a.x)+Math.abs(ty-a.y)>.6)moving=true;else{a.x=tx;a.y=ty}}
+  const g=metric(a.x,a.y,m),tk=out?1:0;a.k+=(tk-a.k)*.25;if(Math.abs(tk-a.k)>.004)moving=true;else a.k=tk;
+  const k=a.k,z=lerp(m.p?34:36,42,k);n.style.transform=`translate3d(${a.x.toFixed(1)}px,${a.y.toFixed(1)}px,0)`;n.style.zIndex=held?100001:k>0?80000:6;const gl=n.firstChild;gl.style.width=gl.style.height=z+'px';gl.style.left=gl.style.top=-z/2+'px';
+  n.classList.toggle('on2',k>.3);n.classList.toggle('held',held);n.classList.toggle('on',s.id==='find'&&lensOn);n.lastChild.style.transform=s.edge==='left'&&!out?`translate(${z/2+8}px,-50%)`:s.edge==='right'&&!out?`translate(calc(-100% - ${z/2+8}px),-50%)`:s.edge==='top'&&!out?`translate(-50%,${z/2+8}px)`:`translate(-50%,calc(-100% - ${z/2+6}px))`;
+  if(!out)anch[s.edge].push(s.edge==='left'||s.edge==='right'?a.y:a.x);
+  if(k>.02){const ms=s.members(),mz=lerp(12,m.p?34:40,k),st=(m.p?34:40)+(m.p?9:14),v=s.edge==='left'||s.edge==='right',dir=s.edge==='left'||s.edge==='top'?1:-1;
+   const lo=(v?m.IN.top:m.IN.left)+(v?st:8),hi=(v?H-m.IN.bottom:W-m.IN.right)-(v?st:8),per=Math.max(1,Math.floor((hi-lo)/st)),n0=Math.min(per,ms.length),c=clamp(v?a.y:a.x,lo+n0*st/2,hi-n0*st/2);
+   for(let i=0;i<Math.min(ms.length,per*4);i++){const mb=ms[i],li=Math.floor(i/per),j=i%per,key=mb.item||mb.tool||mb.kind+'|'+mb.ref,full=s.id+'~'+key,along=c+(j-(n0-1)/2)*st,off=(li+1)*st*k+4,x=v?a.x+dir*off:along,y=v?along:a.y+dir*off;
+    let mn=MN[full];if(!mn){mn=MN[full]=memNode(s,mb,key);mn._mb=mb}liveM.add(full);const mg=mn.firstChild;
+    mn.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;mn.style.zIndex=80001;mn.style.opacity=clamp(k*2,0,1).toFixed(2);mg.style.width=mg.style.height=mz+'px';mg.style.left=mg.style.top=-mz/2+'px';mn.lastChild.style.transform=`translate(-50%,${(-mz/2-18).toFixed(0)}px)`;mn._x=x;mn._y=y}}}
+ for(const k in MN)if(!liveM.has(k)){MN[k].remove();delete MN[k]}
+ /* The free things. */
+ const tgt=drag?.type==='item'&&drag.moved&&S.items[drag.id]?dropTarget(S.items[drag.id],drag.p):null;
+ for(const it of free()){let n=N[it.id];if(!n){n=N[it.id]=build(it);itemsEl.append(n)}
+  const held=!!(drag?.type==='item'&&drag.id===it.id&&drag.moved),tx=it.nx*W,ty=it.ny*H,[w,h]=dim(it),big=Math.max(w,h),a=A[it.id]||(A[it.id]={x:tx,y:ty,s:0});
+  if(held||V[it.id]){a.x=tx;a.y=ty}else{a.x+=(tx-a.x)*.26;a.y+=(ty-a.y)*.26;if(Math.abs(tx-a.x)+Math.abs(ty-a.y)>.6)moving=true;else{a.x=tx;a.y=ty}}
+  const g=metric(a.x,a.y,m),ts=lerp(34/big,g.scale,smooth(10,70,g.min));
+  if(!a.s||held)a.s=ts;else{a.s+=(ts-a.s)*.3;if(Math.abs(ts-a.s)>.003)moving=true;else a.s=ts}
+  const px=big*a.s;if(it.open&&!held&&(g.d>.12||g.min<60)){it.open=false;changed=true}
+  syncOpen(it,n);n.style.transform=`translate3d(${a.x.toFixed(1)}px,${a.y.toFixed(1)}px,0)`;n.style.zIndex=held?100000:it.open?70000+(it.o||0):10+(it.o||0);
+  const body=n.firstChild,gl=body.children[1]?.classList.contains('gly')?body.children[1]:null,kk=gl?1-smooth(30,54,px):0;
+  body.style.transform=(S.bowl?`rotateY(${(-g.dx*44).toFixed(1)}deg) rotateX(${(g.dy*38).toFixed(1)}deg) `:'')+`scale(${(a.s*(held?1.03:1)).toFixed(4)})`;
+  if(gl){gl.style.opacity=kk.toFixed(2);body.firstChild.style.opacity=(1-kk).toFixed(2)}
+  n.classList.toggle('held',held);n.classList.toggle('drop',tgt===it);n.classList.toggle('small',!it.open&&g.d>.25&&px>40);n.lastChild.style.transform=`translate(-50%,${(h*a.s/2+4).toFixed(0)}px)`}
+ for(const id in N)if(!S.items[id]||S.items[id].in){N[id].remove();delete N[id];delete A[id]}
+ for(const s of SEEDS)SN[s.id]?.classList.toggle('drop',!!(drag?.type==='item'&&drag.moved&&drag.rim&&S.items[drag.id]&&homeSeed(S.items[drag.id])===s));
+ drawGrid(m,anch);fh.style.left=m.r+'px';fh.style.top=m.b+'px';
+ field.classList.toggle('lens',lensOn);if(lensOn){lens.style.display='block';lens.style.left=(m.l+10)+'px';lens.style.width=(m.r-m.l-20)+'px';lens.style.top=(m.t+14)+'px';lens.style.zIndex=95000}else lens.style.display='none';
+ hint.style.opacity=(!free().length&&!Object.keys(S.seeds).length&&!lensOn)?1:0;
+ if(changed)save();if(moving)kick()}
 
-/* ---------- tools ---------- */
-function exportDesk(){const b=new Blob([JSON.stringify({format:'iow-field-desk/6',exported:new Date().toISOString(),note:'This file does not contain uploaded images. Uploaded images stay in the browser that made them.',desk:S},null,1)],{type:'application/json'});
- const a=el('a',{href:URL.createObjectURL(b),download:'operating-room.json'});document.body.append(a);a.click();a.remove()}
-function act(k){if(k==='undo'){const u=undo.pop();if(u)S=JSON.parse(u)}
- else if(k==='note'){snap();const id=uid();S.items[id]={id,kind:'note',title:'',body:'',...spot()};S.sel=id;draw();setTimeout(()=>view.querySelector('.sheet')?.focus(),80);return}
- else if(k==='clear'){snap();for(const it of onTable())store(it)}
- else if(k==='remove'){if(S.items[S.sel]){snap();delete S.items[S.sel];S.sel=null}}
- else if(k==='edition')S.edition=S.edition==='vellum'?'dusk':'vellum';
- else if(k==='file')return $('#file').click();else if(k==='export')return exportDesk();
- else if(k==='reset'){snap();S=seed()}else if(k==='home'){location.href='../index.html';return}
- draw()}
-async function takeFiles(files){snap();for(const f of files){
-  if(/json$/.test(f.type)||/\.json$/i.test(f.name)){try{const d=JSON.parse(await f.text());if(d.format==='iow-field-desk/6'&&d.desk?.items){S=d.desk;break}}catch{}continue}
-  const id=uid();if(f.type.startsWith('image/')){const k='b'+uid();await putBlob(k,f);S.items[id]={id,kind:'image',ref:k,title:f.name,...spot()};S.sel=id}
-  else if(f.type.startsWith('text/')||/\.(md|txt|poml)$/i.test(f.name)){S.items[id]={id,kind:'note',title:f.name,body:(await f.text()).slice(0,4000),...spot()};S.sel=id}}draw()}
+/* ---------- acts ---------- */
+const raise=it=>{it.o=S.top=(S.top||1)+1};
+function add(kind,ref,o={}){const id=uid();S.items[id]={id,kind,ref,nx:.5,ny:.5,fam:libBy[kind+'|'+ref]?.fam||0,...o};raise(S.items[id]);return id}
+function toCentre(ids){const m=metrics(),n=ids.length,c=Math.ceil(Math.sqrt(n*1.5)),rws=Math.ceil(n/c),px=Math.min(70,(m.r-m.l)*.22),py=Math.min(80,(m.b-m.t)*.2);
+ ids.forEach((id,i)=>{const it=S.items[id];if(!it)return;it.in=false;it.nx=n===1?.5:lerp(m.l+px,m.r-px,c>1?(i%c)/(c-1):.5)/W;it.ny=n===1?.5:lerp(m.t+py,m.b-py,rws>1?Math.floor(i/c)/(rws-1):.5)/H;raise(it)})}
+function clearField(){snap();for(const it of free())goHome(it);S.seeds={};after()}
+function gather(){snap();toCentre(free().map(i=>i.id));after()}
+function after(){save();kick()}
+function doUndo(){const u=undo.pop();if(!u)return;S=JSON.parse(u);applyAll()}
+function applyAll(){document.documentElement.dataset.edition=S.edition;for(const id in N){N[id].remove();delete N[id];delete A[id]}for(const k in V)delete V[k];after()}
+function exportDesk(){const b=new Blob([JSON.stringify({format:'iow-field-desk/7',exported:new Date().toISOString(),note:'This file does not contain uploaded images. Uploaded images stay in the browser that made them.',desk:S},null,1)],{type:'application/json'});
+ const a=el('a',{href:URL.createObjectURL(b),download:'field-desk.json'});document.body.append(a);a.click();a.remove()}
+const newNote=(x,y)=>{snap();const id=add('note',null,{title:'',body:''}),it=S.items[id];if(x!=null){it.nx=x/W;it.ny=y/H}it.open=true;after();requestAnimationFrame(()=>requestAnimationFrame(()=>N[id]?.querySelector('.full')?.focus()))};
+function setLens(on){lensOn=on;if(on){S.seeds={};kick();requestAnimationFrame(()=>requestAnimationFrame(()=>lensIn.focus()))}else{lensIn.value='';lensRs.replaceChildren();lensIn.blur()}kick()}
+function act(k){if(k==='undo')doUndo();else if(k==='shake')clearField();else if(k==='gather')gather();
+ else if(k==='edition'){const E=['vellum','dusk','glass'];S.edition=E[(E.indexOf(S.edition)+1)%3];document.documentElement.dataset.edition=S.edition;after()}
+ else if(k==='bowl'){S.bowl=!S.bowl;after()}else if(k==='file')$('#file').click();else if(k==='export')exportDesk();
+ else if(k==='reset'){snap();S=seed();applyAll()}else if(k==='home')location.href='../index.html'}
+/* A member comes out of its family as a free thing. */
+function materialize(mn,p){const mb=mn._mb;if(mb.tool)return null;snap();let id;
+ if(mb.item){id=mb.item;const it=S.items[id];if(!it)return null;it.in=false;it.nx=p.x/W;it.ny=p.y/H;raise(it)}
+ else{id=add(mb.kind,mb.ref,{fam:mb.fam||libBy[mb.kind+'|'+mb.ref]?.fam||0,label:mb.label||''});S.items[id].nx=p.x/W;S.items[id].ny=p.y/H}
+ A[id]={x:p.x,y:p.y,s:.25};return id}
+
+/* ---------- pointer: one handler for the whole field ---------- */
+const pt=e=>{const r=field.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+const native=t=>t.closest?.('#lens,[contenteditable="true"],a,.lab,.fam,.rm,.chip');
+let lastTap={id:null,t:0};
+field.addEventListener('pointerdown',e=>{if(e.button||native(e.target))return;const p=pt(e);
+ const ae=document.activeElement;if(ae&&ae!==document.body)ae.blur();field.setPointerCapture(e.pointerId);
+ const mn=e.target.closest('.mem'),sn=e.target.closest('.seed'),n=e.target.closest('.it'),part=e.target.closest('.part');
+ if(e.target.closest('#fh'))drag={type:'focus'};
+ else if(mn){mn.classList.add('held');drag={type:'mem',mn,p0:p,moved:false}}
+ else if(sn)drag={type:'seed',id:sn.dataset.seed,p0:p,moved:false};
+ else if(n){const id=n.dataset.id;delete V[id];drag={type:'item',id,p0:p,p,moved:false,tr:[],part:part&&S.items[id]?.open&&S.items[id].kind==='mol'?+part.dataset.i:null}}
+ else drag={type:'empty',p0:p,moved:false}});
+field.addEventListener('pointermove',e=>{if(!drag)return;const p=pt(e),m=metrics(),dx=p.x-(drag.p0?.x||0),dy=p.y-(drag.p0?.y||0),far=Math.hypot(dx,dy)>6;
+ if(drag.type==='mem'){if(!far)return;const id=materialize(drag.mn,p);drag.mn.classList.remove('held');if(!id){drag={type:'none'};return}drag={type:'item',id,p0:p,p,o:{x:p.x,y:p.y},moved:true,tr:[]};kick();return}
+ if(drag.type==='seed'){if(far)drag.moved=true;return}
+ if(drag.type==='item'){let it=S.items[drag.id];if(!it)return;
+  if(!drag.moved){if(!far)return;drag.moved=true;snap();
+   if(drag.part!=null&&(drag.part>0||it.form==='row')){const id=takePart(it,drag.part,p);drag.id=id;it=S.items[id];A[id]={x:p.x,y:p.y,s:.4};drag.o={x:p.x,y:p.y};drag.p0=p}
+   else{const a=A[drag.id]||{x:it.nx*W,y:it.ny*H};drag.o={x:a.x,y:a.y}}}
+  const q=cl({x:drag.o.x+(p.x-drag.p0.x),y:drag.o.y+(p.y-drag.p0.y)},m);it.nx=q.x/W;it.ny=q.y/H;drag.p=p;drag.rim=metric(q.x,q.y,m).rim;
+  drag.tr.push({t:e.timeStamp,x:p.x,y:p.y});while(drag.tr.length>2&&e.timeStamp-drag.tr[0].t>95)drag.tr.shift();kick();return}
+ if(drag.type==='focus'){S.focus=clamp(m.p?Math.abs(p.y-H/2)*2/H+.08:Math.abs(p.x-W/2)*2/W,.36,.8);kick();return}
+ if(drag.type==='empty'&&far)drag.moved=true});
+function up(e){if(!drag)return;const d=drag,p=pt(e),m=metrics();drag=null;
+ if(d.type==='mem'){d.mn.classList.remove('held');const mb=d.mn._mb;if(mb.tool){act(mb.tool);ripple(p.x,p.y);return}
+  const id=materialize(d.mn,{x:d.mn._x,y:d.mn._y});if(id){const n=free().length-1,it=S.items[id];it.nx=.5+[0,-1,1][n%3]*Math.min(96,W*.24)/W;it.ny=.5+[0,1,-1][Math.floor(n/3)%3]*110/H}return after()}
+ if(d.type==='seed'){const s=seedBy[d.id];
+  if(d.moved)return;
+  if(d.id==='find'){setLens(!lensOn);return}
+  snap();if(S.seeds[d.id])delete S.seeds[d.id];else{S.seeds={};S.seeds[d.id]={nx:.5,ny:.5};if(lensOn)setLens(false)}return after()}
+ if(d.type==='item'){const it=S.items[d.id];if(!it)return;
+  if(d.moved){const a=d.tr[0],z=d.tr[d.tr.length-1];let vx=0,vy=0;if(a&&z&&z!==a&&e.timeStamp-z.t<90){const dt=Math.max(8,z.t-a.t);vx=(z.x-a.x)/dt;vy=(z.y-a.y)/dt}
+   raise(it);const g=metric(it.nx*W,it.ny*H,m),fast=Math.hypot(vx,vy)>.36,t=dropTarget(it,p);
+   if(g.rim)goHome(it);else if(t)combine(it,t);else if(fast)V[d.id]={x:vx*16.6,y:vy*16.6};
+   return after()}
+  const g=metric(it.nx*W,it.ny*H,m);snap();if(g.d>.35)toCentre([d.id]);else{it.open=!it.open;raise(it);if(it.open&&m.p){it.nx=.5;it.ny=Math.min(it.ny,(m.t+(m.b-m.t)*.3)/H)}}return after()}
+ if(d.type==='focus')return after();
+ if(d.type==='empty'&&!d.moved){const now=e.timeStamp,dbl=lastTap.id==='@'&&now-lastTap.t<380;lastTap={id:'@',t:now};
+  if(dbl){lastTap.id=null;newNote(p.x,p.y)}
+  else if(Object.keys(S.seeds).length){snap();S.seeds={};after()}else if(lensOn&&!lensIn.value)setLens(false)}}
+field.addEventListener('pointerup',up);field.addEventListener('pointercancel',up);
+field.addEventListener('contextmenu',e=>e.preventDefault());
+
+/* ---------- the Find seed: a line for a word; the results are icons on the field ---------- */
+function find(){const s=lensIn.value.trim().toLowerCase(),out=[];if(s.length<2){lensRs.replaceChildren();return}
+ const max=W<700?12:24;for(const k in LIB)for(const i of LIB[k]){if(out.length>=max)break;if(i.text.toLowerCase().includes(s))out.push([k,i])}
+ lensRs.replaceChildren(...out.map(([k,i])=>{const x={kind:k,ref:i.ref},src=pic(x),pc=src?el('img',{src,alt:''}):Object.assign(el('i'),{innerHTML:glyph(x)});
+  const r=el('div',{className:'r',tabIndex:0},pc,el('span',{textContent:i.title}));r.dataset.kind=k;r.dataset.ref=i.ref;r.setAttribute('role','button');
+  const take=()=>{snap();const b=r.getBoundingClientRect(),id=add(k,i.ref),it=S.items[id];it.nx=(b.left+b.width/2)/W;it.ny=(b.top+22)/H;A[id]={x:it.nx*W,y:it.ny*H,s:.3};r.remove();after()};
+  r.onclick=take;r.onkeydown=e=>{if(e.key==='Enter')take()};return r}))}
+lensIn.addEventListener('input',find);
+lensIn.addEventListener('keydown',e=>{if(e.key==='Enter')lensRs.querySelector('.r')?.click();else if(e.key==='Escape')setLens(false);e.stopPropagation()});
+
+/* ---------- files, paste, keys ---------- */
+async function takeFiles(files,at){snap();for(const f of files){
+  if(/json$/.test(f.type)||/\.json$/i.test(f.name)){try{const d=JSON.parse(await f.text());if(d.format==='iow-field-desk/7'&&d.desk?.items){S=d.desk;applyAll();return}}catch{}continue}
+  let id;if(f.type.startsWith('image/')){const k='b'+uid();await putBlob(k,f);id=add('image',k,{title:f.name})}
+  else if(f.type.startsWith('text/')||/\.(md|txt|poml)$/i.test(f.name))id=add('note',null,{title:f.name,body:(await f.text()).slice(0,6000)});
+  if(id&&at){S.items[id].nx=at.x/W;S.items[id].ny=at.y/H}}after()}
 $('#file').onchange=e=>{takeFiles([...e.target.files]);e.target.value=''};
-const typing=()=>{const a=document.activeElement;return !!a&&(a.tagName==='INPUT'||a.isContentEditable)};
-addEventListener('paste',e=>{if(typing())return;const t=e.clipboardData.getData('text/plain');if(e.clipboardData.files.length)takeFiles([...e.clipboardData.files]);else if(t){snap();const id=uid();S.items[id]=/^https?:\S+$/.test(t.trim())?{id,kind:'link',ref:t.trim(),...spot()}:{id,kind:'note',title:'',body:t.slice(0,4000),...spot()};S.sel=id;draw()}});
+field.addEventListener('dragover',e=>e.preventDefault());
+field.addEventListener('drop',e=>{e.preventDefault();const p=pt(e);if(e.dataTransfer.files.length)return takeFiles([...e.dataTransfer.files],p);
+ const u=e.dataTransfer.getData('text/uri-list')||e.dataTransfer.getData('text/plain');if(u){snap();const id=/^https?:/.test(u.trim())?add('link',u.trim()):add('note',null,{body:u});S.items[id].nx=p.x/W;S.items[id].ny=p.y/H;after()}});
+const typing=()=>{const a=document.activeElement;return !!a&&(/INPUT|TEXTAREA/.test(a.tagName)||a.isContentEditable)};
+addEventListener('paste',e=>{if(typing())return;const t=e.clipboardData.getData('text/plain');if(e.clipboardData.files.length)takeFiles([...e.clipboardData.files]);else if(t){snap();/^https?:\S+$/.test(t.trim())?add('link',t.trim()):add('note',null,{body:t});after()}});
+addEventListener('keydown',e=>{const a=document.activeElement,k=e.key.toLowerCase();
+ if(typing()){if(k==='escape')a.blur();return}
+ if((e.ctrlKey||e.metaKey)&&k==='z'){e.preventDefault();return doUndo()}if(e.ctrlKey||e.metaKey||e.altKey)return;
+ const n=a?.closest?.('.it'),sn=a?.closest?.('.seed'),mn=a?.closest?.('.mem'),it=n&&S.items[n.dataset.id],go=k==='enter'||k===' ';
+ if(k==='/'){e.preventDefault();setLens(true)}else if(k==='n'){e.preventDefault();newNote()}else if(k==='g')gather();else if(k==='b')act('bowl');
+ else if(k==='escape'){if(lensOn)setLens(false);else if(Object.keys(S.seeds).length){S.seeds={};after()}}
+ else if(go&&sn){e.preventDefault();const id=sn.dataset.seed;if(id==='find')setLens(!lensOn);else{snap();if(S.seeds[id])delete S.seeds[id];else{S.seeds={};S.seeds[id]={nx:.5,ny:.5}}after()}}
+ else if(go&&mn){e.preventDefault();if(mn._mb.tool)act(mn._mb.tool);else{materialize(mn,{x:mn._x,y:mn._y});after()}}
+ else if(go&&it){e.preventDefault();snap();if(metric(it.nx*W,it.ny*H,metrics()).d>.35)toCentre([it.id]);else it.open=!it.open;after()}
+ else if((k==='delete'||k==='backspace')&&it){snap();goHome(it);after()}
+ else if(k.startsWith('arrow')&&it){e.preventDefault();snap();const s=e.shiftKey?60:14,m=metrics(),q=cl({x:it.nx*W+(k==='arrowleft'?-s:k==='arrowright'?s:0),y:it.ny*H+(k==='arrowup'?-s:k==='arrowdown'?s:0)},m);it.nx=q.x/W;it.ny=q.y/H;after()}});
+field.addEventListener('scroll',()=>{field.scrollLeft=0;field.scrollTop=0});
+function size(){const r=field.getBoundingClientRect();W=Math.max(1,r.width);H=Math.max(1,r.height);gdpr=Math.min(2,devicePixelRatio||1);cv.width=W*gdpr;cv.height=H*gdpr;gctx=cv.getContext('2d');kick()}
+addEventListener('resize',size);
 
-/* ---------- pointer: pull, drop, tap ---------- */
-const OR=$('#or');let d=null;
-const inR=(n,x,y)=>{const r=n.getBoundingClientRect();return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom};
-const itemAt=(x,y,not)=>{let best=null,bd=1e9;for(const id in IT){if(id===not)continue;const r=IT[id].getBoundingClientRect(),dx=x-(r.left+r.width/2),dy=y-(r.top+r.height/2);if(Math.abs(dx)<r.width/2+8&&Math.abs(dy)<r.height/2+8&&Math.hypot(dx,dy)<bd){bd=Math.hypot(dx,dy);best=id}}return best};
-const mark=(x,y)=>{for(const id in IT)IT[id].classList.remove('tgt');for(const z of [room,table,shelf])z.classList.remove('zone-on');if(x==null)return;
- const t=inR(table,x,y)&&itemAt(x,y,d.id);if(t)IT[t].classList.add('tgt');else(inR(room,x,y)?room:inR(shelf,x,y)?shelf:table).classList.add('zone-on')};
-OR.addEventListener('pointerdown',e=>{if(e.button)return;const t=e.target;if(t.closest('input,[contenteditable="true"],a,.lab,.chip'))return;
- const ae=document.activeElement;if(ae&&ae!==document.body)ae.blur();
- const mem=t.closest('.mem'),fam=t.closest('.fam'),it=t.closest('.it');
- if(mem&&mem._mb)d={type:'mem',mb:mem._mb};else if(fam)d={type:'fam',fam:fam.dataset.fam};else if(it)d={type:'it',id:it.dataset.id,src:it};else if(t.closest('#view'))d={type:'rot',r:{...S.rot}};else return;
- d.x=e.clientX;d.y=e.clientY;d.moved=false;d.lift=e.pointerType==='touch'?26:0;OR.setPointerCapture(e.pointerId)});
-OR.addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;if(!d.moved){if(Math.hypot(dx,dy)<7)return;d.moved=true;
-  if(d.type==='mem'&&d.mb.tool){d=null;return}
-  if(d.type==='mem'||d.type==='it'){ghost.replaceChildren(mini(d.type==='it'?S.items[d.id]:d.mb,54));ghost.style.display='block';if(d.type==='it')d.src.classList.add('gone')}}
- if(d.type==='rot'){S.rot.y=clamp(d.r.y+dx*.4,-70,70);S.rot.x=clamp(d.r.x-dy*.3,-40,14);applyRot();return}
- if(d.type==='mem'||d.type==='it'){ghost.style.left=e.clientX+'px';ghost.style.top=(e.clientY-d.lift+20)+'px';mark(e.clientX,e.clientY-d.lift)}});
-function up(e){if(!d)return;const q=d,x=e.clientX,y=e.clientY-(q.moved?q.lift:0);ghost.style.display='none';mark();d=null;
- if(q.type==='rot'){if(q.moved)save();return}
- if(q.type==='fam'){if(q.moved)return;S.fam=S.fam===q.fam?null:q.fam;drawShelf();save();if(S.fam==='find')setTimeout(()=>$('#find')?.focus(),80);return}
- const r=table.getBoundingClientRect(),at={x:clamp((x-r.left)/r.width,.1,.9),y:clamp((y-r.top)/r.height,.22,.84)};
- if(q.type==='mem'){const mb=q.mb;if(mb.tool){if(!q.moved)act(mb.tool);return}
-  if(!q.moved){snap();put(mb);return draw()}
-  if(inR(shelf,x,y))return draw();snap();
-  const t=inR(table,x,y)&&itemAt(x,y),sub=inR(room,x,y)&&S.items[S.sel];
-  if(t||sub)combine(mb.item?S.items[mb.item]:{kind:mb.kind,ref:mb.ref,fam:mb.fam||libBy[mb.kind+'|'+mb.ref]?.fam||0},S.items[t]||sub);
-  else put(mb,inR(table,x,y)?at:null);return draw()}
- if(q.type==='it'){const it=S.items[q.id];if(!it)return draw();
-  if(!q.moved){S.sel=q.id;return draw()}snap();
-  const t=inR(table,x,y)&&itemAt(x,y,q.id),sub=inR(room,x,y)&&S.sel!==q.id&&S.items[S.sel];
-  if(inR(shelf,x,y))store(it);else if(t||sub)combine(it,S.items[t]||sub);
-  else{if(inR(table,x,y))Object.assign(it,at);S.sel=it.id}
-  return draw()}}
-OR.addEventListener('pointerup',up);OR.addEventListener('pointercancel',()=>{if(d){ghost.style.display='none';mark();d=null;draw()}});
-OR.addEventListener('contextmenu',e=>e.preventDefault());
-addEventListener('keydown',e=>{const a=document.activeElement,k=e.key.toLowerCase();if(typing()){if(k==='escape')a.blur();return}
- if((e.ctrlKey||e.metaKey)&&k==='z'){e.preventDefault();return act('undo')}if(e.ctrlKey||e.metaKey||e.altKey)return;
- const c=a?.closest?.('.cell,.it');if((k==='enter'||k===' ')&&c){e.preventDefault();if(c.classList.contains('fam')){S.fam=S.fam===c.dataset.fam?null:c.dataset.fam;draw()}else if(c._mb){if(c._mb.tool)act(c._mb.tool);else{snap();put(c._mb);draw()}}else{S.sel=c.dataset.id;draw()}}
- else if((k==='delete'||k==='backspace')&&c?.dataset.id){snap();store(S.items[c.dataset.id]);draw()}});
-addEventListener('resize',()=>drawRoom());
-
-S=load();if(!S.rot)S.rot={x:-8,y:-18};draw();
-window.__desk={get state(){return S},combine,put,draw};
+fh.innerHTML=IOW.shape('frame');
+S=load();document.documentElement.dataset.edition=S.edition;size();
+window.__desk={get state(){return S},metric:(x,y)=>metric(x,y,metrics()),metrics,add,pos:id=>A[id],seed:id=>SA[id],mem:(s,key)=>{const n=MN[s+'~'+key];return n?{x:n._x,y:n._y}:null},mems:s=>Object.keys(MN).filter(k=>k.startsWith(s+'~')).map(k=>k.split('~')[1]),get size(){return{W,H}}};
 requestAnimationFrame(()=>requestAnimationFrame(()=>{window.__ready=true}));
 })();
 </script></body></html>
