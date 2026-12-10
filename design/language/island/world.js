@@ -67,8 +67,23 @@ const IslandWorld=(()=>{
         }));
       }else{
         const stations={m49:IslandActs.xy(9),m50:IslandActs.xy(10),m51:IslandActs.xy(11),m53:place.porch,m54:IslandActs.xy(18),m55:IslandActs.xy(23),m56:IslandActs.xy(2),m75:place.orchard,m91:place.porch,'v023-17':place.porch,'v023-19':place.porch,'v023-37':place.gate};
-        const at=stations[mark.id] || (rule.profile?[ -4.8+rule.profile.x*3.64,1.22+rule.profile.y*2.08]:IslandActs.xy(19));
+        const at=stations[mark.id] || rule.site || IslandActs.xy(19);
         steps.push(phase(names[actor]+' approaches the work site.',[move(actor,at)],null,()=>{
+          if(rule.commands){
+            const results=[];let stopped=false;
+            for(const cmd of rule.commands){
+              const step=phase(rule.title,[]);
+              step.enter=()=>{
+                if(stopped)return;
+                const report=IslandScoreRunner.execute(cmd,actor,IslandActs.context(g,s),(id,points,onArrival)=>{step.moves.push(move(id,...points));if(onArrival)step.leave=onArrival});
+                if(report===false){stopped=true;results.push(cmd[0]==='restore'?'No saved field named '+cmd[1]+'.':'Requires '+cmd[1]+' portion in stores.')}
+                else results.push(report);
+                g.revision++;status=results.at(-1);result=results.join(' · ');
+              };
+              steps.push(step);
+            }
+            return;
+          }
           g.walk=null;result=rule.action(IslandActs.context(g,s));g.revision++;
           if(g.walk?.length)g.lastWalk=g.walk.slice();
           if(g.walk?.length)steps.push(phase(names[actor]+' follows the working route.',[move(actor,...g.walk.map(IslandActs.xy))]));
@@ -89,7 +104,7 @@ const IslandWorld=(()=>{
       } else if(op==='reverse'){
         const from=s.cargo==='dock'?'dock':'orchard',to=from==='dock'?'orchard':'dock';
         add('Ivo walks to the parcel.',[move('ivo',place[from])]);
-        add('Ivo carries the parcel to the '+(to==='dock'?'jetty.':'orchard.'),[move('ivo',place.fork,place[to])],()=>s.carrier='ivo',()=>{s.cargo=to;s.carrier=null});
+        add('Ivo carries the parcel to the '+(to==='dock'?'jetty.':'orchard.'),[move('ivo',place.fork,place[to])],()=>{s.carrier='ivo';if(s.garden)s.garden.parcelCell=null},()=>{s.cargo=to;s.carrier=null});
         result='Ivo delivered the parcel to the '+(to==='dock'?'jetty':'orchard')+'. The next exchange starts there.';
       } else if(op==='index'){
         const dog=dogName(choice);add('Nell calls '+names[dog]+' by its collar address.',[],()=>{const address=dog+'-collar';s.address=Object.keys(s.actors).find(id=>s.actors[id].address===address);if(s.address)steps[0].moves=[move(s.address,meeting())]});

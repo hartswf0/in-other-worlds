@@ -14,14 +14,14 @@
     const rule=IslandActs.get(selected),def=IOW_DATA.critics[selected.id].definition;
     $('description').textContent=def?def[0]:rule.note;
     $('apply').textContent=rule.title;
-    $('basis').textContent=def?'From the written definition':rule.profile?'Study from the traced cut':'From the printed gloss';
+    $('basis').textContent=def?'From the written definition':rule.commands?'Authored island interpretation':'From the printed gloss';
     $('mark-button').textContent=selected.name+' ▾';$('mark-link').href='periodic.html#'+selected.id;
   }
   function setMark(m){selected=m;controls()}
   setMark(selected);
   function list(){
-    const q=$('find').value.toLowerCase().trim(),found=IOW_MARKS.filter(m=>[m.id,m.name,m.source,IslandWorld.cards[IOW_DATA.critics[m.id].operator][0]].join(' ').toLowerCase().includes(q));
-    document.querySelector('.grid').innerHTML=found.map(m=>'<button data-id="'+m.id+'">'+IOW.markSvg(m,true)+IOW.esc(m.name)+'</button>').join('')||'No matching marks.';
+    const q=$('find').value.toLowerCase().trim(),found=IOW_MARKS.filter(m=>[m.id,m.name,m.source,IslandActs.get(m).title,IslandWorld.cards[IOW_DATA.critics[m.id].operator][0]].join(' ').toLowerCase().includes(q));
+    document.querySelector('.grid').innerHTML=found.map(m=>'<button data-id="'+m.id+'">'+IOW.markSvg(m,true)+IOW.esc(m.name)+'<small>'+IOW.esc(IslandActs.get(m).title)+'</small></button>').join('')||'No matching marks.';
   }
   $('mark-button').onclick=()=>{list();$('picker').showModal()};$('find').oninput=list;
   document.querySelector('.grid').onclick=e=>{const id=e.target.closest('button')?.dataset.id;if(!id)return;setMark(byId.get(id));$('picker').close();const url=new URL(location.href);url.searchParams.set('mark',id);history.replaceState(null,'',url)};
@@ -42,7 +42,7 @@
   $('run-demo').onclick=()=>{if(world.busy)return;world.start($('demo').value,Number($('condition').value)||0,'');$('notes').close();sync()};
   $('history-btn').onclick=()=>{
     const s=world.state;
-    $('state').textContent='Cottage '+(s.door?'open':'closed')+' · '+(s.auto?'collar release':'hand latch')+' · '+s.thresholds+' recorded entries. Parcel: '+(s.carrier||s.cargo)+'.';
+    $('state').textContent='Cottage '+(s.door?'open':'closed')+' · '+(s.auto?'collar release':'hand latch')+' · '+s.thresholds+' recorded entries. Parcel: '+(s.carrier||(s.garden?.parcelCell!=null?'allotment bed '+(s.garden.parcelCell+1):s.cargo))+'.';
     $('log').replaceChildren(...s.receipts.slice().reverse().map(r=>{const li=document.createElement('li');li.textContent=(byId.get(r.mark)?.name||IslandWorld.cards[r.op]?.[0]||r.op)+' · '+r.result;return li}));
     if(!s.receipts.length)$('log').textContent='Completed actions will appear here.';$('notes').showModal();
   };
