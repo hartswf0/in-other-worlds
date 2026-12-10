@@ -48,6 +48,11 @@ const IslandWorld=(()=>{
     const targets=outside(indoors(a)?place.sill:a,indoors(b)?place.sill:b);
     return [...(indoors(a)?[place.sill]:[]),...targets,...(indoors(b)?[b]:[])];
   }
+  function site(mark){
+    const rule=IslandActs.get(mark);
+    const stations={m49:IslandActs.xy(9),m50:IslandActs.xy(10),m51:IslandActs.xy(11),m53:place.porch,m54:IslandActs.xy(18),m55:IslandActs.xy(23),m56:IslandActs.xy(2),m75:place.orchard,m91:place.porch,'v023-17':place.porch,'v023-19':place.porch,'v023-37':place.gate};
+        return stations[mark.id] || rule.site || IslandActs.xy(19);
+  }
   function engine(state=initial()){
     let s=state,run=null,backup=null,status='Tap an islander to follow. Drag the island to orbit.';
     const move=(id,...points)=>({id,points});
@@ -66,8 +71,7 @@ const IslandWorld=(()=>{
           else result='Dot found no reachable forage and stopped at the allotment gate.';
         }));
       }else{
-        const stations={m49:IslandActs.xy(9),m50:IslandActs.xy(10),m51:IslandActs.xy(11),m53:place.porch,m54:IslandActs.xy(18),m55:IslandActs.xy(23),m56:IslandActs.xy(2),m75:place.orchard,m91:place.porch,'v023-17':place.porch,'v023-19':place.porch,'v023-37':place.gate};
-        const at=stations[mark.id] || rule.site || IslandActs.xy(19);
+        const at=site(mark);
         steps.push(phase(names[actor]+' approaches the work site.',[move(actor,at)],null,()=>{
           if(rule.commands){
             const results=[];let stopped=false;
@@ -153,7 +157,16 @@ const IslandWorld=(()=>{
     }
     function advance(){
       run.index++;
-      if(run.index===run.steps.length){status=run.finish();s.receipts.push({op:run.op,mark:run.mark,result:status});s.receipts=s.receipts.slice(-32);run=null;return}
+      if(run.index===run.steps.length){
+        const g=s.garden;
+        if(g&&['mark','graze'].includes(run.op)){
+          const before=backup.garden||IslandActs.garden();g.inscriptions||=Array(40).fill(null);
+          g.tiles.forEach((material,i)=>{
+            if(material!==before.tiles[i]||g.remaining[i]!==before.remaining[i])
+              g.inscriptions[i]=run.op==='mark'?run.mark:null;
+          });g.revision++;
+        }
+        status=run.finish();s.receipts.push({op:run.op,mark:run.mark,result:status});s.receipts=s.receipts.slice(-32);run=null;return}
       const p=run.steps[run.index];status=p.text;p.enter?.();run.elapsed=0;
       run.paths=p.moves.map(m=>{let at=s.actors[m.id].p;const pts=[];for(const target of m.points){pts.push(...route(at,target));at=target}return {id:m.id,pts}});
     }
@@ -172,9 +185,11 @@ const IslandWorld=(()=>{
       if(run.track&&distance(s.trail.at(-1),s.actors.ivo.p)>.31)s.trail.push([...s.actors.ivo.p]);
       if(run.elapsed>=.62&&run.paths.every(p=>!p.pts.length)){run.steps[run.index].leave?.();advance()}
     }
-    return {act,start,tick,get state(){return s},get busy(){return !!run},get status(){return status},get canUndo(){return !!backup},
+    return {act,start,tick,get before(){return backup},get subject(){
+      const m=run?.paths.find(p=>p.pts.length);return m?{id:m.id,point:m.pts.at(-1)}:null
+    },get state(){return s},get busy(){return !!run},get status(){return status},get canUndo(){return !!backup},
       undo(){if(!backup)return;s=backup;backup=null;run=null;status='Restored the island to before the last action.'}};
   }
-  return {engine,initial,cards,place,names};
+  return {engine,site,initial,cards,place,names};
 })();
 if(typeof module!=='undefined')module.exports=IslandWorld;

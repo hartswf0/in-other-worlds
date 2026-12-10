@@ -29,9 +29,23 @@ function islandScene(canvas){
     const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pts,3));g.setAttribute('color',new T.Float32BufferAttribute(colors,3));g.computeVertexNormals();scene.add(new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide})));
   }
   landLayer(-.18,-.68,1.05,1.10,0xdcc595,0xb9a479);landLayer(0,-.18,1,1.025,0x92a663,0x8e925b);
-  box(0x72afad,0,-.76,0,160,.1,160);
-  const waves=group(scene);
-  for(let i=0;i<115;i++){const x=(rand()-.5)*42,z=(rand()-.5)*35;if((x/9)**2+(z/7)**2<1)continue;box(0xb4d8ca,x,-.69,z,.18+rand()*.7,.016,.038,waves)}
+  const tide=new T.ShaderMaterial({
+    uniforms:{time:{value:0}},
+    vertexShader:`varying vec2 sea;void main(){vec4 p=modelMatrix*vec4(position,1.);sea=p.xz;gl_Position=projectionMatrix*viewMatrix*p;}`,
+    fragmentShader:`varying vec2 sea;uniform float time;
+      void main(){
+        float r=length(sea/vec2(8.35,6.2)),a=atan(sea.y/6.2,sea.x/8.35);
+        float coast=r-(1.+.038*sin(3.*a)+.052*cos(5.*a));
+        float w=sin(sea.x*2.8+sea.y*4.5-time*1.4+.7*sin(sea.y*1.9))+.5*sin(sea.x*5.1-sea.y*2.+time);
+        vec3 c=mix(vec3(.055,.22,.26),vec3(.29,.64,.60),exp(-max(0.,coast)*1.6));
+        float surf=1.-smoothstep(.014,.036,abs(coast-.135-.023*sin(a*28.-time)));
+        float chart=pow(max(0.,cos(coast*40.)),18.)*exp(-max(0.,coast)*2.);
+        c+=.045*w+vec3(.28,.30,.24)*(surf+chart*.32)+.085*smoothstep(.85,1.45,w);
+        gl_FragColor=vec4(c,1.);
+      }`
+  });
+  const ocean=new T.Mesh(new T.PlaneGeometry(240,240),tide);
+  ocean.rotation.x=-Math.PI/2;ocean.position.y=-.73;scene.add(ocean);
   for(let i=0;i<48;i++){const [x,z]=shore[(rand()*72)|0];rock(0x8e9485,x*1.03,-.32,z*1.04,.18+rand()*.5,.15+rand()*.24,.15+rand()*.32,null,0,rand()*3)}
   function path(a,b,width=.57){
     const dx=b[0]-a[0],dz=b[1]-a[1];box(0xcab588,(a[0]+b[0])/2,.013,(a[1]+b[1])/2,width,.021,Math.hypot(dx,dz),null,0,Math.atan2(dx,dz));
@@ -102,53 +116,84 @@ function islandScene(canvas){
   person('nell',0xbc5a40,0xbd8666);person('ivo',0x436e85,0x986e55);animal('pip',false,0xa9663b);animal('moss',false,0x4d5145);animal('dot',true,0xe3d9ba);animal('fern',true,0xcdbf9d);
   for(const fig of Object.values(figures))orb(0x788557,0,.025,0,.37,.012,.36,fig.root);
   for(const {type,c,items} of batch.values()){const mesh=new T.InstancedMesh(geo[type],mat(c),items.length);items.forEach((m,i)=>mesh.setMatrixAt(i,m));scene.add(mesh)}
+  const marks=new Map(IOW_MARKS.map(m=>[m.id,m])),inks=new Map();
+  function printedInk(id){
+    if(inks.has(id))return inks.get(id);
+    const sheet=document.createElement('canvas');sheet.width=sheet.height=96;
+    const ctx=sheet.getContext('2d');ctx.scale(.5,.5);ctx.fillStyle='#f8efd3';
+    for(const path of marks.get(id).paths)if(path)ctx.fill(new Path2D(path),'evenodd');
+    const material=new T.MeshBasicMaterial({map:new T.CanvasTexture(sheet),transparent:true,opacity:.94,depthWrite:false});
+    inks.set(id,material);return material;
+  }
+  const paper=new T.PlaneGeometry(.42,.42),blank=new T.MeshBasicMaterial();
   const beds=Array.from({length:40},(_,i)=>{
     const p=IslandActs.xy(i),root=group(scene);root.position.set(p[0],.035,p[1]);
     const earth=box(0xa38d61,0,0,0,.49,.045,.49,root);
     const material=box(0x76974d,0,.1,0,.32,.19,.3,root);
     const sprout=rock(0x6e9046,0,.27,0,.20,.24,.18,root);
-    return {root,earth,material,sprout};
+    const print=new T.Mesh(paper,blank);print.rotation.x=-Math.PI/2;print.position.y=.8;print.visible=false;root.add(print);
+    return {root,earth,material,sprout,print};
   });
   const stains={soil:0xa79065,core:0x776449,furrow:0x8e714e,water:0x64a8ac,channel:0x83a697,path:0xd2bd89,void:0x665c48};
   const solids={crop:[0x748e48,.24,.15,.24],orchard:[0x73543e,.1,.32,.1],fence:[0xa58459,.46,.43,.09],stake:[0xbc6750,.08,.55,.08],bridge:[0xbc9b72,.46,.12,.40],mould:[0x9c5f41,.40,.23,.30],cast:[0xcd9a6a,.31,.13,.26]};
+  const untouched=IslandActs.garden();
   let lastGarden=null,lastRevision=-1;
   const prints=new T.InstancedMesh(geo.ball,mat(0x916d47),160);prints.count=0;scene.add(prints);
   const ring=new T.Mesh(new T.RingGeometry(.36,.43,32),new T.MeshBasicMaterial({color:0xffcb6f,side:T.DoubleSide}));ring.rotation.x=-Math.PI/2;scene.add(ring);
   const birds=Array.from({length:4},()=>{const g=group(scene);for(const side of [-1,1])box(0xf6ead1,side*.12,0,0,.28,.035,.08,g,0,0,side*.25);return g});
   let yaw=.42,pitch=.61,zoom=1,drag=null,pressed=null,follow=null,prevTrace='',w=0,h=0;
+  const eye=new T.PerspectiveCamera(55,1,.07,180);
+  let mode='orbit',activeCamera=camera,focusPoint=null,worker='ivo';
+  function setMode(value){mode=value;follow=null;zoom=1;document.getElementById('overview').hidden=true}
   const target=new T.Vector3(0,.45,0),wish=target.clone(),ray=new T.Raycaster();
   Object.entries(figures).forEach(([id,f])=>{f.root.userData.islander=id});
-  function overview(){follow=null;zoom=1;document.getElementById('overview').hidden=true}
+  function overview(){setMode('orbit');follow=null;zoom=1;document.getElementById('overview').hidden=true}
   canvas.addEventListener('pointerup',e=>{
     if(!pressed||Math.hypot(e.clientX-pressed[0],e.clientY-pressed[1])>7)return;
-    const r=canvas.getBoundingClientRect();ray.setFromCamera(new T.Vector2(2*(e.clientX-r.left)/r.width-1,1-2*(e.clientY-r.top)/r.height),camera);
+    const r=canvas.getBoundingClientRect();ray.setFromCamera(new T.Vector2(2*(e.clientX-r.left)/r.width-1,1-2*(e.clientY-r.top)/r.height),activeCamera);
     const hit=ray.intersectObjects(Object.values(figures).map(f=>f.root),true)[0];if(!hit)return;
     let o=hit.object;while(o&&!o.userData.islander)o=o.parent;if(!o)return;
-    follow=o.userData.islander;zoom=Math.max(zoom,1.7);const button=document.getElementById('overview');button.textContent=IslandWorld.names[follow]+' · Zoom out to island';button.hidden=false;
+    document.querySelector('[data-mode=orbit]').click();follow=o.userData.islander;zoom=Math.max(zoom,1.7);const button=document.getElementById('overview');button.textContent=IslandWorld.names[follow]+' · Zoom out to island';button.hidden=false;
   });
   canvas.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];pressed=drag.slice();canvas.setPointerCapture(e.pointerId)});
   canvas.addEventListener('pointermove',e=>{if(!drag)return;yaw-=(e.clientX-drag[0])*.008;pitch=Math.min(1.18,Math.max(.29,pitch+(e.clientY-drag[1])*.006));drag=[e.clientX,e.clientY]});
   for(const ev of ['pointerup','pointercancel'])canvas.addEventListener(ev,()=>drag=null);
   function changeZoom(delta){zoom=Math.max(.75,Math.min(2.1,zoom+delta))}
   canvas.addEventListener('wheel',e=>{e.preventDefault();changeZoom(-Math.sign(e.deltaY)*.12)},{passive:false});
-  return {changeZoom,overview,draw(s,t){
+  return {changeZoom,overview,setMode,setFocus(p,id){focusPoint=p;worker=id},
+    projectFocus(){if(!focusPoint)return null;const v=new T.Vector3(focusPoint[0],.25,focusPoint[1]).project(activeCamera);
+      return v.z<1&&v.z>-1?[(v.x+1)*w/2,(1-v.y)*h/2]:null},
+    draw(s,t,clip=null,reference=s){
     if(canvas.clientWidth!==w||canvas.clientHeight!==h){w=canvas.clientWidth;h=canvas.clientHeight;renderer.setSize(w,h,false)}
     const aspect=w/Math.max(1,h),half=Math.max(5.6,9.15/aspect)/zoom;
     camera.left=-half*aspect;camera.right=half*aspect;camera.top=half;camera.bottom=-half;camera.updateProjectionMatrix();
-    if(follow){const [x,z]=s.actors[follow].p;wish.set(x,.65,z)}else wish.set(0,.45,0);
-    target.lerp(wish,.12);
+    if(follow){const [x,z]=reference.actors[follow].p;wish.set(x,.65,z)}else wish.set(0,.45,0);
+    if(!clip||clip[0]===0)target.lerp(wish,.12);
     camera.position.set(28*Math.sin(yaw)*Math.cos(pitch),28*Math.sin(pitch),28*Math.cos(yaw)*Math.cos(pitch)).add(target);camera.lookAt(target);
-    const garden=s.garden;
+    activeCamera=camera;
+    if(mode==='chart'){camera.up.set(0,0,-1);camera.position.set(0,28,.001);camera.lookAt(0,0,0)}
+    else camera.up.set(0,1,0);
+    if(mode==='field'&&focusPoint){
+      const person=reference.actors[worker].p;
+      const x=(person[0]+focusPoint[0])*.5,z=(person[1]+focusPoint[1])*.5;
+      const distance=Math.max(3.4,Math.hypot(person[0]-focusPoint[0],person[1]-focusPoint[1])*.65+2.5)/zoom;
+      eye.aspect=aspect;eye.updateProjectionMatrix();eye.position.set(x+Math.sin(yaw)*distance,1.5+pitch*distance*.45,z+Math.cos(yaw)*distance);
+      eye.lookAt(x,.53,z);activeCamera=eye;
+    }
+    const garden=s.garden||untouched;
     if(garden!==lastGarden||garden?.revision!==lastRevision){
       lastGarden=garden;lastRevision=garden?.revision;
-      beds.forEach(({root,earth,material,sprout},i)=>{
+      beds.forEach(({root,earth,material,sprout,print},i)=>{
         root.visible=!!garden;if(!garden)return;
+        const ink=garden.inscriptions?.[i];print.userData.mark=ink;
+        if(ink&&marks.has(ink))print.material=printedInk(ink);
         const v=garden.tiles[i],solid=solids[v];earth.material=mat(stains[v]||0xa58a60);material.visible=!!solid;
         if(solid){material.material=mat(solid[0]);material.scale.set(solid[1],solid[2],solid[3]);material.position.y=solid[2]/2}
         sprout.visible=v==='orchard'||v==='crop';sprout.position.y=v==='orchard'?.5:.2;
         const k=v==='orchard'?1.4:Math.max(.2,garden.remaining[i]);sprout.scale.set(.14*k,.16*k,.15*k);
       });
     }
+    for(const {print} of beds)print.visible=mode==="chart"&&!!print.userData.mark;
     const indoors=Object.values(s.actors).some(a=>a.p[0]>-3.85&&a.p[0]<-.15&&a.p[1]<-.3&&a.p[1]>-3.95);
     roof.visible=front.visible=!(indoors||s.shutter);shutter.rotation.y=s.shutter?1.45:0;door.rotation.y=s.door?-1.55:0;
     for(const [i,[id,a]] of Object.entries(s.actors).entries()){
@@ -164,7 +209,10 @@ function islandScene(canvas){
     sign.rotation.y=s.sign==='orchard'?Math.PI:.65;bell.rotation.z=s.signal?.mode==='bell'?Math.sin(t*12)*.39:0;
     ring.visible=!!s.address;if(s.address){const p=s.actors[s.address].p;ring.position.set(p[0],.085,p[1])}
     const signature=s.trail.length+'/'+s.trail.at(-1);if(signature!==prevTrace){prevTrace=signature;prints.count=Math.min(160,s.trail.length);s.trail.slice(0,160).forEach(([x,z],i)=>{matrix.position.set(x+(.5-i%2)*.14,.048,z);matrix.scale.set(.07,.02,.13);matrix.rotation.set(0,.6,0);matrix.updateMatrix();prints.setMatrixAt(i,matrix.matrix)});prints.instanceMatrix.needsUpdate=true;prints.computeBoundingSphere()}
-    waves.position.x=Math.sin(t*.44)*.14;birds.forEach((g,i)=>{const a=t*.17+i*.51;g.position.set(-4+Math.sin(a)*2.6,3.7+i*.25,-4+Math.cos(a)*2.5);g.rotation.y=a;g.rotation.z=Math.sin(t*3+i)*.19});
-    renderer.render(scene,camera);
+    tide.uniforms.time.value=t;birds.forEach((g,i)=>{const a=t*.17+i*.51;g.position.set(-4+Math.sin(a)*2.6,3.7+i*.25,-4+Math.cos(a)*2.5);g.rotation.y=a;g.rotation.z=Math.sin(t*3+i)*.19});
+    renderer.setScissorTest(!!clip);
+    if(clip)renderer.setScissor(clip[0]*w,0,(clip[1]-clip[0])*w,h);
+    renderer.render(scene,activeCamera);
+    renderer.setScissorTest(false);
   }};
 }
