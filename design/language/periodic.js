@@ -54,7 +54,7 @@ function inspect(){
   document.querySelector('#address').textContent=mark.id+' · '+mark.source+' · '+mark.role;
   let body='<div class="specimen">'+IOW.markSvg(mark,false)+'</div><h2 id="name">'+esc(mark.name)+'</h2><p>'+esc(families[plate.family-1])+' / '+esc(ops[op].name)+'</p>';
   if(mark.gloss)body+='<p><i>'+esc(mark.gloss)+'</i></p>';
-  body+='<p>'+link('plates/'+mark.source+'.html',mark.source+' · '+plate.title)+' · '+link('marks.html#'+mark.id,'Inspect movement')+' · '+link('fovea.html?mark='+mark.id,'Sculpt in Fovea')+'</p>';
+  body+='<p>'+link('plates/'+mark.source+'.html',mark.source+' · '+plate.title)+' · '+link('marks.html#'+mark.id,'Inspect movement')+' · '+link('island.html?mark='+mark.id,'Act on the island')+' · '+link('fovea.html?mark='+mark.id,'Sculpt in Fovea')+'</p>';
   body+='<h3>Documented instrument connections</h3>';
   if(edges.documented.length){
     if(edges.deed)body+='<p>'+esc(edges.deed)+' '+link('../../experiments/eight-deeds.html','Play Eight Deeds')+'</p>';
