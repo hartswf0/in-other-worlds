@@ -118,66 +118,6 @@ const IslandActs=(()=>{
   workshop(39,'Refit the planting stamp for trees','ivo',({g,set})=>{set([8],'mould');g.rule='orchard';g.seedStride=2;return 'The stamp now places trees on alternating plots.'});
   workshop(40,'Try the other food source','nell',({g})=>{const foods=all.filter(i=>g.tiles[i]==='crop');const k=foods.find(i=>i!==harvest(g).eat);if(k===undefined)return 'No second crop exists.';g.walk=[k];return 'Nell visited the crop that Dot’s first-choice route would miss.'});
 
-  // For unglossed editions the left/right and vertical mass of the actual cut
-  // determine placement, planting density, gate position and walking order.
-  const studies=[
-    [/threshold|door|portal|arch|passage|cut|house of rules/i,'Set an entrance','ivo','gate'],
-    [/ladder|climb|bridge|splice|across/i,'Lay a crossing','ivo','bridge'],
-    [/optic|lens|view|camera|eye|watch|revelation|facet/i,'Survey a bed and mark the best forage','nell','survey'],
-    [/loop|refrain|repeat|orbit|circle|vortex|recurs/i,'Work a returning circuit','ivo','loop'],
-    [/water|weather|current|wave|sea|fluid|thermal|flow|stream/i,'Route irrigation through a bed','ivo','water'],
-    [/film|video|sequence|playback|rec$|stanza/i,'Visit plots as an ordered shot list','nell','sequence'],
-    [/line variation|path|route|board position|controller|play|pursuit/i,'Set a traversable course','ivo','path'],
-    [/archive|database|specimen|register|inventory|annotat|wordmark|letter|text|title|masthead/i,'Sample and register a harvest','nell','sample'],
-    [/branch|otherwise|altern|subjunct|variation|variant|fork|divid/i,'Choose between two sowing sites','nell','branch'],
-    [/layer|overlap|strata|palimpsest|nested|cluster|room/i,'Plant a second layer beside an existing bed','nell','layer'],
-    [/build|construction|code|make|tool|system|institution|rule/i,'Fit a planting tool to the next sowing','ivo','tool'],
-    [/shelter|world|terrarium|globe|planet|sphere|habitat/i,'Enclose a grazing habitat','ivo','enclose'],
-    [/mirror|reflect|negative|repulsion|wedge|shift|revers/i,'Exchange the contents of two beds','nell','exchange'],
-    [/swarm|network|constellation|signal|encounter|inhabitant/i,'Call the flock to a feeding station','nell','feed']
-  ];
-  const base={evidence:'sample',reverse:'exchange',index:'survey',facet:'survey',door:'gate',branch:'branch',translate:'bridge',return:'tool',compare:'sample',register:'sample',sequence:'sequence'};
-  const verbs={sample:'Measure the standing crop',exchange:'Exchange two plots',survey:'Survey a food source',gate:'Set a field gate',branch:'Choose a planting site',bridge:'Build a crossing',tool:'Set the tool for the next planting',sequence:'Walk a survey transect'};
-  const cache=new Map(),canvas=document.createElement('canvas');canvas.width=canvas.height=96;
-  const ctx=canvas.getContext('2d',{willReadFrequently:true});
-  function profile(m){
-    ctx.clearRect(0,0,96,96);ctx.save();ctx.scale(.5,.5);
-    for(const path of m.paths)if(path)ctx.fill(new Path2D(path),'evenodd');ctx.restore();
-    const bytes=ctx.getImageData(0,0,96,96).data;let mass=0,xsum=0,ysum=0;
-    const bands=Array(8).fill(0);
-    for(let i=0;i<9216;i++){const a=bytes[i*4+3]/255,x=i%96,y=Math.floor(i/96);mass+=a;xsum+=a*x;ysum+=a*y;bands[Math.floor(x/12)]+=a}
-    const x=xsum/Math.max(1,mass)/95,y=ysum/Math.max(1,mass)/95,cover=mass/9216;
-    return {x,y,cover,bands:bands.map(n=>n/1152)};
-  }
-  function makeStudy(m){
-    const v=profile(m),spec=studies.find(r=>r[0].test(m.name)),kind=spec?.[3]||base[IOW_DATA.critics[m.id].operator];
-    const title=spec?.[1]||verbs[kind],actor=spec?.[2]||'ivo';
-    const cx=Math.min(7,Math.floor(v.x*8)),cy=Math.min(4,Math.floor(v.y*5)),k=cy*8+cx;
-    const order=v.bands.map((n,i)=>[n,i]).sort((a,b)=>b[0]-a[0]).map(([n,i])=>Math.min(4,Math.floor(n*5))*8+i);
-    const width=1+Math.floor(5*v.cover),density=Math.round(100*v.cover);
-    const note='Island study from the traced cut: '+density+'% ink, balance '+Math.round(v.x*100)+'% across / '+Math.round(v.y*100)+'% down. The balance locates bed '+(k+1)+'; ink in eight vertical bands ranks the working sites.';
-    function action({g,s,set}){
-      const primary=order[0],secondary=order[1],target=order.slice(0,width+1);
-      g.workSite=k;g.rate=v.cover;
-      switch(kind){
-        case 'gate':set(all.filter(i=>i%8===cx),'fence');set([k],'bridge');g.walk=[k];return 'A single opening through column '+(cx+1)+' admits animals at bed '+(k+1)+'.';
-        case 'bridge':set(all.filter(i=>Math.floor(i/8)===cy),'water');set([k,primary],'bridge');g.walk=[k];return 'Ivo bridged the new channel at bed '+(k+1)+'.';
-        case 'water':set(target,'water');set(target.map(i=>(i+8)%N),'crop');return target.length+' basins received water; the adjoining beds grew forage.';
-        case 'survey':{const found=target.filter(i=>g.tiles[i]==='crop');g.observations=found;g.walk=target;g.perch=k;return 'Nell inspected '+target.length+' sites and located '+found.length+' forage beds.'}
-        case 'loop':g.walk=[k,...target,k];set(target,'furrow');return 'Ivo returned to his starting bed after cultivating '+target.length+' sites.';
-        case 'sequence':g.walk=[...order];set([order.at(-1)],'stake');return 'Nell walked the eight ranked beds. The last observation is staked.';
-        case 'path':g.walk=[entry,...target,k];set(g.walk,'path');return 'Ivo cleared a course from the gate through '+target.length+' selected beds.';
-        case 'sample':{g.walk=[k,primary];let amount=0;for(const i of target){if(g.tiles[i]==='crop'){const take=g.remaining[i]*v.cover;g.remaining[i]-=take;amount+=take}else if(g.tiles[i]==='soil'){g.tiles[i]='core';g.remaining[i]=1-v.cover}}g.stock+=amount;g.sample={cell:k,portion:v.cover,yield:amount};return 'The harvest sample took '+density+'% portions from '+target.length+' candidate beds. Yield: '+amount.toFixed(2)+'.'}
-        case 'branch':{const dest=g.tiles[primary]==='soil'?primary:secondary;set([dest],g.rule);g.walk=[dest];return 'Nell planted bed '+(dest+1)+' after checking the first candidate.'}
-        case 'layer':set([k],'orchard');set(target.filter(i=>i!==k),'crop');return 'A tree at bed '+(k+1)+' and an understorey of forage occupy adjacent plots.';
-        case 'tool':g.rule=v.x>.5?'orchard':'furrow';g.seedStride=width;set([k],'mould');return 'The tool uses '+g.rule+' at an interval of '+width+' on the next sowing.';
-        case 'enclose':set(all.filter(i=>Math.abs(i%8-cx)+Math.abs(Math.floor(i/8)-cy)===2),'fence');set([k],'crop');return 'The fence redirects grazing around a new food bed.';
-        case 'exchange':{const other=k===primary?secondary:primary;[g.tiles[k],g.tiles[other]]=[g.tiles[other],g.tiles[k]];g.walk=[k,other];return 'Nell exchanged the material at beds '+(k+1)+' and '+(other+1)+'.'}
-        case 'feed':set(target,'crop');s.address=v.x>.5?'moss':'pip';g.shepherd=s.address;return 'Fresh forage and a named sheepdog are ready for the grazing test.';
-      }
-    }
-    return {title,actor,action,note,profile:v};
-  }
-  function get(m){if(authored.has(m.id))return authored.get(m.id);if(!cache.has(m.id))cache.set(m.id,makeStudy(m));return cache.get(m.id)}
+  function get(m){return authored.get(m.id)||IslandScoreRunner.get(m)}
   return {get,garden,context,harvest,xy,entry};
 })();
