@@ -54,6 +54,29 @@ const IslandWorld=(()=>{
     const phase=(text,moves=[],enter=null,leave=null)=>({text,moves,enter,leave});
     const meeting=()=>indoors(s.actors.nell.p)?place.porch:[s.actors.nell.p[0]+.55,s.actors.nell.p[1]+.55];
     const dogName=c=>c===1?'moss':'pip';
+    function act(mark,graze=false){
+      if(run)return false;
+      backup=copy(s);const g=s.garden||(s.garden=IslandActs.garden());
+      const rule=IslandActs.get(mark), actor=rule.actor, steps=[];let result='';
+      if(graze){
+        const test=IslandActs.harvest(g),paths=[move('dot',IslandActs.xy(IslandActs.entry),...test.route.map(IslandActs.xy))];
+        if(g.shepherd)paths.push(move(g.shepherd,IslandActs.xy(IslandActs.entry)));
+        steps.push(phase('Dot tests the walkable beds for forage.',paths,null,()=>{
+          if(test.eat>=0){const eaten=g.remaining[test.eat];g.tiles[test.eat]='soil';g.remaining[test.eat]=0;g.revision++;result='Dot reached bed '+(test.eat+1)+' and ate '+eaten.toFixed(2)+' portions of forage.'}
+          else result='Dot found no reachable forage and stopped at the allotment gate.';
+        }));
+      }else{
+        const stations={m49:IslandActs.xy(9),m50:IslandActs.xy(10),m51:IslandActs.xy(11),m53:place.porch,m54:IslandActs.xy(18),m55:IslandActs.xy(23),m56:IslandActs.xy(2),m75:place.orchard,m91:place.porch,'v023-17':place.porch,'v023-19':place.porch,'v023-37':place.gate};
+        const at=stations[mark.id] || (rule.profile?[ -4.8+rule.profile.x*3.64,1.22+rule.profile.y*2.08]:IslandActs.xy(19));
+        steps.push(phase(names[actor]+' approaches the work site.',[move(actor,at)],null,()=>{
+          g.walk=null;result=rule.action(IslandActs.context(g,s));g.revision++;
+          if(g.walk?.length)g.lastWalk=g.walk.slice();
+          if(g.walk?.length)steps.push(phase(names[actor]+' follows the working route.',[move(actor,...g.walk.map(IslandActs.xy))]));
+        }));
+      }
+      run={steps,index:-1,op:graze?'graze':'mark',mark:mark.id,finish:()=>result,track:false,racing:false};
+      advance();return true;
+    }
     function start(op,choice=0,mark=''){
       if(run||!cards[op])return false;
       backup=copy(s);const steps=[];let result='';const add=(...args)=>steps.push(phase(...args));
@@ -134,7 +157,7 @@ const IslandWorld=(()=>{
       if(run.track&&distance(s.trail.at(-1),s.actors.ivo.p)>.31)s.trail.push([...s.actors.ivo.p]);
       if(run.elapsed>=.62&&run.paths.every(p=>!p.pts.length)){run.steps[run.index].leave?.();advance()}
     }
-    return {start,tick,get state(){return s},get busy(){return !!run},get status(){return status},get canUndo(){return !!backup},
+    return {act,start,tick,get state(){return s},get busy(){return !!run},get status(){return status},get canUndo(){return !!backup},
       undo(){if(!backup)return;s=backup;backup=null;run=null;status='Restored the island to before the last action.'}};
   }
   return {engine,initial,cards,place,names};
