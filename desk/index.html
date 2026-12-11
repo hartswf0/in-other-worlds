@@ -34,7 +34,16 @@ a{color:var(--focus)}:focus-visible{outline:2px solid var(--focus);outline-offse
 .lab.OBSERVED{background:#17705c;color:#fff}.lab.INFERRED{background:#8a5a00;color:#fff}.lab.SYNTHESIZED{background:#5a3d8a;color:#fff}.lab.ENACTED{background:#1d4f8f;color:#fff}.lab.UNKNOWN{background:#b8392b;color:#fff}
 .rule{font:11px/1.3 var(--mono);color:var(--muted)}
 /* A family is a window. Its members are on its face. */
-.card.fam{padding:10px;gap:6px;border-top:3px solid var(--fc)}.card.fam h3{font-size:14px}
+.card.fam{padding:10px;gap:6px;border-top:3px solid var(--fc)}.card.fam h3{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mb.sl{width:120px;border-left:3px solid var(--fc)}.mb.sl .g{width:112px}.mb.sl span{max-width:112px}.mb.sl .g.txt{font-size:8px;line-height:1.15}
+.gly .num{width:100%;height:100%;display:grid;place-items:center;font:700 150px var(--mono);color:var(--ink);background:var(--sheet);border:14px solid var(--ink);border-bottom:34px solid var(--fc);box-sizing:border-box}
+/* A slip. Each block is a part. A part comes out as a note. */
+.card.slip{border-top:3px solid var(--fc);gap:6px}.card.slip h3{font-size:14px;font-style:normal;font-family:var(--sans);font-weight:700;line-height:17px;max-height:51px;overflow:hidden}
+.card.slip .srcl{font:10.5px/14px var(--mono);color:var(--muted);max-height:28px;overflow:hidden;flex:none}.card.slip h3,.card.slip p,.sps{flex:none}
+.sps{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.sp{border:1px solid var(--hair);border-radius:3px;padding:2px 5px;height:36px;box-sizing:border-box;flex:none;overflow:hidden;cursor:grab;font:10px/11px var(--serif);color:var(--soft);background:var(--ground)}.sp b{display:block;font:700 8px var(--mono);letter-spacing:.05em;color:var(--ink)}
+.sp.pass{height:118px;font-size:12.5px;line-height:1.32;color:var(--ink);white-space:pre-wrap}
+.nb.long{font-size:12px;line-height:16px}.nb{overflow:hidden}.rule{flex:none;overflow-wrap:anywhere}.card.note .lab{margin-top:0;flex:none}
 .mbs{display:flex;flex-wrap:wrap;gap:4px;align-content:flex-start}
 .mb{width:58px;display:grid;justify-items:center;gap:1px;cursor:grab;padding:2px 0;border-radius:3px}.mb:active{background:var(--hair)}
 .mb .g{width:40px;height:40px;display:grid;place-items:center;overflow:hidden}.mb .g .iow-lego{width:100%;height:100%}.mb .g img{width:100%;height:100%;object-fit:cover;border-radius:2px}
@@ -44,7 +53,7 @@ a{color:var(--focus)}:focus-visible{outline:2px solid var(--focus);outline-offse
 /* A row and a room. */
 .rowm{display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:6px 0;align-items:center}
 .part{width:78px;height:78px;flex:none;display:grid;place-items:center;cursor:grab}.part .iow-lego{width:100%;height:100%}.part img{width:100%;height:100%;object-fit:cover;border-radius:3px;pointer-events:none}
-.part.txt{font:10px/1.2 var(--serif);text-align:left;padding:5px;background:var(--sheet);border:1px solid var(--hair);border-radius:3px;overflow:hidden;white-space:pre-wrap;place-items:start}
+.part.txt{width:132px;height:96px;font:10px/1.2 var(--serif);text-align:left;padding:5px;background:var(--sheet);border:1px solid var(--hair);border-radius:3px;overflow:hidden;white-space:pre-wrap;place-items:start}
 .arr{width:24px;height:24px;flex:none;opacity:.55}.arr .iow-lego{width:100%;height:100%}
 .roomf{pointer-events:none}.roomf .wall,.roomf .stand,.roomf .foot{pointer-events:auto}
 .roomf .foot{position:absolute;left:0;right:0;bottom:0;display:flex;gap:6px;align-items:center;font-size:11.5px;color:var(--soft)}
@@ -75,8 +84,9 @@ a{color:var(--focus)}:focus-visible{outline:2px solid var(--focus);outline-offse
 (async()=>{'use strict';
 const $=s=>document.querySelector(s),el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k.filter(x=>x!=null&&x!==false));return e};
 const KEY='iow_field_desk_v8',LABELS=['','OBSERVED','INFERRED','SYNTHESIZED','ENACTED','UNKNOWN'],HOLDS=['frame','circle','hex','door','grid'],MADE=/note|mol|image|link/;
+const HEADF=/^(ID|TITLE)$/,PER=17,SLIPSRC='https://hartswf0.github.io/slipcase/';
 const BASE={mark:[240,318],shape:[176,214],op:[176,236],plate:[250,292],shot:[244,286],scion:[250,214],image:[230,206],link:[220,70]};
-const GLYPH={note:'letter',shot:'film',plate:'frame',image:'circle',scion:'line',link:'door',mol:'arrow'};
+const GLYPH={note:'letter',shot:'film',plate:'frame',image:'circle',scion:'line',link:'door',mol:'arrow',slip:'letter+double'};
 const EFFECT={open:'The back wall gets a gap.',cut:'One side wall goes away.',double:'A second room stands behind.',nest:'A small room stands inside.',dash:'The walls become dashed lines.',turn:'The room is reversed.',repeat:'Three rooms stand in a line.',accent:'The walls get colour.'};
 /* An operator makes a new text from a text. The rule is fixed. The first text does not change. */
 const TEXTRULE={open:'An empty line follows each line.',cut:'Each line is cut in two. The second half of each line goes to the next line.',double:'Each line comes two times. The second time, its words are in reverse order.',nest:'Each line goes one step deeper into the line before it.',dash:'A dash replaces each second word.',turn:'The lines are in reverse order.',repeat:'Each line starts the text one time.',accent:'The longest word of each line is in capital letters.'};
@@ -93,11 +103,23 @@ const field=$('#field'),itemsEl=$('#items'),cv=$('#grid'),fh=$('#fh'),hint=$('#h
 
 /* ---------- read-only collections from the site ---------- */
 const J=async u=>{try{const r=await fetch(u);return r.ok?await r.json():null}catch{return null}};
-const [cat,shotsDoc,disp,defsTxt]=await Promise.all([J('../field-atlas/catalogue.json'),J('../archive-lab/cineosis/shots.json'),J('../archive-lab/scion/dispatch.json'),fetch('../research/visual/mark-definitions.txt').then(r=>r.ok?r.text():'').catch(()=>'')]);
+const [cat,shotsDoc,disp,slipsDoc,defsTxt]=await Promise.all([J('../field-atlas/catalogue.json'),J('../archive-lab/cineosis/shots.json'),J('../archive-lab/scion/dispatch.json'),J('slips-index.json'),fetch('../research/visual/mark-definitions.txt').then(r=>r.ok?r.text():'').catch(()=>'')]);
 const MARKS=window.IOW_MARKS||{},IOW=window.IOW||{shapes:[],ops:[],meaning:{},opMeaning:{},mark:()=>'',shape:()=>''},gloss={},defs={};
 for(const f of cat?.families||[])for(const m of f.marks||[])gloss['m'+m.number]=m.gloss;
 for(const l of defsTxt.split('\n')){const p=l.split('|');if(/^\d+$/.test(p[0]))defs['m'+p[0]]={todo:p[1],done:p[2]}}
+/* The slips. The index has identifiers and titles only. The text of each slip stays on the SLIPCASE site. The desk reads it from there. */
+const CASES=slipsDoc?.cases||[],metaNum=c=>+(/^0(\d)/.exec(c?.m||'')?.[1]||0),slipBy={},slipTxt={},slipWait={};
+const SLIPS=(slipsDoc?.slips||[]).map(([ci,fn,title,sid,src])=>slipBy[ci+'/'+fn]={key:ci+'/'+fn,ci,fn,title,sid,src});
+const slipUrl=k=>{const s=slipBy[k];return s?SLIPSRC+'slipcases/'+encodeURIComponent(CASES[s.ci].f)+'/'+encodeURIComponent(s.fn)+'.txt':SLIPSRC};
+function parseSlip(raw){const o={type:'',fields:[]};let cur=null;for(const l0 of raw.split('\n')){const line=l0.replace(/\r$/,''),m=/^([A-Z][A-Z0-9 \/'’&().-]{1,40}):\s*$/.exec(line);
+  if(m){cur=[m[1],''];o.fields.push(cur)}else if(cur)cur[1]+=line+'\n';else if(line.trim()&&!o.type)o.type=line.trim()}
+ o.fields.forEach(f=>f[1]=f[1].trim());if(!o.fields.length)o.fields.push(['TEXT',raw.trim()]);
+ const get=n=>o.fields.find(f=>f[0]===n)?.[1]||'';o.url=get('SOURCE URL').split(/\s/)[0];o.pass=o.fields.findIndex(f=>f[0]==='PASSAGE');if(o.pass<0)o.pass=o.fields.findIndex(f=>!/^(ID|TITLE|SOURCE|SOURCE URL|TYPE|TOPIC|ACCESSION|CASE)$/.test(f[0])&&f[1]);if(o.pass<0)o.pass=0;return o}
+function slipData(k){if(slipTxt[k])return slipTxt[k];if(!slipWait[k]&&slipBy[k])slipWait[k]=fetch(slipUrl(k)).then(r=>r.ok?r.text():Promise.reject()).then(t=>{slipTxt[k]=parseSlip(t)}).catch(()=>{slipTxt[k]={fail:true,fields:[],pass:-1}})
+  .finally(()=>{for(const id in N){const i=S.items[id];if(i&&(i.kind==='mol'||i.kind==='slip'&&i.ref===k))rebuild(id)}});return null}
+const slipText=k=>{const d=slipData(k);return d&&d.pass>=0?d.fields[d.pass][1]:''};
 const LIB={
+ slip:SLIPS.map(s=>({ref:s.key,title:s.title,fam:metaNum(CASES[s.ci]),text:`slip ${s.sid} ${s.title} ${s.src} ${CASES[s.ci].n}`})),
  mark:Object.entries(MARKS).map(([id,m])=>({ref:id,title:m.n,fam:m.f||0,text:`mark ${m.n} ${m.s} ${gloss[id]||''}`})),
  shape:IOW.shapes.map(s=>({ref:s,title:s,text:'shape '+s+' '+(IOW.meaning[s]||'')})),
  op:IOW.ops.map(o=>({ref:o,title:o,text:'operator '+o+' '+(IOW.opMeaning[o]||'')})),
@@ -109,8 +131,12 @@ const by=a=>Object.fromEntries((a||[]).map(s=>[s.id,s])),shotBy=by(shotsDoc?.sho
 for(const k in LIB)for(const i of LIB[k])libBy[k+'|'+i.ref]=i;
 const pic=x=>x.kind==='plate'?`../field-atlas/media/${x.ref}.webp`:x.kind==='shot'&&shotBy[x.ref]?`../archive-lab/cineosis/${shotBy[x.ref].thumb}`:'';
 const baseOf=r=>(r||'').split(/[+|]/)[0],isHold=x=>x.kind==='shape'&&HOLDS.includes(baseOf(x.ref)),isRoom=x=>isHold(x)||(x.kind==='mol'&&x.form==='win');
-const textOf=x=>x.kind==='note'?(x.body||''):x.kind==='scion'?(scionBy[x.ref]?.says||''):'';
-const glyph=x=>x.kind==='fam'?famBy[x.ref].g:x.kind==='mark'?IOW.mark(x.ref):x.kind==='shape'?IOW.shape(x.ref):x.kind==='op'?IOW.shape('frame+'+x.ref):x.kind==='mol'&&x.form==='win'?IOW.shape(x.parts[0].ref):IOW.shape(GLYPH[x.kind]||'dot');
+const textOf=x=>x.kind==='note'?(x.body||''):x.kind==='scion'?(scionBy[x.ref]?.says||''):x.kind==='slip'?slipText(x.ref):x.kind==='mol'&&x.form==='row'?x.parts.map(textOf).filter(Boolean).join('\n'):'';
+/* A long line is cut at the ends of its sentences. Then an operator or a room can use the lines. */
+const sent=t=>t.split('\n').flatMap(l=>l.length>90?(l.match(/[^.!?]+[.!?]+["”’)\]]*|[^.!?]+$/g)||[l]):[l]).map(x=>x.trim()).filter(Boolean).join('\n');
+const provOf=x=>x.kind==='slip'?(()=>{const s=slipBy[x.ref],d=slipTxt[x.ref];return s?`From slip ${s.sid||s.fn}: ${s.title}. Source: ${s.src}${d?.url?' '+d.url:''}`:'From slip '+x.ref})():x.kind==='mol'?[...new Set(x.parts.map(provOf).filter(Boolean))].join(' | '):x.src||'';
+const isCase=x=>x.kind==='fam'&&/^case:/.test(x.ref);
+const glyph=x=>x.kind==='fam'?(famBy[x.ref].num?`<div class="num">${famBy[x.ref].num}</div>`:famBy[x.ref].g):x.kind==='mark'?IOW.mark(x.ref):x.kind==='shape'?IOW.shape(x.ref):x.kind==='op'?IOW.shape('frame+'+x.ref):x.kind==='mol'&&x.form==='win'?IOW.shape(x.parts[0].ref):IOW.shape(GLYPH[x.kind]||'dot');
 const nameOf=x=>x.kind==='fam'?famBy[x.ref].name:x.title||libBy[x.kind+'|'+x.ref]?.title||(x.kind==='note'?(x.body||'').split('\n')[0].slice(0,30)||'Note':x.kind==='mol'?(x.form==='win'?'Room':'Row'):x.ref)||x.kind;
 
 /* ---------- uploaded images stay in this browser (IndexedDB) ---------- */
@@ -130,24 +156,30 @@ const FAMS=[];let found=[],findQ='';
   {id:'shapes',name:'Shapes',g:IOW.shape('frame'),edge:'top',pos:.39,members:()=>IOW.shapes.map(s=>({kind:'shape',ref:s}))},
   {id:'ops',name:'Operators',g:IOW.shape('frame+cut'),edge:'top',pos:.61,members:()=>IOW.ops.map(o=>({kind:'op',ref:o}))},
   {id:'scion',name:'SCIONs',g:IOW.shape('line'),edge:'top',pos:.83,members:()=>['ALL:056','OUL:cercle-vicieux','IOW:S064'].filter(r=>scionBy[r]).map(r=>({kind:'scion',ref:r,label:'ENACTED'}))},
-  {id:'made',name:'Made',g:IOW.shape('letter'),edge:'bottom',pos:.22,members:()=>all().filter(i=>i.in).map(i=>({...i,item:i.id}))},
-  {id:'find',name:'Find',g:IOW.shape('circle+cut'),edge:'bottom',pos:.5,members:()=>found},
-  {id:'tools',name:'Tools',g:IOW.shape('step'),edge:'bottom',pos:.78,members:()=>TOOLS.map(([k,g,name])=>({tool:k,g,title:name}))})}
+  {id:'made',name:'Made',g:IOW.shape('letter'),edge:'bottom',pos:.15,members:()=>all().filter(i=>i.in).map(i=>({...i,item:i.id}))},
+  {id:'find',name:'Find',g:IOW.shape('circle+cut'),edge:'bottom',pos:.62,members:()=>found},
+  {id:'tools',name:'Tools',g:IOW.shape('step'),edge:'bottom',pos:.85,members:()=>TOOLS.map(([k,g,name])=>({tool:k,g,title:name}))})}
+/* The Slips family holds the slip cases. A case is a window. It holds its slips. A window shows one page. The More tile turns the page. */
+const paged=(f,a)=>{const n=Math.ceil(a.length/PER)||1;f.page=(f.page||0)%n;return n<2?a:[...a.slice(f.page*PER,f.page*PER+PER),{more:f.id,title:`More ${f.page+1}/${n}`}]};
+if(CASES.length)FAMS.push({id:'slips',name:'Slips',centre:true,g:IOW.shape('line+repeat'),edge:'bottom',pos:.38,members(){return paged(this,CASES.map((c,i)=>({kase:i,title:c.n,num:c.a.replace(/\D/g,''),fam:metaNum(c)})))}});
 const famBy=Object.fromEntries(FAMS.map(f=>[f.id,f]));
-const homeFam=it=>MADE.test(it.kind)?'made':it.kind==='mark'||it.kind==='plate'?'f'+(it.fam||libBy[it.kind+'|'+it.ref]?.fam):it.kind==='shot'?'film':it.kind==='scion'?'scion':it.kind==='op'?'ops':'shapes';
+CASES.forEach((c,i)=>{const mine=SLIPS.filter(s=>s.ci===i).map(s=>({kind:'slip',ref:s.key,fam:metaNum(c)}));famBy['case:'+i]={id:'case:'+i,kase:i,centre:true,name:`${c.a} · ${c.n} · ${mine.length} slips`,num:c.a.replace(/\D/g,''),fam:metaNum(c),edge:'bottom',pos:.38,members(){return paged(this,mine)}}});
+const homeFam=it=>MADE.test(it.kind)?'made':it.kind==='mark'||it.kind==='plate'?'f'+(it.fam||libBy[it.kind+'|'+it.ref]?.fam):it.kind==='shot'?'film':it.kind==='slip'?'slips':it.kind==='scion'?'scion':it.kind==='op'?'ops':'shapes';
 
 /* ---------- state ---------- */
 let S,undo=[],W=1,H=1;const A={},N={},V={};
 function seed(){const s={v:8,edition:'vellum',focus:.56,top:1,items:{}};for(const f of FAMS){const id='fam_'+f.id;s.items[id]={id,kind:'fam',ref:f.id,home:true,nx:.5,ny:.5,o:0,fam:f.fam||0}}
- const id=uid();s.items[id]={id,kind:'note',in:true,nx:.5,ny:.5,o:1,title:'First steps',body:'Tap a family on the rim.\nPull a member out of the family.\nThrow a thing to the rim to make it small.\nTap a small thing to bring it back.\nDrop an operator on a note to make a new text.\nDrop a frame on a note to make a room.\nDrop a thing on its family to put it away.\nDrop a thing on Remove in Tools to remove it.'};return s}
+ const id=uid();s.items[id]={id,kind:'note',in:true,nx:.5,ny:.5,o:1,title:'First steps',body:'Tap a family on the rim.\nPull a member out of the family.\nThrow a thing to the rim to make it small.\nTap a small thing to bring it back.\nDrop an operator on a note to make a new text.\nDrop a frame on a note to make a room.\nDrop a thing on its family to put it away.\nDrop a thing on Remove in Tools to remove it.\nTap Slips to see the slip cases.\nPull a block out of a slip to take that part.'};return s}
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===8&&s.items){for(const f of FAMS)if(!s.items['fam_'+f.id])s.items['fam_'+f.id]={id:'fam_'+f.id,kind:'fam',ref:f.id,home:true,nx:.5,ny:.5,o:0};return s}}catch{}return seed()}
 let saveT;const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}},250)};
 const snap=()=>{undo.push(JSON.stringify(S));if(undo.length>40)undo.shift()};
-const all=()=>Object.values(S.items),free=()=>all().filter(i=>!i.in);
+const all=()=>Object.values(S.items),free=()=>all().filter(i=>!i.in&&!(i.kind==='fam'&&!famBy[i.ref]));
 const noteLines=t=>(t||'').split('\n').reduce((n,l)=>n+Math.max(1,Math.ceil(l.length/31)),0);
-function dim(it){if(it.kind==='fam'){const f=famBy[it.ref],n=Math.max(1,f.members().length),c=clamp(Math.ceil(Math.sqrt(n*1.4)),3,5),r=Math.ceil(n/c);return[c*62+22,r*58+48+(f.id==='find'?36:0)]}
- if(it.kind==='note')return[250,clamp(52+(it.title?24:0)+noteLines(it.body)*22+(it.rule?34:0),130,400)];
- if(isRoom(it))return[380,430];if(it.kind==='mol'){const n=it.parts.length,c=Math.min(n,3);return[c*78+(c-1)*24,Math.ceil(n/3)*84]}return BASE[it.kind]}
+const wide=mb=>mb.kind==='slip'||mb.kase!=null,longNote=it=>(it.body||'').length>380,ruleH=t=>t?Math.ceil(t.length/29)*15+8:0;
+function dim(it){if(it.kind==='fam'){const f=famBy[it.ref],ms=f.members(),w=ms.some(wide),n=Math.max(1,ms.reduce((a,mb)=>a+(w&&!mb.tool&&!wide(mb)&&!mb.more?1:w?2:1),0)),c=w?6:clamp(Math.ceil(Math.sqrt(n*1.4)),3,5),r=Math.ceil(n/c);return[c*62+22+(w?6:0),r*58+48+(f.id==='find'?36:0)]}
+ if(it.kind==='note'){const lg=longNote(it),ln=lg?(it.body||'').split('\n').reduce((n,l)=>n+Math.max(1,Math.ceil(l.length/40)),0)*16:noteLines(it.body)*22;return[lg?280:250,clamp(52+(it.title?24:0)+ln+ruleH(it.rule)+ruleH(it.src),130,560)]}
+ if(it.kind==='slip'){const d=slipData(it.ref),n=d?d.fields.slice(0,25).filter((f,i)=>i!==d.pass&&f[1]&&!HEADF.test(f[0])).length:0;return[310,d?clamp(116+Math.min(3,Math.ceil((slipBy[it.ref]?.title.length||20)/30))*17+(d.pass>=0?124:0)+Math.ceil(n/2)*40+(d.fields.length>25?24:0),190,700):200]}
+ if(isRoom(it))return[380,430];if(it.kind==='mol'){const n=it.parts.length,c=Math.min(n,3),tw=it.parts.some(p=>!/mark|shape|op/.test(p.kind)&&!isRoom(p)&&!pic(p));return[c*(tw?132:78)+(c-1)*24,Math.ceil(n/3)*(tw?102:84)]}return BASE[it.kind]}
 
 /* ---------- the metric. The rim is inside the screen, away from the swipe zones of a phone. ---------- */
 function metrics(){const p=W<700,f=S.focus,sx=p?.74:f,sy=p?f-.06:Math.min(.86,f+.08),l=W*(1-sx)/2,t=H*(1-sy)/2;
@@ -173,15 +205,16 @@ const P=(...k)=>el('p',{},...k),B=t=>el('b',{textContent:t});
 function labChip(it){const lab=el('span',{className:'lab '+(it.label||''),textContent:it.label||'NO LABEL',title:'Tap to change the evidence label.'});
  lab.onclick=()=>{snap();it.label=LABELS[(LABELS.indexOf(it.label||'')+1)%LABELS.length];lab.className='lab '+it.label;lab.textContent=it.label||'NO LABEL';save()};return lab}
 function partNode(p,i){const big=/mark|shape|op/.test(p.kind)||isRoom(p),src=pic(p),n=el('div',{className:'part'+(big||src?'':' txt')});n.dataset.i=i;
- if(big)n.innerHTML=glyph(p);else if(src)n.append(el('img',{src,alt:'',draggable:false}));else n.textContent=p.kind==='note'?(p.body||''):nameOf(p);return n}
+ if(big)n.innerHTML=glyph(p);else if(src)n.append(el('img',{src,alt:'',draggable:false}));else n.textContent=p.kind==='note'?(p.title?p.title+'\n':'')+(p.body||''):p.kind==='slip'?nameOf(p)+'\n'+slipText(p.ref):nameOf(p);return n}
 function world(ref,inner,th,size){const [outer,nested]=ref.split('|'),[base,...ops]=outer.split('+'),has=o=>ops.includes(o),s=Math.round(size*(has('repeat')?.3:.6)),h=s/2;
  const w=el('div',{className:'world '+base+(has('dash')?' dash':'')+(has('accent')?' accent':'')+(base==='grid'?' grid':'')});w.style.setProperty('--fc',`var(--f${th.fam||1})`);
  const stage=el('div',{className:'stage'});stage.style.transform=`rotateX(-9deg) rotateY(-20deg)${has('turn')?' scaleX(-1)':''}`;w.append(stage);
- const lines=[],pics=[],stands=[];for(const p of inner){const t=textOf(p);if(t)lines.push(...t.split('\n').map(x=>x.trim()).filter(Boolean));else if(pic(p)||p.kind==='image')pics.push(p);else if(p.kind==='mol'&&p.form==='row')stands.push(...p.parts);else stands.push(p)}
+ const lines=[],pics=[],stands=[];for(const p of inner.flatMap(p=>p.kind==='mol'&&p.form==='row'?p.parts:[p])){const t=textOf(p);if(t)lines.push(...sent(t).split('\n'));else if(pic(p)||p.kind==='image')pics.push(p);else stands.push(p)}
+ w._cut=Math.max(0,lines.length-20);lines.length=Math.min(lines.length,20);
  const order=['back','left','right','floor','ceil'].filter(n=>!(n==='right'&&has('cut'))),per=Math.max(1,Math.ceil(lines.length/order.length));
  const T={back:`translateZ(${-h}px)`,left:`rotateY(90deg) translateZ(${-h}px)`,right:`rotateY(-90deg) translateZ(${-h}px)`,floor:`rotateX(90deg) translateZ(${-h}px)`,ceil:`rotateX(-90deg) translateZ(${-h}px)`};
  const box=(tf,full,cls,op)=>{const b=el('div',{className:'box '+(cls||'')});b.style.transform=tf;if(op)b.style.opacity=op;
-  order.forEach((nm,i)=>{const wl=el('div',{className:'wall '+nm});wl.style.cssText=`width:${s}px;height:${s}px;left:${-h}px;top:${-h}px;transform:${T[nm]};font-size:${Math.max(7,s*(per>2?.046:.058))}px`;
+  order.forEach((nm,i)=>{const wl=el('div',{className:'wall '+nm});wl.style.cssText=`width:${s}px;height:${s}px;left:${-h}px;top:${-h}px;transform:${T[nm]};font-size:${Math.max(6,s*(per>3?.034:per>2?.046:.058)*(lines.some(l=>l.length>80)?.72:1))}px`;
    if(full){for(const l of lines.slice(i*per,(i+1)*per))wl.append(el('div',{textContent:l}));
     if(nm!=='floor'&&nm!=='ceil'){const p=pics[['back','left','right'].indexOf(nm)];if(p){const im=el('img',{alt:'',draggable:false});if(p.kind==='image')urlFor(p.ref).then(u=>im.src=u);else im.src=pic(p);wl.append(im)}}}
    if(nm==='back'&&(has('open')||base==='door'||cls==='door'))wl.append(el('div',{className:'gap'}));b.append(wl)});
@@ -191,19 +224,20 @@ function world(ref,inner,th,size){const [outer,nested]=ref.split('|'),[base,...o
  if(has('double'))stage.append(box(`translate3d(${s*.16}px,${-s*.1}px,${-s*1.05}px)`,false,'',.5));
  if(nested||has('nest'))stage.append(box('scale3d(.34,.34,.34)',false,nested?baseOf(nested):''));
  return w}
-function memTile(mb){const t=el('div',{className:'mb'}),g=el('span',{className:'g'}),src=pic(mb);t._mb=mb;
- if(mb.tool)g.innerHTML=IOW.shape(mb.g);else if(/mark|shape|op/.test(mb.kind)||isRoom(mb))g.innerHTML=glyph(mb);else if(src)g.append(el('img',{src,alt:'',draggable:false}));
+function memTile(mb){const t=el('div',{className:'mb'+(wide(mb)?' sl':'')}),g=el('span',{className:'g'}),src=pic(mb);t._mb=mb;if(wide(mb))t.style.setProperty('--fc',`var(--f${mb.fam||0})`);
+ if(mb.more)g.innerHTML=IOW.shape('arrow');else if(mb.kase!=null){g.classList.add('txt');g.textContent=mb.title}else if(mb.kind==='slip'){g.classList.add('txt');g.textContent=slipBy[mb.ref]?.title||mb.ref}
+ else if(mb.tool)g.innerHTML=IOW.shape(mb.g);else if(/mark|shape|op/.test(mb.kind)||isRoom(mb))g.innerHTML=glyph(mb);else if(src)g.append(el('img',{src,alt:'',draggable:false}));
  else if(mb.kind==='image'){const im=el('img',{alt:''});urlFor(mb.ref).then(u=>im.src=u);g.append(im)}else if(mb.kind==='mol')g.innerHTML=IOW.shape('arrow');else{g.classList.add('txt');g.textContent=(mb.title?mb.title+'\n':'')+textOf(mb).slice(0,80)}
- t.append(g,el('span',{textContent:mb.tool?mb.title:nameOf(mb)}));return t}
+ t.append(g,el('span',{textContent:mb.kase!=null?`${CASES[mb.kase].a} · ${CASES[mb.kase].c}`:mb.kind==='slip'?(slipBy[mb.ref]?.sid||''):mb.tool||mb.more?mb.title:nameOf(mb)}));return t}
 function fillFam(box,f){const ms=f.members();box.replaceChildren(...ms.map(memTile));if(!ms.length)box.append(P(f.id==='made'?'Nothing is here. Drop a thing that you made on this window.':f.id==='find'?'':'' ))}
 function fullOf(it){const c=(cls,...k)=>el('div',{className:'full card '+cls},...k);
  if(it.kind==='fam'){const f=famBy[it.ref],box=el('div',{className:'mbs'}),card=c('fam',el('h3',{textContent:f.name}));
   if(f.id==='find'){const inp=el('input',{className:'find',type:'search',placeholder:'type a word',value:findQ,autocomplete:'off'});inp.setAttribute('aria-label','Type a word to find a thing');
-   inp.oninput=()=>{findQ=inp.value;const s=findQ.trim().toLowerCase();found=[];if(s.length>1)for(const k in LIB)for(const i of LIB[k]){if(found.length>=15)break;if(i.text.toLowerCase().includes(s))found.push({kind:k,ref:i.ref})}fillFam(box,f);resize(it)};card.append(inp)}
+   inp.oninput=()=>{findQ=inp.value;const s=findQ.trim().toLowerCase();found=[];if(s.length>1)for(const k in LIB)for(const i of LIB[k]){if(found.length>=(k==='slip'?24:15))break;if(i.text.toLowerCase().includes(s))found.push({kind:k,ref:i.ref})}fillFam(box,f);resize(it)};card.append(inp)}
   fillFam(box,f);card.append(box);return card}
  if(isRoom(it)){const mol=it.kind==='mol',ref=mol?it.parts[0].ref:it.ref,f=el('div',{className:'full roomf'}),ops=ref.split('|')[0].split('+').slice(1);
-  f.append(world(ref,mol?it.parts.slice(1):[],it,380));const foot=el('div',{className:'foot'});
-  if(mol)it.parts.slice(1).forEach((p,i)=>foot.append(partNode(p,i+1)));foot.append(el('span',{textContent:mol?(ops.length?ops.map(o=>EFFECT[o]).join(' '):'Pull a part out to remove it.'):'An empty room. Drop a note on it.'}));if(mol)foot.append(labChip(it));f.append(foot);return f}
+  const wd=world(ref,mol?it.parts.slice(1):[],it,380);f.append(wd);const foot=el('div',{className:'foot'});
+  if(mol)it.parts.slice(1).forEach((p,i)=>foot.append(partNode(p,i+1)));foot.append(el('span',{textContent:mol?(ops.length?ops.map(o=>EFFECT[o]).join(' '):'Pull a part out to remove it.')+(wd._cut?` The walls show the first 20 lines. ${wd._cut} more lines are in the parts.`:''):'An empty room. Drop a note on it.'}));if(mol)foot.append(labChip(it));f.append(foot);return f}
  if(it.kind==='mol'){const f=el('div',{className:'full rowm'});it.parts.forEach((p,i)=>{if(i)f.append(Object.assign(el('div',{className:'arr'}),{innerHTML:IOW.shape('arrow')}));f.append(partNode(p,i))});return f}
  if(it.kind==='mark'){const mk=MARKS[it.ref],df=defs[it.ref];return c('',Object.assign(el('div',{className:'big'}),{innerHTML:glyph(it)}),el('h3',{textContent:nameOf(it)}),P(`${mk?.s||''}${gloss[it.ref]?': '+gloss[it.ref]:''}`),df&&P(B('Do: '),df.todo),df&&P(B('Done when: '),df.done))}
  if(it.kind==='shape')return c('',Object.assign(el('div',{className:'big'}),{innerHTML:glyph(it)}),el('h3',{textContent:it.ref}),P(it.ref.split(/[+|]/).map(x=>IOW.meaning[x]||IOW.opMeaning[x]||x).join(' · ')));
@@ -212,10 +246,16 @@ function fullOf(it){const c=(cls,...k)=>el('div',{className:'full card '+cls},..
  if(it.kind==='plate'){const r=plateBy[it.ref];return c('plate',el('img',{src:pic(it),alt:'',draggable:false,style:'height:186px'}),el('h3',{textContent:nameOf(it),style:'font-size:14px'}),r&&P(el('a',{href:`../field-atlas/index.html#${r.id}`,textContent:'Open in the field atlas'})))}
  if(it.kind==='image'){const im=el('img',{alt:'',draggable:false,style:'height:160px'});urlFor(it.ref).then(u=>{if(u)im.src=u});return c('image',im,P(it.title||''))}
  if(it.kind==='scion'){const s=scionBy[it.ref];return c('',el('h3',{textContent:nameOf(it)}),P(s?.says||it.ref),s&&P(`${disp.stations?.[s.station]?.name||s.station} · ${s.state}`),s&&P(el('a',{href:s.instruction,textContent:'Instruction',target:'_blank',rel:'noopener'})),labChip(it))}
+ if(it.kind==='slip'){const s=slipBy[it.ref],d=slipData(it.ref),card=c('slip',el('h3',{textContent:s?.title||it.ref}),el('p',{className:'srcl',textContent:`${s?.sid||''} · ${s?CASES[s.ci].a:''} · ${s?.src||''}`}));
+  if(!d)card.append(P('The desk reads the text of this slip from the SLIPCASE site.'));else if(d.fail)card.append(P('The text of this slip did not come. Use the link to read the slip.'));
+  else{if(d.pass>=0){const f=d.fields[d.pass],b=el('div',{className:'sp pass'},el('b',{textContent:f[0]}),f[1].slice(0,420));b.dataset.f=d.pass;card.append(b)}
+   const g=el('div',{className:'sps'});d.fields.slice(0,25).forEach((f,i)=>{if(i===d.pass||!f[1]||HEADF.test(f[0]))return;const b=el('div',{className:'sp'},el('b',{textContent:f[0]}),f[1].slice(0,90));b.dataset.f=i;g.append(b)});card.append(g);
+   if(d.fields.length>25)card.append(P(`The slip file has ${d.fields.length-25} more blocks.`))}
+  card.append(P(el('a',{href:slipUrl(it.ref),textContent:'Slip file',target:'_blank',rel:'noopener'}),d?.url&&' · ',d?.url&&/^https?:/.test(d.url)&&el('a',{href:d.url,textContent:'Source',target:'_blank',rel:'noopener'}),d&&!d.fail&&' · Pull a block out to take that part.'));return card}
  if(it.kind==='link')return c('',P(el('a',{href:it.ref,textContent:it.ref,target:'_blank',rel:'noopener'})));
- const nb=el('div',{className:'nb',textContent:it.body||''});nb.spellcheck=false;
+ const nb=el('div',{className:'nb'+(longNote(it)?' long':''),textContent:it.body||''});nb.spellcheck=false;
  nb.addEventListener('focus',snap);nb.oninput=()=>{it.body=nb.innerText.replace(/\n$/,'');save();resize(it)};nb.onblur=()=>{nb.contentEditable='false';for(const id in N)if(S.items[id]?.kind==='fam'&&S.items[id].ref==='made')rebuild(id)};
- return c('note',it.title&&el('h3',{textContent:it.title}),nb,it.rule&&el('p',{className:'rule',textContent:it.rule}),labChip(it))}
+ return c('note',it.title&&el('h3',{textContent:it.title}),nb,it.rule&&el('p',{className:'rule',textContent:it.rule}),it.src&&el('p',{className:'rule'},it.src,it.from&&slipBy[it.from]&&' ',it.from&&slipBy[it.from]&&el('a',{href:slipUrl(it.from),textContent:'Slip file',target:'_blank',rel:'noopener'})),labChip(it))}
 function build(it){const n=el('div',{className:'it '+it.kind,tabIndex:0});n.dataset.id=it.id;n.style.setProperty('--fc',`var(--f${it.fam||0})`);const [w,h]=dim(it);
  const body=el('div',{className:'body'},fullOf(it),Object.assign(el('div',{className:'gly'}),{innerHTML:glyph(it)}));
  body.style.width=w+'px';body.style.height=h+'px';body.style.marginLeft=-w/2+'px';body.style.marginTop=-h/2+'px';n._w=w;n._h=h;sq(body.children[1],w,h);
@@ -226,13 +266,13 @@ const rebuild=id=>{N[id]?.remove();delete N[id];kick()};
 const refreshFams=()=>{for(const id in N)if(S.items[id]?.kind==='fam'&&/made/.test(S.items[id].ref))rebuild(id)};
 
 /* ---------- things operate on things ---------- */
-const partOf=it=>({kind:it.kind,ref:it.ref,title:it.title,body:it.body,fam:it.fam,parts:it.parts,form:it.form}),partsOf=it=>it.kind==='mol'&&it.form==='row'?it.parts:[partOf(it)];
+const partOf=it=>({kind:it.kind,ref:it.ref,title:it.title,body:it.body,fam:it.fam,parts:it.parts,form:it.form,rule:it.rule,src:it.src,from:it.from}),partsOf=it=>it.kind==='mol'&&it.form==='row'?it.parts:[partOf(it)];
 const addOp=(ref,op)=>{const [a,b]=ref.split('|'),ps=a.split('+');if(!ps.includes(op))ps.push(op);return ps.join('+')+(b?'|'+b:'')};
-const toMol=(b,form,parts)=>{Object.assign(b,{kind:'mol',form,parts,ref:null,title:'',label:'SYNTHESIZED'});delete b.body;delete b.rule};
+const toMol=(b,form,parts)=>{Object.assign(b,{kind:'mol',form,parts,ref:null,title:'',label:'SYNTHESIZED'});delete b.body;delete b.rule;delete b.src;delete b.from};
 /* a goes onto b. An operator on a text makes a new text. An operator changes a shape or a room. A frame and a thing make a room. All other pairs make a row. */
 function combine(a,b){const bWin=b.kind==='mol'&&b.form==='win',m=metrics();let res=b;
  if(a.kind==='op'&&textOf(b)){const id=uid(),p=A[b.id]||{x:W/2,y:H/2},q=cl({x:p.x+(p.x>W/2?-1:1)*Math.min(150,W*.3),y:p.y+70},m);
-  res=S.items[id]={id,kind:'note',ref:null,nx:q.x/W,ny:q.y/H,title:`${a.ref} of ${nameOf(b)}`.slice(0,40),body:textOp(a.ref,textOf(b)),rule:`${a.ref}: ${TEXTRULE[a.ref]}`,label:'SYNTHESIZED',fam:b.fam||0};A[id]={x:p.x,y:p.y,s:.2}}
+  res=S.items[id]={id,kind:'note',ref:null,nx:q.x/W,ny:q.y/H,title:`${a.ref} of ${nameOf(b)}`.slice(0,40),body:textOp(a.ref,sent(textOf(b))),rule:`${a.ref}: ${TEXTRULE[a.ref]}`,src:provOf(b),label:'SYNTHESIZED',fam:b.fam||0};A[id]={x:p.x,y:p.y,s:.2}}
  else if(a.kind==='op'&&b.kind==='shape')b.ref=addOp(b.ref,a.ref);
  else if(a.kind==='op'&&bWin)b.parts[0].ref=addOp(b.parts[0].ref,a.ref);
  else if(bWin)b.parts.push(...partsOf(a));
@@ -241,19 +281,21 @@ function combine(a,b){const bWin=b.kind==='mol'&&b.form==='win',m=metrics();let 
  else if(b.kind==='mol')b.parts.push(...partsOf(a));
  else toMol(b,'row',[partOf(b),...partsOf(a)]);
  delete S.items[a.id];raise(res);rebuild(b.id);const p=A[b.id];if(p)ripple(p.x,p.y);return res}
+/* A block of a slip comes out as a note. The note keeps the identifier and the source of the slip. The slip does not change. */
+function takeField(it,i,p){const f=slipTxt[it.ref]?.fields?.[i];if(!f)return null;const id=uid();S.items[id]={id,kind:'note',ref:null,nx:p.x/W,ny:p.y/H,title:f[0],body:f[1],src:provOf(it),from:it.ref,fam:it.fam||0};raise(S.items[id]);return id}
 function takePart(it,i,p){const part=it.parts.splice(i,1)[0],id=uid();S.items[id]={...part,id,nx:p.x/W,ny:p.y/H};raise(S.items[id]);
  if(it.parts.length===1){const l=it.parts[0];delete it.parts;delete it.form;Object.assign(it,l,{id:it.id,label:''})}rebuild(it.id);return id}
 /* A thing goes back into a family. A copy from the site goes away. A thing that you made goes to Made. The Remove tool in the Tools family removes a thing that you drop on it. */
-function store(it,f,pt){if(it.kind==='fam')return false;if(f.id==='tools'){const hit=pt&&document.elementsFromPoint(pt.x,pt.y).some(e=>e.closest?.('.mb')?._mb?.tool==='remove');if(hit)delete S.items[it.id];return !!hit}
+function store(it,f,pt){const ks=isCase(it);if(it.kind==='fam'&&!ks)return false;if(ks&&f.id==='slips'||it.kind==='slip'&&f.kase===slipBy[it.ref]?.ci){delete S.items[it.id];return true}if(ks&&f.id!=='tools')return false;if(f.id==='tools'){const hit=pt&&document.elementsFromPoint(pt.x,pt.y).some(e=>e.closest?.('.mb')?._mb?.tool==='remove');if(hit)delete S.items[it.id];return !!hit}
  if(MADE.test(it.kind)){if(f.id!=='made')return false;it.in=true;refreshFams();return true}if(homeFam(it)!==f.id)return false;delete S.items[it.id];return true}
-function dropTarget(it,p){let best=null,bo=-1e9;for(const o of free()){if(o.id===it.id||(it.kind==='fam'))continue;const a=A[o.id],n=N[o.id];if(!a||!n)continue;const hw=Math.max(24,n._w*a.s*.45),hh=Math.max(24,n._h*a.s*.45);
+function dropTarget(it,p){let best=null,bo=-1e9;for(const o of free()){if(o.id===it.id||(it.kind==='fam'&&!isCase(it)))continue;const a=A[o.id],n=N[o.id];if(!a||!n)continue;const hw=Math.max(24,n._w*a.s*.45),hh=Math.max(24,n._h*a.s*.45);
   const oo=(o.o||0)+(o.kind==='fam'?-1e6:0);if(Math.abs(p.x-a.x)<hw&&Math.abs(p.y-a.y)<hh&&oo>bo){best=o;bo=oo}}return best}
 
 /* ---------- the loop ---------- */
 let raf=0,drag=null;const kick=()=>{if(!raf)raf=requestAnimationFrame(tick)};
 function settle(it,m){const g=metric(it.nx*W,it.ny*H,m);if(!g.rim)return;const v=g.edge==='left'||g.edge==='right';
- for(let k=0;k<14;k++){const hit=free().some(o=>{if(o.id===it.id)return false;const a=o.home?homeXY(famBy[o.ref],m):{x:o.nx*W,y:o.ny*H};return Math.abs(a.x-it.nx*W)<38&&Math.abs(a.y-it.ny*H)<38});if(!hit)break;
-  const q=cl({x:it.nx*W+(v?0:40),y:it.ny*H+(v?40:0)},m);it.nx=q.x/W;it.ny=q.y/H}}
+ const dir=(v?it.ny:it.nx)<.5?1:-1;for(let k=0;k<44;k++){const hit=free().some(o=>{if(o.id===it.id)return false;const a=o.home?homeXY(famBy[o.ref],m):{x:o.nx*W,y:o.ny*H};return Math.abs(a.x-it.nx*W)<38&&Math.abs(a.y-it.ny*H)<38});if(!hit)break;
+  const q=cl({x:it.nx*W+(v?0:12*dir),y:it.ny*H+(v?12*dir:0)},m);it.nx=q.x/W;it.ny=q.y/H}}
 function tick(){raf=0;const m=metrics();let moving=false,changed=false;const anch={left:[],right:[],top:[],bottom:[]};
  for(const id in V){const it=S.items[id],v=V[id];if(!it||it.in){delete V[id];continue}
   const q=cl({x:it.nx*W+v.x,y:it.ny*H+v.y},m);it.nx=q.x/W;it.ny=q.y/H;v.x*=.912;v.y*=.912;const g=metric(q.x,q.y,m);
@@ -262,14 +304,17 @@ function tick(){raf=0;const m=metrics();let moving=false,changed=false;const anc
  for(const it of free()){let n=N[it.id];if(!n){n=N[it.id]=build(it);itemsEl.append(n)}
   const held=!!(drag?.type==='item'&&drag.id===it.id&&drag.moved),h=it.home?homeXY(famBy[it.ref],m):null,tx=h?h.x:it.nx*W,ty=h?h.y:it.ny*H,big=Math.max(n._w,n._h),a=A[it.id]||(A[it.id]={x:tx,y:ty,s:0});
   if(held||V[it.id]){a.x=tx;a.y=ty}else{a.x+=(tx-a.x)*.24;a.y+=(ty-a.y)*.24;if(Math.abs(tx-a.x)+Math.abs(ty-a.y)>.6)moving=true;else{a.x=tx;a.y=ty}}
-  const g=metric(a.x,a.y,m),icon=(it.kind==='fam'?(m.p?36:38):32)/big,ts=lerp(icon,Math.min(g.scale,(W-24)/n._w),smooth(8,74,g.min));
+  const g=metric(a.x,a.y,m),icon=(it.kind==='fam'?(m.p?36:38):32)/big,ts=lerp(icon,Math.min(g.scale,(W-24)/n._w,(H-m.IN.top-m.IN.bottom-30)/n._h),smooth(8,74,g.min));
   if(!a.s)a.s=ts;else{a.s+=(ts-a.s)*.3;if(Math.abs(ts-a.s)>.003)moving=true;else a.s=ts}
   const px=big*a.s,k=1-smooth(40,70,px);if(g.rim)anch[g.edge].push(g.edge==='left'||g.edge==='right'?a.y:a.x);if(!(it.kind==='fam'&&g.rim))out++;
-  n.style.transform=`translate3d(${a.x.toFixed(1)}px,${a.y.toFixed(1)}px,0)`;n.style.zIndex=held?200000:g.rim?90000:it.kind==='fam'?95000+(it.o||0):10+(it.o||0);
+  n.style.transform=`translate3d(${a.x.toFixed(1)}px,${a.y.toFixed(1)}px,0)`;a.rim=g.rim;n.style.zIndex=held?400000:g.rim?(it.kind==='fam'&&!isCase(it)?300000:90000):it.kind==='fam'&&!isCase(it)?200000+(it.o||0):(g.d<.05?100000:10)+(it.o||0);
   const body=n.firstChild;body.style.transform=`scale(${(a.s*(held?1.04:1)).toFixed(4)})`;body.children[1].style.opacity=k.toFixed(2);body.firstChild.style.opacity=(1-k).toFixed(2);body.firstChild.style.visibility=k>.5?'hidden':'';body.children[1].style.pointerEvents=k>.5?'auto':'none';
-  n.classList.toggle('held',held);n.classList.toggle('drop',tgt===it);n.classList.toggle('small',px<110&&(g.rim?it.kind==='fam'&&(g.edge==='top'||g.edge==='bottom'):true));
+  n.classList.toggle('held',held);n.classList.toggle('drop',tgt===it);n.classList.toggle('small',px<110&&(g.rim?isCase(it)||it.kind==='slip'||it.kind==='fam'&&(g.edge==='top'||g.edge==='bottom'):true));
   const cp=n.lastChild,hh=(k>.5?px:n._h*a.s)/2+5;cp.style.transform=g.rim&&g.edge==='bottom'?`translate(-50%,${(-hh-14).toFixed(0)}px)`:g.rim&&g.edge==='left'?`translate(${(px/2+6).toFixed(0)}px,-50%)`:g.rim&&g.edge==='right'?`translate(calc(-100% - ${(px/2+6).toFixed(0)}px),-50%)`:`translate(-50%,${hh.toFixed(0)}px)`}
  for(const id in N)if(!S.items[id]||S.items[id].in){N[id].remove();delete N[id];delete A[id]}
+ /* A family icon stays above a window. The icon becomes faint when a window is below it. Then the text of the window stays in view. */
+ const solid=free().filter(o=>A[o.id]&&N[o.id]&&!A[o.id].rim&&!isRoom(o)&&!(o.kind==='fam'&&o.home));
+ for(const it of free()){const a=A[it.id],n=N[it.id];if(!n||!a)continue;const cov=it.kind==='fam'&&!isCase(it)&&a.rim&&solid.some(o=>o!==it&&Math.abs(A[o.id].x-a.x)<N[o.id]._w*A[o.id].s/2&&Math.abs(A[o.id].y-a.y)<N[o.id]._h*A[o.id].s/2);n.style.opacity=cov?.2:'';n._cov=cov}
  drawGrid(m,anch);fh.style.left=m.r+'px';fh.style.top=m.b+'px';hint.style.opacity=out?0:1;
  if(changed)save();if(moving)kick()}
 
@@ -279,12 +324,14 @@ const after=()=>{save();kick()};
 function add(kind,ref,o={}){const id=uid();S.items[id]={id,kind,ref,nx:.5,ny:.5,fam:libBy[kind+'|'+ref]?.fam||0,...o};raise(S.items[id]);return id}
 function toCentre(it){it.home=false;it.nx=.5;it.ny=.5;raise(it)}
 /* A family opens between its edge and the centre. The centre stays free for work. */
-function openFam(it,m){const f=famBy[it.ref],h=homeXY(f,m),[w,hh]=dim(it),side=(f.edge==='left'||f.edge==='right')&&m.l-m.IN.left>170;let x,y;
+const sideX=m=>m.p?W/2:Math.max(m.IN.left+215,W/2-195);
+function openFam(it,m){const f=famBy[it.ref];if(f.centre){for(const o of free())if(o.kind==='fam'&&o!==it&&!o.home&&famBy[o.ref].centre&&!metric(o.nx*W,o.ny*H,m).rim)goHome(o,m);it.home=false;it.nx=sideX(m)/W;it.ny=.5;raise(it);return}
+ const h=homeXY(f,m),[w,hh]=dim(it),side=(f.edge==='left'||f.edge==='right')&&m.l-m.IN.left>170;let x,y;
  if(side){x=f.edge==='left'?(m.IN.left+m.l)/2+10:(W-m.IN.right+m.r)/2-10;y=clamp(h.y,m.IN.top+hh*.3,H-m.IN.bottom-hh*.3)}
  else{const bot=f.edge==='bottom';y=bot?(m.b+H-m.IN.bottom)/2-8:(m.t+m.IN.top)/2+8;x=clamp(h.x,m.IN.left+w*.3,W-m.IN.right-w*.3)}
- for(const o of free())if(o.kind==='fam'&&o!==it&&!o.home&&Math.abs(o.nx*W-x)<w*.5&&Math.abs(o.ny*H-y)<hh*.5)o.home=true;
+ for(const o of free())if(o.kind==='fam'&&o!==it&&!o.home&&Math.abs(o.nx*W-x)<w*.5&&Math.abs(o.ny*H-y)<hh*.5)goHome(o,m);
  it.home=false;it.nx=x/W;it.ny=y/H;raise(it)}
-function goHome(it,m){if(it.kind==='fam'){it.home=true;return}const a=A[it.id]||{x:W/2,y:H/2},d={left:a.x,right:W-a.x,top:a.y,bottom:H-a.y};let e='left';for(const k in d)if(d[k]<d[e])e=k;
+function goHome(it,m){if(it.kind==='fam'&&!isCase(it)){it.home=true;return}const a=A[it.id]||{x:W/2,y:H/2},d={left:a.x,right:W-a.x,top:a.y,bottom:H-a.y};let e='left';for(const k in d)if(d[k]<d[e])e=k;
  const q=cl(e==='left'?{x:0,y:a.y}:e==='right'?{x:W,y:a.y}:e==='top'?{x:a.x,y:0}:{x:a.x,y:H},m);it.nx=q.x/W;it.ny=q.y/H;settle(it,m)}
 function exportDesk(){const b=new Blob([JSON.stringify({format:'iow-field-desk/8',exported:new Date().toISOString(),note:'This file does not contain uploaded images. Uploaded images stay in the browser that made them.',desk:S},null,1)],{type:'application/json'});
  const a=el('a',{href:URL.createObjectURL(b),download:'field-desk.json'});document.body.append(a);a.click();a.remove()}
@@ -298,8 +345,9 @@ function act(k){const m=metrics();if(k==='undo'){const u=undo.pop();if(u){S=JSON
  else if(k==='file')return $('#file').click();else if(k==='export')return exportDesk();
  else if(k==='reset'){snap();S=seed();return applyAll()}else if(k==='home'){location.href='../index.html';return}after()}
 /* A member comes out of its family as a thing. */
-function materialize(mb,p){if(mb.tool)return null;snap();let id;
- if(mb.item){id=mb.item;const it=S.items[id];if(!it)return null;it.in=false;it.nx=p.x/W;it.ny=p.y/H;raise(it);refreshFams()}
+function materialize(mb,p){if(mb.tool||mb.more)return null;snap();let id;
+ if(mb.kase!=null){const ref='case:'+mb.kase,old=all().find(i=>i.kind==='fam'&&i.ref===ref);id=old?old.id:uid();S.items[id]={id,kind:'fam',ref,home:false,nx:p.x/W,ny:p.y/H,fam:mb.fam||0};raise(S.items[id]);if(old)return id}
+ else if(mb.item){id=mb.item;const it=S.items[id];if(!it)return null;it.in=false;it.nx=p.x/W;it.ny=p.y/H;raise(it);refreshFams()}
  else{id=add(mb.kind,mb.ref,{fam:mb.fam||libBy[mb.kind+'|'+mb.ref]?.fam||0,label:mb.label||''});S.items[id].nx=p.x/W;S.items[id].ny=p.y/H}
  A[id]={x:p.x,y:p.y,s:.16};return id}
 
@@ -308,18 +356,22 @@ const pt=e=>{const r=field.getBoundingClientRect();return{x:e.clientX-r.left,y:e
 const native=t=>t.closest?.('input,[contenteditable="true"],a,.lab');
 let lastTap={t:0};
 /* The handler uses the element at the exact point. A phone browser can move a touch to a different element that is near. */
-field.addEventListener('pointerdown',e=>{const T=document.elementFromPoint(e.clientX,e.clientY)||e.target;if(e.button||native(e.target)||native(T))return;const p=pt(e);
+field.addEventListener('pointerdown',e=>{let T=document.elementFromPoint(e.clientX,e.clientY)||e.target;
+ /* A faint family icon above a window does not take a touch that is on a member or a block of that window. */
+ const n0=T.closest?.('.it');if(n0?._cov){const U=document.elementsFromPoint(e.clientX,e.clientY).find(x=>!n0.contains(x)&&x.closest('.mb,.sp,.part,a,input'));if(U)T=U}
+ if(e.button||native(e.target)||native(T))return;const p=pt(e);
  const ae=document.activeElement;if(ae&&ae!==document.body)ae.blur();field.setPointerCapture(e.pointerId);
- const n=T.closest('.it'),id=n?.dataset.id,live=n&&A[id]&&A[id].s>.38,mb=live&&T.closest('.mb'),part=live&&T.closest('.part');
+ const n=T.closest('.it'),id=n?.dataset.id,live=n&&A[id]&&A[id].s>.38,mb=live&&T.closest('.mb'),part=live&&T.closest('.part'),sp=live&&T.closest('.sp');
  if(T.closest('#fh'))drag={type:'focus'};
  else if(mb)drag={type:'mem',mb:mb._mb,from:id,p0:p,moved:false};
- else if(n){delete V[id];drag={type:'item',id,p0:p,p,moved:false,tr:[],part:part?+part.dataset.i:null}}
+ else if(n){delete V[id];drag={type:'item',id,p0:p,p,moved:false,tr:[],part:part?+part.dataset.i:null,sp:sp?+sp.dataset.f:null}}
  else drag={type:'empty',p0:p,moved:false}});
 field.addEventListener('pointermove',e=>{if(!drag)return;const p=pt(e),m=metrics(),far=Math.hypot(p.x-(drag.p0?.x||0),p.y-(drag.p0?.y||0))>6;
  if(drag.type==='mem'){if(!far)return;const id=materialize(drag.mb,p);if(!id){drag={type:'none'};return}drag={type:'item',id,p0:p,p,o:{x:p.x,y:p.y},moved:true,tr:[]};kick();return}
  if(drag.type==='item'){let it=S.items[drag.id];if(!it)return;
   if(!drag.moved){if(!far)return;drag.moved=true;snap();
    if(drag.part!=null&&it.kind==='mol'){const id=takePart(it,drag.part,p);drag.id=id;it=S.items[id];A[id]={x:p.x,y:p.y,s:.3};drag.o={x:p.x,y:p.y};drag.p0=p}
+   else if(drag.sp!=null&&it.kind==='slip'&&slipTxt[it.ref]?.fields?.[drag.sp]){const id=takeField(it,drag.sp,p);drag.src=drag.id;drag.id=id;it=S.items[id];A[id]={x:p.x,y:p.y,s:.3};drag.o={x:p.x,y:p.y};drag.p0=p}
    else{const a=A[drag.id]||{x:it.nx*W,y:it.ny*H};drag.o={x:a.x,y:a.y};it.home=false}}
   const q=cl({x:drag.o.x+(p.x-drag.p0.x),y:drag.o.y+(p.y-drag.p0.y)},m);it.nx=q.x/W;it.ny=q.y/H;drag.p=p;
   drag.tr.push({t:e.timeStamp,x:p.x,y:p.y});while(drag.tr.length>2&&e.timeStamp-drag.tr[0].t>95)drag.tr.shift();kick();return}
@@ -327,19 +379,23 @@ field.addEventListener('pointermove',e=>{if(!drag)return;const p=pt(e),m=metrics
  if(drag.type==='empty'&&far)drag.moved=true});
 function up(e){if(!drag)return;const d=drag,p=pt(e),m=metrics();drag=null;
  if(d.type==='mem'){const mb=d.mb;if(mb.tool){act(mb.tool);ripple(p.x,p.y);return}
+  if(mb.more){const f=famBy[mb.more];f.page=(f.page||0)+1;rebuild(d.from);return}
   const fa=A[d.from],fn=N[d.from],n=free().filter(i=>i.kind!=='fam').length,q=cl({x:W/2+[0,-1,1][n%3]*Math.min(110,W*.13),y:H/2+[0,1,-1][Math.floor(n/3)%3]*90},m);
+  const src=S.items[d.from];if(mb.kase!=null&&src?.kind==='fam'){src.home=true;q.x=sideX(m);q.y=H/2}else if(mb.kind==='slip'&&src&&isCase(src)){if(m.p)goHome(src,m);else{const sn=all().filter(i=>i.kind==='slip'&&!i.in).length;q.x=Math.min(W-m.IN.right-170,(A[src.id]?.x||W/2)+375+(sn%3)*26);q.y=H/2+(sn%3)*22}}
   const id=materialize(mb,p);if(id){S.items[id].nx=q.x/W;S.items[id].ny=q.y/H}return after()}
  if(d.type==='item'){const it=S.items[d.id];if(!it)return;
   if(d.moved){const a=d.tr[0],z=d.tr[d.tr.length-1];let vx=0,vy=0;if(a&&z&&z!==a&&e.timeStamp-z.t<90){const dt=Math.max(8,z.t-a.t);vx=(z.x-a.x)/dt;vy=(z.y-a.y)/dt}
-   raise(it);const g=metric(it.nx*W,it.ny*H,m),t=dropTarget(it,p);
+   raise(it);const g=metric(it.nx*W,it.ny*H,m);let t=dropTarget(it,p);
+   /* A part that comes out above its slip does not go back in. The slip goes to the rim. */
+   if(d.src&&t&&t.id===d.src){goHome(t,m);t=null}
    if(t&&t.kind==='fam'&&store(it,famBy[t.ref],{x:e.clientX,y:e.clientY})){const q=A[t.id];if(q)ripple(q.x,q.y)}
    else if(t&&t.kind!=='fam'&&it.kind!=='fam'){const r=combine(it,t);if(isRoom(r)){r.nx=.5;r.ny=.5}}
    else if(g.rim)settle(it,m);else if(Math.hypot(vx,vy)>.36)V[d.id]={x:vx*16.6,y:vy*16.6};
    return after()}
-  const g=metric(it.nx*W,it.ny*H,m);if(it.kind==='fam'){snap();if(it.home||g.rim)openFam(it,m);else it.home=true}else if(g.d>.2||g.min<60){snap();toCentre(it)}else{raise(it);if(it.kind==='note')editNote(it.id)}return after()}
+  const g=metric(it.nx*W,it.ny*H,m);if(it.kind==='fam'){snap();if(it.home||g.rim)openFam(it,m);else goHome(it,m)}else if(g.d>.2||g.min<60){snap();toCentre(it)}else{raise(it);if(it.kind==='note')editNote(it.id)}return after()}
  if(d.type==='focus')return after();
  if(d.type==='empty'&&!d.moved){const now=e.timeStamp,dbl=now-lastTap.t<380;lastTap={t:dbl?0:now};
-  if(dbl)newNote(p.x,p.y);else{let any=false;for(const it of free())if(it.kind==='fam'&&!it.home&&!metric(it.nx*W,it.ny*H,m).rim){if(!any)snap();any=true;it.home=true}if(any)after()}}}
+  if(dbl)newNote(p.x,p.y);else{let any=false;for(const it of free())if(it.kind==='fam'&&!isCase(it)&&!it.home&&!metric(it.nx*W,it.ny*H,m).rim){if(!any)snap();any=true;it.home=true}if(any)after()}}}
 field.addEventListener('pointerup',up);field.addEventListener('pointercancel',up);
 field.addEventListener('contextmenu',e=>e.preventDefault());
 
@@ -356,14 +412,14 @@ addEventListener('paste',e=>{if(typing())return;const t=e.clipboardData.getData(
 addEventListener('keydown',e=>{const a=document.activeElement,k=e.key.toLowerCase();if(typing()){if(k==='escape')a.blur();return}
  if((e.ctrlKey||e.metaKey)&&k==='z'){e.preventDefault();return act('undo')}if(e.ctrlKey||e.metaKey||e.altKey)return;
  const it=a?.closest?.('.it')&&S.items[a.closest('.it').dataset.id];if(!it)return;const m=metrics();
- if(k==='enter'||k===' '){e.preventDefault();snap();const g=metric(it.nx*W,it.ny*H,m);if(it.kind==='fam'){if(it.home)openFam(it,m);else it.home=true}else if(g.d>.2)toCentre(it);else goHome(it,m);after()}
- else if(k==='delete'||k==='backspace'){snap();if(it.kind==='fam')it.home=true;else if(MADE.test(it.kind)){it.in=true;refreshFams()}else delete S.items[it.id];after()}});
+ if(k==='enter'||k===' '){e.preventDefault();snap();const g=metric(it.nx*W,it.ny*H,m);if(it.kind==='fam'){if(it.home||g.rim)openFam(it,m);else goHome(it,m)}else if(g.d>.2)toCentre(it);else goHome(it,m);after()}
+ else if(k==='delete'||k==='backspace'){snap();if(isCase(it))delete S.items[it.id];else if(it.kind==='fam')it.home=true;else if(MADE.test(it.kind)){it.in=true;refreshFams()}else delete S.items[it.id];after()}});
 function size(){const r=field.getBoundingClientRect();W=Math.max(1,r.width);H=Math.max(1,r.height);gdpr=Math.min(2,devicePixelRatio||1);cv.width=W*gdpr;cv.height=H*gdpr;gctx=cv.getContext('2d');kick()}
 addEventListener('resize',size);
 
 fh.innerHTML=IOW.shape('frame');
 S=load();document.documentElement.dataset.edition=S.edition;size();
-window.__desk={get state(){return S},metric:(x,y)=>metric(x,y,metrics()),metrics,add,pos:id=>A[id],textOp,kick,get size(){return{W,H}}};
+window.__desk={slipBy,slipTxt,famBy,get state(){return S},metric:(x,y)=>metric(x,y,metrics()),metrics,add,pos:id=>A[id],textOp,kick,get size(){return{W,H}}};
 requestAnimationFrame(()=>requestAnimationFrame(()=>{window.__ready=true}));
 })();
 </script></body></html>
