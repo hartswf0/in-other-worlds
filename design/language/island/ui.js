@@ -17,6 +17,7 @@
     $('apply').textContent=rule.title;$('stamp').innerHTML=IOW.markSvg(selected,true);$('stamp').title=rule.title;
     $('basis').textContent=def?'From the written definition':rule.commands?'Authored island interpretation':'From the printed gloss';
     $('mark-button').textContent=selected.name+' ▾';$('mark-link').href='periodic.html#'+selected.id;
+    $('back-to-desk').href='../../desk/?island='+selected.id;
   }
   function setMark(m){selected=m;controls()}
   setMark(selected);

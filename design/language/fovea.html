@@ -208,7 +208,7 @@
 <dialog id="mark-tray" aria-labelledby="tray-title">
   <header><h1 id="tray-title">Fovea · Mark studio</h1><button id="close-marks">Close</button></header>
   <p id="current-mark"></p><label>Operation <select id="mark-operation"></select></label>
-  <p id="op-rule"></p><a id="world-mark" href="island.html">Act on the island ↗</a><a id="research-mark">Research &amp; instruments ↗</a>
+  <p id="op-rule"></p><a id="world-mark" href="../../desk/?island=m55">Act on Field Desk ↗</a><a id="research-mark">Research &amp; instruments ↗</a>
   <hr><input type="search" id="mark-query" placeholder="Search 413 marks by name, ID or plate" aria-label="Search marks">
   <label class="add-opt"><input id="add-mark" type="checkbox"> Add as another piece</label>
   <div id="mark-grid"></div>
@@ -1272,7 +1272,7 @@
         document.getElementById('mark-undo').disabled=State.timeCursor<=0;
         opSelect.disabled=!m;if(op)opSelect.value=p.operation;
         document.getElementById('op-rule').textContent=op?op.rule+' · '+(p.phase<0?'Source silhouette':(p.phase+1)+'/4 '+op.stages[p.phase]):'';
-        document.getElementById('world-mark').href='island.html'+(m?'?mark='+m.id:'');
+        document.getElementById('world-mark').href='../../desk/?island='+(m?m.id:'m55');
         const research=document.getElementById('research-mark');research.href='periodic.html'+(m?'#'+m.id:'');
       }
       function listMarks(){
