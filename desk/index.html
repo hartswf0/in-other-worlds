@@ -93,7 +93,7 @@ a{color:var(--focus)}:focus-visible{outline:2px solid var(--focus);outline-offse
 .rip{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;border:2px solid var(--focus);pointer-events:none;animation:rip .55s ease-out forwards}@keyframes rip{to{transform:scale(5);opacity:0}}
 @media (prefers-reduced-motion:reduce){.rip{display:none}.it.flash>.body{animation:none}}
 </style>
-<link rel="stylesheet" href="island.css">
+<link rel="stylesheet" href="island.css?v=2a9a16f3dc">
 </head><body>
 <div id="field" aria-label="The field. The icons on the rim are families. Tap a family to bring it to the centre.">
  <canvas id="grid"></canvas><div id="hint">Tap Island or pull a mark from the rim.</div><div id="items"></div><div id="fh" title="Drag to change the size of the centre."></div>
@@ -104,14 +104,14 @@ a{color:var(--focus)}:focus-visible{outline:2px solid var(--focus);outline-offse
 <script src="../design/language/marks.js"></script>
 <script src="../design/language/connections.js"></script>
 <script src="../design/language/island/mark-scores.js"></script>
-<script src="../design/language/island/score-runner.js"></script>
-<script src="../design/language/island/mark-acts.js"></script>
-<script src="../design/language/island/world.js"></script>
+<script src="../design/language/island/score-runner.js?v=5d5e8db02f"></script>
+<script src="../design/language/island/mark-acts.js?v=94dca1cee5"></script>
+<script src="../design/language/island/world.js?v=ca2f7b0659"></script>
 <script src="../design/language/island/three.min.js"></script>
-<script src="../design/language/island/software.js"></script>
-<script src="../design/language/island/scene.js"></script>
-<script src="targets.js"></script>
-<script src="island.js"></script>
+<script src="../design/language/island/software.js?v=abe4d80fe7"></script>
+<script src="../design/language/island/scene.js?v=9781e8cc7b"></script>
+<script src="targets.js?v=42eb2f83f0"></script>
+<script src="island.js?v=edf9135585"></script>
 <script>
 (async()=>{'use strict';
 const $=s=>document.querySelector(s),el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k.filter(x=>x!=null&&x!==false));return e};
