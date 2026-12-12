@@ -2,11 +2,18 @@
  "date": "2026-12-12",
  "machine": "cloud container, 4 cores, Chromium with software GL (SwiftShader). Not a phone. Script times and counts carry over; drawing speed does not.",
  "window": "iPhone 13 emulation 390x664 with real touch events (CDP), and one mouse pass at 1440x900",
- "file": {"fits.html bytes": 940145, "also needs": {"visitors.js": 1018343, "odyssey.js (only for places)": 713499}},
+ "file": {
+  "fits.html bytes": 961319
+ },
  "speed": {
-  "ready ms": 1373, "ready ms at 4x slower processor": 3143,
-  "frames drawn in 2 s at rest": 0, "GL calls in 2 s at rest": 0,
-  "script per hand move, 2x8 brick, 153 seats, ms": {"mean": 0.83, "p95": 1.5},
+  "ready ms": 1373,
+  "ready ms at 4x slower processor": 3143,
+  "frames drawn in 2 s at rest": 0,
+  "GL calls in 2 s at rest": 0,
+  "script per hand move, 2x8 brick, 153 seats, ms": {
+   "mean": 0.83,
+   "p95": 1.5
+  },
   "all seats for five part kinds, ms": 24
  },
  "the crossing, touch": {
@@ -16,17 +23,205 @@
   "release over the island with no seat": "nothing changes",
   "person": "walks to the aimed seat; rides; steps out by a tap on the car; swapped by a tap and the crew; a second person comes in by a drag from the crew",
   "car with rider": "moves to the aimed seat (one free seat in the first scene)",
-  "rule core problems after all of this": 0, "page errors": 0
+  "rule core problems after all of this": 0,
+  "page errors": 0
  },
- "the crossing, mouse": {"loose piece on aim": true, "turn by R": true, "lift and move": true, "undo by Z": true, "page errors": 0},
+ "the crossing, mouse": {
+  "loose piece on aim": true,
+  "turn by R": true,
+  "lift and move": true,
+  "undo by Z": true,
+  "page errors": 0
+ },
  "places, touch": {
-  "calypso-raft": {"parts": 1642, "open studs": 342, "sail ms": 382, "piece on aim": true, "person walks": true, "problems": 0},
-  "sirens": {"parts": 1420, "open studs": 34, "sail ms": 85, "piece on aim": true, "person walks": true, "problems": 0},
-  "cyclops-cave": {"parts": 3215, "open studs": 436, "sail ms": 279, "piece on aim": true, "person walks": true, "problems": 0},
-  "scaean-gate": {"parts": 3813, "open studs": 2238, "sail ms": 99, "piece on aim": true, "person walks": true, "problems": 0},
-  "palace-of-odysseus": {"parts": 4869, "open studs": 4997, "sail ms": 122, "piece on aim": true, "person walks": true, "problems": 0,
-   "one carry of 17 moves, ms": {"ghost drawn with the set": 13639, "ghost on its own layer": 1416}}
+  "calypso-raft": {
+   "parts": 1642,
+   "open studs": 342,
+   "sail ms": 382,
+   "piece on aim": true,
+   "person walks": true,
+   "problems": 0
+  },
+  "sirens": {
+   "parts": 1420,
+   "open studs": 34,
+   "sail ms": 85,
+   "piece on aim": true,
+   "person walks": true,
+   "problems": 0
+  },
+  "cyclops-cave": {
+   "parts": 3215,
+   "open studs": 436,
+   "sail ms": 279,
+   "piece on aim": true,
+   "person walks": true,
+   "problems": 0
+  },
+  "scaean-gate": {
+   "parts": 3813,
+   "open studs": 2238,
+   "sail ms": 99,
+   "piece on aim": true,
+   "person walks": true,
+   "problems": 0
+  },
+  "palace-of-odysseus": {
+   "parts": 4869,
+   "open studs": 4997,
+   "sail ms": 122,
+   "piece on aim": true,
+   "person walks": true,
+   "problems": 0,
+   "one carry of 17 moves, ms": {
+    "ghost drawn with the set": 13639,
+    "ghost on its own layer": 1416
+   }
+  }
  },
- "not tested": ["a real phone", "frame rate on a real GPU", "the seven other places beyond a load", "iOS Safari"],
- "limits": ["scenery of a place cannot be lifted", "only the Town car has a bench", "the first scene has one free place for the car", "a stud hidden behind a wall can take the ghost in a large place", "100 moulds in the hand, not the full LDraw library"]
+ "not tested": [
+  "a real phone",
+  "frame rate on a real GPU",
+  "the seven other places beyond a load",
+  "iOS Safari"
+ ],
+ "limits": [
+  "scenery of a place cannot be lifted",
+  "only the Town car has a bench",
+  "the first scene has one free place for the car",
+  "a stud hidden behind a wall can take the ghost in a large place",
+  "100 moulds in the hand, not the full LDraw library"
+ ],
+ "second round": {
+  "date": "2026-12-12",
+  "note": "Same machine: a cloud container with software GL. Not a phone. Sound, shake and vibration were not heard or felt.",
+  "true size in studs (x, height, z)": {
+   "Jo": [
+    3.1,
+    5.3,
+    2.1
+   ],
+   "Town car": [
+    4.5,
+    6.2,
+    10.8
+   ],
+   "Farm tractor with trailer": [
+    12,
+    11.6,
+    41.5
+   ],
+   "Floatplane": [
+    40,
+    10.8,
+    30
+   ],
+   "Helicopter": [
+    16,
+    6.2,
+    20
+   ],
+   "Rowboat": [
+    5,
+    3,
+    13.8
+   ]
+  },
+  "scale factors in the Landing (index.html, harborScale)": {
+   "people": 1,
+   "Town car": 0.92,
+   "Floatplane": 0.49,
+   "Farm tractor": 0.235
+  },
+  "touch battery (iPhone 13 window)": {
+   "person dragged to the car seat rides": true,
+   "car pushed through the cones with rider": {
+    "pieces knocked off": "10 to 17 in three runs",
+    "car moved studs": "11 to 13",
+    "rider still aboard": true,
+    "car ends on a quarter turn": true,
+    "rule-core problems": 0
+   },
+   "one two-finger tap restores all pieces and the car": true,
+   "car held still comes off the floor": {
+    "seats": 30,
+    "lands on aimed seat": true
+   },
+   "twin": {
+    "pieces added": 2,
+    "first stack stays": true,
+    "lands on aimed seat": true,
+    "problems": 0
+   },
+   "assemblies offered after a tap on a stud": [
+    "3004+3004+3005+3005",
+    "3010+3010+3004+3004"
+   ],
+   "assembly dragged": {
+    "seats": 378,
+    "lands on aimed seat": true,
+    "pieces added": 4,
+    "problems": 0
+   },
+   "spread pulled down": {
+    "things": 11,
+    "thing dragged lands on aimed seat": true,
+    "spread closes": true
+   },
+   "crew spread": "32 people on one phone screen",
+   "piles (cap=8, Brick family)": {
+    "entries": 11,
+    "pile opened": "1 x 2 (4 kinds)",
+    "water goes back": true,
+    "second touch closes": true
+   },
+   "rowboat": {
+    "water seats": 364,
+    "parks on aimed water seat": true,
+    "sails when pushed, studs": 10
+   },
+   "frames in 2 s after all motion": 0,
+   "page errors": 0
+  },
+  "the field (touch)": {
+   "plates": 30,
+   "open studs": 1794,
+   "Farm tractor": {
+    "seats near the hand": 180,
+    "parks on aimed seat": true,
+    "takes a rider": true,
+    "rolls when pushed, studs": 5.4
+   },
+   "Floatplane": {
+    "seats": 103,
+    "parks on aimed water seat": true
+   },
+   "problems": 0,
+   "return to the crossing keeps its state": true
+  },
+  "earlier batteries on this build": {
+   "16 loose pieces on aim": 16,
+   "stack to water and undo": "132 -> 123 -> 132",
+   "ready ms": 1376,
+   "ready ms at 4x slower processor": 2944,
+   "idle 2 s": {
+    "frames": 0,
+    "GL calls": 0
+   },
+   "hand move script ms": {
+    "mean": 1.26,
+    "p95": 3.2
+   },
+   "mouse: aim, R turn, lift, Z undo": true,
+   "places (calypso-raft, sirens, scaean-gate, palace-of-odysseus): piece on aim, person walks, problems 0": true
+  },
+  "not tested": [
+   "a real phone or a real GPU",
+   "iOS Safari",
+   "sound, shake, vibration",
+   "the Mower and the vehicles without a seat when pushed",
+   "driving inside an Odyssey place",
+   "piles with more than 100 real moulds"
+  ]
+ }
 }
