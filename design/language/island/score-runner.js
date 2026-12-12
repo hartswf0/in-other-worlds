@@ -95,5 +95,5 @@ const IslandScoreRunner=(()=>{
       default:throw Error('Unknown island instruction '+op);
     }
   }
-  return {get,execute};
+  return {get,execute,isBed,bed,label};
 })();

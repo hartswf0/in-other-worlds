@@ -148,31 +148,123 @@ function islandScene(canvas){
   const target=new T.Vector3(0,.45,0),wish=target.clone(),ray=new T.Raycaster();
   Object.entries(figures).forEach(([id,f])=>{f.root.userData.islander=id});
   function overview(){setMode('orbit');follow=null;zoom=1;document.getElementById('overview').hidden=true}
-  canvas.addEventListener('pointerup',e=>{
+  const desk=!!canvas.closest('.island-stage');
+  // Project the same plot addresses the scores and receipts use.
+  const axes=group(scene);
+  axes.visible=false;
+  function axisLabel(text,x,z){
+    const label=document.createElement('canvas');label.width=label.height=96;
+    const ctx=label.getContext('2d');
+    ctx.fillStyle='#173f36';ctx.beginPath();ctx.arc(48,48,45,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#fff4d8';ctx.font='bold 63px monospace';ctx.textAlign='center';
+    ctx.fillText(text,48,69);
+    const sprite=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(label),depthTest:false,depthWrite:false}));
+    sprite.position.set(x,.14,z);sprite.scale.setScalar(.32);sprite.renderOrder=7;
+    axes.add(sprite);
+  }
+  if(desk){
+    for(let k=0;k<8;k++)axisLabel('ABCDEFGH'[k],IslandActs.xy(k)[0],.73);
+    for(let k=0;k<5;k++)axisLabel(String(k+1),-5.29,IslandActs.xy(k*8)[1]);
+  }
+  const actors=Object.values(figures).map(f=>f.root);
+  const cottage=[roof,front,shutter,door];
+  const plane=new T.Plane(new T.Vector3(0,1,0),-.06);
+  const cursorMat=new T.MeshBasicMaterial({color:0xffee87,side:T.DoubleSide,depthTest:false,depthWrite:false,transparent:true});
+  const cursor=new T.Mesh(new T.RingGeometry(.41,.47,36),cursorMat);
+  cursor.rotation.x=-Math.PI/2;cursor.renderOrder=6;cursor.visible=false;scene.add(cursor);
+  const preview=new T.InstancedMesh(new T.PlaneGeometry(.45,.45),new T.MeshBasicMaterial({
+    color:0xffed89,side:T.DoubleSide,transparent:true,opacity:.56,depthWrite:false,depthTest:false
+  }),40);
+  preview.count=0;preview.renderOrder=5;preview.frustumCulled=false;scene.add(preview);
+  let marked=null,onTap=null;
+  function highlight(hit,cells=[]) {
+    marked=hit;
+    cursor.visible=!!hit;
+    preview.count=cells.length;
+    cells.forEach((k,i)=>{
+      const [x,z]=IslandActs.xy(k);
+      matrix.position.set(x,.081,z);matrix.rotation.set(-Math.PI/2,0,0);matrix.scale.setScalar(1);
+      matrix.updateMatrix();preview.setMatrixAt(i,matrix.matrix);
+    });
+    if(cells.length)preview.instanceMatrix.needsUpdate=true;
+    if(!hit)return;
+    const p=hit.actor?figures[hit.actor].root.position:null;
+    const [x,z]=p?[p.x,p.z]:hit.place==='parcel'?[cargo.position.x,cargo.position.z]:hit.place?P[hit.place==='cottage'?'sill':hit.place]:IslandActs.xy(hit.bed);
+    cursor.scale.setScalar(hit.bed!=null?.61:hit.actor?1.08:1.48);
+    cursor.position.set(x,.12,z);
+  }
+  function pick(x,y,preferBed=false){
+    const r=canvas.getBoundingClientRect();
+    if(!r.width||!r.height)return null;
+    ray.setFromCamera(new T.Vector2(2*(x-r.left)/r.width-1,1-2*(y-r.top)/r.height),activeCamera);
+    const point=ray.ray.intersectPlane(plane,new T.Vector3());
+    let bed=null;
+    if(point){
+      const [ox,oz]=IslandActs.xy(0),col=Math.round((point.x-ox)/.52),row=Math.round((point.z-oz)/.52);
+      if(col>=0&&col<8&&row>=0&&row<5)bed={bed:row*8+col};
+    }
+    if(bed&&(preferBed||mode==='beds'))return bed;
+    if(!preferBed&&ray.intersectObject(cargo,true).length)return {place:'parcel'};
+    let o=ray.intersectObjects(actors,true)[0]?.object;
+    while(o&&!o.userData.islander)o=o.parent;
+    if(o)return {actor:o.userData.islander};
+    if(bed)return bed;
+    // A little tolerance for tapping small residents on a phone.
+    let closest=Infinity,actor;
+    for(const [id,f] of Object.entries(figures)){
+      const v=f.root.position.clone();v.y+=f.arms?.63:.31;v.project(activeCamera);
+      const d=Math.hypot((v.x+1)*r.width/2+r.left-x,(1-v.y)*r.height/2+r.top-y);
+      if(Math.abs(v.z)<1&&d<closest&&d<(r.width<700?14:9)){closest=d;actor=id}
+    }
+    if(actor)return {actor};
+    if(ray.intersectObjects(cottage.filter(o=>o.visible),true).length)return {place:'cottage'};
+    if(ray.intersectObject(bell,true).length)return {place:'bell'};
+    if(ray.intersectObject(sign,true).length)return {place:'fork'};
+    if(!point)return null;
+    const {x:a,z:b}=point;
+    if(a>-4&&a<.3&&b>-4&&b<.74)return {place:'cottage'};
+    if(Math.abs(a-2.7)<.85&&b>4.55&&b<7)return {place:'dock'};
+    if(a>4.05&&a<6.5&&b>0&&b<2.75)return {place:'pen'};
+    if(a< -5&&a> -7.5&&b>-.1&&b<4.2)return {place:'orchard'};
+    if(Math.abs(a-4.3)<.65&&b< -2.2&&b> -4.8)return {place:'hill'};
+    const options=['bell','gate','hill','fork','yard','meadow','porch'];
+    const nearest=options.sort((u,v)=>distance2([a,b],P[u])-distance2([a,b],P[v]))[0];
+    if(distance2([a,b],P[nearest])<1.14)return {place:nearest==='porch'?'cottage':nearest};
+    return null;
+  }
+  function track(id){
+    document.querySelector('[data-mode=orbit]').click();follow=id;zoom=1.9;
+    const button=document.getElementById('overview');button.textContent=IslandWorld.names[id]+' · Overview';button.hidden=false;
+  }
+  canvas.addEventListener(desk?'click':'pointerup',e=>{
     if(!pressed||Math.hypot(e.clientX-pressed[0],e.clientY-pressed[1])>7)return;
-    const r=canvas.getBoundingClientRect();ray.setFromCamera(new T.Vector2(2*(e.clientX-r.left)/r.width-1,1-2*(e.clientY-r.top)/r.height),activeCamera);
-    const hit=ray.intersectObjects(Object.values(figures).map(f=>f.root),true)[0];if(!hit)return;
-    let o=hit.object;while(o&&!o.userData.islander)o=o.parent;if(!o)return;
-    document.querySelector('[data-mode=orbit]').click();follow=o.userData.islander;zoom=Math.max(zoom,1.7);const button=document.getElementById('overview');button.textContent=IslandWorld.names[follow]+' · Zoom out to island';button.hidden=false;
+    const hit=pick(e.clientX,e.clientY);
+    if(onTap)onTap(e,hit);
+    else if(hit?.actor)track(hit.actor);
   });
   canvas.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];pressed=drag.slice();canvas.setPointerCapture(e.pointerId)});
   canvas.addEventListener('pointermove',e=>{if(!drag)return;yaw-=(e.clientX-drag[0])*.008;pitch=Math.min(1.18,Math.max(.29,pitch+(e.clientY-drag[1])*.006));drag=[e.clientX,e.clientY]});
   for(const ev of ['pointerup','pointercancel'])canvas.addEventListener(ev,()=>drag=null);
-  function changeZoom(delta){zoom=Math.max(.75,Math.min(2.1,zoom+delta))}
+  function changeZoom(delta){zoom=Math.max(.75,Math.min(desk?3.4:2.1,zoom+delta))}
   canvas.addEventListener('wheel',e=>{e.preventDefault();changeZoom(-Math.sign(e.deltaY)*.12)},{passive:false});
-  return {changeZoom,overview,setMode,setFocus(p,id){focusPoint=p;worker=id},
+  return {changeZoom,overview,setMode,pick,highlight,track,onTap(fn){onTap=fn},setFocus(p,id){focusPoint=p;worker=id},
     projectFocus(){if(!focusPoint)return null;const v=new T.Vector3(focusPoint[0],.25,focusPoint[1]).project(activeCamera);
       return v.z<1&&v.z>-1?[(v.x+1)*w/2,(1-v.y)*h/2]:null},
     draw(s,t,clip=null,reference=s){
     if(canvas.clientWidth!==w||canvas.clientHeight!==h){w=canvas.clientWidth;h=canvas.clientHeight;renderer.setSize(w,h,false)}
-    const aspect=w/Math.max(1,h),half=Math.max(5.6,9.15/aspect)/zoom;
-    camera.left=-half*aspect;camera.right=half*aspect;camera.top=half;camera.bottom=-half;camera.updateProjectionMatrix();
+    const aspect=w/Math.max(1,h);
+    const half=(mode==='beds'?Math.max(2.85,2.95/aspect):desk?
+      Math.max(mode==='chart'?9.2:6.9,8.95/aspect):Math.max(5.6,9.15/aspect))/zoom;
+    const shift=desk&&h>560?half*(w<760?.043:.105):0;
+    camera.left=-half*aspect;camera.right=half*aspect;camera.top=half-shift;camera.bottom=-half-shift;camera.updateProjectionMatrix();
     if(follow){const [x,z]=reference.actors[follow].p;wish.set(x,.65,z)}else wish.set(0,.45,0);
     if(!clip||clip[0]===0)target.lerp(wish,.12);
     camera.position.set(28*Math.sin(yaw)*Math.cos(pitch),28*Math.sin(pitch),28*Math.cos(yaw)*Math.cos(pitch)).add(target);camera.lookAt(target);
     activeCamera=camera;
-    if(mode==='chart'){camera.up.set(0,0,-1);camera.position.set(0,28,.001);camera.lookAt(0,0,0)}
-    else camera.up.set(0,1,0);
+    if(mode==='beds'){
+      camera.up.set(0,0,-1);camera.position.set(-2.98,27,6.5);camera.lookAt(-2.98,0,2.26);
+    }else if(mode==='chart'){camera.up.set(0,0,-1);camera.position.set(0,28,.001);camera.lookAt(0,0,0)}
+    else {camera.up.set(0,1,0);camera.lookAt(target)}
     if(mode==='field'&&focusPoint){
       const person=reference.actors[worker].p;
       const x=(person[0]+focusPoint[0])*.5,z=(person[1]+focusPoint[1])*.5;
@@ -180,6 +272,7 @@ function islandScene(canvas){
       eye.aspect=aspect;eye.updateProjectionMatrix();eye.position.set(x+Math.sin(yaw)*distance,1.5+pitch*distance*.45,z+Math.cos(yaw)*distance);
       eye.lookAt(x,.53,z);activeCamera=eye;
     }
+    axes.visible=mode==='beds';
     const garden=s.garden||untouched;
     if(garden!==lastGarden||garden?.revision!==lastRevision){
       lastGarden=garden;lastRevision=garden?.revision;
@@ -210,6 +303,9 @@ function islandScene(canvas){
     ring.visible=!!s.address;if(s.address){const p=s.actors[s.address].p;ring.position.set(p[0],.085,p[1])}
     const signature=s.trail.length+'/'+s.trail.at(-1);if(signature!==prevTrace){prevTrace=signature;prints.count=Math.min(160,s.trail.length);s.trail.slice(0,160).forEach(([x,z],i)=>{matrix.position.set(x+(.5-i%2)*.14,.048,z);matrix.scale.set(.07,.02,.13);matrix.rotation.set(0,.6,0);matrix.updateMatrix();prints.setMatrixAt(i,matrix.matrix)});prints.instanceMatrix.needsUpdate=true;prints.computeBoundingSphere()}
     tide.uniforms.time.value=t;birds.forEach((g,i)=>{const a=t*.17+i*.51;g.position.set(-4+Math.sin(a)*2.6,3.7+i*.25,-4+Math.cos(a)*2.5);g.rotation.y=a;g.rotation.z=Math.sin(t*3+i)*.19});
+    if(marked?.actor||marked?.place==='parcel'){
+      const p=marked.actor?figures[marked.actor].root.position:cargo.position;cursor.position.set(p.x,.12,p.z);
+    }
     renderer.setScissorTest(!!clip);
     if(clip)renderer.setScissor(clip[0]*w,0,(clip[1]-clip[0])*w,h);
     renderer.render(scene,activeCamera);

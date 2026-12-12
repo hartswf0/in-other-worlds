@@ -59,10 +59,10 @@ const IslandWorld=(()=>{
     const phase=(text,moves=[],enter=null,leave=null)=>({text,moves,enter,leave});
     const meeting=()=>indoors(s.actors.nell.p)?place.porch:[s.actors.nell.p[0]+.55,s.actors.nell.p[1]+.55];
     const dogName=c=>c===1?'moss':'pip';
-    function act(mark,graze=false){
+    function act(mark,graze=false,binding=null){
       if(run)return false;
       backup=copy(s);const g=s.garden||(s.garden=IslandActs.garden());
-      const rule=IslandActs.get(mark), actor=rule.actor, steps=[];let result='';
+      const rule=IslandActs.get(mark), actor=binding?.actor||rule.actor, steps=[];let result='';
       if(graze){
         const test=IslandActs.harvest(g),paths=[move('dot',IslandActs.xy(IslandActs.entry),...test.route.map(IslandActs.xy))];
         if(g.shepherd)paths.push(move(g.shepherd,IslandActs.xy(IslandActs.entry)));
@@ -71,11 +71,12 @@ const IslandWorld=(()=>{
           else result='Dot found no reachable forage and stopped at the allotment gate.';
         }));
       }else{
-        const at=site(mark);
+        const parcel=s.carrier?s.actors[s.carrier].p:g.parcelCell!=null?IslandActs.xy(g.parcelCell):place[s.cargo];
+        const at=binding?.target?.place==='parcel'?parcel:binding?.site||site(mark);
         steps.push(phase(names[actor]+' approaches the work site.',[move(actor,at)],null,()=>{
           if(rule.commands){
             const results=[];let stopped=false;
-            for(const cmd of rule.commands){
+            for(const cmd of binding?.commands||rule.commands){
               const step=phase(rule.title,[]);
               step.enter=()=>{
                 if(stopped)return;
@@ -88,12 +89,25 @@ const IslandWorld=(()=>{
             }
             return;
           }
-          g.walk=null;result=rule.action(IslandActs.context(g,s));g.revision++;
+          // A targeted workshop must not spend stock or report success when
+          // its only output is a protected plot. Surveys may still read it.
+          const cells=binding?.target?.cells;
+          if(cells?.length===1&&cells[0]===g.reserved&&mark.id!=='m62'){
+            result='That bed is reserved. Choose another plot.';
+            return;
+          }
+          g.walk=null;
+          result=rule.action(IslandActs.context(g,s,binding));
+          if(binding){
+            if(g.walk)g.walk=g.walk.map(binding.at);
+            result=binding.wording(result);
+          }
+          g.revision++;
           if(g.walk?.length)g.lastWalk=g.walk.slice();
           if(g.walk?.length)steps.push(phase(names[actor]+' follows the working route.',[move(actor,...g.walk.map(IslandActs.xy))]));
         }));
       }
-      run={steps,index:-1,op:graze?'graze':'mark',mark:mark.id,finish:()=>result,track:false,racing:false};
+      run={steps,index:-1,op:graze?'graze':'mark',mark:mark.id,target:binding?.target,finish:()=>binding?binding.target.label+' · '+result:result,track:false,racing:false};
       advance();return true;
     }
     function start(op,choice=0,mark=''){
@@ -166,7 +180,7 @@ const IslandWorld=(()=>{
               g.inscriptions[i]=run.op==='mark'?run.mark:null;
           });g.revision++;
         }
-        status=run.finish();s.receipts.push({op:run.op,mark:run.mark,result:status});s.receipts=s.receipts.slice(-32);run=null;return}
+        status=run.finish();s.receipts.push({op:run.op,mark:run.mark,result:status,...(run.target?{target:run.target}:{})});s.receipts=s.receipts.slice(-32);run=null;return}
       const p=run.steps[run.index];status=p.text;p.enter?.();run.elapsed=0;
       run.paths=p.moves.map(m=>{let at=s.actors[m.id].p;const pts=[];for(const target of m.points){pts.push(...route(at,target));at=target}return {id:m.id,pts}});
     }

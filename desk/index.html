@@ -109,6 +109,7 @@ a{color:var(--focus)}:focus-visible{outline:2px solid var(--focus);outline-offse
 <script src="../design/language/island/world.js"></script>
 <script src="../design/language/island/three.min.js"></script>
 <script src="../design/language/island/scene.js"></script>
+<script src="targets.js"></script>
 <script src="island.js"></script>
 <script>
 (async()=>{'use strict';
@@ -238,8 +239,8 @@ const homeFam=it=>MADE.test(it.kind)?'made':it.kind==='mark'||it.kind==='plate'?
 /* ---------- state ---------- */
 let S,undo=[],W=1,H=1;const A={},N={},V={};
 function seed(){const s={v:8,edition:'vellum',focus:.56,top:1,items:{}};for(const f of FAMS){const id='fam_'+f.id;s.items[id]={id,kind:'fam',ref:f.id,home:true,nx:.5,ny:.5,o:0,fam:f.fam||0}}
- const id=uid();s.items[id]={id,kind:'note',in:true,nx:.5,ny:.5,o:1,title:'First steps',body:'Tap Island. Drop a mark or a row of marks on it.\nLift the result as a note.\nTap a family on the rim.\nPull a member out of the family.\nThrow a thing to the rim to make it small.\nTap a small thing to bring it back.\nDrop an operator on a note to make a new text.\nDrop a frame on a note to make a room.\nDrop a thing on its family to put it away.\nDrop a thing on Remove in Tools to remove it.\nTap Slips to see the slip cases.\nTap a block of a slip to read it.\nPull a block out to the side to take that part.\nPress a thing for a moment to mark it.\nPull one marked thing. All marked things come as one row.\nTap New talk in Tools to ask the slips.'};return s}
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===8&&s.items)return s}catch{}return seed()}
+ const id=uid();s.items[id]={id,kind:'note',in:true,nx:.5,ny:.5,o:1,title:'First steps',body:'On the island, tap a resident or bed to see its marks. Drag a mark or a row onto a target.\nLift the result as a note.\nTap a family on the rim.\nPull a member out of the family.\nThrow a thing to the rim to make it small.\nTap a small thing to bring it back.\nDrop an operator on a note to make a new text.\nDrop a frame on a note to make a room.\nDrop a thing on its family to put it away.\nDrop a thing on Remove in Tools to remove it.\nTap Slips to see the slip cases.\nTap a block of a slip to read it.\nPull a block out to the side to take that part.\nPress a thing for a moment to mark it.\nPull one marked thing. All marked things come as one row.\nTap New talk in Tools to ask the slips.'};return s}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===8&&s.items)return s}catch{}const fresh=seed();fresh.items.fam_island.home=false;return fresh}
 let saveT;const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}},250)};
 const snap=()=>{undo.push(JSON.stringify(S));if(undo.length>40)undo.shift()};
 const all=()=>Object.values(S.items),free=()=>all().filter(i=>!i.in&&!(i.kind==='fam'&&!famBy[i.ref]));
@@ -248,10 +249,7 @@ const wide=mb=>mb.kind==='slip'||mb.kind==='scion'||mb.kase!=null,longNote=it=>(
 const HT={},maxH=()=>{const m=metrics();return Math.min(760,(H-m.IN.top-m.IN.bottom-(m.p?70:34))/m.U)};
 function dim(it){
  if(it.kind==='mass')return[418,54+Math.ceil(SLIPS.length/44)*9+124];if(it.kind==='talk')return[W<700?330:390,HT[it.id]||190];
- if(it.id==='fam_island'){
-   const w=clamp(W<760?(H<540?W-156:W-42):W*.54,290,790);
-   return [w,Math.min(Math.max(330,H-(W<760?258:170)),Math.round(w*.59+(W<760?255:177)))];
- }
+ if(it.id==='fam_island')return [120,120];
  if(it.kind==='fam'){const f=famBy[it.ref],ms=f.members(),w=ms.some(wide),n=Math.max(1,ms.reduce((a,mb)=>a+(w&&!mb.tool&&!wide(mb)&&!mb.more?1:w?2:1),0)),c=w?6:clamp(Math.ceil(Math.sqrt(n*1.4)),3,5),r=Math.ceil(n/c);return[c*62+22+(w?6:0),r*58+48+(f.id==='find'?36:0)]}
  if(it.kind==='note'){const lg=longNote(it),ln=lg?(it.body||'').split('\n').reduce((n,l)=>n+Math.max(1,Math.ceil(l.length/40)),0)*16:noteLines(it.body)*22;return[lg?280:250,clamp(52+(it.title?24:0)+ln+ruleH(it.rule)+ruleH(it.src),130,560)]}
  if(it.kind==='slip')return[W<700?330:430,HT[it.id]||220];
@@ -265,7 +263,7 @@ function metric(x,y,m){const D={left:x-m.IN.left,right:W-m.IN.right-x,top:y-m.IN
  return{edge,min,dx,dy,d,scale:m.U*(1-.66*Math.pow(d,.8)),rim:min<26}}
 // Above the mobile island, the six side families share a free line of the rim.
 const compactFamily=f=>W<760&&H>=540&&!S.items.fam_island.home&&/^f[1-6]$/.test(f.id);
-const homeXY=(f,m)=>compactFamily(f)?{x:m.IN.left+(W-m.IN.left-m.IN.right)*(f.fam-1)/5,y:Math.min(120,H*.16)}:f.edge==='left'?{x:m.IN.left,y:f.pos*H}:f.edge==='right'?{x:W-m.IN.right,y:f.pos*H}:f.edge==='top'?{x:f.pos*W,y:m.IN.top}:{x:f.pos*W,y:H-m.IN.bottom};
+const homeXY=(f,m)=>compactFamily(f)?{x:m.IN.left+(W-m.IN.left-m.IN.right)*(f.fam-1)/5,y:H<=670?128:Math.min(120,H*.16)}:f.edge==='left'?{x:m.IN.left,y:f.pos*H}:f.edge==='right'?{x:W-m.IN.right,y:f.pos*H}:f.edge==='top'?{x:f.pos*W,y:m.IN.top}:{x:f.pos*W,y:H-m.IN.bottom};
 const cl=(p,m)=>({x:clamp(p.x,m.IN.left,W-m.IN.right),y:clamp(p.y,m.IN.top,H-m.IN.bottom)});
 let gctx=null,gdpr=1;
 function drawGrid(m,anch){if(!gctx)return;const g=gctx;g.setTransform(gdpr,0,0,gdpr,0,0);g.clearRect(0,0,W,H);
@@ -316,7 +314,7 @@ function memTile(mb){const t=el('div',{className:'mb'+(wide(mb)?' sl':'')}),g=el
  t.append(g,el('span',{textContent:mb.kase!=null?`${CASES[mb.kase].a} · ${CASES[mb.kase].c}`:mb.kind==='slip'?(slipBy[mb.ref]?.sid||''):mb.tool||mb.more||mb.mass?mb.title:nameOf(mb)}));return t}
 function fillFam(box,f){const ms=f.members();box.replaceChildren(...ms.map(memTile));if(!ms.length)box.append(P(f.id==='made'?'Nothing is here. Drop a thing that you made on this window.':f.id==='find'&&findQ.length>1?'No matches.':'' ))}
 function fullOf(it){const c=(cls,...k)=>el('div',{className:'full card '+cls},...k);
- if(it.id==='fam_island')return island.sheet;
+ if(it.id==='fam_island')return el('div',{className:'full'});
  if(it.kind==='fam'){const f=famBy[it.ref],box=el('div',{className:'mbs'}),card=c('fam',el('h3',{textContent:f.name}));
   if(f.id==='find'){const inp=el('input',{className:'find',type:'search',placeholder:'Mark, action, slip or SCION',value:findQ,autocomplete:'off'});inp.setAttribute('aria-label','Type a word to find a thing');
    inp.oninput=()=>{
@@ -444,7 +442,7 @@ function takePart(it,i,p){const part=it.parts.splice(i,1)[0],id=uid();S.items[id
 function store(it,f,pt){const ks=isCase(it);if(it.kind==='fam'&&!ks)return false;if((ks||it.kind==='mass')&&f.id==='slips'||it.kind==='slip'&&f.kase===slipBy[it.ref]?.ci){delete S.items[it.id];return true}if(ks&&f.id!=='tools')return false;if(f.id==='tools'){const hit=pt&&document.elementsFromPoint(pt.x,pt.y).some(e=>e.closest?.('.mb')?._mb?.tool==='remove');if(hit)delete S.items[it.id];return !!hit}
  if(MADE.test(it.kind)){if(f.id!=='made')return false;it.in=true;refreshFams();return true}if(homeFam(it)!==f.id)return false;delete S.items[it.id];return true}
 function dropTarget(it,p){let best=null,bo=-1e9;for(const o of free()){if(o.id===it.id||(it.kind==='fam'&&!isCase(it)))continue;const a=A[o.id],n=N[o.id];if(!a||!n)continue;const hw=Math.max(24,n._w*a.s*.45),hh=Math.max(24,n._h*a.s*.45);
-  if(o.id==='fam_island'&&!markSeries(it).length)continue;
+  if(o.id==='fam_island'&&(!o.home||!markSeries(it).length))continue;
   const oo=(o.o||0)+(o.kind==='fam'?-1e6:0);if(Math.abs(p.x-a.x)<hw&&Math.abs(p.y-a.y)<hh&&oo>bo){best=o;bo=oo}}return best}
 
 /* ---------- the loop ---------- */
@@ -452,22 +450,34 @@ let raf=0,drag=null;const kick=()=>{if(!raf)raf=requestAnimationFrame(tick)};
 function settle(it,m){const g=metric(it.nx*W,it.ny*H,m);if(!g.rim)return;const v=g.edge==='left'||g.edge==='right';
  const dir=(v?it.ny:it.nx)<.5?1:-1;for(let k=0;k<44;k++){const hit=free().some(o=>{if(o.id===it.id)return false;const a=o.home?homeXY(famBy[o.ref],m):{x:o.nx*W,y:o.ny*H};return Math.abs(a.x-it.nx*W)<38&&Math.abs(a.y-it.ny*H)<38});if(!hit)break;
   const q=cl({x:it.nx*W+(v?0:12*dir),y:it.ny*H+(v?12*dir:0)},m);it.nx=q.x/W;it.ny=q.y/H}}
-function tick(){raf=0;const m=metrics();let moving=false,changed=false;const anch={left:[],right:[],top:[],bottom:[]};
+function tick(){raf=0;
+ const live=!S.items.fam_island.home;
+ field.classList.toggle('on-island',live);
+ island.show(live);
+ const m=metrics();let moving=false,changed=false;const anch={left:[],right:[],top:[],bottom:[]};
  for(const id in V){const it=S.items[id],v=V[id];if(!it||it.in){delete V[id];continue}
   const q=cl({x:it.nx*W+v.x,y:it.ny*H+v.y},m);it.nx=q.x/W;it.ny=q.y/H;v.x*=.912;v.y*=.912;const g=metric(q.x,q.y,m);
   if(g.rim||Math.hypot(v.x,v.y)<.35){delete V[id];if(g.rim){settle(it,m);ripple(it.nx*W,it.ny*H)}changed=true}else moving=true}
  const tgt=drag?.type==='item'&&drag.moved&&S.items[drag.id]?dropTarget(S.items[drag.id],drag.p):null;let out=0,built=false;
+ const aimed=live&&drag?.type==='item'&&drag.moved&&!tgt&&S.items[drag.id]&&markSeries(S.items[drag.id]).length;
+ if(aimed)island.aim(drag.p,markSeries(S.items[drag.id]));
+ else if(drag?.type==='item')island.clearAim();
  for(const it of free()){let n=N[it.id];if(!n){n=N[it.id]=build(it);itemsEl.append(n);if(it.kind==='slip'||it.kind==='talk')fit(it);built=true}
-  const held=!!(drag?.type==='item'&&drag.id===it.id&&drag.moved),h=it.home?homeXY(famBy[it.ref],m):null,tx=h?h.x:it.nx*W,ty=h?h.y:it.ny*H,big=Math.max(n._w,n._h),a=A[it.id]||(A[it.id]={x:tx,y:ty,s:0});
+  const held=!!(drag?.type==='item'&&drag.id===it.id&&drag.moved),h=it.home||it.id==='fam_island'?homeXY(famBy[it.ref],m):null,tx=h?h.x:it.nx*W,ty=h?h.y:it.ny*H,big=Math.max(n._w,n._h),a=A[it.id]||(A[it.id]={x:tx,y:ty,s:0});
   if(held||V[it.id]){a.x=tx;a.y=ty}else{a.x+=(tx-a.x)*.24;a.y+=(ty-a.y)*.24;if(Math.abs(tx-a.x)+Math.abs(ty-a.y)>.6)moving=true;else{a.x=tx;a.y=ty}}
   const g=metric(a.x,a.y,m);
   if(h&&compactFamily(famBy[it.ref])){g.rim=true;g.min=0;g.edge='top'}
-  const icon=(it.kind==='fam'?(m.p?36:38):32)/big,ts=lerp(icon,Math.min(it.id==='fam_island'?g.scale/m.U:g.scale,(W-24)/n._w,(H-m.IN.top-m.IN.bottom-30)/n._h),smooth(8,74,g.min));
+  const icon=(it.kind==='fam'?(m.p?36:38):32)/big,ts=lerp(icon,Math.min(g.scale,(W-24)/n._w,(H-m.IN.top-m.IN.bottom-30)/n._h),smooth(8,74,g.min));
   if(!a.s)a.s=ts;else{a.s+=(ts-a.s)*.3;if(Math.abs(ts-a.s)>.003)moving=true;else a.s=ts}
   const px=big*a.s,k=1-smooth(40,70,px);if(g.rim)anch[g.edge].push(g.edge==='left'||g.edge==='right'?a.y:a.x);if(!(it.kind==='fam'&&g.rim))out++;
   n.style.transform=`translate3d(${a.x.toFixed(1)}px,${a.y.toFixed(1)}px,0)`;a.rim=g.rim;n.style.zIndex=held?400000:g.rim?(it.kind==='fam'&&!isCase(it)?300000:90000):it.id==='fam_island'?1:it.kind==='fam'&&!isCase(it)?200000+(it.o||0):(g.d<.05?100000:10)+(it.o||0);
   const body=n.firstChild;body.style.transform=`scale(${(a.s*(held?1.04:1)).toFixed(4)})`;body.children[1].style.opacity=k.toFixed(2);body.firstChild.style.opacity=(1-k).toFixed(2);body.firstChild.style.visibility=k>.5?'hidden':'';body.children[1].style.pointerEvents=k>.5?'auto':'none';
-  if(it.id==='fam_island')island.show(k<=.5);
+  if(it.id==='fam_island'){
+    const name=live?'Desk':'Island';
+    if(n.lastChild.textContent!==name){n.lastChild.textContent=name;n.setAttribute('aria-label',name)}
+  }
+  n.classList.toggle('targeting',!!(held&&aimed));
+  n.classList.toggle('at-edge',g.rim);
   n.classList.toggle('held',held);n.classList.toggle('drop',tgt===it);n.classList.toggle('small',!(h&&compactFamily(famBy[it.ref]))&&px<110&&(g.rim?isCase(it)||it.kind==='slip'||it.kind==='fam'&&(W>=950||g.edge==='top'||g.edge==='bottom'):true));
   const cp=n.lastChild;
   const hh=(k>.5?px:n._h*a.s)/2+5;cp.style.transform=g.rim&&g.edge==='bottom'?`translate(-50%,${(-hh-14).toFixed(0)}px)`:g.rim&&g.edge==='left'?`translate(${(px/2+6).toFixed(0)}px,-50%)`:g.rim&&g.edge==='right'?`translate(calc(-100% - ${(px/2+6).toFixed(0)}px),-50%)`:`translate(-50%,${hh.toFixed(0)}px)`}
@@ -475,7 +485,7 @@ function tick(){raf=0;const m=metrics();let moving=false,changed=false;const anc
  /* A family icon stays above a window. The icon becomes faint when a window is below it. Then the text of the window stays in view. */
  const solid=free().filter(o=>A[o.id]&&N[o.id]&&!A[o.id].rim&&!isRoom(o)&&!(o.kind==='fam'&&o.home));
  for(const it of free()){const a=A[it.id],n=N[it.id];if(!n||!a)continue;const cy=a.y-(a.y>H-m.IN.bottom-30?34:0),cov=it.kind==='fam'&&!isCase(it)&&a.rim&&solid.some(o=>o!==it&&Math.abs(A[o.id].x-a.x)<N[o.id]._w*A[o.id].s/2&&Math.abs(A[o.id].y-cy)<N[o.id]._h*A[o.id].s/2);n.style.opacity=cov?.2:'';n._cov=cov}
- if(built&&SEL.size)paintSel();drawGrid(m,anch);fh.style.left=m.r+'px';fh.style.top=m.b+'px';hint.style.opacity=out?0:1;
+ if(built&&SEL.size)paintSel();if(!live)drawGrid(m,anch);fh.style.left=m.r+'px';fh.style.top=m.b+'px';hint.style.opacity=out?0:1;
  if(changed)save();if(moving)kick()}
 
 /* ---------- acts ---------- */
@@ -486,7 +496,7 @@ function toCentre(it){it.home=false;it.nx=.5;it.ny=.5;raise(it)}
 /* A family opens between its edge and the centre. The centre stays free for work. */
 const sideX=m=>m.p?W/2:Math.max(m.IN.left+215,W/2-195);
 function openFam(it,m){
- if(it.id==='fam_island'){openIsland();return}
+ if(it.id==='fam_island'){toggleIsland();return}
  const f=famBy[it.ref];
  if(compactFamily(f)){
    for(const other of free())if(other.kind==='fam'&&other!==it&&other.id!=='fam_island'&&!isCase(other))other.home=true;
@@ -508,21 +518,38 @@ function ensureFamilies(){
 }
 function openIsland(){
  const it=S.items.fam_island;
- delete V[it.id];
- if(it.home||metric(it.nx*W,it.ny*H,metrics()).rim){
-   it.nx=W>=950?.595:.5;it.ny=.5;
- }
- it.home=false;
+ delete V[it.id];it.home=false;
  for(const o of free())if(o.kind==='fam'&&o!==it&&!isCase(o))o.home=true;
- raise(it);kick();
+ kick();
+}
+function toggleIsland(){
+ if(S.items.fam_island.home)openIsland();
+ else{
+   S.items.fam_island.home=true;
+   if(location.protocol!=='file:'){
+     const u=new URL(location.href);u.searchParams.delete('island');history.replaceState(null,'',u);
+   }
+ }
+ after();
 }
 function besideIsland(it){
  delete V[it.id];
- const desk=S.items.fam_island;
- if(W<950||desk.home){toCentre(it);return}
- const [width]=dim(desk), [w]=dim(it);
- it.nx=clamp(desk.nx*W-width/2-w/2-18,62+w/2,W/2)/W;
+ if(W<950||S.items.fam_island.home){toCentre(it);return}
+ const [w]=dim(it);
+ it.nx=(84+w/2)/W;
  it.ny=.5;raise(it);
+}
+function releaseSurface(){
+ let closed=false;
+ for(const it of free()){
+   if(it.id==='fam_island'||it.home||isCase(it))continue;
+   if(it.kind==='fam'){it.home=true;closed=true}
+   else if(markSeries(it).length&&!A[it.id]?.rim){
+     parkScore(it);closed=true;
+   }
+ }
+ if(closed)after();
+ return closed;
 }
 function layoutResult(note){
  if(W<950||S.items.fam_island.home)return;
@@ -547,9 +574,9 @@ function findMarks(){
 }
 // Park a mobile score between the family icons, or in Made when the rim is full.
 function parkScore(it){
- const occupied=free().filter(other=>other!==it&&!other.home);
+ const occupied=free().filter(other=>other!==it&&!other.home&&other.id!=='fam_island');
  const y=1-metrics().IN.bottom/H;
- const place=[.5,.4,.6,.2,.8].find(x=>occupied.every(o=>Math.abs(o.nx-x)*W>=31||Math.abs(o.ny-y)*H>=36));
+ const place=[.4,.6,.2,.8].find(x=>occupied.every(o=>Math.abs(o.nx-x)*W>=31||Math.abs(o.ny-y)*H>=36));
  if(place===undefined){
    if(it.kind==='mol'){it.in=true;refreshFams()}
    else delete S.items[it.id];
@@ -561,8 +588,7 @@ function perform(it){
  if(island.busy){goHome(it,metrics());after();return}
  const ids=markSeries(it);if(!ids.length)return;
  openIsland();
- if(W>=950)besideIsland(it);
- else parkScore(it);
+ parkScore(it);
  after();
  requestAnimationFrame(()=>island.run(ids));
 }
@@ -594,7 +620,7 @@ function materialize(mb,p){if(mb.tool||mb.more)return null;snap();let id;
 
 /* ---------- pointer: one handler for the whole field ---------- */
 const pt=e=>{const r=field.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
-const native=t=>t.closest?.('input,[contenteditable="true"],a,.lab,button,.island-stage,.outcome');
+const native=t=>t.closest?.('input,[contenteditable="true"],a,.lab,button,.island-sheet');
 let lastTap={t:0},lp=0;
 /* The handler uses the element at the exact point. A phone browser can move a touch to a different element that is near. */
 field.addEventListener('pointerdown',e=>{let T=document.elementFromPoint(e.clientX,e.clientY)||e.target;
@@ -618,8 +644,11 @@ field.addEventListener('pointermove',e=>{if(!drag){const c=e.pointerType==='mous
  /* A finger that moves on the cells reads one slip after the other. A finger that leaves the window takes the slip out. */
  if(drag.type==='scrub'){const x=document.elementFromPoint(e.clientX,e.clientY),c=x?.closest?.('.cell'),nn=N[drag.id];if(c&&nn?.contains(c)){if(c!==drag.cell){drag.cell=c;drag.moved=true;readCell(c.closest('.card'),c._k)}return}
   if(!far||nn?.contains(x))return;const it=S.items[drag.id];if(it)it.cur=drag.cell._k;drag={type:'mem',mb:{kind:'slip',ref:drag.cell._k,fam:metaNum(CASES[slipBy[drag.cell._k].ci])},from:drag.id,p0:drag.p0,mk:drag.mk,moved:false}}
- if(drag.type==='mem'){if(!far)return;const many=drag.mk&&SEL.size>1&&SEL.has(drag.mk.k);if(many)snap();const id=many&&gather(p)||materialize(drag.mb,p);if(!id){drag={type:'none'};return}drag={type:'item',id,p0:p,p,o:{x:p.x,y:p.y},moved:true,tr:[]};kick();return}
- if(drag.type==='item'){let it=S.items[drag.id];if(!it)return;
+ if(drag.type==='mem'){if(!far)return;const many=drag.mk&&SEL.size>1&&SEL.has(drag.mk.k);if(many)snap();const id=many&&gather(p)||materialize(drag.mb,p);if(!id){drag={type:'none'};return}if(!S.items.fam_island.home&&markSeries(S.items[id]).length){
+   const src=S.items[drag.from];if(src?.kind==='fam'&&!isCase(src))src.home=true;
+  }
+  drag={type:'item',id,p0:p,p,o:{x:p.x,y:p.y},moved:true,tr:[]};kick();return}
+ if(drag.type==='item'){let it=S.items[drag.id];if(!it||it.id==='fam_island')return;
   if(!drag.moved){if(!far)return;drag.moved=true;if(drag.ps&&Math.abs(p.y-drag.p0.y)>Math.abs(p.x-drag.p0.x)*1.2){drag.type='scroll';return}snap();
    const gid=drag.mk&&SEL.size>1&&SEL.has(drag.mk.k)?gather(p):null;
    if(gid){const o=drag.id;drag.id=gid;if(S.items[o])drag.src=o;it=S.items[gid];drag.o={x:p.x,y:p.y};drag.p0=p}
@@ -648,11 +677,21 @@ function up(e){clearTimeout(lp);if(!drag)return;const d=drag,p=pt(e),m=metrics()
     }
   }return after()}
  if(d.type==='item'){const it=S.items[d.id];if(!it)return;
+  if(d.moved)island.clearAim();
+  if(e.type==='pointercancel'){after();return}
+  if(it.id==='fam_island')return toggleIsland();
   if(d.moved){const a=d.tr[0],z=d.tr[d.tr.length-1];let vx=0,vy=0;if(a&&z&&z!==a&&e.timeStamp-z.t<90){const dt=Math.max(8,z.t-a.t);vx=(z.x-a.x)/dt;vy=(z.y-a.y)/dt}
    raise(it);const g=metric(it.nx*W,it.ny*H,m);let t=dropTarget(it,p);
    /* A part that comes out above its slip does not go back in. The slip goes to the rim. */
    if(d.src&&t&&t.id===d.src){goHome(t,m);t=null}
-   if(t?.id==='fam_island'){perform(it);return}
+   if(t?.id==='fam_island'&&S.items.fam_island.home){perform(it);return}
+   if(!t&&!S.items.fam_island.home&&markSeries(it).length&&!metric(p.x,p.y,m).rim){
+     if(island.drop(p,markSeries(it))){parkScore(it);return after()}
+     // Keep a rejected mark available for retargeting or composition.
+     if(island.busy)parkScore(it);
+     else besideIsland(it)
+     return after()
+   }
    if(t&&t.kind==='fam'&&store(it,famBy[t.ref],{x:e.clientX,y:e.clientY})){const q=A[t.id];if(q)ripple(q.x,q.y)}
    else if(t&&t.kind==='mass'||it.kind==='mass'){if(t?.kind==='mass'&&it.kind==='slip'){delete S.items[it.id];ripple(p.x,p.y)}}
    else if(t&&t.kind!=='fam'&&it.kind!=='fam'){const r=combine(it,t);if(isRoom(r)){r.nx=.5;r.ny=.5}}
@@ -683,7 +722,7 @@ addEventListener('paste',e=>{if(typing())return;const t=e.clipboardData.getData(
 addEventListener('keydown',e=>{const a=document.activeElement,k=e.key.toLowerCase();if(typing()){if(k==='escape')a.blur();return}
  if((e.ctrlKey||e.metaKey)&&k==='z'){e.preventDefault();return act('undo')}if(e.ctrlKey||e.metaKey||e.altKey||a?.closest('button,a'))return;
  const it=a?.closest?.('.it')&&S.items[a.closest('.it').dataset.id];if(!it)return;const m=metrics();
- if(k==='enter'||k===' '){e.preventDefault();snap();const g=metric(it.nx*W,it.ny*H,m);if(it.kind==='fam'){if(it.home||g.rim)openFam(it,m);else goHome(it,m)}else if(g.d>.2)toCentre(it);else goHome(it,m);after()}
+ if(k==='enter'||k===' '){e.preventDefault();snap();const g=metric(it.nx*W,it.ny*H,m);if(it.kind==='fam'){if(it.id==='fam_island'||it.home||g.rim)openFam(it,m);else goHome(it,m)}else if(g.d>.2)toCentre(it);else goHome(it,m);after()}
  else if(k==='delete'||k==='backspace'){snap();if(isCase(it))delete S.items[it.id];else if(it.kind==='fam')it.home=true;else if(MADE.test(it.kind)){it.in=true;refreshFams()}else delete S.items[it.id];after()}});
 function size(){const r=field.getBoundingClientRect();W=Math.max(1,r.width);H=Math.max(1,r.height);gdpr=Math.min(2,devicePixelRatio||1);cv.width=W*gdpr;cv.height=H*gdpr;gctx=cv.getContext('2d');kick()}
 addEventListener('resize',()=>{size();if(S.items.fam_island)resize(S.items.fam_island)});
@@ -691,23 +730,21 @@ addEventListener('resize',()=>{size();if(S.items.fam_island)resize(S.items.fam_i
 
 fh.innerHTML=IOW.shape('frame');
 S=load();ensureFamilies();document.documentElement.dataset.edition=S.edition;size();
-const island=islandDesk({glyph, takeNote, showMark:ref=>lift('mark',ref), findMarks, park:()=>{
-  S.items.fam_island.home=true;after();
-}});
+const island=islandDesk({glyph, takeNote, showMark:ref=>lift('mark',ref), findMarks, releaseSurface});
+field.prepend(island.sheet);
 const requested=new URLSearchParams(location.search).get('island');
 if(requested!=null){
   const input=requested.split(',').map(id=>deskMarks.get(id.trim()));
   const marks=input.every(Boolean)?input:[deskMarks.get('m55')];
   const ids=marks.map(m=>m.id);
   openIsland();
+  releaseSurface();
   island.select(ids);
-  if(W>=950&&ids.length===1)lift('mark',ids[0],false);
   if(ids.length>1){
     const parts=marks.map(mark=>({kind:'mark',ref:mark.id,fam:IOW_DATA.studies[mark.source].family}));
     const prior=free().find(it=>markSeries(it).join(',')===ids.join(','));
     const row=prior||S.items[add('mol',null,{form:'row',parts,label:'SYNTHESIZED'})];
-    if(W>=950)besideIsland(row);
-    else parkScore(row);
+    parkScore(row);
   }
   after();
 }
