@@ -299,7 +299,7 @@ function islandDesk({ glyph, takeNote, showMark, findMarks, releaseSurface }) {
           }
         });
       }
-      catch { status.textContent = 'The island needs WebGL. Enable graphics acceleration and reload.'; }
+      catch (error) { console.error(error);status.textContent = 'Unable to draw the island. Reload the desk to try again.'; }
       refresh();
     }
     if (!frameID && view) {

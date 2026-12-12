@@ -1,6 +1,8 @@
 // The actors and architecture share the same ground coordinates as the simulation.
 function islandScene(canvas){
-  const T=THREE,renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'low-power'});
+  const T=THREE,options={antialias:true,powerPreference:'low-power'};
+  const gl=canvas.getContext('webgl2',options)||canvas.getContext('webgl',options);
+  const renderer=gl?new T.WebGLRenderer({canvas,context:gl,...options}):islandSoftwareRenderer(canvas);
   renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.outputColorSpace=T.SRGBColorSpace;
   const scene=new T.Scene(),camera=new T.OrthographicCamera(-12,12,9,-9,.1,160);
   scene.background=new T.Color(0x91c9c5);scene.fog=new T.FogExp2(0x9bcac2,.008);
