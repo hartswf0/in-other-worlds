@@ -1,0 +1,32 @@
+{
+ "date": "2026-12-12",
+ "machine": "cloud container, 4 cores, Chromium with software GL (SwiftShader). Not a phone. Script times and counts carry over; drawing speed does not.",
+ "window": "iPhone 13 emulation 390x664 with real touch events (CDP), and one mouse pass at 1440x900",
+ "file": {"fits.html bytes": 940145, "also needs": {"visitors.js": 1018343, "odyssey.js (only for places)": 713499}},
+ "speed": {
+  "ready ms": 1373, "ready ms at 4x slower processor": 3143,
+  "frames drawn in 2 s at rest": 0, "GL calls in 2 s at rest": 0,
+  "script per hand move, 2x8 brick, 153 seats, ms": {"mean": 0.83, "p95": 1.5},
+  "all seats for five part kinds, ms": 24
+ },
+ "the crossing, touch": {
+  "loose pieces to seats from a seeded draw": "16 of 16 on the aimed seat",
+  "built piece lifted by plain drag, turned by a second finger, set": "2 pieces, all on aim",
+  "stack of 9 into the water, then two-finger undo": "103 -> 94 -> 103 pieces",
+  "release over the island with no seat": "nothing changes",
+  "person": "walks to the aimed seat; rides; steps out by a tap on the car; swapped by a tap and the crew; a second person comes in by a drag from the crew",
+  "car with rider": "moves to the aimed seat (one free seat in the first scene)",
+  "rule core problems after all of this": 0, "page errors": 0
+ },
+ "the crossing, mouse": {"loose piece on aim": true, "turn by R": true, "lift and move": true, "undo by Z": true, "page errors": 0},
+ "places, touch": {
+  "calypso-raft": {"parts": 1642, "open studs": 342, "sail ms": 382, "piece on aim": true, "person walks": true, "problems": 0},
+  "sirens": {"parts": 1420, "open studs": 34, "sail ms": 85, "piece on aim": true, "person walks": true, "problems": 0},
+  "cyclops-cave": {"parts": 3215, "open studs": 436, "sail ms": 279, "piece on aim": true, "person walks": true, "problems": 0},
+  "scaean-gate": {"parts": 3813, "open studs": 2238, "sail ms": 99, "piece on aim": true, "person walks": true, "problems": 0},
+  "palace-of-odysseus": {"parts": 4869, "open studs": 4997, "sail ms": 122, "piece on aim": true, "person walks": true, "problems": 0,
+   "one carry of 17 moves, ms": {"ghost drawn with the set": 13639, "ghost on its own layer": 1416}}
+ },
+ "not tested": ["a real phone", "frame rate on a real GPU", "the seven other places beyond a load", "iOS Safari"],
+ "limits": ["scenery of a place cannot be lifted", "only the Town car has a bench", "the first scene has one free place for the car", "a stud hidden behind a wall can take the ghost in a large place", "100 moulds in the hand, not the full LDraw library"]
+}
