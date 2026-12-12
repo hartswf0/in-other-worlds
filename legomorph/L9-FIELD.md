@@ -9,6 +9,30 @@ with all numbers is `tractor-dce-gyo/legomorph/index.html`.
 No file of the studios was changed. `workbench.html` does not list L9: its list carries verdicts from the studios'
 oracle, and the oracle has not judged L9. By SCION Law 9 the builder does not award the pass. No pass is claimed.
 
+## It opens on the Beacon Island
+
+L9 now opens on the island of `beacon/Beacon-Island.ldr`, in a sea, with one sun and shadows. The island is the same
+LDraw text. What is under it is different. In the Beacon a seat is decided by a table of stud places written by hand.
+In L9 each of the 305 parts is made solid from its own file, and the three rules below decide everything.
+
+- Read under the rules, the island is the most solid build yet checked: 299 of 302 parts held where the text puts
+  them (three trees were over the size limit of that check). The real sets reach 81.0%.
+- With all 305 parts solid, three trees would pass through another part where the text puts them. The branches of
+  the small pine (2435) pass through the slope beside it and the plate above it. Each tree stands at the nearest
+  place that holds it. Then 305 of 305 parts are held, and no two share volume.
+- The Beacon's operations are gestures on things here, not buttons. The wedge on the water opens every build in
+  layers. Each change puts a stud on the ring, and a tap on a stud puts the field back to that moment. A part taken
+  from a held seat to the rim keeps that seat, and a tap sends it home. A tap on the ring brings that side forward.
+- While a part is in the hand, every place in the centre where contact would hold it gets a dot, and the card
+  counts them: 196 places for a 2 x 2 brick, 209 for a 2 x 4. This is the Post Island's idea, a count of what a
+  choice leaves, asked of the contact rules. The count is a floor: only places one stud pitch apart, in one turn,
+  reached from above, are asked.
+- Under contact the island is 8 builds, not one (203, 32, 22, 18, 11, 10, 7 and 2 parts). The pier and a strip of
+  the beach lie beside the main island, and no part that holds bridges the seam.
+- The Post Island (`beacon/300/`), read under the same rules, is whole: 300 of 300 parts held, none sharing volume.
+  The homestead of the Odyssey Archipelago (`island.html`): 602 of 748 parts held, 36 touch nothing, 14 share volume.
+- `L9-field.html?open=pile` opens the earlier pile of loose parts.
+
 ## The rules
 
 1. Two things never share volume.
@@ -22,7 +46,8 @@ families that the measurement gives.
 ## What you do
 
 - Drag a part from the rim into the centre. It is solid there. The card says what the rules say.
-- Tap a part to see its measured holds, drawn on the part.
+- Lift a part of the island. What it holds up comes with it. The card says "would hold here" before you let go.
+- Tap a part to see its measured holds, drawn on the part. A loose part turns on a tap. A held part does not.
 - Drag a tool from the tools pile onto a thing, and let go.
 - Drag the ring to turn the field. Let it go fast to whip the centre.
 - Let an LDraw file go on the field, or paste LDraw text. The build is read under the rules.
@@ -60,6 +85,10 @@ families that the measurement gives.
 By the builder, not by an independent critic:
 
 - Each tool was dragged onto its thing with a real pointer in a browser. 13 steps. No page error.
+- The island was played with a real pointer: lift the cap of the light, tap a trail stud to put it back, throw a
+  brick onto the island, count its places, open and close the layers, take a flower to the rim and tap it home,
+  pack the sand, tap the ring. 8 of 8 steps did what was meant. In a phone-sized window the cap was lifted by touch.
+- The sounds were not heard, and no real phone was used.
 - Sand volume before and after every press and dig: 144,000 LDU³.
 - A brick put back into a fired print is held, with 508 LDU² of skin rubbing.
 - The record reports 0 menu elements and 0 pairs of parts that share volume in every run.
