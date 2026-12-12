@@ -61,6 +61,56 @@ computed again and is right. It has no use until limits cut it. L9 measures the 
 - Limits: the dots lie one stud pitch apart, in one turn, from above, so each count in the hand is a floor. The
   sample is 200 parts, and 22 very large ones were left out. No count of whole builds was made.
 
+## It has worlds, people and vehicles, and a guess of the next part
+
+The Landing (`beacon/300/`, on main) is the measure: 32 people who dress and ride, 12 vehicles that move, 12 Odyssey
+scenes as fixed scenery, and a predictor of the next brick with its own test. L9 had none of this. It now has the
+same kinds of thing, each under the three contact rules and each a thing on the rim.
+
+- **Worlds.** 10 worlds lie on the rim, drawn small. A tap brings one to the centre; the world that was there
+  goes back to the rim as you left it. Read under the rules, with no shared volume in any of them:
+  King's Castle (set 6080) 712 of 736 parts held; Farm (7637) 561 of 624;
+  Black Seas Barracuda (6285) 845 of 978; The Gods Consider Odysseus 1,167 of 1,265;
+  Between Scylla and Charybdis 627 of 832; The Black Ithacan Ship 836 of 993;
+  X-wing (7140) 267 of 340; Island Hopper (5935) 201 of 202; Ithaca Cove 325 of 391.
+  A world stands with its middle at the centre of the ring. For a world wider or taller than the ring, the ring
+  grows and the camera goes back, so a world never lies over the piles of the rim. The sand goes to a bare place.
+- **Turned parts.** A part that a text turns off the square (an arm, a sail, an open hinge) is made solid as it is
+  turned. 27.5 of 100 parts of the real sets are turned this way; before, they were left out.
+- **People, animals and vehicles.** 15 lie on the rim, each drawn from its own parts: Odysseus, Penelope, Athena,
+  Telemachus, Circe, Poseidon, Polyphemus, Argos, a horse team, the raft, the laundry wagon, a car, a radar truck,
+  a covered wagon, a catamaran. A tap or a drag brings one into the world that is in the centre.
+- **A person is one pressed body.** The first try failed: 9 of the 13 parts of Odysseus lay beside the build. The
+  rules were right. In the part files the arm is inside the torso and the leg is on the pin of the hips. A hand
+  cannot make these fits; a press at the factory does. So parts that came pressed together are one body. The rules
+  read it as one solid and do not ask about its inside. Lift any part and all of it comes. With a real pointer,
+  Odysseus was dragged from the rim, lifted by one part with his 12 other parts, and put on a plate of the island:
+  held. The car comes in the same way, all 61 parts; on the island it rests, because tyres on studs are not
+  blocked from the sides. In a world, the parts of the library's classes "Minifig" and "Animal" that touch each other are one body:
+  the King's Castle has 17 such bodies (129 parts).
+- **A fault that a picture found.** The first tests ran with drawing off and counted only which parts come with a
+  lifted part. The first picture showed a person in pieces: after a tap he was put at the middle of the island and
+  his parts were sent aside one by one. Now a pressed body never comes apart (if one part must give way, all of it
+  gives way as one), a bare place is looked for out to 590 LDU, and the test measures the size of each thing after
+  it arrives: 15 of 15 stand whole.
+- **The phone.** In a window of the size of a phone, with touch events: a part in the hand rides 64 px above the
+  finger; the card is short and at the top while a finger holds a part; a touch that lands on nothing takes the
+  nearest thing within 20 px. A pile shows only the places that lie on the screen (a tap on its name turns up the
+  rest): 0 things lie off the screen in a phone window and in two wide windows. This is not a test on a phone.
+- **What part comes next.** A pile on the rim holds the parts that 43 real sets most often put next, for what is in
+  the centre. The model only counts (1,305 moulds, 219 KB, in the one file). Each set was held out in turn:
+  the right part is in the first five in 48.9 of 100 steps and in the first ten in 57.4.
+  But "the last part again" is right in 37.2 of 100 steps, more often than the model's first guess (32.3).
+  When the part changes, the model is first in 4.7 of 100 and in the first ten in 36.8.
+  The Landing's ranker says the same of itself: among 100 designs, 0.2 of 100 first when the design changes.
+  The change step is the problem, in both. Where a part goes is harder still: 3.5 of 100 in the first five.
+- The data, the token, the test and the plan to train are in `tractor-dce-gyo/legomorph/SCION-NEXT.md` and on the
+  status page. The first source to add is the LDraw Official Model Repository; its host was blocked from the session
+  that did this work.
+- Limits: worlds of about a thousand parts (each design in each turn is a solid of cells of 0.5 LDU); a hull, a
+  sail and a baseplate are drawn and not solid; a pressed body cannot be opened, dressed or posed; nothing drives;
+  the X-wing comes apart most (54 of 340 parts gave way).
+
 ## The rules
 
 1. Two things never share volume.
