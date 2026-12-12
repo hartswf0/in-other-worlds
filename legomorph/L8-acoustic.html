@@ -1,0 +1,2852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Legomorph L8 · Local-Rule Cellular Settling &amp; Constitutive Sonification Studio</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      color-scheme: dark;
+      --ff-sans: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --ff-mono: 'Google Sans Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --bg-void: #070b12;
+      --bg-stage: #0b111c;
+      --ink: #ecf3ff;
+      --ink-dim: rgba(214, 228, 248, 0.64);
+      --cyan: #58b9ff;
+      --emerald: #2ee585;
+      --amber: #f7b038;
+      --crimson: #ff625c;
+      --stroke: rgba(132, 195, 255, 0.22);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-void);
+      color: var(--ink);
+      font-family: var(--ff-sans);
+      touch-action: none;
+    }
+
+    #studio-root {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      padding: 6px;
+      display: flex;
+    }
+
+    #workbench-stage {
+      position: relative;
+      flex: 1 1 auto;
+      width: 100%;
+      height: 100%;
+      border-radius: 20px;
+      border: 1px solid var(--stroke);
+      background: radial-gradient(circle at 50% 54%, #132036 0%, #0b1220 52%, #060a11 100%);
+      overflow: hidden;
+      cursor: grab;
+    }
+
+    #workbench-stage.is-dragging {
+      cursor: grabbing;
+    }
+
+    #scene-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+    }
+
+    #hud-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 2;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="studio-root">
+    <main id="workbench-stage" aria-label="Zero-Menu 3D Cellular Settling and Constitutive Sonification Turntable">
+      <canvas id="scene-canvas"></canvas>
+      <svg id="hud-svg" xmlns="http://www.w3.org/2000/svg">
+        <g id="turntable-overlay"></g>
+        <g id="telemetry-overlay"></g>
+      </svg>
+    </main>
+  </div>
+
+  <script id="legomorph-agent-substrate" type="application/json">{
+  "protocol": "legomorph-substrate/v1",
+  "lineage": "L8-acoustic",
+  "zeroMenu": true,
+  "invariants": {
+    "volumeConservationDrift": 0,
+    "massCircuitBreakerTripped": false,
+    "maxRigidBendRad": 0,
+    "zeroHardcodedSoundClips": true
+  },
+  "pieces": []
+}</script>
+
+  <script>
+"use strict";
+(() => {
+  // legomorph/L8-acoustic/material-audio-ca.js
+  var TWO_PI = Math.PI * 2;
+  var clamp = (v, lo, hi) => v < lo ? lo : v > hi ? hi : v;
+  var lerp = (a, b, t) => a + (b - a) * t;
+  function createDeterministicRng(seed = 1365377155) {
+    let s = seed >>> 0 || 305419896;
+    return function nextFloat() {
+      s ^= s << 13;
+      s ^= s >>> 17;
+      s ^= s << 5;
+      return (s >>> 0) / 4294967296;
+    };
+  }
+  function unpackConstitutiveTensor(tensor) {
+    let E, sigma_y, c, kappa, mu;
+    if (Array.isArray(tensor) || ArrayBuffer.isView(tensor)) {
+      E = Number(tensor[0]);
+      sigma_y = Number(tensor[1]);
+      c = Number(tensor[2]);
+      kappa = Number(tensor[3]);
+      mu = Number(tensor[4]);
+    } else if (tensor && typeof tensor === "object") {
+      E = Number(tensor.E);
+      sigma_y = Number(tensor.sigma_y ?? tensor.sigmaY);
+      c = Number(tensor.c ?? tensor.cohesion ?? 0);
+      kappa = Number(tensor.kappa ?? 0.5);
+      mu = Number(tensor.mu ?? 0.45);
+    } else {
+      throw new TypeError("Constitutive tensor must be [E, sigma_y, c, kappa, mu] or { E, sigma_y, c, kappa, mu }");
+    }
+    return {
+      E: Math.max(1e3, Number.isFinite(E) ? E : 1e7),
+      sigma_y: Math.max(1, Number.isFinite(sigma_y) ? sigma_y : 1e4),
+      c: Math.max(0, Number.isFinite(c) ? c : 0),
+      kappa: clamp(Number.isFinite(kappa) ? kappa : 0.5, 0, 1),
+      mu: clamp(Number.isFinite(mu) ? mu : 0.45, 0.01, 2.5)
+    };
+  }
+  function deriveConstitutiveAcousticParams(rawTensor, contact = {}) {
+    const { E, sigma_y, c, kappa, mu } = unpackConstitutiveTensor(rawTensor);
+    const impulse = Math.max(0, Number(contact.impulse ?? 0));
+    const stressRatio = clamp(Number(contact.stressRatio ?? 0), 0, 1.5);
+    const flowRate = Math.max(0, Number(contact.flowRate ?? 0));
+    const slipSpeed = Math.max(0, Number(contact.slipSpeed ?? 0));
+    const lengthScale = clamp(Number(contact.lengthScale ?? 1), 0.18, 5);
+    const polymerPhase = E / (E + 5e8);
+    const rho_m = 900 + 680 * kappa * (1 - 0.55 * polymerPhase);
+    const waveSpeed = Math.sqrt(E / rho_m);
+    const rClamped = Math.min(stressRatio, 1.08);
+    const yieldSoftening = 1 - 0.07 * rClamped * rClamped;
+    const alpha1 = 1.16;
+    const f1 = clamp(alpha1 / lengthScale * waveSpeed * yieldSoftening, 55, 11500);
+    const modeRatios = [
+      1,
+      1.76 + 0.56 * kappa,
+      2.82 + 1.06 * kappa,
+      4.08 + 1.42 * kappa
+    ];
+    const modalFreqs = modeRatios.map((ratio) => clamp(f1 * ratio, 55, 18500));
+    const cNorm = 0.35 * Math.log1p(c / 1e3);
+    const voidDamp = 3.25 * (1 - kappa) * (1 + mu);
+    const rawQ = 1.12 + E / 25e6 / (1 + cNorm + voidDamp);
+    const Q1 = 240 * rawQ / (240 + rawQ);
+    const modalQs = [
+      Q1,
+      Q1 * (0.86 + 0.08 * kappa),
+      Q1 * (0.72 + 0.1 * kappa),
+      Q1 * (0.58 + 0.12 * kappa)
+    ];
+    const upperDrive = clamp(0.18 + 0.45 * polymerPhase + 0.32 * mu * kappa, 0.12, 0.95);
+    const modalWeights = [
+      1,
+      0.58 * upperDrive,
+      0.34 * upperDrive * upperDrive,
+      0.19 * upperDrive * upperDrive
+    ];
+    const cohesiveCrush = c / (c + sigma_y) * (1 - polymerPhase);
+    const hertzTauSec = clamp(
+      38e-5 * Math.pow(rho_m / 1150 * (23e8 / E), 0.36) * (1 + 1.9 * cohesiveCrush),
+      18e-5,
+      95e-4
+    );
+    const freeGrainFraction = Math.pow(Math.max(0, 1 - kappa), 1.35) / (1 + c / 2500);
+    const grainBandCenterHz = clamp(
+      (1150 + 4750 * mu) / (1 + 1.12 * kappa + 0.3 * Math.log1p(c / 500)),
+      280,
+      9500
+    );
+    const grainBandQ = clamp(1.05 + 1.75 * mu * (1 - 0.48 * kappa), 0.7, 5);
+    const effectiveFlow = flowRate + impulse * freeGrainFraction * 2.2 + slipSpeed * freeGrainFraction;
+    const grainRateHz = 2600 * freeGrainFraction * (0.42 + 1.38 * mu) * clamp(effectiveFlow, 0, 2.5);
+    const aeExcess = Math.max(0, stressRatio - 0.54) / 0.46;
+    const aeActivation = Math.pow(aeExcess, 2.25);
+    const aeSolidCoupling = clamp(0.15 + 0.85 * kappa * (E / (E + 8e7)), 0.05, 1);
+    const aeBurstRateHz = 52 * (0.52 + mu) * aeSolidCoupling * (aeActivation / (1 + 0.32 * aeActivation));
+    const aeBurstCenterHz = clamp(modalFreqs[0] * (1.45 + 0.65 * mu), 650, 11e3);
+    return {
+      tensor: { E, sigma_y, c, kappa, mu },
+      rho_m,
+      waveSpeed,
+      f1,
+      Q1,
+      modalFreqs,
+      modalQs,
+      modalWeights,
+      hertzTauSec,
+      freeGrainFraction,
+      grainBandCenterHz,
+      grainBandQ,
+      grainRateHz,
+      aeActivation,
+      aeBurstRateHz,
+      aeBurstCenterHz,
+      polymerPhase
+    };
+  }
+  function normalizeContactTrace(traceInput, options = {}) {
+    const sampleRate = Number(options.sampleRate ?? 44100);
+    if (Array.isArray(traceInput)) {
+      const maxEventT = traceInput.reduce((m, e) => Math.max(m, Number(e.timeSec ?? 0)), 0);
+      const durationSec2 = Number(options.durationSec ?? Math.max(0.5, maxEventT + 0.25));
+      const baseTensor2 = unpackConstitutiveTensor(traceInput[0]?.tensor ?? [1e8, 1e5, 1e3, 0.5, 0.5]);
+      return {
+        sampleRate,
+        durationSec: durationSec2,
+        baseTensor: baseTensor2,
+        events: traceInput.map((e) => ({
+          timeSec: Math.max(0, Number(e.timeSec ?? 0)),
+          tensor: unpackConstitutiveTensor(e.tensor ?? baseTensor2),
+          impulse: Math.max(0, Number(e.impulse ?? 0)),
+          stressRatio: clamp(Number(e.stressRatio ?? 0), 0, 1.4),
+          flowRate: Math.max(0, Number(e.flowRate ?? 0)),
+          slipSpeed: Math.max(0, Number(e.slipSpeed ?? 0)),
+          isMicroSlip: Boolean(e.isMicroSlip),
+          lengthScale: Number(e.lengthScale ?? 1)
+        })),
+        continuousFrames: null
+      };
+    }
+    const baseTensor = unpackConstitutiveTensor(traceInput.tensor);
+    const durationSec = Number(traceInput.durationSec ?? options.durationSec ?? 0.9);
+    const events = (traceInput.events ?? []).map((e) => ({
+      timeSec: Math.max(0, Number(e.timeSec ?? 0)),
+      tensor: unpackConstitutiveTensor(e.tensor ?? baseTensor),
+      impulse: Math.max(0, Number(e.impulse ?? 0)),
+      stressRatio: clamp(Number(e.stressRatio ?? traceInput.stressRatio ?? 0), 0, 1.4),
+      flowRate: Math.max(0, Number(e.flowRate ?? 0)),
+      slipSpeed: Math.max(0, Number(e.slipSpeed ?? 0)),
+      isMicroSlip: Boolean(e.isMicroSlip),
+      lengthScale: Number(e.lengthScale ?? traceInput.lengthScale ?? 1)
+    }));
+    return {
+      sampleRate,
+      durationSec,
+      baseTensor,
+      events,
+      continuousFrames: traceInput.continuous ?? null,
+      lengthScale: Number(traceInput.lengthScale ?? 1)
+    };
+  }
+  function designBandpassBiquad(freqHz, Q, sampleRate) {
+    const f = clamp(freqHz, 30, sampleRate * 0.46);
+    const q = Math.max(0.35, Q);
+    const w0 = TWO_PI * f / sampleRate;
+    const sinW = Math.sin(w0);
+    const cosW = Math.cos(w0);
+    const alpha = sinW / (2 * q);
+    const a0 = 1 + alpha;
+    return {
+      b0: sinW * 0.5 / a0,
+      b1: 0,
+      b2: -sinW * 0.5 / a0,
+      a1: -2 * cosW / a0,
+      a2: (1 - alpha) / a0
+    };
+  }
+  function synthesizeConstitutivePCM(traceInput, options = {}) {
+    const norm = normalizeContactTrace(traceInput, options);
+    const sampleRate = norm.sampleRate;
+    const numSamples = Math.max(64, Math.floor(norm.durationSec * sampleRate));
+    const pcm = new Float32Array(numSamples);
+    const excitationBuf = new Float32Array(numSamples);
+    const aeClickBuf = new Float32Array(numSamples);
+    const grainExciteBuf = new Float32Array(numSamples);
+    const rng = createDeterministicRng(Number(options.seed ?? 137454146));
+    const baseParams = deriveConstitutiveAcousticParams(norm.baseTensor, {
+      lengthScale: norm.lengthScale ?? 1
+    });
+    function stampHertzianPulse(buf, startSample, tauSec, amplitude) {
+      if (amplitude <= 1e-9) return;
+      const width = Math.max(3, Math.round(tauSec * sampleRate));
+      const end = Math.min(numSamples, startSample + width);
+      const normGain = amplitude * Math.pow(12e-4 / Math.max(2e-4, tauSec), 0.28);
+      for (let i = Math.max(0, startSample); i < end; i++) {
+        const phase = (i - startSample + 0.5) / width;
+        const s = Math.sin(Math.PI * phase);
+        buf[i] += normGain * s * s;
+      }
+    }
+    for (const ev of norm.events) {
+      const p = deriveConstitutiveAcousticParams(ev.tensor, ev);
+      const idx0 = Math.floor(ev.timeSec * sampleRate);
+      if (idx0 >= numSamples) continue;
+      if (ev.impulse > 0) {
+        const solidShare = 1 - 0.78 * p.freeGrainFraction;
+        const tau = ev.isMicroSlip ? Math.min(p.hertzTauSec * 0.58, 32e-5) : p.hertzTauSec;
+        stampHertzianPulse(excitationBuf, idx0, tau, ev.impulse * solidShare);
+        const slapSamples = Math.max(4, Math.round(tau * 1.35 * sampleRate));
+        const slapAmp = ev.impulse * (ev.isMicroSlip ? 0.55 : 0.18 + 0.22 * (1 - p.polymerPhase));
+        for (let k = 0; k < slapSamples && idx0 + k < numSamples; k++) {
+          const env = 1 - k / slapSamples;
+          const white = rng() * 2 - 1;
+          if (ev.isMicroSlip) {
+            aeClickBuf[idx0 + k] += white * env * env * slapAmp;
+          } else {
+            excitationBuf[idx0 + k] += white * env * env * slapAmp * 0.28;
+          }
+        }
+        if (p.freeGrainFraction > 0.01) {
+          const scatterDur = Math.min(0.14, 0.025 + 0.09 * ev.impulse);
+          const grainCount = Math.floor(p.grainRateHz * scatterDur);
+          for (let g = 0; g < grainCount; g++) {
+            const u = rng();
+            const dt = -Math.log(Math.max(1e-4, 1 - u * 0.96)) * scatterDur * 0.35;
+            const gi = idx0 + Math.floor(dt * sampleRate);
+            if (gi >= 0 && gi < numSamples) {
+              const gAmp = ev.impulse * p.freeGrainFraction * (0.04 + 0.1 * rng()) * Math.exp(-dt / scatterDur);
+              grainExciteBuf[gi] += (rng() * 2 - 1) * gAmp;
+            }
+          }
+        }
+      }
+    }
+    if (typeof norm.continuousFrames === "function" || norm.continuousFrames && typeof norm.continuousFrames === "object") {
+      const evalFrame = typeof norm.continuousFrames === "function" ? norm.continuousFrames : (tSec) => {
+        const cf = norm.continuousFrames;
+        const u = clamp(tSec / Math.max(1e-6, norm.durationSec), 0, 1);
+        const flowRate = Array.isArray(cf.flowRate) ? lerp(cf.flowRate[0], cf.flowRate[1], u) : Number(cf.flowRate ?? 0);
+        const stressRatio = Array.isArray(cf.stressRatio) ? lerp(cf.stressRatio[0], cf.stressRatio[1], u) : Number(cf.stressRatio ?? 0);
+        const slipSpeed = Array.isArray(cf.slipSpeed) ? lerp(cf.slipSpeed[0], cf.slipSpeed[1], u) : Number(cf.slipSpeed ?? 0);
+        return { flowRate, stressRatio, slipSpeed };
+      };
+      const dt = 1 / sampleRate;
+      let aePhase = 0.15;
+      let nextAeThreshold = 0.72 + 0.56 * rng();
+      let b0 = 0, b1 = 0, b2 = 0, b3 = 0;
+      for (let i = 0; i < numSamples; i++) {
+        const tSec = i * dt;
+        const state = evalFrame(tSec) || {};
+        const flowRate = Math.max(0, Number(state.flowRate ?? 0));
+        const stressRatio = clamp(Number(state.stressRatio ?? 0), 0, 1.4);
+        const slipSpeed = Math.max(0, Number(state.slipSpeed ?? 0));
+        if (flowRate > 1e-5 || slipSpeed > 1e-5 || stressRatio > 0.54) {
+          const p = deriveConstitutiveAcousticParams(state.tensor ?? norm.baseTensor, {
+            flowRate,
+            stressRatio,
+            slipSpeed,
+            lengthScale: norm.lengthScale ?? 1
+          });
+          if (p.grainRateHz > 0.5) {
+            const prob = Math.min(0.65, p.grainRateHz * dt);
+            if (rng() < prob) {
+              const grainVel = 0.35 + 0.65 * rng();
+              const gAmp = (0.14 + 0.24 * p.tensor.mu) * grainVel * Math.sqrt(clamp(flowRate + slipSpeed, 0.02, 2));
+              grainExciteBuf[i] += (rng() * 2 - 1) * gAmp;
+              if (i + 1 < numSamples) grainExciteBuf[i + 1] += (rng() * 2 - 1) * gAmp * 0.55;
+              excitationBuf[i] += gAmp * 0.012;
+            }
+            const white = rng() * 2 - 1;
+            b0 = 0.997 * b0 + white * 0.058;
+            b1 = 0.985 * b1 + white * 0.105;
+            b2 = 0.93 * b2 + white * 0.24;
+            b3 = 0.65 * b3 + white * 0.45;
+            const pink = (b0 + b1 + b2 + b3 + white * 0.35) * 0.22;
+            grainExciteBuf[i] += pink * p.freeGrainFraction * Math.min(1.5, flowRate + slipSpeed) * (0.1 + 0.16 * p.tensor.mu);
+          }
+          if (slipSpeed > 1e-4 && p.freeGrainFraction < 0.35) {
+            const stickSlipOsc = Math.tanh(2.4 * (rng() * 2 - 1)) * slipSpeed * p.tensor.mu * 0.014;
+            excitationBuf[i] += stickSlipOsc;
+          }
+          if (p.aeBurstRateHz > 0.25) {
+            aePhase += p.aeBurstRateHz * dt;
+            if (aePhase >= nextAeThreshold) {
+              aePhase = 0;
+              nextAeThreshold = 0.68 + 0.64 * rng();
+              const burstEnergy = (0.22 + 0.55 * p.aeActivation) * (0.65 + 0.7 * rng());
+              const microTau = Math.min(p.hertzTauSec * 0.52, 28e-5);
+              stampHertzianPulse(excitationBuf, i, microTau, burstEnergy * 0.52);
+              const clickLen = Math.max(3, Math.round(35e-5 * sampleRate));
+              for (let k = 0; k < clickLen && i + k < numSamples; k++) {
+                const env = 1 - k / clickLen;
+                aeClickBuf[i + k] += (rng() * 2 - 1) * env * env * burstEnergy * 0.75;
+              }
+            }
+          }
+        }
+      }
+    }
+    for (let m = 0; m < baseParams.modalFreqs.length; m++) {
+      const fn = baseParams.modalFreqs[m];
+      if (fn >= sampleRate * 0.47) continue;
+      const Qn = baseParams.modalQs[m];
+      const weight = baseParams.modalWeights[m];
+      const w0 = TWO_PI * fn / sampleRate;
+      const bwHz = fn / Math.max(0.5, Qn);
+      const R = Math.exp(-Math.PI * bwHz / sampleRate);
+      const c1 = 2 * R * Math.cos(w0);
+      const c2 = -(R * R);
+      const feedGain = weight * (1 - R) * Math.sqrt(Math.max(1, Qn)) * 0.95;
+      let y1 = 0;
+      let y2 = 0;
+      for (let i = 0; i < numSamples; i++) {
+        const y0 = c1 * y1 + c2 * y2 + feedGain * excitationBuf[i];
+        y2 = y1;
+        y1 = y0;
+        pcm[i] += y0;
+      }
+    }
+    {
+      const bp1 = designBandpassBiquad(baseParams.grainBandCenterHz, baseParams.grainBandQ, sampleRate);
+      const bp2 = designBandpassBiquad(
+        Math.min(sampleRate * 0.44, baseParams.grainBandCenterHz * 1.62),
+        baseParams.grainBandQ * 1.15,
+        sampleRate
+      );
+      let x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+      let u1 = 0, u2 = 0, v1 = 0, v2 = 0;
+      for (let i = 0; i < numSamples; i++) {
+        const x0 = grainExciteBuf[i];
+        const y0 = bp1.b0 * x0 + bp1.b1 * x1 + bp1.b2 * x2 - bp1.a1 * y1 - bp1.a2 * y2;
+        x2 = x1;
+        x1 = x0;
+        y2 = y1;
+        y1 = y0;
+        const v0 = bp2.b0 * x0 + bp2.b1 * u1 + bp2.b2 * u2 - bp2.a1 * v1 - bp2.a2 * v2;
+        u2 = u1;
+        u1 = x0;
+        v2 = v1;
+        v1 = v0;
+        pcm[i] += y0 * 1.15 + v0 * 0.62;
+      }
+    }
+    {
+      const bpAe = designBandpassBiquad(baseParams.aeBurstCenterHz, clamp(2.2 + baseParams.Q1 * 0.12, 2, 7.5), sampleRate);
+      let x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+      for (let i = 0; i < numSamples; i++) {
+        const x0 = aeClickBuf[i];
+        const y0 = bpAe.b0 * x0 + bpAe.b1 * x1 + bpAe.b2 * x2 - bpAe.a1 * y1 - bpAe.a2 * y2;
+        x2 = x1;
+        x1 = x0;
+        y2 = y1;
+        y1 = y0;
+        pcm[i] += y0 * 0.95;
+      }
+    }
+    let peak = 0;
+    for (let i = 0; i < numSamples; i++) {
+      const v = pcm[i];
+      if (!Number.isFinite(v)) {
+        pcm[i] = 0;
+        continue;
+      }
+      if (Math.abs(v) > 0.85) {
+        pcm[i] = Math.sign(v) * (0.85 + 0.14 * Math.tanh((Math.abs(v) - 0.85) / 0.14));
+      }
+      const av = Math.abs(pcm[i]);
+      if (av > peak) peak = av;
+    }
+    if (options.normalizePeak && peak > 1e-7) {
+      const targetPeak = Number(options.targetPeak ?? 0.78);
+      const scale = targetPeak / peak;
+      for (let i = 0; i < numSamples; i++) pcm[i] *= scale;
+      peak = targetPeak;
+    }
+    return {
+      pcm,
+      sampleRate,
+      durationSec: numSamples / sampleRate,
+      peakAmplitude: peak,
+      derivedParams: baseParams
+    };
+  }
+  var ConstitutiveCellularGrid3D = class {
+    constructor(options = {}) {
+      this.nx = Math.max(4, Math.floor(options.nx ?? 16));
+      this.ny = Math.max(4, Math.floor(options.ny ?? 14));
+      this.nz = Math.max(4, Math.floor(options.nz ?? 16));
+      this.cellSize = Number(options.cellSize ?? 0.02);
+      this.gravity = Number(options.gravity ?? 9.81);
+      this.rng = createDeterministicRng(Number(options.seed ?? 1450115));
+      const n = this.nx * this.ny * this.nz;
+      this.cellCount = n;
+      this.volume = new Float64Array(n);
+      this.E = new Float64Array(n);
+      this.sigma_y = new Float64Array(n);
+      this.c = new Float64Array(n);
+      this.kappa = new Float64Array(n);
+      this.mu = new Float64Array(n);
+      this.bodyId = new Int32Array(n);
+      this.seamLocked = new Uint8Array(n);
+      this.stress = new Float64Array(n);
+      this.externalStress = new Float64Array(n);
+      this.aePhase = new Float64Array(n);
+      this.damage = new Float64Array(n);
+      this.bendCurvature = new Float64Array(n);
+      this._scratchStress = new Float64Array(n);
+      this.tick = 0;
+      this.timeSec = 0;
+      this.expectedTotalVolume = 0;
+      this.massCircuitBreakerTripped = false;
+      this.detachedBodies = /* @__PURE__ */ new Set();
+      this.acousticTrace = [];
+    }
+    index(x, y, z) {
+      return x + this.nx * (z + this.nz * y);
+    }
+    inBounds(x, y, z) {
+      return x >= 0 && x < this.nx && y >= 0 && y < this.ny && z >= 0 && z < this.nz;
+    }
+    totalVolume() {
+      let sum = 0;
+      for (let i = 0; i < this.cellCount; i++) sum += this.volume[i];
+      return sum;
+    }
+    _fillColumnFrom(ix, startY, iz, rem, t, bodyId, lockSeam) {
+      let iy = clamp(Math.floor(startY), 0, this.ny - 1);
+      let added = 0;
+      while (rem > 1e-12 && iy < this.ny) {
+        const idx = this.index(ix, iy, iz);
+        if (this.bodyId[idx] > 0 && this.bodyId[idx] !== bodyId && this.volume[idx] > 0.5) {
+          iy++;
+          continue;
+        }
+        const cap = Math.max(0, 1 - this.volume[idx]);
+        const take = Math.min(cap, rem);
+        if (take > 1e-12) {
+          const oldV = this.volume[idx];
+          const newV = oldV + take;
+          const wOld = oldV / newV;
+          const wNew = take / newV;
+          this.E[idx] = this.E[idx] * wOld + t.E * wNew;
+          this.sigma_y[idx] = this.sigma_y[idx] * wOld + t.sigma_y * wNew;
+          this.c[idx] = this.c[idx] * wOld + t.c * wNew;
+          this.kappa[idx] = this.kappa[idx] * wOld + t.kappa * wNew;
+          this.mu[idx] = this.mu[idx] * wOld + t.mu * wNew;
+          this.volume[idx] = newV;
+          this.bodyId[idx] = bodyId;
+          if (lockSeam) this.seamLocked[idx] = 1;
+          rem -= take;
+          added += take;
+        }
+        iy++;
+      }
+      return added;
+    }
+    /**
+     * Deposits matter conservatively into cell `(x, y, z)`.
+     * Any overflow above `iy === this.ny - 1` spills laterally into nearest available `(cx, cz)`
+     * columns in expanding Euclidean rings so mass is strictly conserved even when `amount > ny`.
+     */
+    depositCell(x, y, z, amount, rawTensor, bodyId = 0, lockSeam = false, trackExpected = true) {
+      const ix = clamp(Math.floor(x), 0, this.nx - 1);
+      const iz = clamp(Math.floor(z), 0, this.nz - 1);
+      const iy = clamp(Math.floor(y), 0, this.ny - 1);
+      const requested = Math.max(0, Number(amount));
+      if (requested <= 0) return 0;
+      const t = unpackConstitutiveTensor(rawTensor);
+      let rem = requested;
+      let added = this._fillColumnFrom(ix, iy, iz, rem, t, bodyId, lockSeam);
+      rem -= added;
+      if (rem > 1e-12 && iy > 0) {
+        const subAdd = this._fillColumnFrom(ix, 0, iz, rem, t, bodyId, lockSeam);
+        added += subAdd;
+        rem -= subAdd;
+      }
+      if (rem > 1e-12) {
+        const cols = [];
+        for (let cz = 0; cz < this.nz; cz++) {
+          for (let cx = 0; cx < this.nx; cx++) {
+            if (cx === ix && cz === iz) continue;
+            const d2 = (cx - ix) * (cx - ix) + (cz - iz) * (cz - iz);
+            cols.push({ cx, cz, d2 });
+          }
+        }
+        cols.sort((a, b) => a.d2 - b.d2);
+        for (const col of cols) {
+          if (rem <= 1e-12) break;
+          const spillAdd = this._fillColumnFrom(col.cx, 0, col.cz, rem, t, bodyId, lockSeam);
+          added += spillAdd;
+          rem -= spillAdd;
+        }
+      }
+      if (trackExpected) {
+        this.expectedTotalVolume += requested;
+      }
+      this._checkMassInvariant();
+      return added;
+    }
+    /**
+     * Compacts a spherical/cylindrical paddle region: raises `kappa` and capillary/contact cohesion,
+     * consolidating upper cells downward while strictly conserving total volume (`dV === 0`).
+     */
+    compactRegion(cx, cy, cz, radiusCells, pressEffort = 0.78, moistureBoostC = 28e3) {
+      const r = Math.max(1, radiusCells);
+      const r2 = r * r;
+      let compactedCells = 0;
+      let totalPressImpulse = 0;
+      let sampleTensor = null;
+      for (let y = Math.max(0, Math.floor(cy - r)); y <= Math.min(this.ny - 1, Math.ceil(cy + r)); y++) {
+        for (let z = Math.max(0, Math.floor(cz - r)); z <= Math.min(this.nz - 1, Math.ceil(cz + r)); z++) {
+          for (let x = Math.max(0, Math.floor(cx - r)); x <= Math.min(this.nx - 1, Math.ceil(cx + r)); x++) {
+            const d2 = (x - cx) * (x - cx) + (y - cy) * (y - cy) + (z - cz) * (z - cz);
+            if (d2 > r2) continue;
+            const idx = this.index(x, y, z);
+            if (this.volume[idx] <= 1e-6 || this.bodyId[idx] > 0) continue;
+            const falloff = 1 - Math.sqrt(d2) / (r + 0.5);
+            const targetKappa = clamp(this.kappa[idx] + pressEffort * falloff, 0, 0.96);
+            const dKappa = Math.max(0, targetKappa - this.kappa[idx]);
+            this.kappa[idx] = targetKappa;
+            this.c[idx] = Math.max(this.c[idx], this.c[idx] + moistureBoostC * dKappa);
+            this.E[idx] = Math.max(this.E[idx], lerp(14e6, 88e6, targetKappa));
+            this.sigma_y[idx] = Math.max(this.sigma_y[idx], lerp(15e3, 26e4, targetKappa));
+            compactedCells++;
+            totalPressImpulse += dKappa * this.volume[idx] * 0.12;
+            if (!sampleTensor) {
+              sampleTensor = [this.E[idx], this.sigma_y[idx], this.c[idx], this.kappa[idx], this.mu[idx]];
+            }
+          }
+        }
+      }
+      if (sampleTensor && totalPressImpulse > 1e-5) {
+        const ev = {
+          timeSec: this.timeSec,
+          tensor: unpackConstitutiveTensor(sampleTensor),
+          impulse: clamp(totalPressImpulse, 0.05, 1.2),
+          stressRatio: 0.32,
+          flowRate: 0,
+          kind: "paddle-compact"
+        };
+        this.acousticTrace.push(ev);
+      }
+      this._checkMassInvariant();
+      return compactedCells;
+    }
+    /**
+     * Excavates a region and returns the exact scooped volume (optionally redepositing to a rim pile cell
+     * so closed-world mass conservation holds identically).
+     */
+    excavateRegion(cx, cy, cz, rx, ry, rz, redepositTo = null) {
+      let scoopedVolume = 0;
+      let avgTensor = [0, 0, 0, 0, 0];
+      for (let y = 0; y < this.ny; y++) {
+        if (Math.abs(y - cy) > ry) continue;
+        for (let z = 0; z < this.nz; z++) {
+          if (Math.abs(z - cz) > rz) continue;
+          for (let x = 0; x < this.nx; x++) {
+            if (Math.abs(x - cx) > rx) continue;
+            const idx = this.index(x, y, z);
+            if (this.bodyId[idx] > 0 || this.volume[idx] <= 1e-9) continue;
+            const v = this.volume[idx];
+            scoopedVolume += v;
+            avgTensor[0] += this.E[idx] * v;
+            avgTensor[1] += this.sigma_y[idx] * v;
+            avgTensor[2] += this.c[idx] * v;
+            avgTensor[3] += this.kappa[idx] * v;
+            avgTensor[4] += this.mu[idx] * v;
+            this.volume[idx] = 0;
+            this.stress[idx] = 0;
+          }
+        }
+      }
+      if (redepositTo) {
+        if (scoopedVolume > 1e-9) {
+          const normT = avgTensor.map((val) => val / scoopedVolume);
+          normT[3] = Math.min(normT[3], 0.18);
+          this.depositCell(redepositTo[0], redepositTo[1], redepositTo[2], scoopedVolume, normT, 0, false, false);
+        }
+      } else {
+        this.expectedTotalVolume -= scoopedVolume;
+      }
+      this._checkMassInvariant();
+      return scoopedVolume;
+    }
+    /**
+     * Places a rigid zero-bend (`kappa_bend === 0`) body across a voxel box `[x0..x1, y0..y1, z0..z1]`,
+     * marking cells touching a different rigid `bodyId` or floor anchor as interference contact seams.
+     */
+    placeRigidModule(bodyId, box, rawTensor) {
+      const t = unpackConstitutiveTensor(rawTensor);
+      const { x0, x1, y0, y1, z0, z1 } = box;
+      let placedCells = 0;
+      let seamCells = 0;
+      for (let y = y0; y <= y1; y++) {
+        for (let z = z0; z <= z1; z++) {
+          for (let x = x0; x <= x1; x++) {
+            if (!this.inBounds(x, y, z)) continue;
+            const idx = this.index(x, y, z);
+            const prevVol = this.volume[idx];
+            this.volume[idx] = 1;
+            this.expectedTotalVolume += 1 - prevVol;
+            this.E[idx] = t.E;
+            this.sigma_y[idx] = t.sigma_y;
+            this.c[idx] = t.c;
+            this.kappa[idx] = 1;
+            this.mu[idx] = t.mu;
+            this.bodyId[idx] = bodyId;
+            this.bendCurvature[idx] = 0;
+            placedCells++;
+          }
+        }
+      }
+      const dirs6 = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
+      for (let y = y0; y <= y1; y++) {
+        for (let z = z0; z <= z1; z++) {
+          for (let x = x0; x <= x1; x++) {
+            if (!this.inBounds(x, y, z)) continue;
+            const idx = this.index(x, y, z);
+            for (const [dx, dy, dz] of dirs6) {
+              const nx = x + dx, ny = y + dy, nz = z + dz;
+              if (!this.inBounds(nx, ny, nz)) continue;
+              const nIdx = this.index(nx, ny, nz);
+              if (this.volume[nIdx] > 0.5 && this.bodyId[nIdx] > 0 && this.bodyId[nIdx] !== bodyId) {
+                this.seamLocked[idx] = 1;
+                this.seamLocked[nIdx] = 1;
+                seamCells++;
+              }
+            }
+          }
+        }
+      }
+      if (seamCells > 0) {
+        this.acousticTrace.push({
+          timeSec: this.timeSec,
+          tensor: t,
+          impulse: clamp(0.32 + 0.08 * seamCells, 0.25, 0.95),
+          stressRatio: 0.38,
+          flowRate: 0,
+          kind: "interference-snap"
+        });
+      }
+      this._checkMassInvariant();
+      return { placedCells, seamCells };
+    }
+    /**
+     * Applies external seam demand / cantilever torque load onto a rigid body's active contact seam cells.
+     * Internal body cells remain at strictly zero bend curvature (`bendCurvature === 0`).
+     */
+    applyBodySeamLoad(bodyId, seamStressPa) {
+      let affected = 0;
+      for (let i = 0; i < this.cellCount; i++) {
+        if (this.bodyId[i] === bodyId) {
+          this.bendCurvature[i] = 0;
+          if (this.seamLocked[i] === 1) {
+            this.externalStress[i] = Math.max(0, seamStressPa);
+            affected++;
+          }
+        }
+      }
+      return affected;
+    }
+    /**
+     * Computes local 3x3x3 Moore-neighborhood compaction locking strength around `(x, y, z)`.
+     */
+    _localCompactionSupport(x, y, z) {
+      let compactedNeighbors = 0;
+      let kappaSum = 0;
+      for (let dy = -1; dy <= 1; dy++) {
+        const ny = y + dy;
+        if (ny < 0 || ny >= this.ny) continue;
+        for (let dz = -1; dz <= 1; dz++) {
+          const nz = z + dz;
+          if (nz < 0 || nz >= this.nz) continue;
+          for (let dx = -1; dx <= 1; dx++) {
+            if (dx === 0 && dy === 0 && dz === 0) continue;
+            const nx = x + dx;
+            if (nx < 0 || nx >= this.nx) continue;
+            const nIdx = this.index(nx, ny, nz);
+            if (this.volume[nIdx] > 0.25) {
+              kappaSum += this.kappa[nIdx];
+              if (this.kappa[nIdx] >= 0.62) compactedNeighbors++;
+            }
+          }
+        }
+      }
+      return { compactedNeighbors, kappaSum };
+    }
+    /**
+     * Conservative mass transfer from `srcIdx` to `dstIdx` (guaranteed exact `dV === 0`).
+     */
+    _transferMass(srcIdx, dstIdx, amount) {
+      const actual = Math.min(amount, this.volume[srcIdx], Math.max(0, 1 - this.volume[dstIdx]));
+      if (actual <= 1e-12) return 0;
+      const dstOld = this.volume[dstIdx];
+      const dstNew = dstOld + actual;
+      const wOld = dstOld / dstNew;
+      const wNew = actual / dstNew;
+      this.E[dstIdx] = this.E[dstIdx] * wOld + this.E[srcIdx] * wNew;
+      this.sigma_y[dstIdx] = this.sigma_y[dstIdx] * wOld + this.sigma_y[srcIdx] * wNew;
+      this.c[dstIdx] = this.c[dstIdx] * wOld + this.c[srcIdx] * wNew;
+      const advectedKappa = this.kappa[srcIdx] * (this.kappa[srcIdx] >= 0.65 ? 0.98 : 0.9);
+      this.kappa[dstIdx] = this.kappa[dstIdx] * wOld + advectedKappa * wNew;
+      this.mu[dstIdx] = this.mu[dstIdx] * wOld + this.mu[srcIdx] * wNew;
+      this.volume[dstIdx] = dstNew;
+      this.volume[srcIdx] -= actual;
+      if (this.volume[srcIdx] < 1e-13) {
+        this.volume[srcIdx] = 0;
+        this.stress[srcIdx] = 0;
+      }
+      return actual;
+    }
+    _checkMassInvariant() {
+      const vNow = this.totalVolume();
+      const ref = Math.max(1, this.expectedTotalVolume);
+      const relDrift = Math.abs(vNow - this.expectedTotalVolume) / ref;
+      if (relDrift > 1e-6) {
+        this.massCircuitBreakerTripped = true;
+        throw new Error(`Hard Invariant Circuit Breaker: volume conservation violated (|dV/V0| = ${relDrift})`);
+      }
+      return relDrift;
+    }
+    /**
+     * Executes one local-neighborhood 3D CA tick (`dt` seconds) and returns step telemetry + emitted acoustic events.
+     */
+    step(dt = 1 / 60) {
+      const eventsThisStep = [];
+      let totalMassFlux = 0;
+      let activeGranularCells = 0;
+      let microSlipCount = 0;
+      let newlyDetachedSeamCells = 0;
+      const diag8 = [
+        [1, 0, 1],
+        [-1, 0, 1],
+        [0, 1, 1],
+        [0, -1, 1],
+        [1, 1, Math.SQRT2],
+        [1, -1, Math.SQRT2],
+        [-1, 1, Math.SQRT2],
+        [-1, -1, Math.SQRT2]
+      ];
+      let aggGranularVolume = 0;
+      let aggTensor = [0, 0, 0, 0, 0];
+      for (let y = 1; y < this.ny; y++) {
+        const parity = this.tick + y & 1;
+        for (let zi = 0; zi < this.nz; zi++) {
+          const z = parity ? zi : this.nz - 1 - zi;
+          for (let xi = 0; xi < this.nx; xi++) {
+            const x = parity ? xi : this.nx - 1 - xi;
+            const idx = this.index(x, y, z);
+            const vol = this.volume[idx];
+            if (vol <= 1e-7 || this.bodyId[idx] > 0) continue;
+            const kappa = this.kappa[idx];
+            const c = this.c[idx];
+            const mu = this.mu[idx];
+            const sigmaY = this.sigma_y[idx];
+            const support = this._localCompactionSupport(x, y, z);
+            const archLockCapacityPa = c * (0.6 + 1.8 * kappa) + kappa * kappa * sigmaY * 0.14 * support.compactedNeighbors;
+            const cellWeightStressPa = Math.max(this.stress[idx], 1350 * this.gravity * this.cellSize * (1 + vol));
+            const isCompactionLocked = kappa >= 0.65 && support.compactedNeighbors >= 2 && cellWeightStressPa < archLockCapacityPa;
+            if (isCompactionLocked) continue;
+            const belowIdx = this.index(x, y - 1, z);
+            if (this.bodyId[belowIdx] === 0 && this.volume[belowIdx] < 1 - 1e-7) {
+              const fallRate = clamp((1 - 0.55 * kappa) * dt * 26, 0.08, 0.92);
+              const moved = this._transferMass(idx, belowIdx, vol * fallRate);
+              if (moved > 1e-8) {
+                totalMassFlux += moved;
+                activeGranularCells++;
+                aggGranularVolume += moved;
+                aggTensor[0] += this.E[belowIdx] * moved;
+                aggTensor[1] += this.sigma_y[belowIdx] * moved;
+                aggTensor[2] += this.c[belowIdx] * moved;
+                aggTensor[3] += this.kappa[belowIdx] * moved;
+                aggTensor[4] += this.mu[belowIdx] * moved;
+                continue;
+              }
+            }
+            const remVol = this.volume[idx];
+            if (remVol <= 0.04) continue;
+            const reposeExcessRequired = 0.08 + 0.34 * mu + 0.85 * kappa * kappa + Math.min(1.5, c / 12e3);
+            const rotOffset = this.tick * 3 + x * 5 + z * 7 & 7;
+            for (let k = 0; k < 8; k++) {
+              const [dx, dz, horizDist] = diag8[k + rotOffset & 7];
+              const nx = x + dx, nz = z + dz;
+              if (!this.inBounds(nx, y - 1, nz)) continue;
+              const diagBelowIdx = this.index(nx, y - 1, nz);
+              if (this.bodyId[diagBelowIdx] > 0) continue;
+              const diagSameIdx = this.index(nx, y, nz);
+              const targetFill = this.volume[diagBelowIdx] + this.volume[diagSameIdx];
+              const localHeightDiff = 1 + this.volume[idx] - targetFill;
+              if (localHeightDiff > reposeExcessRequired * horizDist && this.volume[diagBelowIdx] < 1 - 1e-6) {
+                const slumpAmount = Math.min(
+                  this.volume[idx] * 0.42,
+                  (localHeightDiff - reposeExcessRequired * horizDist) * 0.38
+                );
+                const moved = this._transferMass(idx, diagBelowIdx, slumpAmount);
+                if (moved > 1e-8) {
+                  totalMassFlux += moved;
+                  activeGranularCells++;
+                  aggGranularVolume += moved;
+                  aggTensor[0] += this.E[diagBelowIdx] * moved;
+                  aggTensor[1] += this.sigma_y[diagBelowIdx] * moved;
+                  aggTensor[2] += this.c[diagBelowIdx] * moved;
+                  aggTensor[3] += this.kappa[diagBelowIdx] * moved;
+                  aggTensor[4] += this.mu[diagBelowIdx] * moved;
+                  break;
+                }
+              }
+            }
+          }
+        }
+      }
+      if (aggGranularVolume > 1e-6) {
+        const meanT = aggTensor.map((v) => v / aggGranularVolume);
+        const ev = {
+          timeSec: this.timeSec,
+          tensor: unpackConstitutiveTensor(meanT),
+          impulse: clamp(aggGranularVolume * 0.045, 4e-3, 0.35),
+          stressRatio: 0.15,
+          flowRate: clamp(aggGranularVolume * 0.65, 0.05, 2.2),
+          kind: "granular-cascade"
+        };
+        eventsThisStep.push(ev);
+        this.acousticTrace.push(ev);
+      }
+      this._scratchStress.fill(0);
+      for (let y = this.ny - 1; y >= 0; y--) {
+        for (let z = 0; z < this.nz; z++) {
+          for (let x = 0; x < this.nx; x++) {
+            const idx = this.index(x, y, z);
+            const vol = this.volume[idx];
+            if (vol <= 1e-7) continue;
+            if (this.bodyId[idx] > 0) {
+              this.bendCurvature[idx] = 0;
+            }
+            const rhoEst = 950 + 550 * this.kappa[idx];
+            const selfWeightPa = rhoEst * this.gravity * this.cellSize * vol;
+            const aboveGravStress = y + 1 < this.ny ? this._scratchStress[this.index(x, y + 1, z)] : 0;
+            let gravStress = selfWeightPa;
+            const hasBelow = y === 0 || this.volume[this.index(x, y - 1, z)] > 0.25;
+            if (hasBelow) {
+              gravStress += aboveGravStress * 0.82;
+            } else {
+              gravStress += aboveGravStress * 0.45;
+              const lat4 = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+              let occCount = 0;
+              for (const [dx, dz] of lat4) {
+                if (this.inBounds(x + dx, y, z + dz) && this.volume[this.index(x + dx, y, z + dz)] > 0.25) occCount++;
+              }
+              if (occCount > 0) {
+                const share = gravStress * 0.55 / occCount;
+                for (const [dx, dz] of lat4) {
+                  if (this.inBounds(x + dx, y, z + dz)) {
+                    const lIdx = this.index(x + dx, y, z + dz);
+                    if (this.volume[lIdx] > 0.25) this._scratchStress[lIdx] += share;
+                  }
+                }
+              }
+            }
+            this._scratchStress[idx] += gravStress;
+          }
+        }
+      }
+      let maxStressRatio = 0;
+      let maxRigidBendRad = 0;
+      for (let i = 0; i < this.cellCount; i++) {
+        if (this.volume[i] <= 1e-7) {
+          this.stress[i] = 0;
+          continue;
+        }
+        const targetStress = this._scratchStress[i] + this.externalStress[i];
+        this.stress[i] = lerp(this.stress[i], targetStress, 0.65);
+        if (this.bodyId[i] > 0) {
+          maxRigidBendRad = Math.max(maxRigidBendRad, Math.abs(this.bendCurvature[i]));
+        }
+        const sigY = Math.max(1, this.sigma_y[i]);
+        const r = this.stress[i] / sigY;
+        if (r > maxStressRatio) maxStressRatio = r;
+        if ((this.seamLocked[i] === 1 || this.kappa[i] > 0.7) && r > 0.54) {
+          const cellTensor = [this.E[i], sigY, this.c[i], this.kappa[i], this.mu[i]];
+          const p = deriveConstitutiveAcousticParams(cellTensor, { stressRatio: Math.min(r, 1.05) });
+          this.aePhase[i] += p.aeBurstRateHz * dt;
+          const threshold = 0.85 + 0.3 * this.rng();
+          if (this.aePhase[i] >= threshold && r < 1) {
+            this.aePhase[i] = 0;
+            this.damage[i] = Math.min(0.99, this.damage[i] + 0.035 * p.aeActivation);
+            microSlipCount++;
+            const ev = {
+              timeSec: this.timeSec,
+              tensor: p.tensor,
+              impulse: clamp(0.14 + 0.36 * p.aeActivation, 0.08, 0.75),
+              stressRatio: r,
+              flowRate: 0,
+              isMicroSlip: true,
+              cellIndex: i,
+              kind: "pre-yield-micro-creak"
+            };
+            eventsThisStep.push(ev);
+            this.acousticTrace.push(ev);
+          }
+          if (r >= 1 && this.seamLocked[i] === 1) {
+            this.seamLocked[i] = 0;
+            this.damage[i] = 1;
+            this.externalStress[i] = 0;
+            if (this.bodyId[i] > 0) this.detachedBodies.add(this.bodyId[i]);
+            newlyDetachedSeamCells++;
+            const snapEv = {
+              timeSec: this.timeSec,
+              tensor: p.tensor,
+              impulse: 0.82,
+              stressRatio: 1,
+              flowRate: 0,
+              isMicroSlip: false,
+              cellIndex: i,
+              kind: "seam-detachment-release"
+            };
+            eventsThisStep.push(snapEv);
+            this.acousticTrace.push(snapEv);
+          }
+        }
+      }
+      const volumeDrift = this._checkMassInvariant();
+      this.tick++;
+      this.timeSec += dt;
+      return {
+        tick: this.tick,
+        timeSec: this.timeSec,
+        totalMassFlux,
+        activeGranularCells,
+        microSlipCount,
+        newlyDetachedSeamCells,
+        maxStressRatio,
+        maxRigidBendRad,
+        volumeDrift,
+        events: eventsThisStep
+      };
+    }
+    /**
+     * computes surface column height profile `h(x, z)` for angle-of-repose and arch-cavity tomography checks.
+     */
+    columnProfile(x, z) {
+      let totalFill = 0;
+      let lowestOccupiedY = -1;
+      let highestOccupiedY = -1;
+      for (let y = 0; y < this.ny; y++) {
+        const v = this.volume[this.index(x, y, z)];
+        if (v > 0.05) {
+          if (lowestOccupiedY < 0) lowestOccupiedY = y;
+          highestOccupiedY = y;
+        }
+        totalFill += v;
+      }
+      return { totalFill, lowestOccupiedY, highestOccupiedY };
+    }
+  };
+  function fftRadix2(real, imag) {
+    const n = real.length;
+    let j = 0;
+    for (let i = 0; i < n; i++) {
+      if (i < j) {
+        const tr = real[i];
+        real[i] = real[j];
+        real[j] = tr;
+        const ti = imag[i];
+        imag[i] = imag[j];
+        imag[j] = ti;
+      }
+      let m = n >> 1;
+      while (m >= 1 && j >= m) {
+        j -= m;
+        m >>= 1;
+      }
+      j += m;
+    }
+    for (let len = 2; len <= n; len <<= 1) {
+      const half = len >> 1;
+      const ang = -TWO_PI / len;
+      const wLenR = Math.cos(ang);
+      const wLenI = Math.sin(ang);
+      for (let i = 0; i < n; i += len) {
+        let wR = 1, wI = 0;
+        for (let k = 0; k < half; k++) {
+          const uR = real[i + k], uI = imag[i + k];
+          const vR = real[i + k + half] * wR - imag[i + k + half] * wI;
+          const vI = real[i + k + half] * wI + imag[i + k + half] * wR;
+          real[i + k] = uR + vR;
+          imag[i + k] = uI + vI;
+          real[i + k + half] = uR - vR;
+          imag[i + k + half] = uI - vI;
+          const nextWR = wR * wLenR - wI * wLenI;
+          wI = wR * wLenI + wI * wLenR;
+          wR = nextWR;
+        }
+      }
+    }
+  }
+  function extractBlindAcousticFeatures(pcm, sampleRate = 44100) {
+    const N = pcm.length;
+    if (N < 64) {
+      return { spectralCentroid: 0, decayQ: 0, impulsiveness: 0, burstRate: 0 };
+    }
+    let fftSize = 1;
+    while (fftSize < N && fftSize < 65536) fftSize <<= 1;
+    if (fftSize > 65536) fftSize = 65536;
+    const real = new Float64Array(fftSize);
+    const imag = new Float64Array(fftSize);
+    const copyLen = Math.min(N, fftSize);
+    for (let i = 0; i < copyLen; i++) {
+      const hann = 0.5 * (1 - Math.cos(TWO_PI * i / Math.max(1, copyLen - 1)));
+      real[i] = pcm[i] * hann;
+    }
+    fftRadix2(real, imag);
+    const halfBins = fftSize >> 1;
+    const power = new Float64Array(halfBins);
+    const binHz = sampleRate / fftSize;
+    const minBin = Math.max(1, Math.floor(45 / binHz));
+    const maxBin = Math.min(halfBins - 1, Math.floor(14e3 / binHz));
+    let weightedFreqSum = 0;
+    let totalPower = 0;
+    for (let k = minBin; k <= maxBin; k++) {
+      const p = real[k] * real[k] + imag[k] * imag[k];
+      power[k] = p;
+      weightedFreqSum += k * binHz * p;
+      totalPower += p;
+    }
+    const spectralCentroid = totalPower > 1e-18 ? weightedFreqSum / totalPower : 0;
+    let peakSampleIdx = 0;
+    let peakSampleAbs = 0;
+    for (let i = 0; i < N; i++) {
+      const a = Math.abs(pcm[i]);
+      if (a > peakSampleAbs) {
+        peakSampleAbs = a;
+        peakSampleIdx = i;
+      }
+    }
+    let modalFftSize = 2048;
+    while (modalFftSize > N && modalFftSize > 128) modalFftSize >>= 1;
+    const mReal = new Float64Array(modalFftSize);
+    const mImag = new Float64Array(modalFftSize);
+    const winStart = clamp(peakSampleIdx - Math.floor(modalFftSize * 0.1), 0, Math.max(0, N - modalFftSize));
+    const mCopy = Math.min(modalFftSize, N - winStart);
+    for (let i = 0; i < mCopy; i++) {
+      const hann = 0.5 * (1 - Math.cos(TWO_PI * i / Math.max(1, mCopy - 1)));
+      mReal[i] = pcm[winStart + i] * hann;
+    }
+    fftRadix2(mReal, mImag);
+    const mHalf = modalFftSize >> 1;
+    const mBinHz = sampleRate / modalFftSize;
+    const mMinBin = Math.max(1, Math.floor(55 / mBinHz));
+    const mMaxBin = Math.min(mHalf - 1, Math.floor(14e3 / mBinHz));
+    const mPow = new Float64Array(mHalf);
+    for (let k = mMinBin; k <= mMaxBin; k++) {
+      mPow[k] = mReal[k] * mReal[k] + mImag[k] * mImag[k];
+    }
+    let peakBin = mMinBin;
+    let peakPow = 0;
+    for (let k = mMinBin; k <= mMaxBin; k++) {
+      if (mPow[k] > peakPow) {
+        peakPow = mPow[k];
+        peakBin = k;
+      }
+    }
+    let decayQ = 1;
+    if (peakPow > 1e-18) {
+      const halfPower = peakPow * 0.5;
+      let leftBin = peakBin;
+      while (leftBin > mMinBin && mPow[leftBin] > halfPower) leftBin--;
+      let rightBin = peakBin;
+      while (rightBin < mMaxBin && mPow[rightBin] > halfPower) rightBin++;
+      const leftFrac = leftBin < peakBin && mPow[leftBin + 1] > mPow[leftBin] ? leftBin + (halfPower - mPow[leftBin]) / (mPow[leftBin + 1] - mPow[leftBin]) : leftBin;
+      const rightFrac = rightBin > peakBin && mPow[rightBin - 1] > mPow[rightBin] ? rightBin - (halfPower - mPow[rightBin]) / (mPow[rightBin - 1] - mPow[rightBin]) : rightBin;
+      const bwBins = Math.max(1.44, rightFrac - leftFrac);
+      const rawSpecQ = peakBin / bwBins;
+      const octLo = Math.max(mMinBin, Math.floor(peakBin * 0.52));
+      const octHi = Math.min(mMaxBin, Math.ceil(peakBin * 1.75));
+      let surroundSum = 0, surroundCnt = 0;
+      for (let k = octLo; k <= octHi; k++) {
+        if (Math.abs(k - peakBin) > Math.ceil(bwBins * 2.2)) {
+          surroundSum += mPow[k];
+          surroundCnt++;
+        }
+      }
+      const surroundMean = surroundCnt > 0 ? surroundSum / surroundCnt : peakPow;
+      const prominenceDb = 10 * Math.log10(Math.max(1, peakPow / Math.max(1e-20, surroundMean)));
+      const tonalConfidence = clamp((prominenceDb - 6) / 12, 0.05, 1);
+      decayQ = 1 + Math.min(80, rawSpecQ * tonalConfidence);
+    }
+    const frameSamples = Math.max(16, Math.round(3e-3 * sampleRate));
+    const hopSamples = Math.max(8, Math.round(15e-4 * sampleRate));
+    const numFrames = Math.max(1, Math.floor((N - frameSamples) / hopSamples) + 1);
+    const env = new Float64Array(numFrames);
+    let envSum = 0;
+    let envMax = 0;
+    for (let f = 0; f < numFrames; f++) {
+      const start = f * hopSamples;
+      let sq = 0;
+      for (let i = 0; i < frameSamples && start + i < N; i++) {
+        const s = pcm[start + i];
+        sq += s * s;
+      }
+      const rms = Math.sqrt(sq / frameSamples);
+      env[f] = rms;
+      envSum += rms;
+      if (rms > envMax) envMax = rms;
+    }
+    const envMean = envSum / numFrames;
+    const impulsiveness = envMean > 1e-12 ? envMax / envMean : 0;
+    let burstCount = 0;
+    if (envMax > 1e-9) {
+      const minPeakLevel = Math.max(envMax * 0.11, envMean * 2.75);
+      const minSepFrames = Math.max(2, Math.round(0.012 / (hopSamples / sampleRate)));
+      let lastBurstFrame = -9999;
+      let valleySinceLastBurst = 0;
+      let lastBurstAmp = 0;
+      for (let f = 1; f < numFrames - 1; f++) {
+        const cur = env[f];
+        if (lastBurstFrame >= 0 && cur < valleySinceLastBurst) {
+          valleySinceLastBurst = cur;
+        }
+        const isLocalMax = cur >= env[f - 1] && cur >= env[f + 1] && cur >= minPeakLevel;
+        if (!isLocalMax) continue;
+        const preIdx = Math.max(0, f - 4);
+        const sharpOnset = cur > env[preIdx] * 2.15;
+        if (!sharpOnset) continue;
+        if (lastBurstFrame < 0) {
+          burstCount++;
+          lastBurstFrame = f;
+          lastBurstAmp = cur;
+          valleySinceLastBurst = cur;
+        } else if (f - lastBurstFrame >= minSepFrames) {
+          const refAmp = Math.min(lastBurstAmp, cur);
+          if (valleySinceLastBurst < Math.min(refAmp * 0.24, envMean * 0.55)) {
+            burstCount++;
+            lastBurstFrame = f;
+            lastBurstAmp = cur;
+            valleySinceLastBurst = cur;
+          } else if (cur > lastBurstAmp) {
+            lastBurstAmp = cur;
+          }
+        }
+      }
+    }
+    const durationSec = N / sampleRate;
+    const burstRate = burstCount / Math.max(0.05, durationSec);
+    return {
+      spectralCentroid,
+      decayQ,
+      impulsiveness,
+      burstRate,
+      burstCount,
+      durationSec
+    };
+  }
+  function classifyAcousticRegimeBlind(features) {
+    const { spectralCentroid, decayQ, impulsiveness, burstRate } = features;
+    const zC = Math.log2(Math.max(60, spectralCentroid) / 1e3);
+    const zQ = Math.log2(Math.max(1, decayQ));
+    const zI = Math.log2(Math.max(1, impulsiveness));
+    const zB = Math.log2(1 + Math.max(0, burstRate));
+    const anchors = {
+      loose_sand_pour: { zC: 1.75, zQ: 0.35, zI: 1.8, zB: 0.6 },
+      wet_compacted_sand_thud: { zC: -1.75, zQ: 0.3, zI: 6.8, zB: 1.08 },
+      rigid_abs_snap: { zC: 0.6, zQ: 4.35, zI: 6.95, zB: 1.08 },
+      pre_yield_seam_creak: { zC: 0.72, zQ: 4.15, zI: 3.85, zB: 4.35 }
+    };
+    const weights = { zC: 1.25, zQ: 1.2, zI: 1.35, zB: 1.55 };
+    const distances = {};
+    const entries = [];
+    for (const [regime, a] of Object.entries(anchors)) {
+      const d2 = weights.zC * (zC - a.zC) * (zC - a.zC) + weights.zQ * (zQ - a.zQ) * (zQ - a.zQ) + weights.zI * (zI - a.zI) * (zI - a.zI) + weights.zB * (zB - a.zB) * (zB - a.zB);
+      const dist = Math.sqrt(d2);
+      distances[regime] = dist;
+      entries.push([regime, dist]);
+    }
+    entries.sort((a, b) => a[1] - b[1]);
+    const [bestRegime, bestDist] = entries[0];
+    const [secondRegime, secondDist] = entries[1];
+    const relativeMargin = (secondDist - bestDist) / Math.max(1e-6, secondDist);
+    const absoluteMargin = secondDist - bestDist;
+    return {
+      predictedRegime: bestRegime,
+      secondBestRegime: secondRegime,
+      bestDistance: bestDist,
+      secondDistance: secondDist,
+      absoluteMargin,
+      relativeMargin,
+      distances
+    };
+  }
+  var ConstitutiveWebAudioEngine = class {
+    constructor() {
+      this.ctx = null;
+      this.master = null;
+      this.dryBus = null;
+      this.wetBus = null;
+      this.analyser = null;
+      this.pinkBuffer = null;
+      this.scrubFilter = null;
+      this.scrubModalFilter = null;
+      this.scrubGain = null;
+      this.scrubPan = null;
+      this.scrubQuietTimer = null;
+      this.enabled = true;
+      this.lastEventSummary = null;
+      this.eventCount = 0;
+    }
+    _buildPinkNoise(ac, seconds) {
+      const len = Math.floor(ac.sampleRate * seconds);
+      const buf = ac.createBuffer(1, len, ac.sampleRate);
+      const data = buf.getChannelData(0);
+      const rng = createDeterministicRng(536930);
+      let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+      for (let i = 0; i < len; i++) {
+        const white = rng() * 2 - 1;
+        b0 = 0.99886 * b0 + white * 0.0555179;
+        b1 = 0.99332 * b1 + white * 0.0750759;
+        b2 = 0.969 * b2 + white * 0.153852;
+        b3 = 0.8665 * b3 + white * 0.3104856;
+        b4 = 0.55 * b4 + white * 0.5329522;
+        b5 = -0.7616 * b5 - white * 0.016898;
+        data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.09;
+        b6 = white * 0.115926;
+      }
+      return buf;
+    }
+    _buildRoomImpulse(ac, seconds = 0.24, decay = 3.5) {
+      const len = Math.floor(ac.sampleRate * seconds);
+      const buf = ac.createBuffer(2, len, ac.sampleRate);
+      const rng = createDeterministicRng(10027139);
+      for (let ch = 0; ch < 2; ch++) {
+        const d = buf.getChannelData(ch);
+        let lp = 0;
+        for (let i = 0; i < len; i++) {
+          const t = i / len;
+          const env = Math.pow(1 - t, decay);
+          const w = (rng() * 2 - 1) * env;
+          lp = lp * 0.6 + w * 0.4;
+          d[i] = lp;
+        }
+      }
+      return buf;
+    }
+    ensure() {
+      if (!this.enabled || typeof window === "undefined") return null;
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!this.ctx) {
+          const ac = new AC();
+          this.ctx = ac;
+          const comp = ac.createDynamicsCompressor();
+          comp.threshold.value = -14;
+          comp.ratio.value = 4;
+          this.analyser = ac.createAnalyser();
+          this.analyser.fftSize = 1024;
+          this.analyser.smoothingTimeConstant = 0.72;
+          comp.connect(this.analyser);
+          this.analyser.connect(ac.destination);
+          this.master = ac.createGain();
+          this.master.gain.value = 0.84;
+          this.master.connect(comp);
+          this.dryBus = ac.createGain();
+          this.dryBus.gain.value = 0.86;
+          this.dryBus.connect(this.master);
+          const conv = ac.createConvolver();
+          conv.buffer = this._buildRoomImpulse(ac, 0.24, 3.5);
+          this.wetBus = ac.createGain();
+          this.wetBus.gain.value = 0.18;
+          conv.connect(this.wetBus);
+          this.wetBus.connect(this.master);
+          this.dryBus._reverbIn = conv;
+          this.pinkBuffer = this._buildPinkNoise(ac, 1.6);
+          const loopSrc = ac.createBufferSource();
+          loopSrc.buffer = this.pinkBuffer;
+          loopSrc.loop = true;
+          this.scrubFilter = ac.createBiquadFilter();
+          this.scrubFilter.type = "bandpass";
+          this.scrubFilter.frequency.value = 900;
+          this.scrubFilter.Q.value = 2.4;
+          this.scrubModalFilter = ac.createBiquadFilter();
+          this.scrubModalFilter.type = "peaking";
+          this.scrubModalFilter.frequency.value = 1400;
+          this.scrubModalFilter.Q.value = 8;
+          this.scrubModalFilter.gain.value = 6;
+          this.scrubGain = ac.createGain();
+          this.scrubGain.gain.value = 0;
+          this.scrubPan = typeof ac.createStereoPanner === "function" ? ac.createStereoPanner() : null;
+          loopSrc.connect(this.scrubFilter);
+          this.scrubFilter.connect(this.scrubModalFilter);
+          this.scrubModalFilter.connect(this.scrubGain);
+          if (this.scrubPan) {
+            this.scrubGain.connect(this.scrubPan);
+            this.scrubPan.connect(this.dryBus);
+            this.scrubPan.connect(conv);
+          } else {
+            this.scrubGain.connect(this.dryBus);
+          }
+          loopSrc.start();
+        }
+        if (this.ctx.state === "suspended") {
+          this.ctx.resume().catch(() => {
+          });
+        }
+        return this.ctx;
+      } catch (_err) {
+        return null;
+      }
+    }
+    _routeOut(node, panX = 0, reverbSend = true) {
+      if (!this.ctx || !this.dryBus) return;
+      if (typeof this.ctx.createStereoPanner === "function") {
+        const p = this.ctx.createStereoPanner();
+        p.pan.setValueAtTime(clamp(panX, -0.88, 0.88), this.ctx.currentTime);
+        node.connect(p);
+        p.connect(this.dryBus);
+        if (reverbSend && this.dryBus._reverbIn) p.connect(this.dryBus._reverbIn);
+      } else {
+        node.connect(this.dryBus);
+        if (reverbSend && this.dryBus._reverbIn) node.connect(this.dryBus._reverbIn);
+      }
+    }
+    /**
+     * Triggers a live physical-modeling acoustic excitation purely from `[E, sigma_y, c, kappa, mu]`
+     * and `{ impulse, stressRatio, flowRate, isMicroSlip, panX, lengthScale }`.
+     */
+    excite(rawTensor, contact = {}) {
+      const params = deriveConstitutiveAcousticParams(rawTensor, contact);
+      this.eventCount++;
+      this.lastEventSummary = {
+        f1: Number(params.f1.toFixed(1)),
+        Q1: Number(params.Q1.toFixed(2)),
+        grainBandCenterHz: Number(params.grainBandCenterHz.toFixed(1)),
+        grainRateHz: Number(params.grainRateHz.toFixed(1)),
+        aeBurstRateHz: Number(params.aeBurstRateHz.toFixed(2)),
+        stressRatio: Number((contact.stressRatio ?? 0).toFixed(3))
+      };
+      const ac = this.ensure();
+      if (!ac) return params;
+      try {
+        const t0 = ac.currentTime;
+        const imp = clamp(Number(contact.impulse ?? 0.25), 5e-3, 1.5);
+        const panX = Number(contact.panX ?? 0);
+        const voiceBus = ac.createGain();
+        voiceBus.gain.setValueAtTime(1, t0);
+        this._routeOut(voiceBus, panX, true);
+        const solidDrive = imp * (1 - 0.72 * params.freeGrainFraction);
+        if (solidDrive > 2e-3) {
+          for (let m = 0; m < params.modalFreqs.length; m++) {
+            const fn = params.modalFreqs[m];
+            if (fn > ac.sampleRate * 0.45) continue;
+            const qn = params.modalQs[m];
+            const tauDecay = clamp(qn / (Math.PI * fn) * 3.8, 0.01, 1.4);
+            const peakAmp = clamp(solidDrive * params.modalWeights[m] * 0.085, 3e-4, 0.16);
+            const osc = ac.createOscillator();
+            const g = ac.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(fn, t0);
+            osc.frequency.exponentialRampToValueAtTime(Math.max(40, fn * 0.97), t0 + Math.min(0.06, tauDecay));
+            g.gain.setValueAtTime(2e-4, t0);
+            g.gain.linearRampToValueAtTime(peakAmp, t0 + Math.min(3e-3, params.hertzTauSec));
+            g.gain.exponentialRampToValueAtTime(1e-4, t0 + tauDecay);
+            osc.connect(g);
+            g.connect(voiceBus);
+            osc.start(t0);
+            osc.stop(t0 + tauDecay + 0.01);
+          }
+        }
+        if (this.pinkBuffer) {
+          const ns = ac.createBufferSource();
+          ns.buffer = this.pinkBuffer;
+          const offset = this.eventCount * 0.073 % Math.max(0.1, this.pinkBuffer.duration - 0.25);
+          const bp = ac.createBiquadFilter();
+          bp.type = "bandpass";
+          const isMicro = Boolean(contact.isMicroSlip);
+          const centerHz = isMicro ? params.aeBurstCenterHz : lerp(params.f1 * 1.4, params.grainBandCenterHz, clamp(params.freeGrainFraction + 0.25, 0, 1));
+          bp.frequency.setValueAtTime(clamp(centerHz, 140, 11e3), t0);
+          bp.Q.setValueAtTime(isMicro ? 3.4 : params.grainBandQ, t0);
+          const noiseDur = isMicro ? 9e-3 : clamp(params.hertzTauSec * 3.5 + params.freeGrainFraction * 0.11, 8e-3, 0.18);
+          const noiseAmp = clamp(
+            imp * (isMicro ? 0.11 : 0.045 + 0.095 * params.freeGrainFraction),
+            4e-4,
+            0.18
+          );
+          const ng = ac.createGain();
+          ng.gain.setValueAtTime(noiseAmp, t0);
+          ng.gain.exponentialRampToValueAtTime(1e-4, t0 + noiseDur);
+          ns.connect(bp);
+          bp.connect(ng);
+          ng.connect(voiceBus);
+          ns.start(t0, offset, noiseDur + 0.01);
+        }
+      } catch (_err) {
+      }
+      return params;
+    }
+    /**
+     * Continuous constitutive rub / granular pour / S083 glass-harmonica rim bow excitation.
+     */
+    scrubContinuous(rawTensor, slipSpeed = 0.4, stressRatio = 0.2, panX = 0) {
+      const params = deriveConstitutiveAcousticParams(rawTensor, { slipSpeed, stressRatio });
+      const ac = this.ensure();
+      if (!ac || !this.scrubGain || !this.scrubFilter || !this.scrubModalFilter) return params;
+      const now = ac.currentTime;
+      const spd = clamp(slipSpeed, 0, 1.8);
+      const scrubFreq = lerp(params.f1, params.grainBandCenterHz, params.freeGrainFraction);
+      const scrubQ = lerp(clamp(params.Q1 * 0.22, 1.8, 32), params.grainBandQ, params.freeGrainFraction);
+      const amp = clamp(spd * (0.032 + 0.038 * params.tensor.mu), 0, 0.085);
+      this.scrubFilter.frequency.setTargetAtTime(clamp(scrubFreq, 90, 9500), now, 0.02);
+      this.scrubFilter.Q.setTargetAtTime(scrubQ, now, 0.024);
+      this.scrubModalFilter.frequency.setTargetAtTime(clamp(params.modalFreqs[1], 140, 11e3), now, 0.022);
+      this.scrubModalFilter.Q.setTargetAtTime(clamp(params.Q1 * 0.18, 1.5, 24), now, 0.025);
+      this.scrubModalFilter.gain.setTargetAtTime(lerp(12, 1.5, params.freeGrainFraction), now, 0.025);
+      this.scrubGain.gain.setTargetAtTime(amp, now, 0.018);
+      if (this.scrubPan) {
+        this.scrubPan.pan.setTargetAtTime(clamp(panX, -0.86, 0.86), now, 0.025);
+      }
+      clearTimeout(this.scrubQuietTimer);
+      this.scrubQuietTimer = setTimeout(() => {
+        if (this.scrubGain && this.ctx) {
+          this.scrubGain.gain.setTargetAtTime(0, this.ctx.currentTime, 0.028);
+        }
+      }, 65);
+      return params;
+    }
+    getDiagnostics() {
+      return {
+        enabled: this.enabled,
+        initialized: Boolean(this.ctx),
+        state: this.ctx ? this.ctx.state : "uninitialized",
+        eventCount: this.eventCount,
+        lastEventSummary: this.lastEventSummary
+      };
+    }
+  };
+
+  // legomorph/L8-acoustic/L8-acoustic.html.entry.mjs
+  var NS = "http://www.w3.org/2000/svg";
+  var stageEl = document.getElementById("workbench-stage");
+  var canvas = document.getElementById("scene-canvas");
+  var ctx2d = canvas.getContext("2d");
+  var turntableOverlay = document.getElementById("turntable-overlay");
+  var telemetryOverlay = document.getElementById("telemetry-overlay");
+  var substrateEl = document.getElementById("legomorph-agent-substrate");
+  var TENSORS = {
+    looseSand: [12e6, 14e3, 80, 0.06, 0.65],
+    wetSand: [78e6, 24e4, 45e3, 0.85, 0.52],
+    viscoClay: [22e6, 11e4, 72e3, 0.93, 0.28],
+    rigidAbs: [23e8, 42e6, 36e6, 1, 0.38],
+    sinterGlass: [62e9, 68e6, 48e6, 1, 0.42]
+  };
+  var audioEngine = new ConstitutiveWebAudioEngine();
+  var caGrid = new ConstitutiveCellularGrid3D({
+    nx: 16,
+    ny: 12,
+    nz: 16,
+    cellSize: 0.02,
+    seed: 85336195
+  });
+  var State = {
+    width: 1280,
+    height: 800,
+    dpr: 1,
+    camYaw: -0.34,
+    camPitch: 0.44,
+    camDist: 4.25,
+    yawVel: 18e-4,
+    // Gentle living turntable rotation at boot so depth & parallax read immediately
+    foveaRadius: 1.32,
+    rimInnerRadius: 1.56,
+    rimOuterRadius: 2.38,
+    floorY: -0.52,
+    overloadStressRatio: 0.84,
+    activeActionLabel: "DRAG RIM POURER, PADDLE OR TORQUE WEIGHT ONTO PLATTER",
+    lastPcm: new Float32Array(2048),
+    lastSpectrumDb: new Float32Array(64),
+    lastFeatures: { spectralCentroid: 1467, decayQ: 26.98, impulsiveness: 128.8, burstRate: 1.1 },
+    lastClassification: { predictedRegime: "rigid_abs_snap", relativeMargin: 0.918 },
+    lastActiveTensor: TENSORS.rigidAbs.slice(),
+    lastDerived: deriveConstitutiveAcousticParams(TENSORS.rigidAbs, { impulse: 0.85, stressRatio: 0.42 }),
+    acousticRipples: [],
+    rimPieces: [],
+    cardinalHits: [],
+    drag: null,
+    pointerX: 0,
+    pointerY: 0,
+    frameTick: 0
+  };
+  function seedInitialConstitutiveWorkbench() {
+    for (let layer = 0; layer < 22; layer++) {
+      caGrid.depositCell(4, 7, 12, 0.94, TENSORS.looseSand, 0);
+      caGrid.step(1 / 60);
+    }
+    for (let s = 0; s < 55; s++) caGrid.step(1 / 60);
+    for (let y = 0; y <= 4; y++) {
+      for (let z = 1; z <= 4; z++) {
+        for (let x = 1; x <= 6; x++) {
+          if (y === 4 && (x === 1 || x === 6)) continue;
+          caGrid.depositCell(x, y, z, 0.98, TENSORS.wetSand, 0);
+        }
+      }
+    }
+    caGrid.compactRegion(2, 2, 2.5, 3.8, 0.88, 48e3);
+    caGrid.compactRegion(5, 2, 2.5, 3.8, 0.88, 48e3);
+    caGrid.excavateRegion(3.5, 1, 2.5, 0.65, 1.15, 1.65, [4, 6, 12]);
+    for (let s = 0; s < 40; s++) caGrid.step(1 / 60);
+    caGrid.placeRigidModule(1, { x0: 9, x1: 10, y0: 0, y1: 2, z0: 5, z1: 8 }, TENSORS.rigidAbs);
+    caGrid.placeRigidModule(2, { x0: 10, x1: 12, y0: 2, y1: 3, z0: 5, z1: 8 }, TENSORS.rigidAbs);
+    caGrid.placeRigidModule(3, { x0: 12, x1: 14, y0: 3, y1: 4, z0: 5, z1: 8 }, TENSORS.rigidAbs);
+    caGrid.applyBodySeamLoad(3, TENSORS.rigidAbs[1] * State.overloadStressRatio);
+    caGrid.step(1 / 60);
+  }
+  function seedRimPile() {
+    const items = [
+      // 4 Embodied Physical Tools / Acoustic Probes lying visibly on the rim
+      {
+        id: "tool-sand-pourer",
+        kind: "tool-pourer",
+        label: "Sand Pourer",
+        angle: -2.42,
+        radius: 1.82,
+        size: [0.22, 0.28, 0.22],
+        yaw: 0.4,
+        color: "#e6b455",
+        tensor: TENSORS.looseSand
+      },
+      {
+        id: "tool-compactor-paddle",
+        kind: "tool-paddle",
+        label: "Compactor Paddle",
+        angle: -1.78,
+        radius: 1.86,
+        size: [0.3, 0.1, 0.22],
+        yaw: -0.3,
+        color: "#a8643b",
+        tensor: TENSORS.wetSand
+      },
+      {
+        id: "tool-overload-weight",
+        kind: "tool-weight",
+        label: "Seam Torque Weight",
+        angle: -0.45,
+        radius: 1.85,
+        size: [0.22, 0.24, 0.22],
+        yaw: 0.15,
+        color: "#ff645e",
+        tensor: TENSORS.rigidAbs
+      },
+      {
+        id: "tool-glass-resonator",
+        kind: "glass-bowl",
+        label: "S083 Glass Bowl",
+        angle: 0.35,
+        radius: 1.78,
+        size: [0.28, 0.16, 0.28],
+        yaw: 0,
+        color: "#76dcff",
+        tensor: TENSORS.sinterGlass
+      }
+    ];
+    const paletteSpecs = [
+      { kind: "abs-brick", label: "ABS 2x4 Brick", color: "#3388ff", size: [0.28, 0.13, 0.15], tensor: TENSORS.rigidAbs },
+      { kind: "abs-brick", label: "ABS 2x4 Brick", color: "#f04e45", size: [0.28, 0.13, 0.15], tensor: TENSORS.rigidAbs },
+      { kind: "abs-brick", label: "ABS 2x2 Brick", color: "#f5b82e", size: [0.17, 0.13, 0.17], tensor: TENSORS.rigidAbs },
+      { kind: "clay-billet", label: "Visco Clay Billet", color: "#c96f53", size: [0.23, 0.15, 0.2], tensor: TENSORS.viscoClay },
+      { kind: "wet-sand-cake", label: "Wet Sand Stock", color: "#8c623e", size: [0.24, 0.12, 0.22], tensor: TENSORS.wetSand },
+      { kind: "sand-mound", label: "Dry Sand Cluster", color: "#dfb360", size: [0.22, 0.11, 0.22], tensor: TENSORS.looseSand },
+      { kind: "glass-bowl", label: "S083 Harmonica Ring", color: "#8ce6ff", size: [0.23, 0.13, 0.23], tensor: TENSORS.sinterGlass }
+    ];
+    for (let i = 0; i < 20; i++) {
+      const spec = paletteSpecs[i % paletteSpecs.length];
+      const ang = 0.72 + i / 20 * 3.85;
+      const rad = 1.66 + i * 7 % 5 * 0.13;
+      items.push({
+        id: `rim-piece-${i + 1}`,
+        kind: spec.kind,
+        label: spec.label,
+        angle: ang,
+        radius: rad,
+        size: spec.size.slice(),
+        yaw: i * 1.17 % (Math.PI * 2),
+        color: spec.color,
+        tensor: spec.tensor.slice()
+      });
+    }
+    for (const it of items) {
+      const lift = 0.09 * Math.pow((it.radius - 1.45) / 0.95, 1.5);
+      it.pos = [
+        Math.cos(it.angle) * it.radius,
+        State.floorY + lift + it.size[1] * 0.5,
+        Math.sin(it.angle) * it.radius
+      ];
+      it.homePos = it.pos.slice();
+      it.vel = [0, 0, 0];
+    }
+    State.rimPieces = items;
+  }
+  function runLiveAcousticMeasurement(spec, activeTensor, headline, worldRipplePos = [0, State.floorY + 0.02, 0], rippleColor = "#58b9ff") {
+    const synth = synthesizeConstitutivePCM(spec, {
+      sampleRate: 44100,
+      seed: 8300 + State.frameTick * 17,
+      normalizePeak: true
+    });
+    const feats = extractBlindAcousticFeatures(synth.pcm, synth.sampleRate);
+    const verdict = classifyAcousticRegimeBlind(feats);
+    const stride = Math.max(1, Math.floor(synth.pcm.length / State.lastPcm.length));
+    for (let i = 0; i < State.lastPcm.length; i++) {
+      State.lastPcm[i] = synth.pcm[Math.min(synth.pcm.length - 1, i * stride)];
+    }
+    const N = 2048;
+    let peakIdx = 0, peakVal = 0;
+    for (let i = 0; i < synth.pcm.length; i++) {
+      const a = Math.abs(synth.pcm[i]);
+      if (a > peakVal) {
+        peakVal = a;
+        peakIdx = i;
+      }
+    }
+    const start = clamp(peakIdx - 256, 0, Math.max(0, synth.pcm.length - N));
+    for (let b = 0; b < 64; b++) {
+      const fHz = 80 * Math.pow(9e3 / 80, b / 63);
+      const omega = 2 * Math.PI * fHz / 44100;
+      let re = 0, im = 0;
+      const M = 512;
+      const cosW = Math.cos(omega), sinW = Math.sin(omega);
+      let cR = 1, cI = 0;
+      for (let k = 0; k < M && start + k < synth.pcm.length; k++) {
+        const s = synth.pcm[start + k] * (0.5 - 0.5 * Math.cos(2 * Math.PI * k / M));
+        re += s * cR;
+        im -= s * cI;
+        const nR = cR * cosW - cI * sinW;
+        cI = cR * sinW + cI * cosW;
+        cR = nR;
+      }
+      const mag = Math.hypot(re, im) / (M * 0.25);
+      const dbNorm = clamp((20 * Math.log10(Math.max(1e-5, mag)) + 64) / 56, 0.03, 1);
+      State.lastSpectrumDb[b] = dbNorm;
+    }
+    State.lastFeatures = feats;
+    State.lastClassification = verdict;
+    State.lastActiveTensor = activeTensor.slice();
+    State.lastDerived = synth.derivedParams;
+    if (headline) State.activeActionLabel = headline;
+    State.acousticRipples.push({
+      pos: worldRipplePos.slice(),
+      radius: 0.06,
+      maxRadius: 0.95,
+      alpha: 0.95,
+      color: rippleColor
+    });
+    if (State.acousticRipples.length > 18) State.acousticRipples.shift();
+    syncAgentSubstrate();
+    return { feats, verdict, derived: synth.derivedParams };
+  }
+  function getCameraBasis() {
+    const cy = Math.cos(State.camYaw), sy = Math.sin(State.camYaw);
+    const cp = Math.cos(State.camPitch), sp = Math.sin(State.camPitch);
+    const eye = [
+      Math.sin(State.camYaw) * cp * State.camDist,
+      Math.sin(State.camPitch) * State.camDist + 0.05,
+      Math.cos(State.camYaw) * cp * State.camDist
+    ];
+    const target = [0, -0.14, 0];
+    const fwd = norm3([target[0] - eye[0], target[1] - eye[1], target[2] - eye[2]]);
+    const right = norm3([cy, 0, -sy]);
+    const up = cross3(right, fwd);
+    return { eye, target, fwd, right, up };
+  }
+  function norm3(v) {
+    const l = Math.hypot(v[0], v[1], v[2]) || 1;
+    return [v[0] / l, v[1] / l, v[2] / l];
+  }
+  function cross3(a, b) {
+    return [
+      a[1] * b[2] - a[2] * b[1],
+      a[2] * b[0] - a[0] * b[2],
+      a[0] * b[1] - a[1] * b[0]
+    ];
+  }
+  function dot3(a, b) {
+    return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  }
+  function project3D(pt, basis) {
+    const rel = [pt[0] - basis.eye[0], pt[1] - basis.eye[1], pt[2] - basis.eye[2]];
+    const zCam = dot3(rel, basis.fwd);
+    if (zCam <= 0.15) return null;
+    const xCam = dot3(rel, basis.right);
+    const yCam = dot3(rel, basis.up);
+    const fovScale = Math.min(State.width, State.height) * 0.92;
+    return {
+      x: State.width * 0.5 + xCam / zCam * fovScale,
+      y: State.height * 0.53 - yCam / zCam * fovScale,
+      z: zCam,
+      scale: fovScale / zCam
+    };
+  }
+  function screenToFloorXZ(sx, sy, basis, planeY = State.floorY) {
+    const fovScale = Math.min(State.width, State.height) * 0.92;
+    const ndcX = (sx - State.width * 0.5) / fovScale;
+    const ndcY = -(sy - State.height * 0.53) / fovScale;
+    const dir = norm3([
+      basis.fwd[0] + basis.right[0] * ndcX + basis.up[0] * ndcY,
+      basis.fwd[1] + basis.right[1] * ndcX + basis.up[1] * ndcY,
+      basis.fwd[2] + basis.right[2] * ndcX + basis.up[2] * ndcY
+    ]);
+    if (Math.abs(dir[1]) < 1e-4) return [0, 0];
+    const t = (planeY - basis.eye[1]) / dir[1];
+    if (t <= 0) return [0, 0];
+    return [basis.eye[0] + dir[0] * t, basis.eye[2] + dir[2] * t];
+  }
+  function gridToWorld(gx, gy, gz) {
+    const span = 1.48;
+    const step = span / caGrid.nx;
+    return [
+      (gx + 0.5 - caGrid.nx * 0.5) * step,
+      State.floorY + (gy + 0.5) * step,
+      (gz + 0.5 - caGrid.nz * 0.5) * step,
+      step
+    ];
+  }
+  function worldToGridXZ(wx, wz) {
+    const span = 1.48;
+    const step = span / caGrid.nx;
+    const gx = Math.floor(wx / step + caGrid.nx * 0.5);
+    const gz = Math.floor(wz / step + caGrid.nz * 0.5);
+    return [clamp(gx, 0, caGrid.nx - 1), clamp(gz, 0, caGrid.nz - 1)];
+  }
+  function hexToRgb(hex) {
+    const n = parseInt(hex.slice(1), 16);
+    return [n >> 16 & 255, n >> 8 & 255, n & 255];
+  }
+  function shadeRgb(rgb, factor, boost = 0) {
+    return `rgb(${clamp(Math.round(rgb[0] * factor + boost), 0, 255)},${clamp(Math.round(rgb[1] * factor + boost), 0, 255)},${clamp(Math.round(rgb[2] * factor + boost), 0, 255)})`;
+  }
+  function drawOrientedBox3D(ctx, center, halfSize, yaw, baseRgb, basis, options = {}) {
+    const cy = Math.cos(yaw), sy = Math.sin(yaw);
+    const ux = [cy, 0, sy];
+    const uy = [0, 1, 0];
+    const uz = [-sy, 0, cy];
+    const [hx, hy, hz] = halfSize;
+    const corners = [];
+    for (let iy of [-1, 1]) {
+      for (let iz of [-1, 1]) {
+        for (let ix of [-1, 1]) {
+          const wp = [
+            center[0] + ux[0] * ix * hx + uy[0] * iy * hy + uz[0] * iz * hz,
+            center[1] + ux[1] * ix * hx + uy[1] * iy * hy + uz[1] * iz * hz,
+            center[2] + ux[2] * ix * hx + uy[2] * iy * hy + uz[2] * iz * hz
+          ];
+          const sp = project3D(wp, basis);
+          if (!sp) return null;
+          corners.push({ wp, sp });
+        }
+      }
+    }
+    const faces = [
+      { idx: [4, 5, 7, 6], n: [0, 1, 0], shade: 1.14 },
+      // +Y Top
+      { idx: [0, 2, 3, 1], n: [0, -1, 0], shade: 0.45 },
+      // -Y Bottom
+      { idx: [1, 3, 7, 5], n: ux, shade: 0.92 },
+      // +X
+      { idx: [2, 0, 4, 6], n: [-ux[0], 0, -ux[2]], shade: 0.66 },
+      // -X
+      { idx: [2, 6, 7, 3], n: uz, shade: 0.84 },
+      // +Z
+      { idx: [0, 1, 5, 4], n: [-uz[0], 0, -uz[2]], shade: 0.58 }
+      // -Z
+    ];
+    const visibleFaces = [];
+    for (const f of faces) {
+      const fc = [
+        (corners[f.idx[0]].wp[0] + corners[f.idx[2]].wp[0]) * 0.5,
+        (corners[f.idx[0]].wp[1] + corners[f.idx[2]].wp[1]) * 0.5,
+        (corners[f.idx[0]].wp[2] + corners[f.idx[2]].wp[2]) * 0.5
+      ];
+      const toEye = [basis.eye[0] - fc[0], basis.eye[1] - fc[1], basis.eye[2] - fc[2]];
+      if (dot3(f.n, toEye) > 0) {
+        const depth = (corners[f.idx[0]].sp.z + corners[f.idx[2]].sp.z) * 0.5;
+        visibleFaces.push({ ...f, depth });
+      }
+    }
+    visibleFaces.sort((a, b) => b.depth - a.depth);
+    ctx.lineWidth = options.strokeWidth ?? 0.9;
+    ctx.strokeStyle = options.strokeStyle ?? "rgba(8, 14, 24, 0.55)";
+    for (const f of visibleFaces) {
+      ctx.beginPath();
+      const p0 = corners[f.idx[0]].sp;
+      ctx.moveTo(p0.x, p0.y);
+      for (let k = 1; k < 4; k++) {
+        const pk = corners[f.idx[k]].sp;
+        ctx.lineTo(pk.x, pk.y);
+      }
+      ctx.closePath();
+      ctx.fillStyle = shadeRgb(baseRgb, f.shade, options.glowBoost ?? 0);
+      ctx.fill();
+      if (!options.noStroke) ctx.stroke();
+    }
+    if (options.studs) {
+      const cols = options.studCols ?? 2;
+      const rows = options.studRows ?? 2;
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const u = cols === 1 ? 0 : (c / (cols - 1) * 2 - 1) * hx * 0.56;
+          const v = rows === 1 ? 0 : (r / (rows - 1) * 2 - 1) * hz * 0.56;
+          const basePt = [
+            center[0] + ux[0] * u + uz[0] * v,
+            center[1] + hy,
+            center[2] + ux[2] * u + uz[2] * v
+          ];
+          const topPt = [basePt[0], basePt[1] + Math.min(hx, hz) * 0.28, basePt[2]];
+          const sb = project3D(basePt, basis);
+          const st = project3D(topPt, basis);
+          if (!sb || !st) continue;
+          const radPx = Math.max(2, Math.min(hx, hz) * 0.3 * sb.scale);
+          ctx.fillStyle = shadeRgb(baseRgb, 0.78, options.glowBoost ?? 0);
+          ctx.beginPath();
+          ctx.ellipse(sb.x, sb.y, radPx, radPx * 0.58, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = shadeRgb(baseRgb, 1.26, (options.glowBoost ?? 0) + 12);
+          ctx.beginPath();
+          ctx.ellipse(st.x, st.y, radPx, radPx * 0.58, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = "rgba(255,255,255,0.22)";
+          ctx.lineWidth = 0.7;
+          ctx.stroke();
+        }
+      }
+    }
+    const centerSp = project3D(center, basis);
+    return centerSp;
+  }
+  function renderStudioFrame() {
+    const basis = getCameraBasis();
+    ctx2d.clearRect(0, 0, State.width, State.height);
+    const ringRadii = [
+      { r: 2.34, col: "rgba(88, 185, 255, 0.10)", lw: 1, lift: 0.14 },
+      { r: 1.96, col: "rgba(88, 185, 255, 0.14)", lw: 1, lift: 0.08 },
+      { r: 1.56, col: "rgba(88, 185, 255, 0.24)", lw: 1.3, lift: 0.02 },
+      { r: State.foveaRadius, col: "#58b9ff", lw: 2.6, lift: 0, fill: "rgba(18, 36, 62, 0.52)" },
+      { r: 0.88, col: "rgba(88, 185, 255, 0.16)", lw: 1, lift: 0 },
+      { r: 0.44, col: "rgba(46, 229, 133, 0.18)", lw: 1, lift: 0 }
+    ];
+    for (const ring of ringRadii) {
+      ctx2d.beginPath();
+      let started = false;
+      const segs = 72;
+      for (let i = 0; i <= segs; i++) {
+        const a = i / segs * Math.PI * 2;
+        const sp = project3D([Math.cos(a) * ring.r, State.floorY + ring.lift, Math.sin(a) * ring.r], basis);
+        if (!sp) continue;
+        if (!started) {
+          ctx2d.moveTo(sp.x, sp.y);
+          started = true;
+        } else ctx2d.lineTo(sp.x, sp.y);
+      }
+      if (ring.fill) {
+        ctx2d.fillStyle = ring.fill;
+        ctx2d.fill();
+      }
+      ctx2d.strokeStyle = ring.col;
+      ctx2d.lineWidth = ring.lw;
+      ctx2d.stroke();
+    }
+    for (let s = 0; s < 16; s++) {
+      const a = s / 16 * Math.PI * 2;
+      const pIn = project3D([Math.cos(a) * 0.25, State.floorY, Math.sin(a) * 0.25], basis);
+      const pMid = project3D([Math.cos(a) * 1.56, State.floorY + 0.02, Math.sin(a) * 1.56], basis);
+      const pOut = project3D([Math.cos(a) * 2.34, State.floorY + 0.14, Math.sin(a) * 2.34], basis);
+      if (pIn && pMid && pOut) {
+        ctx2d.beginPath();
+        ctx2d.moveTo(pIn.x, pIn.y);
+        ctx2d.lineTo(pMid.x, pMid.y);
+        ctx2d.lineTo(pOut.x, pOut.y);
+        ctx2d.strokeStyle = s % 4 === 0 ? "rgba(88, 185, 255, 0.22)" : "rgba(88, 185, 255, 0.08)";
+        ctx2d.lineWidth = 1;
+        ctx2d.stroke();
+      }
+    }
+    for (let i = State.acousticRipples.length - 1; i >= 0; i--) {
+      const rp = State.acousticRipples[i];
+      rp.radius += 0.022;
+      rp.alpha *= 0.94;
+      if (rp.alpha < 0.03 || rp.radius > rp.maxRadius) {
+        State.acousticRipples.splice(i, 1);
+        continue;
+      }
+      ctx2d.beginPath();
+      let started = false;
+      for (let k = 0; k <= 40; k++) {
+        const a = k / 40 * Math.PI * 2;
+        const sp = project3D([rp.pos[0] + Math.cos(a) * rp.radius, rp.pos[1], rp.pos[2] + Math.sin(a) * rp.radius], basis);
+        if (!sp) continue;
+        if (!started) {
+          ctx2d.moveTo(sp.x, sp.y);
+          started = true;
+        } else ctx2d.lineTo(sp.x, sp.y);
+      }
+      ctx2d.strokeStyle = rp.color;
+      ctx2d.globalAlpha = rp.alpha;
+      ctx2d.lineWidth = 2.1;
+      ctx2d.stroke();
+      ctx2d.globalAlpha = 1;
+    }
+    const drawQueue = [];
+    for (const item of State.rimPieces) {
+      const sp = project3D(item.pos, basis);
+      if (!sp) continue;
+      item._screen = sp;
+      drawQueue.push({ type: "rim-item", depth: sp.z, item });
+    }
+    for (let y = 0; y < caGrid.ny; y++) {
+      for (let z = 0; z < caGrid.nz; z++) {
+        for (let x = 0; x < caGrid.nx; x++) {
+          const idx = caGrid.index(x, y, z);
+          const vol = caGrid.volume[idx];
+          if (vol < 0.06) continue;
+          const [wx, wy, wz, step] = gridToWorld(x, y, z);
+          const sp = project3D([wx, wy, wz], basis);
+          if (!sp) continue;
+          drawQueue.push({
+            type: "ca-voxel",
+            depth: sp.z,
+            idx,
+            x,
+            y,
+            z,
+            vol,
+            wx,
+            wy,
+            wz,
+            step,
+            sp
+          });
+        }
+      }
+    }
+    drawQueue.sort((a, b) => b.depth - a.depth);
+    for (const entry of drawQueue) {
+      if (entry.type === "rim-item") {
+        const it = entry.item;
+        const sh = project3D([it.pos[0], State.floorY + 0.04, it.pos[2]], basis);
+        if (sh) {
+          const sr = Math.max(6, it.size[0] * 0.65 * sh.scale);
+          ctx2d.fillStyle = "rgba(2, 6, 12, 0.46)";
+          ctx2d.beginPath();
+          ctx2d.ellipse(sh.x, sh.y, sr, sr * 0.52, 0, 0, Math.PI * 2);
+          ctx2d.fill();
+        }
+        const rgb = hexToRgb(it.color);
+        const isSelected = State.drag && State.drag.item === it;
+        const glow = isSelected ? 28 : 0;
+        if (it.kind === "abs-brick") {
+          const cols = it.size[0] > 0.22 ? 4 : 2;
+          drawOrientedBox3D(ctx2d, it.pos, [it.size[0] * 0.5, it.size[1] * 0.5, it.size[2] * 0.5], it.yaw, rgb, basis, {
+            studs: true,
+            studCols: cols,
+            studRows: 2,
+            glowBoost: glow
+          });
+        } else if (it.kind === "clay-billet" || it.kind === "wet-sand-cake") {
+          const sp2 = project3D(it.pos, basis);
+          if (sp2) {
+            const rx = it.size[0] * 0.56 * sp2.scale;
+            const ry = it.size[1] * 0.66 * sp2.scale;
+            const grad = ctx2d.createRadialGradient(sp2.x - rx * 0.28, sp2.y - ry * 0.35, rx * 0.1, sp2.x, sp2.y, rx * 1.1);
+            grad.addColorStop(0, shadeRgb(rgb, 1.32, 18 + glow));
+            grad.addColorStop(0.58, shadeRgb(rgb, 0.95, glow));
+            grad.addColorStop(1, shadeRgb(rgb, 0.48, 0));
+            ctx2d.fillStyle = grad;
+            ctx2d.beginPath();
+            ctx2d.ellipse(sp2.x, sp2.y, rx, ry, it.yaw * 0.25, 0, Math.PI * 2);
+            ctx2d.fill();
+            ctx2d.strokeStyle = "rgba(255, 225, 200, 0.22)";
+            ctx2d.lineWidth = 1;
+            ctx2d.stroke();
+          }
+        } else if (it.kind === "sand-mound") {
+          const sp2 = project3D(it.pos, basis);
+          if (sp2) {
+            const rx = it.size[0] * 0.62 * sp2.scale;
+            const ry = it.size[1] * 0.58 * sp2.scale;
+            ctx2d.fillStyle = shadeRgb(rgb, 0.92, glow);
+            ctx2d.beginPath();
+            ctx2d.moveTo(sp2.x - rx, sp2.y + ry * 0.5);
+            ctx2d.quadraticCurveTo(sp2.x, sp2.y - ry * 1.35, sp2.x + rx, sp2.y + ry * 0.5);
+            ctx2d.quadraticCurveTo(sp2.x, sp2.y + ry * 1, sp2.x - rx, sp2.y + ry * 0.5);
+            ctx2d.fill();
+            ctx2d.fillStyle = "#ffe59e";
+            for (let g = -3; g <= 3; g++) {
+              ctx2d.fillRect(sp2.x + g * rx * 0.22, sp2.y + g * 13 % 3 * 2.2, 2.1, 2.1);
+            }
+          }
+        } else if (it.kind === "glass-bowl") {
+          const sp2 = project3D(it.pos, basis);
+          if (sp2) {
+            const rx = it.size[0] * 0.56 * sp2.scale;
+            const ry = it.size[1] * 0.6 * sp2.scale;
+            ctx2d.fillStyle = "rgba(110, 218, 255, 0.26)";
+            ctx2d.strokeStyle = "#9eeaff";
+            ctx2d.lineWidth = 1.8;
+            ctx2d.beginPath();
+            ctx2d.ellipse(sp2.x, sp2.y + ry * 0.18, rx, ry * 0.85, 0, 0, Math.PI);
+            ctx2d.fill();
+            ctx2d.stroke();
+            ctx2d.beginPath();
+            ctx2d.ellipse(sp2.x, sp2.y - ry * 0.12, rx, ry * 0.44, 0, 0, Math.PI * 2);
+            ctx2d.fillStyle = "rgba(170, 240, 255, 0.18)";
+            ctx2d.fill();
+            ctx2d.stroke();
+          }
+        } else {
+          drawOrientedBox3D(ctx2d, it.pos, [it.size[0] * 0.5, it.size[1] * 0.5, it.size[2] * 0.5], it.yaw, rgb, basis, {
+            studs: false,
+            strokeStyle: "rgba(255,255,255,0.42)",
+            strokeWidth: 1.25,
+            glowBoost: glow + 8
+          });
+          const sp2 = project3D([it.pos[0], it.pos[1] + it.size[1] * 0.85, it.pos[2]], basis);
+          if (sp2) {
+            ctx2d.font = "600 10px -apple-system, BlinkMacSystemFont, sans-serif";
+            const tw = ctx2d.measureText(it.label).width + 12;
+            ctx2d.fillStyle = "rgba(8, 14, 25, 0.84)";
+            ctx2d.strokeStyle = "rgba(130, 195, 255, 0.32)";
+            ctx2d.lineWidth = 0.9;
+            roundRect(ctx2d, sp2.x - tw * 0.5, sp2.y - 11, tw, 16, 7);
+            ctx2d.fill();
+            ctx2d.stroke();
+            ctx2d.textAlign = "center";
+            ctx2d.fillStyle = "rgba(236, 245, 255, 0.95)";
+            ctx2d.fillText(it.label, sp2.x, sp2.y + 0.5);
+          }
+        }
+        continue;
+      }
+      const { idx, x, y, z, vol, wx, wy, wz, step, sp } = entry;
+      const bodyId = caGrid.bodyId[idx];
+      const kappa = caGrid.kappa[idx];
+      const stressRatio = caGrid.stress[idx] / Math.max(1, caGrid.sigma_y[idx]);
+      if (bodyId > 0) {
+        const isDetached = caGrid.detachedBodies.has(bodyId);
+        const basePalette = bodyId === 1 ? [46, 128, 242] : bodyId === 2 ? [232, 74, 68] : [242, 174, 46];
+        const seamHot = caGrid.seamLocked[idx] === 1 ? clamp((stressRatio - 0.5) * 2, 0, 1) : 0;
+        const rgb = [
+          Math.round(lerp(basePalette[0], 255, seamHot * 0.65)),
+          Math.round(lerp(basePalette[1], 72, seamHot * 0.55)),
+          Math.round(lerp(basePalette[2], 68, seamHot * 0.65))
+        ];
+        const topEmpty = y + 1 >= caGrid.ny || caGrid.volume[caGrid.index(x, y + 1, z)] < 0.2;
+        const liftOffset = isDetached ? 0.045 : 0;
+        drawOrientedBox3D(
+          ctx2d,
+          [wx + (isDetached ? 0.03 : 0), wy + liftOffset, wz],
+          [step * 0.49, step * 0.49, step * 0.49],
+          0,
+          rgb,
+          basis,
+          {
+            studs: topEmpty,
+            studCols: 1,
+            studRows: 1,
+            strokeStyle: seamHot > 0.35 ? "rgba(255, 210, 120, 0.92)" : "rgba(10, 18, 30, 0.65)",
+            strokeWidth: seamHot > 0.35 ? 1.5 : 0.85,
+            glowBoost: Math.round(seamHot * 36)
+          }
+        );
+      } else if (kappa >= 0.62) {
+        const archGlow = clamp(stressRatio * 1.5, 0, 1);
+        const baseRgb = [
+          Math.round(lerp(148, 188, archGlow)),
+          Math.round(lerp(90, 112, kappa)),
+          Math.round(lerp(56, 70, kappa))
+        ];
+        drawOrientedBox3D(
+          ctx2d,
+          [wx, wy, wz],
+          [step * 0.495, step * 0.495, step * 0.495],
+          0,
+          baseRgb,
+          basis,
+          {
+            studs: false,
+            strokeStyle: "rgba(52, 28, 16, 0.62)",
+            strokeWidth: 0.85,
+            glowBoost: y >= 3 ? 8 : 0
+          }
+        );
+        const rPx = step * 0.28 * sp.scale;
+        ctx2d.fillStyle = "rgba(235, 188, 148, 0.38)";
+        ctx2d.fillRect(sp.x - rPx * 0.35, sp.y - rPx * 0.25, 1.8, 1.8);
+      } else {
+        const hFrac = clamp(vol, 0.22, 1);
+        const colHeight = step * hFrac;
+        const baseWy = wy - step * 0.5 + colHeight * 0.5;
+        const shadeTone = 0.88 + 0.16 * (y / Math.max(1, caGrid.ny));
+        const sandRgb = [
+          Math.round(230 * shadeTone),
+          Math.round(182 * shadeTone),
+          Math.round(88 * shadeTone)
+        ];
+        drawOrientedBox3D(
+          ctx2d,
+          [wx, baseWy, wz],
+          [step * 0.505, colHeight * 0.5, step * 0.505],
+          0,
+          sandRgb,
+          basis,
+          {
+            studs: false,
+            strokeStyle: "rgba(142, 102, 34, 0.38)",
+            strokeWidth: 0.65
+          }
+        );
+        const topSp = project3D([wx, baseWy + colHeight * 0.5, wz], basis) || sp;
+        const rPx = step * 0.35 * topSp.scale;
+        const seedHash = x * 73 + y * 37 + z * 19 & 7;
+        ctx2d.fillStyle = seedHash < 4 ? "#fff3c4" : "#c89135";
+        ctx2d.fillRect(topSp.x - rPx * 0.4 + seedHash * 0.8, topSp.y - rPx * 0.2, 2, 2);
+        ctx2d.fillRect(topSp.x + rPx * 0.2, topSp.y + rPx * 0.15, 1.8, 1.8);
+      }
+    }
+    drawDiegeticAcousticOscilloscope(ctx2d);
+    drawTurntableSvgGrips(basis);
+  }
+  function drawDiegeticAcousticOscilloscope(ctx) {
+    const pad = 16;
+    const hudW = Math.min(476, State.width - 32);
+    ctx.fillStyle = "rgba(9, 15, 26, 0.82)";
+    ctx.strokeStyle = "rgba(88, 185, 255, 0.28)";
+    ctx.lineWidth = 1;
+    roundRect(ctx, pad, pad, hudW, 108, 14);
+    ctx.fill();
+    ctx.stroke();
+    ctx.font = "700 12.5px -apple-system, BlinkMacSystemFont, sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#ecf3ff";
+    ctx.fillText("L8 · CONSTITUTIVE SONIFICATION & 3D CELLULAR SETTLING", pad + 14, pad + 22);
+    const t = State.lastActiveTensor;
+    const d = State.lastDerived;
+    const vNow = caGrid.totalVolume();
+    const liveVDrift = Math.abs(vNow - caGrid.expectedTotalVolume) / Math.max(1, caGrid.expectedTotalVolume);
+    let maxBend = 0;
+    for (let i = 0; i < caGrid.cellCount; i++) {
+      if (caGrid.bodyId[i] > 0 && Math.abs(caGrid.bendCurvature[i]) > maxBend) {
+        maxBend = Math.abs(caGrid.bendCurvature[i]);
+      }
+    }
+    ctx.font = "500 10.5px ui-monospace, SFMono-Regular, Menlo, monospace";
+    ctx.fillStyle = "#7cc6ff";
+    ctx.fillText(
+      `Tensor [E=${(t[0] / 1e6).toFixed(0)}MPa, σy=${(t[1] / 1e3).toFixed(0)}kPa, c=${(t[2] / 1e3).toFixed(1)}kPa, κ=${t[3].toFixed(2)}, μ=${t[4].toFixed(2)}]`,
+      pad + 14,
+      pad + 42
+    );
+    ctx.fillStyle = "rgba(216, 232, 252, 0.85)";
+    ctx.fillText(
+      `f1=${d.f1.toFixed(0)}Hz  Q1=${d.Q1.toFixed(2)}  grainBP=${d.grainBandCenterHz.toFixed(0)}Hz  AE=${d.aeBurstRateHz.toFixed(1)}/s`,
+      pad + 14,
+      pad + 60
+    );
+    ctx.fillStyle = "#2ee585";
+    ctx.fillText(
+      `S162 Invariants: |dV/V0|=${liveVDrift.toExponential(2)}  maxBend=${maxBend.toFixed(4)}rad  σ/σy=${State.overloadStressRatio.toFixed(2)}`,
+      pad + 14,
+      pad + 78
+    );
+    ctx.fillStyle = "#f7b038";
+    ctx.font = "600 10px -apple-system, BlinkMacSystemFont, sans-serif";
+    ctx.fillText(State.activeActionLabel, pad + 14, pad + 96);
+    const boxW = 356, boxH = 148;
+    const rx = State.width - boxW - pad;
+    const ry = pad;
+    if (rx > pad + hudW + 16) {
+      ctx.fillStyle = "rgba(9, 15, 26, 0.80)";
+      ctx.strokeStyle = "rgba(88, 185, 255, 0.28)";
+      roundRect(ctx, rx, ry, boxW, boxH, 14);
+      ctx.fill();
+      ctx.stroke();
+      ctx.font = "700 11px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.fillStyle = "#2ee585";
+      const predLabel = State.lastClassification.predictedRegime.toUpperCase();
+      const marginPct = (State.lastClassification.relativeMargin * 100).toFixed(1);
+      ctx.fillText(`BLIND CLASSIFIER: ${predLabel} (${marginPct}% MARGIN)`, rx + 12, ry + 20);
+      const f = State.lastFeatures;
+      ctx.font = "500 10px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.fillStyle = "rgba(220, 234, 252, 0.85)";
+      ctx.fillText(
+        `Centroid=${f.spectralCentroid.toFixed(0)}Hz  Q=${f.decayQ.toFixed(1)}  Imp=${f.impulsiveness.toFixed(1)}  Bursts=${f.burstRate.toFixed(1)}/s`,
+        rx + 12,
+        ry + 36
+      );
+      const waveY = ry + 64;
+      const waveW = boxW - 24;
+      ctx.beginPath();
+      for (let i = 0; i < 180; i++) {
+        const idx = Math.floor(i / 180 * State.lastPcm.length);
+        const px = rx + 12 + i / 179 * waveW;
+        const py = waveY - State.lastPcm[idx] * 20;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.strokeStyle = "#58b9ff";
+      ctx.lineWidth = 1.35;
+      ctx.stroke();
+      const specBottom = ry + boxH - 12;
+      const barW = waveW / 64;
+      for (let b = 0; b < 64; b++) {
+        const h = State.lastSpectrumDb[b] * 46;
+        ctx.fillStyle = b > 40 ? "#f7b038" : b > 20 ? "#58b9ff" : "#2ee585";
+        ctx.fillRect(rx + 12 + b * barW, specBottom - h, Math.max(1.5, barW - 1), h);
+      }
+    }
+  }
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function svgEl(tag, attrs) {
+    const el = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
+    return el;
+  }
+  function drawTurntableSvgGrips(basis) {
+    turntableOverlay.replaceChildren();
+    telemetryOverlay.replaceChildren();
+    State.cardinalHits = [];
+    const cardinals = [
+      { lbl: "FRONT", dx: 0, dz: State.foveaRadius, yaw: 0 },
+      { lbl: "SIDE", dx: State.foveaRadius, dz: 0, yaw: Math.PI * 0.5 },
+      { lbl: "BACK", dx: 0, dz: -State.foveaRadius, yaw: Math.PI },
+      { lbl: "LEFT", dx: -State.foveaRadius, dz: 0, yaw: -Math.PI * 0.5 }
+    ];
+    for (const c of cardinals) {
+      const sp = project3D([c.dx, State.floorY + 5e-3, c.dz], basis);
+      if (!sp) continue;
+      turntableOverlay.appendChild(svgEl("circle", {
+        cx: sp.x.toFixed(1),
+        cy: sp.y.toFixed(1),
+        r: "5.2",
+        fill: "#102238",
+        stroke: "#58b9ff",
+        "stroke-width": "1.8"
+      }));
+      const txt = svgEl("text", {
+        x: sp.x.toFixed(1),
+        y: (sp.y + 15).toFixed(1),
+        "text-anchor": "middle",
+        "font-size": "8.5",
+        "font-weight": "700",
+        fill: "rgba(170, 214, 255, 0.85)"
+      });
+      txt.textContent = c.lbl;
+      turntableOverlay.appendChild(txt);
+      State.cardinalHits.push({ yaw: c.yaw, label: c.lbl, x: sp.x, y: sp.y, r: 18 });
+    }
+    const rawMarkers = [
+      {
+        anchor: gridToWorld(4, 3.6, 12),
+        lift: gridToWorld(4, 8.2, 12),
+        text: "Loose Sand Cone (κ=0.06 · 3.3kHz Cascade)",
+        col: "#f7c768"
+      },
+      {
+        anchor: gridToWorld(3.5, 4.8, 2.5),
+        lift: gridToWorld(3.5, 9.6, 2.5),
+        text: "Compacted Sand Arch (κ=0.88 · Open Tunnel)",
+        col: "#e8a274"
+      },
+      {
+        anchor: gridToWorld(12, 4.8, 6.5),
+        lift: gridToWorld(12, 8.8, 6.5),
+        text: `Rigid ABS Cantilever (E=2.3GPa · σ/σy=${State.overloadStressRatio.toFixed(2)})`,
+        col: "#76c4ff"
+      }
+    ];
+    const placedPills = [];
+    for (const m of rawMarkers) {
+      const aSp = project3D([m.anchor[0], m.anchor[1], m.anchor[2]], basis);
+      const lSp = project3D([m.lift[0], m.lift[1], m.lift[2]], basis);
+      if (!aSp || !lSp) continue;
+      const w = m.text.length * 5.7 + 18;
+      const h = 21;
+      placedPills.push({
+        ax: aSp.x,
+        ay: aSp.y,
+        x: clamp(lSp.x, w * 0.5 + 14, State.width - w * 0.5 - 14),
+        y: clamp(Math.min(lSp.y, aSp.y - 46), 144, State.height - 40),
+        w,
+        h,
+        text: m.text,
+        col: m.col
+      });
+    }
+    for (let iter = 0; iter < 14; iter++) {
+      for (let i = 0; i < placedPills.length; i++) {
+        for (let j = i + 1; j < placedPills.length; j++) {
+          const pA = placedPills[i];
+          const pB = placedPills[j];
+          const minX = (pA.w + pB.w) * 0.5 + 10;
+          const minY = (pA.h + pB.h) * 0.5 + 8;
+          const dx = pB.x - pA.x;
+          const dy = pB.y - pA.y;
+          if (Math.abs(dx) < minX && Math.abs(dy) < minY) {
+            const overlapX = minX - Math.abs(dx);
+            const overlapY = minY - Math.abs(dy);
+            if (overlapY <= overlapX * 1.25) {
+              const pushY = overlapY * 0.55 * (dy >= 0 ? 1 : -1);
+              pA.y = clamp(pA.y - pushY, 140, State.height - 36);
+              pB.y = clamp(pB.y + pushY, 140, State.height - 36);
+            } else {
+              const pushX = overlapX * 0.55 * (dx >= 0 ? 1 : -1);
+              pA.x = clamp(pA.x - pushX, pA.w * 0.5 + 12, State.width - pA.w * 0.5 - 12);
+              pB.x = clamp(pB.x + pushX, pB.w * 0.5 + 12, State.width - pB.w * 0.5 - 12);
+            }
+          }
+        }
+      }
+    }
+    for (const p of placedPills) {
+      telemetryOverlay.appendChild(svgEl("line", {
+        x1: p.ax.toFixed(1),
+        y1: p.ay.toFixed(1),
+        x2: p.x.toFixed(1),
+        y2: (p.y + p.h * 0.5).toFixed(1),
+        stroke: p.col,
+        "stroke-width": "1.15",
+        "stroke-opacity": "0.68",
+        "stroke-dasharray": "3 2.5"
+      }));
+      telemetryOverlay.appendChild(svgEl("circle", {
+        cx: p.ax.toFixed(1),
+        cy: p.ay.toFixed(1),
+        r: "2.8",
+        fill: p.col
+      }));
+      telemetryOverlay.appendChild(svgEl("rect", {
+        x: (p.x - p.w * 0.5).toFixed(1),
+        y: (p.y - p.h * 0.5).toFixed(1),
+        width: p.w.toFixed(1),
+        height: p.h.toFixed(1),
+        rx: "10",
+        fill: "rgba(8, 14, 25, 0.88)",
+        stroke: p.col,
+        "stroke-width": "1.1",
+        "stroke-opacity": "0.72"
+      }));
+      const t = svgEl("text", {
+        x: p.x.toFixed(1),
+        y: (p.y + 3.4).toFixed(1),
+        "text-anchor": "middle",
+        "font-size": "9.5",
+        "font-weight": "650",
+        fill: p.col
+      });
+      t.textContent = p.text;
+      telemetryOverlay.appendChild(t);
+    }
+  }
+  function applyEmbodiedSpatialInteraction(item, wx, wz, speedNorm) {
+    const [gx, gz] = worldToGridXZ(wx, wz);
+    const panX = clamp(wx / 1.5, -0.85, 0.85);
+    if (item.kind === "tool-pourer" || item.kind === "sand-mound") {
+      caGrid.depositCell(gx, 8, gz, 0.75, TENSORS.looseSand, 0);
+      audioEngine.scrubContinuous(TENSORS.looseSand, 0.55 + speedNorm, 0.14, panX);
+      runLiveAcousticMeasurement(
+        {
+          tensor: TENSORS.looseSand,
+          durationSec: 0.75,
+          continuous: (t) => ({ flowRate: 0.7 + 0.6 * Math.sin(Math.PI * t / 0.75), stressRatio: 0.14 })
+        },
+        TENSORS.looseSand,
+        `POURING LOOSE SAND AT CELL [${gx}, ${gz}] · LOCAL 3D REPOSE CASCADE`,
+        [wx, State.floorY + 0.02, wz],
+        "#f7b038"
+      );
+    } else if (item.kind === "tool-paddle" || item.kind === "wet-sand-cake" || item.kind === "clay-billet") {
+      const hitTensor = item.kind === "clay-billet" ? TENSORS.viscoClay : TENSORS.wetSand;
+      caGrid.compactRegion(gx, 2, gz, 2.8, 0.84, 45e3);
+      audioEngine.excite(hitTensor, { impulse: 0.85, stressRatio: 0.34, panX });
+      runLiveAcousticMeasurement(
+        {
+          tensor: hitTensor,
+          durationSec: 0.8,
+          events: [{ timeSec: 0.1, tensor: hitTensor, impulse: 0.88, stressRatio: 0.34 }]
+        },
+        hitTensor,
+        `COMPACTOR PADDLE IMPACT AT [${gx}, ${gz}] · NEIGHBOR LOCK κ -> 0.86`,
+        [wx, State.floorY + 0.02, wz],
+        "#d68a59"
+      );
+    } else if (item.kind === "tool-weight") {
+      State.overloadStressRatio = clamp(State.overloadStressRatio + 0.035, 0.76, 1.03);
+      if (State.overloadStressRatio >= 1) {
+        caGrid.applyBodySeamLoad(3, TENSORS.rigidAbs[1] * 1.04);
+        caGrid.step(1 / 60);
+        audioEngine.excite(TENSORS.rigidAbs, { impulse: 0.92, stressRatio: 1, panX });
+        State.overloadStressRatio = 0.78;
+      } else {
+        caGrid.applyBodySeamLoad(3, TENSORS.rigidAbs[1] * State.overloadStressRatio);
+        audioEngine.excite(TENSORS.rigidAbs, { impulse: 0.34, stressRatio: State.overloadStressRatio, isMicroSlip: true, panX });
+      }
+      runLiveAcousticMeasurement(
+        {
+          tensor: TENSORS.rigidAbs,
+          durationSec: 0.9,
+          continuous: (t) => ({ stressRatio: clamp(State.overloadStressRatio + 0.12 * (t / 0.9), 0.78, 0.985) })
+        },
+        TENSORS.rigidAbs,
+        `OVERLOADED SEAM TORQUE σ/σy=${State.overloadStressRatio.toFixed(2)} · STICK-SLIP AE MICRO-CREAK`,
+        [0.35, State.floorY + 0.02, -0.1],
+        "#ff625c"
+      );
+    } else if (item.kind === "abs-brick") {
+      audioEngine.excite(TENSORS.rigidAbs, { impulse: 0.92, stressRatio: 0.42, panX });
+      runLiveAcousticMeasurement(
+        {
+          tensor: TENSORS.rigidAbs,
+          durationSec: 0.85,
+          events: [{ timeSec: 0.1, tensor: TENSORS.rigidAbs, impulse: 0.92, stressRatio: 0.42 }]
+        },
+        TENSORS.rigidAbs,
+        `RIGID ABS INTERFERENCE CLUTCH SNAP · E=2.3GPa, κ_bend=0.000`,
+        [wx, State.floorY + 0.02, wz],
+        "#58b9ff"
+      );
+    } else if (item.kind === "glass-bowl") {
+      audioEngine.scrubContinuous(TENSORS.sinterGlass, 0.65 + speedNorm, 0.25, panX);
+      runLiveAcousticMeasurement(
+        {
+          tensor: TENSORS.sinterGlass,
+          durationSec: 0.85,
+          events: [{ timeSec: 0.08, tensor: TENSORS.sinterGlass, impulse: 0.72, stressRatio: 0.22 }],
+          continuous: () => ({ slipSpeed: 0.55, stressRatio: 0.22 })
+        },
+        TENSORS.sinterGlass,
+        `S083 GLASS HARMONICA STICK-SLIP RESONANCE · E=62GPa, Q=${deriveConstitutiveAcousticParams(TENSORS.sinterGlass).Q1.toFixed(0)}`,
+        [wx, State.floorY + 0.02, wz],
+        "#8ce6ff"
+      );
+    }
+  }
+  stageEl.addEventListener("pointerdown", (e) => {
+    const rect = stageEl.getBoundingClientRect();
+    const sx = e.clientX - rect.left;
+    const sy = e.clientY - rect.top;
+    State.pointerX = sx;
+    State.pointerY = sy;
+    stageEl.setPointerCapture(e.pointerId);
+    stageEl.classList.add("is-dragging");
+    audioEngine.ensure();
+    for (const ch of State.cardinalHits) {
+      if (Math.hypot(sx - ch.x, sy - ch.y) <= ch.r) {
+        State.camYaw = ch.yaw;
+        State.yawVel = 0;
+        audioEngine.excite(TENSORS.rigidAbs, { impulse: 0.35, stressRatio: 0.2, lengthScale: 1.6 });
+        syncAgentSubstrate();
+        return;
+      }
+    }
+    let bestItem = null;
+    let bestDist = 34;
+    for (const it of State.rimPieces) {
+      if (!it._screen) continue;
+      const d = Math.hypot(sx - it._screen.x, sy - it._screen.y);
+      if (d < bestDist) {
+        bestDist = d;
+        bestItem = it;
+      }
+    }
+    const basis = getCameraBasis();
+    const [fx, fz] = screenToFloorXZ(sx, sy, basis);
+    const floorRad = Math.hypot(fx, fz);
+    if (bestItem) {
+      State.drag = { mode: "item", item: bestItem, lastX: sx, lastY: sy, lastActionMs: 0 };
+      State.yawVel = 0;
+      applyEmbodiedSpatialInteraction(bestItem, bestItem.pos[0], bestItem.pos[2], 0.3);
+      return;
+    }
+    if (floorRad < State.foveaRadius * 0.92) {
+      const [gx, gz] = worldToGridXZ(fx, fz);
+      const col = caGrid.columnProfile(gx, gz);
+      if (col.highestOccupiedY >= 0) {
+        const idx = caGrid.index(gx, col.highestOccupiedY, gz);
+        const cellTensor = [caGrid.E[idx], caGrid.sigma_y[idx], caGrid.c[idx], caGrid.kappa[idx], caGrid.mu[idx]];
+        if (caGrid.bodyId[idx] > 0) {
+          const isTip = caGrid.bodyId[idx] === 3;
+          if (isTip) {
+            applyEmbodiedSpatialInteraction({ kind: "tool-weight" }, fx, fz, 0.5);
+          } else {
+            applyEmbodiedSpatialInteraction({ kind: "abs-brick" }, fx, fz, 0.5);
+          }
+        } else if (caGrid.kappa[idx] >= 0.62) {
+          applyEmbodiedSpatialInteraction({ kind: "tool-paddle" }, fx, fz, 0.5);
+        } else {
+          applyEmbodiedSpatialInteraction({ kind: "tool-pourer" }, fx, fz, 0.5);
+        }
+        State.drag = { mode: "turntable", lastX: sx, lastY: sy };
+        return;
+      }
+    }
+    if (floorRad >= State.rimInnerRadius * 0.92 && floorRad <= State.rimOuterRadius * 1.08) {
+      State.drag = { mode: "rummage", lastX: sx, lastY: sy };
+    } else {
+      State.drag = { mode: "turntable", lastX: sx, lastY: sy };
+    }
+  });
+  stageEl.addEventListener("pointermove", (e) => {
+    if (!State.drag) return;
+    const rect = stageEl.getBoundingClientRect();
+    const sx = e.clientX - rect.left;
+    const sy = e.clientY - rect.top;
+    const dx = sx - State.drag.lastX;
+    const dy = sy - State.drag.lastY;
+    State.drag.lastX = sx;
+    State.drag.lastY = sy;
+    const basis = getCameraBasis();
+    const [wx, wz] = screenToFloorXZ(sx, sy, basis);
+    const speedNorm = clamp(Math.hypot(dx, dy) / 28, 0.05, 1.5);
+    if (State.drag.mode === "item") {
+      const it = State.drag.item;
+      it.pos[0] = clamp(wx, -2.35, 2.35);
+      it.pos[2] = clamp(wz, -2.35, 2.35);
+      const rad = Math.hypot(it.pos[0], it.pos[2]);
+      const lift = rad > 1.45 ? 0.09 * Math.pow((rad - 1.45) / 0.95, 1.5) : 0.14;
+      it.pos[1] = State.floorY + lift + it.size[1] * 0.5;
+      it.yaw += dx * 0.015;
+      const nowMs = performance.now();
+      if (rad < State.foveaRadius && nowMs - State.drag.lastActionMs > 115) {
+        State.drag.lastActionMs = nowMs;
+        applyEmbodiedSpatialInteraction(it, it.pos[0], it.pos[2], speedNorm);
+      }
+    } else if (State.drag.mode === "rummage") {
+      let jostled = 0;
+      for (const it of State.rimPieces) {
+        const dist = Math.hypot(it.pos[0] - wx, it.pos[2] - wz);
+        if (dist < 0.46 && dist > 1e-4) {
+          const push = (0.46 - dist) * 0.24;
+          it.vel[0] += (it.pos[0] - wx) / dist * push;
+          it.vel[2] += (it.pos[2] - wz) / dist * push;
+          it.yaw += (dx - dy) * 0.025;
+          jostled++;
+          if (jostled === 1) {
+            audioEngine.excite(it.tensor, {
+              impulse: clamp(0.18 + speedNorm * 0.35, 0.1, 0.65),
+              stressRatio: 0.22,
+              panX: clamp(wx / 1.8, -0.85, 0.85)
+            });
+          }
+        }
+      }
+      if (jostled > 0) {
+        State.activeActionLabel = `RUMMAGING OUTER RIM PILE · ${jostled} 3D BODIES JOSTLED`;
+      }
+    } else if (State.drag.mode === "turntable") {
+      State.yawVel = -dx * 65e-4;
+      State.camYaw += State.yawVel;
+      State.camPitch = clamp(State.camPitch + dy * 42e-4, 0.18, 1.12);
+      audioEngine.scrubContinuous(TENSORS.sinterGlass, clamp(Math.abs(dx) * 0.018, 0, 0.65), 0.15, 0);
+    }
+  });
+  function endDrag() {
+    if (State.drag && State.drag.mode === "item") {
+      const it = State.drag.item;
+      if (it.id.startsWith("tool-") && Math.hypot(it.pos[0], it.pos[2]) < State.foveaRadius) {
+        it.pos = it.homePos.slice();
+      }
+    }
+    State.drag = null;
+    stageEl.classList.remove("is-dragging");
+    syncAgentSubstrate();
+  }
+  stageEl.addEventListener("pointerup", endDrag);
+  stageEl.addEventListener("pointercancel", endDrag);
+  stageEl.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    State.camDist = clamp(State.camDist + e.deltaY * 24e-4, 2.5, 6.6);
+    syncAgentSubstrate();
+  }, { passive: false });
+  function syncAgentSubstrate() {
+    let activeVoxels = 0;
+    let maxBend = 0;
+    for (let i = 0; i < caGrid.cellCount; i++) {
+      if (caGrid.volume[i] > 0.05) activeVoxels++;
+      if (caGrid.bodyId[i] > 0) maxBend = Math.max(maxBend, Math.abs(caGrid.bendCurvature[i]));
+    }
+    const vNow = caGrid.totalVolume();
+    const vDrift = Math.abs(vNow - caGrid.expectedTotalVolume) / Math.max(1, caGrid.expectedTotalVolume);
+    const payload = {
+      protocol: "legomorph-substrate/v1",
+      lineage: "L8-acoustic",
+      zeroMenu: true,
+      turntable: {
+        focus: [0, 0, 0],
+        yawDeg: Number((State.camYaw * 180 / Math.PI).toFixed(1)),
+        pitchDeg: Number((State.camPitch * 180 / Math.PI).toFixed(1)),
+        dist: Number(State.camDist.toFixed(2)),
+        angularVelRadSec: Number((State.yawVel * 60).toFixed(3))
+      },
+      fieldStats: {
+        gridDims: [caGrid.nx, caGrid.ny, caGrid.nz],
+        activeVoxels,
+        totalVolume: Number(vNow.toFixed(4)),
+        rimPileCount: State.rimPieces.length,
+        overloadStressRatio: Number(State.overloadStressRatio.toFixed(3))
+      },
+      invariants: {
+        volumeConservationDrift: Number(vDrift.toExponential(3)),
+        massCircuitBreakerTripped: caGrid.massCircuitBreakerTripped,
+        maxRigidBendRad: maxBend,
+        zeroHardcodedSoundClips: true
+      },
+      acousticReadout: {
+        tensor: {
+          E: State.lastActiveTensor[0],
+          sigma_y: State.lastActiveTensor[1],
+          c: State.lastActiveTensor[2],
+          kappa: State.lastActiveTensor[3],
+          mu: State.lastActiveTensor[4]
+        },
+        derived: {
+          f1: Number(State.lastDerived.f1.toFixed(1)),
+          Q1: Number(State.lastDerived.Q1.toFixed(2)),
+          grainBandCenterHz: Number(State.lastDerived.grainBandCenterHz.toFixed(1)),
+          aeBurstRateHz: Number(State.lastDerived.aeBurstRateHz.toFixed(2))
+        },
+        blindFeatures: {
+          spectralCentroid: Number(State.lastFeatures.spectralCentroid.toFixed(1)),
+          decayQ: Number(State.lastFeatures.decayQ.toFixed(2)),
+          impulsiveness: Number(State.lastFeatures.impulsiveness.toFixed(2)),
+          burstRate: Number(State.lastFeatures.burstRate.toFixed(2))
+        },
+        blindPrediction: State.lastClassification.predictedRegime,
+        relativeMargin: Number(State.lastClassification.relativeMargin.toFixed(4))
+      },
+      audioDiagnostics: audioEngine.getDiagnostics(),
+      pieces: State.rimPieces.map((it) => ({
+        id: it.id,
+        kind: it.kind,
+        label: it.label,
+        pos: it.pos.map((v) => Number(v.toFixed(3))),
+        zone: Math.hypot(it.pos[0], it.pos[2]) < State.foveaRadius ? "foveal-3d" : "rim-pile-3d"
+      }))
+    };
+    substrateEl.textContent = JSON.stringify(payload, null, 2);
+  }
+  function resize() {
+    const rect = stageEl.getBoundingClientRect();
+    State.width = Math.max(320, rect.width);
+    State.height = Math.max(240, rect.height);
+    State.dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(State.width * State.dpr);
+    canvas.height = Math.round(State.height * State.dpr);
+    ctx2d.setTransform(State.dpr, 0, 0, State.dpr, 0, 0);
+  }
+  window.addEventListener("resize", resize);
+  window.LegomorphL8 = {
+    caGrid,
+    audioEngine,
+    getScene() {
+      return JSON.parse(substrateEl.textContent || "{}");
+    },
+    triggerRegimeDemo(regimeName) {
+      if (regimeName === "loose_sand_pour") {
+        applyEmbodiedSpatialInteraction({ kind: "tool-pourer" }, -0.32, 0.32, 0.6);
+      } else if (regimeName === "wet_compacted_sand_thud") {
+        applyEmbodiedSpatialInteraction({ kind: "tool-paddle" }, -0.32, -0.32, 0.6);
+      } else if (regimeName === "pre_yield_seam_creak") {
+        applyEmbodiedSpatialInteraction({ kind: "tool-weight" }, 0.36, -0.1, 0.6);
+      } else {
+        applyEmbodiedSpatialInteraction({ kind: "abs-brick" }, 0.25, -0.1, 0.6);
+      }
+      return this.getScene();
+    }
+  };
+  resize();
+  seedInitialConstitutiveWorkbench();
+  seedRimPile();
+  runLiveAcousticMeasurement(
+    {
+      tensor: TENSORS.rigidAbs,
+      durationSec: 0.85,
+      events: [{ timeSec: 0.1, tensor: TENSORS.rigidAbs, impulse: 0.92, stressRatio: 0.42 }]
+    },
+    TENSORS.rigidAbs,
+    "DRAG RIM POURER, PADDLE OR TORQUE WEIGHT ONTO PLATTER",
+    [0.26, State.floorY + 0.02, -0.1],
+    "#58b9ff"
+  );
+  function tickLoop() {
+    State.frameTick++;
+    if (!State.drag || State.drag.mode !== "turntable") {
+      State.camYaw += State.yawVel;
+      State.yawVel *= 0.985;
+    }
+    for (const it of State.rimPieces) {
+      if (Math.abs(it.vel[0]) > 1e-4 || Math.abs(it.vel[2]) > 1e-4) {
+        it.pos[0] += it.vel[0];
+        it.pos[2] += it.vel[2];
+        it.vel[0] *= 0.84;
+        it.vel[2] *= 0.84;
+        const r = Math.hypot(it.pos[0], it.pos[2]);
+        if (r > 2.34) {
+          it.pos[0] *= 2.34 / r;
+          it.pos[2] *= 2.34 / r;
+        } else if (r < 1.54) {
+          it.pos[0] *= 1.54 / r;
+          it.pos[2] *= 1.54 / r;
+        }
+        const lift = 0.09 * Math.pow((Math.hypot(it.pos[0], it.pos[2]) - 1.45) / 0.95, 1.5);
+        it.pos[1] = State.floorY + lift + it.size[1] * 0.5;
+      }
+    }
+    if ((State.frameTick & 1) === 0) {
+      const rep = caGrid.step(1 / 60);
+      if (rep.microSlipCount > 0 && State.frameTick % 16 === 0) {
+        State.acousticRipples.push({
+          pos: [0.32, State.floorY + 0.02, -0.08],
+          radius: 0.05,
+          maxRadius: 0.55,
+          alpha: 0.65,
+          color: "#ff625c"
+        });
+      }
+    }
+    if (State.frameTick % 30 === 0) {
+      syncAgentSubstrate();
+    }
+    renderStudioFrame();
+    requestAnimationFrame(tickLoop);
+  }
+  requestAnimationFrame(tickLoop);
+})();
+
+  </script>
+</body>
+</html>

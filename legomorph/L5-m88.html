@@ -1,0 +1,4389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <link rel="icon" href="data:,">
+  <title>Legomorph L5 · m88 Visitor-Rule Phase Zones &amp; Hybrid Bridge Studio</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ff-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --ff-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      --surface: #080c14;
+      --surface-stage: #0d1320;
+      --stroke: rgba(136, 196, 255, 0.22);
+      --ink: #eef4fc;
+      --ink-dim: rgba(218, 230, 248, 0.64);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--ff-sans);
+      touch-action: none;
+      overscroll-behavior: none;
+    }
+
+    #app {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      padding: 6px;
+      display: flex;
+    }
+
+    .stage-wrap {
+      position: relative;
+      flex: 1 1 auto;
+      width: 100%;
+      height: 100%;
+      background: var(--surface-stage);
+      border-radius: 20px;
+      border: 1px solid var(--stroke);
+      overflow: hidden;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    .stage-wrap.is-grabbing {
+      cursor: grabbing;
+    }
+
+    #gl-canvas, #fallback-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+    }
+
+    #gl-canvas { z-index: 1; }
+    #fallback-canvas { z-index: 2; }
+
+    #overlay-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 4;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .is-hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <main class="stage-wrap" id="stage-wrap" aria-label="Zero-Menu 3D Potter's Turntable and m88 Visitor-Rule Phase Studio">
+      <canvas id="gl-canvas"></canvas>
+      <canvas id="fallback-canvas" class="is-hidden"></canvas>
+      <svg id="overlay-svg" xmlns="http://www.w3.org/2000/svg">
+        <g id="zone-halo-layer"></g>
+        <g id="turntable-layer"></g>
+        <g id="seam-layer"></g>
+        <g id="glyph3d-layer"></g>
+        <g id="spatial-tag-layer"></g>
+      </svg>
+    </main>
+  </div>
+
+  <script id="legomorph-agent-substrate" type="application/json">
+{
+  "protocol": "legomorph-substrate/v1",
+  "lineage": "L5-m88",
+  "island": "m88",
+  "mark": {
+    "id": "m88",
+    "name": "The Guest Rule",
+    "operator": "branch",
+    "reading": "eight dots surround a triangle",
+    "definition": [
+      "Let a visitor bring a rule from elsewhere.",
+      "The game is now played partly by the visitor's rule."
+    ]
+  },
+  "tick": 1,
+  "turntable": {
+    "focus": [
+      0,
+      -0.54,
+      0
+    ],
+    "yawDeg": 22.9,
+    "pitchDeg": 25.8,
+    "dist": 2.58,
+    "angularVelRadPerSec": 0
+  },
+  "visitorRings": [
+    {
+      "id": "ring-hydrate",
+      "markId": "m88",
+      "rule": "m88:HYDRATE",
+      "reversible": true,
+      "glyph": "eight-dots-surround-triangle",
+      "pos": [
+        -1.0465,
+        -0.7679,
+        -1.0465
+      ],
+      "radius": 0.38,
+      "zone": "rim-pile",
+      "affectedVolume": 0
+    },
+    {
+      "id": "ring-kiln",
+      "markId": "m88",
+      "rule": "m88:KILN_FIRE",
+      "reversible": false,
+      "glyph": "eight-dots-surround-triangle",
+      "pos": [
+        -0.3077,
+        -0.7679,
+        -1.4477
+      ],
+      "radius": 0.4,
+      "zone": "rim-pile",
+      "affectedVolume": 0
+    },
+    {
+      "id": "ring-weld",
+      "markId": "m88",
+      "rule": "m88:SOLVENT_WELD",
+      "reversible": false,
+      "glyph": "eight-dots-surround-triangle",
+      "pos": [
+        0.5544,
+        -0.7679,
+        -1.3722
+      ],
+      "radius": 0.34,
+      "zone": "rim-pile",
+      "affectedVolume": 0
+    }
+  ],
+  "tools": [
+    {
+      "id": "tool-sand-hopper",
+      "title": "Sand Hopper",
+      "toolRole": "pour",
+      "pos": [
+        -1.4963,
+        -0.7038,
+        0.1046
+      ],
+      "zone": "rim-pile"
+    },
+    {
+      "id": "tool-compactor-paddle",
+      "title": "Compactor Paddle",
+      "toolRole": "compact",
+      "pos": [
+        -0.8388,
+        -0.7038,
+        1.2436
+      ],
+      "zone": "rim-pile"
+    },
+    {
+      "id": "tool-undercut-scoop",
+      "title": "Undercut Scoop",
+      "toolRole": "scoop",
+      "pos": [
+        -0.1568,
+        -0.7038,
+        1.4918
+      ],
+      "zone": "rim-pile"
+    }
+  ],
+  "pieces": [
+    {
+      "id": "continuum-matter-field",
+      "title": "Granular Sand Continuum",
+      "kind": "continuum-field",
+      "phase": "GRANULAR_SAND",
+      "regime": "granular_sand",
+      "monolithId": null,
+      "pos": [
+        0,
+        -0.66,
+        0
+      ],
+      "quat": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "size": [
+        0.4,
+        0.16,
+        0.1
+      ],
+      "volume": 0.0328,
+      "tensor": {
+        "E": 37642910,
+        "sigma_y": 172602.26,
+        "c": 71853.9,
+        "kappa": 0.8691,
+        "mu": 0.699,
+        "kappa_bend": 0.2349,
+        "viscoPlasticity": 0,
+        "sdfBlend": 0,
+        "phase": "GRANULAR_SAND",
+        "regime": "granular_sand"
+      },
+      "reliefCount": 0,
+      "zone": "foveal-3d"
+    },
+    {
+      "id": "brick-crown-4x2",
+      "title": "Crown Deck 4x2",
+      "kind": "rectilinear-legomorph",
+      "phase": "RIGID_LEGOMORPH",
+      "regime": "rigid_abs",
+      "monolithId": "brick-crown-4x2",
+      "pos": [
+        1.4378,
+        -0.712,
+        -0.2535
+      ],
+      "quat": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "size": [
+        0.2,
+        0.06,
+        0.1
+      ],
+      "volume": 0.0096,
+      "tensor": {
+        "E": 2300000000,
+        "sigma_y": 45000000,
+        "c": 26000000,
+        "kappa": 1,
+        "mu": 0.48,
+        "kappa_bend": 0,
+        "viscoPlasticity": 0,
+        "sdfBlend": 0,
+        "phase": "RIGID_LEGOMORPH",
+        "regime": "rigid_abs"
+      },
+      "maxBodyBendRad": 0,
+      "bendCurvature": 0,
+      "detached": false,
+      "seamDetached": false,
+      "reliefCount": 16,
+      "upperCrestCount": 8,
+      "zone": "rim-pile"
+    },
+    {
+      "id": "brick-span-L-4x2",
+      "title": "Left Span 4x2",
+      "kind": "rectilinear-legomorph",
+      "phase": "RIGID_LEGOMORPH",
+      "regime": "rigid_abs",
+      "monolithId": "brick-span-L-4x2",
+      "pos": [
+        1.4772,
+        -0.7038,
+        0.2605
+      ],
+      "quat": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "size": [
+        0.2,
+        0.06,
+        0.1
+      ],
+      "volume": 0.0096,
+      "tensor": {
+        "E": 2300000000,
+        "sigma_y": 45000000,
+        "c": 26000000,
+        "kappa": 1,
+        "mu": 0.48,
+        "kappa_bend": 0,
+        "viscoPlasticity": 0,
+        "sdfBlend": 0,
+        "phase": "RIGID_LEGOMORPH",
+        "regime": "rigid_abs"
+      },
+      "maxBodyBendRad": 0,
+      "bendCurvature": 0,
+      "detached": false,
+      "seamDetached": false,
+      "reliefCount": 16,
+      "upperCrestCount": 8,
+      "zone": "rim-pile"
+    },
+    {
+      "id": "brick-span-R-4x2",
+      "title": "Right Span 4x2",
+      "kind": "rectilinear-legomorph",
+      "phase": "RIGID_LEGOMORPH",
+      "regime": "rigid_abs",
+      "monolithId": "brick-span-R-4x2",
+      "pos": [
+        1.2817,
+        -0.7079,
+        0.74
+      ],
+      "quat": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "size": [
+        0.2,
+        0.06,
+        0.1
+      ],
+      "volume": 0.0096,
+      "tensor": {
+        "E": 2300000000,
+        "sigma_y": 45000000,
+        "c": 26000000,
+        "kappa": 1,
+        "mu": 0.48,
+        "kappa_bend": 0,
+        "viscoPlasticity": 0,
+        "sdfBlend": 0,
+        "phase": "RIGID_LEGOMORPH",
+        "regime": "rigid_abs"
+      },
+      "maxBodyBendRad": 0,
+      "bendCurvature": 0,
+      "detached": false,
+      "seamDetached": false,
+      "reliefCount": 16,
+      "upperCrestCount": 8,
+      "zone": "rim-pile"
+    },
+    {
+      "id": "brick-deck-6x2",
+      "title": "Long Span 6x2",
+      "kind": "rectilinear-legomorph",
+      "phase": "RIGID_LEGOMORPH",
+      "regime": "rigid_abs",
+      "monolithId": "brick-deck-6x2",
+      "pos": [
+        0.9513,
+        -0.7079,
+        1.1337
+      ],
+      "quat": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "size": [
+        0.3,
+        0.06,
+        0.1
+      ],
+      "volume": 0.0144,
+      "tensor": {
+        "E": 2300000000,
+        "sigma_y": 45000000,
+        "c": 26000000,
+        "kappa": 1,
+        "mu": 0.48,
+        "kappa_bend": 0,
+        "viscoPlasticity": 0,
+        "sdfBlend": 0,
+        "phase": "RIGID_LEGOMORPH",
+        "regime": "rigid_abs"
+      },
+      "maxBodyBendRad": 0,
+      "bendCurvature": 0,
+      "detached": false,
+      "seamDetached": false,
+      "reliefCount": 24,
+      "upperCrestCount": 12,
+      "zone": "rim-pile"
+    },
+    {
+      "id": "brick-cap-A-2x2",
+      "title": "Cap Brick 2x2",
+      "kind": "rectilinear-legomorph",
+      "phase": "RIGID_LEGOMORPH",
+      "regime": "rigid_abs",
+      "monolithId": "brick-cap-A-2x2",
+      "pos": [
+        1.4251,
+        -0.691,
+        -0.6345
+      ],
+      "quat": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "size": [
+        0.1,
+        0.06,
+        0.1
+      ],
+      "volume": 0.0048,
+      "tensor": {
+        "E": 2300000000,
+        "sigma_y": 45000000,
+        "c": 26000000,
+        "kappa": 1,
+        "mu": 0.48,
+        "kappa_bend": 0,
+        "viscoPlasticity": 0,
+        "sdfBlend": 0,
+        "phase": "RIGID_LEGOMORPH",
+        "regime": "rigid_abs"
+      },
+      "maxBodyBendRad": 0,
+      "bendCurvature": 0,
+      "detached": false,
+      "seamDetached": false,
+      "reliefCount": 8,
+      "upperCrestCount": 4,
+      "zone": "rim-pile"
+    },
+    {
+      "id": "brick-cap-B-2x2",
+      "title": "Cap Brick 2x2",
+      "kind": "rectilinear-legomorph",
+      "phase": "RIGID_LEGOMORPH",
+      "regime": "rigid_abs",
+      "monolithId": "brick-cap-B-2x2",
+      "pos": [
+        0.5469,
+        -0.712,
+        1.3537
+      ],
+      "quat": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "size": [
+        0.1,
+        0.06,
+        0.1
+      ],
+      "volume": 0.0048,
+      "tensor": {
+        "E": 2300000000,
+        "sigma_y": 45000000,
+        "c": 26000000,
+        "kappa": 1,
+        "mu": 0.48,
+        "kappa_bend": 0,
+        "viscoPlasticity": 0,
+        "sdfBlend": 0,
+        "phase": "RIGID_LEGOMORPH",
+        "regime": "rigid_abs"
+      },
+      "maxBodyBendRad": 0,
+      "bendCurvature": 0,
+      "detached": false,
+      "seamDetached": false,
+      "reliefCount": 8,
+      "upperCrestCount": 4,
+      "zone": "rim-pile"
+    },
+    {
+      "id": "excavated-sand-pile",
+      "title": "Excavated Sand Pile",
+      "kind": "excavated-pile",
+      "phase": "GRANULAR_SAND",
+      "monolithId": null,
+      "pos": [
+        -1.24,
+        -0.7643,
+        0.84
+      ],
+      "quat": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "size": [
+        0.14,
+        0.1381,
+        0.14
+      ],
+      "volume": 0.0096,
+      "tensor": {
+        "E": 24160000,
+        "sigma_y": 17024,
+        "c": 2595.32,
+        "kappa": 0.12,
+        "mu": 0.5792,
+        "kappa_bend": 0.4203,
+        "viscoPlasticity": 0,
+        "sdfBlend": 0,
+        "phase": "GRANULAR_SAND",
+        "regime": "granular_sand"
+      },
+      "reliefCount": 0,
+      "zone": "rim-pile"
+    }
+  ],
+  "seams": [],
+  "fieldStats": {
+    "sandVolume": 0.0328,
+    "clayVolume": 0,
+    "rigidVolume": 0.0528,
+    "excavatedVolume": 0.0096,
+    "totalSystemVolume": 0.0952,
+    "activeFovealBodies": 1,
+    "rimBodies": 13,
+    "activeVisitorZones": 0
+  },
+  "tomography": {
+    "sliceAxis": "z",
+    "sliceCoord": 0,
+    "continuumCells": 164,
+    "rigidBodiesIntersected": 0,
+    "maxSliceStressMPa": 0.1463,
+    "floatingUnsupportedCores": 0
+  },
+  "invariants": {
+    "volumeConservation": {
+      "initialVolume": 0.0952,
+      "currentVolume": 0.0952,
+      "absRelDrift": 0,
+      "maxPhaseTransitionDrift": 0,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    "rigidNonBend": {
+      "maxBodyBendRad": 0,
+      "maxBendCurvature": 0,
+      "pass": true
+    },
+    "nonInterpenetration": {
+      "maxPenetration": 0,
+      "tolerance": 0.0008,
+      "pass": true
+    },
+    "loadPathIntegrity": {
+      "floatingUnsupportedCores": 0,
+      "pass": true
+    },
+    "zeroMenuDom": {
+      "forbiddenElementsCount": 0,
+      "pass": true
+    }
+  },
+  "recentReceipts": []
+}
+  </script>
+
+  <script>
+"use strict";
+(() => {
+  // legomorph/L5-m88/m88-phase-kernel.js
+  var FLOOR_Y = -0.82;
+  var FOVEA_R = 1.15;
+  var LDU_CONSTANTS = Object.freeze({
+    WORLD_PER_LDU: 5e-3,
+    LDU_PER_WORLD: 200,
+    PITCH_XY_LDU: 20,
+    PITCH_Y_LDU: 8,
+    BRICK_HEIGHT_LDU: 24,
+    PITCH_XY_WORLD: 0.1,
+    // 20 LDU
+    PITCH_Y_WORLD: 0.04,
+    // 8 LDU (1 plate)
+    BRICK_HEIGHT_WORLD: 0.12
+    // 24 LDU (3 plates)
+  });
+  var PHASE_TYPES = Object.freeze({
+    GRANULAR_SAND: "GRANULAR_SAND",
+    VISCO_PLASTIC_CLAY: "VISCO_PLASTIC_CLAY",
+    RIGID_LEGOMORPH: "RIGID_LEGOMORPH"
+  });
+  var VISITOR_RULES = Object.freeze({
+    HYDRATE: "m88:HYDRATE",
+    KILN_FIRE: "m88:KILN_FIRE",
+    SOLVENT_WELD: "m88:SOLVENT_WELD"
+  });
+  var M88_MARK_SPEC = Object.freeze({
+    id: "m88",
+    source: "V017",
+    name: "The Guest Rule",
+    role: "Vocabulary",
+    operator: "branch",
+    reading: "eight dots surround a triangle",
+    definition: Object.freeze([
+      "Let a visitor bring a rule from elsewhere.",
+      "The game is now played partly by the visitor's rule."
+    ]),
+    gloss: "A visiting piece brings a different way of playing.",
+    paint: Object.freeze({
+      ground: "#f7f3eb",
+      ink: "#514f4a",
+      signal: "#d2a26c"
+    }),
+    viewBox: Object.freeze([0, 0, 192, 192]),
+    paths: Object.freeze([
+      "M7,4 8,3 184,3 187,6 187,184 184,187 6,187 5,186 5,6ZM16,15 15,16 15,174 16,175 176,175 177,174 177,16 176,15ZM43,34 48,33 57,40 57,50 48,57 44,55 40,55 35,52 35,40ZM95,34 96,33 98,35 102,35 107,42 107,48 105,52 98,57 94,57 90,55 85,50 85,40 90,35ZM143,34 146,33 154,37 157,42 157,50 148,57 144,57 140,55 133,46 135,40 140,35ZM95,64 96,63 97,64 96,65ZM39,86 52,85 55,88 57,92 57,98 52,105 48,107 44,107 35,100 35,90ZM139,86 152,85 155,88 157,92 157,100 152,105 148,107 142,107 135,100 133,94ZM125,120 126,119 127,120 126,121ZM45,134 48,133 57,140 57,50 48,157 44,157 40,155 35,150 35,140 40,135ZM93,134 96,133 98,135 102,135 107,142 107,150 98,157 88,155 87,150 85,148 85,142 87,138ZM145,134 148,133 152,135 157,142 157,150 148,157 142,157 135,150 135,140 140,135Z",
+      "M95,66 96,65 101,70 111,90 115,94 117,98 117,102 121,106 127,118 124,121 66,121 65,120 65,116 69,112 73,102 77,98 77,94 79,90 83,86 87,76Z"
+    ]),
+    // Authentic normalized coordinates in [-1, +1]^2 from the V017 192x192 plate:
+    // 8 surrounding dots around the central upward triangle!
+    dots8Normalized: Object.freeze([
+      [-0.52, -0.53],
+      [0, -0.53],
+      [0.5, -0.53],
+      [-0.52, 0],
+      [0.5, 0],
+      [-0.52, 0.51],
+      [0, 0.51],
+      [0.5, 0.51]
+    ]),
+    triangleNormalized: Object.freeze([
+      [0, -0.32],
+      [0.32, 0.26],
+      [-0.32, 0.26]
+    ])
+  });
+  var clamp = (v, lo, hi) => v < lo ? lo : v > hi ? hi : v;
+  var lerp = (a, b, t) => a + (b - a) * t;
+  function smoothstep(e0, e1, x) {
+    const denom = e1 - e0;
+    if (Math.abs(denom) < 1e-8) return x >= e1 ? 1 : 0;
+    const t = clamp((x - e0) / denom, 0, 1);
+    return t * t * (3 - 2 * t);
+  }
+  function bowlHeightAtXZ(x, z, focusX = 0, focusZ = 0) {
+    const r = Math.hypot(x - focusX, z - focusZ);
+    if (r <= FOVEA_R) return FLOOR_Y;
+    return FLOOR_Y + 0.22 * Math.pow(r - FOVEA_R, 1.3);
+  }
+  function quatNorm(q) {
+    const l = Math.hypot(q[0], q[1], q[2], q[3]);
+    return l > 1e-8 ? [q[0] / l, q[1] / l, q[2] / l, q[3] / l] : [0, 0, 0, 1];
+  }
+  function quatRotateVec(q, v) {
+    const qx = q[0], qy = q[1], qz = q[2], qw = q[3];
+    const tx = 2 * (qy * v[2] - qz * v[1]);
+    const ty = 2 * (qz * v[0] - qx * v[2]);
+    const tz = 2 * (qx * v[1] - qy * v[0]);
+    return [
+      v[0] + qw * tx + (qy * tz - qz * ty),
+      v[1] + qw * ty + (qz * tx - qx * tz),
+      v[2] + qw * tz + (qx * ty - qy * tx)
+    ];
+  }
+  function snapQuatToWorld90(q) {
+    const CARDINALS = [
+      [1, 0, 0],
+      [-1, 0, 0],
+      [0, 1, 0],
+      [0, -1, 0],
+      [0, 0, 1],
+      [0, 0, -1]
+    ];
+    const lx = quatRotateVec(q, [1, 0, 0]);
+    const ly = quatRotateVec(q, [0, 1, 0]);
+    let bestY = CARDINALS[2], bestDY = -99;
+    for (const c of CARDINALS) {
+      const d = ly[0] * c[0] + ly[1] * c[1] + ly[2] * c[2];
+      if (d > bestDY) {
+        bestDY = d;
+        bestY = c;
+      }
+    }
+    let bestX = CARDINALS[0], bestDX = -99;
+    for (const c of CARDINALS) {
+      if (Math.abs(c[0] * bestY[0] + c[1] * bestY[1] + c[2] * bestY[2]) > 0.5) continue;
+      const d = lx[0] * c[0] + lx[1] * c[1] + lx[2] * c[2];
+      if (d > bestDX) {
+        bestDX = d;
+        bestX = c;
+      }
+    }
+    const bestZ = [
+      bestX[1] * bestY[2] - bestX[2] * bestY[1],
+      bestX[2] * bestY[0] - bestX[0] * bestY[2],
+      bestX[0] * bestY[1] - bestX[1] * bestY[0]
+    ];
+    const m00 = bestX[0], m10 = bestX[1], m20 = bestX[2];
+    const m01 = bestY[0], m11 = bestY[1], m21 = bestY[2];
+    const m02 = bestZ[0], m12 = bestZ[1], m22 = bestZ[2];
+    const tr = m00 + m11 + m22;
+    if (tr > 0) {
+      const S2 = Math.sqrt(tr + 1) * 2;
+      return quatNorm([(m21 - m12) / S2, (m02 - m20) / S2, (m10 - m01) / S2, 0.25 * S2]);
+    }
+    if (m00 > m11 && m00 > m22) {
+      const S2 = Math.sqrt(1 + m00 - m11 - m22) * 2;
+      return quatNorm([0.25 * S2, (m01 + m10) / S2, (m02 + m20) / S2, (m21 - m12) / S2]);
+    }
+    if (m11 > m22) {
+      const S2 = Math.sqrt(1 + m11 - m00 - m22) * 2;
+      return quatNorm([(m01 + m10) / S2, 0.25 * S2, (m12 + m21) / S2, (m02 - m20) / S2]);
+    }
+    const S = Math.sqrt(1 + m22 - m00 - m11) * 2;
+    return quatNorm([(m02 + m20) / S, (m12 + m21) / S, 0.25 * S, (m10 - m01) / S]);
+  }
+  var VITRIFICATION_THRESHOLD = 0.75;
+  function computeVisitorInfluence(point3, ring) {
+    if (!ring || ring.enabled === false) return 0;
+    const dx = point3[0] - ring.pos[0];
+    const dz = point3[2] - ring.pos[2];
+    const rXZ = Math.hypot(dx, dz);
+    const R = Math.max(0.05, ring.radius || 0.36);
+    const feather = R * 0.18;
+    if (rXZ >= R + feather) return 0;
+    const dy = point3[1] - ring.pos[1];
+    const maxH = ring.verticalReach || 0.68;
+    if (dy < -0.14 || dy > maxH + 0.12) return 0;
+    const wRadial = smoothstep(R + feather, R - feather * 0.65, rXZ);
+    const wVert = dy > maxH ? smoothstep(maxH + 0.12, maxH, dy) : 1;
+    return clamp(wRadial * wVert, 0, 1);
+  }
+  function computeConstitutiveTensor({
+    kappa = 0.08,
+    hydration = 0,
+    vitrification = 0
+  } = {}) {
+    const k = clamp(kappa, 0, 1);
+    const h = clamp(hydration, 0, 1);
+    const v = clamp(vitrification, 0, 1);
+    if (v >= VITRIFICATION_THRESHOLD) {
+      return {
+        E: 24e8,
+        // 2.4 GPa sintered ceramic/ABS
+        sigma_y: 48e6,
+        // 48 MPa
+        c: 28e6,
+        // 28 MPa
+        kappa: 1,
+        mu: 0.48,
+        kappa_bend: 0,
+        // HARD NON-BEND INVARIANT
+        viscoPlasticity: 0,
+        sdfBlend: 0,
+        phase: PHASE_TYPES.RIGID_LEGOMORPH,
+        regime: "rigid_abs"
+      };
+    }
+    const sandE = (22 + 18 * k) * 1e6;
+    const sandC = (16e-4 + 0.095 * Math.pow(k, 2.15)) * 1e6;
+    const sandSigmaY = (0.014 + 0.21 * Math.pow(k, 2)) * 1e6;
+    const sandMu = 0.56 + 0.16 * k;
+    const clayE = (14.5 + 6 * k) * 1e6;
+    const clayC = (0.38 + 0.14 * k) * 1e6;
+    const claySigmaY = (0.46 + 0.18 * k) * 1e6;
+    const clayMu = 0.44 + 0.08 * k;
+    const preSinter = smoothstep(0.15, VITRIFICATION_THRESHOLD, v) * 0.25;
+    const E = lerp(lerp(sandE, clayE, h), 32e7, preSinter);
+    const c = lerp(lerp(sandC, clayC, h), 18e5, preSinter);
+    const sigma_y = lerp(lerp(sandSigmaY, claySigmaY, h), 24e5, preSinter);
+    const mu = lerp(sandMu, clayMu, h);
+    const viscoPlasticity = clamp(h * (1 - preSinter), 0, 1);
+    const sdfBlend = Number((0.085 * viscoPlasticity).toFixed(4));
+    const kappa_bend = Number((0.45 * (1 - 0.55 * k) * (1 - preSinter)).toFixed(4));
+    const phase = h >= 0.35 ? PHASE_TYPES.VISCO_PLASTIC_CLAY : PHASE_TYPES.GRANULAR_SAND;
+    return {
+      E: Math.round(E),
+      sigma_y: Number(sigma_y.toFixed(2)),
+      c: Number(c.toFixed(2)),
+      kappa: Number(k.toFixed(4)),
+      mu: Number(mu.toFixed(4)),
+      kappa_bend,
+      viscoPlasticity: Number(viscoPlasticity.toFixed(4)),
+      sdfBlend,
+      phase,
+      regime: h >= 0.35 ? "visco_plastic_clay" : "granular_sand"
+    };
+  }
+  function createDefaultVisitorRings() {
+    const rimPos = (angleDeg, r = 1.48) => {
+      const a = angleDeg * Math.PI / 180;
+      const x = Math.cos(a) * r;
+      const z = Math.sin(a) * r;
+      return [Number(x.toFixed(4)), Number(bowlHeightAtXZ(x, z).toFixed(4)), Number(z.toFixed(4))];
+    };
+    return [
+      {
+        id: "ring-hydrate",
+        markId: "m88",
+        rule: VISITOR_RULES.HYDRATE,
+        title: "m88 · HYDRATE",
+        subtitle: "Reversible Capillary & Visco-Plastic Clay Field",
+        reversible: true,
+        operator: "branch",
+        glyph: "eight-dots-surround-triangle",
+        pos: rimPos(-135, 1.48),
+        rimHome: rimPos(-135, 1.48),
+        radius: 0.38,
+        ringThickness: 0.048,
+        verticalReach: 0.68,
+        colorHex: "#38bdf8",
+        tone: [0.22, 0.74, 0.97],
+        enabled: true,
+        affectedVolume: 0
+      },
+      {
+        id: "ring-kiln",
+        markId: "m88",
+        rule: VISITOR_RULES.KILN_FIRE,
+        title: "m88 · KILN_FIRE",
+        subtitle: "Irreversible Sintering -> Rigid 20/8 LDU Legomorph",
+        reversible: false,
+        operator: "branch",
+        glyph: "eight-dots-surround-triangle",
+        pos: rimPos(-102, 1.48),
+        rimHome: rimPos(-102, 1.48),
+        radius: 0.4,
+        ringThickness: 0.052,
+        verticalReach: 0.72,
+        colorHex: "#f59e0b",
+        tone: [0.96, 0.58, 0.09],
+        enabled: true,
+        affectedVolume: 0
+      },
+      {
+        id: "ring-weld",
+        markId: "m88",
+        rule: VISITOR_RULES.SOLVENT_WELD,
+        title: "m88 · SOLVENT_WELD",
+        subtitle: "Contiguous In-Zone Seam Fusion -> Monolith",
+        reversible: false,
+        operator: "branch",
+        glyph: "eight-dots-surround-triangle",
+        pos: rimPos(-68, 1.48),
+        rimHome: rimPos(-68, 1.48),
+        radius: 0.34,
+        ringThickness: 0.048,
+        verticalReach: 0.68,
+        colorHex: "#2ce080",
+        tone: [0.17, 0.88, 0.5],
+        enabled: true,
+        affectedVolume: 0
+      }
+    ];
+  }
+  function createRimShapingTools() {
+    const rimPos = (angleDeg, r = 1.52) => {
+      const a = angleDeg * Math.PI / 180;
+      const x = Math.cos(a) * r;
+      const z = Math.sin(a) * r;
+      return [Number(x.toFixed(4)), Number((bowlHeightAtXZ(x, z) + 0.06).toFixed(4)), Number(z.toFixed(4))];
+    };
+    return [
+      {
+        id: "tool-sand-hopper",
+        kind: "physical-tool",
+        toolRole: "pour",
+        title: "Sand Hopper",
+        pos: rimPos(176, 1.5),
+        rimHome: rimPos(176, 1.5),
+        quat: [0, 0, 0, 1],
+        size: [0.09, 0.11, 0.09],
+        tone: [0.85, 0.7, 0.45]
+      },
+      {
+        id: "tool-compactor-paddle",
+        kind: "physical-tool",
+        toolRole: "compact",
+        title: "Compactor Paddle",
+        pos: rimPos(124, 1.5),
+        rimHome: rimPos(124, 1.5),
+        quat: [0, 0, 0, 1],
+        size: [0.14, 0.035, 0.11],
+        tone: [0.46, 0.53, 0.64]
+      },
+      {
+        id: "tool-undercut-scoop",
+        kind: "physical-tool",
+        toolRole: "scoop",
+        title: "Undercut Scoop",
+        pos: rimPos(96, 1.5),
+        rimHome: rimPos(96, 1.5),
+        quat: [0, 0, 0, 1],
+        size: [0.075, 0.065, 0.14],
+        tone: [0.38, 0.75, 0.85]
+      }
+    ];
+  }
+  var M88PhaseWorld = class {
+    constructor(options = {}) {
+      this.nx = options.nx || 32;
+      this.ny = options.ny || 18;
+      this.nz = options.nz || 24;
+      this.dx = LDU_CONSTANTS.PITCH_XY_WORLD * 0.5;
+      this.dy = LDU_CONSTANTS.PITCH_Y_WORLD;
+      this.dz = LDU_CONSTANTS.PITCH_XY_WORLD * 0.5;
+      this.cellVolume = this.dx * this.dy * this.dz;
+      this.originX = -(this.nx * this.dx) * 0.5;
+      this.originY = options.floorY ?? FLOOR_Y;
+      this.originZ = -(this.nz * this.dz) * 0.5;
+      const totalCells = this.nx * this.ny * this.nz;
+      this.totalCells = totalCells;
+      this.fill = new Float64Array(totalCells);
+      this.kappa = new Float64Array(totalCells);
+      this.hydration = new Float64Array(totalCells);
+      this.vitrification = new Float64Array(totalCells);
+      this.stressMPa = new Float64Array(totalCells);
+      this.archGrounded = new Uint8Array(totalCells);
+      this.visitorRings = createDefaultVisitorRings();
+      this.tools = createRimShapingTools();
+      this.rigidBodies = [];
+      this.seams = [];
+      this.externalLoads = [];
+      this.excavatedPile = {
+        id: "excavated-sand-pile",
+        kind: "excavated-pile",
+        title: "Excavated Sand Pile",
+        pos: [-1.24, bowlHeightAtXZ(-1.24, 0.84), 0.84],
+        volume: 0,
+        kappa: 0.12,
+        phase: PHASE_TYPES.GRANULAR_SAND
+      };
+      this.tickCount = 0;
+      this.timeSec = 0;
+      this.nextIdCounter = 1;
+      this.baselineSystemVolume = 0;
+      this.maxPhaseTransitionRelDrift = 0;
+      this.transitionReceipts = [];
+      this.turntable = {
+        focus: [0, -0.54, 0],
+        yawRad: 0.38,
+        pitchRad: 0.44,
+        dist: 2.58,
+        angularVelRadPerSec: 0
+      };
+      this.tomography = {
+        active: false,
+        axis: "z",
+        coord: 0
+      };
+    }
+    // --------------------------------------------------------------------------
+    // GRID INDEXING & COORDINATE TRANSFORMS
+    // --------------------------------------------------------------------------
+    idx(ix, iy, iz) {
+      return (iy * this.nz + iz) * this.nx + ix;
+    }
+    inBounds(ix, iy, iz) {
+      return ix >= 0 && ix < this.nx && iy >= 0 && iy < this.ny && iz >= 0 && iz < this.nz;
+    }
+    cellCenter(ix, iy, iz) {
+      return [
+        this.originX + (ix + 0.5) * this.dx,
+        this.originY + (iy + 0.5) * this.dy,
+        this.originZ + (iz + 0.5) * this.dz
+      ];
+    }
+    worldToCell(x, y, z) {
+      return [
+        Math.floor((x - this.originX) / this.dx),
+        Math.floor((y - this.originY) / this.dy),
+        Math.floor((z - this.originZ) / this.dz)
+      ];
+    }
+    // --------------------------------------------------------------------------
+    // VOLUME LEDGER & HARD INVARIANT CIRCUIT BREAKER
+    // --------------------------------------------------------------------------
+    computeContinuumVolumeBreakdown() {
+      let sandVol = 0;
+      let clayVol = 0;
+      for (let i = 0; i < this.totalCells; i++) {
+        const f = this.fill[i];
+        if (f <= 1e-9) continue;
+        const v = f * this.cellVolume;
+        if (this.hydration[i] >= 0.35) clayVol += v;
+        else sandVol += v;
+      }
+      return { sandVolume: sandVol, clayVolume: clayVol, continuumVolume: sandVol + clayVol };
+    }
+    computeRigidVolume() {
+      let total = 0;
+      for (const b of this.rigidBodies) {
+        if (b.isLoadWeight) continue;
+        total += b.volume;
+      }
+      return total;
+    }
+    computeTotalMatterVolume() {
+      const { continuumVolume } = this.computeContinuumVolumeBreakdown();
+      return continuumVolume + this.computeRigidVolume() + this.excavatedPile.volume;
+    }
+    latchBaselineVolume() {
+      this.baselineSystemVolume = this.computeTotalMatterVolume();
+      return this.baselineSystemVolume;
+    }
+    // --------------------------------------------------------------------------
+    // GRANULAR SHAPING TOOLS (POUR, COMPACTOR PADDLE, UNDERCUT SCOOP)
+    // --------------------------------------------------------------------------
+    /**
+     * Pours granular sand into a 3D mound/arch envelope on the turntable floor.
+     * Updates `baselineSystemVolume` cleanly when adding new stock from the rim hopper.
+     */
+    pourGranularMound({
+      center = [0, this.originY, 0],
+      halfSpanX = 0.4,
+      heightY = 0.32,
+      halfDepthZ = 0.15,
+      profile = "curved-dome",
+      initialKappa = 0.08
+    } = {}) {
+      let addedVolume = 0;
+      const cx = center[0], cz = center[2];
+      const k0 = clamp(initialKappa, 0.02, 0.95);
+      for (let iy = 0; iy < this.ny; iy++) {
+        const py = this.originY + (iy + 0.5) * this.dy;
+        const hAbove = py - this.originY;
+        if (hAbove < 0 || hAbove > heightY) continue;
+        for (let iz = 0; iz < this.nz; iz++) {
+          const pz = this.originZ + (iz + 0.5) * this.dz;
+          if (Math.abs(pz - cz) > halfDepthZ + 1e-6) continue;
+          for (let ix = 0; ix < this.nx; ix++) {
+            const px = this.originX + (ix + 0.5) * this.dx;
+            const u = (px - cx) / Math.max(1e-5, halfSpanX);
+            if (Math.abs(u) > 1 + 1e-6) continue;
+            let maxH = heightY;
+            if (profile === "curved-dome") {
+              maxH = heightY * (1 - 0.52 * u * u);
+            } else if (profile === "mound") {
+              const rNorm = Math.hypot(u, (pz - cz) / Math.max(1e-5, halfDepthZ));
+              if (rNorm > 1) continue;
+              maxH = heightY * (1 - rNorm * rNorm * 0.72);
+            }
+            if (hAbove > maxH) continue;
+            const i = this.idx(ix, iy, iz);
+            const deltaFill = 1 - this.fill[i];
+            if (deltaFill > 1e-9) {
+              this.fill[i] = 1;
+              this.kappa[i] = Math.max(this.kappa[i], k0);
+              this.hydration[i] = 0;
+              this.vitrification[i] = 0;
+              addedVolume += deltaFill * this.cellVolume;
+            }
+          }
+        }
+      }
+      this.baselineSystemVolume += addedVolume;
+      this.solveContinuumArchStress();
+      return { addedVolume, totalVolume: this.computeTotalMatterVolume() };
+    }
+    /**
+     * Physical Compactor Paddle action: pressing the flat paddle onto continuum sand/clay
+     * imparts normal compressive impulse, raising fabric compaction memory `kappa -> [0.75..0.95]`
+     * while strictly conserving 100% of matter volume (`|dV| === 0`).
+     */
+    applyCompactorPaddle({
+      center = [0, this.originY + 0.24, 0],
+      halfExtents = [0.45, 0.36, 0.2],
+      pressForceN = 95
+    } = {}) {
+      const volBefore = this.computeTotalMatterVolume();
+      const area = Math.max(0.01, 4 * halfExtents[0] * halfExtents[2]);
+      const pressureFactor = clamp(pressForceN / (area * 240), 0.05, 0.92);
+      let compactedCells = 0;
+      let sumKappa = 0;
+      for (let iy = 0; iy < this.ny; iy++) {
+        const py = this.originY + (iy + 0.5) * this.dy;
+        if (Math.abs(py - center[1]) > halfExtents[1]) continue;
+        const depthBoost = clamp(1.05 - Math.max(0, center[1] + halfExtents[1] - py) * 0.25, 0.72, 1);
+        for (let iz = 0; iz < this.nz; iz++) {
+          const pz = this.originZ + (iz + 0.5) * this.dz;
+          if (Math.abs(pz - center[2]) > halfExtents[2]) continue;
+          for (let ix = 0; ix < this.nx; ix++) {
+            const px = this.originX + (ix + 0.5) * this.dx;
+            if (Math.abs(px - center[0]) > halfExtents[0]) continue;
+            const i = this.idx(ix, iy, iz);
+            if (this.fill[i] <= 1e-6) continue;
+            const targetKappa = clamp(0.12 + 0.84 * pressureFactor * depthBoost, 0, 0.96);
+            this.kappa[i] = Math.max(this.kappa[i], targetKappa);
+            compactedCells++;
+            sumKappa += this.kappa[i];
+          }
+        }
+      }
+      const volAfter = this.computeTotalMatterVolume();
+      this.solveContinuumArchStress();
+      return {
+        compactedCells,
+        meanKappa: compactedCells > 0 ? sumKappa / compactedCells : 0,
+        volumeDrift: Math.abs(volAfter - volBefore)
+      };
+    }
+    /**
+     * Physical Hollow Undercut Scoop action: carves a curved tunnel underneath
+     * the sand/clay body and transfers 100.000% of scooped volume into `excavatedPile`
+     * on the table rim (`|dV_system| === 0`).
+     */
+    applyUndercutScoop({
+      centerXZ = [0, 0],
+      tunnelHalfSpanX = 0.22,
+      tunnelApexHeightY = 0.17,
+      halfDepthZ = 0.22
+    } = {}) {
+      const volBefore = this.computeTotalMatterVolume();
+      let scoopedVolume = 0;
+      let scoopedCells = 0;
+      const cx = centerXZ[0], cz = centerXZ[1];
+      for (let iy = 0; iy < this.ny; iy++) {
+        const py = this.originY + (iy + 0.5) * this.dy;
+        const hAbove = py - this.originY;
+        if (hAbove < 0 || hAbove > tunnelApexHeightY) continue;
+        for (let iz = 0; iz < this.nz; iz++) {
+          const pz = this.originZ + (iz + 0.5) * this.dz;
+          if (Math.abs(pz - cz) > halfDepthZ + 1e-6) continue;
+          for (let ix = 0; ix < this.nx; ix++) {
+            const px = this.originX + (ix + 0.5) * this.dx;
+            const u = (px - cx) / Math.max(1e-5, tunnelHalfSpanX);
+            if (Math.abs(u) >= 1) continue;
+            const intradosH = tunnelApexHeightY * (1 - u * u);
+            if (hAbove <= intradosH) {
+              const i = this.idx(ix, iy, iz);
+              if (this.fill[i] > 1e-9) {
+                scoopedVolume += this.fill[i] * this.cellVolume;
+                this.fill[i] = 0;
+                this.kappa[i] = 0;
+                this.hydration[i] = 0;
+                this.vitrification[i] = 0;
+                this.stressMPa[i] = 0;
+                scoopedCells++;
+              }
+            }
+          }
+        }
+      }
+      this.excavatedPile.volume += scoopedVolume;
+      const volAfter = this.computeTotalMatterVolume();
+      this.solveContinuumArchStress();
+      return {
+        scoopedCells,
+        scoopedVolume,
+        excavatedPileVolume: this.excavatedPile.volume,
+        volumeDrift: Math.abs(volAfter - volBefore)
+      };
+    }
+    // --------------------------------------------------------------------------
+    // VISITOR-RULE RING PLACEMENT & CONSTITUTIVE PHASE TRANSITIONS (`m88`)
+    // --------------------------------------------------------------------------
+    getVisitorRing(idOrRule) {
+      return this.visitorRings.find((r) => r.id === idOrRule || r.rule === idOrRule) || null;
+    }
+    moveVisitorRing(idOrRule, newPos3) {
+      const ring = this.getVisitorRing(idOrRule);
+      if (!ring) throw new Error(`Unknown m88 visitor ring: ${idOrRule}`);
+      const x = newPos3[0];
+      const z = newPos3[2];
+      const floorAt = bowlHeightAtXZ(x, z, this.turntable.focus[0], this.turntable.focus[2]);
+      const y = typeof newPos3[1] === "number" ? Math.max(floorAt, newPos3[1]) : floorAt;
+      ring.pos = [Number(x.toFixed(4)), Number(y.toFixed(4)), Number(z.toFixed(4))];
+      return ring;
+    }
+    parkVisitorRingOnRim(idOrRule) {
+      const ring = this.getVisitorRing(idOrRule);
+      if (!ring) return null;
+      ring.pos = ring.rimHome.slice();
+      return ring;
+    }
+    /**
+     * Slides a visitor ring smoothly along 3D waypoints across simulation ticks.
+     */
+    sweepVisitorRing(idOrRule, waypoints, stepsPerSegment = 6, dt = 0.05) {
+      const ring = this.getVisitorRing(idOrRule);
+      if (!ring || !Array.isArray(waypoints) || waypoints.length === 0) return null;
+      this.moveVisitorRing(ring.id, waypoints[0]);
+      this.step(dt);
+      for (let s = 0; s < waypoints.length - 1; s++) {
+        const a = waypoints[s], b = waypoints[s + 1];
+        const n = Math.max(1, stepsPerSegment);
+        for (let k = 1; k <= n; k++) {
+          const t = k / n;
+          this.moveVisitorRing(ring.id, [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)]);
+          this.step(dt);
+        }
+      }
+      return ring;
+    }
+    /**
+     * Applies all 3 `m88` Visitor-Rule spatial fields for time step `dt`:
+     *   1. `m88:HYDRATE` (Reversible moisture & visco-plastic SDF clay transform)
+     *   2. `m88:KILN_FIRE` (Irreversible sintering -> rigid 20/8 LDU Legomorph crystallization)
+     *   3. `m88:SOLVENT_WELD` (Contiguous seam fusion of touching in-zone rigid Legomorph bodies)
+     */
+    applyVisitorRulesStep(dt) {
+      const hydrateRing = this.getVisitorRing(VISITOR_RULES.HYDRATE);
+      const kilnRing = this.getVisitorRing(VISITOR_RULES.KILN_FIRE);
+      const weldRing = this.getVisitorRing(VISITOR_RULES.SOLVENT_WELD);
+      let hydrateAffectedVol = 0;
+      let kilnAffectedVol = 0;
+      let weldAffectedVol = 0;
+      const wetRate = clamp(dt * 4.5, 0.02, 1);
+      const dryRate = clamp(dt * 2.8, 0.02, 1);
+      const sinterRate = dt * 5.2;
+      const prePhaseVolume = this.computeTotalMatterVolume();
+      let newlyVitrifiedCount = 0;
+      for (let iy = 0; iy < this.ny; iy++) {
+        for (let iz = 0; iz < this.nz; iz++) {
+          for (let ix = 0; ix < this.nx; ix++) {
+            const i = this.idx(ix, iy, iz);
+            const f = this.fill[i];
+            if (f <= 1e-9) continue;
+            const p = this.cellCenter(ix, iy, iz);
+            const wHydrate = computeVisitorInfluence(p, hydrateRing);
+            const wKiln = computeVisitorInfluence(p, kilnRing);
+            if (wHydrate > 1e-4) {
+              hydrateAffectedVol += f * this.cellVolume * wHydrate;
+              if (wHydrate > this.hydration[i]) {
+                this.hydration[i] = lerp(this.hydration[i], wHydrate, wetRate);
+              } else {
+                this.hydration[i] = lerp(this.hydration[i], wHydrate, dryRate);
+              }
+            } else if (this.hydration[i] > 0) {
+              this.hydration[i] = Math.max(0, this.hydration[i] - dryRate * 0.65);
+              if (this.hydration[i] < 1e-4) this.hydration[i] = 0;
+            }
+            if (wKiln > 1e-4) {
+              kilnAffectedVol += f * this.cellVolume * wKiln;
+              const prevV = this.vitrification[i];
+              const nextV = clamp(prevV + sinterRate * wKiln, 0, 1);
+              this.vitrification[i] = Math.max(prevV, nextV);
+              this.hydration[i] = Math.max(0, this.hydration[i] * (1 - 0.8 * wKiln));
+              if (this.vitrification[i] >= VITRIFICATION_THRESHOLD) {
+                newlyVitrifiedCount++;
+              }
+            }
+          }
+        }
+      }
+      if (newlyVitrifiedCount > 0) {
+        this.crystallizeSinteredCellsIntoRigidBodies();
+      }
+      this.rebuildContactGraph();
+      if (weldRing && weldRing.enabled !== false) {
+        for (const seam of this.seams) {
+          if (seam.kind !== "emergent-clutch" && seam.kind !== "rigid-planar-contact") continue;
+          const wWeld = computeVisitorInfluence(seam.center, weldRing);
+          if (wWeld >= 0.42) {
+            weldAffectedVol += (seam.patchCount || 1) * this.cellVolume;
+            if (!seam.welded) {
+              seam.welded = true;
+              seam.kind = "solvent-weld";
+              seam.cohesionMPa = 28;
+              seam.maxMomentNm = Math.max(seam.maxMomentNm, 280);
+              seam.maxTensionN = Math.max(seam.maxTensionN || 0, 1800);
+              this.unifyMonolithGroup(seam.bodyA, seam.bodyB, seam.center);
+            }
+          }
+        }
+      }
+      if (hydrateRing) hydrateRing.affectedVolume = Number(hydrateAffectedVol.toFixed(6));
+      if (kilnRing) kilnRing.affectedVolume = Number(kilnAffectedVol.toFixed(6));
+      if (weldRing) weldRing.affectedVolume = Number(weldAffectedVol.toFixed(6));
+      const postPhaseVolume = this.computeTotalMatterVolume();
+      if (prePhaseVolume > 1e-9) {
+        const relDrift = Math.abs(postPhaseVolume - prePhaseVolume) / prePhaseVolume;
+        if (relDrift > this.maxPhaseTransitionRelDrift) {
+          this.maxPhaseTransitionRelDrift = relDrift;
+        }
+      }
+    }
+    /**
+     * Converts continuum voxels with `vitrification >= VITRIFICATION_THRESHOLD` into
+     * Rigid Zero-Bend `Legomorph` solid modules, coalescing seamlessly with any immediately
+     * adjacent sintered Legomorph body from the current firing sweep, and crystallizing
+     * orthogonal `20/8 LDU` surface clutch relief with exact volume conservation (`|dV/V0| === 0`).
+     */
+    crystallizeSinteredCellsIntoRigidBodies() {
+      const visited = new Uint8Array(this.totalCells);
+      const dirs6 = [
+        [1, 0, 0],
+        [-1, 0, 0],
+        [0, 1, 0],
+        [0, -1, 0],
+        [0, 0, 1],
+        [0, 0, -1]
+      ];
+      for (let startIdx = 0; startIdx < this.totalCells; startIdx++) {
+        if (visited[startIdx] || this.fill[startIdx] <= 1e-9 || this.vitrification[startIdx] < VITRIFICATION_THRESHOLD) {
+          continue;
+        }
+        const clusterCells = [];
+        const queue = [startIdx];
+        visited[startIdx] = 1;
+        while (queue.length > 0) {
+          const curr = queue.pop();
+          const ix = curr % this.nx;
+          const rem = (curr - ix) / this.nx;
+          const iz = rem % this.nz;
+          const iy = (rem - iz) / this.nz;
+          clusterCells.push({
+            ix,
+            iy,
+            iz,
+            fill: this.fill[curr]
+          });
+          for (const [dx, dy, dz] of dirs6) {
+            const nx = ix + dx, ny = iy + dy, nz = iz + dz;
+            if (!this.inBounds(nx, ny, nz)) continue;
+            const ni = this.idx(nx, ny, nz);
+            if (!visited[ni] && this.fill[ni] > 1e-9 && this.vitrification[ni] >= VITRIFICATION_THRESHOLD) {
+              visited[ni] = 1;
+              queue.push(ni);
+            }
+          }
+        }
+        if (clusterCells.length === 0) continue;
+        let clusterVolume = 0;
+        for (const c of clusterCells) {
+          const ci = this.idx(c.ix, c.iy, c.iz);
+          clusterVolume += this.fill[ci] * this.cellVolume;
+          this.fill[ci] = 0;
+          this.kappa[ci] = 0;
+          this.hydration[ci] = 0;
+          this.vitrification[ci] = 0;
+          this.stressMPa[ci] = 0;
+        }
+        const adjacentSintered = this.findAdjacentSinteredBodies(clusterCells);
+        if (adjacentSintered.length > 0) {
+          const primary = adjacentSintered[0];
+          for (const c of clusterCells) primary.voxels.push(c);
+          primary.volume += clusterVolume;
+          for (let m = 1; m < adjacentSintered.length; m++) {
+            const other = adjacentSintered[m];
+            for (const oc of other.voxels) primary.voxels.push(oc);
+            primary.volume += other.volume;
+            this.rigidBodies = this.rigidBodies.filter((b) => b.id !== other.id);
+          }
+          this.recomputeSinteredBodyGeometryAndRelief(primary);
+          this.transitionReceipts.push({
+            tick: this.tickCount,
+            rule: VISITOR_RULES.KILN_FIRE,
+            op: "sinter-coalesce",
+            bodyId: primary.id,
+            addedCells: clusterCells.length,
+            conservedVolume: Number(primary.volume.toFixed(7))
+          });
+        } else {
+          const bodyId = `sintered-arch-${this.nextIdCounter++}`;
+          const body = {
+            id: bodyId,
+            title: "Kiln-Fired Legomorph Arch",
+            kind: "sintered-legomorph",
+            phase: PHASE_TYPES.RIGID_LEGOMORPH,
+            regime: "rigid_abs",
+            monolithId: bodyId,
+            pos: [0, 0, 0],
+            quat: [0, 0, 0, 1],
+            size: [0.1, 0.1, 0.1],
+            voxels: clusterCells,
+            volume: clusterVolume,
+            tensor: computeConstitutiveTensor({ kappa: 1, hydration: 0, vitrification: 1 }),
+            maxBodyBendRad: 0,
+            bendCurvature: 0,
+            detached: false,
+            seamDetached: false,
+            grounded: false,
+            reliefManifold: [],
+            tone: [0.86, 0.36, 0.24]
+            // Vitrified terracotta-ceramic ABS
+          };
+          this.recomputeSinteredBodyGeometryAndRelief(body);
+          this.rigidBodies.push(body);
+          this.transitionReceipts.push({
+            tick: this.tickCount,
+            rule: VISITOR_RULES.KILN_FIRE,
+            op: "sinter-crystallize",
+            bodyId: body.id,
+            cells: clusterCells.length,
+            conservedVolume: Number(body.volume.toFixed(7)),
+            reliefCount: body.reliefManifold.length
+          });
+        }
+      }
+    }
+    findAdjacentSinteredBodies(clusterCells) {
+      const matched = [];
+      const sinteredBodies = this.rigidBodies.filter((b) => b.kind === "sintered-legomorph");
+      if (sinteredBodies.length === 0) return matched;
+      for (const b of sinteredBodies) {
+        const occ = b._voxelKeySet;
+        if (!occ) continue;
+        let touches = false;
+        for (const c of clusterCells) {
+          if (occ.has(`${c.ix + 1},${c.iy},${c.iz}`) || occ.has(`${c.ix - 1},${c.iy},${c.iz}`) || occ.has(`${c.ix},${c.iy + 1},${c.iz}`) || occ.has(`${c.ix},${c.iy - 1},${c.iz}`) || occ.has(`${c.ix},${c.iy},${c.iz + 1}`) || occ.has(`${c.ix},${c.iy},${c.iz - 1}`)) {
+            touches = true;
+            break;
+          }
+        }
+        if (touches) matched.push(b);
+      }
+      return matched;
+    }
+    /**
+     * Recomputes bounding envelope, centroid, grounded contact, and crystallizes
+     * orthogonal `20 LDU` XY / `8 LDU` Y surface clutch relief manifolds across all
+     * exposed horizontal (+Y/-Y) and vertical (+-X/+-Z) terraces!
+     * Zero net volume change (`netVolumeDelta === 0`): every relief crest is balanced
+     * by its complementary zero-mean perimeter kerf recess.
+     */
+    recomputeSinteredBodyGeometryAndRelief(body) {
+      const keySet = /* @__PURE__ */ new Set();
+      let minX = 1e9, minY = 1e9, minZ = 1e9;
+      let maxX = -1e9, maxY = -1e9, maxZ = -1e9;
+      let sumX = 0, sumY = 0, sumZ = 0, wSum = 0;
+      let touchesFloor = false;
+      for (const c of body.voxels) {
+        keySet.add(`${c.ix},${c.iy},${c.iz}`);
+        const center = this.cellCenter(c.ix, c.iy, c.iz);
+        const w = Math.max(1e-6, c.fill);
+        sumX += center[0] * w;
+        sumY += center[1] * w;
+        sumZ += center[2] * w;
+        wSum += w;
+        minX = Math.min(minX, center[0] - this.dx * 0.5);
+        maxX = Math.max(maxX, center[0] + this.dx * 0.5);
+        minY = Math.min(minY, center[1] - this.dy * 0.5);
+        maxY = Math.max(maxY, center[1] + this.dy * 0.5);
+        minZ = Math.min(minZ, center[2] - this.dz * 0.5);
+        maxZ = Math.max(maxZ, center[2] + this.dz * 0.5);
+        if (c.iy === 0) touchesFloor = true;
+      }
+      body._voxelKeySet = keySet;
+      body.bounds = { min: [minX, minY, minZ], max: [maxX, maxY, maxZ] };
+      body.centerOfMass = wSum > 0 ? [Number((sumX / wSum).toFixed(5)), Number((sumY / wSum).toFixed(5)), Number((sumZ / wSum).toFixed(5))] : [0.5 * (minX + maxX), 0.5 * (minY + maxY), 0.5 * (minZ + maxZ)];
+      body.pos = [
+        Number((0.5 * (minX + maxX)).toFixed(5)),
+        Number((0.5 * (minY + maxY)).toFixed(5)),
+        Number((0.5 * (minZ + maxZ)).toFixed(5))
+      ];
+      body.size = [
+        Number((0.5 * (maxX - minX)).toFixed(5)),
+        Number((0.5 * (maxY - minY)).toFixed(5)),
+        Number((0.5 * (maxZ - minZ)).toFixed(5))
+      ];
+      body.groundedOnFloor = touchesFloor;
+      const relief = [];
+      const nxStud = Math.floor(this.nx / 2);
+      const nzStud = Math.floor(this.nz / 2);
+      for (let sz = 0; sz < nzStud; sz++) {
+        for (let sx = 0; sx < nxStud; sx++) {
+          const ix0 = sx * 2, iz0 = sz * 2;
+          const qx = Number((this.originX + (sx + 0.5) * LDU_CONSTANTS.PITCH_XY_WORLD).toFixed(5));
+          const qz = Number((this.originZ + (sz + 0.5) * LDU_CONSTANTS.PITCH_XY_WORLD).toFixed(5));
+          let inRun = false;
+          let runBotIy = -1;
+          let runTopIy = -1;
+          for (let iy = 0; iy <= this.ny; iy++) {
+            let occCount = 0;
+            if (iy < this.ny) {
+              for (let dz = 0; dz < 2; dz++) {
+                for (let dx = 0; dx < 2; dx++) {
+                  if (keySet.has(`${ix0 + dx},${iy},${iz0 + dz}`)) occCount++;
+                }
+              }
+            }
+            if (occCount >= 2) {
+              if (!inRun) {
+                inRun = true;
+                runBotIy = iy;
+              }
+              runTopIy = iy;
+            } else if (inRun) {
+              const yTop = Number((this.originY + (runTopIy + 1) * this.dy).toFixed(5));
+              relief.push({
+                kind: "crest",
+                pos: [qx, yTop, qz],
+                normal: [0, 1, 0],
+                pitchXY_LDU: LDU_CONSTANTS.PITCH_XY_LDU,
+                pitchY_LDU: LDU_CONSTANTS.PITCH_Y_LDU,
+                wallStiffnessNPerMm: 46,
+                interferenceMm: 0.12,
+                netVolumeDelta: 0
+              });
+              if (runBotIy > 0) {
+                const yBot = Number((this.originY + runBotIy * this.dy).toFixed(5));
+                relief.push({
+                  kind: "cavity",
+                  pos: [qx, yBot, qz],
+                  normal: [0, -1, 0],
+                  pitchXY_LDU: LDU_CONSTANTS.PITCH_XY_LDU,
+                  pitchY_LDU: LDU_CONSTANTS.PITCH_Y_LDU,
+                  wallStiffnessNPerMm: 46,
+                  interferenceMm: 0.12,
+                  netVolumeDelta: 0
+                });
+              }
+              inRun = false;
+            }
+          }
+        }
+      }
+      for (const c of body.voxels) {
+        const center = this.cellCenter(c.ix, c.iy, c.iz);
+        if (!keySet.has(`${c.ix + 1},${c.iy},${c.iz}`)) {
+          relief.push({ kind: "side-wall", pos: [Number((center[0] + this.dx * 0.5).toFixed(5)), center[1], center[2]], normal: [1, 0, 0], pitchY_LDU: 8, netVolumeDelta: 0 });
+        }
+        if (!keySet.has(`${c.ix - 1},${c.iy},${c.iz}`)) {
+          relief.push({ kind: "side-wall", pos: [Number((center[0] - this.dx * 0.5).toFixed(5)), center[1], center[2]], normal: [-1, 0, 0], pitchY_LDU: 8, netVolumeDelta: 0 });
+        }
+      }
+      body.reliefManifold = relief;
+      body.upperCrestCount = relief.filter((r) => r.kind === "crest").length;
+      body.maxCrownElevationY = relief.reduce((acc, r) => r.kind === "crest" ? Math.max(acc, r.pos[1]) : acc, minY);
+    }
+    // --------------------------------------------------------------------------
+    // STANDARD RECTILINEAR RIGID LEGOMORPH BRICKS (ZERO PART-ID LOOKUPS!)
+    // --------------------------------------------------------------------------
+    /**
+     * Adds a standard rectilinear rigid `Legomorph` ABS module whose clutch arises
+     * purely from the exact same `20 LDU` XY / `8 LDU` Y geometric relief manifolds
+     * and constitutive tensor `[E, sigma_y, c, kappa, mu]`.
+     */
+    addRectilinearBrick({
+      id,
+      title,
+      studsX = 4,
+      studsZ = 2,
+      platesY = 3,
+      pos = [0, FLOOR_Y + 0.06, 0],
+      quat = [0, 0, 0, 1],
+      smoothFaces = false,
+      // Control toggle: smooth bricks without interference relief have 0 tensile clutch!
+      tone = [0.88, 0.22, 0.2],
+      zone = "foveal-3d"
+    } = {}) {
+      const bodyId = id || `brick-${this.nextIdCounter++}`;
+      const snappedQ = snapQuatToWorld90(quat);
+      const halfX = studsX * LDU_CONSTANTS.PITCH_XY_WORLD * 0.5;
+      const halfY = platesY * LDU_CONSTANTS.PITCH_Y_WORLD * 0.5;
+      const halfZ = studsZ * LDU_CONSTANTS.PITCH_XY_WORLD * 0.5;
+      const vol = 2 * halfX * (2 * halfY) * (2 * halfZ);
+      const body = {
+        id: bodyId,
+        title: title || `Legomorph ${studsX}x${studsZ}x${platesY}p`,
+        kind: "rectilinear-legomorph",
+        phase: PHASE_TYPES.RIGID_LEGOMORPH,
+        regime: "rigid_abs",
+        monolithId: bodyId,
+        studsX,
+        studsZ,
+        platesY,
+        smoothFaces: Boolean(smoothFaces),
+        pos: pos.map((v) => Number(v.toFixed(5))),
+        quat: snappedQ,
+        size: [Number(halfX.toFixed(5)), Number(halfY.toFixed(5)), Number(halfZ.toFixed(5))],
+        volume: vol,
+        tensor: {
+          E: 23e8,
+          sigma_y: 45e6,
+          c: 26e6,
+          kappa: 1,
+          mu: smoothFaces ? 0.22 : 0.48,
+          kappa_bend: 0,
+          viscoPlasticity: 0,
+          sdfBlend: 0,
+          phase: PHASE_TYPES.RIGID_LEGOMORPH,
+          regime: "rigid_abs"
+        },
+        maxBodyBendRad: 0,
+        bendCurvature: 0,
+        detached: false,
+        seamDetached: false,
+        groundedOnFloor: false,
+        reliefManifold: [],
+        tone: tone.slice(),
+        zone
+      };
+      this.updateRectilinearBrickManifold(body);
+      this.rigidBodies.push(body);
+      this.baselineSystemVolume += vol;
+      this.rebuildContactGraph();
+      return body;
+    }
+    updateRectilinearBrickManifold(body) {
+      body.quat = snapQuatToWorld90(body.quat);
+      const ex = Math.abs(quatRotateVec(body.quat, [body.size[0], 0, 0])[0]) + Math.abs(quatRotateVec(body.quat, [0, body.size[1], 0])[0]) + Math.abs(quatRotateVec(body.quat, [0, 0, body.size[2]])[0]);
+      const ey = Math.abs(quatRotateVec(body.quat, [body.size[0], 0, 0])[1]) + Math.abs(quatRotateVec(body.quat, [0, body.size[1], 0])[1]) + Math.abs(quatRotateVec(body.quat, [0, 0, body.size[2]])[1]);
+      const ez = Math.abs(quatRotateVec(body.quat, [body.size[0], 0, 0])[2]) + Math.abs(quatRotateVec(body.quat, [0, body.size[1], 0])[2]) + Math.abs(quatRotateVec(body.quat, [0, 0, body.size[2]])[2]);
+      body.bounds = {
+        min: [body.pos[0] - ex, body.pos[1] - ey, body.pos[2] - ez],
+        max: [body.pos[0] + ex, body.pos[1] + ey, body.pos[2] + ez]
+      };
+      body.groundedOnFloor = Math.abs(body.bounds.min[1] - this.originY) <= 25e-4;
+      const relief = [];
+      if (!body.smoothFaces) {
+        const pitch = LDU_CONSTANTS.PITCH_XY_WORLD;
+        const nx = Math.max(1, Math.round(2 * ex / pitch));
+        const nz = Math.max(1, Math.round(2 * ez / pitch));
+        const xStart = body.bounds.min[0] + pitch * 0.5;
+        const zStart = body.bounds.min[2] + pitch * 0.5;
+        const yTop = Number(body.bounds.max[1].toFixed(5));
+        const yBot = Number(body.bounds.min[1].toFixed(5));
+        for (let iz = 0; iz < nz; iz++) {
+          for (let ix = 0; ix < nx; ix++) {
+            const px = Number((xStart + ix * pitch).toFixed(5));
+            const pz = Number((zStart + iz * pitch).toFixed(5));
+            relief.push({
+              kind: "crest",
+              pos: [px, yTop, pz],
+              normal: [0, 1, 0],
+              pitchXY_LDU: 20,
+              pitchY_LDU: 8,
+              wallStiffnessNPerMm: 46,
+              interferenceMm: 0.12,
+              netVolumeDelta: 0
+            });
+            relief.push({
+              kind: "cavity",
+              pos: [px, yBot, pz],
+              normal: [0, -1, 0],
+              pitchXY_LDU: 20,
+              pitchY_LDU: 8,
+              wallStiffnessNPerMm: 46,
+              interferenceMm: 0.12,
+              netVolumeDelta: 0
+            });
+          }
+        }
+      }
+      body.reliefManifold = relief;
+      body.upperCrestCount = relief.filter((r) => r.kind === "crest").length;
+    }
+    /**
+     * Moves/places a rigid body with orthogonal `20/8 LDU` snap and strict non-interpenetration.
+     */
+    placeRigidBody(id, targetPos, targetQuat = null, { snapToLattice = true } = {}) {
+      const body = this.rigidBodies.find((b) => b.id === id);
+      if (!body) throw new Error(`Rigid body not found: ${id}`);
+      if (body.kind === "sintered-legomorph") return body;
+      if (targetQuat) body.quat = snapQuatToWorld90(targetQuat);
+      let [x, y, z] = targetPos;
+      if (snapToLattice && Math.hypot(x, z) < FOVEA_R) {
+        const pitch = LDU_CONSTANTS.PITCH_XY_WORLD;
+        const ex = body.size[0], ey = body.size[1], ez = body.size[2];
+        const snappedMinX = this.originX + Math.round((x - ex - this.originX) / pitch) * pitch;
+        const snappedMinZ = this.originZ + Math.round((z - ez - this.originZ) / pitch) * pitch;
+        x = snappedMinX + ex;
+        z = snappedMinZ + ez;
+        const snappedMinY = this.originY + Math.round((y - ey - this.originY) / LDU_CONSTANTS.PITCH_Y_WORLD) * LDU_CONSTANTS.PITCH_Y_WORLD;
+        y = Math.max(this.originY + ey, snappedMinY + ey);
+        body.zone = "foveal-3d";
+      }
+      body.pos = [Number(x.toFixed(5)), Number(y.toFixed(5)), Number(z.toFixed(5))];
+      this.updateRectilinearBrickManifold(body);
+      for (let iter = 0; iter < 8; iter++) {
+        let pushed = false;
+        for (const other of this.rigidBodies) {
+          if (other.id === body.id || other.zone === "rim-pile") continue;
+          const pen = this.computeBodyPairPenetration(body, other);
+          if (pen > 1e-4) {
+            body.pos[1] = Number((body.pos[1] + pen).toFixed(5));
+            this.updateRectilinearBrickManifold(body);
+            pushed = true;
+          }
+        }
+        if (!pushed) break;
+      }
+      this.rebuildContactGraph();
+      return body;
+    }
+    computeBodyPairPenetration(a, b) {
+      if (!a.bounds || !b.bounds) return 0;
+      const ox = Math.min(a.bounds.max[0], b.bounds.max[0]) - Math.max(a.bounds.min[0], b.bounds.min[0]);
+      const oy = Math.min(a.bounds.max[1], b.bounds.max[1]) - Math.max(a.bounds.min[1], b.bounds.min[1]);
+      const oz = Math.min(a.bounds.max[2], b.bounds.max[2]) - Math.max(a.bounds.min[2], b.bounds.min[2]);
+      if (ox <= 1e-4 || oy <= 1e-4 || oz <= 1e-4) return 0;
+      if (!a.voxels && !b.voxels) return Math.min(ox, oy, oz);
+      const voxBody = a.voxels ? a : b;
+      const boxBody = a.voxels ? b : a;
+      let maxPen = 0;
+      for (const c of voxBody.voxels) {
+        const cc = this.cellCenter(c.ix, c.iy, c.iz);
+        const vMin = [cc[0] - this.dx * 0.5, cc[1] - this.dy * 0.5, cc[2] - this.dz * 0.5];
+        const vMax = [cc[0] + this.dx * 0.5, cc[1] + this.dy * 0.5, cc[2] + this.dz * 0.5];
+        const vx = Math.min(vMax[0], boxBody.bounds.max[0]) - Math.max(vMin[0], boxBody.bounds.min[0]);
+        const vy = Math.min(vMax[1], boxBody.bounds.max[1]) - Math.max(vMin[1], boxBody.bounds.min[1]);
+        const vz = Math.min(vMax[2], boxBody.bounds.max[2]) - Math.max(vMin[2], boxBody.bounds.min[2]);
+        if (vx > 1e-4 && vy > 1e-4 && vz > 1e-4) {
+          maxPen = Math.max(maxPen, Math.min(vx, vy, vz));
+        }
+      }
+      return maxPen;
+    }
+    // --------------------------------------------------------------------------
+    // EMERGENT GEOMETRIC CONTACT GRAPH & `m88:SOLVENT_WELD` MONOLITH UNIFICATION
+    // --------------------------------------------------------------------------
+    unifyMonolithGroup(idA, idB, weldCenter) {
+      const bA = this.rigidBodies.find((b) => b.id === idA);
+      const bB = this.rigidBodies.find((b) => b.id === idB);
+      if (!bA || !bB) return;
+      const targetGroup = bA.monolithId < bB.monolithId ? bA.monolithId : bB.monolithId;
+      const oldGroupA = bA.monolithId;
+      const oldGroupB = bB.monolithId;
+      for (const b of this.rigidBodies) {
+        if (b.monolithId === oldGroupA || b.monolithId === oldGroupB) {
+          b.monolithId = targetGroup;
+        }
+      }
+      this.transitionReceipts.push({
+        tick: this.tickCount,
+        rule: VISITOR_RULES.SOLVENT_WELD,
+        op: "seam-fusion",
+        bodyA: idA,
+        bodyB: idB,
+        monolithId: targetGroup,
+        seamCenter: weldCenter.map((v) => Number(v.toFixed(4)))
+      });
+    }
+    /**
+     * Discovers all geometric contacts purely from 3D relief manifolds (crests vs cavities)
+     * and planar AABB/voxel proximity — ZERO part_id or stud_id pair tables!
+     */
+    rebuildContactGraph() {
+      const prevWelds = /* @__PURE__ */ new Map();
+      for (const s of this.seams) {
+        if (s.welded) {
+          const key = s.bodyA < s.bodyB ? `${s.bodyA}|${s.bodyB}` : `${s.bodyB}|${s.bodyA}`;
+          prevWelds.set(key, s);
+        }
+      }
+      const nextSeams = [];
+      const activeBodies = this.rigidBodies.filter((b) => b.zone !== "rim-pile" && !b.detachedFalling);
+      for (let i = 0; i < activeBodies.length; i++) {
+        for (let j = i + 1; j < activeBodies.length; j++) {
+          const A = activeBodies[i];
+          const B = activeBodies[j];
+          const pairKey = A.id < B.id ? `${A.id}|${B.id}` : `${B.id}|${A.id}`;
+          const engagedPatches = [];
+          for (const rA of A.reliefManifold) {
+            if (rA.kind !== "crest" && rA.kind !== "cavity") continue;
+            for (const rB of B.reliefManifold) {
+              if (rA.kind === rB.kind) continue;
+              if (rB.kind !== "crest" && rB.kind !== "cavity") continue;
+              if (rA.normal[1] * rB.normal[1] > -0.8) continue;
+              const dx = Math.abs(rA.pos[0] - rB.pos[0]);
+              const dy = Math.abs(rA.pos[1] - rB.pos[1]);
+              const dz = Math.abs(rA.pos[2] - rB.pos[2]);
+              if (dx <= 0.016 && dz <= 0.016 && dy <= 9e-3) {
+                engagedPatches.push({
+                  pos: [
+                    0.5 * (rA.pos[0] + rB.pos[0]),
+                    0.5 * (rA.pos[1] + rB.pos[1]),
+                    0.5 * (rA.pos[2] + rB.pos[2])
+                  ],
+                  kWall: 0.5 * ((rA.wallStiffnessNPerMm || 46) + (rB.wallStiffnessNPerMm || 46)),
+                  deltaMm: 0.5 * ((rA.interferenceMm || 0.12) + (rB.interferenceMm || 0.12))
+                });
+              }
+            }
+          }
+          if (engagedPatches.length > 0) {
+            let cx = 0, cy = 0, cz = 0;
+            let preloadN = 0;
+            const mu = Math.min(A.tensor.mu, B.tensor.mu);
+            let minX = 1e9, maxX = -1e9, minZ = 1e9, maxZ = -1e9;
+            for (const p of engagedPatches) {
+              cx += p.pos[0];
+              cy += p.pos[1];
+              cz += p.pos[2];
+              preloadN += 4 * p.kWall * p.deltaMm;
+              minX = Math.min(minX, p.pos[0]);
+              maxX = Math.max(maxX, p.pos[0]);
+              minZ = Math.min(minZ, p.pos[2]);
+              maxZ = Math.max(maxZ, p.pos[2]);
+            }
+            const nP = engagedPatches.length;
+            const center = [cx / nP, cy / nP, cz / nP];
+            const maxTensionN = mu * preloadN;
+            const leverArm = Math.max(0.028, 0.5 * Math.hypot(maxX - minX, maxZ - minZ) + 0.024);
+            const maxMomentNm = maxTensionN * leverArm;
+            const wasWelded = prevWelds.has(pairKey);
+            nextSeams.push({
+              id: `seam-${pairKey}`,
+              bodyA: A.id,
+              bodyB: B.id,
+              kind: wasWelded ? "solvent-weld" : "emergent-clutch",
+              welded: wasWelded,
+              patchCount: nP,
+              center: center.map((v) => Number(v.toFixed(5))),
+              normalPreloadN: Number(preloadN.toFixed(3)),
+              maxTensionN: wasWelded ? 1800 : Number(maxTensionN.toFixed(3)),
+              maxMomentNm: wasWelded ? 280 : Number(maxMomentNm.toFixed(4)),
+              cohesionMPa: wasWelded ? 28 : 0,
+              appliedMomentNm: 0,
+              stressRatio: 0,
+              detached: false
+            });
+            continue;
+          }
+          const touch = this.detectFlushRigidTouch(A, B);
+          if (touch) {
+            const wasWelded = prevWelds.has(pairKey);
+            nextSeams.push({
+              id: `seam-${pairKey}`,
+              bodyA: A.id,
+              bodyB: B.id,
+              kind: wasWelded ? "solvent-weld" : "rigid-planar-contact",
+              welded: wasWelded,
+              patchCount: 1,
+              normal: touch.normal,
+              center: touch.center.map((v) => Number(v.toFixed(5))),
+              normalPreloadN: 0,
+              maxTensionN: wasWelded ? 1800 : 0,
+              // Zero tensile clutch without interference relief!
+              maxMomentNm: wasWelded ? 280 : 0,
+              cohesionMPa: wasWelded ? 28 : 0,
+              appliedMomentNm: 0,
+              stressRatio: 0,
+              detached: false
+            });
+          }
+        }
+      }
+      this.seams = nextSeams;
+      return this.seams;
+    }
+    detectFlushRigidTouch(A, B) {
+      if (!A.bounds || !B.bounds) return null;
+      const eps = 8e-3;
+      const ox = Math.min(A.bounds.max[0], B.bounds.max[0]) - Math.max(A.bounds.min[0], B.bounds.min[0]);
+      const oy = Math.min(A.bounds.max[1], B.bounds.max[1]) - Math.max(A.bounds.min[1], B.bounds.min[1]);
+      const oz = Math.min(A.bounds.max[2], B.bounds.max[2]) - Math.max(A.bounds.min[2], B.bounds.min[2]);
+      if (Math.abs(ox) <= eps && oy > 0.02 && oz > 0.02) {
+        const cx = 0.5 * (Math.max(A.bounds.min[0], B.bounds.min[0]) + Math.min(A.bounds.max[0], B.bounds.max[0]));
+        const cy = 0.5 * (Math.max(A.bounds.min[1], B.bounds.min[1]) + Math.min(A.bounds.max[1], B.bounds.max[1]));
+        const cz = 0.5 * (Math.max(A.bounds.min[2], B.bounds.min[2]) + Math.min(A.bounds.max[2], B.bounds.max[2]));
+        return { center: [cx, cy, cz], normal: [A.pos[0] < B.pos[0] ? 1 : -1, 0, 0] };
+      }
+      if (Math.abs(oy) <= eps && ox > 0.02 && oz > 0.02) {
+        if (A.voxels || B.voxels) {
+          const voxB = A.voxels ? A : B;
+          const boxB = A.voxels ? B : A;
+          let hit = null;
+          for (const c of voxB.voxels) {
+            const cc = this.cellCenter(c.ix, c.iy, c.iz);
+            if (cc[0] >= boxB.bounds.min[0] - eps && cc[0] <= boxB.bounds.max[0] + eps && cc[2] >= boxB.bounds.min[2] - eps && cc[2] <= boxB.bounds.max[2] + eps && Math.abs(cc[1] + this.dy * 0.5 - boxB.bounds.min[1]) <= eps) {
+              hit = [cc[0], boxB.bounds.min[1], cc[2]];
+              break;
+            }
+          }
+          if (!hit) return null;
+          return { center: hit, normal: [0, 1, 0] };
+        }
+        const cx = 0.5 * (Math.max(A.bounds.min[0], B.bounds.min[0]) + Math.min(A.bounds.max[0], B.bounds.max[0]));
+        const cy = 0.5 * (Math.max(A.bounds.min[1], B.bounds.min[1]) + Math.min(A.bounds.max[1], B.bounds.max[1]));
+        const cz = 0.5 * (Math.max(A.bounds.min[2], B.bounds.min[2]) + Math.min(A.bounds.max[2], B.bounds.max[2]));
+        return { center: [cx, cy, cz], normal: [0, A.pos[1] < B.pos[1] ? 1 : -1, 0] };
+      }
+      if (Math.abs(oz) <= eps && ox > 0.02 && oy > 0.02) {
+        const cx = 0.5 * (Math.max(A.bounds.min[0], B.bounds.min[0]) + Math.min(A.bounds.max[0], B.bounds.max[0]));
+        const cy = 0.5 * (Math.max(A.bounds.min[1], B.bounds.min[1]) + Math.min(A.bounds.max[1], B.bounds.max[1]));
+        const cz = 0.5 * (Math.max(A.bounds.min[2], B.bounds.min[2]) + Math.min(A.bounds.max[2], B.bounds.max[2]));
+        return { center: [cx, cy, cz], normal: [0, 0, A.pos[2] < B.pos[2] ? 1 : -1] };
+      }
+      return null;
+    }
+    // --------------------------------------------------------------------------
+    // EXTERNAL BRIDGE LOADS & HEAVY SURCHARGE WEIGHTS
+    // --------------------------------------------------------------------------
+    applyExternalLoad({ id = "bridge-load", targetBodyId = null, pos = [0, 0, 0], forceVecN = [0, -120, 0] } = {}) {
+      const existing = this.externalLoads.find((l) => l.id === id);
+      if (existing) {
+        existing.targetBodyId = targetBodyId;
+        existing.pos = pos.slice();
+        existing.forceVecN = forceVecN.slice();
+        return existing;
+      }
+      const rec = { id, targetBodyId, pos: pos.slice(), forceVecN: forceVecN.slice() };
+      this.externalLoads.push(rec);
+      return rec;
+    }
+    clearExternalLoads() {
+      this.externalLoads = [];
+    }
+    // --------------------------------------------------------------------------
+    // COUPLED WRENCH EQUILIBRIUM, NON-BEND INVARIANT & GRANULAR ARCH SOLVER
+    // --------------------------------------------------------------------------
+    /**
+     * Solves rigid body wrench equilibrium & seam torque limits:
+     * - Enforces `maxBodyBendRad === 0` (`bendCurvature === 0`) on all RIGID_LEGOMORPH bodies!
+     * - Checks if any rigid body rests on unfired continuum sand/clay and transfers surcharge load down into the continuum!
+     * - Cleanly detaches any unwelded clutch seam whose overhanging torque exceeds `maxMomentNm`.
+     */
+    solveRigidEquilibriumAndContinuumCoupling() {
+      this.rebuildContactGraph();
+      const continuumSurchargeN = new Float64Array(this.totalCells);
+      for (const b of this.rigidBodies) {
+        b.maxBodyBendRad = 0;
+        b.bendCurvature = 0;
+      }
+      const activeBodies = this.rigidBodies.filter((b) => b.zone !== "rim-pile");
+      const monolithGroups = /* @__PURE__ */ new Map();
+      for (const b of activeBodies) {
+        if (!monolithGroups.has(b.monolithId)) monolithGroups.set(b.monolithId, []);
+        monolithGroups.get(b.monolithId).push(b);
+      }
+      const groundedMonoliths = /* @__PURE__ */ new Set();
+      const continuumBearingMonoliths = /* @__PURE__ */ new Map();
+      for (const [mId, members] of monolithGroups.entries()) {
+        let touchesFloor = false;
+        const supportCells = [];
+        for (const b of members) {
+          if (b.fixedAnchor || Math.abs(b.bounds.min[1] - this.originY) <= 4e-3) {
+            touchesFloor = true;
+          }
+          if (!b.voxels) {
+            for (let iy = this.ny - 1; iy >= 0; iy--) {
+              const cellTop = this.originY + (iy + 1) * this.dy;
+              if (Math.abs(cellTop - b.bounds.min[1]) > 0.022) continue;
+              for (let iz = 0; iz < this.nz; iz++) {
+                const pz = this.originZ + (iz + 0.5) * this.dz;
+                if (pz < b.bounds.min[2] - 0.01 || pz > b.bounds.max[2] + 0.01) continue;
+                for (let ix = 0; ix < this.nx; ix++) {
+                  const px = this.originX + (ix + 0.5) * this.dx;
+                  if (px < b.bounds.min[0] - 0.01 || px > b.bounds.max[0] + 0.01) continue;
+                  const ci = this.idx(ix, iy, iz);
+                  if (this.fill[ci] > 0.25) supportCells.push(ci);
+                }
+              }
+            }
+          }
+        }
+        if (touchesFloor) groundedMonoliths.add(mId);
+        else if (supportCells.length > 0) continuumBearingMonoliths.set(mId, supportCells);
+      }
+      const supportedMonoliths = /* @__PURE__ */ new Set([...groundedMonoliths, ...continuumBearingMonoliths.keys()]);
+      const parentSeamOfMonolith = /* @__PURE__ */ new Map();
+      let changed = true;
+      while (changed) {
+        changed = false;
+        for (const seam of this.seams) {
+          if (seam.detached) continue;
+          const bA = this.rigidBodies.find((b) => b.id === seam.bodyA);
+          const bB = this.rigidBodies.find((b) => b.id === seam.bodyB);
+          if (!bA || !bB) continue;
+          const mA = bA.monolithId, mB = bB.monolithId;
+          if (mA === mB) continue;
+          if (supportedMonoliths.has(mA) && !supportedMonoliths.has(mB)) {
+            supportedMonoliths.add(mB);
+            parentSeamOfMonolith.set(mB, { seam, anchorMonolith: mA });
+            changed = true;
+          } else if (supportedMonoliths.has(mB) && !supportedMonoliths.has(mA)) {
+            supportedMonoliths.add(mA);
+            parentSeamOfMonolith.set(mA, { seam, anchorMonolith: mB });
+            changed = true;
+          }
+        }
+      }
+      const rhoKgPerVol = 1150;
+      const g = 9.81;
+      const monolithForceN = /* @__PURE__ */ new Map();
+      const monolithMomentX = /* @__PURE__ */ new Map();
+      for (const [mId, members] of monolithGroups.entries()) {
+        let fy = 0;
+        let momentArmSum = 0;
+        for (const b of members) {
+          const wN = Math.max(0.35, b.volume * rhoKgPerVol * g);
+          fy += wN;
+          momentArmSum += wN * b.pos[0];
+        }
+        for (const load of this.externalLoads) {
+          const hitsMember = load.targetBodyId ? members.some((b) => b.id === load.targetBodyId) : members.some(
+            (b) => load.pos[0] >= b.bounds.min[0] - 0.03 && load.pos[0] <= b.bounds.max[0] + 0.03 && load.pos[2] >= b.bounds.min[2] - 0.03 && load.pos[2] <= b.bounds.max[2] + 0.03 && Math.abs(load.pos[1] - b.bounds.max[1]) <= 0.08
+          );
+          if (hitsMember) {
+            const downN = Math.max(0, -load.forceVecN[1]);
+            fy += downN;
+            momentArmSum += downN * load.pos[0];
+          }
+        }
+        monolithForceN.set(mId, fy);
+        monolithMomentX.set(mId, momentArmSum);
+      }
+      const orderedSupported = [...parentSeamOfMonolith.keys()].reverse();
+      for (const childMId of orderedSupported) {
+        const link = parentSeamOfMonolith.get(childMId);
+        if (!link) continue;
+        const { seam, anchorMonolith } = link;
+        const fChild = monolithForceN.get(childMId) || 0;
+        const mChild = monolithMomentX.get(childMId) || 0;
+        const comX = fChild > 1e-6 ? mChild / fChild : seam.center[0];
+        const bA = this.rigidBodies.find((b) => b.id === seam.bodyA);
+        const bB = this.rigidBodies.find((b) => b.id === seam.bodyB);
+        const overlapHalfX = bA && bB ? Math.max(5e-3, 0.5 * (Math.min(bA.bounds.max[0], bB.bounds.max[0]) - Math.max(bA.bounds.min[0], bB.bounds.min[0]))) : 0.02;
+        const overhangArm = Math.max(0, Math.abs(comX - seam.center[0]) - overlapHalfX * 0.85);
+        const appliedMomentNm = fChild * overhangArm;
+        seam.appliedMomentNm = Number(appliedMomentNm.toFixed(4));
+        seam.stressRatio = seam.maxMomentNm > 1e-6 ? Number((appliedMomentNm / seam.maxMomentNm).toFixed(4)) : appliedMomentNm > 1e-4 ? 999 : 0;
+        if (!seam.welded && appliedMomentNm > seam.maxMomentNm + 1e-5) {
+          seam.detached = true;
+          supportedMonoliths.delete(childMId);
+          this.transitionReceipts.push({
+            tick: this.tickCount,
+            op: "seam-overload-detach",
+            seamId: seam.id,
+            appliedMomentNm: seam.appliedMomentNm,
+            maxMomentNm: seam.maxMomentNm,
+            maxBodyBendRad: 0
+          });
+        } else {
+          monolithForceN.set(anchorMonolith, (monolithForceN.get(anchorMonolith) || 0) + fChild);
+          monolithMomentX.set(anchorMonolith, (monolithMomentX.get(anchorMonolith) || 0) + mChild);
+        }
+      }
+      for (const [mId, members] of monolithGroups.entries()) {
+        if (supportedMonoliths.has(mId)) continue;
+        const failedLink = parentSeamOfMonolith.get(mId);
+        const anchorBody = failedLink ? this.rigidBodies.find((x) => x.monolithId === failedLink.anchorMonolith) : null;
+        for (const b of members) {
+          if (b.kind === "sintered-legomorph" || b.fixedAnchor) continue;
+          if (anchorBody && anchorBody.bounds) {
+            if (b.pos[0] >= anchorBody.pos[0]) {
+              b.pos[0] = Number(Math.max(b.pos[0], anchorBody.bounds.max[0] + b.size[0] + 5e-3).toFixed(5));
+            } else {
+              b.pos[0] = Number(Math.min(b.pos[0], anchorBody.bounds.min[0] - b.size[0] - 5e-3).toFixed(5));
+            }
+            this.updateRectilinearBrickManifold(b);
+          }
+          let supportY = this.originY;
+          for (let iz = 0; iz < this.nz; iz++) {
+            const pz = this.originZ + (iz + 0.5) * this.dz;
+            if (pz < b.bounds.min[2] || pz > b.bounds.max[2]) continue;
+            for (let ix = 0; ix < this.nx; ix++) {
+              const px = this.originX + (ix + 0.5) * this.dx;
+              if (px < b.bounds.min[0] || px > b.bounds.max[0]) continue;
+              for (let iy = this.ny - 1; iy >= 0; iy--) {
+                if (this.fill[this.idx(ix, iy, iz)] > 0.25) {
+                  supportY = Math.max(supportY, this.originY + (iy + 1) * this.dy);
+                  break;
+                }
+              }
+            }
+          }
+          const targetCenterY = supportY + b.size[1];
+          if (b.pos[1] > targetCenterY + 1e-4) {
+            b.pos[1] = Number(targetCenterY.toFixed(5));
+            b.detachedFalling = true;
+            b.detached = true;
+            b.seamDetached = true;
+            this.updateRectilinearBrickManifold(b);
+          }
+        }
+      }
+      for (const [mId, cells] of continuumBearingMonoliths.entries()) {
+        if (!supportedMonoliths.has(mId) || cells.length === 0) continue;
+        const totalN = monolithForceN.get(mId) || 0;
+        const perCellN = totalN / cells.length;
+        for (const ci of cells) continuumSurchargeN[ci] += perCellN;
+      }
+      for (const load of this.externalLoads) {
+        if (load.targetBodyId) continue;
+        const hitRigid = activeBodies.some(
+          (b) => load.pos[0] >= b.bounds.min[0] - 0.03 && load.pos[0] <= b.bounds.max[0] + 0.03 && load.pos[2] >= b.bounds.min[2] - 0.03 && load.pos[2] <= b.bounds.max[2] + 0.03 && Math.abs(load.pos[1] - b.bounds.max[1]) <= 0.08
+        );
+        if (hitRigid) continue;
+        const hitCells = [];
+        for (let iz = 0; iz < this.nz; iz++) {
+          const pz = this.originZ + (iz + 0.5) * this.dz;
+          if (Math.abs(pz - load.pos[2]) > 0.12) continue;
+          for (let ix = 0; ix < this.nx; ix++) {
+            const px = this.originX + (ix + 0.5) * this.dx;
+            if (Math.abs(px - load.pos[0]) > 0.14) continue;
+            for (let iy = this.ny - 1; iy >= 0; iy--) {
+              const ci = this.idx(ix, iy, iz);
+              if (this.fill[ci] > 0.25) {
+                hitCells.push(ci);
+                break;
+              }
+            }
+          }
+        }
+        if (hitCells.length > 0) {
+          const downN = Math.max(0, -load.forceVecN[1]) / hitCells.length;
+          for (const ci of hitCells) continuumSurchargeN[ci] += downN;
+        }
+      }
+      return continuumSurchargeN;
+    }
+    buildSinteredSupportMask() {
+      const mask = new Uint8Array(this.totalCells);
+      for (const b of this.rigidBodies) {
+        if (!b.voxels || b.zone === "rim-pile") continue;
+        for (const c of b.voxels) {
+          if (this.inBounds(c.ix, c.iy, c.iz)) {
+            mask[this.idx(c.ix, c.iy, c.iz)] = 1;
+          }
+        }
+      }
+      return mask;
+    }
+    /**
+     * 3D Compressive Arch Load-Transfer & Mohr-Coulomb Yield Solver for Continuum Matter:
+     * - Propagates cell self-weight + top surcharge downward and around undercut arch spans!
+     * - Treats adjacent floor-grounded sintered-legomorph voxels as solid rigid abutments
+     *   so sliding `m88:KILN_FIRE` gradually across an arch maintains contiguous arch thrust!
+     */
+    solveContinuumArchStress(externalCellSurchargeN = null) {
+      this.stressMPa.fill(0);
+      this.archGrounded.fill(0);
+      const rigidVox = this.buildSinteredSupportMask();
+      this._rigidVoxMask = rigidVox;
+      const queue = [];
+      for (let iz = 0; iz < this.nz; iz++) {
+        for (let ix = 0; ix < this.nx; ix++) {
+          const i0 = this.idx(ix, 0, iz);
+          if (this.fill[i0] > 0.15 || rigidVox[i0]) {
+            this.archGrounded[i0] = 1;
+            queue.push(i0);
+          }
+        }
+      }
+      for (let i = 0; i < this.totalCells; i++) {
+        if (rigidVox[i] && !this.archGrounded[i]) {
+          this.archGrounded[i] = 1;
+          queue.push(i);
+        }
+      }
+      const dirsArch = [
+        [0, 1, 0],
+        [1, 1, 0],
+        [-1, 1, 0],
+        [0, 1, 1],
+        [0, 1, -1],
+        [1, 0, 0],
+        [-1, 0, 0],
+        [0, 0, 1],
+        [0, 0, -1]
+      ];
+      let head = 0;
+      while (head < queue.length) {
+        const curr = queue[head++];
+        const ix = curr % this.nx;
+        const rem = (curr - ix) / this.nx;
+        const iz = rem % this.nz;
+        const iy = (rem - iz) / this.nz;
+        for (const [dx, dy, dz] of dirsArch) {
+          const nx = ix + dx, ny = iy + dy, nz = iz + dz;
+          if (!this.inBounds(nx, ny, nz)) continue;
+          const ni = this.idx(nx, ny, nz);
+          if (!this.archGrounded[ni] && (this.fill[ni] > 0.15 || rigidVox[ni])) {
+            this.archGrounded[ni] = 1;
+            queue.push(ni);
+          }
+        }
+      }
+      const loadN = new Float64Array(this.totalCells);
+      const cellArea = this.dx * this.dz;
+      const stressScaleMPaPerN = 0.012;
+      const cellSelfWeightN = 0.42;
+      for (let iy = this.ny - 1; iy >= 0; iy--) {
+        for (let iz = 0; iz < this.nz; iz++) {
+          for (let ix = 0; ix < this.nx; ix++) {
+            const i = this.idx(ix, iy, iz);
+            if (this.fill[i] <= 1e-6) continue;
+            let fN = this.fill[i] * cellSelfWeightN;
+            if (externalCellSurchargeN) fN += externalCellSurchargeN[i];
+            loadN[i] += fN;
+            const belowIdx = iy > 0 ? this.idx(ix, iy - 1, iz) : -1;
+            const belowSolid = iy === 0 || this.fill[belowIdx] >= 0.25 || rigidVox[belowIdx] === 1;
+            const archThrustMultiplier = !belowSolid ? 2.15 : 1;
+            this.stressMPa[i] = loadN[i] * stressScaleMPaPerN * archThrustMultiplier * (25e-4 / cellArea);
+            if (iy === 0) continue;
+            if (belowSolid) {
+              if (!rigidVox[belowIdx]) loadN[belowIdx] += loadN[i];
+              continue;
+            }
+            const receivers = [];
+            for (const [dx, dy, dz] of [
+              [-1, -1, 0],
+              [1, -1, 0],
+              [0, -1, -1],
+              [0, -1, 1],
+              [-2, -1, 0],
+              [2, -1, 0]
+            ]) {
+              const nx = ix + dx, ny = iy + dy, nz = iz + dz;
+              if (this.inBounds(nx, ny, nz)) {
+                const ni = this.idx(nx, ny, nz);
+                if ((this.fill[ni] >= 0.25 || rigidVox[ni]) && this.archGrounded[ni]) receivers.push(ni);
+              }
+            }
+            if (receivers.length === 0) {
+              for (const dirX of [-1, 1]) {
+                for (let step = 1; step <= 8; step++) {
+                  const sx = ix + dirX * step;
+                  if (!this.inBounds(sx, iy, iz)) break;
+                  const si = this.idx(sx, iy, iz);
+                  if (rigidVox[si]) {
+                    receivers.push(si);
+                    break;
+                  }
+                  if (this.fill[si] < 0.25) break;
+                  const sBelow = this.idx(sx, iy - 1, iz);
+                  if ((this.fill[sBelow] >= 0.25 || rigidVox[sBelow]) && this.archGrounded[sBelow]) {
+                    receivers.push(sBelow);
+                    this.stressMPa[i] *= 1 + 0.22 * step;
+                    break;
+                  }
+                }
+              }
+            }
+            if (receivers.length > 0) {
+              const share = loadN[i] / receivers.length;
+              for (const r of receivers) {
+                if (!rigidVox[r]) loadN[r] += share;
+              }
+            } else {
+              this.archGrounded[i] = 0;
+            }
+          }
+        }
+      }
+    }
+    /**
+     * Advances granular/clay slump & Mohr-Coulomb yield while strictly conserving
+     * total continuum `fill` volume to floating-point machine precision!
+     */
+    stepContinuumGravityAndSlump() {
+      let slumpedCells = 0;
+      const rigidVox = this._rigidVoxMask || this.buildSinteredSupportMask();
+      for (let iy = 1; iy < this.ny; iy++) {
+        for (let iz = 0; iz < this.nz; iz++) {
+          for (let ix = 0; ix < this.nx; ix++) {
+            const i = this.idx(ix, iy, iz);
+            const f = this.fill[i];
+            if (f <= 1e-6) continue;
+            const below = this.idx(ix, iy - 1, iz);
+            const spaceBelow = rigidVox[below] ? 0 : 1 - this.fill[below];
+            const tensor = computeConstitutiveTensor({
+              kappa: this.kappa[i],
+              hydration: this.hydration[i],
+              vitrification: this.vitrification[i]
+            });
+            let lateralNeighbors = 0;
+            for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+              if (this.inBounds(ix + dx, iy, iz + dz)) {
+                const ni = this.idx(ix + dx, iy, iz + dz);
+                if (this.fill[ni] > 0.25 || rigidVox[ni]) lateralNeighbors++;
+              }
+            }
+            const stressPa = this.stressMPa[i] * 1e6;
+            const archCapacityPa = (tensor.sigma_y + tensor.c * 1.45) * (lateralNeighbors >= 2 ? 1 : 0.18 * lateralNeighbors);
+            const archHolds = this.archGrounded[i] === 1 && lateralNeighbors >= 2 && stressPa <= archCapacityPa;
+            if (!archHolds && spaceBelow > 1e-6) {
+              const move = Math.min(f, spaceBelow);
+              const prevBelow = this.fill[below];
+              const newBelow = prevBelow + move;
+              this.kappa[below] = newBelow > 1e-9 ? (this.kappa[below] * prevBelow + Math.min(this.kappa[i], 0.25) * move) / newBelow : 0;
+              this.hydration[below] = newBelow > 1e-9 ? (this.hydration[below] * prevBelow + this.hydration[i] * move) / newBelow : 0;
+              this.vitrification[below] = newBelow > 1e-9 ? (this.vitrification[below] * prevBelow + this.vitrification[i] * move) / newBelow : 0;
+              this.fill[below] = newBelow;
+              this.fill[i] -= move;
+              if (this.fill[i] <= 1e-9) {
+                this.fill[i] = 0;
+                this.kappa[i] = 0;
+                this.hydration[i] = 0;
+                this.vitrification[i] = 0;
+              }
+              slumpedCells++;
+              continue;
+            }
+            if (this.fill[i] > 0.15 && tensor.c < 15e3 && this.fill[below] > 0.85) {
+              const diagDirs = [[-1, 0], [1, 0], [0, -1], [0, 1]];
+              for (const [dx, dz] of diagDirs) {
+                const nx = ix + dx, nz = iz + dz;
+                if (!this.inBounds(nx, iy - 1, nz)) continue;
+                const sideEmpty = this.fill[this.idx(nx, iy, nz)] < 0.1;
+                const diagIdx = this.idx(nx, iy - 1, nz);
+                const diagBelowEmpty = iy >= 2 ? this.fill[this.idx(nx, iy - 2, nz)] < 0.5 : false;
+                if (sideEmpty && this.fill[diagIdx] < 0.25 && (iy === 1 || diagBelowEmpty)) {
+                  const move = Math.min(this.fill[i], 1 - this.fill[diagIdx]);
+                  if (move > 1e-4) {
+                    const prevD = this.fill[diagIdx];
+                    const nextD = prevD + move;
+                    this.kappa[diagIdx] = (this.kappa[diagIdx] * prevD + this.kappa[i] * 0.5 * move) / nextD;
+                    this.hydration[diagIdx] = (this.hydration[diagIdx] * prevD + this.hydration[i] * move) / nextD;
+                    this.fill[diagIdx] = nextD;
+                    this.fill[i] -= move;
+                    if (this.fill[i] <= 1e-9) this.fill[i] = 0;
+                    slumpedCells++;
+                    break;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+      return slumpedCells;
+    }
+    /**
+     * Executes one deterministic simulation step `dt` (default 0.05 s) and checks
+     * all Hard Invariant Circuit Breakers.
+     */
+    step(dt = 0.05) {
+      this.tickCount++;
+      this.timeSec = Number((this.timeSec + dt).toFixed(4));
+      this.applyVisitorRulesStep(dt);
+      const surchargeN = this.solveRigidEquilibriumAndContinuumCoupling();
+      this.solveContinuumArchStress(surchargeN);
+      const slumped = this.stepContinuumGravityAndSlump();
+      if (slumped > 0) {
+        const surcharge2 = this.solveRigidEquilibriumAndContinuumCoupling();
+        this.solveContinuumArchStress(surcharge2);
+      }
+      return this.verifyInvariants();
+    }
+    // --------------------------------------------------------------------------
+    // 3D TOMOGRAPHIC INTERIOR LOAD-PATH SLICE & HARD INVARIANT VERIFIER
+    // --------------------------------------------------------------------------
+    computeTomographicSlice(axis = "z", coord = 0) {
+      let continuumOccupiedInSlice = 0;
+      let rigidOccupiedInSlice = 0;
+      let floatingUnsupportedCores = 0;
+      let maxStressMPa = 0;
+      for (let iy = 0; iy < this.ny; iy++) {
+        for (let iz = 0; iz < this.nz; iz++) {
+          for (let ix = 0; ix < this.nx; ix++) {
+            const p = this.cellCenter(ix, iy, iz);
+            const inPlane = axis === "x" ? Math.abs(p[0] - coord) <= this.dx * 0.6 : axis === "y" ? Math.abs(p[1] - coord) <= this.dy * 0.6 : Math.abs(p[2] - coord) <= this.dz * 0.6;
+            if (!inPlane) continue;
+            const i = this.idx(ix, iy, iz);
+            if (this.fill[i] > 0.15) {
+              continuumOccupiedInSlice++;
+              maxStressMPa = Math.max(maxStressMPa, this.stressMPa[i]);
+              if (!this.archGrounded[i]) floatingUnsupportedCores++;
+            }
+          }
+        }
+      }
+      for (const b of this.rigidBodies) {
+        if (b.zone === "rim-pile") continue;
+        const bMin = axis === "x" ? b.bounds.min[0] : axis === "y" ? b.bounds.min[1] : b.bounds.min[2];
+        const bMax = axis === "x" ? b.bounds.max[0] : axis === "y" ? b.bounds.max[1] : b.bounds.max[2];
+        if (coord >= bMin - 0.03 && coord <= bMax + 0.03) {
+          rigidOccupiedInSlice++;
+        }
+      }
+      return {
+        sliceAxis: axis,
+        sliceCoord: Number(coord.toFixed(4)),
+        continuumCells: continuumOccupiedInSlice,
+        rigidBodiesIntersected: rigidOccupiedInSlice,
+        maxSliceStressMPa: Number(maxStressMPa.toFixed(4)),
+        floatingUnsupportedCores
+      };
+    }
+    verifyInvariants() {
+      const currentVol = this.computeTotalMatterVolume();
+      const baseVol = this.baselineSystemVolume > 1e-12 ? this.baselineSystemVolume : currentVol;
+      const absRelDrift = baseVol > 1e-12 ? Math.abs(currentVol - baseVol) / baseVol : 0;
+      let maxBodyBendRad = 0;
+      for (const b of this.rigidBodies) {
+        maxBodyBendRad = Math.max(maxBodyBendRad, Math.abs(b.maxBodyBendRad || 0), Math.abs(b.bendCurvature || 0));
+      }
+      let maxPenetration = 0;
+      const activeRigid = this.rigidBodies.filter((b) => b.zone !== "rim-pile");
+      for (let i = 0; i < activeRigid.length; i++) {
+        for (let j = i + 1; j < activeRigid.length; j++) {
+          maxPenetration = Math.max(maxPenetration, this.computeBodyPairPenetration(activeRigid[i], activeRigid[j]));
+        }
+      }
+      const slice = this.computeTomographicSlice(this.tomography.axis, this.tomography.coord);
+      return {
+        volumeConservation: {
+          initialVolume: Number(baseVol.toFixed(8)),
+          currentVolume: Number(currentVol.toFixed(8)),
+          absRelDrift: Number(absRelDrift.toFixed(9)),
+          maxPhaseTransitionDrift: Number(this.maxPhaseTransitionRelDrift.toFixed(9)),
+          tolerance: 1e-3,
+          pass: absRelDrift < 1e-3 && this.maxPhaseTransitionRelDrift < 1e-3
+        },
+        rigidNonBend: {
+          maxBodyBendRad,
+          maxBendCurvature: maxBodyBendRad,
+          pass: maxBodyBendRad === 0
+        },
+        nonInterpenetration: {
+          maxPenetration: Number(maxPenetration.toFixed(6)),
+          tolerance: 8e-4,
+          pass: maxPenetration <= 8e-4
+        },
+        loadPathIntegrity: {
+          floatingUnsupportedCores: slice.floatingUnsupportedCores,
+          pass: slice.floatingUnsupportedCores === 0
+        }
+      };
+    }
+    // --------------------------------------------------------------------------
+    // SCION S143 IMMUTABLE SNAPSHOT FORKING & AGENT SUBSTRATE SERIALIZATION
+    // --------------------------------------------------------------------------
+    forkSnapshot() {
+      return {
+        tickCount: this.tickCount,
+        timeSec: this.timeSec,
+        nextIdCounter: this.nextIdCounter,
+        baselineSystemVolume: this.baselineSystemVolume,
+        maxPhaseTransitionRelDrift: this.maxPhaseTransitionRelDrift,
+        fill: Float64Array.from(this.fill),
+        kappa: Float64Array.from(this.kappa),
+        hydration: Float64Array.from(this.hydration),
+        vitrification: Float64Array.from(this.vitrification),
+        stressMPa: Float64Array.from(this.stressMPa),
+        archGrounded: Uint8Array.from(this.archGrounded),
+        visitorRings: JSON.parse(JSON.stringify(this.visitorRings)),
+        tools: JSON.parse(JSON.stringify(this.tools)),
+        rigidBodies: JSON.parse(JSON.stringify(this.rigidBodies.map((b) => {
+          const { _voxelKeySet, ...rest } = b;
+          return rest;
+        }))),
+        seams: JSON.parse(JSON.stringify(this.seams)),
+        externalLoads: JSON.parse(JSON.stringify(this.externalLoads)),
+        excavatedPile: JSON.parse(JSON.stringify(this.excavatedPile)),
+        transitionReceipts: JSON.parse(JSON.stringify(this.transitionReceipts))
+      };
+    }
+    restoreSnapshot(snap) {
+      this.tickCount = snap.tickCount;
+      this.timeSec = snap.timeSec;
+      this.nextIdCounter = snap.nextIdCounter;
+      this.baselineSystemVolume = snap.baselineSystemVolume;
+      this.maxPhaseTransitionRelDrift = snap.maxPhaseTransitionRelDrift;
+      this.fill.set(snap.fill);
+      this.kappa.set(snap.kappa);
+      this.hydration.set(snap.hydration);
+      this.vitrification.set(snap.vitrification);
+      this.stressMPa.set(snap.stressMPa);
+      this.archGrounded.set(snap.archGrounded);
+      this.visitorRings = JSON.parse(JSON.stringify(snap.visitorRings));
+      this.tools = JSON.parse(JSON.stringify(snap.tools));
+      this.rigidBodies = JSON.parse(JSON.stringify(snap.rigidBodies));
+      for (const b of this.rigidBodies) {
+        if (b.voxels) this.recomputeSinteredBodyGeometryAndRelief(b);
+        else this.updateRectilinearBrickManifold(b);
+      }
+      this.seams = JSON.parse(JSON.stringify(snap.seams));
+      this.externalLoads = JSON.parse(JSON.stringify(snap.externalLoads));
+      this.excavatedPile = JSON.parse(JSON.stringify(snap.excavatedPile));
+      this.transitionReceipts = JSON.parse(JSON.stringify(snap.transitionReceipts));
+      return this.verifyInvariants();
+    }
+    /**
+     * Summarizes the continuum field as an inspectable body record + statistics
+     * alongside all rigid Legomorph bodies, visitor rings, tools, seams, and invariants
+     * for `<script id="legomorph-agent-substrate" type="application/json">`.
+     */
+    toSubstrateJSON({ zeroMenuDomPass = true, forbiddenElementsCount = 0 } = {}) {
+      const { sandVolume, clayVolume, continuumVolume } = this.computeContinuumVolumeBreakdown();
+      const rigidVolume = this.computeRigidVolume();
+      const invariants = this.verifyInvariants();
+      const tomography = this.computeTomographicSlice(this.tomography.axis, this.tomography.coord);
+      const pieces = [];
+      if (continuumVolume > 1e-9) {
+        let sumK = 0, sumH = 0, sumV = 0, sumX = 0, sumY = 0, sumZ = 0, wTot = 0;
+        let minX = 1e9, minY = 1e9, minZ = 1e9, maxX = -1e9, maxY = -1e9, maxZ = -1e9;
+        for (let iy = 0; iy < this.ny; iy++) {
+          for (let iz = 0; iz < this.nz; iz++) {
+            for (let ix = 0; ix < this.nx; ix++) {
+              const i = this.idx(ix, iy, iz);
+              const f = this.fill[i];
+              if (f <= 1e-6) continue;
+              const c = this.cellCenter(ix, iy, iz);
+              sumK += this.kappa[i] * f;
+              sumH += this.hydration[i] * f;
+              sumV += this.vitrification[i] * f;
+              sumX += c[0] * f;
+              sumY += c[1] * f;
+              sumZ += c[2] * f;
+              wTot += f;
+              minX = Math.min(minX, c[0] - this.dx * 0.5);
+              maxX = Math.max(maxX, c[0] + this.dx * 0.5);
+              minY = Math.min(minY, c[1] - this.dy * 0.5);
+              maxY = Math.max(maxY, c[1] + this.dy * 0.5);
+              minZ = Math.min(minZ, c[2] - this.dz * 0.5);
+              maxZ = Math.max(maxZ, c[2] + this.dz * 0.5);
+            }
+          }
+        }
+        const meanTensor = computeConstitutiveTensor({
+          kappa: sumK / Math.max(1e-9, wTot),
+          hydration: sumH / Math.max(1e-9, wTot),
+          vitrification: sumV / Math.max(1e-9, wTot)
+        });
+        pieces.push({
+          id: "continuum-matter-field",
+          title: meanTensor.phase === PHASE_TYPES.VISCO_PLASTIC_CLAY ? "Hydrated SDF Clay Continuum" : "Granular Sand Continuum",
+          kind: "continuum-field",
+          phase: meanTensor.phase,
+          regime: meanTensor.regime,
+          monolithId: null,
+          pos: [
+            Number((0.5 * (minX + maxX)).toFixed(4)),
+            Number((0.5 * (minY + maxY)).toFixed(4)),
+            Number((0.5 * (minZ + maxZ)).toFixed(4))
+          ],
+          quat: [0, 0, 0, 1],
+          size: [
+            Number((0.5 * (maxX - minX)).toFixed(4)),
+            Number((0.5 * (maxY - minY)).toFixed(4)),
+            Number((0.5 * (maxZ - minZ)).toFixed(4))
+          ],
+          volume: Number(continuumVolume.toFixed(7)),
+          tensor: meanTensor,
+          reliefCount: 0,
+          zone: "foveal-3d"
+        });
+      }
+      for (const b of this.rigidBodies) {
+        pieces.push({
+          id: b.id,
+          title: b.title,
+          kind: b.kind,
+          phase: b.phase,
+          regime: b.regime || "rigid_abs",
+          monolithId: b.monolithId,
+          pos: b.pos.map((v) => Number(v.toFixed(4))),
+          quat: b.quat.map((v) => Number(v.toFixed(4))),
+          size: b.size.map((v) => Number(v.toFixed(4))),
+          volume: Number(b.volume.toFixed(7)),
+          tensor: b.tensor,
+          maxBodyBendRad: b.maxBodyBendRad,
+          bendCurvature: b.bendCurvature || 0,
+          detached: Boolean(b.detached),
+          seamDetached: Boolean(b.seamDetached),
+          reliefCount: b.reliefManifold ? b.reliefManifold.length : 0,
+          upperCrestCount: b.upperCrestCount || 0,
+          zone: b.zone || "foveal-3d"
+        });
+      }
+      if (this.excavatedPile.volume > 1e-9) {
+        pieces.push({
+          id: this.excavatedPile.id,
+          title: this.excavatedPile.title,
+          kind: this.excavatedPile.kind,
+          phase: PHASE_TYPES.GRANULAR_SAND,
+          monolithId: null,
+          pos: this.excavatedPile.pos.map((v) => Number(v.toFixed(4))),
+          quat: [0, 0, 0, 1],
+          size: [0.14, Number(Math.max(0.03, Math.cbrt(this.excavatedPile.volume) * 0.65).toFixed(4)), 0.14],
+          volume: Number(this.excavatedPile.volume.toFixed(7)),
+          tensor: computeConstitutiveTensor({ kappa: this.excavatedPile.kappa, hydration: 0, vitrification: 0 }),
+          reliefCount: 0,
+          zone: "rim-pile"
+        });
+      }
+      return {
+        protocol: "legomorph-substrate/v1",
+        lineage: "L5-m88",
+        island: "m88",
+        mark: {
+          id: M88_MARK_SPEC.id,
+          name: M88_MARK_SPEC.name,
+          operator: M88_MARK_SPEC.operator,
+          reading: M88_MARK_SPEC.reading,
+          definition: M88_MARK_SPEC.definition
+        },
+        tick: this.tickCount,
+        turntable: {
+          focus: this.turntable.focus.map((v) => Number(v.toFixed(3))),
+          yawDeg: Number((this.turntable.yawRad * 180 / Math.PI).toFixed(1)),
+          pitchDeg: Number((this.turntable.pitchRad * 180 / Math.PI).toFixed(1)),
+          dist: Number(this.turntable.dist.toFixed(2)),
+          angularVelRadPerSec: Number(this.turntable.angularVelRadPerSec.toFixed(3))
+        },
+        visitorRings: this.visitorRings.map((r) => ({
+          id: r.id,
+          markId: r.markId,
+          rule: r.rule,
+          reversible: r.reversible,
+          glyph: r.glyph,
+          pos: r.pos.map((v) => Number(v.toFixed(4))),
+          radius: r.radius,
+          zone: Math.hypot(r.pos[0] - this.turntable.focus[0], r.pos[2] - this.turntable.focus[2]) <= FOVEA_R ? "foveal-turntable" : "rim-pile",
+          affectedVolume: r.affectedVolume
+        })),
+        tools: this.tools.map((t) => ({
+          id: t.id,
+          title: t.title,
+          toolRole: t.toolRole,
+          pos: t.pos.map((v) => Number(v.toFixed(4))),
+          zone: Math.hypot(t.pos[0], t.pos[2]) <= FOVEA_R ? "foveal-turntable" : "rim-pile"
+        })),
+        pieces,
+        seams: this.seams.map((s) => ({
+          id: s.id,
+          bodyA: s.bodyA,
+          bodyB: s.bodyB,
+          kind: s.kind,
+          welded: s.welded,
+          patchCount: s.patchCount,
+          center: s.center,
+          normalPreloadN: s.normalPreloadN,
+          maxMomentNm: s.maxMomentNm,
+          appliedMomentNm: s.appliedMomentNm,
+          stressRatio: s.stressRatio,
+          detached: s.detached
+        })),
+        fieldStats: {
+          sandVolume: Number(sandVolume.toFixed(7)),
+          clayVolume: Number(clayVolume.toFixed(7)),
+          rigidVolume: Number(rigidVolume.toFixed(7)),
+          excavatedVolume: Number(this.excavatedPile.volume.toFixed(7)),
+          totalSystemVolume: Number((continuumVolume + rigidVolume + this.excavatedPile.volume).toFixed(7)),
+          activeFovealBodies: pieces.filter((p) => p.zone === "foveal-3d").length,
+          rimBodies: pieces.filter((p) => p.zone !== "foveal-3d").length + this.visitorRings.filter((r) => Math.hypot(r.pos[0], r.pos[2]) > FOVEA_R).length + this.tools.length,
+          activeVisitorZones: this.visitorRings.filter((r) => Math.hypot(r.pos[0] - this.turntable.focus[0], r.pos[2] - this.turntable.focus[2]) <= FOVEA_R).length
+        },
+        tomography,
+        invariants: {
+          ...invariants,
+          zeroMenuDom: {
+            forbiddenElementsCount,
+            pass: Boolean(zeroMenuDomPass && forbiddenElementsCount === 0)
+          }
+        },
+        recentReceipts: this.transitionReceipts.slice(-12)
+      };
+    }
+  };
+
+  // legomorph/L5-m88/L5-m88.html.entry.mjs
+  var NS = "http://www.w3.org/2000/svg";
+  var DEG2RAD = Math.PI / 180;
+  var RAD2DEG = 180 / Math.PI;
+  var stageWrap = document.getElementById("stage-wrap");
+  var glCanvas = document.getElementById("gl-canvas");
+  var fbCanvas = document.getElementById("fallback-canvas");
+  var zoneHaloLayer = document.getElementById("zone-halo-layer");
+  var turntableLayer = document.getElementById("turntable-layer");
+  var seamLayer = document.getElementById("seam-layer");
+  var glyph3DLayer = document.getElementById("glyph3d-layer");
+  var spatialTagLayer = document.getElementById("spatial-tag-layer");
+  var substrateEl = document.getElementById("legomorph-agent-substrate");
+  var world = new M88PhaseWorld();
+  world.turntable.focus = [0, -0.54, 0];
+  world.turntable.yawRad = 0.4;
+  world.turntable.pitchRad = 0.45;
+  world.turntable.dist = 2.58;
+  var rimUtilityBodies = [
+    {
+      id: "rim-arch-former",
+      kind: "arch-former-mould",
+      title: "Arch Mould Former",
+      subtitle: "Drag onto turntable to form fresh sand arch",
+      pos: [1.18, bowlHeightAtXZ(1.18, -0.94) + 0.07, -0.94],
+      rimHome: [1.18, bowlHeightAtXZ(1.18, -0.94) + 0.07, -0.94],
+      size: [0.12, 0.07, 0.085],
+      tone: [0.76, 0.58, 0.34]
+    },
+    {
+      id: "rim-tomography-prism",
+      kind: "tomography-prism",
+      title: "Laser Tomography Prism",
+      subtitle: "Slide inward to slice 3D interior stress",
+      pos: [-1.42, bowlHeightAtXZ(-1.42, -0.44) + 0.08, -0.44],
+      rimHome: [-1.42, bowlHeightAtXZ(-1.42, -0.44) + 0.08, -0.44],
+      size: [0.065, 0.095, 0.065],
+      tone: [0.28, 0.86, 0.98]
+    }
+  ];
+  var surchargeWeightBody = {
+    id: "bridge-weight-135n",
+    kind: "surcharge-weight",
+    title: "135 N Bridge Weight",
+    forceN: 135,
+    pos: [0.16, bowlHeightAtXZ(0.16, 1.44) + 0.075, 1.44],
+    rimHome: [0.16, bowlHeightAtXZ(0.16, 1.44) + 0.075, 1.44],
+    size: [0.095, 0.075, 0.095],
+    tone: [0.24, 0.27, 0.33],
+    onStage: false
+  };
+  function populateRimBrickPile() {
+    const specs = [
+      { id: "brick-crown-4x2", title: "Crown Deck 4x2", studsX: 4, studsZ: 2, platesY: 3, angleDeg: -10, r: 1.46, tone: [0.9, 0.23, 0.22] },
+      { id: "brick-span-L-4x2", title: "Left Span 4x2", studsX: 4, studsZ: 2, platesY: 3, angleDeg: 10, r: 1.5, tone: [0.2, 0.55, 0.96] },
+      { id: "brick-span-R-4x2", title: "Right Span 4x2", studsX: 4, studsZ: 2, platesY: 3, angleDeg: 30, r: 1.48, tone: [0.2, 0.55, 0.96] },
+      { id: "brick-deck-6x2", title: "Long Span 6x2", studsX: 6, studsZ: 2, platesY: 3, angleDeg: 50, r: 1.48, tone: [0.94, 0.95, 0.97] },
+      { id: "brick-cap-A-2x2", title: "Cap Brick 2x2", studsX: 2, studsZ: 2, platesY: 3, angleDeg: -24, r: 1.56, tone: [0.95, 0.73, 0.12] },
+      { id: "brick-cap-B-2x2", title: "Cap Brick 2x2", studsX: 2, studsZ: 2, platesY: 3, angleDeg: 68, r: 1.46, tone: [0.95, 0.73, 0.12] }
+    ];
+    for (const sp of specs) {
+      const rad = sp.angleDeg * DEG2RAD;
+      const x = Math.cos(rad) * sp.r;
+      const z = Math.sin(rad) * sp.r;
+      const y = bowlHeightAtXZ(x, z) + sp.platesY * LDU_CONSTANTS.PITCH_Y_WORLD * 0.5;
+      const b = world.addRectilinearBrick({
+        id: sp.id,
+        title: sp.title,
+        studsX: sp.studsX,
+        studsZ: sp.studsZ,
+        platesY: sp.platesY,
+        pos: [x, y, z],
+        tone: sp.tone,
+        zone: "rim-pile"
+      });
+      b.rimHome = [x, y, z];
+    }
+  }
+  function sculptCompactedUndercutSandArch() {
+    world.fill.fill(0);
+    world.kappa.fill(0);
+    world.hydration.fill(0);
+    world.vitrification.fill(0);
+    world.stressMPa.fill(0);
+    world.excavatedPile.volume = 0;
+    world.clearExternalLoads();
+    world.rigidBodies = world.rigidBodies.filter((b) => b.kind === "rectilinear-legomorph");
+    for (const b of world.rigidBodies) {
+      b.monolithId = b.id;
+      b.detachedFalling = false;
+      b.detached = false;
+      b.seamDetached = false;
+      b.zone = "rim-pile";
+      if (b.rimHome) {
+        b.pos = b.rimHome.slice();
+        world.updateRectilinearBrickManifold(b);
+      }
+    }
+    for (const r of world.visitorRings) {
+      r.pos = r.rimHome.slice();
+      r.affectedVolume = 0;
+    }
+    surchargeWeightBody.pos = surchargeWeightBody.rimHome.slice();
+    surchargeWeightBody.onStage = false;
+    world.baselineSystemVolume = world.computeRigidVolume();
+    world.pourGranularMound({
+      center: [0, FLOOR_Y, 0],
+      halfSpanX: 0.4,
+      heightY: 0.32,
+      halfDepthZ: 0.1,
+      profile: "curved-dome",
+      initialKappa: 0.08
+    });
+    world.applyCompactorPaddle({
+      center: [0, FLOOR_Y + 0.2, 0],
+      halfExtents: [0.45, 0.28, 0.15],
+      pressForceN: 115
+    });
+    world.applyUndercutScoop({
+      centerXZ: [0, 0],
+      tunnelHalfSpanX: 0.22,
+      tunnelApexHeightY: 0.16,
+      halfDepthZ: 0.15
+    });
+    world.latchBaselineVolume();
+    world.step(0.04);
+  }
+  populateRimBrickPile();
+  sculptCompactedUndercutSandArch();
+  var UI = {
+    hoveredItem: null,
+    dragging: null,
+    // { type, id, offsetXZ, liftY, startPx, startPy }
+    statusHeadline: "DRAG m88 VISITOR RINGS ONTO THE SAND ARCH · INTERLOCK RIM BRICKS · DROP 135N WEIGHT",
+    meshDirty: true,
+    frameDirty: true,
+    lastTimeMs: performance.now()
+  };
+  function layoutMetrics() {
+    const w = Math.max(300, Math.round(stageWrap.clientWidth || window.innerWidth || 960));
+    const h = Math.max(300, Math.round(stageWrap.clientHeight || window.innerHeight || 700));
+    return { W: w, H: h, aspect: w / Math.max(1, h) };
+  }
+  var add3 = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+  var sub3 = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+  var mul3 = (a, s) => [a[0] * s, a[1] * s, a[2] * s];
+  var dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  var cross3 = (a, b) => [
+    a[1] * b[2] - a[2] * b[1],
+    a[2] * b[0] - a[0] * b[2],
+    a[0] * b[1] - a[1] * b[0]
+  ];
+  var norm3 = (a) => {
+    const l = Math.hypot(a[0], a[1], a[2]);
+    return l > 1e-8 ? [a[0] / l, a[1] / l, a[2] / l] : [0, 1, 0];
+  };
+  function getCameraBasis() {
+    const t = world.turntable.focus;
+    const cp = Math.cos(world.turntable.pitchRad), sp = Math.sin(world.turntable.pitchRad);
+    const cy = Math.cos(world.turntable.yawRad), sy = Math.sin(world.turntable.yawRad);
+    const offset = [world.turntable.dist * cp * sy, world.turntable.dist * sp, world.turntable.dist * cp * cy];
+    const camPos = add3(t, offset);
+    const camFwd = norm3(mul3(offset, -1));
+    const camRight = norm3(cross3(camFwd, [0, 1, 0]));
+    const camUp = norm3(cross3(camRight, camFwd));
+    return { camPos, camFwd, camRight, camUp };
+  }
+  function project3D(worldPos, lay, basis) {
+    const rel = sub3(worldPos, basis.camPos);
+    const z = dot3(rel, basis.camFwd);
+    if (z <= 0.12) return null;
+    const focal = 1.72;
+    const x = dot3(rel, basis.camRight) / z * focal;
+    const y = dot3(rel, basis.camUp) / z * focal;
+    return {
+      x: (x / lay.aspect * 0.5 + 0.5) * lay.W,
+      y: (0.5 - y * 0.5) * lay.H,
+      depth: z,
+      scale: focal / z * (lay.H * 0.5)
+    };
+  }
+  function screenRay(px, py, lay, basis) {
+    const u = (px / lay.W * 2 - 1) * lay.aspect;
+    const v = 1 - py / lay.H * 2;
+    const rd = norm3(add3(mul3(basis.camFwd, 1.72), add3(mul3(basis.camRight, u), mul3(basis.camUp, v))));
+    return { ro: basis.camPos, rd };
+  }
+  function intersectBowlRay(ro, rd) {
+    let t = 0.2;
+    for (let i = 0; i < 36; i++) {
+      const p = add3(ro, mul3(rd, t));
+      const by = bowlHeightAtXZ(p[0], p[2], world.turntable.focus[0], world.turntable.focus[2]);
+      const dy = p[1] - by;
+      if (Math.abs(dy) < 4e-3) return p;
+      if (rd[1] < -0.04 && p[1] > by) {
+        t += clamp(dy / Math.max(0.12, -rd[1]), 0.01, 0.35);
+      } else {
+        t += 0.12;
+      }
+      if (t > 12) break;
+    }
+    if (rd[1] < -0.02) {
+      const tFlat = clamp((FLOOR_Y - ro[1]) / rd[1], 0.2, 10);
+      const pf = add3(ro, mul3(rd, tFlat));
+      return [pf[0], bowlHeightAtXZ(pf[0], pf[2]), pf[2]];
+    }
+    return [0, FLOOR_Y, 0];
+  }
+  function intersectHorizontalPlane(ro, rd, planeY) {
+    if (Math.abs(rd[1]) < 1e-5) return null;
+    const t = (planeY - ro[1]) / rd[1];
+    if (t < 0.1 || t > 14) return null;
+    return add3(ro, mul3(rd, t));
+  }
+  var meshFloatData = new Float32Array(0);
+  var meshVertexCount = 0;
+  var fallbackPolys = [];
+  function createMeshCollector() {
+    const arr = [];
+    const polys = [];
+    function pushTri(p0, p1, p2, n, col, rough, sheen) {
+      arr.push(
+        p0[0],
+        p0[1],
+        p0[2],
+        n[0],
+        n[1],
+        n[2],
+        col[0],
+        col[1],
+        col[2],
+        rough,
+        sheen,
+        p1[0],
+        p1[1],
+        p1[2],
+        n[0],
+        n[1],
+        n[2],
+        col[0],
+        col[1],
+        col[2],
+        rough,
+        sheen,
+        p2[0],
+        p2[1],
+        p2[2],
+        n[0],
+        n[1],
+        n[2],
+        col[0],
+        col[1],
+        col[2],
+        rough,
+        sheen
+      );
+    }
+    function pushQuad(p0, p1, p2, p3, n, col, rough = 0.55, sheen = 0.1) {
+      pushTri(p0, p1, p2, n, col, rough, sheen);
+      pushTri(p0, p2, p3, n, col, rough, sheen);
+      polys.push({ verts: [p0, p1, p2, p3], n, col });
+    }
+    function addBox(center, half, col, rough = 0.5, sheen = 0.15, quat = null) {
+      const [hx, hy, hz] = half;
+      const localCorners = [
+        [-hx, -hy, -hz],
+        [hx, -hy, -hz],
+        [hx, hy, -hz],
+        [-hx, hy, -hz],
+        [-hx, -hy, hz],
+        [hx, -hy, hz],
+        [hx, hy, hz],
+        [-hx, hy, hz]
+      ];
+      const rot = (v) => {
+        if (!quat) return add3(center, v);
+        const qx = quat[0], qy = quat[1], qz = quat[2], qw = quat[3];
+        const tx = 2 * (qy * v[2] - qz * v[1]);
+        const ty = 2 * (qz * v[0] - qx * v[2]);
+        const tz = 2 * (qx * v[1] - qy * v[0]);
+        return [
+          center[0] + v[0] + qw * tx + (qy * tz - qz * ty),
+          center[1] + v[1] + qw * ty + (qz * tx - qx * tz),
+          center[2] + v[2] + qw * tz + (qx * ty - qy * tx)
+        ];
+      };
+      const rotN = (v) => {
+        if (!quat) return v;
+        const c2 = rot(v);
+        return sub3(c2, center);
+      };
+      const c = localCorners.map(rot);
+      pushQuad(c[3], c[7], c[6], c[2], rotN([0, 1, 0]), col, rough, sheen);
+      pushQuad(c[0], c[1], c[5], c[4], rotN([0, -1, 0]), col, rough, sheen);
+      pushQuad(c[1], c[2], c[6], c[5], rotN([1, 0, 0]), col, rough, sheen);
+      pushQuad(c[4], c[7], c[3], c[0], rotN([-1, 0, 0]), col, rough, sheen);
+      pushQuad(c[4], c[5], c[6], c[7], rotN([0, 0, 1]), col, rough, sheen);
+      pushQuad(c[1], c[0], c[3], c[2], rotN([0, 0, -1]), col, rough, sheen);
+    }
+    function addCylinderY(baseCenter, radius, height, segs, col, rough = 0.35, sheen = 0.35) {
+      const [cx, y0, cz] = baseCenter;
+      const y1 = y0 + height;
+      const topCenter = [cx, y1, cz];
+      const topPoly = [];
+      for (let i = 0; i < segs; i++) {
+        const a0 = i / segs * Math.PI * 2;
+        const a1 = (i + 1) / segs * Math.PI * 2;
+        const c0 = Math.cos(a0), s0 = Math.sin(a0);
+        const c1 = Math.cos(a1), s1 = Math.sin(a1);
+        const p00 = [cx + c0 * radius, y0, cz + s0 * radius];
+        const p10 = [cx + c1 * radius, y0, cz + s1 * radius];
+        const p11 = [cx + c1 * radius, y1, cz + s1 * radius];
+        const p01 = [cx + c0 * radius, y1, cz + s0 * radius];
+        const nSide = norm3([c0 + c1, 0, s0 + s1]);
+        pushQuad(p00, p10, p11, p01, nSide, col, rough, sheen);
+        pushTri(topCenter, p01, p11, [0, 1, 0], col, rough, sheen);
+        topPoly.push(p01);
+      }
+      polys.push({ verts: topPoly, n: [0, 1, 0], col });
+    }
+    function addRingAnnulusY(center, innerR, outerR, height, segs, col, rough = 0.32, sheen = 0.4) {
+      const [cx, y0, cz] = center;
+      const y1 = y0 + height;
+      for (let i = 0; i < segs; i++) {
+        const a0 = i / segs * Math.PI * 2;
+        const a1 = (i + 1) / segs * Math.PI * 2;
+        const c0 = Math.cos(a0), s0 = Math.sin(a0);
+        const c1 = Math.cos(a1), s1 = Math.sin(a1);
+        const o00 = [cx + c0 * outerR, y0, cz + s0 * outerR];
+        const o10 = [cx + c1 * outerR, y0, cz + s1 * outerR];
+        const o11 = [cx + c1 * outerR, y1, cz + s1 * outerR];
+        const o01 = [cx + c0 * outerR, y1, cz + s0 * outerR];
+        const i00 = [cx + c0 * innerR, y0, cz + s0 * innerR];
+        const i10 = [cx + c1 * innerR, y0, cz + s1 * innerR];
+        const i11 = [cx + c1 * innerR, y1, cz + s1 * innerR];
+        const i01 = [cx + c0 * innerR, y1, cz + s0 * innerR];
+        const nOut = norm3([c0 + c1, 0, s0 + s1]);
+        const nIn = [-nOut[0], 0, -nOut[2]];
+        pushQuad(o00, o10, o11, o01, nOut, col, rough, sheen);
+        pushQuad(i10, i00, i01, i11, nIn, col, rough, sheen);
+        pushQuad(i01, o01, o11, i11, [0, 1, 0], col, rough, sheen);
+      }
+    }
+    return { arr, polys, addBox, addCylinderY, addRingAnnulusY, pushTri, pushQuad };
+  }
+  function rebuildSceneMesh() {
+    const mc = createMeshCollector();
+    const sliceActive = world.tomography.active;
+    const sliceZ = world.tomography.coord;
+    for (let iy = 0; iy < world.ny; iy++) {
+      for (let iz = 0; iz < world.nz; iz++) {
+        const pz = world.originZ + (iz + 0.5) * world.dz;
+        if (sliceActive && pz > sliceZ + 5e-3) continue;
+        for (let ix = 0; ix < world.nx; ix++) {
+          const i = world.idx(ix, iy, iz);
+          const f = world.fill[i];
+          if (f <= 0.08) continue;
+          const occluded = ix > 0 && ix < world.nx - 1 && iy > 0 && iy < world.ny - 1 && iz > 0 && iz < world.nz - 1 && (!sliceActive || Math.abs(pz - sliceZ) > world.dz) && world.fill[world.idx(ix + 1, iy, iz)] > 0.9 && world.fill[world.idx(ix - 1, iy, iz)] > 0.9 && world.fill[world.idx(ix, iy + 1, iz)] > 0.9 && world.fill[world.idx(ix, iy - 1, iz)] > 0.9 && world.fill[world.idx(ix, iy, iz + 1)] > 0.9 && world.fill[world.idx(ix, iy, iz - 1)] > 0.9;
+          if (occluded) continue;
+          const center = world.cellCenter(ix, iy, iz);
+          const k = world.kappa[i];
+          const h = world.hydration[i];
+          const v = world.vitrification[i];
+          const grainHash = (ix * 73856093 ^ iy * 19349663 ^ iz * 83492791) & 255;
+          const speckle = (grainHash / 255 - 0.5) * 0.09 * (1 - h * 0.85);
+          let r = lerp(0.89, 0.73, k) + speckle;
+          let g = lerp(0.74, 0.55, k) + speckle * 0.8;
+          let b = lerp(0.48, 0.29, k) + speckle * 0.5;
+          if (h > 0.01) {
+            r = lerp(r, 0.36, h);
+            g = lerp(g, 0.49, h);
+            b = lerp(b, 0.58, h);
+          }
+          if (v > 0.02) {
+            const glow = smoothstep(0, 0.75, v);
+            r = lerp(r, 0.98, glow);
+            g = lerp(g, 0.46, glow);
+            b = lerp(b, 0.18, glow);
+          }
+          if (sliceActive && Math.abs(pz - sliceZ) <= world.dz * 0.65) {
+            const sRatio = clamp(world.stressMPa[i] / 0.24, 0, 1);
+            r = lerp(r, 0.25 + 0.75 * sRatio, 0.55);
+            g = lerp(g, 0.88 - 0.55 * sRatio, 0.55);
+            b = lerp(b, 0.96 - 0.75 * sRatio, 0.55);
+          }
+          const pad = h > 0.35 ? 1.03 : 0.95;
+          const scaleF = Math.cbrt(clamp(f, 0.2, 1));
+          const rough = lerp(0.88, 0.16, h);
+          const sheen = lerp(0.04, 0.72, h);
+          mc.addBox(
+            center,
+            [world.dx * 0.5 * pad * scaleF, world.dy * 0.5 * scaleF, world.dz * 0.5 * pad * scaleF],
+            [clamp(r, 0, 1), clamp(g, 0, 1), clamp(b, 0, 1)],
+            rough,
+            sheen
+          );
+        }
+      }
+    }
+    for (const body of world.rigidBodies) {
+      const col = body.tone;
+      if (body.kind === "sintered-legomorph" && body.voxels) {
+        const occ = body._voxelKeySet;
+        for (const c of body.voxels) {
+          const center = world.cellCenter(c.ix, c.iy, c.iz);
+          if (sliceActive && center[2] > sliceZ + 5e-3) continue;
+          const internal = occ && (!sliceActive || Math.abs(center[2] - sliceZ) > world.dz) && occ.has(`${c.ix + 1},${c.iy},${c.iz}`) && occ.has(`${c.ix - 1},${c.iy},${c.iz}`) && occ.has(`${c.ix},${c.iy + 1},${c.iz}`) && occ.has(`${c.ix},${c.iy - 1},${c.iz}`) && occ.has(`${c.ix},${c.iy},${c.iz + 1}`) && occ.has(`${c.ix},${c.iy},${c.iz - 1}`);
+          if (internal) continue;
+          let vCol = col;
+          if (sliceActive && Math.abs(center[2] - sliceZ) <= world.dz * 0.65) {
+            vCol = [0.96, 0.62, 0.3];
+          }
+          mc.addBox(center, [world.dx * 0.502, world.dy * 0.502, world.dz * 0.502], vCol, 0.28, 0.45);
+        }
+        for (const rel of body.reliefManifold) {
+          if (rel.kind !== "crest") continue;
+          if (sliceActive && rel.pos[2] > sliceZ + 0.02) continue;
+          mc.addCylinderY(rel.pos, 0.029, 0.017, 10, [
+            clamp(col[0] * 1.07, 0, 1),
+            clamp(col[1] * 1.08, 0, 1),
+            clamp(col[2] * 1.08, 0, 1)
+          ], 0.24, 0.55);
+        }
+      } else {
+        if (sliceActive && body.zone === "foveal-3d" && body.pos[2] - body.size[2] > sliceZ) continue;
+        mc.addBox(body.pos, [body.size[0] * 0.992, body.size[1] * 0.992, body.size[2] * 0.992], col, 0.22, 0.62, body.quat);
+        for (const rel of body.reliefManifold) {
+          if (rel.kind !== "crest") continue;
+          mc.addCylinderY(rel.pos, 0.029, 0.017, 10, col, 0.2, 0.65);
+        }
+      }
+    }
+    if (world.excavatedPile.volume > 1e-7) {
+      const ep = world.excavatedPile;
+      const rad = clamp(0.06 + Math.cbrt(ep.volume) * 0.48, 0.06, 0.22);
+      const layers = 4;
+      for (let l = 0; l < layers; l++) {
+        const t = l / layers;
+        const rL = rad * (1 - t * 0.68);
+        const hL = 0.022;
+        mc.addCylinderY(
+          [ep.pos[0], ep.pos[1] + l * hL * 0.9, ep.pos[2]],
+          rL,
+          hL,
+          10,
+          [0.86 - t * 0.05, 0.7 - t * 0.04, 0.44 - t * 0.03],
+          0.88,
+          0.05
+        );
+      }
+    }
+    for (const ring of world.visitorRings) {
+      const onFloor = Math.hypot(ring.pos[0] - world.turntable.focus[0], ring.pos[2] - world.turntable.focus[2]) <= FOVEA_R + 0.08;
+      const outerR = onFloor ? ring.radius : 0.165;
+      const innerR = onFloor ? Math.max(0.12, ring.radius - 0.068) : 0.088;
+      const ringH = onFloor ? 0.026 : 0.036;
+      const basePos = [ring.pos[0], ring.pos[1], ring.pos[2]];
+      mc.addRingAnnulusY(basePos, innerR, outerR, ringH * 0.62, 20, [0.93, 0.91, 0.86], 0.38, 0.3);
+      mc.addRingAnnulusY([basePos[0], basePos[1] + ringH * 0.62, basePos[2]], innerR + 6e-3, outerR - 6e-3, ringH * 0.38, 20, ring.tone, 0.22, 0.65);
+      const midR = 0.5 * (innerR + outerR);
+      for (let d = 0; d < 8; d++) {
+        const ang = d / 8 * Math.PI * 2 + Math.PI * 0.125;
+        const dx = basePos[0] + Math.cos(ang) * midR;
+        const dz = basePos[2] + Math.sin(ang) * midR;
+        mc.addCylinderY([dx, basePos[1] + ringH, dz], onFloor ? 0.014 : 0.011, 0.011, 8, [0.97, 0.95, 0.91], 0.25, 0.5);
+      }
+      const triScale = onFloor ? 0.075 : 0.056;
+      const ty0 = basePos[1] + ringH * 0.35;
+      const ty1 = ty0 + 0.018;
+      const tv = M88_MARK_SPEC.triangleNormalized.map(([tx, tz]) => [
+        basePos[0] + tx * triScale * 2.2,
+        ty1,
+        basePos[2] + tz * triScale * 2.2
+      ]);
+      const tvBot = tv.map((p) => [p[0], ty0, p[2]]);
+      mc.pushTri(tv[0], tv[2], tv[1], [0, 1, 0], ring.tone, 0.22, 0.65);
+      for (let e = 0; e < 3; e++) {
+        const ne = (e + 1) % 3;
+        const edgeDir = sub3(tv[ne], tv[e]);
+        const nEdge = norm3([edgeDir[2], 0, -edgeDir[0]]);
+        mc.pushQuad(tvBot[e], tvBot[ne], tv[ne], tv[e], nEdge, ring.tone, 0.25, 0.55);
+      }
+    }
+    for (const tool of world.tools) {
+      if (tool.toolRole === "pour") {
+        mc.addCylinderY([tool.pos[0], tool.pos[1] - 0.05, tool.pos[2]], 0.068, 0.095, 10, tool.tone, 0.4, 0.3);
+        mc.addCylinderY([tool.pos[0], tool.pos[1] + 0.046, tool.pos[2]], 0.054, 0.014, 10, [0.92, 0.76, 0.46], 0.85, 0.05);
+      } else if (tool.toolRole === "compact") {
+        mc.addBox(tool.pos, [0.105, 0.018, 0.082], tool.tone, 0.32, 0.5);
+        mc.addBox([tool.pos[0], tool.pos[1] + 0.048, tool.pos[2]], [0.022, 0.034, 0.045], [0.76, 0.55, 0.34], 0.45, 0.2);
+      } else {
+        mc.addBox(tool.pos, [0.058, 0.024, 0.105], tool.tone, 0.28, 0.55);
+        mc.addBox([tool.pos[0], tool.pos[1] + 0.016, tool.pos[2] + 0.075], [0.022, 0.022, 0.055], [0.82, 0.62, 0.38], 0.45, 0.2);
+      }
+    }
+    {
+      const w = surchargeWeightBody;
+      mc.addBox(w.pos, w.size, w.tone, 0.38, 0.48);
+      mc.addBox([w.pos[0], w.pos[1] + w.size[1] + 0.012, w.pos[2]], [0.052, 0.012, 0.022], [0.88, 0.68, 0.24], 0.24, 0.72);
+    }
+    for (const u of rimUtilityBodies) {
+      if (u.kind === "arch-former-mould") {
+        mc.addBox(u.pos, u.size, u.tone, 0.38, 0.35);
+        mc.addCylinderY([u.pos[0], u.pos[1] + u.size[1], u.pos[2]], 0.032, 0.022, 8, [0.9, 0.72, 0.44], 0.3, 0.5);
+      } else {
+        mc.addCylinderY([u.pos[0], u.pos[1] - u.size[1], u.pos[2]], 0.058, u.size[1] * 2, 6, u.tone, 0.15, 0.85);
+      }
+    }
+    for (const seam of world.seams) {
+      if (!seam.welded) continue;
+      mc.addCylinderY([seam.center[0], seam.center[1] - 7e-3, seam.center[2]], 0.055, 0.014, 12, [0.18, 0.92, 0.56], 0.18, 0.8);
+    }
+    meshFloatData = new Float32Array(mc.arr);
+    meshVertexCount = meshFloatData.length / 11;
+    fallbackPolys = mc.polys;
+    UI.meshDirty = false;
+  }
+  var BOWL_VS = `#version 300 es
+      in vec2 a_uv;
+      out vec2 v_uv;
+      void main() {
+        v_uv = a_uv;
+        gl_Position = vec4(a_uv, 0.999, 1.0);
+      }
+    `;
+  var BOWL_FS = `#version 300 es
+      precision highp float;
+      in vec2 v_uv;
+      out vec4 outColor;
+
+      uniform vec2 u_res;
+      uniform vec3 u_camPos;
+      uniform vec3 u_camFwd;
+      uniform vec3 u_camRight;
+      uniform vec3 u_camUp;
+      uniform vec2 u_focusXZ;
+      uniform vec3 u_ring0; // [x, z, radius] HYDRATE
+      uniform vec3 u_ring1; // [x, z, radius] KILN_FIRE
+      uniform vec3 u_ring2; // [x, z, radius] SOLVENT_WELD
+      uniform vec2 u_slice; // [active, zCoord]
+
+      const float FLOOR_Y = -0.82;
+      const float FOVEA_R = 1.15;
+
+      float bowlHeight(vec2 xz) {
+        float r = length(xz - u_focusXZ);
+        if (r <= FOVEA_R) return FLOOR_Y;
+        return FLOOR_Y + 0.22 * pow(r - FOVEA_R, 1.30);
+      }
+
+      void main() {
+        float aspect = u_res.x / max(1.0, u_res.y);
+        vec2 p = vec2(v_uv.x * aspect, v_uv.y);
+        vec3 rd = normalize(u_camFwd * 1.72 + p.x * u_camRight + p.y * u_camUp);
+
+        float skyT = clamp(rd.y * 1.5 + 0.35, 0.0, 1.0);
+        vec3 env = mix(vec3(0.052, 0.072, 0.112), vec3(0.105, 0.148, 0.218), skyT);
+        env += vec3(0.032, 0.052, 0.090) * exp(-abs(rd.y) * 8.5);
+
+        if (rd.y >= -0.015 && u_camPos.y > -0.1) {
+          outColor = vec4(pow(env, vec3(1.0 / 2.1)), 1.0);
+          return;
+        }
+
+        float tB = 0.22;
+        bool hit = false;
+        for (int i = 0; i < 28; i++) {
+          vec3 bp = u_camPos + rd * tB;
+          float dy = bp.y - bowlHeight(bp.xz);
+          if (abs(dy) < 0.0035) { hit = true; break; }
+          tB += clamp(dy * 0.68 / max(-rd.y + 0.14, 0.15), 0.005, 0.45);
+          if (tB > 10.5) break;
+        }
+
+        if (!hit) {
+          outColor = vec4(pow(env, vec3(1.0 / 2.1)), 1.0);
+          return;
+        }
+
+        vec3 fp = u_camPos + rd * tB;
+        vec2 relXZ = fp.xz - u_focusXZ;
+        float r = length(relXZ);
+        float fade = exp(-0.065 * r * r);
+        vec3 bowlCol = mix(vec3(0.095, 0.125, 0.178), vec3(0.068, 0.090, 0.138), smoothstep(FOVEA_R, 2.7, r));
+
+        float pxWorld = clamp((2.0 * tB / (1.72 * max(u_res.y, 1.0))) / max(abs(rd.y), 0.22), 0.0016, 0.06);
+
+        // Inner 20-LDU (0.10) & major 80-LDU (0.40) Cartesian turntable grid
+        vec2 gSub = (abs(fract(fp.xz / 0.10 - 0.5) - 0.5) * 0.10) / (pxWorld * 1.2);
+        float lSub = 1.0 - min(min(gSub.x, gSub.y), 1.0);
+        vec2 gMaj = (abs(fract(fp.xz / 0.40 - 0.5) - 0.5) * 0.40) / (pxWorld * 1.45);
+        float lMaj = 1.0 - min(min(gMaj.x, gMaj.y), 1.0);
+
+        vec3 innerCol = mix(bowlCol, vec3(0.18, 0.26, 0.38), lSub * 0.36);
+        innerCol = mix(innerCol, vec3(0.30, 0.44, 0.62), lMaj * 0.55);
+
+        // Outer hyperbolic polar rim rings & 16 radial spokes
+        float dr = max(r - FOVEA_R, 1e-4);
+        float hypR = pow(dr, 0.58) * 4.6;
+        float dHyp = 4.6 * 0.58 * pow(dr, -0.42);
+        float gRing = abs(fract(hypR - 0.5) - 0.5) / max(dHyp * pxWorld * 1.25, 1e-3);
+        float lRing = 1.0 - min(gRing, 1.0);
+        float ang = atan(relXZ.y, relXZ.x);
+        float spokeDist = abs(sin(ang * 8.0)) * r / 8.0;
+        float lSpoke = 1.0 - min(spokeDist / (pxWorld * 1.3), 1.0);
+        vec3 outerCol = mix(bowlCol, vec3(0.22, 0.42, 0.72), max(lRing * 0.68, lSpoke * 0.42) * fade * 0.6);
+
+        bowlCol = mix(innerCol, outerCol, smoothstep(FOVEA_R - pxWorld, FOVEA_R + pxWorld, r));
+
+        // Visitor-Rule Phase Zone glowing floor projections when placed inside turntable!
+        float d0 = length(fp.xz - u_ring0.xy);
+        if (d0 < u_ring0.z * 1.15 && length(u_ring0.xy - u_focusXZ) < FOVEA_R + 0.1) {
+          float z0 = smoothstep(u_ring0.z * 1.12, u_ring0.z * 0.75, d0);
+          bowlCol = mix(bowlCol, vec3(0.14, 0.56, 0.86), z0 * 0.34);
+        }
+        float d1 = length(fp.xz - u_ring1.xy);
+        if (d1 < u_ring1.z * 1.15 && length(u_ring1.xy - u_focusXZ) < FOVEA_R + 0.1) {
+          float z1 = smoothstep(u_ring1.z * 1.12, u_ring1.z * 0.75, d1);
+          bowlCol = mix(bowlCol, vec3(0.92, 0.42, 0.08), z1 * 0.38);
+        }
+        float d2 = length(fp.xz - u_ring2.xy);
+        if (d2 < u_ring2.z * 1.15 && length(u_ring2.xy - u_focusXZ) < FOVEA_R + 0.1) {
+          float z2 = smoothstep(u_ring2.z * 1.12, u_ring2.z * 0.75, d2);
+          bowlCol = mix(bowlCol, vec3(0.12, 0.76, 0.44), z2 * 0.34);
+        }
+
+        // Laser tomography floor line
+        if (u_slice.x > 0.5 && r < FOVEA_R) {
+          float dSl = abs(fp.z - u_slice.y) / (pxWorld * 1.9);
+          bowlCol = mix(bowlCol, vec3(0.32, 0.92, 1.0), (1.0 - min(dSl, 1.0)) * 0.85);
+        }
+
+        // Luminous Cyan Potter's Turntable Ring with 24-tooth knurling!
+        float ringDist = abs(r - FOVEA_R) / (pxWorld * 2.15);
+        float knurl = 0.85 + 0.15 * cos(ang * 24.0);
+        bowlCol = mix(bowlCol, vec3(0.42, 0.82, 1.0) * knurl, (1.0 - min(ringDist, 1.0)) * 0.96);
+
+        vec3 finalCol = mix(env, bowlCol, fade);
+        outColor = vec4(pow(clamp(finalCol, 0.0, 1.0), vec3(1.0 / 2.1)), 1.0);
+      }
+    `;
+  var MESH_VS = `#version 300 es
+      precision highp float;
+      layout(location = 0) in vec3 a_pos;
+      layout(location = 1) in vec3 a_norm;
+      layout(location = 2) in vec3 a_col;
+      layout(location = 3) in vec2 a_mat;
+
+      uniform float u_aspect;
+      uniform vec3 u_camPos;
+      uniform vec3 u_camFwd;
+      uniform vec3 u_camRight;
+      uniform vec3 u_camUp;
+
+      out vec3 v_pos;
+      out vec3 v_norm;
+      out vec3 v_col;
+      out vec2 v_mat;
+
+      void main() {
+        vec3 rel = a_pos - u_camPos;
+        float z = dot(rel, u_camFwd);
+        float x = (dot(rel, u_camRight) * 1.72) / u_aspect;
+        float y = dot(rel, u_camUp) * 1.72;
+        // Logarithmic/linear depth mapping in [0.1, 12.0]
+        float ndcZ = ((z - 0.12) / 11.88) * 2.0 - 1.0;
+        gl_Position = vec4(x, y, ndcZ * z, z);
+        v_pos = a_pos;
+        v_norm = a_norm;
+        v_col = a_col;
+        v_mat = a_mat;
+      }
+    `;
+  var MESH_FS = `#version 300 es
+      precision highp float;
+      in vec3 v_pos;
+      in vec3 v_norm;
+      in vec3 v_col;
+      in vec2 v_mat;
+      out vec4 outColor;
+
+      uniform vec3 u_camPos;
+
+      void main() {
+        vec3 N = normalize(v_norm);
+        vec3 V = normalize(u_camPos - v_pos);
+        vec3 keyDir = normalize(vec3(0.52, 0.84, 0.44));
+        vec3 fillDir = normalize(vec3(-0.65, 0.35, -0.48));
+
+        float rough = clamp(v_mat.x, 0.08, 1.0);
+        float sheen = clamp(v_mat.y, 0.0, 1.0);
+
+        float diff = max(dot(N, keyDir), 0.0);
+        float fill = max(dot(N, fillDir), 0.0) * 0.34;
+        float hemi = 0.24 + 0.14 * (0.5 + 0.5 * N.y);
+        float floorAO = smoothstep(-0.84, -0.68, v_pos.y) * 0.24 + 0.76;
+
+        vec3 H = normalize(keyDir + V);
+        float shininess = mix(96.0, 8.0, rough);
+        float spec = pow(max(dot(N, H), 0.0), shininess) * sheen * 0.58;
+        float fres = pow(1.0 - max(dot(N, V), 0.0), 3.2) * sheen * 0.22;
+
+        vec3 col = v_col * (hemi + diff * 0.80 + fill) * floorAO;
+        col += vec3(1.0, 0.98, 0.94) * spec;
+        col += vec3(0.50, 0.76, 1.0) * fres;
+
+        outColor = vec4(pow(clamp(col, 0.0, 1.0), vec3(1.0 / 2.1)), 1.0);
+      }
+    `;
+  var gl = null;
+  var bowlProg = null;
+  var bowlVao = null;
+  var bowlU = {};
+  var meshProg = null;
+  var meshVao = null;
+  var meshVbo = null;
+  var meshU = {};
+  function compileProgram(glCtx, vsSrc, fsSrc) {
+    const vs = glCtx.createShader(glCtx.VERTEX_SHADER);
+    glCtx.shaderSource(vs, vsSrc);
+    glCtx.compileShader(vs);
+    if (!glCtx.getShaderParameter(vs, glCtx.COMPILE_STATUS)) {
+      console.error(glCtx.getShaderInfoLog(vs));
+      return null;
+    }
+    const fs = glCtx.createShader(glCtx.FRAGMENT_SHADER);
+    glCtx.shaderSource(fs, fsSrc);
+    glCtx.compileShader(fs);
+    if (!glCtx.getShaderParameter(fs, glCtx.COMPILE_STATUS)) {
+      console.error(glCtx.getShaderInfoLog(fs));
+      return null;
+    }
+    const p = glCtx.createProgram();
+    glCtx.attachShader(p, vs);
+    glCtx.attachShader(p, fs);
+    glCtx.linkProgram(p);
+    if (!glCtx.getProgramParameter(p, glCtx.LINK_STATUS)) {
+      console.error(glCtx.getProgramInfoLog(p));
+      return null;
+    }
+    return p;
+  }
+  function initWebGL() {
+    try {
+      gl = glCanvas.getContext("webgl2", { alpha: false, antialias: true, depth: true });
+      if (!gl) return false;
+      bowlProg = compileProgram(gl, BOWL_VS, BOWL_FS);
+      meshProg = compileProgram(gl, MESH_VS, MESH_FS);
+      if (!bowlProg || !meshProg) {
+        gl = null;
+        return false;
+      }
+      bowlVao = gl.createVertexArray();
+      gl.bindVertexArray(bowlVao);
+      const quadBuf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), gl.STATIC_DRAW);
+      const uvLoc = gl.getAttribLocation(bowlProg, "a_uv");
+      gl.enableVertexAttribArray(uvLoc);
+      gl.vertexAttribPointer(uvLoc, 2, gl.FLOAT, false, 0, 0);
+      for (const n of ["u_res", "u_camPos", "u_camFwd", "u_camRight", "u_camUp", "u_focusXZ", "u_ring0", "u_ring1", "u_ring2", "u_slice"]) {
+        bowlU[n] = gl.getUniformLocation(bowlProg, n);
+      }
+      meshVao = gl.createVertexArray();
+      gl.bindVertexArray(meshVao);
+      meshVbo = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, meshVbo);
+      const stride = 11 * 4;
+      gl.enableVertexAttribArray(0);
+      gl.vertexAttribPointer(0, 3, gl.FLOAT, false, stride, 0);
+      gl.enableVertexAttribArray(1);
+      gl.vertexAttribPointer(1, 3, gl.FLOAT, false, stride, 12);
+      gl.enableVertexAttribArray(2);
+      gl.vertexAttribPointer(2, 3, gl.FLOAT, false, stride, 24);
+      gl.enableVertexAttribArray(3);
+      gl.vertexAttribPointer(3, 2, gl.FLOAT, false, stride, 36);
+      for (const n of ["u_aspect", "u_camPos", "u_camFwd", "u_camRight", "u_camUp"]) {
+        meshU[n] = gl.getUniformLocation(meshProg, n);
+      }
+      return true;
+    } catch (err) {
+      console.error(err);
+      gl = null;
+      return false;
+    }
+  }
+  var hasGL = initWebGL();
+  if (!hasGL) {
+    glCanvas.classList.add("is-hidden");
+    fbCanvas.classList.remove("is-hidden");
+  }
+  function render3DScene(lay, basis) {
+    if (UI.meshDirty) rebuildSceneMesh();
+    if (hasGL && gl) {
+      const dpr = clamp(window.devicePixelRatio || 1, 1, 1.75);
+      const w = Math.floor(lay.W * dpr);
+      const h = Math.floor(lay.H * dpr);
+      if (glCanvas.width !== w || glCanvas.height !== h) {
+        glCanvas.width = w;
+        glCanvas.height = h;
+      }
+      gl.viewport(0, 0, w, h);
+      gl.clearColor(0.05, 0.07, 0.11, 1);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.disable(gl.DEPTH_TEST);
+      gl.useProgram(bowlProg);
+      gl.bindVertexArray(bowlVao);
+      gl.uniform2f(bowlU.u_res, w, h);
+      gl.uniform3fv(bowlU.u_camPos, basis.camPos);
+      gl.uniform3fv(bowlU.u_camFwd, basis.camFwd);
+      gl.uniform3fv(bowlU.u_camRight, basis.camRight);
+      gl.uniform3fv(bowlU.u_camUp, basis.camUp);
+      gl.uniform2f(bowlU.u_focusXZ, world.turntable.focus[0], world.turntable.focus[2]);
+      const r0 = world.visitorRings[0], r1 = world.visitorRings[1], r2 = world.visitorRings[2];
+      gl.uniform3f(bowlU.u_ring0, r0.pos[0], r0.pos[2], r0.radius);
+      gl.uniform3f(bowlU.u_ring1, r1.pos[0], r1.pos[2], r1.radius);
+      gl.uniform3f(bowlU.u_ring2, r2.pos[0], r2.pos[2], r2.radius);
+      gl.uniform2f(bowlU.u_slice, world.tomography.active ? 1 : 0, world.tomography.coord);
+      gl.drawArrays(gl.TRIANGLES, 0, 6);
+      if (meshVertexCount > 0) {
+        gl.enable(gl.DEPTH_TEST);
+        gl.depthFunc(gl.LEQUAL);
+        gl.useProgram(meshProg);
+        gl.bindVertexArray(meshVao);
+        gl.bindBuffer(gl.ARRAY_BUFFER, meshVbo);
+        gl.bufferData(gl.ARRAY_BUFFER, meshFloatData, gl.DYNAMIC_DRAW);
+        gl.uniform1f(meshU.u_aspect, lay.aspect);
+        gl.uniform3fv(meshU.u_camPos, basis.camPos);
+        gl.uniform3fv(meshU.u_camFwd, basis.camFwd);
+        gl.uniform3fv(meshU.u_camRight, basis.camRight);
+        gl.uniform3fv(meshU.u_camUp, basis.camUp);
+        gl.drawArrays(gl.TRIANGLES, 0, meshVertexCount);
+      }
+      return;
+    }
+    if (fbCanvas.width !== lay.W || fbCanvas.height !== lay.H) {
+      fbCanvas.width = lay.W;
+      fbCanvas.height = lay.H;
+    }
+    const ctx = fbCanvas.getContext("2d");
+    ctx.fillStyle = "#0d1320";
+    ctx.fillRect(0, 0, lay.W, lay.H);
+    ctx.strokeStyle = "#5cc4ff";
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    for (let i = 0; i <= 48; i++) {
+      const a = i / 48 * Math.PI * 2;
+      const sp = project3D([Math.cos(a) * FOVEA_R, FLOOR_Y, Math.sin(a) * FOVEA_R], lay, basis);
+      if (!sp) continue;
+      if (i === 0) ctx.moveTo(sp.x, sp.y);
+      else ctx.lineTo(sp.x, sp.y);
+    }
+    ctx.stroke();
+    const key = norm3([0.52, 0.84, 0.44]);
+    const projected = [];
+    for (const poly of fallbackPolys) {
+      let depthSum = 0;
+      const pts = [];
+      let valid = true;
+      for (const v of poly.verts) {
+        const sp = project3D(v, lay, basis);
+        if (!sp) {
+          valid = false;
+          break;
+        }
+        pts.push(sp);
+        depthSum += sp.depth;
+      }
+      if (!valid || pts.length < 3) continue;
+      projected.push({ pts, depth: depthSum / pts.length, n: poly.n, col: poly.col });
+    }
+    projected.sort((a, b) => b.depth - a.depth);
+    for (const p of projected) {
+      const shade = 0.32 + 0.72 * Math.max(0, dot3(p.n, key));
+      const r = clamp(Math.round(p.col[0] * shade * 255), 0, 255);
+      const g = clamp(Math.round(p.col[1] * shade * 255), 0, 255);
+      const b = clamp(Math.round(p.col[2] * shade * 255), 0, 255);
+      ctx.fillStyle = `rgb(${r},${g},${b})`;
+      ctx.beginPath();
+      ctx.moveTo(p.pts[0].x, p.pts[0].y);
+      for (let k = 1; k < p.pts.length; k++) ctx.lineTo(p.pts[k].x, p.pts[k].y);
+      ctx.closePath();
+      ctx.fill();
+    }
+  }
+  var hitTargets = [];
+  function svgEl(tag, attrs) {
+    const el = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
+    return el;
+  }
+  function draw3DFloorCircle(parent, cx, y, cz, rad, segs, lay, basis, attrs) {
+    const pts = [];
+    for (let i = 0; i <= segs; i++) {
+      const a = i / segs * Math.PI * 2;
+      const sp = project3D([cx + Math.cos(a) * rad, y, cz + Math.sin(a) * rad], lay, basis);
+      if (sp) pts.push(`${sp.x.toFixed(1)},${sp.y.toFixed(1)}`);
+    }
+    if (pts.length > 3) {
+      parent.appendChild(svgEl("polyline", { points: pts.join(" "), fill: "none", ...attrs }));
+    }
+  }
+  function renderSpatialOverlay(lay, basis) {
+    zoneHaloLayer.replaceChildren();
+    turntableLayer.replaceChildren();
+    seamLayer.replaceChildren();
+    glyph3DLayer.replaceChildren();
+    spatialTagLayer.replaceChildren();
+    hitTargets = [];
+    const pillCallouts = [];
+    function queueCallout({ x, y, anchorX, anchorY, text, color, borderColor, fontSize = 9, bold = true, padX = 7 }) {
+      const w = Math.max(44, text.length * (fontSize * 0.58) + padX * 2);
+      const h = fontSize + 9;
+      pillCallouts.push({
+        x,
+        y,
+        anchorX: anchorX ?? x,
+        anchorY: anchorY ?? y,
+        w,
+        h,
+        text,
+        color,
+        borderColor: borderColor || "rgba(136, 196, 255, 0.28)",
+        fontSize,
+        bold
+      });
+    }
+    const tx = world.turntable.focus[0], tz = world.turntable.focus[2];
+    const cardinals = [
+      { lbl: "FRONT", dx: 0, dz: FOVEA_R, yaw: 0 },
+      { lbl: "SIDE", dx: FOVEA_R, dz: 0, yaw: Math.PI * 0.5 },
+      { lbl: "BACK", dx: 0, dz: -FOVEA_R, yaw: Math.PI },
+      { lbl: "LEFT", dx: -FOVEA_R, dz: 0, yaw: -Math.PI * 0.5 }
+    ];
+    for (const c of cardinals) {
+      const sp = project3D([tx + c.dx, FLOOR_Y + 8e-3, tz + c.dz], lay, basis);
+      if (!sp) continue;
+      turntableLayer.appendChild(svgEl("circle", {
+        cx: sp.x.toFixed(1),
+        cy: sp.y.toFixed(1),
+        r: "4.6",
+        fill: "#102036",
+        stroke: "#68b5ff",
+        "stroke-width": "1.6"
+      }));
+      const t = svgEl("text", {
+        x: sp.x.toFixed(1),
+        y: (sp.y + 13).toFixed(1),
+        "text-anchor": "middle",
+        "font-size": "7.5",
+        "font-weight": "700",
+        fill: "rgba(164, 212, 255, 0.72)",
+        "letter-spacing": "0.06em"
+      });
+      t.textContent = c.lbl;
+      turntableLayer.appendChild(t);
+      hitTargets.push({ type: "cardinal", id: c.lbl, yaw: c.yaw, x: sp.x, y: sp.y, r: 18 });
+    }
+    for (const ring of world.visitorRings) {
+      const onFloor = Math.hypot(ring.pos[0] - tx, ring.pos[2] - tz) <= FOVEA_R + 0.08;
+      const sp = project3D([ring.pos[0], ring.pos[1] + 0.032, ring.pos[2]], lay, basis);
+      if (!sp) continue;
+      if (onFloor) {
+        draw3DFloorCircle(zoneHaloLayer, ring.pos[0], FLOOR_Y + 8e-3, ring.pos[2], ring.radius, 40, lay, basis, {
+          stroke: ring.colorHex,
+          "stroke-width": "2.2",
+          "stroke-dasharray": "6 4",
+          opacity: "0.88"
+        });
+        draw3DFloorCircle(zoneHaloLayer, ring.pos[0], FLOOR_Y + 0.24, ring.pos[2], ring.radius * 0.96, 36, lay, basis, {
+          stroke: ring.colorHex,
+          "stroke-width": "1.0",
+          "stroke-dasharray": "3 6",
+          opacity: "0.42"
+        });
+      }
+      const badgeY = sp.y - (onFloor ? 26 : 28);
+      const g = svgEl("g", { transform: `translate(${sp.x.toFixed(1)}, ${badgeY.toFixed(1)})` });
+      g.appendChild(svgEl("rect", {
+        x: "-13",
+        y: "-13",
+        width: "26",
+        height: "26",
+        rx: "5",
+        fill: M88_MARK_SPEC.paint.ground,
+        stroke: ring.colorHex,
+        "stroke-width": "1.8"
+      }));
+      for (const [dx, dz] of M88_MARK_SPEC.dots8Normalized) {
+        g.appendChild(svgEl("circle", {
+          cx: (dx * 15).toFixed(1),
+          cy: (dz * 15).toFixed(1),
+          r: "1.8",
+          fill: M88_MARK_SPEC.paint.ink
+        }));
+      }
+      const triPts = M88_MARK_SPEC.triangleNormalized.map(([px, pz]) => `${(px * 15).toFixed(1)},${(pz * 15).toFixed(1)}`).join(" ");
+      g.appendChild(svgEl("polygon", {
+        points: triPts,
+        fill: ring.colorHex,
+        stroke: M88_MARK_SPEC.paint.ink,
+        "stroke-width": "0.9"
+      }));
+      glyph3DLayer.appendChild(g);
+      queueCallout({
+        x: sp.x,
+        y: sp.y + (onFloor ? 20 : 23),
+        anchorX: sp.x,
+        anchorY: sp.y + 4,
+        text: ring.rule,
+        color: ring.colorHex,
+        borderColor: ring.colorHex,
+        fontSize: 9.2
+      });
+      hitTargets.push({
+        type: "visitor-ring",
+        id: ring.id,
+        rule: ring.rule,
+        x: sp.x,
+        y: sp.y - 6,
+        r: onFloor ? Math.max(42, sp.scale * ring.radius * 0.72) : 40
+      });
+    }
+    let maxFovealTopY = FLOOR_Y + 0.34;
+    for (const b of world.rigidBodies) {
+      if (b.zone === "foveal-3d" && b.bounds) maxFovealTopY = Math.max(maxFovealTopY, b.bounds.max[1]);
+    }
+    if (surchargeWeightBody.onStage) {
+      maxFovealTopY = Math.max(maxFovealTopY, surchargeWeightBody.pos[1] + surchargeWeightBody.size[1] + 0.04);
+    }
+    for (const b of world.rigidBodies) {
+      const sp = project3D([b.pos[0], b.pos[1] + b.size[1], b.pos[2]], lay, basis);
+      if (!sp) continue;
+      if (b.kind === "sintered-legomorph") {
+        const spHigh = project3D([b.pos[0] + 0.34, maxFovealTopY + 0.22, b.pos[2]], lay, basis) || { x: sp.x + 80, y: sp.y - 74 };
+        queueCallout({
+          x: spHigh.x,
+          y: spHigh.y,
+          anchorX: sp.x,
+          anchorY: sp.y,
+          text: `FIRED LEGOMORPH ARCH · E=${(b.tensor.E / 1e9).toFixed(1)}GPa · ${b.upperCrestCount}×20LDU STUDS · κ_bend=0`,
+          color: "#ffb49a",
+          borderColor: "rgba(242, 110, 74, 0.55)",
+          fontSize: 9.2
+        });
+      } else {
+        const hitR = clamp(sp.scale * Math.max(b.size[0], b.size[2]) * 0.85, 20, 48);
+        hitTargets.push({ type: "brick", id: b.id, x: sp.x, y: sp.y, r: hitR });
+        if (UI.hoveredItem?.id === b.id) {
+          queueCallout({
+            x: sp.x,
+            y: sp.y - 22,
+            anchorX: sp.x,
+            anchorY: sp.y,
+            text: `${b.title} (${b.studsX}×${b.studsZ})`,
+            color: "#e2eeff",
+            fontSize: 8.5
+          });
+        }
+      }
+    }
+    const { continuumVolume, clayVolume } = world.computeContinuumVolumeBreakdown();
+    if (continuumVolume > 1e-7) {
+      const spCrown = project3D([0, FLOOR_Y + 0.32, 0], lay, basis);
+      const spBanner = project3D([0.28, FLOOR_Y + 0.84, 0], lay, basis);
+      if (spCrown && spBanner) {
+        const isClay = clayVolume > continuumVolume * 0.4;
+        queueCallout({
+          x: spBanner.x,
+          y: spBanner.y,
+          anchorX: spCrown.x,
+          anchorY: spCrown.y,
+          text: isClay ? "VISCO-PLASTIC SDF CLAY (m88:HYDRATE · REVERSIBLE)" : "COMPACTED SAND ARCH (UNDERCUT TUNNEL · κ=0.84)",
+          color: isClay ? "#7dd3fc" : "#f5cf8e",
+          borderColor: isClay ? "rgba(56, 189, 248, 0.55)" : "rgba(245, 196, 110, 0.48)",
+          fontSize: 9.2
+        });
+      }
+    }
+    for (const seam of world.seams) {
+      const sp = project3D(seam.center, lay, basis);
+      if (!sp) continue;
+      const col = seam.welded ? "#2ce080" : seam.stressRatio > 0.75 ? "#f59e0b" : "#68b5ff";
+      seamLayer.appendChild(svgEl("circle", {
+        cx: sp.x.toFixed(1),
+        cy: sp.y.toFixed(1),
+        r: seam.welded ? "5.0" : "3.6",
+        fill: col,
+        stroke: "#09101c",
+        "stroke-width": "1.3"
+      }));
+    }
+    for (const tool of world.tools) {
+      const sp = project3D([tool.pos[0], tool.pos[1] + 0.03, tool.pos[2]], lay, basis);
+      if (!sp) continue;
+      queueCallout({
+        x: sp.x,
+        y: sp.y + 22,
+        anchorX: sp.x,
+        anchorY: sp.y + 4,
+        text: tool.title,
+        color: "rgba(222, 235, 252, 0.88)",
+        fontSize: 8.2,
+        bold: false
+      });
+      hitTargets.push({ type: "tool", id: tool.id, role: tool.toolRole, x: sp.x, y: sp.y, r: 28 });
+    }
+    {
+      const spW = project3D([surchargeWeightBody.pos[0], surchargeWeightBody.pos[1] + 0.05, surchargeWeightBody.pos[2]], lay, basis);
+      if (spW) {
+        queueCallout({
+          x: spW.x,
+          y: spW.y - 22,
+          anchorX: spW.x,
+          anchorY: spW.y,
+          text: "135 N BRIDGE LOAD",
+          color: "#fbbf24",
+          borderColor: "rgba(251, 191, 36, 0.52)",
+          fontSize: 8.8
+        });
+        hitTargets.push({ type: "weight", id: surchargeWeightBody.id, x: spW.x, y: spW.y, r: 30 });
+      }
+    }
+    for (const u of rimUtilityBodies) {
+      const spU = project3D([u.pos[0], u.pos[1] + 0.04, u.pos[2]], lay, basis);
+      if (!spU) continue;
+      queueCallout({
+        x: spU.x,
+        y: spU.y + 22,
+        anchorX: spU.x,
+        anchorY: spU.y + 4,
+        text: u.title,
+        color: u.kind === "tomography-prism" ? "#67e8f9" : "#e5c08d",
+        fontSize: 8.2,
+        bold: false
+      });
+      hitTargets.push({ type: u.kind, id: u.id, x: spU.x, y: spU.y, r: 28 });
+    }
+    if (world.excavatedPile.volume > 1e-7) {
+      const spE = project3D([world.excavatedPile.pos[0], world.excavatedPile.pos[1] + 0.06, world.excavatedPile.pos[2]], lay, basis);
+      if (spE) {
+        queueCallout({
+          x: spE.x,
+          y: spE.y + 22,
+          anchorX: spE.x,
+          anchorY: spE.y + 4,
+          text: `Scooped Sand (${(world.excavatedPile.volume * 1e4).toFixed(1)} cm³)`,
+          color: "rgba(236, 204, 148, 0.88)",
+          fontSize: 8,
+          bold: false
+        });
+      }
+    }
+    for (let iter = 0; iter < 14; iter++) {
+      for (let i = 0; i < pillCallouts.length; i++) {
+        const A = pillCallouts[i];
+        A.x = clamp(A.x, A.w * 0.5 + 8, lay.W - A.w * 0.5 - 8);
+        A.y = clamp(A.y, 58, lay.H - A.h * 0.5 - 8);
+        for (let j = i + 1; j < pillCallouts.length; j++) {
+          const B = pillCallouts[j];
+          const ox = (A.w + B.w) * 0.5 + 6 - Math.abs(A.x - B.x);
+          const oy = (A.h + B.h) * 0.5 + 4 - Math.abs(A.y - B.y);
+          if (ox > 0 && oy > 0) {
+            const pushY = oy * 0.52 * (A.y <= B.y ? -1 : 1);
+            A.y += pushY;
+            B.y -= pushY;
+          }
+        }
+      }
+    }
+    for (const c of pillCallouts) {
+      const dist = Math.hypot(c.x - c.anchorX, c.y - c.anchorY);
+      if (dist > 16) {
+        spatialTagLayer.appendChild(svgEl("line", {
+          x1: c.anchorX.toFixed(1),
+          y1: c.anchorY.toFixed(1),
+          x2: c.x.toFixed(1),
+          y2: c.y.toFixed(1),
+          stroke: c.borderColor,
+          "stroke-width": "1.1",
+          "stroke-dasharray": "2.5 2.5",
+          opacity: "0.72"
+        }));
+      }
+      spatialTagLayer.appendChild(svgEl("rect", {
+        x: (c.x - c.w * 0.5).toFixed(1),
+        y: (c.y - c.h * 0.5).toFixed(1),
+        width: c.w.toFixed(1),
+        height: c.h.toFixed(1),
+        rx: "6",
+        fill: "rgba(8, 13, 24, 0.86)",
+        stroke: c.borderColor,
+        "stroke-width": "1.0"
+      }));
+      const txt = svgEl("text", {
+        x: c.x.toFixed(1),
+        y: (c.y + c.fontSize * 0.34).toFixed(1),
+        "text-anchor": "middle",
+        "font-size": String(c.fontSize),
+        "font-weight": c.bold ? "700" : "600",
+        fill: c.color
+      });
+      txt.textContent = c.text;
+      spatialTagLayer.appendChild(txt);
+    }
+    const inv = world.verifyInvariants();
+    const topLabel = svgEl("text", {
+      x: (lay.W * 0.5).toFixed(1),
+      y: "22",
+      "text-anchor": "middle",
+      "font-family": "var(--ff-mono)",
+      "font-size": "10.5",
+      "font-weight": "600",
+      fill: "rgba(214, 232, 255, 0.86)",
+      "letter-spacing": "0.03em"
+    });
+    topLabel.textContent = `ISLAND=m88 ("THE GUEST RULE") · |dV/V0|=${inv.volumeConservation.absRelDrift.toExponential(2)} · κ_bend=${inv.rigidNonBend.maxBodyBendRad.toFixed(3)}rad · SEAMS=${world.seams.length}`;
+    spatialTagLayer.appendChild(topLabel);
+    const subLabel = svgEl("text", {
+      x: (lay.W * 0.5).toFixed(1),
+      y: "38",
+      "text-anchor": "middle",
+      "font-size": "10.5",
+      "font-weight": "500",
+      fill: "rgba(148, 198, 255, 0.76)"
+    });
+    subLabel.textContent = UI.statusHeadline;
+    spatialTagLayer.appendChild(subLabel);
+  }
+  function findBestRigidPlacementHeight(brick, x, z) {
+    const halfX = brick.size[0], halfY = brick.size[1], halfZ = brick.size[2];
+    let topSupportY = bowlHeightAtXZ(x, z, world.turntable.focus[0], world.turntable.focus[2]);
+    for (const other of world.rigidBodies) {
+      if (other.id === brick.id || other.zone === "rim-pile") continue;
+      if (other.voxels) {
+        for (const rel of other.reliefManifold) {
+          if (rel.kind !== "crest") continue;
+          if (Math.abs(rel.pos[0] - x) <= halfX + 0.01 && Math.abs(rel.pos[2] - z) <= halfZ + 0.01) {
+            topSupportY = Math.max(topSupportY, rel.pos[1]);
+          }
+        }
+      } else if (other.bounds) {
+        const ox = Math.min(x + halfX, other.bounds.max[0]) - Math.max(x - halfX, other.bounds.min[0]);
+        const oz = Math.min(z + halfZ, other.bounds.max[2]) - Math.max(z - halfZ, other.bounds.min[2]);
+        if (ox > 0.025 && oz > 0.025) {
+          topSupportY = Math.max(topSupportY, other.bounds.max[1]);
+        }
+      }
+    }
+    for (let iz = 0; iz < world.nz; iz++) {
+      const pz = world.originZ + (iz + 0.5) * world.dz;
+      if (Math.abs(pz - z) > halfZ + 0.01) continue;
+      for (let ix = 0; ix < world.nx; ix++) {
+        const px = world.originX + (ix + 0.5) * world.dx;
+        if (Math.abs(px - x) > halfX + 0.01) continue;
+        for (let iy = world.ny - 1; iy >= 0; iy--) {
+          if (world.fill[world.idx(ix, iy, iz)] > 0.25) {
+            topSupportY = Math.max(topSupportY, world.originY + (iy + 1) * world.dy);
+            break;
+          }
+        }
+      }
+    }
+    return topSupportY + halfY;
+  }
+  function updateWeightCoupling() {
+    const r = Math.hypot(surchargeWeightBody.pos[0], surchargeWeightBody.pos[2]);
+    if (r < FOVEA_R - 0.05) {
+      surchargeWeightBody.onStage = true;
+      const supportCenterY = findBestRigidPlacementHeight(surchargeWeightBody, surchargeWeightBody.pos[0], surchargeWeightBody.pos[2]);
+      surchargeWeightBody.pos[1] = supportCenterY;
+      let targetId = null;
+      let bestTop = -99;
+      for (const b of world.rigidBodies) {
+        if (b.zone === "rim-pile" || !b.bounds) continue;
+        if (surchargeWeightBody.pos[0] >= b.bounds.min[0] - 0.06 && surchargeWeightBody.pos[0] <= b.bounds.max[0] + 0.06 && surchargeWeightBody.pos[2] >= b.bounds.min[2] - 0.06 && surchargeWeightBody.pos[2] <= b.bounds.max[2] + 0.06) {
+          if (b.bounds.max[1] > bestTop) {
+            bestTop = b.bounds.max[1];
+            targetId = b.id;
+          }
+        }
+      }
+      world.applyExternalLoad({
+        id: "live-135n-surcharge",
+        targetBodyId: targetId,
+        pos: [surchargeWeightBody.pos[0], surchargeWeightBody.pos[1] - surchargeWeightBody.size[1], surchargeWeightBody.pos[2]],
+        forceVecN: [0, -surchargeWeightBody.forceN, 0]
+      });
+    } else {
+      surchargeWeightBody.onStage = false;
+      world.clearExternalLoads();
+    }
+  }
+  function syncSubstrateDOM() {
+    if (!substrateEl) return;
+    const forbidden = document.querySelectorAll("select, option, dialog, input, textarea, form, menu, nav, button").length;
+    substrateEl.textContent = JSON.stringify(
+      world.toSubstrateJSON({
+        zeroMenuDomPass: forbidden === 0,
+        forbiddenElementsCount: forbidden
+      }),
+      null,
+      2
+    );
+  }
+  function pickTargetAt(px, py) {
+    let best = null;
+    let bestScore = 1e9;
+    for (const h of hitTargets) {
+      const d = Math.hypot(px - h.x, py - h.y);
+      if (d <= h.r && d < bestScore) {
+        best = h;
+        bestScore = d;
+      }
+    }
+    return best;
+  }
+  stageWrap.addEventListener("pointerdown", (e) => {
+    const rect = stageWrap.getBoundingClientRect();
+    const px = e.clientX - rect.left;
+    const py = e.clientY - rect.top;
+    const lay = layoutMetrics();
+    const basis = getCameraBasis();
+    stageWrap.setPointerCapture(e.pointerId);
+    stageWrap.classList.add("is-grabbing");
+    const hit = pickTargetAt(px, py);
+    if (hit) {
+      if (hit.type === "cardinal") {
+        world.turntable.yawRad = hit.yaw;
+        world.turntable.angularVelRadPerSec = 0;
+        UI.statusHeadline = `TURNTABLE ALIGNED · ${hit.id}`;
+        UI.frameDirty = true;
+        syncSubstrateDOM();
+        return;
+      }
+      UI.dragging = { ...hit, pointerId: e.pointerId, lastPx: px, lastPy: py };
+      return;
+    }
+    const ray = screenRay(px, py, lay, basis);
+    const fp = intersectBowlRay(ray.ro, ray.rd);
+    const rFloor = Math.hypot(fp[0] - world.turntable.focus[0], fp[2] - world.turntable.focus[2]);
+    if (Math.abs(rFloor - FOVEA_R) < 0.14) {
+      const grabAng = Math.atan2(fp[0] - world.turntable.focus[0], fp[2] - world.turntable.focus[2]);
+      UI.dragging = {
+        type: "potters-wheel",
+        pointerId: e.pointerId,
+        lastFloorAngle: grabAng,
+        lastTimeMs: performance.now()
+      };
+      UI.statusHeadline = "SPINNING CYAN POTTER'S TURNTABLE";
+      return;
+    }
+    if (rFloor > FOVEA_R + 0.16 && rFloor < 1.85) {
+      UI.dragging = {
+        type: "rim-rummage",
+        pointerId: e.pointerId,
+        lastFloor: fp
+      };
+      return;
+    }
+    UI.dragging = {
+      type: "camera-orbit",
+      pointerId: e.pointerId,
+      lastPx: px,
+      lastPy: py
+    };
+  });
+  stageWrap.addEventListener("pointermove", (e) => {
+    const rect = stageWrap.getBoundingClientRect();
+    const px = e.clientX - rect.left;
+    const py = e.clientY - rect.top;
+    const lay = layoutMetrics();
+    const basis = getCameraBasis();
+    if (!UI.dragging) {
+      const prevHov = UI.hoveredItem?.id;
+      UI.hoveredItem = pickTargetAt(px, py);
+      if ((UI.hoveredItem?.id || null) !== (prevHov || null)) UI.frameDirty = true;
+      return;
+    }
+    const d = UI.dragging;
+    const ray = screenRay(px, py, lay, basis);
+    if (d.type === "camera-orbit") {
+      const dx = px - d.lastPx;
+      const dy = py - d.lastPy;
+      d.lastPx = px;
+      d.lastPy = py;
+      world.turntable.yawRad -= dx * 65e-4;
+      world.turntable.pitchRad = clamp(world.turntable.pitchRad + dy * 55e-4, 0.16, 1.18);
+      UI.frameDirty = true;
+      return;
+    }
+    if (d.type === "potters-wheel") {
+      const fp = intersectHorizontalPlane(ray.ro, ray.rd, FLOOR_Y);
+      if (fp) {
+        const ang = Math.atan2(fp[0] - world.turntable.focus[0], fp[2] - world.turntable.focus[2]);
+        let delta = ang - d.lastFloorAngle;
+        delta = Math.atan2(Math.sin(delta), Math.cos(delta));
+        const now = performance.now();
+        const dt = Math.max(8e-3, (now - d.lastTimeMs) / 1e3);
+        world.turntable.yawRad -= delta;
+        world.turntable.angularVelRadPerSec = clamp(-delta / dt, -8, 8) * 0.45;
+        d.lastFloorAngle = ang;
+        d.lastTimeMs = now;
+        UI.frameDirty = true;
+      }
+      return;
+    }
+    if (d.type === "rim-rummage") {
+      const fp = intersectBowlRay(ray.ro, ray.rd);
+      for (const b of world.rigidBodies) {
+        if (b.zone !== "rim-pile") continue;
+        const dist = Math.hypot(b.pos[0] - fp[0], b.pos[2] - fp[2]);
+        if (dist < 0.26 && dist > 1e-4) {
+          const push = (0.26 - dist) * 0.42;
+          b.pos[0] += (b.pos[0] - fp[0]) / dist * push;
+          b.pos[2] += (b.pos[2] - fp[2]) / dist * push;
+          const r = Math.hypot(b.pos[0], b.pos[2]);
+          const clampedR = clamp(r, FOVEA_R + 0.18, 1.72);
+          b.pos[0] *= clampedR / r;
+          b.pos[2] *= clampedR / r;
+          b.pos[1] = bowlHeightAtXZ(b.pos[0], b.pos[2]) + b.size[1];
+          world.updateRectilinearBrickManifold(b);
+          UI.meshDirty = true;
+        }
+      }
+      UI.statusHeadline = "RUMMAGING RIM PILE · PULL ANY BRICK OR m88 RING ONTO THE TURNTABLE";
+      UI.frameDirty = true;
+      return;
+    }
+    if (d.type === "visitor-ring") {
+      const fp = intersectBowlRay(ray.ro, ray.rd);
+      const cx = clamp(fp[0], -1.68, 1.68);
+      const cz = clamp(fp[2], -1.68, 1.68);
+      world.moveVisitorRing(d.id, [cx, bowlHeightAtXZ(cx, cz), cz]);
+      world.step(0.06);
+      UI.statusHeadline = `${d.rule} ACTIVE · MATTER INSIDE RING PLAYS PARTLY BY VISITOR RULE`;
+      UI.meshDirty = true;
+      UI.frameDirty = true;
+      syncSubstrateDOM();
+      return;
+    }
+    if (d.type === "brick") {
+      const b = world.rigidBodies.find((x) => x.id === d.id);
+      if (!b) return;
+      const fp = intersectBowlRay(ray.ro, ray.rd);
+      const cx = clamp(fp[0], -1.68, 1.68);
+      const cz = clamp(fp[2], -1.68, 1.68);
+      const r = Math.hypot(cx, cz);
+      if (r < FOVEA_R) {
+        const targetY = findBestRigidPlacementHeight(b, cx, cz);
+        b.detachedFalling = false;
+        b.detached = false;
+        b.seamDetached = false;
+        world.placeRigidBody(b.id, [cx, targetY, cz], null, { snapToLattice: true });
+        UI.statusHeadline = `INTERLOCKING ${b.title} ON 20/8 LDU LATTICE · SEAMS=${world.seams.length}`;
+      } else {
+        b.zone = "rim-pile";
+        b.pos = [cx, bowlHeightAtXZ(cx, cz) + b.size[1], cz];
+        world.updateRectilinearBrickManifold(b);
+        world.rebuildContactGraph();
+      }
+      updateWeightCoupling();
+      UI.meshDirty = true;
+      UI.frameDirty = true;
+      syncSubstrateDOM();
+      return;
+    }
+    if (d.type === "weight") {
+      const fp = intersectBowlRay(ray.ro, ray.rd);
+      const cx = clamp(fp[0], -1.65, 1.65);
+      const cz = clamp(fp[2], -1.65, 1.65);
+      surchargeWeightBody.pos[0] = cx;
+      surchargeWeightBody.pos[2] = cz;
+      surchargeWeightBody.pos[1] = bowlHeightAtXZ(cx, cz) + surchargeWeightBody.size[1];
+      updateWeightCoupling();
+      world.step(0.05);
+      UI.statusHeadline = surchargeWeightBody.onStage ? "135 N HEAVY VERTICAL BRIDGE LOAD APPLIED · TESTING ARCH & CLUTCH EQUILIBRIUM" : "135 N BRIDGE WEIGHT PARKED ON TABLE RIM";
+      UI.meshDirty = true;
+      UI.frameDirty = true;
+      syncSubstrateDOM();
+      return;
+    }
+    if (d.type === "tool") {
+      const tool = world.tools.find((t) => t.id === d.id);
+      if (!tool) return;
+      const fp = intersectBowlRay(ray.ro, ray.rd);
+      const cx = clamp(fp[0], -1.65, 1.65);
+      const cz = clamp(fp[2], -1.65, 1.65);
+      tool.pos = [cx, bowlHeightAtXZ(cx, cz) + 0.16, cz];
+      if (Math.hypot(cx, cz) < FOVEA_R - 0.1) {
+        if (tool.toolRole === "pour") {
+          world.pourGranularMound({
+            center: [cx, FLOOR_Y, cz],
+            halfSpanX: 0.16,
+            heightY: 0.22,
+            halfDepthZ: 0.1,
+            profile: "mound",
+            initialKappa: 0.08
+          });
+          UI.statusHeadline = "SAND HOPPER POURING CONSERVED LOOSE GRANULAR SAND (κ=0.08)";
+        } else if (tool.toolRole === "compact") {
+          const res = world.applyCompactorPaddle({
+            center: [cx, FLOOR_Y + 0.18, cz],
+            halfExtents: [0.22, 0.28, 0.16],
+            pressForceN: 115
+          });
+          UI.statusHeadline = `COMPACTOR PADDLE DENSIFYING SAND (mean κ=${res.meanKappa.toFixed(2)})`;
+        } else if (tool.toolRole === "scoop") {
+          world.applyUndercutScoop({
+            centerXZ: [cx, cz],
+            tunnelHalfSpanX: 0.16,
+            tunnelApexHeightY: 0.15,
+            halfDepthZ: 0.14
+          });
+          UI.statusHeadline = "UNDERCUT SCOOP EXCAVATING TUNNEL -> TRANSFERRING MASS TO RIM PILE";
+        }
+        world.step(0.05);
+      }
+      UI.meshDirty = true;
+      UI.frameDirty = true;
+      syncSubstrateDOM();
+      return;
+    }
+    if (d.type === "arch-former-mould") {
+      const u = rimUtilityBodies[0];
+      const fp = intersectBowlRay(ray.ro, ray.rd);
+      u.pos = [clamp(fp[0], -1.65, 1.65), bowlHeightAtXZ(fp[0], fp[2]) + 0.08, clamp(fp[2], -1.65, 1.65)];
+      if (Math.hypot(u.pos[0], u.pos[2]) < 0.55) {
+        sculptCompactedUndercutSandArch();
+        u.pos = u.rimHome.slice();
+        UI.dragging = null;
+        UI.statusHeadline = "FRESH COMPACTED & UNDERCUT SAND ARCH FORMED ON TURNTABLE";
+      }
+      UI.meshDirty = true;
+      UI.frameDirty = true;
+      syncSubstrateDOM();
+      return;
+    }
+    if (d.type === "tomography-prism") {
+      const u = rimUtilityBodies[1];
+      const fp = intersectBowlRay(ray.ro, ray.rd);
+      const cx = clamp(fp[0], -1.55, -0.85);
+      const cz = clamp(fp[2], -0.45, 0.45);
+      u.pos = [cx, bowlHeightAtXZ(cx, cz) + 0.08, cz];
+      const pullIn = smoothstep(-1.44, -1.05, cx);
+      world.tomography.active = pullIn > 0.12;
+      world.tomography.coord = clamp(cz * 0.65, -0.25, 0.25);
+      UI.statusHeadline = world.tomography.active ? `3D LASER TOMOGRAPHY ACTIVE (Z=${world.tomography.coord.toFixed(2)})` : "LASER TOMOGRAPHY PRISM DORMANT ON RIM";
+      UI.meshDirty = true;
+      UI.frameDirty = true;
+      syncSubstrateDOM();
+    }
+  });
+  function releasePointer() {
+    if (UI.dragging) {
+      if (UI.dragging.type === "tool") {
+        const tool = world.tools.find((t) => t.id === UI.dragging.id);
+        if (tool) tool.pos = tool.rimHome.slice();
+        UI.meshDirty = true;
+      } else if (UI.dragging.type === "arch-former-mould") {
+        rimUtilityBodies[0].pos = rimUtilityBodies[0].rimHome.slice();
+        UI.meshDirty = true;
+      }
+      world.step(0.05);
+      syncSubstrateDOM();
+    }
+    UI.dragging = null;
+    stageWrap.classList.remove("is-grabbing");
+    UI.frameDirty = true;
+  }
+  stageWrap.addEventListener("pointerup", releasePointer);
+  stageWrap.addEventListener("pointercancel", releasePointer);
+  stageWrap.addEventListener("dblclick", (e) => {
+    const rect = stageWrap.getBoundingClientRect();
+    const hit = pickTargetAt(e.clientX - rect.left, e.clientY - rect.top);
+    if (hit && hit.type === "brick") {
+      const b = world.rigidBodies.find((x) => x.id === hit.id);
+      if (b) {
+        const s = Math.SQRT1_2;
+        const q90 = [0, s, 0, s];
+        const q = b.quat;
+        const nextQ = [
+          q90[3] * q[0] + q90[0] * q[3] + q90[1] * q[2] - q90[2] * q[1],
+          q90[3] * q[1] - q90[0] * q[2] + q90[1] * q[3] + q90[2] * q[0],
+          q90[3] * q[2] + q90[0] * q[1] - q90[1] * q[0] + q90[2] * q[3],
+          q90[3] * q[3] - q90[0] * q[0] - q90[1] * q[1] - q90[2] * q[2]
+        ];
+        world.placeRigidBody(b.id, b.pos, nextQ, { snapToLattice: b.zone === "foveal-3d" });
+        UI.meshDirty = true;
+        UI.frameDirty = true;
+        syncSubstrateDOM();
+      }
+    } else if (hit && hit.type === "visitor-ring") {
+      world.parkVisitorRingOnRim(hit.id);
+      UI.meshDirty = true;
+      UI.frameDirty = true;
+      syncSubstrateDOM();
+    }
+  });
+  stageWrap.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    world.turntable.dist = clamp(world.turntable.dist + e.deltaY * 22e-4, 1.75, 4.65);
+    UI.frameDirty = true;
+    syncSubstrateDOM();
+  }, { passive: false });
+  window.addEventListener("resize", () => {
+    UI.frameDirty = true;
+  });
+  function tickLoop(nowMs) {
+    const dt = clamp((nowMs - UI.lastTimeMs) / 1e3, 5e-3, 0.08);
+    UI.lastTimeMs = nowMs;
+    if (!UI.dragging && Math.abs(world.turntable.angularVelRadPerSec) > 2e-3) {
+      world.turntable.yawRad += world.turntable.angularVelRadPerSec * dt;
+      world.turntable.angularVelRadPerSec *= Math.exp(-3.2 * dt);
+      if (Math.abs(world.turntable.angularVelRadPerSec) <= 2e-3) {
+        world.turntable.angularVelRadPerSec = 0;
+      }
+      UI.frameDirty = true;
+    }
+    const activeZone = world.visitorRings.some(
+      (r) => Math.hypot(r.pos[0] - world.turntable.focus[0], r.pos[2] - world.turntable.focus[2]) <= FOVEA_R + 0.05
+    );
+    const anyWet = world.computeContinuumVolumeBreakdown().clayVolume > 1e-8;
+    if (activeZone || anyWet) {
+      world.step(dt);
+      UI.meshDirty = true;
+      UI.frameDirty = true;
+      syncSubstrateDOM();
+    }
+    if (UI.frameDirty || UI.meshDirty) {
+      const lay = layoutMetrics();
+      const basis = getCameraBasis();
+      render3DScene(lay, basis);
+      renderSpatialOverlay(lay, basis);
+      UI.frameDirty = false;
+    }
+    requestAnimationFrame(tickLoop);
+  }
+  syncSubstrateDOM();
+  requestAnimationFrame(tickLoop);
+  window.LegomorphM88 = {
+    version: "1.0.0-L5-m88",
+    world,
+    getScene() {
+      syncSubstrateDOM();
+      return JSON.parse(substrateEl.textContent || "{}");
+    },
+    resetSandArch() {
+      sculptCompactedUndercutSandArch();
+      UI.statusHeadline = "COMPACTED & UNDERCUT GRANULAR SAND ARCH READY";
+      UI.meshDirty = true;
+      UI.frameDirty = true;
+      syncSubstrateDOM();
+      return this.getScene();
+    },
+    moveVisitorRing(ruleOrId, pos3) {
+      world.moveVisitorRing(ruleOrId, pos3);
+      for (let i = 0; i < 12; i++) world.step(0.08);
+      UI.meshDirty = true;
+      UI.frameDirty = true;
+      syncSubstrateDOM();
+      return this.getScene();
+    },
+    runHybridBridgeProof() {
+      sculptCompactedUndercutSandArch();
+      world.sweepVisitorRing(
+        VISITOR_RULES.KILN_FIRE,
+        [[-0.44, FLOOR_Y, 0], [-0.14, FLOOR_Y, 0], [0.14, FLOOR_Y, 0], [0.44, FLOOR_Y, 0]],
+        6,
+        0.08
+      );
+      world.parkVisitorRingOnRim(VISITOR_RULES.KILN_FIRE);
+      const arch = world.rigidBodies.find((b) => b.kind === "sintered-legomorph");
+      const crownY = arch ? arch.maxCrownElevationY : FLOOR_Y + 0.32;
+      world.placeRigidBody("brick-crown-4x2", [0, crownY + 0.06, 0]);
+      world.placeRigidBody("brick-span-L-4x2", [-0.2, crownY + 0.18, 0]);
+      world.placeRigidBody("brick-span-R-4x2", [0.2, crownY + 0.18, 0]);
+      surchargeWeightBody.pos = [0, crownY + 0.12 + surchargeWeightBody.size[1], 0];
+      updateWeightCoupling();
+      for (let i = 0; i < 12; i++) world.step(0.05);
+      UI.statusHeadline = "HYBRID BRIDGE PROOF ACTIVE · 135 N LOAD ON KILN-FIRED ARCH + INTERLOCKED SPAN · 0 BEND · 0 SLUMP";
+      UI.meshDirty = true;
+      UI.frameDirty = true;
+      syncSubstrateDOM();
+      return this.getScene();
+    },
+    setTomography(active, zCoord = 0) {
+      world.tomography.active = Boolean(active);
+      world.tomography.coord = Number(zCoord) || 0;
+      UI.meshDirty = true;
+      UI.frameDirty = true;
+      syncSubstrateDOM();
+      return this.getScene();
+    },
+    spinTurntable(yawDeg, pitchDeg, dist) {
+      if (typeof yawDeg === "number") world.turntable.yawRad = yawDeg * DEG2RAD;
+      if (typeof pitchDeg === "number") world.turntable.pitchRad = clamp(pitchDeg * DEG2RAD, 0.15, 1.2);
+      if (typeof dist === "number") world.turntable.dist = clamp(dist, 1.75, 4.65);
+      UI.frameDirty = true;
+      syncSubstrateDOM();
+      return this.getScene();
+    }
+  };
+})();
+
+  </script>
+</body>
+</html>

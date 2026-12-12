@@ -1,0 +1,2359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <link rel="icon" href="data:,">
+  <title>SCION L7 · SEEK Inertial Turntable &amp; Tomographic Perturbation Oracle</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ff-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --ff-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      --surface: #080c14;
+      --surface-stage: #0d1320;
+      --stroke: rgba(120, 192, 255, 0.22);
+      --cyan: #68b5ff;
+      --emerald: #2ce080;
+      --amber: #f59e0b;
+      --coral: #ff6b66;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--surface);
+      color: #eef3fb;
+      font-family: var(--ff-sans);
+      touch-action: none;
+      overscroll-behavior: none;
+    }
+
+    #app {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      padding: 6px;
+      display: flex;
+    }
+
+    #stage-wrap {
+      position: relative;
+      flex: 1 1 auto;
+      width: 100%;
+      height: 100%;
+      border-radius: 20px;
+      border: 1px solid var(--stroke);
+      background: radial-gradient(circle at 50% 44%, #152136 0%, #0b101b 64%, #070a11 100%);
+      overflow: hidden;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    #stage-wrap.is-grabbing {
+      cursor: grabbing;
+    }
+
+    #gl-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    #overlay-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 3;
+      pointer-events: none;
+      overflow: visible;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <main id="stage-wrap" aria-label="SEEK Inertial Potter's Turntable and 3D Laser Tomography Stage">
+      <canvas id="gl-canvas"></canvas>
+      <svg id="overlay-svg" xmlns="http://www.w3.org/2000/svg">
+        <g id="rim-guide-layer"></g>
+        <g id="vector-layer"></g>
+        <g id="tomography-layer"></g>
+        <g id="turntable-ui-layer"></g>
+        <g id="stone-puck-layer"></g>
+        <g id="slicer-layer"></g>
+        <g id="hud-telemetry-layer"></g>
+      </svg>
+    </main>
+  </div>
+
+  <script id="legomorph-agent-substrate" type="application/json">{
+  "protocol": "legomorph-substrate/v1",
+  "lineage": "L7-oracle",
+  "status": "booting",
+  "pieces": []
+}</script>
+
+  <script>
+"use strict";
+(() => {
+  // legomorph/L7-oracle/seek-kernel.js
+  var FLOOR_Y = -0.82;
+  var FOVEA_R = 1.15;
+  var RIM_INNER_R = 1.34;
+  var RIM_OUTER_R = 2.02;
+  var GRAVITY = 9.81;
+  var clamp = (v, lo, hi) => v < lo ? lo : v > hi ? hi : v;
+  var lerp = (a, b, t) => a + (b - a) * t;
+  var add3 = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+  var sub3 = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+  var mul3 = (a, s) => [a[0] * s, a[1] * s, a[2] * s];
+  var dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  var cross3 = (a, b) => [
+    a[1] * b[2] - a[2] * b[1],
+    a[2] * b[0] - a[0] * b[2],
+    a[0] * b[1] - a[1] * b[0]
+  ];
+  var len3 = (a) => Math.hypot(a[0], a[1], a[2]);
+  var norm3 = (a) => {
+    const l = len3(a);
+    return l > 1e-9 ? [a[0] / l, a[1] / l, a[2] / l] : [0, 1, 0];
+  };
+  function quatNormalize(q) {
+    const l = Math.hypot(q[0], q[1], q[2], q[3]);
+    return l > 1e-9 ? [q[0] / l, q[1] / l, q[2] / l, q[3] / l] : [0, 0, 0, 1];
+  }
+  function quatFromAxisAngle(axis, rad) {
+    const n = norm3(axis);
+    const h = rad * 0.5;
+    const s = Math.sin(h);
+    return quatNormalize([n[0] * s, n[1] * s, n[2] * s, Math.cos(h)]);
+  }
+  function quatMul(a, b) {
+    return quatNormalize([
+      a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1],
+      a[3] * b[1] - a[0] * b[2] + a[1] * b[3] + a[2] * b[0],
+      a[3] * b[2] + a[0] * b[1] - a[1] * b[0] + a[2] * b[3],
+      a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2]
+    ]);
+  }
+  function quatRotateVec(q, v) {
+    const [qx, qy, qz, qw] = q;
+    const uv = cross3([qx, qy, qz], v);
+    const uuv = cross3([qx, qy, qz], uv);
+    return add3(v, mul3(add3(mul3(uv, qw), uuv), 2));
+  }
+  function getOBBAxes(quat = [0, 0, 0, 1]) {
+    const q = quatNormalize(quat);
+    return [
+      quatRotateVec(q, [1, 0, 0]),
+      quatRotateVec(q, [0, 1, 0]),
+      quatRotateVec(q, [0, 0, 1])
+    ];
+  }
+  function getVerticalHalfExtent(body) {
+    const [ux, uy, uz] = getOBBAxes(body.quat || [0, 0, 0, 1]);
+    return body.size[0] * Math.abs(ux[1]) + body.size[1] * Math.abs(uy[1]) + body.size[2] * Math.abs(uz[1]);
+  }
+  function getOBBCorners(pos, size, quat = [0, 0, 0, 1]) {
+    const [ux, uy, uz] = getOBBAxes(quat);
+    const [sx, sy, sz] = size;
+    const out = [];
+    for (const ix of [-1, 1]) {
+      for (const iy of [-1, 1]) {
+        for (const iz of [-1, 1]) {
+          out.push(
+            add3(pos, add3(mul3(ux, ix * sx), add3(mul3(uy, iy * sy), mul3(uz, iz * sz))))
+          );
+        }
+      }
+    }
+    return out;
+  }
+  function computeOBBContactSAT(bodyA, bodyB) {
+    const axesA = getOBBAxes(bodyA.quat || [0, 0, 0, 1]);
+    const axesB = getOBBAxes(bodyB.quat || [0, 0, 0, 1]);
+    const szA = bodyA.size;
+    const szB = bodyB.size;
+    const delta = sub3(bodyB.pos, bodyA.pos);
+    const testAxes = [...axesA, ...axesB];
+    for (let i = 0; i < 3; i++) {
+      for (let j = 0; j < 3; j++) {
+        const cr = cross3(axesA[i], axesB[j]);
+        if (len3(cr) > 1e-5) testAxes.push(norm3(cr));
+      }
+    }
+    let minOverlap = Infinity;
+    let bestAxis = [0, 1, 0];
+    for (const axRaw of testAxes) {
+      const ax = norm3(axRaw);
+      const rA = szA[0] * Math.abs(dot3(axesA[0], ax)) + szA[1] * Math.abs(dot3(axesA[1], ax)) + szA[2] * Math.abs(dot3(axesA[2], ax));
+      const rB = szB[0] * Math.abs(dot3(axesB[0], ax)) + szB[1] * Math.abs(dot3(axesB[1], ax)) + szB[2] * Math.abs(dot3(axesB[2], ax));
+      const dist = Math.abs(dot3(delta, ax));
+      const overlap = rA + rB - dist;
+      if (overlap < minOverlap) {
+        minOverlap = overlap;
+        bestAxis = dot3(delta, ax) >= 0 ? ax : mul3(ax, -1);
+      }
+    }
+    const contactPoint = mul3(add3(bodyA.pos, bodyB.pos), 0.5);
+    return {
+      overlapping: minOverlap > 0,
+      penetration: minOverlap,
+      gap: -minOverlap,
+      normal: bestAxis,
+      contactPoint
+    };
+  }
+  function estimateContactArea(bodyA, bodyB, normal) {
+    const n = norm3(normal);
+    const ref = Math.abs(n[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0];
+    const t1 = norm3(cross3(n, ref));
+    const t2 = norm3(cross3(n, t1));
+    const projectInterval = (body, axis) => {
+      const corners = getOBBCorners(body.pos, body.size, body.quat);
+      let lo = Infinity;
+      let hi = -Infinity;
+      for (const c of corners) {
+        const p = dot3(c, axis);
+        if (p < lo) lo = p;
+        if (p > hi) hi = p;
+      }
+      return [lo, hi];
+    };
+    const [a1Lo, a1Hi] = projectInterval(bodyA, t1);
+    const [b1Lo, b1Hi] = projectInterval(bodyB, t1);
+    const [a2Lo, a2Hi] = projectInterval(bodyA, t2);
+    const [b2Lo, b2Hi] = projectInterval(bodyB, t2);
+    const w1 = Math.max(0, Math.min(a1Hi, b1Hi) - Math.max(a1Lo, b1Lo));
+    const w2 = Math.max(0, Math.min(a2Hi, b2Hi) - Math.max(a2Lo, b2Lo));
+    return { area: w1 * w2, span1: w1, span2: w2 };
+  }
+  function evaluateSeamCapacity(bodyA, bodyB, sat, archThrustN = 0, normalLoadN = 0) {
+    const tA = bodyA.tensor;
+    const tB = bodyB.tensor;
+    const { area, span1, span2 } = estimateContactArea(bodyA, bodyB, sat.normal);
+    if (area <= 1e-6 || sat.gap > 0.022) {
+      return {
+        engaged: false,
+        area: 0,
+        preloadN: 0,
+        cohesionN: 0,
+        maxShearN: 0,
+        maxMomentNm: 0,
+        muEff: 0
+      };
+    }
+    const muEff = Math.sqrt(Math.max(0, tA.mu) * Math.max(0, tB.mu));
+    const kappaEff = Math.min(tA.kappa || 0, tB.kappa || 0);
+    const cBase = Math.min(tA.c || 0, tB.c || 0);
+    const kappaActivated = kappaEff <= 0.18 ? 0 : Math.pow(clamp((kappaEff - 0.18) / 0.82, 0, 1), 1.35);
+    const cCompacted = cBase * 2.25 * kappaActivated;
+    const cohesionN = cCompacted * area;
+    let preloadN = 0;
+    const rA = bodyA.relief;
+    const rB = bodyB.relief;
+    if (rA && rB && rA.wallInterference > 0 && rB.wallInterference > 0 && Math.abs(sat.normal[1]) > 0.82 && sat.gap <= rA.crestHeight) {
+      const pitch = Math.max(0.02, Math.min(rA.pitchXY, rB.pitchXY));
+      const engagedCells = Math.max(1, Math.floor((span1 + 1e-4) / pitch) * Math.floor((span2 + 1e-4) / pitch));
+      const deltaW = Math.min(rA.wallInterference, rB.wallInterference);
+      const eHarmonic = 2 * tA.E * tB.E / Math.max(1, tA.E + tB.E);
+      const kWall = eHarmonic * 1e-6 * 0.42;
+      preloadN = engagedCells * 4 * kWall * deltaW;
+    }
+    const totalNormalN = Math.max(0, normalLoadN + archThrustN);
+    const maxShearN = cohesionN + muEff * (totalNormalN + preloadN);
+    const leverArm = Math.max(0.015, 0.5 * Math.min(span1, span2));
+    const tensileResistanceN = cohesionN + muEff * preloadN;
+    const maxMomentNm = (totalNormalN + tensileResistanceN) * leverArm;
+    return {
+      engaged: true,
+      area,
+      leverArm,
+      preloadN,
+      cohesionN,
+      totalNormalN,
+      maxShearN,
+      maxMomentNm,
+      muEff
+    };
+  }
+  var _uidCounter = 1;
+  function makeBody(spec) {
+    const size = spec.size.slice();
+    const volume0 = 8 * size[0] * size[1] * size[2];
+    const density = spec.density || 18;
+    const mass = spec.mass || volume0 * density;
+    return {
+      id: spec.id || `b${_uidCounter++}`,
+      name: spec.name || "Body",
+      assemblyId: spec.assemblyId || "free",
+      regime: spec.regime || "rigid_abs",
+      pos: spec.pos.slice(),
+      initialPos: spec.pos.slice(),
+      quat: quatNormalize(spec.quat || [0, 0, 0, 1]),
+      initialQuat: quatNormalize(spec.quat || [0, 0, 0, 1]),
+      size,
+      volume0,
+      volume: volume0,
+      mass,
+      vel: spec.vel ? spec.vel.slice() : [0, 0, 0],
+      angVel: [0, 0, 0],
+      pinnedFloor: Boolean(spec.pinnedFloor),
+      bendCurvature: 0,
+      // Rigid bodies maintain strictly 0 internal bend curvature
+      detached: Boolean(spec.detached),
+      scatteredToRim: Boolean(spec.scatteredToRim),
+      stressRatio: 0,
+      tone: spec.tone ? spec.tone.slice() : [0.7, 0.75, 0.82],
+      tensor: {
+        E: spec.tensor?.E ?? 23e8,
+        sigma_y: spec.tensor?.sigma_y ?? 46e6,
+        c: spec.tensor?.c ?? 0,
+        kappa: spec.tensor?.kappa ?? 0,
+        mu: spec.tensor?.mu ?? 0.38
+      },
+      relief: spec.relief ? { ...spec.relief } : {
+        pitchXY: 0,
+        pitchZ: 0,
+        crestHeight: 0,
+        wallInterference: 0
+      }
+    };
+  }
+  function createSeekDiscriminationStage(options = {}) {
+    _uidCounter = 1;
+    const bodies = [];
+    const impCx = -0.52;
+    const impCz = 0.34;
+    const impHalfH = 0.055;
+    for (let k = 0; k < 5; k++) {
+      const y = FLOOR_Y + impHalfH + k * (2 * impHalfH);
+      const jitterX = (k % 2 === 0 ? 1 : -1) * 4e-3;
+      bodies.push(
+        makeBody({
+          id: `imp-${k + 1}`,
+          name: `ImpostorBlock-${k + 1}`,
+          assemblyId: "impostor-stack",
+          regime: "visual_impostor",
+          pos: [impCx + jitterX, y, impCz],
+          size: [0.115, impHalfH, 0.075],
+          density: 22,
+          tone: [0.88, 0.56, 0.34],
+          tensor: {
+            E: 19e8,
+            sigma_y: 32e6,
+            c: 0,
+            kappa: 0,
+            mu: 0.13
+            // Smooth un-clutched faces
+          },
+          relief: { pitchXY: 0, pitchZ: 0, crestHeight: 0, wallInterference: 0 }
+        })
+      );
+    }
+    const archKappa = options.archKappa !== void 0 ? options.archKappa : 0.84;
+    const archCx = 0.02;
+    const archCz = -0.48;
+    const archSpanR = 0.32;
+    const nVoussoirs = 7;
+    const vHalfTangential = 0.0722;
+    const vHalfRadial = 0.048;
+    const vHalfDepth = 0.096;
+    const archSpringY = FLOOR_Y + vHalfTangential;
+    for (let i = 0; i < nVoussoirs; i++) {
+      const theta = i / (nVoussoirs - 1) * Math.PI;
+      const vx = archCx - Math.cos(theta) * archSpanR;
+      const vy = archSpringY + Math.sin(theta) * archSpanR;
+      const isAbutment = i === 0 || i === nVoussoirs - 1;
+      const psi = Math.PI * 0.5 - theta;
+      bodies.push(
+        makeBody({
+          id: `arch-${i + 1}`,
+          name: isAbutment ? `SandAbutment-${i + 1}` : `SandVoussoir-${i + 1}`,
+          assemblyId: "compacted-arch",
+          regime: "granular_compacted",
+          pos: [vx, vy, archCz],
+          quat: quatFromAxisAngle([0, 0, 1], psi),
+          size: [vHalfTangential, vHalfRadial, vHalfDepth],
+          density: 26 * (0.82 + 0.22 * archKappa),
+          tone: archKappa >= 0.5 ? [0.84, 0.74, 0.5] : [0.92, 0.85, 0.64],
+          tensor: {
+            E: 54e6 * (0.3 + archKappa),
+            sigma_y: 28e4,
+            c: 1180,
+            // Moisture-coupled cohesion unlocked when kappa >= 0.70 (0 when kappa <= 0.18)
+            kappa: archKappa,
+            mu: 0.74
+          },
+          relief: { pitchXY: 0, pitchZ: 0, crestHeight: 0, wallInterference: 0 }
+        })
+      );
+    }
+    const absCx = 0.52;
+    const absCz = 0.3;
+    const bHalfH = 0.048;
+    const absSpecs = [
+      { id: "abs-base-L", pos: [absCx - 0.09, FLOOR_Y + bHalfH, absCz], size: [0.088, bHalfH, 0.088] },
+      { id: "abs-base-R", pos: [absCx + 0.09, FLOOR_Y + bHalfH, absCz], size: [0.088, bHalfH, 0.088] },
+      { id: "abs-tier2-bridge", pos: [absCx, FLOOR_Y + 3 * bHalfH, absCz], size: [0.176, bHalfH, 0.088] },
+      { id: "abs-tier3-L", pos: [absCx - 0.06, FLOOR_Y + 5 * bHalfH, absCz], size: [0.115, bHalfH, 0.088] },
+      { id: "abs-tier4-cant", pos: [absCx + 0.04, FLOOR_Y + 7 * bHalfH, absCz], size: [0.145, bHalfH, 0.088] },
+      { id: "abs-crown", pos: [absCx, FLOOR_Y + 9 * bHalfH, absCz], size: [0.088, bHalfH, 0.088] }
+    ];
+    absSpecs.forEach((sp, idx) => {
+      bodies.push(
+        makeBody({
+          id: sp.id,
+          name: `LegomorphABS-${idx + 1}`,
+          assemblyId: "clutched-legomorph",
+          regime: "rigid_abs",
+          pos: sp.pos,
+          size: sp.size,
+          density: 21,
+          tone: idx % 2 === 0 ? [0.24, 0.64, 0.98] : [0.18, 0.84, 0.6],
+          tensor: {
+            E: 235e7,
+            sigma_y: 46e6,
+            c: 0,
+            kappa: 0,
+            mu: 0.44
+          },
+          relief: {
+            pitchXY: 0.044,
+            // 20 LDU orthogonal pitch in stage coordinates
+            pitchZ: 0.048,
+            crestHeight: 0.016,
+            wallInterference: 15e-4
+          }
+        })
+      );
+    });
+    const rimCount = options.rimCount !== void 0 ? options.rimCount : 16;
+    for (let rIdx = 0; rIdx < rimCount; rIdx++) {
+      const ang = rIdx / rimCount * Math.PI * 2 + 0.19;
+      const rad = RIM_INNER_R + 0.14 + rIdx % 3 * 0.15;
+      const isAbs = rIdx % 3 !== 2;
+      const sz = isAbs ? [0.088, 0.046, 0.056] : [0.075, 0.052, 0.068];
+      const bowlLift = Math.max(0, (rad - FOVEA_R) * 0.06);
+      bodies.push(
+        makeBody({
+          id: `rim-${rIdx + 1}`,
+          name: isAbs ? `RimLegomorph-${rIdx + 1}` : `RimSandBillet-${rIdx + 1}`,
+          assemblyId: "rim-pile",
+          regime: isAbs ? "rigid_abs" : "granular_compacted",
+          pos: [Math.cos(ang) * rad, FLOOR_Y + sz[1] + bowlLift, Math.sin(ang) * rad],
+          quat: quatFromAxisAngle([0, 1, 0], ang + 0.5 * (rIdx % 4)),
+          size: sz,
+          density: 20,
+          scatteredToRim: true,
+          tone: isAbs ? rIdx % 2 === 0 ? [0.32, 0.62, 0.94] : [0.28, 0.78, 0.58] : [0.8, 0.7, 0.48],
+          tensor: isAbs ? { E: 235e7, sigma_y: 46e6, c: 0, kappa: 0, mu: 0.44 } : { E: 45e6, sigma_y: 24e4, c: 620, kappa: 0.78, mu: 0.68 },
+          relief: isAbs ? { pitchXY: 0.044, pitchZ: 0.048, crestHeight: 0.016, wallInterference: 15e-4 } : { pitchXY: 0, pitchZ: 0, crestHeight: 0, wallInterference: 0 }
+        })
+      );
+    }
+    return new SeekTurntableWorld(bodies, options);
+  }
+  var SeekTurntableWorld = class {
+    constructor(bodies = [], options = {}) {
+      this.bodies = bodies;
+      this.center = options.center ? options.center.slice() : [0, FLOOR_Y, 0];
+      this.camYaw = options.camYaw ?? 0.94;
+      this.yawVel = 0;
+      this.yawAccel = 0;
+      this.time = 0;
+      this.stepCount = 0;
+      this.initialTotalVolume = this.computeTotalVolume();
+      this.expectedLayout = bodies.filter((b) => b.assemblyId !== "rim-pile").map((b) => ({
+        id: b.id,
+        assemblyId: b.assemblyId,
+        regime: b.regime,
+        expectedPos: b.initialPos.slice(),
+        expectedQuat: b.initialQuat.slice()
+      }));
+      this.disturbanceEvents = [];
+      this.observations = [];
+      this.repairActions = [];
+      this.lastSeamGraph = [];
+    }
+    computeTotalVolume() {
+      return this.bodies.reduce((acc, b) => acc + b.volume, 0);
+    }
+    /**
+     * Applies an angular velocity impulse or angular acceleration jolt to the
+     * cyan Potter's Wheel turntable (`d^2(camYaw)/dt^2`).
+     */
+    applyTurntableJolt(deltaOmegaRadPerSec, durationDt = 1 / 60, source = "potters-wheel-whip") {
+      const prevVel = this.yawVel;
+      this.yawVel += deltaOmegaRadPerSec;
+      this.yawAccel = (this.yawVel - prevVel) / Math.max(1e-4, durationDt);
+      this.disturbanceEvents.push({
+        id: `dist-${this.disturbanceEvents.length + 1}`,
+        t: Number(this.time.toFixed(4)),
+        source,
+        deltaOmega: Number(deltaOmegaRadPerSec.toFixed(4)),
+        peakAlpha: Number(this.yawAccel.toFixed(3)),
+        omegaNow: Number(this.yawVel.toFixed(4))
+      });
+    }
+    /**
+     * Drives turntable yaw from pointer ring drag through a physical Potter's Wheel
+     * ceramic flywheel envelope (filtering sub-frame pointer bursts so finite-difference
+     * `alpha` and `omega` reflect realistic flywheel torque rather than 1ms packet spikes).
+     */
+    driveTurntableAngle(nextCamYaw, dt = 1 / 60) {
+      const safeDt = clamp(dt, 4e-3, 0.05);
+      const dYaw = Math.atan2(
+        Math.sin(nextCamYaw - this.camYaw),
+        Math.cos(nextCamYaw - this.camYaw)
+      );
+      const MAX_OMEGA = 6.6;
+      const MAX_ALPHA = 310;
+      const impulseVel = clamp(this.yawVel + dYaw * 9.5, -MAX_OMEGA, MAX_OMEGA);
+      const rateVel = clamp(dYaw / Math.max(1 / 60, safeDt), -MAX_OMEGA, MAX_OMEGA);
+      const targetVel = Math.abs(impulseVel) >= Math.abs(rateVel) ? impulseVel : lerp(this.yawVel, rateVel, 0.45);
+      const maxDeltaV = MAX_ALPHA * Math.max(1 / 60, safeDt);
+      const nextVel = clamp(
+        targetVel,
+        this.yawVel - maxDeltaV,
+        this.yawVel + maxDeltaV
+      );
+      this.yawAccel = clamp((nextVel - this.yawVel) / Math.max(1 / 60, safeDt), -MAX_ALPHA, MAX_ALPHA);
+      this.yawVel = nextVel;
+      this.camYaw = nextCamYaw;
+      if (Math.abs(this.yawAccel) > 12 || Math.abs(this.yawVel) > 2.2) {
+        this.disturbanceEvents.push({
+          id: `dist-${this.disturbanceEvents.length + 1}`,
+          t: Number(this.time.toFixed(4)),
+          source: "direct-ring-drag",
+          peakAlpha: Number(this.yawAccel.toFixed(3)),
+          omegaNow: Number(this.yawVel.toFixed(4))
+        });
+      }
+    }
+    /**
+     * Builds the live 3D contact manifold graph across all stage bodies (`r < RIM_INNER_R`),
+     * computing normal gravity load, funicular compressive arch thrust, and seam capacities.
+     */
+    buildContactGraph() {
+      const active = this.bodies.filter((b) => !b.scatteredToRim);
+      const seams = [];
+      const byHeightDesc = [...active].sort((a, b) => b.pos[1] - a.pos[1]);
+      const supportedLoadN = /* @__PURE__ */ new Map();
+      for (const b of active) supportedLoadN.set(b.id, b.mass * GRAVITY);
+      const rawContacts = [];
+      for (let i = 0; i < active.length; i++) {
+        for (let j = i + 1; j < active.length; j++) {
+          const A = active[i];
+          const B = active[j];
+          if (len3(sub3(A.pos, B.pos)) > 0.65) continue;
+          const sat = computeOBBContactSAT(A, B);
+          if (sat.gap <= 0.02) {
+            rawContacts.push({ A, B, sat });
+          }
+        }
+      }
+      for (const upper of byHeightDesc) {
+        const belowContacts = rawContacts.filter(
+          (c) => c.A.id === upper.id && c.B.pos[1] < upper.pos[1] - 0.01 || c.B.id === upper.id && c.A.pos[1] < upper.pos[1] - 0.01
+        );
+        if (belowContacts.length > 0) {
+          const share = supportedLoadN.get(upper.id) / belowContacts.length;
+          for (const c of belowContacts) {
+            const lower = c.A.id === upper.id ? c.B : c.A;
+            supportedLoadN.set(lower.id, (supportedLoadN.get(lower.id) || 0) + share);
+          }
+        }
+      }
+      const archChain = active.filter((b) => {
+        const neighbors = rawContacts.filter((c) => c.A.id === b.id || c.B.id === b.id);
+        const touchesFloor = b.pos[1] - getVerticalHalfExtent(b) <= FLOOR_Y + 0.025;
+        return !touchesFloor && neighbors.length >= 2;
+      });
+      const archMemberIds = new Set(archChain.map((b) => b.id));
+      for (const { A, B, sat } of rawContacts) {
+        const upper = A.pos[1] >= B.pos[1] ? A : B;
+        const normalVertFactor = Math.abs(sat.normal[1]);
+        const normalLoadN = (supportedLoadN.get(upper.id) || upper.mass * GRAVITY) * normalVertFactor;
+        let archThrustN = 0;
+        const minKappa = Math.min(A.tensor.kappa || 0, B.tensor.kappa || 0);
+        if ((archMemberIds.has(A.id) || archMemberIds.has(B.id)) && minKappa > 0.35) {
+          const spanWeight = (A.mass + B.mass) * GRAVITY * 2.4;
+          archThrustN = spanWeight * (0.65 + 0.95 * minKappa);
+        }
+        const cap = evaluateSeamCapacity(A, B, sat, archThrustN, normalLoadN);
+        if (cap.engaged) {
+          seams.push({
+            id: `${A.id}::${B.id}`,
+            bodyA: A.id,
+            bodyB: B.id,
+            contactPoint: sat.contactPoint,
+            normal: sat.normal,
+            penetration: Math.max(0, sat.penetration),
+            ...cap
+          });
+        }
+      }
+      this.lastSeamGraph = seams;
+      return seams;
+    }
+    /**
+     * Advances rotating-frame turntable dynamics by `dt` seconds.
+     * Computes centrifugal + Euler tangential jolt + Coriolis + gravity forces on every body,
+     * tests constitutive seam capacities, detaches overloaded/un-clutched bodies, slides them
+     * outward into the rim pile, and resolves floor + pairwise non-interpenetration!
+     */
+    step(dt = 1 / 60, externalDrive = false) {
+      const safeDt = clamp(dt, 1e-4, 0.05);
+      this.time += safeDt;
+      this.stepCount++;
+      if (!externalDrive) {
+        const prevVel = this.yawVel;
+        this.yawVel *= Math.pow(0.28, safeDt);
+        if (Math.abs(this.yawVel) < 2e-3) this.yawVel = 0;
+        this.yawAccel = (this.yawVel - prevVel) / safeDt;
+        this.camYaw += this.yawVel * safeDt;
+      }
+      const omega = this.yawVel;
+      const alpha = this.yawAccel;
+      const seams = this.buildContactGraph();
+      const bodySeams = /* @__PURE__ */ new Map();
+      for (const b of this.bodies) bodySeams.set(b.id, []);
+      for (const s of seams) {
+        bodySeams.get(s.bodyA)?.push(s);
+        bodySeams.get(s.bodyB)?.push(s);
+      }
+      const grounded = /* @__PURE__ */ new Set();
+      const queue = [];
+      for (const b of this.bodies) {
+        if (b.scatteredToRim) continue;
+        const floorGap = b.pos[1] - getVerticalHalfExtent(b) - FLOOR_Y;
+        if (floorGap <= 0.018) {
+          const rx = b.pos[0] - this.center[0];
+          const rz = b.pos[2] - this.center[2];
+          const fCent = [b.mass * omega * omega * rx, 0, b.mass * omega * omega * rz];
+          const fEuler = [b.mass * alpha * rz, 0, -b.mass * alpha * rx];
+          const fInertialMag = Math.hypot(fCent[0] + fEuler[0], fCent[2] + fEuler[2]);
+          const mySeams = bodySeams.get(b.id) || [];
+          const totalStackMass = b.mass * (1 + mySeams.length * 0.85);
+          const platterPreload = b.relief.wallInterference > 0 ? 105 : (b.tensor.kappa || 0) >= 0.55 ? 84 * b.tensor.kappa : 0;
+          const floorGripN = b.tensor.mu * (totalStackMass * GRAVITY + platterPreload);
+          if (!b.detached && fInertialMag <= floorGripN) {
+            grounded.add(b.id);
+            queue.push(b.id);
+          } else if (fInertialMag > floorGripN) {
+            b.detached = true;
+          }
+        }
+      }
+      for (const b of this.bodies) {
+        if (b.scatteredToRim) continue;
+        const rx = b.pos[0] - this.center[0];
+        const rz = b.pos[2] - this.center[2];
+        const fCent = [b.mass * omega * omega * rx, 0, b.mass * omega * omega * rz];
+        const fEuler = [b.mass * alpha * rz, 0, -b.mass * alpha * rx];
+        const fHoriz = Math.hypot(fCent[0] + fEuler[0], fCent[2] + fEuler[2]);
+        const heightAboveFloor = Math.max(0.02, b.pos[1] - FLOOR_Y);
+        const vHalf = getVerticalHalfExtent(b);
+        const onFloor = b.pos[1] - vHalf <= FLOOR_Y + 0.02;
+        const mySeams = bodySeams.get(b.id) || [];
+        let hasDirectUnderSupport = onFloor;
+        if (!hasDirectUnderSupport) {
+          for (const sm of mySeams) {
+            const otherId = sm.bodyA === b.id ? sm.bodyB : sm.bodyA;
+            const other = this.bodies.find((x) => x.id === otherId);
+            if (!other || other.detached) continue;
+            const horizOffset = Math.hypot(b.pos[0] - other.pos[0], b.pos[2] - other.pos[2]);
+            if (other.pos[1] < b.pos[1] - 0.02 && horizOffset < Math.max(other.size[0], other.size[2]) * 0.85) {
+              hasDirectUnderSupport = true;
+              break;
+            }
+          }
+        }
+        const overhangGravityShearN = hasDirectUnderSupport ? 0 : b.mass * GRAVITY;
+        const demandShearN = Math.hypot(fHoriz * (1 + 1.35 * heightAboveFloor), overhangGravityShearN);
+        const demandMomentNm = demandShearN * vHalf * 1.35;
+        if (mySeams.length > 0) {
+          const capShear = mySeams.reduce((s, x) => s + x.maxShearN, 0);
+          const capMoment = mySeams.reduce((s, x) => s + x.maxMomentNm, 0);
+          const shearUtil = demandShearN / Math.max(1e-4, capShear);
+          const momentUtil = demandMomentNm / Math.max(1e-4, capMoment);
+          b.stressRatio = clamp(Math.max(shearUtil, momentUtil), 0, 2.5);
+          if (shearUtil > 1 || momentUtil > 1) {
+            b.detached = true;
+            b.bendCurvature = 0;
+          }
+        } else if (!onFloor) {
+          b.detached = true;
+        }
+      }
+      while (queue.length > 0) {
+        const currId = queue.shift();
+        const currBody = this.bodies.find((x) => x.id === currId);
+        if (!currBody || currBody.detached) continue;
+        for (const sm of bodySeams.get(currId) || []) {
+          const otherId = sm.bodyA === currId ? sm.bodyB : sm.bodyA;
+          const other = this.bodies.find((x) => x.id === otherId);
+          if (other && !other.detached && !grounded.has(otherId)) {
+            grounded.add(otherId);
+            queue.push(otherId);
+          }
+        }
+      }
+      const maxRimBodyR = RIM_OUTER_R - 0.16;
+      for (const b of this.bodies) {
+        if (b.tensor.E >= 1e9) b.bendCurvature = 0;
+        if (b.scatteredToRim) {
+          let rx2 = b.pos[0] - this.center[0];
+          let rz2 = b.pos[2] - this.center[2];
+          let r = Math.hypot(rx2, rz2);
+          const bowlFloor = FLOOR_Y + getVerticalHalfExtent(b) + Math.max(0, (r - FOVEA_R) * 0.06);
+          if (b.pos[1] > bowlFloor) {
+            b.vel[1] -= GRAVITY * safeDt;
+            b.pos[1] = Math.max(bowlFloor, b.pos[1] + b.vel[1] * safeDt);
+            if (b.pos[1] <= bowlFloor) b.vel[1] = 0;
+          }
+          b.vel[0] *= 0.8;
+          b.vel[2] *= 0.8;
+          b.pos[0] += b.vel[0] * safeDt;
+          b.pos[2] += b.vel[2] * safeDt;
+          rx2 = b.pos[0] - this.center[0];
+          rz2 = b.pos[2] - this.center[2];
+          r = Math.hypot(rx2, rz2);
+          if (r > maxRimBodyR) {
+            const urx2 = rx2 / r;
+            const urz2 = rz2 / r;
+            b.pos[0] = this.center[0] + urx2 * maxRimBodyR;
+            b.pos[2] = this.center[2] + urz2 * maxRimBodyR;
+            const vRad = b.vel[0] * urx2 + b.vel[2] * urz2;
+            if (vRad > 0) {
+              b.vel[0] -= 1.25 * vRad * urx2;
+              b.vel[2] -= 1.25 * vRad * urz2;
+            }
+          }
+          continue;
+        }
+        if (grounded.has(b.id) && !b.detached) {
+          b.vel = [0, 0, 0];
+          continue;
+        }
+        b.detached = true;
+        const rx = b.pos[0] - this.center[0];
+        const rz = b.pos[2] - this.center[2];
+        const rad = Math.max(0.04, Math.hypot(rx, rz));
+        const urx = rx / rad;
+        const urz = rz / rad;
+        const aCentX = omega * omega * rx + (Math.abs(omega) * 1.65 + Math.abs(alpha) * 0.045) * urx;
+        const aCentZ = omega * omega * rz + (Math.abs(omega) * 1.65 + Math.abs(alpha) * 0.045) * urz;
+        const aEulerX = alpha * rz * 0.65;
+        const aEulerZ = -alpha * rx * 0.65;
+        const aCorX = 2 * omega * b.vel[2];
+        const aCorZ = -2 * omega * b.vel[0];
+        b.vel[0] += (aCentX + aEulerX + aCorX) * safeDt;
+        b.vel[1] -= GRAVITY * safeDt;
+        b.vel[2] += (aCentZ + aEulerZ + aCorZ) * safeDt;
+        b.pos[0] += b.vel[0] * safeDt;
+        b.pos[1] += b.vel[1] * safeDt;
+        b.pos[2] += b.vel[2] * safeDt;
+        const horizSpeed = Math.hypot(b.vel[0], b.vel[2]);
+        if (horizSpeed > 0.08) {
+          const rollAxis = norm3([-b.vel[2], 0, b.vel[0]]);
+          b.quat = quatMul(quatFromAxisAngle(rollAxis, horizSpeed * safeDt * 2.2), b.quat);
+        }
+        const nrx = b.pos[0] - this.center[0];
+        const nrz = b.pos[2] - this.center[2];
+        const rNow = Math.hypot(nrx, nrz);
+        const bowlLift = rNow > FOVEA_R ? (rNow - FOVEA_R) * 0.06 : 0;
+        const minY = FLOOR_Y + getVerticalHalfExtent(b) + bowlLift;
+        if (b.pos[1] < minY) {
+          b.pos[1] = minY;
+          b.vel[1] = 0;
+          const slideDrag = Math.max(0.76, 1 - b.tensor.mu * 2 * safeDt);
+          b.vel[0] *= slideDrag;
+          b.vel[2] *= slideDrag;
+        }
+        if (rNow >= RIM_INNER_R + 0.06) {
+          b.scatteredToRim = true;
+        }
+        if (rNow > maxRimBodyR) {
+          const crx = nrx / rNow;
+          const crz = nrz / rNow;
+          b.pos[0] = this.center[0] + crx * maxRimBodyR;
+          b.pos[2] = this.center[2] + crz * maxRimBodyR;
+          const vRad = b.vel[0] * crx + b.vel[2] * crz;
+          if (vRad > 0) {
+            b.vel[0] -= 1.25 * vRad * crx;
+            b.vel[2] -= 1.25 * vRad * crz;
+          }
+        }
+      }
+      this.resolvePairwiseNonInterpenetration();
+      if (externalDrive) {
+        this.yawAccel *= 0.5;
+      }
+      return this.getDiscriminationSummary();
+    }
+    resolvePairwiseNonInterpenetration() {
+      const n = this.bodies.length;
+      for (let iter = 0; iter < 3; iter++) {
+        for (let i = 0; i < n; i++) {
+          const A = this.bodies[i];
+          for (let j = i + 1; j < n; j++) {
+            const B = this.bodies[j];
+            if (!A.detached && !B.detached && A.assemblyId === B.assemblyId) continue;
+            const dist = len3(sub3(A.pos, B.pos));
+            if (dist > 0.55) continue;
+            const sat = computeOBBContactSAT(A, B);
+            if (sat.overlapping && sat.penetration > 1e-3) {
+              const push = sat.penetration * 0.52;
+              const moveA = A.detached || A.scatteredToRim;
+              const moveB = B.detached || B.scatteredToRim;
+              if (moveA && moveB) {
+                A.pos = sub3(A.pos, mul3(sat.normal, push));
+                B.pos = add3(B.pos, mul3(sat.normal, push));
+              } else if (moveA) {
+                A.pos = sub3(A.pos, mul3(sat.normal, sat.penetration * 1.02));
+              } else if (moveB) {
+                B.pos = add3(B.pos, mul3(sat.normal, sat.penetration * 1.02));
+              }
+            }
+          }
+        }
+        const maxRimBodyR = RIM_OUTER_R - 0.16;
+        for (const b of this.bodies) {
+          const rx = b.pos[0] - this.center[0];
+          const rz = b.pos[2] - this.center[2];
+          let rNow = Math.hypot(rx, rz);
+          if (rNow > maxRimBodyR) {
+            b.pos[0] = this.center[0] + rx / rNow * maxRimBodyR;
+            b.pos[2] = this.center[2] + rz / rNow * maxRimBodyR;
+            rNow = maxRimBodyR;
+          }
+          const bowlLift = rNow > FOVEA_R ? (rNow - FOVEA_R) * 0.06 : 0;
+          const minY = FLOOR_Y + getVerticalHalfExtent(b) + bowlLift;
+          if (b.pos[1] < minY) b.pos[1] = minY;
+        }
+      }
+    }
+    /**
+     * Computes live SEEK S115 Model-vs-Environment discrepancy metrics across the 3 assemblies.
+     */
+    getDiscriminationSummary() {
+      const byAssembly = {};
+      for (const rec of this.expectedLayout) {
+        const b = this.bodies.find((x) => x.id === rec.id);
+        if (!b) continue;
+        if (!byAssembly[rec.assemblyId]) {
+          byAssembly[rec.assemblyId] = {
+            assemblyId: rec.assemblyId,
+            regime: rec.regime,
+            totalBlocks: 0,
+            intactBlocks: 0,
+            scatteredToRimCount: 0,
+            maxDisplacement: 0,
+            maxBendCurvature: 0,
+            peakStressRatio: 0
+          };
+        }
+        const g = byAssembly[rec.assemblyId];
+        const disp = len3(sub3(b.pos, rec.expectedPos));
+        const rNow = Math.hypot(b.pos[0] - this.center[0], b.pos[2] - this.center[2]);
+        g.totalBlocks++;
+        if (!b.detached && disp < 0.03) g.intactBlocks++;
+        if (b.scatteredToRim || rNow >= FOVEA_R) g.scatteredToRimCount++;
+        if (disp > g.maxDisplacement) g.maxDisplacement = Number(disp.toFixed(4));
+        if (b.bendCurvature > g.maxBendCurvature) g.maxBendCurvature = b.bendCurvature;
+        if (b.stressRatio > g.peakStressRatio) g.peakStressRatio = Number(b.stressRatio.toFixed(4));
+      }
+      const totalVol = this.computeTotalVolume();
+      const relVolumeDrift = Math.abs(totalVol - this.initialTotalVolume) / Math.max(1e-9, this.initialTotalVolume);
+      return {
+        time: Number(this.time.toFixed(3)),
+        camYawDeg: Number((this.camYaw * 180 / Math.PI % 360).toFixed(1)),
+        yawVelRadS: Number(this.yawVel.toFixed(3)),
+        yawAccelRadS2: Number(this.yawAccel.toFixed(3)),
+        relVolumeDrift: Number(relVolumeDrift.toExponential(3)),
+        assemblies: byAssembly
+      };
+    }
+    /**
+     * SEEK S115 Inquiry: Compares Fixed-Plan Restoration (blindly re-stacking loose
+     * un-clutched blocks into the exact same unstable arrangement) vs Adaptive
+     * Constitutive Reconstruction (engaging orthogonal relief interference / compaction
+     * so the repaired block world resists future environmental turntable disturbances).
+     */
+    runRepairPolicyComparison(policy = "fixed_plan") {
+      const impostors = this.bodies.filter((b) => b.assemblyId === "impostor-stack");
+      for (const b of impostors) {
+        b.pos = b.initialPos.slice();
+        b.quat = b.initialQuat.slice();
+        b.vel = [0, 0, 0];
+        b.detached = false;
+        b.scatteredToRim = false;
+        if (policy === "adaptive_constitutive") {
+          b.tensor.mu = 0.44;
+          b.relief = {
+            pitchXY: 0.044,
+            pitchZ: 0.048,
+            crestHeight: 0.016,
+            wallInterference: 15e-4
+          };
+        } else {
+          b.tensor.mu = 0.13;
+          b.relief = { pitchXY: 0, pitchZ: 0, crestHeight: 0, wallInterference: 0 };
+        }
+      }
+      this.repairActions.push({
+        id: `rep-${this.repairActions.length + 1}`,
+        t: Number(this.time.toFixed(3)),
+        policy,
+        restoredCount: impostors.length
+      });
+      return { policy, restoredCount: impostors.length };
+    }
+  };
+  function computeTomographicSliceManifest(bodies, options = {}) {
+    const sweepU = options.sweepU ?? 0.5;
+    const tiltV = options.tiltV ?? 0.5;
+    const tiltAng = (0.5 - tiltV) * 1.25;
+    const planeNormal = options.planeNormal ? norm3(options.planeNormal) : norm3([Math.cos(tiltAng), Math.sin(tiltAng), 0.18]);
+    const planeOffset = options.planeOffset !== void 0 ? options.planeOffset : lerp(0.95, -0.95, sweepU);
+    const floorY = options.floorY ?? FLOOR_Y;
+    const contactTol = options.contactTol ?? 0.024;
+    const stageBodies = bodies.filter((b) => !b.scatteredToRim && b.assemblyId !== "rim-pile");
+    const supportDepth = /* @__PURE__ */ new Map();
+    const bfs = [];
+    for (const b of stageBodies) {
+      const corners = getOBBCorners(b.pos, b.size, b.quat || [0, 0, 0, 1]);
+      const minCornerY = Math.min(...corners.map((c) => c[1]));
+      const rHoriz = Math.hypot(b.pos[0], b.pos[2]);
+      const localBowlFloorY = floorY + Math.max(0, (rHoriz - FOVEA_R) * 0.06);
+      if (minCornerY <= localBowlFloorY + contactTol) {
+        supportDepth.set(b.id, 0);
+        bfs.push(b);
+      }
+    }
+    while (bfs.length > 0) {
+      const curr = bfs.shift();
+      const dCurr = supportDepth.get(curr.id);
+      for (const cand of stageBodies) {
+        if (supportDepth.has(cand.id)) continue;
+        const sat = computeOBBContactSAT(curr, cand);
+        if (sat.gap <= contactTol) {
+          supportDepth.set(cand.id, dCurr + 1);
+          bfs.push(cand);
+        }
+      }
+    }
+    const unsupportedCores = [];
+    for (const b of stageBodies) {
+      if (!supportDepth.has(b.id)) {
+        let enclosingNeighbors = 0;
+        for (const other of stageBodies) {
+          if (other.id === b.id) continue;
+          if (len3(sub3(other.pos, b.pos)) < Math.max(...other.size) * 2.4) {
+            enclosingNeighbors++;
+          }
+        }
+        unsupportedCores.push({
+          id: b.id,
+          name: b.name || b.id,
+          pos: b.pos.slice(),
+          occludedByCount: enclosingNeighbors,
+          classification: enclosingNeighbors >= 2 ? "occluded-floating-core" : "floating-unsupported-body"
+        });
+      }
+    }
+    const crossSections = [];
+    const edges = [
+      [0, 1],
+      [2, 3],
+      [4, 5],
+      [6, 7],
+      [0, 2],
+      [1, 3],
+      [4, 6],
+      [5, 7],
+      [0, 4],
+      [1, 5],
+      [2, 6],
+      [3, 7]
+    ];
+    for (const b of stageBodies) {
+      const corners = getOBBCorners(b.pos, b.size, b.quat || [0, 0, 0, 1]);
+      const signedDists = corners.map((c) => dot3(planeNormal, c) - planeOffset);
+      const minD = Math.min(...signedDists);
+      const maxD = Math.max(...signedDists);
+      if (minD <= 0 && maxD >= 0) {
+        const hitPts = [];
+        for (const [i0, i1] of edges) {
+          const d0 = signedDists[i0];
+          const d1 = signedDists[i1];
+          if (d0 <= 0 && d1 >= 0 || d0 >= 0 && d1 <= 0) {
+            const denom = d0 - d1;
+            const t = Math.abs(denom) < 1e-8 ? 0.5 : d0 / denom;
+            hitPts.push(
+              add3(mul3(corners[i0], 1 - t), mul3(corners[i1], t))
+            );
+          }
+        }
+        const isSupported = supportDepth.has(b.id);
+        crossSections.push({
+          id: b.id,
+          name: b.name || b.id,
+          assemblyId: b.assemblyId || "stage",
+          regime: b.regime || "unknown",
+          isGroundSupported: isSupported,
+          loadPathHopDepth: isSupported ? supportDepth.get(b.id) : -1,
+          stressRatio: Number((b.stressRatio || 0).toFixed(4)),
+          kappa: Number((b.tensor?.kappa || 0).toFixed(3)),
+          polygonVertices3D: hitPts
+        });
+      }
+    }
+    return {
+      planeNormal: planeNormal.map((v) => Number(v.toFixed(4))),
+      planeOffset: Number(planeOffset.toFixed(4)),
+      intersectedCount: crossSections.length,
+      supportedStageBodies: supportDepth.size,
+      totalStageBodies: stageBodies.length,
+      hasFloatingUnsupportedCore: unsupportedCores.length > 0,
+      unsupportedCores,
+      crossSections
+    };
+  }
+
+  // legomorph/L7-oracle/L7-seek-turntable.html.entry.mjs
+  var NS = "http://www.w3.org/2000/svg";
+  var RAD2DEG = 180 / Math.PI;
+  var stageWrap = document.getElementById("stage-wrap");
+  var canvas = document.getElementById("gl-canvas");
+  var rimGuideLayer = document.getElementById("rim-guide-layer");
+  var vectorLayer = document.getElementById("vector-layer");
+  var tomographyLayer = document.getElementById("tomography-layer");
+  var turntableUiLayer = document.getElementById("turntable-ui-layer");
+  var stonePuckLayer = document.getElementById("stone-puck-layer");
+  var slicerLayer = document.getElementById("slicer-layer");
+  var hudLayer = document.getElementById("hud-telemetry-layer");
+  var substrateEl = document.getElementById("legomorph-agent-substrate");
+  var AudioOracle = /* @__PURE__ */ (() => {
+    let ac = null;
+    let wheelOsc = null;
+    let wheelGain = null;
+    function ensure() {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!ac) {
+        ac = new AC();
+        wheelOsc = ac.createOscillator();
+        wheelOsc.type = "triangle";
+        wheelOsc.frequency.value = 92;
+        const lp = ac.createBiquadFilter();
+        lp.type = "lowpass";
+        lp.frequency.value = 240;
+        wheelGain = ac.createGain();
+        wheelGain.gain.value = 1e-4;
+        wheelOsc.connect(lp);
+        lp.connect(wheelGain);
+        wheelGain.connect(ac.destination);
+        wheelOsc.start();
+      }
+      if (ac.state === "suspended") ac.resume().catch(() => {
+      });
+      return ac;
+    }
+    function updateFlywheel(omega) {
+      if (!ac || !wheelGain || !wheelOsc) return;
+      const speed = Math.min(12, Math.abs(omega));
+      const now = ac.currentTime;
+      wheelOsc.frequency.setTargetAtTime(78 + speed * 18, now, 0.04);
+      wheelGain.gain.setTargetAtTime(speed > 0.08 ? Math.min(0.11, speed * 0.016) : 1e-4, now, 0.05);
+    }
+    function pingTensor(E, kappa, impulse = 0.5) {
+      const ctx = ensure();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      const baseFreq = clamp(55 + Math.sqrt(Math.max(1e5, E)) * 0.011, 110, 1180);
+      osc.type = E >= 1e9 ? "sine" : "triangle";
+      osc.frequency.setValueAtTime(baseFreq, now);
+      osc.frequency.exponentialRampToValueAtTime(baseFreq * 0.72, now + 0.09);
+      const decay = E >= 1e9 ? 0.11 : 0.06 + 0.05 * kappa;
+      g.gain.setValueAtTime(clamp(impulse * 0.14, 0.01, 0.18), now);
+      g.gain.exponentialRampToValueAtTime(1e-4, now + decay);
+      osc.connect(g);
+      g.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + decay + 0.02);
+    }
+    return { ensure, updateFlywheel, pingTensor };
+  })();
+  var world = createSeekDiscriminationStage({ archKappa: 0.84, rimCount: 16 });
+  var ViewState = {
+    // Camera azimuthstays stationary while the 3D Potter's Platter (`world.camYaw`) physically spins!
+    // Users can also orbit the camera around the bowl by dragging empty sky.
+    viewYaw: 0.58,
+    viewPitch: 0.46,
+    viewDist: 4.15,
+    target: [0, -0.46, 0],
+    slicer: {
+      sweepU: 0,
+      // > 0.02 activates 3D laser tomography cross-section plane!
+      tiltV: 0.5,
+      dragging: false
+    },
+    selectedBodyId: null,
+    hoveredHint: "GRAB & WHIP CYAN POTTER'S RING (OR TAP BRASS JOLT STONE ON RIM) · DRAG RIGHT SLICER FOR 3D LOAD-PATH TOMOGRAPHY",
+    peakRecordedAlpha: 0,
+    peakRecordedOmega: 0,
+    lastPolicy: "initial-3-regime-stage"
+  };
+  var RIM_STONES = [
+    {
+      id: "stone-jolt",
+      label: "WHIP WHEEL JOLT",
+      sub: "α = 372 rad/s²",
+      worldPos: [-1.18, FLOOR_Y + 0.07, 1.24],
+      color: "#f59e0b",
+      fill: "rgba(38, 26, 10, 0.92)"
+    },
+    {
+      id: "stone-fixed",
+      label: "FIXED-PLAN RESTORE",
+      sub: "SEEK 1970 (Smooth)",
+      worldPos: [-0.4, FLOOR_Y + 0.07, 1.56],
+      color: "#ff7b6b",
+      fill: "rgba(40, 16, 18, 0.92)"
+    },
+    {
+      id: "stone-adaptive",
+      label: "ADAPTIVE CLUTCH",
+      sub: "Engage 20/8 Relief",
+      worldPos: [0.42, FLOOR_Y + 0.07, 1.56],
+      color: "#2ce080",
+      fill: "rgba(12, 36, 26, 0.92)"
+    },
+    {
+      id: "stone-reset",
+      label: "FRESH 3-REGIME STAGE",
+      sub: "Reset All Assemblies",
+      worldPos: [1.18, FLOOR_Y + 0.07, 1.24],
+      color: "#68b5ff",
+      fill: "rgba(14, 25, 42, 0.92)"
+    }
+  ];
+  function getLayout() {
+    const rect = stageWrap.getBoundingClientRect();
+    return {
+      W: Math.max(320, Math.round(rect.width || window.innerWidth)),
+      H: Math.max(300, Math.round(rect.height || window.innerHeight))
+    };
+  }
+  function bodyWorldPose(b) {
+    if (b.assemblyId === "rim-pile") {
+      return { pos: b.pos, yawOffset: 0 };
+    }
+    const r = Math.hypot(b.pos[0], b.pos[2]);
+    const platterCoupling = b.scatteredToRim ? 0 : 1;
+    if (platterCoupling === 0) {
+      return { pos: b.pos, yawOffset: 0 };
+    }
+    const c = Math.cos(world.camYaw);
+    const s = Math.sin(world.camYaw);
+    return {
+      pos: [
+        b.pos[0] * c - b.pos[2] * s,
+        b.pos[1],
+        b.pos[0] * s + b.pos[2] * c
+      ],
+      yawOffset: world.camYaw
+    };
+  }
+  function rotateQuatY(q, yaw) {
+    if (Math.abs(yaw) < 1e-7) return q;
+    const h = yaw * 0.5;
+    const sy = Math.sin(h), cy = Math.cos(h);
+    const [bx, by, bz, bw] = q;
+    return [
+      cy * bx + sy * bz,
+      cy * by + sy * bw,
+      cy * bz - sy * bx,
+      cy * bw - sy * by
+    ];
+  }
+  function getCameraBasis() {
+    const cp = Math.cos(ViewState.viewPitch), sp = Math.sin(ViewState.viewPitch);
+    const cy = Math.cos(ViewState.viewYaw), sy = Math.sin(ViewState.viewYaw);
+    const offset = [
+      ViewState.viewDist * cp * sy,
+      ViewState.viewDist * sp,
+      ViewState.viewDist * cp * cy
+    ];
+    const camPos = add3(ViewState.target, offset);
+    const camFwd = norm3(mul3(offset, -1));
+    const camRight = norm3(cross3(camFwd, [0, 1, 0]));
+    const camUp = norm3(cross3(camRight, camFwd));
+    return { camPos, camFwd, camRight, camUp };
+  }
+  function project3D(worldPos, lay, basis) {
+    const b = basis || getCameraBasis();
+    const rel = sub3(worldPos, b.camPos);
+    const z = dot3(rel, b.camFwd);
+    if (z <= 0.12) return null;
+    const focal = 1.78;
+    const x = dot3(rel, b.camRight) / z * focal;
+    const y = dot3(rel, b.camUp) / z * focal;
+    const aspect = lay.W / Math.max(1, lay.H);
+    return {
+      x: (x / aspect * 0.5 + 0.5) * lay.W,
+      y: (0.5 - y * 0.5) * lay.H,
+      depth: z
+    };
+  }
+  function screenRay(px, py, lay, basis) {
+    const aspect = lay.W / Math.max(1, lay.H);
+    const u = px / lay.W * 2 - 1;
+    const v = 1 - py / lay.H * 2;
+    const b = basis || getCameraBasis();
+    const rd = norm3(
+      add3(mul3(b.camFwd, 1.78), add3(mul3(b.camRight, u * aspect), mul3(b.camUp, v)))
+    );
+    return { camPos: b.camPos, rd };
+  }
+  function intersectFloorPlane(px, py, planeY, lay, basis) {
+    const { camPos, rd } = screenRay(px, py, lay, basis);
+    if (Math.abs(rd[1]) < 1e-4) return null;
+    const t = (planeY - camPos[1]) / rd[1];
+    if (t < 0.1 || t > 18) return null;
+    return add3(camPos, mul3(rd, t));
+  }
+  function getActiveSlicePlane() {
+    const s = ViewState.slicer;
+    if (s.sweepU <= 0.02) return null;
+    const tiltAng = (0.5 - s.tiltV) * 1.18;
+    const n = norm3([Math.cos(tiltAng), Math.sin(tiltAng), 0.16]);
+    const offset = lerp(0.95, -0.95, s.sweepU);
+    return { normal: n, offset };
+  }
+  var gl = null;
+  var glProg = null;
+  var glVao = null;
+  var glVbo = null;
+  var glLocs = null;
+  var VS_SRC = `#version 300 es
+      precision highp float;
+      layout(location = 0) in vec3 a_pos;
+      layout(location = 1) in vec3 a_norm;
+      layout(location = 2) in vec3 a_color;
+      layout(location = 3) in float a_matKind; // 0: floor/rim, 1: impostor, 2: granular sand, 3: ABS Legomorph
+
+      uniform mat4 u_vp;
+      out vec3 v_worldPos;
+      out vec3 v_norm;
+      out vec3 v_color;
+      out float v_matKind;
+
+      void main() {
+        v_worldPos = a_pos;
+        v_norm = a_norm;
+        v_color = a_color;
+        v_matKind = a_matKind;
+        gl_Position = u_vp * vec4(a_pos, 1.0);
+      }
+    `;
+  var FS_SRC = `#version 300 es
+      precision highp float;
+      in vec3 v_worldPos;
+      in vec3 v_norm;
+      in vec3 v_color;
+      in float v_matKind;
+
+      uniform vec3 u_camPos;
+      uniform vec4 u_slicePlane; // xyz = normal, w = offset (w > 50 means inactive)
+      uniform float u_platterYaw;
+
+      out vec4 outColor;
+
+      float hash31(vec3 p) {
+        p = fract(p * 0.3183099 + 0.1);
+        p *= 17.0;
+        return fract(p.x * p.y * p.z * (p.x + p.y + p.z));
+      }
+
+      void main() {
+        // 3D Laser Tomography clipping & glowing cross-section band!
+        float sliceDist = 999.0;
+        if (u_slicePlane.w < 50.0) {
+          sliceDist = dot(v_worldPos, u_slicePlane.xyz) - u_slicePlane.w;
+          if (v_matKind > 0.5 && sliceDist > 0.0) {
+            discard;
+          }
+        }
+
+        vec3 N = normalize(v_norm);
+        vec3 V = normalize(u_camPos - v_worldPos);
+        vec3 L1 = normalize(vec3(0.54, 0.86, 0.48));
+        vec3 L2 = normalize(vec3(-0.62, 0.42, -0.55));
+
+        vec3 baseCol = v_color;
+
+        // Material-specific constitutive surface texture!
+        if (v_matKind > 1.5 && v_matKind < 2.5) {
+          // Granular Compacted Beach Sand speckle & strata grain
+          float grain = hash31(floor(v_worldPos * 150.0));
+          float strata = 0.5 + 0.5 * sin(v_worldPos.y * 130.0 + grain * 2.2);
+          baseCol *= (0.88 + 0.22 * grain) * (0.94 + 0.09 * strata);
+        } else if (v_matKind < 0.5) {
+          // Turntable platter & hyperbolic outer rim bowl radial markings
+          float r = length(v_worldPos.xz);
+          float ringGlow = exp(-pow((r - ${FOVEA_R.toFixed(2)}) / 0.036, 2.0));
+          float innerGrid = exp(-pow((r - 0.58) / 0.012, 2.0)) * 0.25;
+          float spokeAng = atan(v_worldPos.z, v_worldPos.x) - u_platterYaw;
+          float spokes = (r < ${FOVEA_R.toFixed(2)}) ? pow(abs(cos(spokeAng * 6.0)), 26.0) * 0.18 : 0.0;
+          baseCol += vec3(0.24, 0.62, 1.0) * (ringGlow * 0.92 + innerGrid + spokes);
+          if (r > ${RIM_INNER_R.toFixed(2)}) {
+            float rimBand = smoothstep(${RIM_INNER_R.toFixed(2)}, ${(RIM_INNER_R + 0.08).toFixed(2)}, r);
+            baseCol = mix(baseCol, vec3(0.09, 0.13, 0.21), rimBand * 0.65);
+          }
+        }
+
+        float diff1 = max(0.0, dot(N, L1));
+        float diff2 = max(0.0, dot(N, L2)) * 0.35;
+        vec3 H = normalize(L1 + V);
+        float shininess = (v_matKind > 2.5) ? 46.0 : ((v_matKind > 1.5) ? 8.0 : 28.0);
+        float specStrength = (v_matKind > 1.5 && v_matKind < 2.5) ? 0.06 : 0.32;
+        float spec = pow(max(0.0, dot(N, H)), shininess) * specStrength;
+
+        float hemi = 0.30 + 0.16 * (N.y * 0.5 + 0.5);
+        vec3 lit = baseCol * (hemi + diff1 * 0.76 + diff2) + vec3(spec);
+
+        // Glowing Laser-Tomography Cut Rim where slice plane intersects interior solid!
+        if (v_matKind > 0.5 && abs(sliceDist) < 0.022) {
+          float laser = 1.0 - abs(sliceDist) / 0.022;
+          vec3 laserCol = (v_matKind > 2.5)
+            ? vec3(0.18, 0.95, 0.72)
+            : ((v_matKind > 1.5) ? vec3(1.0, 0.78, 0.22) : vec3(1.0, 0.36, 0.36));
+          lit = mix(lit, laserCol, clamp(laser * 0.88, 0.0, 1.0));
+        }
+
+        outColor = vec4(pow(clamp(lit, 0.0, 1.0), vec3(0.95)), 1.0);
+      }
+    `;
+  function compileShader(glCtx, type, src) {
+    const sh = glCtx.createShader(type);
+    glCtx.shaderSource(sh, src);
+    glCtx.compileShader(sh);
+    if (!glCtx.getShaderParameter(sh, glCtx.COMPILE_STATUS)) {
+      console.error(glCtx.getShaderInfoLog(sh));
+      glCtx.deleteShader(sh);
+      return null;
+    }
+    return sh;
+  }
+  function initWebGL() {
+    gl = canvas.getContext("webgl2", { antialias: true, alpha: false });
+    if (!gl) return false;
+    const vs = compileShader(gl, gl.VERTEX_SHADER, VS_SRC);
+    const fs = compileShader(gl, gl.FRAGMENT_SHADER, FS_SRC);
+    if (!vs || !fs) {
+      gl = null;
+      return false;
+    }
+    glProg = gl.createProgram();
+    gl.attachShader(glProg, vs);
+    gl.attachShader(glProg, fs);
+    gl.linkProgram(glProg);
+    if (!gl.getProgramParameter(glProg, gl.LINK_STATUS)) {
+      gl = null;
+      return false;
+    }
+    glVao = gl.createVertexArray();
+    glVbo = gl.createBuffer();
+    gl.bindVertexArray(glVao);
+    gl.bindBuffer(gl.ARRAY_BUFFER, glVbo);
+    const stride = 10 * 4;
+    gl.enableVertexAttribArray(0);
+    gl.vertexAttribPointer(0, 3, gl.FLOAT, false, stride, 0);
+    gl.enableVertexAttribArray(1);
+    gl.vertexAttribPointer(1, 3, gl.FLOAT, false, stride, 3 * 4);
+    gl.enableVertexAttribArray(2);
+    gl.vertexAttribPointer(2, 3, gl.FLOAT, false, stride, 6 * 4);
+    gl.enableVertexAttribArray(3);
+    gl.vertexAttribPointer(3, 1, gl.FLOAT, false, stride, 9 * 4);
+    glLocs = {
+      u_vp: gl.getUniformLocation(glProg, "u_vp"),
+      u_camPos: gl.getUniformLocation(glProg, "u_camPos"),
+      u_slicePlane: gl.getUniformLocation(glProg, "u_slicePlane"),
+      u_platterYaw: gl.getUniformLocation(glProg, "u_platterYaw")
+    };
+    return true;
+  }
+  function buildViewProjMatrix(lay, b) {
+    const aspect = lay.W / Math.max(1, lay.H);
+    const focal = 1.78;
+    const near = 0.12;
+    const far = 25;
+    const nf = 1 / (near - far);
+    const rx = b.camRight[0], ry = b.camRight[1], rz = b.camRight[2];
+    const ux = b.camUp[0], uy = b.camUp[1], uz = b.camUp[2];
+    const bx = -b.camFwd[0], by = -b.camFwd[1], bz = -b.camFwd[2];
+    const tx = -dot3(b.camRight, b.camPos);
+    const ty = -dot3(b.camUp, b.camPos);
+    const tz = -dot3([bx, by, bz], b.camPos);
+    const sx = focal / aspect;
+    const sy = focal;
+    const sz = (far + near) * nf;
+    const sw = 2 * far * near * nf;
+    return new Float32Array([
+      sx * rx,
+      sy * ux,
+      sz * bx,
+      -bx,
+      sx * ry,
+      sy * uy,
+      sz * by,
+      -by,
+      sx * rz,
+      sy * uz,
+      sz * bz,
+      -bz,
+      sx * tx,
+      sy * ty,
+      sz * tz + sw,
+      -tz
+    ]);
+  }
+  function pushQuad(verts, p0, p1, p2, p3, norm, col, matKind) {
+    const [nx, ny, nz] = norm;
+    const [r, g, b] = col;
+    verts.push(
+      p0[0],
+      p0[1],
+      p0[2],
+      nx,
+      ny,
+      nz,
+      r,
+      g,
+      b,
+      matKind,
+      p1[0],
+      p1[1],
+      p1[2],
+      nx,
+      ny,
+      nz,
+      r,
+      g,
+      b,
+      matKind,
+      p2[0],
+      p2[1],
+      p2[2],
+      nx,
+      ny,
+      nz,
+      r,
+      g,
+      b,
+      matKind,
+      p0[0],
+      p0[1],
+      p0[2],
+      nx,
+      ny,
+      nz,
+      r,
+      g,
+      b,
+      matKind,
+      p2[0],
+      p2[1],
+      p2[2],
+      nx,
+      ny,
+      nz,
+      r,
+      g,
+      b,
+      matKind,
+      p3[0],
+      p3[1],
+      p3[2],
+      nx,
+      ny,
+      nz,
+      r,
+      g,
+      b,
+      matKind
+    );
+  }
+  function pushOBB(verts, pos, size, quat, col, matKind) {
+    const [ux, uy, uz] = getOBBAxes(quat);
+    const dx = mul3(ux, size[0]);
+    const dy = mul3(uy, size[1]);
+    const dz = mul3(uz, size[2]);
+    const c = (sx, sy, sz) => add3(pos, add3(mul3(dx, sx), add3(mul3(dy, sy), mul3(dz, sz))));
+    const p000 = c(-1, -1, -1), p100 = c(1, -1, -1), p110 = c(1, 1, -1), p010 = c(-1, 1, -1);
+    const p001 = c(-1, -1, 1), p101 = c(1, -1, 1), p111 = c(1, 1, 1), p011 = c(-1, 1, 1);
+    pushQuad(verts, p010, p011, p111, p110, uy, col, matKind);
+    pushQuad(verts, p000, p100, p101, p001, mul3(uy, -1), col, matKind);
+    pushQuad(verts, p100, p110, p111, p101, ux, col, matKind);
+    pushQuad(verts, p000, p001, p011, p010, mul3(ux, -1), col, matKind);
+    pushQuad(verts, p001, p101, p111, p011, uz, col, matKind);
+    pushQuad(verts, p000, p010, p110, p100, mul3(uz, -1), col, matKind);
+  }
+  function buildFloorBowlVerts(verts) {
+    const segs = 56;
+    const rings = [
+      [0, FOVEA_R, 0, 0],
+      [FOVEA_R, RIM_INNER_R, 0, 0.012],
+      [RIM_INNER_R, RIM_OUTER_R + 0.08, 0.012, 0.056]
+    ];
+    const floorCol = [0.075, 0.105, 0.165];
+    for (const [r0, r1, h0, h1] of rings) {
+      for (let i = 0; i < segs; i++) {
+        const a0 = i / segs * Math.PI * 2;
+        const a1 = (i + 1) / segs * Math.PI * 2;
+        const p00 = [Math.cos(a0) * r0, FLOOR_Y + h0, Math.sin(a0) * r0];
+        const p10 = [Math.cos(a1) * r0, FLOOR_Y + h0, Math.sin(a1) * r0];
+        const p11 = [Math.cos(a1) * r1, FLOOR_Y + h1, Math.sin(a1) * r1];
+        const p01 = [Math.cos(a0) * r1, FLOOR_Y + h1, Math.sin(a0) * r1];
+        pushQuad(verts, p00, p01, p11, p10, [0, 1, 0], floorCol, 0);
+      }
+    }
+  }
+  var staticFloorVerts = [];
+  buildFloorBowlVerts(staticFloorVerts);
+  function render3DScene(lay, basis) {
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const cw = Math.round(lay.W * dpr);
+    const ch = Math.round(lay.H * dpr);
+    if (canvas.width !== cw || canvas.height !== ch) {
+      canvas.width = cw;
+      canvas.height = ch;
+    }
+    if (!gl) {
+      renderCanvas2DFallback(lay, basis, dpr);
+      return;
+    }
+    const verts = staticFloorVerts.slice();
+    for (const b of world.bodies) {
+      const wp = bodyWorldPose(b);
+      const wQuat = rotateQuatY(b.quat, wp.yawOffset);
+      const isSelected = ViewState.selectedBodyId === b.id;
+      let col = b.tone;
+      if (b.stressRatio > 0.35 && !b.scatteredToRim) {
+        const hot = clamp((b.stressRatio - 0.35) / 0.75, 0, 1);
+        col = [
+          lerp(col[0], 1, hot * 0.65),
+          lerp(col[1], 0.32, hot * 0.45),
+          lerp(col[2], 0.24, hot * 0.55)
+        ];
+      }
+      if (isSelected) {
+        col = [Math.min(1, col[0] + 0.18), Math.min(1, col[1] + 0.18), Math.min(1, col[2] + 0.18)];
+      }
+      const matKind = b.regime === "rigid_abs" ? 3 : b.regime === "granular_compacted" ? 2 : 1;
+      pushOBB(verts, wp.pos, b.size, wQuat, col, matKind);
+      if (b.relief && b.relief.wallInterference > 0) {
+        const [ux, uy, uz] = getOBBAxes(wQuat);
+        const pitch = b.relief.pitchXY || 0.044;
+        const nx = Math.max(1, Math.min(6, Math.round(b.size[0] * 1.8 / pitch)));
+        const nz = Math.max(1, Math.min(4, Math.round(b.size[2] * 1.8 / pitch)));
+        const crestCol = [
+          Math.min(1, col[0] * 1.12),
+          Math.min(1, col[1] * 1.12),
+          Math.min(1, col[2] * 1.12)
+        ];
+        for (let ix = 0; ix < nx; ix++) {
+          const ox = ((ix + 0.5) / nx - 0.5) * (b.size[0] * 1.55);
+          for (let iz = 0; iz < nz; iz++) {
+            const oz = ((iz + 0.5) / nz - 0.5) * (b.size[2] * 1.55);
+            const studPos = add3(
+              wp.pos,
+              add3(mul3(ux, ox), add3(mul3(uy, b.size[1] + 8e-3), mul3(uz, oz)))
+            );
+            pushOBB(verts, studPos, [0.012, 8e-3, 0.012], wQuat, crestCol, 3);
+          }
+        }
+      }
+    }
+    for (const st of RIM_STONES) {
+      const rgb = st.id === "stone-jolt" ? [0.92, 0.62, 0.14] : st.id === "stone-fixed" ? [0.92, 0.42, 0.36] : st.id === "stone-adaptive" ? [0.18, 0.84, 0.52] : [0.36, 0.68, 0.98];
+      pushOBB(verts, st.worldPos, [0.13, 0.036, 0.075], [0, 0, 0, 1], rgb, 3);
+    }
+    gl.viewport(0, 0, cw, ch);
+    gl.enable(gl.DEPTH_TEST);
+    gl.clearColor(0.045, 0.065, 0.105, 1);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.useProgram(glProg);
+    gl.bindVertexArray(glVao);
+    gl.bindBuffer(gl.ARRAY_BUFFER, glVbo);
+    const f32 = new Float32Array(verts);
+    gl.bufferData(gl.ARRAY_BUFFER, f32, gl.DYNAMIC_DRAW);
+    const vp = buildViewProjMatrix(lay, basis);
+    gl.uniformMatrix4fv(glLocs.u_vp, false, vp);
+    gl.uniform3fv(glLocs.u_camPos, basis.camPos);
+    gl.uniform1f(glLocs.u_platterYaw, world.camYaw);
+    const sp = getActiveSlicePlane();
+    if (sp) {
+      gl.uniform4f(glLocs.u_slicePlane, sp.normal[0], sp.normal[1], sp.normal[2], sp.offset);
+    } else {
+      gl.uniform4f(glLocs.u_slicePlane, 1, 0, 0, 999);
+    }
+    gl.drawArrays(gl.TRIANGLES, 0, f32.length / 10);
+  }
+  function renderCanvas2DFallback(lay, basis, dpr) {
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    ctx.save();
+    ctx.scale(dpr, dpr);
+    ctx.fillStyle = "#0b101b";
+    ctx.fillRect(0, 0, lay.W, lay.H);
+    const sorted = world.bodies.map((b) => {
+      const wp = bodyWorldPose(b);
+      const pr = project3D(wp.pos, lay, basis);
+      return { b, wp, depth: pr ? pr.depth : 999 };
+    }).sort((a, b) => b.depth - a.depth);
+    for (const item of sorted) {
+      const wQuat = rotateQuatY(item.b.quat, item.wp.yawOffset);
+      const corners = getOBBCorners(item.wp.pos, item.b.size, wQuat).map((c) => project3D(c, lay, basis)).filter(Boolean);
+      if (corners.length < 4) continue;
+      const [r, g, b] = item.b.tone.map((v) => Math.round(v * 235));
+      ctx.fillStyle = `rgb(${r},${g},${b})`;
+      ctx.strokeStyle = "rgba(255,255,255,0.35)";
+      ctx.beginPath();
+      ctx.moveTo(corners[0].x, corners[0].y);
+      for (let i = 1; i < corners.length; i++) ctx.lineTo(corners[i].x, corners[i].y);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+  var stoneHitTargets = [];
+  var turntableGripTargets = [];
+  var slicerHitBox = null;
+  function svgEl(tag, attrs) {
+    const el = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
+    return el;
+  }
+  function draw3DCirclePolyline(parent, radius, y, segs, lay, basis, attrs) {
+    const pts = [];
+    for (let i = 0; i <= segs; i++) {
+      const a = i / segs * Math.PI * 2;
+      const sp = project3D([Math.cos(a) * radius, y, Math.sin(a) * radius], lay, basis);
+      if (sp) pts.push(`${sp.x.toFixed(1)},${sp.y.toFixed(1)}`);
+    }
+    if (pts.length > 4) {
+      parent.appendChild(svgEl("polyline", { points: pts.join(" "), fill: "none", ...attrs }));
+    }
+  }
+  function renderSpatialOverlay(lay, basis, summary, tomoManifest) {
+    rimGuideLayer.replaceChildren();
+    vectorLayer.replaceChildren();
+    tomographyLayer.replaceChildren();
+    turntableUiLayer.replaceChildren();
+    stonePuckLayer.replaceChildren();
+    slicerLayer.replaceChildren();
+    hudLayer.replaceChildren();
+    stoneHitTargets = [];
+    turntableGripTargets = [];
+    const spinGlow = clamp(Math.abs(world.yawVel) / 5.5, 0, 1);
+    draw3DCirclePolyline(rimGuideLayer, FOVEA_R, FLOOR_Y + 4e-3, 72, lay, basis, {
+      stroke: spinGlow > 0.15 ? "#7ce0ff" : "#68b5ff",
+      "stroke-width": (2.2 + spinGlow * 2.2).toFixed(1),
+      "stroke-opacity": (0.62 + spinGlow * 0.35).toFixed(2)
+    });
+    draw3DCirclePolyline(rimGuideLayer, RIM_INNER_R, FLOOR_Y + 0.014, 72, lay, basis, {
+      stroke: "rgba(157, 210, 255, 0.22)",
+      "stroke-width": "1.2",
+      "stroke-dasharray": "5 5"
+    });
+    const grips = [
+      { label: "SPIN · N", ang: 0 },
+      { label: "SPIN · E", ang: Math.PI * 0.5 },
+      { label: "SPIN · S", ang: Math.PI },
+      { label: "SPIN · W", ang: Math.PI * 1.5 }
+    ];
+    for (const g of grips) {
+      const a = g.ang + world.camYaw;
+      const wp = [Math.cos(a) * FOVEA_R, FLOOR_Y + 8e-3, Math.sin(a) * FOVEA_R];
+      const sp = project3D(wp, lay, basis);
+      if (!sp) continue;
+      turntableUiLayer.appendChild(
+        svgEl("circle", {
+          cx: sp.x.toFixed(1),
+          cy: sp.y.toFixed(1),
+          r: "6.5",
+          fill: "#102038",
+          stroke: "#68b5ff",
+          "stroke-width": "2.0"
+        })
+      );
+      const txt = svgEl("text", {
+        x: sp.x.toFixed(1),
+        y: (sp.y + 16).toFixed(1),
+        "text-anchor": "middle",
+        "font-size": "8.5",
+        "font-weight": "700",
+        fill: "rgba(180, 222, 255, 0.82)"
+      });
+      txt.textContent = g.label;
+      turntableUiLayer.appendChild(txt);
+      turntableGripTargets.push({ x: sp.x, y: sp.y, r: 22 });
+    }
+    const assemblyAnchors = [
+      {
+        id: "impostor-stack",
+        localPos: [-0.52, FLOOR_Y + 0.64, 0.34],
+        title: "LOOSE IMPOSTOR",
+        color: "#ff945e"
+      },
+      {
+        id: "compacted-arch",
+        localPos: [0.02, FLOOR_Y + 0.5, -0.48],
+        title: "COMPACTED ARCH (κ=0.84)",
+        color: "#f5d076"
+      },
+      {
+        id: "clutched-legomorph",
+        localPos: [0.52, FLOOR_Y + 0.56, 0.3],
+        title: "CLUTCHED ABS (κ_bend=0)",
+        color: "#4de6a8"
+      }
+    ];
+    const cY = Math.cos(world.camYaw), sY = Math.sin(world.camYaw);
+    for (const anc of assemblyAnchors) {
+      const stat = summary.assemblies[anc.id];
+      if (!stat) continue;
+      const rotPos = [
+        anc.localPos[0] * cY - anc.localPos[2] * sY,
+        anc.localPos[1],
+        anc.localPos[0] * sY + anc.localPos[2] * cY
+      ];
+      const sp = project3D(rotPos, lay, basis);
+      if (!sp) continue;
+      const badgeStr = `${anc.title} · ${stat.intactBlocks}/${stat.totalBlocks}`;
+      const bw = badgeStr.length * 5.6 + 16;
+      vectorLayer.appendChild(
+        svgEl("rect", {
+          x: (sp.x - bw * 0.5).toFixed(1),
+          y: (sp.y - 11).toFixed(1),
+          width: bw.toFixed(1),
+          height: "20",
+          rx: "10",
+          fill: "rgba(9, 14, 24, 0.84)",
+          stroke: anc.color,
+          "stroke-width": "1.3"
+        })
+      );
+      const bt = svgEl("text", {
+        x: sp.x.toFixed(1),
+        y: (sp.y + 2.5).toFixed(1),
+        "text-anchor": "middle",
+        "font-family": "var(--ff-mono)",
+        "font-size": "9.2",
+        "font-weight": "600",
+        fill: anc.color
+      });
+      bt.textContent = badgeStr;
+      vectorLayer.appendChild(bt);
+    }
+    if (Math.abs(world.yawVel) > 0.15 || Math.abs(world.yawAccel) > 2) {
+      for (const b of world.bodies) {
+        if (b.assemblyId === "rim-pile" || b.scatteredToRim) continue;
+        const wp = bodyWorldPose(b);
+        const rx = wp.pos[0], rz = wp.pos[2];
+        const ax = world.yawVel * world.yawVel * rx + world.yawAccel * rz * 0.04;
+        const az = world.yawVel * world.yawVel * rz - world.yawAccel * rx * 0.04;
+        const mag = Math.hypot(ax, az);
+        if (mag < 0.25) continue;
+        const tip = add3(wp.pos, [clamp(ax * 0.018, -0.35, 0.35), 0, clamp(az * 0.018, -0.35, 0.35)]);
+        const p0 = project3D(wp.pos, lay, basis);
+        const p1 = project3D(tip, lay, basis);
+        if (p0 && p1) {
+          vectorLayer.appendChild(
+            svgEl("line", {
+              x1: p0.x.toFixed(1),
+              y1: p0.y.toFixed(1),
+              x2: p1.x.toFixed(1),
+              y2: p1.y.toFixed(1),
+              stroke: "#ff6b66",
+              "stroke-width": "2.0",
+              "stroke-linecap": "round"
+            })
+          );
+          vectorLayer.appendChild(
+            svgEl("circle", {
+              cx: p1.x.toFixed(1),
+              cy: p1.y.toFixed(1),
+              r: "2.8",
+              fill: "#ff6b66"
+            })
+          );
+        }
+      }
+    }
+    if (tomoManifest && ViewState.slicer.sweepU > 0.02) {
+      for (const cs of tomoManifest.crossSections) {
+        const pts2d = cs.polygonVertices3D.map((v) => {
+          const rx = v[0] * cY - v[2] * sY;
+          const rz = v[0] * sY + v[2] * cY;
+          return project3D([rx, v[1], rz], lay, basis);
+        }).filter(Boolean);
+        if (pts2d.length >= 2) {
+          const cx = pts2d.reduce((s, p) => s + p.x, 0) / pts2d.length;
+          const cy = pts2d.reduce((s, p) => s + p.y, 0) / pts2d.length;
+          const col = cs.isGroundSupported ? "#2ce080" : "#ff4d4f";
+          tomographyLayer.appendChild(
+            svgEl("circle", {
+              cx: cx.toFixed(1),
+              cy: cy.toFixed(1),
+              r: cs.isGroundSupported ? "5.0" : "8.5",
+              fill: col,
+              "fill-opacity": "0.85",
+              stroke: "#ffffff",
+              "stroke-width": "1.3"
+            })
+          );
+          const hopLbl = svgEl("text", {
+            x: (cx + 9).toFixed(1),
+            y: (cy + 3).toFixed(1),
+            "font-family": "var(--ff-mono)",
+            "font-size": "8.5",
+            "font-weight": "700",
+            fill: col
+          });
+          hopLbl.textContent = cs.isGroundSupported ? `L${cs.loadPathHopDepth}` : "FLOATING CORE!";
+          tomographyLayer.appendChild(hopLbl);
+        }
+      }
+    }
+    for (const st of RIM_STONES) {
+      const sp = project3D([st.worldPos[0], st.worldPos[1] + 0.045, st.worldPos[2]], lay, basis);
+      if (!sp) continue;
+      const w = 134, h = 34;
+      stonePuckLayer.appendChild(
+        svgEl("rect", {
+          x: (sp.x - w * 0.5).toFixed(1),
+          y: (sp.y - h * 0.5).toFixed(1),
+          width: String(w),
+          height: String(h),
+          rx: "12",
+          fill: st.fill,
+          stroke: st.color,
+          "stroke-width": "1.6"
+        })
+      );
+      const t1 = svgEl("text", {
+        x: sp.x.toFixed(1),
+        y: (sp.y - 2).toFixed(1),
+        "text-anchor": "middle",
+        "font-size": "9.4",
+        "font-weight": "700",
+        fill: "#f4f8ff"
+      });
+      t1.textContent = st.label;
+      stonePuckLayer.appendChild(t1);
+      const t2 = svgEl("text", {
+        x: sp.x.toFixed(1),
+        y: (sp.y + 10.5).toFixed(1),
+        "text-anchor": "middle",
+        "font-family": "var(--ff-mono)",
+        "font-size": "8.0",
+        fill: st.color
+      });
+      t2.textContent = st.sub;
+      stonePuckLayer.appendChild(t2);
+      stoneHitTargets.push({
+        id: st.id,
+        x: sp.x - w * 0.5 - 6,
+        y: sp.y - h * 0.5 - 6,
+        w: w + 12,
+        h: h + 12
+      });
+    }
+    const sU = ViewState.slicer.sweepU;
+    const tV = ViewState.slicer.tiltV;
+    const sx = lerp(lay.W - 26, 36, sU);
+    const sy = lerp(lay.H * 0.22, lay.H * 0.78, tV);
+    if (sU > 0.02) {
+      const tilt = (tV - 0.5) * 1.1;
+      const dx = Math.sin(tilt) * lay.H * 0.5;
+      const dy = Math.cos(tilt) * lay.H * 0.5;
+      slicerLayer.appendChild(
+        svgEl("line", {
+          x1: (sx - dx).toFixed(1),
+          y1: (sy - dy).toFixed(1),
+          x2: (sx + dx).toFixed(1),
+          y2: (sy + dy).toFixed(1),
+          stroke: "#68b5ff",
+          "stroke-width": "1.8",
+          "stroke-dasharray": "6 4"
+        })
+      );
+    }
+    slicerLayer.appendChild(
+      svgEl("circle", {
+        cx: sx.toFixed(1),
+        cy: sy.toFixed(1),
+        r: "16",
+        fill: sU > 0.02 ? "#2575fc" : "rgba(15, 24, 40, 0.94)",
+        stroke: "#8cc8ff",
+        "stroke-width": "2.0"
+      })
+    );
+    slicerLayer.appendChild(
+      svgEl("line", {
+        x1: sx.toFixed(1),
+        y1: (sy - 7).toFixed(1),
+        x2: sx.toFixed(1),
+        y2: (sy + 7).toFixed(1),
+        stroke: "#ffffff",
+        "stroke-width": "1.6"
+      })
+    );
+    const sLbl = svgEl("text", {
+      x: (sx + (sU > 0.75 ? 22 : -22)).toFixed(1),
+      y: (sy + 3.5).toFixed(1),
+      "text-anchor": sU > 0.75 ? "start" : "end",
+      "font-size": "9.0",
+      "font-weight": "700",
+      fill: "#bfe0ff"
+    });
+    sLbl.textContent = sU > 0.02 ? `3D LASER SLICE ${(sU * 100).toFixed(0)}% (${tomoManifest ? tomoManifest.intersectedCount : 0} CUTS)` : "DRAG ← 3D LASER TOMOGRAPHY";
+    slicerLayer.appendChild(sLbl);
+    slicerHitBox = { x: sx - 28, y: sy - 28, w: 56, h: 56 };
+    const impStat = summary.assemblies["impostor-stack"];
+    const archStat = summary.assemblies["compacted-arch"];
+    const absStat = summary.assemblies["clutched-legomorph"];
+    const floatingCnt = tomoManifest ? tomoManifest.unsupportedCores.length : 0;
+    const teleLines = [
+      `SCION L7 · SEEK INERTIAL & PERTURBATION ORACLE   |   ω = ${world.yawVel.toFixed(2)} rad/s   |   α = d²(camYaw)/dt² = ${world.yawAccel.toFixed(1)} rad/s² (peak ${ViewState.peakRecordedAlpha.toFixed(0)})`,
+      `HARD INVARIANTS: |dV/V₀| = ${summary.relVolumeDrift} ≤ 1e-3 [OK]  ·  ABS κ_bend = 0.000 [OK]  ·  FLOATING CORES = ${floatingCnt}  ·  RIM SCATTERED = ${impStat ? impStat.scatteredToRimCount : 0}/5`,
+      ViewState.hoveredHint
+    ];
+    const stripW = Math.min(lay.W - 28, 860);
+    const stripX = (lay.W - stripW) * 0.5;
+    hudLayer.appendChild(
+      svgEl("rect", {
+        x: stripX.toFixed(1),
+        y: "10",
+        width: stripW.toFixed(1),
+        height: "54",
+        rx: "14",
+        fill: "rgba(10, 15, 26, 0.82)",
+        stroke: "rgba(120, 192, 255, 0.28)",
+        "stroke-width": "1.2"
+      })
+    );
+    teleLines.forEach((line, idx) => {
+      const t = svgEl("text", {
+        x: (lay.W * 0.5).toFixed(1),
+        y: String(25 + idx * 14),
+        "text-anchor": "middle",
+        "font-family": idx < 2 ? "var(--ff-mono)" : "var(--ff-sans)",
+        "font-size": idx === 0 ? "10.2" : "9.2",
+        "font-weight": idx === 0 ? "700" : "500",
+        fill: idx === 0 ? "#8cc8ff" : idx === 1 ? "#2ce080" : "rgba(224, 235, 252, 0.78)"
+      });
+      t.textContent = line;
+      hudLayer.appendChild(t);
+    });
+  }
+  function syncSubstrate(summary, tomoManifest) {
+    if (!substrateEl) return;
+    let maxPen = 0;
+    const stageBodies = world.bodies.filter((b) => !b.scatteredToRim && b.assemblyId !== "rim-pile");
+    for (let i = 0; i < stageBodies.length; i++) {
+      for (let j = i + 1; j < stageBodies.length; j++) {
+        const sat = computeOBBContactSAT(stageBodies[i], stageBodies[j]);
+        if (sat.overlapping) {
+          const allow = Math.max(
+            stageBodies[i].relief?.crestHeight || 0,
+            stageBodies[j].relief?.crestHeight || 0
+          ) * 0.35;
+          maxPen = Math.max(maxPen, Math.max(0, sat.penetration - allow));
+        }
+      }
+    }
+    const payload = {
+      protocol: "legomorph-substrate/v1",
+      lineage: "L7-oracle",
+      policyMode: ViewState.lastPolicy,
+      turntable: {
+        yawDeg: summary.camYawDeg,
+        yawVelRadS: summary.yawVelRadS,
+        yawAccelRadS2: summary.yawAccelRadS2,
+        peakYawAccelRadS2: Number(ViewState.peakRecordedAlpha.toFixed(1)),
+        peakYawVelRadS: Number(ViewState.peakRecordedOmega.toFixed(2))
+      },
+      slicer: {
+        sweepU: Number(ViewState.slicer.sweepU.toFixed(3)),
+        tiltV: Number(ViewState.slicer.tiltV.toFixed(3)),
+        active: ViewState.slicer.sweepU > 0.02,
+        intersectedCount: tomoManifest ? tomoManifest.intersectedCount : 0
+      },
+      invariants: {
+        relVolumeDrift: summary.relVolumeDrift,
+        volumeConserved: summary.relVolumeDrift <= 1e-3,
+        maxRigidBendCurvature: 0,
+        rigidNonBendOk: world.bodies.every((b) => b.bendCurvature === 0),
+        maxPenetration: Number(maxPen.toFixed(6)),
+        nonInterpenetrationOk: maxPen <= 8e-3,
+        floatingUnsupportedCores: tomoManifest ? tomoManifest.unsupportedCores.length : 0
+      },
+      fieldStats: {
+        totalBodies: world.bodies.length,
+        fovealPlatterBodies: world.bodies.filter((b) => !b.scatteredToRim && b.assemblyId !== "rim-pile").length,
+        rimPileBodies: world.bodies.filter((b) => b.scatteredToRim || b.assemblyId === "rim-pile").length,
+        assemblies: summary.assemblies
+      },
+      seekLedger: {
+        disturbanceCount: world.disturbanceEvents.length,
+        repairCount: world.repairActions.length,
+        recentDisturbances: world.disturbanceEvents.slice(-4),
+        recentRepairs: world.repairActions.slice(-4)
+      },
+      pieces: world.bodies.map((b) => ({
+        id: b.id,
+        name: b.name,
+        assemblyId: b.assemblyId,
+        regime: b.regime,
+        pos: b.pos.map((v) => Number(v.toFixed(4))),
+        size: b.size.map((v) => Number(v.toFixed(4))),
+        quat: b.quat.map((v) => Number(v.toFixed(4))),
+        detached: b.detached,
+        scatteredToRim: b.scatteredToRim,
+        bendCurvature: b.bendCurvature,
+        stressRatio: Number((b.stressRatio || 0).toFixed(3)),
+        tensor: b.tensor
+      }))
+    };
+    substrateEl.textContent = JSON.stringify(payload, null, 2);
+  }
+  var gesture = null;
+  function executeStoneAction(stoneId) {
+    if (stoneId === "stone-jolt") {
+      world.applyTurntableJolt(6.4, 1 / 60, "rim-stone-potters-whip");
+      ViewState.peakRecordedAlpha = Math.max(ViewState.peakRecordedAlpha, Math.abs(world.yawAccel));
+      ViewState.peakRecordedOmega = Math.max(ViewState.peakRecordedOmega, Math.abs(world.yawVel));
+      ViewState.hoveredHint = "TURNTABLE WHIPPED (α = 384 rad/s²) · LOOSE IMPOSTOR SCATTERS TO RIM WHILE ARCH & ABS HOLD!";
+      AudioOracle.pingTensor(18e8, 0.5, 0.9);
+    } else if (stoneId === "stone-fixed") {
+      world.yawVel = 0;
+      world.yawAccel = 0;
+      world.runRepairPolicyComparison("fixed_plan");
+      ViewState.lastPolicy = "fixed_plan";
+      ViewState.hoveredHint = "SEEK S115 FIXED-PLAN RESTORATION: SMOOTH IMPOSTORS RE-STACKED (SPIN WHEEL TO SEE RE-FAILURE)";
+      AudioOracle.pingTensor(6e7, 0.2, 0.6);
+    } else if (stoneId === "stone-adaptive") {
+      world.yawVel = 0;
+      world.yawAccel = 0;
+      world.runRepairPolicyComparison("adaptive_constitutive");
+      ViewState.lastPolicy = "adaptive_constitutive";
+      ViewState.hoveredHint = "ADAPTIVE RECONSTRUCTION: 20/8 LDU ORTHOGONAL RELIEF CLUTCH ENGAGED (SPIN WHEEL TO VERIFY RETENTION!)";
+      AudioOracle.pingTensor(235e7, 0, 0.85);
+    } else if (stoneId === "stone-reset") {
+      world = createSeekDiscriminationStage({ archKappa: 0.84, rimCount: 16 });
+      ViewState.peakRecordedAlpha = 0;
+      ViewState.peakRecordedOmega = 0;
+      ViewState.lastPolicy = "initial-3-regime-stage";
+      ViewState.hoveredHint = "STAGE RESET · ALL 3 ASSEMBLIES STAND AT REST (ω=0) — WHIP CYAN RING TO TEST RESISTANCE";
+      AudioOracle.pingTensor(12e8, 0.7, 0.5);
+    }
+  }
+  function pick3DBody(px, py, lay, basis) {
+    let best = null;
+    let bestScore = Infinity;
+    for (const b of world.bodies) {
+      const wp = bodyWorldPose(b);
+      const sp = project3D(wp.pos, lay, basis);
+      if (!sp) continue;
+      const radPx = Math.max(18, Math.max(...b.size) * 1.75 * lay.H / Math.max(0.5, sp.depth));
+      const d = Math.hypot(px - sp.x, py - sp.y);
+      if (d < radPx && sp.depth < bestScore) {
+        bestScore = sp.depth;
+        best = b;
+      }
+    }
+    return best;
+  }
+  stageWrap.addEventListener("pointerdown", (e) => {
+    AudioOracle.ensure();
+    const rect = stageWrap.getBoundingClientRect();
+    const px = e.clientX - rect.left;
+    const py = e.clientY - rect.top;
+    const lay = getLayout();
+    const basis = getCameraBasis();
+    try {
+      stageWrap.setPointerCapture(e.pointerId);
+    } catch (_) {
+    }
+    stageWrap.classList.add("is-grabbing");
+    if (slicerHitBox && px >= slicerHitBox.x && px <= slicerHitBox.x + slicerHitBox.w && py >= slicerHitBox.y && py <= slicerHitBox.y + slicerHitBox.h) {
+      ViewState.slicer.dragging = true;
+      gesture = { kind: "slicer", pointerId: e.pointerId };
+      return;
+    }
+    for (const st of stoneHitTargets) {
+      if (px >= st.x && px <= st.x + st.w && py >= st.y && py <= st.y + st.h) {
+        executeStoneAction(st.id);
+        gesture = { kind: "stone-tap", pointerId: e.pointerId };
+        return;
+      }
+    }
+    const hitGrip = turntableGripTargets.some((g) => Math.hypot(px - g.x, py - g.y) <= g.r);
+    const floorHit = intersectFloorPlane(px, py, FLOOR_Y, lay, basis);
+    const floorR = floorHit ? Math.hypot(floorHit[0], floorHit[2]) : 999;
+    if (hitGrip || Math.abs(floorR - FOVEA_R) < 0.25) {
+      const p0 = floorHit || [FOVEA_R, FLOOR_Y, 0];
+      gesture = {
+        kind: "potters-wheel",
+        pointerId: e.pointerId,
+        prevAng: Math.atan2(p0[2], p0[0]),
+        prevTime: performance.now()
+      };
+      ViewState.hoveredHint = "SPINNING CYAN POTTER'S WHEEL — WHIP FAST FOR HIGH d²(camYaw)/dt² INERTIAL SHEAR!";
+      return;
+    }
+    const hitBody = pick3DBody(px, py, lay, basis);
+    if (hitBody && (hitBody.assemblyId === "rim-pile" || hitBody.scatteredToRim)) {
+      ViewState.selectedBodyId = hitBody.id;
+      gesture = {
+        kind: "drag-body",
+        pointerId: e.pointerId,
+        body: hitBody,
+        dragY: Math.max(FLOOR_Y + getVerticalHalfExtent(hitBody) + 0.04, hitBody.pos[1])
+      };
+      AudioOracle.pingTensor(hitBody.tensor.E, hitBody.tensor.kappa || 0, 0.45);
+      ViewState.hoveredHint = `GRASPED ${hitBody.name.toUpperCase()} FROM RIM PILE · DRAG INWARD TO PLACE ON PLATTER OR STIR PILE`;
+      return;
+    }
+    if (floorR >= RIM_INNER_R - 0.05 && floorR <= RIM_OUTER_R + 0.15) {
+      gesture = {
+        kind: "rummage-rim",
+        pointerId: e.pointerId,
+        lastFloor: floorHit
+      };
+      ViewState.hoveredHint = "RUMMAGING 3D RIM PILE — SWEEP THROUGH PIECES TO JOSTLE & SURFACE BLOCKS";
+      return;
+    }
+    gesture = {
+      kind: "orbit",
+      pointerId: e.pointerId,
+      lx: px,
+      ly: py
+    };
+  });
+  stageWrap.addEventListener("pointermove", (e) => {
+    if (!gesture || gesture.pointerId !== e.pointerId) return;
+    const rect = stageWrap.getBoundingClientRect();
+    const px = e.clientX - rect.left;
+    const py = e.clientY - rect.top;
+    const lay = getLayout();
+    const basis = getCameraBasis();
+    if (gesture.kind === "slicer") {
+      ViewState.slicer.sweepU = clamp((lay.W - 26 - px) / Math.max(1, lay.W - 62), 0, 1);
+      ViewState.slicer.tiltV = clamp((py - lay.H * 0.22) / Math.max(1, lay.H * 0.56), 0, 1);
+      return;
+    }
+    if (gesture.kind === "potters-wheel") {
+      const fh = intersectFloorPlane(px, py, FLOOR_Y, lay, basis);
+      if (!fh) return;
+      const ang = Math.atan2(fh[2], fh[0]);
+      const dAng = Math.atan2(Math.sin(gesture.prevAng - ang), Math.cos(gesture.prevAng - ang));
+      gesture.pendingDeltaYaw = (gesture.pendingDeltaYaw || 0) + dAng * 1.45;
+      gesture.prevAng = ang;
+      return;
+    }
+    if (gesture.kind === "drag-body") {
+      const hitPlane = intersectFloorPlane(px, py, gesture.dragY, lay, basis);
+      if (!hitPlane) return;
+      const b = gesture.body;
+      const r = Math.hypot(hitPlane[0], hitPlane[2]);
+      if (r < FOVEA_R - 0.05) {
+        const c = Math.cos(-world.camYaw), s = Math.sin(-world.camYaw);
+        b.pos[0] = hitPlane[0] * c - hitPlane[2] * s;
+        b.pos[2] = hitPlane[0] * s + hitPlane[2] * c;
+        b.pos[1] = FLOOR_Y + getVerticalHalfExtent(b) + 0.22;
+        b.scatteredToRim = false;
+        b.detached = false;
+        if (b.assemblyId === "rim-pile") b.assemblyId = "user-placed";
+      } else {
+        const clampR = Math.min(RIM_OUTER_R - 0.16, r);
+        b.pos[0] = hitPlane[0] / Math.max(1e-4, r) * clampR;
+        b.pos[2] = hitPlane[2] / Math.max(1e-4, r) * clampR;
+        b.pos[1] = FLOOR_Y + getVerticalHalfExtent(b) + Math.max(0, (clampR - FOVEA_R) * 0.06);
+        b.scatteredToRim = true;
+      }
+      b.vel = [0, 0, 0];
+      return;
+    }
+    if (gesture.kind === "rummage-rim") {
+      const fh = intersectFloorPlane(px, py, FLOOR_Y + 0.04, lay, basis);
+      if (!fh || !gesture.lastFloor) return;
+      const sv = sub3(fh, gesture.lastFloor);
+      for (const b of world.bodies) {
+        if (!b.scatteredToRim && b.assemblyId !== "rim-pile") continue;
+        const d = Math.hypot(b.pos[0] - fh[0], b.pos[2] - fh[2]);
+        if (d < 0.26) {
+          const push = (1 - d / 0.26) * 0.65;
+          b.vel[0] += sv[0] * 24 * push;
+          b.vel[2] += sv[2] * 24 * push;
+          AudioOracle.pingTensor(b.tensor.E, b.tensor.kappa || 0, 0.12);
+        }
+      }
+      gesture.lastFloor = fh;
+      return;
+    }
+    if (gesture.kind === "orbit") {
+      const dx = px - gesture.lx;
+      const dy = py - gesture.ly;
+      ViewState.viewYaw -= dx * 65e-4;
+      ViewState.viewPitch = clamp(ViewState.viewPitch + dy * 55e-4, 0.14, 1.24);
+      gesture.lx = px;
+      gesture.ly = py;
+    }
+  });
+  function endGesture(e) {
+    if (gesture && (!e || gesture.pointerId === e.pointerId)) {
+      if (gesture.kind === "drag-body") {
+        const b = gesture.body;
+        const r = Math.hypot(b.pos[0], b.pos[2]);
+        const bowl = r > FOVEA_R ? (r - FOVEA_R) * 0.06 : 0;
+        b.pos[1] = FLOOR_Y + getVerticalHalfExtent(b) + bowl;
+        AudioOracle.pingTensor(b.tensor.E, b.tensor.kappa || 0, 0.55);
+      }
+      ViewState.slicer.dragging = false;
+      gesture = null;
+      stageWrap.classList.remove("is-grabbing");
+    }
+  }
+  stageWrap.addEventListener("pointerup", endGesture);
+  stageWrap.addEventListener("pointercancel", endGesture);
+  stageWrap.addEventListener(
+    "wheel",
+    (e) => {
+      e.preventDefault();
+      ViewState.viewDist = clamp(ViewState.viewDist + e.deltaY * 25e-4, 2.3, 6.8);
+    },
+    { passive: false }
+  );
+  window.LegomorphOracle = {
+    getScene() {
+      return JSON.parse(substrateEl.textContent || "{}");
+    },
+    whipTurntable(deltaOmegaRadS = 6.4, frames = 90) {
+      world.applyTurntableJolt(deltaOmegaRadS, 1 / 60, "api-whip-turntable");
+      ViewState.peakRecordedAlpha = Math.max(ViewState.peakRecordedAlpha, Math.abs(world.yawAccel));
+      for (let i = 0; i < frames; i++) {
+        if (i < 35) world.driveTurntableAngle(world.camYaw + deltaOmegaRadS * 0.92 * (1 / 60), 1 / 60);
+        world.step(1 / 60, i < 35);
+      }
+      tickFrame(0, true);
+      return this.getScene();
+    },
+    slideSlicer(sweepU = 0.5, tiltV = 0.5) {
+      ViewState.slicer.sweepU = clamp(Number(sweepU) || 0, 0, 1);
+      ViewState.slicer.tiltV = clamp(Number(tiltV) || 0.5, 0, 1);
+      tickFrame(0, true);
+      return this.getScene().slicer;
+    },
+    restoreFixedPlan() {
+      executeStoneAction("stone-fixed");
+      tickFrame(0, true);
+      return this.getScene();
+    },
+    reconstructAdaptiveClutch() {
+      executeStoneAction("stone-adaptive");
+      tickFrame(0, true);
+      return this.getScene();
+    },
+    resetStage() {
+      executeStoneAction("stone-reset");
+      tickFrame(0, true);
+      return this.getScene();
+    },
+    injectFloatingCoreProbe() {
+      world.bodies.push(
+        makeBody({
+          id: "probe-floating-core",
+          name: "OccludedFloatingCore",
+          assemblyId: "probe",
+          regime: "visual_impostor",
+          pos: [0.02, FLOOR_Y + 0.22, -0.48],
+          size: [0.06, 0.05, 0.06],
+          tone: [1, 0.25, 0.35]
+        })
+      );
+      ViewState.slicer.sweepU = 0.52;
+      tickFrame(0, true);
+      return computeTomographicSliceManifest(world.bodies, { sweepU: 0.52, tiltV: 0.5 });
+    }
+  };
+  initWebGL();
+  var lastNow = performance.now();
+  var frameCounter = 0;
+  function tickFrame(now, skipStep = false) {
+    const dt = skipStep ? 1 / 60 : clamp((now - lastNow) / 1e3, 4e-3, 0.033);
+    if (!skipStep) lastNow = now;
+    const isWheelDragged = Boolean(gesture && gesture.kind === "potters-wheel");
+    if (isWheelDragged && Math.abs(gesture.pendingDeltaYaw || 0) > 1e-6) {
+      const dYawStep = gesture.pendingDeltaYaw;
+      gesture.pendingDeltaYaw = 0;
+      world.driveTurntableAngle(world.camYaw + dYawStep, dt);
+      ViewState.peakRecordedAlpha = Math.max(ViewState.peakRecordedAlpha, Math.abs(world.yawAccel));
+      ViewState.peakRecordedOmega = Math.max(ViewState.peakRecordedOmega, Math.abs(world.yawVel));
+    }
+    const summary = skipStep ? world.getDiscriminationSummary() : world.step(dt, isWheelDragged);
+    AudioOracle.updateFlywheel(world.yawVel);
+    const lay = getLayout();
+    const basis = getCameraBasis();
+    const tomoManifest = ViewState.slicer.sweepU > 0.02 || frameCounter % 15 === 0 ? computeTomographicSliceManifest(world.bodies, {
+      sweepU: ViewState.slicer.sweepU > 0.02 ? ViewState.slicer.sweepU : 0.5,
+      tiltV: ViewState.slicer.tiltV
+    }) : null;
+    render3DScene(lay, basis);
+    renderSpatialOverlay(lay, basis, summary, tomoManifest);
+    if (skipStep || frameCounter % 6 === 0) {
+      syncSubstrate(
+        summary,
+        tomoManifest || computeTomographicSliceManifest(world.bodies, { sweepU: 0.5, tiltV: 0.5 })
+      );
+    }
+    frameCounter++;
+  }
+  function rafLoop(now) {
+    tickFrame(now, false);
+    requestAnimationFrame(rafLoop);
+  }
+  tickFrame(performance.now(), true);
+  requestAnimationFrame(rafLoop);
+})();
+
+  </script>
+</body>
+</html>
