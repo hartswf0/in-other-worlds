@@ -1,63 +1,63 @@
-# Post Island · LegoMorph 300
+# Post Island · LegoMorph
 
-[Open the island](https://hartswf0.github.io/in-other-worlds/legomorph/beacon/300/) · [See the earlier Beacon Island desk](https://hartswf0.github.io/in-other-worlds/legomorph/beacon/) · [See the count checks](proof.json)
+[Open the brick desk](https://hartswf0.github.io/in-other-worlds/legomorph/beacon/300/#94089) · [Original Beacon Island](https://hartswf0.github.io/in-other-worlds/legomorph/beacon/) · [Street puzzle and inventory](https://hartswf0.github.io/in-other-worlds/legomorph/beacon/300/routes.html#94089)
 
-**What can a town still do after you make a choice?** There is one inventory. Every street fits on the wharf. Watch who gets left off the route.
+**What can this town still do after you move one brick?** A lighthouse can lend its light to a water tower. A pile of loose pieces can take the mail. A painted tile can cut a street.
 
-## Three experiments
+## Start with your hands
 
-1. [Send a letter](https://hartswf0.github.io/in-other-worlds/legomorph/beacon/300/#94089). Five addresses get mail. The other four districts have a perfectly good road around a closed loop. Tap **Mend route**. Four sites change. Send again. All nine get mail. [See the repaired town](https://hartswf0.github.io/in-other-worlds/legomorph/beacon/300/#20777).
-2. [Pin the central Exchange](https://hartswf0.github.io/in-other-worlds/legomorph/beacon/300/#94089.4). The wharf still supports 9,216 layouts. Every one of them misses four stops. Try to mend the route. Release the pin. Try again.
-3. [Give the Orchard two stops](https://hartswf0.github.io/in-other-worlds/legomorph/beacon/300/#94089~42). Move the deadline from one to two, then three. The counts are 9,216, 9,216 and 27,648. Both complete routes have a straight street at stop two. The Orchard needs a bend. Choose **Make this route** to satisfy the deadline and watch the letter arrive.
+- Pull the lamp from the striped tower onto the highlighted blue tank. The lantern goes with its roof. The old tank cap comes back in two attached pieces. Try the same gesture between the two pictures on the Morphs paper. Tap the counter to undo.
+- Tap a brick to work at its joint. Turn it, park it, follow the pieces it supports, change its shape or trade it for another assembly. A new selection of shapes comes from the geometry of the current joint.
+- Pull any stack in from the edge. Its mark grows into a label and a working paper. Take a piece, join two loose pieces or leave one at the edge for later. Pull the head of a paper outward to fold it. Tap **Spread** to reach all 100 designs.
+- Touch Pip, Tug or Skipper. Hold a courier to get a build you can take apart. Drop your own loose assembly on the envelope to send it. The assembly comes back joined.
+- Drag a yellow street to move a district. The preview shows possible sites. Tap a yellow tile first to work on that tile individually. Drag the envelope to a building to address a letter. Try the **Streets** paper to pin sites and count what remains possible.
+- Pull the compass, the sun or the history counter inward to unfold them. Drag the water to orbit. Pinch to scale. Double-tap a brick to focus or double-tap the water to clear the desk and fit the island. The parcel opens a bottom-up assembly view.
 
-## The desk
+The starting town has 300 pieces, 32 designs and 78 part-colour combinations. Twelve loose pieces and the three courier models sit outside that count. A trade parks the outgoing pieces. Building, copying and taking a new part from a stack can change the inventory.
 
-Each stamp is a rendering of the district it moves. Tap to pin its site and rotation. Pull it toward the centre. The miniature grows and the lots display the count left by the proposed drop. Red lots leave no town with full service. In full delivery mode the number on the site counts only towns that reach all nine. The two numbers at the top always distinguish fit from service.
+## Try three addresses
 
-Hold any stamp or building for an express letter. You can also drag the envelope onto its destination. The deadline applies to one dispatch. The desk finds a full route for that letter if one exists. The current solution and any pins stay on the island. The envelope charts count cumulative options, so a flat interval has a specific cause.
+- [Town 94,089](https://hartswf0.github.io/in-other-worlds/legomorph/beacon/300/#94089) has five stops and a separate loop of four. After the first delivery, drag the Chapel from the paper to the centre. Four districts change and the next courier can reach all nine.
+- [Pin the Exchange](https://hartswf0.github.io/in-other-worlds/legomorph/beacon/300/#94089.4). Of the 9,216 layouts left, none serves every stop. The centre must be straight to reach all nine. Release the pin to change that.
+- [Orchard by the second stop](https://hartswf0.github.io/in-other-worlds/legomorph/beacon/300/#94089~42) asks for a time limit on one letter. Change the deadline and watch the number of qualifying towns.
 
-Tap the numerical counter for the three maps, the full delivery rule, the inventory and the arithmetic. Drag the head of a paper to keep another part of the model in view. Drag water to orbit, scroll or pinch to zoom. Tap **Plan** to inspect the street. **Build** steps through all 300 pieces. The LDR button writes the current town with one placement per step. **Remix** samples another admissible town while keeping all pins. Undo reverses edits within the session.
+The address records the town, pins, optional full-route rule and any open delivery request. Free edits and the position of papers are saved locally. To carry individual edits to another machine use Files. Open the base URL without an address to resume the locally saved desk.
 
-The island address records a one-based town number. A dot introduces pinned site numbers in row-major order, zero through eight. An optional m requires all stops. A tilde adds a recipient ID from zero through eight followed by a deadline from one through nine. Copy the address to resume the same experiment.
+## What the counter counts
 
-## What the numbers count
+The frame uses 46 pieces. Nine distinct districts use the remaining 254. Each can turn four ways. Every internal street edge has to match its neighbour. Both external gates are fixed. The search checks all 4,096 internal edge masks.
 
-The [LDraw 2026-11 library](https://library.ldraw.org/) reports 17,395 shapes or patterned parts. Counting unordered, uncoloured 300-piece bags with repetition gives C(17,694, 300), about 5.687 × 10⁶⁵⁸. That calculation assigns no positions or connections. An estimate for the number of feasible models cannot be inferred by dividing this inventory count by an assumed number of modules.
-
-Here we choose exactly **one bag** with 32 distinct designs and 78 part-colour pairs. Its wharf uses 46 pieces. Nine distinct neighbourhoods use 254. The wharf fixes the orientation. Each 6 × 6 district has one of two street types, a bend or a straight. Each has two yellow 1 × 3 tiles that extend across a boundary. A matching street has space for them. A solid edge blocks them.
-
-| Question | Calculation | Answer |
+| Constraint | Calculation | Result |
 |---|---|---:|
-| How many proposals assign the nine different districts and their four rotations? | 9! × 4⁹ | 95,126,814,720 |
-| How many street patterns meet both gates with five bends and four straights? | Test all 2¹² internal seam masks | 3 |
-| How many layouts fit one such pattern? | 5! × 4! × 2⁴ | 46,080 |
-| How many layouts fit the wharf? | 3 × 46,080 | 138,240 |
-| How many deliver to all nine stops? | 2 × 46,080 | 92,160 |
-| How many still fit with the central bend pinned in town 94,089? | 4! × 4! × 2⁴ | 9,216 |
-| How many of those serve all nine? | Both through routes require a straight there | 0 |
+| Assign districts and rotations | 9! × 4⁹ | 95,126,814,720 |
+| Match every seam and both gates | 3 plans × 5! × 4! × 2⁴ | 138,240 |
+| Reach all nine addresses | 2 plans × 5! × 4! × 2⁴ | 92,160 |
 
-Rotating a straight by 180° preserves the street but changes the building. The front is fixed. Piece permutations within identical lots, build orders and camera views never multiply the total. For a deadline the solver fixes the recipient at each permitted route position and orientation, counts the completions consistent with existing pins, and sums those disjoint counts.
+Those figures describe the initial district kit. The courier also walks the current yellow tile grid. For example, recolouring the centre tile of the Beacon district in town 94,089 cuts the first delivery from five stops to two. A street move carries edits above the floor and rejects a missing floor or a conflict at a seam.
 
-## SCION experiments
+## Four SCION experiments
 
-These are local implementations of four research instructions on one versioned construction. Each has an observable result.
+Pull a numbered mark into the centre for a preview. Move back out to cancel, or let go to keep it. Tap the mark to try its other outcomes where available.
 
-| Instruction | Intervention | Check |
-|---|---|---|
-| S004 · Constraint drawing | Pin one district. Recompute allowed rotations across the seams. | 4,096 masks yield three patterns. Holding a central bend closes both full routes. |
-| S143 · Physics sandbox | Move a whole district while retaining each instance, checking seats and the deck. | Support and occupied cells are checked on a stud grid. The completed wharf has one connected part graph. |
-| S115 · Model world resistance | Give the courier an address and a deadline. | The courier can visit five or nine stops. Requiring the second stop adds no new deliveries for the Orchard. |
-| S186 · Scene operations | Commit a checked placement, undo it, restore it by address and export it. | Every accepted town number round-trips. Five sample assemblies preserve the transforms of all 1,500 type 1 records. |
+| Mark | What it changes |
+|---|---|
+| S004 · Sketchpad | Exchange a round brick for a plate. Nine pieces follow it down two plate heights. |
+| S115 · SEEK | Insert a yellow plate under the roof. Remove it again and watch the roof settle. |
+| S143 · Garry’s Mod | Lift one bakery window or the five pieces connected above and including it. |
+| S186 · Blender MCP | Move the light or your selected assembly to a matching seat. The displaced pieces stay together. |
 
-### Reproducibility
+These four rules run locally on the current model. The source archive includes the underlying SCION texts.
 
-The standalone page contains Three.js, the model, the source DAT files and fonts. It works without a service or network once loaded. [Source archive](Post-Island-source.zip) contains the unbundled code, exact part subset and tests. Inside its mail directory run `node audit.cjs`, `node inquiry.cjs`, then `python3 pack.py`. The optional Playwright tests use Chromium, with CHROMIUM set to its executable path if needed. Run `python3 qa/play.py 390` and `python3 qa/play.py 1180`. Run `python3 bake.py` to regenerate the cached part and stamp renderings after changing a model.
+## Reproduce
 
-The enumerator visits all 138,240 codes. Geometric checks use complete models covering 171 combinations of plan, site, district and turn. Only the street tongues can cross a district edge. The independent pavement walk counts 116 of 116 yellow cells reached in each through pattern and 68 of 116 in the loop pattern. A second pass compares deadline counts with an exhaustive tally for 15 pin selections and verifies the four-site minimum repair at the opening town.
+The [source](Post-Island-source.zip) includes the unbundled scripts, 371 LDraw files, a 100-design working palette, a searchable 33,820-record index, the tests, styles, fonts and Three.js. Run `python3 pack.py` in the extracted folder to build the page. No remote asset loading is needed to play.
 
-This models upright stud contacts and occupied volumes. The order is bottom-up and each above-ground part has support when placed. The first foundation plates lie separately on the work surface. Clutch, tipping, finger clearance, assembly of the modules in one motion and retail colour availability have not been physically tested. These results apply only to this construction grammar.
+Run `node audit.cjs`, `node inquiry.cjs`, `node routes.cjs` and `node trades.cjs` to check the inventory, layout enumeration, letter deadlines, the live route walker and the guided trades. The optional interaction tests use Python Playwright with Chromium. Set `CHROMIUM` to its executable and run `python3 qa/play.py live-phone`. Other test modes include `phone`, `mine-phone`, `marks-phone`, `extra-desk` and `all-desk`.
+
+[Results](proof.json) include all 138,240 distinct codes. Geometric witnesses cover 171 combinations of pattern, site, district and rotation. The checks model upright contacts, occupied volumes and an ordered placement on a work surface. Foundation plates initially lie separately. Physical clutch, tipping, finger clearance and real-world parts availability remain untested.
 
 ### Sources
+
 
 - [The Guest Rule](https://hartswf0.github.io/in-other-worlds/desk/?island=m88), [Taxonomizer](https://hartswf0.github.io/tractor-dce-gyo/taxonomizer.html) and Fovea Morph inform the scale changes and direct manipulation.
 - [In Other Worlds](https://github.com/hartswf0/in-other-worlds/tree/8df2ee6b74b0688433a62095eb1ff9bee271bcb5) provides the SCION materials and Three.js distribution.
