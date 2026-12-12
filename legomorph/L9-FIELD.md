@@ -33,6 +33,34 @@ In L9 each of the 305 parts is made solid from its own file, and the three rules
   The homestead of the Odyssey Archipelago (`island.html`): 602 of 748 parts held, 36 touch nothing, 14 share volume.
 - `L9-field.html?open=pile` opens the earlier pile of loose parts.
 
+## It counts what a limit leaves
+
+The count of bags of 300 parts from the 17,395 kinds of the official library is 5.687 × 10^658. That number was
+computed again and is right. It has no use until limits cut it. L9 measures the cuts, and shows the count at the thing.
+
+- The material does not make the bag small. 200 parts were drawn at random from the 19,281 measured solids and
+  lowered onto the island at each place: 169 of the 178 that could be read (94.9%) have a place where contact holds
+  them, 298 places on average. Contact is not a filter on parts. It changes a bag into a count of places.
+- One part from the whole library can be added to the island in about 5.8 million ways (4.8 to 6.7 million).
+- The large cuts are the builder's choices. One bag: a 2 x 4 brick in the hand has 209 places on the island. One
+  question: 14 of those places join two builds. One hand: 1.
+- So a part in the hand now shows two counts, both from contact. A white dot is a place that holds it. A yellow dot
+  is a place where it would hold two builds together. The island opens as 8 builds, and the card says so. Let go on
+  a yellow dot, the card says that two builds are now one and how many are left.
+- Played with a real pointer: three parts, each let go on a yellow dot, took the island from 8 builds to 5. The 3
+  joining places that were left lie behind a tall part of the island from the opening side, and the test's pointer
+  did not reach them. A plate put on one of them by an interface call was held and left 4 builds. After that a
+  2 x 4 brick or plate has no joining place: the last builds (22, 11 and 10 parts) need a longer part or another
+  turn, and that was not tried. The island was not made one build.
+- A check on the law: for two 2 x 4 bricks the search finds 46 places, 21 in line and 25 crossed. That is the count
+  from stud arithmetic. The law has no word for a stud.
+- A part taken from the rim says how many parts of the library hold in the same way: the large number is on the
+  rim, the small number is in the centre.
+- The Post Island counts towns that fit and towns that deliver, from a grammar written for its one bag. L9 counts
+  places that hold and places that join, from the solids, for any part. L9's count covers one step, not a town.
+- Limits: the dots lie one stud pitch apart, in one turn, from above, so each count in the hand is a floor. The
+  sample is 200 parts, and 22 very large ones were left out. No count of whole builds was made.
+
 ## The rules
 
 1. Two things never share volume.
