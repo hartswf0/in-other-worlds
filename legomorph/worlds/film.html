@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Film Butter · LegoMorph</title><link rel="icon" href="favicon.png">
+<style>
+@font-face{font-family:Instrument;src:url(InstrumentSerif-Italic.woff)}body{margin:0;min-height:100dvh;display:grid;place-content:center;background:#052c37 url(tide.webp) center/cover;color:#fff9ea;font:15px system-ui;text-align:center}main{padding:24px}h1{font:52px Instrument,Georgia;margin:16px 0}a{color:#fff5ca}img{width:56px;animation:drift 2.5s ease-in-out infinite}@keyframes drift{50%{transform:translateY(-10px) rotate(7deg)}}progress{accent-color:#ffd051}@media(prefers-reduced-motion:reduce){img{animation:none}}
+</style></head><body>
+<main>
+<img src="brick.svg" alt=""><h1>Film Butter</h1>
+<progress aria-label="Loading film set"></progress>
+<p role="status">Opening the film set…</p>
+<a href="./?group=Film">All film sets</a> · <a id="source" href="https://hartswf0.github.io/tractor-dce-gyo/film-readymades/production/Film-Butter-Readymades.html">Original player</a>
+</main>
+<script>
+function patch(src){
+ const marker='await switchTo(versions.find(v=>v.film).id);}else{await filmGeometry(filmAsset());filmSetCamera(filmOf()?.view);filmPaint();}filmFit();';
+ const branch="const destination=new URLSearchParams(location.search).get('set');const entry=versions.find(v=>v.film&&v.film.sourceId===destination)||versions.find(v=>v.film);if(entry&&active!==entry.id)await switchTo(entry.id);else{await filmGeometry(filmAsset());filmSetCamera(filmOf()?.view);filmPaint();}filmFit();";
+ if(!src.includes(marker))throw Error('Unexpected Film Butter layout');
+ return src.replace(marker,'}'+branch);
+}
+(async()=>{
+ const status=document.querySelector('[role=status]'),bar=document.querySelector('progress');
+ try{
+  const url=document.querySelector('#source').href+'.gz';
+  const r=await fetch(url);
+  if(!r.ok)throw Error('The model file is unavailable.');
+  const reader=r.body.getReader(),chunks=[];let size=0;
+  while(true){
+   const {done,value}=await reader.read();if(done)break;
+   size+=value.byteLength;chunks.push(value);bar.value=Math.min(.94,size/23697332*.94);
+   status.textContent='Loading sets · '+Math.floor(bar.value*100)+'%';
+  }
+  const payload=new Blob(chunks);
+  const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await payload.arrayBuffer())),v=>v.toString(16).padStart(2,'0')).join('');
+  if(hash!=='ee010f930612c4c6e209b4129a02a59e432c0b7ef3d68b6ec36cc01e8a5f77cf')throw Error('The film source has changed.');
+  status.textContent='Setting up the cameras…';
+  const html=patch(await new Response(payload.stream().pipeThrough(new DecompressionStream('gzip'))).text());
+  bar.value=1;document.open();document.write(html);document.close();
+ }catch(e){bar.hidden=true;status.textContent='Couldn’t load this set. Try the original player below.'}
+})();
+</script></body></html>

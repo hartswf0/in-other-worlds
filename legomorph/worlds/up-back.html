@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<html lang="en"><head><meta charset="utf-8"><link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>Up Back · LegoMorph</title><meta name="theme-color" content="#024959">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none}
@@ -3562,11 +3562,22 @@ function tick(t){
  if(t-tm>30||drag||ride){overlay(t);extraOverlay(t);tm=t}
  requestAnimationFrame(tick)
 }
-init();setup();section=S.mode==='pad'?'Parts':'All';fold(false);resize(true);actions();
+
+// Direct arrivals from the world index use the existing saved scene and camera.
+const portName=new URLSearchParams(location.search).get('world');
+const landings=new Map([['islands',0],['cottage-cove',1],['west-light',2],['twin-pines',3],['north-buoy',4]]);
+const portMode=landings.has(portName)||portName==='airstrip'?'up':portName==='build-pad'?'pad':portName==='yard'?'yard':null;
+init();
+if(portMode && portMode!==S.mode){
+  S=scenes[portMode]||first(portMode);
+  sel=pack(by(S.chosen)).map(a=>a.id);
+}
+setup();section=S.mode==='pad'?'Parts':'All';fold(false);resize(true);actions();
 if(S.mode==='pad'&&!S.objs.length)askSite({x:-.5,z:.5,y:0});
 new ResizeObserver(()=>{if(Math.abs(stage.clientWidth-W)>1||Math.abs(stage.clientHeight-V)>1)resize()}).observe(stage);
+if(landings.has(portName)){seeIslands(landings.get(portName));actions();}
 frame();$('load').remove();
-say(S.mode==='pad'?'Tap a stud to see what fits.':isUp()?'Tap the tractor to drive. Tap Fly for the islands.':'Drag to move. Tap a stud to build.',5200);
+say(landings.has(portName)?(islandView===0?'Tap an island to visit.':islandNames[islandView]+' · Drag a toy here.'):S.mode==='pad'?'Tap a stud to see what fits.':isUp()?'Tap the tractor to drive. Tap Fly for the islands.':'Drag to move. Tap a stud to build.',5200);
 requestAnimationFrame(tick)
 }
 
