@@ -1,0 +1,401 @@
+--- a/tide/src/gesture.js
++++ b/tide/src/gesture.js
+@@ -8,6 +8,7 @@
+ function newPart(n){return {id:'m'+state.serial,n,c:familyDefault(n),r:0,x:0,y:0,z:0}}
+ function showDrag(d,x,y,band){
+  held.style.transform='';
++ if(aloft){aloft=false;held.hidden=true;held.style.cssText=''}
+  const mini=d.thumb,iconic=smooth(.78,.96,band.rho),open=1-iconic;
+  const w=lerp(56,174,open),h=lerp(48,86,open);
+  held.className=iconic>.76?'seed':iconic>.17?'narrow':'';
+@@ -22,48 +23,162 @@
+  tag.style.left=clamp(x,tag.offsetWidth/2+8,W-tag.offsetWidth/2-8)+'px';
+  tag.style.top=clamp(y-46,44,H-15)+'px'
+ }
+-function trialAt(d,x,y){
+- // Evaluate nearby stud seats in the camera plane, then choose the nearest
+- // visible legal support. Empty water remains a separate foundation.
+- const src=d.base,b=d.group[0],liftPix=portrait()?0:0;
+- const hit=pick(x,y,d.ids);
+- let y0=hit?topOf(hit.a):0;
+- const target=onPlane(x,y-liftPix,(y0+d.grabY)*.4);
+- const vx=target.x-d.ox,vz=target.z-d.oz;
+- let candidates=[],seen=new Set();
+- if(d.home){
+-  const pt=atScreen(b.x,b.y*.4+d.grabY*.4,b.z);
+-  if(Math.hypot(pt.x-x,pt.y-y)<Math.max(21,cam.scale*1.25)&&!test(d.others.concat(d.group)).length)
+-   return {res:d.group,lift:0,count:d.group.reduce((s,v)=>s+d.others.reduce((n,k)=>n+Math.max(0,joint(k,v)),0),0)};
+- }
+- function consider(ax,az){
+-  const dx=ax-b.x,dz=az-b.z,key=dx+','+dz;
+-  if(seen.has(key))return;
+-  seen.add(key);
+-  const candidate=fitHere(d.group,d.others,dx,dz);if(!candidate)return;
+-  const a=candidate.res[0],p=atScreen(a.x+d.ox,(a.y+d.grabY)*.4,a.z+d.oz);
+-  const gap=Math.hypot(p.x-x,p.y-y)/cam.scale;
+-  const score=gap+(candidate.count?-.32:.25)+Math.abs(a.y-y0)*.025;
+-  if(gap<2.4)candidates.push({...candidate,score,gap});
+- }
+- const pivot=(x,size)=>Math.round(x-size/2)+size/2;
+- const l=pivot(vx,width(b)),z=pivot(vz,depth(b));
+- const testNear=()=>{
+-  for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){
+-   if(Math.hypot(i,j)>1&&d.group.length>16)continue;consider(l+i,z+j)
++// The hand lights the places. A seat is a full pose that the rule accepts,
++// anchored on an open stud. Seats are found once for each pickup and each turn.
++let litDirty=false,aloft=false,lastTwist=0;
++const hand={shadow:0,seatings:0,ms:0},sightRay=new T.Raycaster(),sightFrom=new V(),sightDir=new V();
++const holding=()=>drag&&drag.type==='pieces'&&drag.started&&!drag.blocked;
++const studKey=(x,y,z)=>((x*2+1024)*2048+z*2+1024)*1024+y;
++function openStuds(others){
++ const level=new Map(),out=new Map();
++ for(const c of others){if(!level.has(c.y))level.set(c.y,[]);level.get(c.y).push(c)}
++ for(const a of others){
++  const y=topOf(a),above=level.get(y);
++  for(const [x,z] of ports(a,'up')){
++   if(above&&above.some(c=>Math.abs(x-c.x)*2<width(c)&&Math.abs(z-c.z)*2<depth(c)))continue;
++   out.set(studKey(x,y,z),{x,y,z})
+   }
++ }
++ return out
++}
++function sightBoxes(parts){
++ return parts.map(a=>{
++  const bb=geometry(a.n).boundingBox,[x0,z0]=turn(bb.min.x,bb.min.z,a.r),[x1,z1]=turn(bb.max.x,bb.max.z,a.r),y=a.y*.4;
++  return [a.x+Math.min(x0,x1),a.x+Math.max(x0,x1),y+bb.min.y,y+bb.max.y,a.z+Math.min(z0,z1),a.z+Math.max(z0,z1),a.id]
++ })
++}
++// True if nothing of the model stands between this point and the eye.
++function inSight(d,x,y,z){
++ const u=d.eye,p=[x,y,z];
++ next:for(const b of d.boxes){
++  let t0=0,t1=Infinity;
++  for(let i=0;i<3;i++){
++   const lo=b[i*2],hi=b[i*2+1];
++   if(Math.abs(u[i])<1e-9){if(p[i]<lo||p[i]>hi)continue next;continue}
++   const ta=(lo-p[i])/u[i],tb=(hi-p[i])/u[i];
++   t0=Math.max(t0,Math.min(ta,tb));t1=Math.min(t1,Math.max(ta,tb));
++   if(t1-t0<1e-4)continue next
++  }
++  sightFrom.set(x+u[0]*300,y+u[1]*300,z+u[2]*300);sightRay.set(sightFrom,sightDir);sightRay.far=299.98;
++  if(sightRay.intersectObject(objects.get(b[6]),false).length)return false
++ }
++ return true
++}
++// A seat is offered only where the piece would show: two of five points of its top, or its highest part.
++function shows(d,res){
++ const k=res[0],w=width(k)*.3,e=depth(k)*.3,y=topOf(k)*.4+.22;
++ let n=0;
++ if(res.length>1){const h=res.reduce((a,b)=>topOf(b)>topOf(a)?b:a);if(inSight(d,h.x,topOf(h)*.4+.22,h.z))n++}
++ for(const [u,v] of [[0,0],[-1,-1],[1,1],[1,-1],[-1,1]])if(inSight(d,k.x+u*w,y,k.z+v*e)&&++n>1)return true;
++ return false
++}
++function reseat(d,again){
++ const t0=performance.now(),rig=d.rig=d.turn?transformed(d.group,d.group[0],0,0,0,d.turn):d.group,all=d.others;
++ const seats=d.seats=[],lit=new Set(),seen=new Set(),low=-Math.min(...rig.map(k=>k.y));
++ const edge=(k,y)=>{const q=bounds(k);return [q.l,q.r,q.t,q.b,y]},mine=rig.map(k=>edge(k,k.y)),theirs=all.map(a=>edge(a,topOf(a)));
++ let l=Infinity,r=-Infinity,t=Infinity,b=-Infinity;
++ for(const q of mine){l=Math.min(l,q[0]);r=Math.max(r,q[1]);t=Math.min(t,q[2]);b=Math.max(b,q[3])}
++ // The sockets of the thing that no part of the thing itself fills, lowest first.
++ const free=[];
++ for(const k of rig)for(const [x,z] of ports(k,'dn')){
++  if(!rig.some(m=>m!==k&&topOf(m)===k.y&&Math.abs(x-m.x)*2<width(m)&&Math.abs(z-m.z)*2<depth(m)))free.push([x,z,k.y])
++ }
++ free.sort((p,q)=>p[2]-q[2]);
++ // The rule core decides. It is asked only where a free socket would meet an open stud.
++ const fitAt=(dx,dz)=>{
++  const near=[];let lift=low;
++  for(let i=0;i<theirs.length;i++){
++   const q=theirs[i];if(q[0]>=r+dx||q[1]<=l+dx||q[2]>=b+dz||q[3]<=t+dz)continue;
++   near.push(all[i]);
++   for(const k of mine)if(q[0]<k[1]+dx&&q[1]>k[0]+dx&&q[2]<k[3]+dz&&q[3]>k[2]+dz&&q[4]-k[4]>lift)lift=q[4]-k[4]
++  }
++  return free.some(p=>d.studs.has(studKey(p[0]+dx,p[2]+lift,p[1]+dz)))?fitHere(rig,near,dx,dz):null
+  };
+- consider(l,z);
+- if(hit&&d.group.length<=48){
+-  for(const [u,v] of ports(hit.a,'up'))for(const [rx,rz]of ports(b,'dn')){
+-   if(Math.abs(u-rx-vx)<1.3&&Math.abs(v-rz-vz)<1.3)consider(b.x+u-rx,b.z+v-rz)
++ const take=(fit,dx,dz,key)=>{
++  const studs=[];
++  for(const p of free){
++   const s=d.studs.get(studKey(p[0]+dx,p[2]+fit.lift,p[1]+dz));
++   if(s&&(s.seen??=inSight(d,s.x,s.y*.4+.22,s.z)))studs.push(s)
+   }
++  // A seat is offered only where a stud that it joins can be seen and the piece would show.
++  if(!studs.length||!shows(d,fit.res))return;
++  for(const s of studs)lit.add(s);
++  seats.push({...fit,key:key+'/'+d.turn,studs})
++ };
++ let tries=0;
++ outer:for(const [px,pz] of free)for(const s of d.studs.values()){
++  const dx=s.x-px,dz=s.z-pz,key=dx+'/'+dz;
++  if(seen.has(key))continue;seen.add(key);
++  if(++tries>60000)break outer;
++  const fit=fitAt(dx,dz);if(fit&&fit.count)take(fit,dx,dz,key)
++ }
++ // A piece that was parked from the island keeps its old seat, even under a bridge.
++ if(d.home&&!d.turn&&!seats.some(s=>s.key==='0/0/0'&&s.res[0].y===rig[0].y)&&!test(all.concat(rig)).length){
++  const count=rig.reduce((s,v)=>s+all.reduce((n,k)=>n+Math.max(0,joint(k,v)),0),0);
++  if(count)take({res:rig,lift:0,count},0,0,'home')
++ }
++ d.dots=[...lit];d.camKey='';d.proposal=null;d.key=undefined;hand.seatings++;
++ if(!seats.length&&!again){
++  const first=d.turn;
++  for(let k=1;k<4&&!d.seats.length;k++){d.turn=(first+k)&3;reseat(d,true)}
++  if(!d.seats.length){d.turn=first;reseat(d,true)}
++ }
++ if(!again){d.thumb=unitImage({parts:d.rig});aloft=false;held.hidden=true;hand.ms=performance.now()-t0}
++}
++function projectHand(d){
++ const key=[cam.cx,cam.cy,cam.cz,cam.scale,cam.yaw,cam.pitch,W,H].join();
++ if(d.camKey===key)return;d.camKey=key;
++ for(const s of d.seats){const k=s.res[0],p=atScreen(k.x,(k.y+def(k).h*.5)*.4,k.z);s.x=p.x;s.y=p.y;s.tagY=null}
++ for(const s of d.dots){const p=atScreen(s.x,s.y*.4+.2,s.z);s.px=p.x;s.py=p.y}
++}
++// The seat nearest to the aim point, within reach.
++function seatNear(d,at){
++ projectHand(d);
++ let best=null,min=Math.max(44,cam.scale*2.4);
++ for(const s of d.seats){const q=Math.hypot(s.x-at.x,s.y-at.y);if(q<min){min=q;best=s}}
++ return best
++}
++// Open water takes a piece only where the aim point has nothing of the model under it.
++function afloat(d,at){
++ const k=d.rig[0],p=onPlane(at.x,at.y,def(k).h*.2),snap=(v,size)=>Math.round(v-size/2)+size/2;
++ const x=snap(p.x,width(k)),z=snap(p.z,depth(k));
++ let best=null,least=Infinity;
++ for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){
++  const far=Math.hypot(x+i-p.x,z+j-p.z);if(far>=least)continue;
++  const fit=fitHere(d.rig,d.others,x+i-k.x,z+j-k.z);if(!fit||fit.count)continue;
++  if(!shows(d,fit.res))continue;
++  best=fit;least=far
++ }
++ if(!best)return null;
++ const a=best.res[0],q=atScreen(a.x,(a.y+def(a).h*.5)*.4,a.z);
++ return {...best,water:true,key:'w/'+a.x+'/'+a.z+'/'+d.turn,x:q.x,y:q.y}
++}
++function showAloft(d,at){
++ if(!aloft){held.style.cssText='';held.className='imageOnly';held.innerHTML='<img src="'+d.thumb+'" alt="">';aloft=true}
++ held.hidden=false;held.style.left=(at.x-34)+'px';held.style.top=(at.y-34)+'px'
++}
++// A quarter turn of the thing in the hand. The seats are found again.
++function twist(d){
++ d.turn=(d.turn+1)&3;reseat(d);sound('turn');trackPart(d,d.lastX,d.lastY)
++}
++// Every lit stud is a place where the thing in the hand fits.
++// They are sharp near the hand and faint far from it.
++function litStuds(q){
++ const d=drag;if(!holding()||!d.dots.length||!d.at)return;
++ projectHand(d);
++ const rs=clamp(cam.scale*.16,1.5,3.4),glow=clamp(cam.scale*.17,1.5,2.4),reach=Math.min(W,H)*.5,n=6,rank=[];
++ for(let i=0;i<n;i++)rank.push([]);
++ for(const s of d.dots)rank[Math.round((clamp(1.2-Math.hypot(s.px-d.at.x,s.py-d.at.y)/reach,.34,1)-.34)/.66*(n-1))].push(s);
++ q.save();
++ for(let i=0;i<n;i++){
++  if(!rank[i].length)continue;
++  const near=.34+.66*i/(n-1),core=rs*(.7+.3*near);q.globalAlpha=near;
++  q.beginPath();for(const s of rank[i]){q.moveTo(s.px+rs+glow,s.py);q.arc(s.px,s.py,rs+glow,0,PI*2)}
++  q.fillStyle='rgba(255,164,22,.58)';q.fill();
++  q.beginPath();for(const s of rank[i]){q.moveTo(s.px+core,s.py);q.arc(s.px,s.py,core,0,PI*2)}
++  q.fillStyle='#fffbe2';q.fill()
+  }
+- if(d.group.length<=16||!candidates.length)testNear();
+- const lower=onPlane(x,y,d.grabY*.4);
+- consider(pivot(lower.x-d.ox,width(b)),pivot(lower.z-d.oz,depth(b)));
+- if(hit&&d.from==='world')consider(b.x,b.z);
+- return candidates.sort((a,b)=>a.score-b.score)[0]||null;
++ q.restore()
+ }
+ function pickup(d){
+  const a=d.base;
+@@ -71,18 +186,17 @@
+  d.group=d.from==='world'?carried(g,a.id,grabAll):d.group;
+  d.ids=new Set(d.group.map(a=>a.id));d.others=state.parts.filter(b=>!d.ids.has(b.id));
+  d.thumb=unitImage({parts:d.group});
+- d.ox=0;d.oz=0;d.grabY=0;
+- if(d.from==='world'&&!d.fromCard&&d.hit){
+-   let p=d.hit;
+-   d.ox=p.x-a.x;d.oz=p.z-a.z;d.grabY=p.y/.4-a.y;
+- }
+- if(d.from==='rim'||d.from==='catalog'||d.fromCard){
+-  d.grabY=Math.min(def(a).h*.46,2);
+- }
+  if(d.from==='world')taken=new Set(d.ids);
+  if(d.el)d.el.classList.add('active');
+  if(d.from==='world'&&d.group.length>1&&d.others.length&&test(d.others).length)d.blocked=true;
+  d.started=true;dismiss();sound('lift');
++ d.turn=0;d.seats=[];d.dots=[];
++ if(!d.blocked){
++  d.studs=openStuds(d.others);d.boxes=sightBoxes(d.others);
++  d.eye=[Math.sin(cam.yaw)*Math.cos(cam.pitch),Math.sin(cam.pitch),Math.cos(cam.yaw)*Math.cos(cam.pitch)];
++  sightDir.set(-d.eye[0],-d.eye[1],-d.eye[2]);
++  reseat(d)
++ }
+ }
+ 
+ let fieldDrag=null,inkDrag=null,flyFinger=false,hintTarget=null;
+@@ -125,38 +239,49 @@
+  if(!d.started)pickup(d);
+  const pr=profile(x,y),moved=Math.hypot(x-d.x,y-d.y),src=d.from==='world'&&!d.fromCard;
+  if(d.blocked){taken.clear();showTag(x,y,'This stack still needs support');paint();return}
+- const other=nearLoose(x,y,d.base.id);
++ // The aim point is the piece, not the finger. On touch the piece rides above the finger.
++ // A seat within reach comes before a loose thing under the finger.
++ const at=d.at={x,y:y-(d.touch?46:0)};
++ let seat=seatNear(d,at);
++ const other=seat&&pr.rho<.855?null:nearLoose(x,y,d.base.id);
++ if(other)seat=null;
+  if(d.over!==other){
+   d.over?.node.classList.remove('mate','miss');d.over=other;
+   d.mate=other&&mateLoose(other.u.parts,d.group);
+   if(other)other.node.classList.add(d.mate?'mate':'miss')
+  }
+- let hit=false;
+- if(!other&&pr.rho>=.46&&pr.rho<.855)hit=!!pick(x,y,d.ids);
++ let hit=false,under;
++ if(!other&&pr.rho>=.46&&pr.rho<.855)hit=!!seat||!!(under=pick(at.x,at.y,d.ids))||d.touch&&!!pick(x,y,d.ids);
+  // Crossing the rim lifts a built piece. On the inward trip it can rest
+  // as a label or a paper until it touches a support or enters the centre.
+  if(src&&pr.rho>.832&&moved>18&&pr.rho>d.origin-.02)d.leftIsland=true;
+  if(pr.rho<.46||hit&&pr.rho<.74)d.leftIsland=false;
+  const outward=other||(src?d.leftIsland:pr.rho>.844||pr.rho>=.46&&!hit);
+  d.band=pr;d.toRim=outward;d.toCard=!!outward&&pr.rho<.872;
++ let place=null;
+  if(outward){
+-  held.style.opacity=1;preview=[];d.proposal=null;
++  held.style.opacity=1;
+   showDrag(d,x,y,pr);
+   showTag(x,y-16,other?(d.mate?'Join · '+d.mate.count+' studs':'No compatible studs'):pr.rho>.88?'Keep on the rim':pr.rho>.75?'Leave a label':'Leave a specimen');
+  }else{
+-  const mix=hit?0:smooth(.39,.61,pr.rho);
+-  if(mix>.02&&!src){showDrag(d,x,y,pr);held.style.opacity=mix}else held.hidden=true;
+-  let proposal=trialAt(d,x,y);d.proposal=proposal;
+-  if(proposal){
+-   const k=proposal.res[0];preview=proposal.res;
+-   showTag(x,y,proposal.count?proposal.count+' studs · Release to join':'Release on water');
+-   const key=[k.x,k.y,k.z].join(',');if(d.key&&key!==d.key)sound('tick');d.key=key;
++  place=seat;
++  if(!place){if(under===undefined)under=pick(at.x,at.y,d.ids);if(!under)place=afloat(d,at)}
++  if(place){
++   held.hidden=true;aloft=false;
++   if(place.tagY==null){const k=place.res[0];place.tagY=Math.min(place.y,atScreen(k.x,Math.max(...place.res.map(topOf))*.4+.55,k.z).y+30)}
++   showTag(place.x,place.tagY,place.count?place.count+' studs · Release to join':'Release on water');
++   if(d.heard&&place.key!==d.heard)sound('tick');d.heard=place.key
+   }else{
+-   const p=onPlane(x,y),b=d.group[0];
+-   preview=transformed(d.group,b,p.x-b.x,-b.y,p.z-b.z).map(a=>({...a,c:4}));showTag(x,y,'No clear seat');
++   showAloft(d,at);showTag(at.x,at.y-4,d.seats.length?'Bring it to a lit stud':'No clear seat')
+   }
+  }
+- if(ren)ren.shadowMap.needsUpdate=true;paint()
++ // The scene and its shadows are drawn again only when the seat changes.
++ const key=place?place.key:'';
++ if(key!==d.key){
++  d.key=key;d.proposal=place;preview=place?place.res:[];
++  if(ren)ren.shadowMap.needsUpdate=true;hand.shadow++;paint()
++ }
++ litDirty=true
+ }
+ function putOnRim(parts,side,priority=true){
+  const u={id:parts[0].id,parts,side};
+@@ -174,7 +299,7 @@
+     const u=d.over.u;u.parts=d.mate.out;u.home=false;addedId=u.id;
+     commit(before);sound('snap');say(u.parts.length+' pieces now travel together');return
+    }
+-   let u=putOnRim(d.group,d.band.side);u.home=d.from==='world'||!!d.home;
++   let u=putOnRim(d.turn?d.rig:d.group,d.band.side);u.home=!d.turn&&(d.from==='world'||!!d.home);
+    u.pos=posOf(d.lastX,d.lastY);
+    if(d.band.rho>.87){
+     delete u.pos;u.park=rimPoint(d.lastX,d.lastY,'@'+u.id)
+@@ -202,7 +327,7 @@
+  clearTimeout(holdTimer);drag?.over?.node.classList.remove('mate','miss');
+  if(fieldDrag){fieldDrag.hold=false;fieldDrag=null}
+  gripArc=null;inkDrag=null;flyFinger=false;deskDirty=true;if(drag?.el)drag.el.classList.remove('active');
+- proof=null;taken.clear();preview=[];held.hidden=tag.hidden=true;held.className='';held.replaceChildren();held.style.cssText='';
++ proof=null;taken.clear();preview=[];aloft=false;litDirty=true;held.hidden=tag.hidden=true;held.className='';held.replaceChildren();held.style.cssText='';
+  drag=null;world.style.cursor='grab';paint();if(ren)ren.shadowMap.needsUpdate=true
+ }
+ function cancelAll(){
+@@ -402,6 +527,8 @@
+ document.addEventListener('pointerdown',e=>{
+  handledGesture=false;
+  const t=e.target,x=e.clientX,y=e.clientY;
++ // A second finger turns the thing in the hand.
++ if(holding()&&drag.moved&&e.pointerId!==drag.pid){e.preventDefault();twist(drag);return}
+  if(t.closest('input,a')||t.closest('button')&&!t.closest('[data-grab],[data-color],[data-joint],[data-grip],[data-probe]'))return;
+  const hit=(e.button!==0||e.shiftKey)&&t===world?{type:'pan'}:typeAt(t,x,y);
+  if(!hit){let it=t.closest('[data-thing]');if(it)raise(objects2.get(it.dataset.thing));return}
+@@ -484,7 +611,8 @@
+  if(d.touch)lens={x:-990,y:-990,seen:false};
+  if(!d.moved)tapAction(d);
+  else if(d.type==='pieces'){
+-  if(Math.hypot(e.clientX-d.lastX,e.clientY-d.lastY)>1){d.lastX=e.clientX;d.lastY=e.clientY;trackPart(d,d.lastX,d.lastY)}
++  // What the ghost shows at release is what is set. The lift of the finger does not aim again.
++  if(d.toRim&&Math.hypot(e.clientX-d.lastX,e.clientY-d.lastY)>1){d.lastX=e.clientX;d.lastY=e.clientY}
+   drop(d)
+  }else if(d.type==='probe'){
+   drag=null;if(d.keep)applyMark(d.it);else say('Trial returned')
+@@ -503,4 +631,23 @@
+ window.addEventListener('blur',cancelAll);
+ world.addEventListener('contextmenu',e=>e.preventDefault());
+ world.addEventListener('wheel',e=>{e.preventDefault();if(!drag&&!spread)zoom(Math.exp(-clamp(e.deltaY,-150,150)*.0018),e.clientX,e.clientY)},{passive:false});
++// The wheel and the R key turn the thing in the hand, like a second finger.
++document.addEventListener('wheel',e=>{
++ if(!holding()||!drag.moved)return;e.preventDefault();
++ if(e.timeStamp-lastTwist>220){lastTwist=e.timeStamp;twist(drag)}
++},{passive:false,capture:true});
++document.addEventListener('keydown',e=>{
++ if(holding()&&drag.moved&&!e.repeat&&e.key.toLowerCase()==='r'&&!e.metaKey&&!e.ctrlKey&&!e.altKey){e.preventDefault();twist(drag)}
++});
++if(/[?&]check(=|&|$)/.test(location.search)){
++ const pose=a=>({id:a.id,n:a.n,x:a.x,y:a.y,z:a.z,r:a.r});
++ window.LegoMorphHand=all=>{
++  const d=drag,out={shadow:hand.shadow,seatings:hand.seatings,ms:hand.ms,holding:!!holding()};
++  if(!holding())return out;
++  projectHand(d);
++  const brief=s=>s&&{key:s.key,x:s.x,y:s.y,count:s.count,water:!!s.water,res:s.res.map(pose),studs:(s.studs||[]).map(q=>[q.x,q.y,q.z])};
++  return {...out,turn:d.turn,at:d.at,toRim:!!d.toRim,aloft,reach:Math.max(44,cam.scale*2.4),parts:d.group.length,from:d.from,
++   seat:brief(d.proposal),seats:all?d.seats.map(brief):d.seats.length,dots:all?d.dots.map(q=>[q.px,q.py,q.x,q.y,q.z]):d.dots.length}
++ }
++}
+ 
+--- a/tide/src/scene.js
++++ b/tide/src/scene.js
+@@ -240,8 +240,8 @@
+   }
+  }
+ }
+-function extras(t){
+- shade(t);drawCompass(under.getContext('2d'));
++function extras(t,top){
++ if(!top){shade(t);drawCompass(under.getContext('2d'))}
+  const q=over.getContext('2d');q.clearRect(0,0,W,H);
+  if(!spread&&litPart&&!proof&&!taken.has(litPart.id)&&split<.35){
+   const a=litPart,r=cam.scale,pt=lampPoint(a);
+@@ -256,6 +256,7 @@
+   g.addColorStop(0,'rgba(255,251,186,'+(night?1:.67)+')');g.addColorStop(.37,'rgba(255,200,70,'+power+')');g.addColorStop(1,'#ffae2000');
+   q.fillStyle=g;q.fillRect(pt.x-4*r,pt.y-4*r,8*r,8*r)
+  }
++ litStuds(q);
+  const focus=get(selected),list=drag?.hold&&!drag.moved?drag.hold:preview.length?preview:focus?[focus]:[];
+  if(list.length){
+   q.lineWidth=1.8;q.lineJoin='round';
+@@ -296,5 +297,7 @@
+  const redraw=dirty;
+  if(redraw)draw();
+  if(redraw||spreadAmt!==+spread||t-shadeTime>(night||aimed?38:120)){extras(t);shadeTime=t}
++ else if(litDirty)extras(t,true);
++ litDirty=false;
+  redrawField(t,redraw);requestAnimationFrame(frame)
+ }
+--- a/tide/src/shell.html
++++ b/tide/src/shell.html
+@@ -1,6 +1,6 @@
+ <!doctype html><html lang="en"><head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+-<meta name="theme-color" content="#085368"><title>Beacon Island · LegoMorph Desk</title>
++<meta name="theme-color" content="#085368"><title>Beacon Island · LegoMorph Desk · lit places</title>
+ <style>__FONTS__
+ __CSS__</style></head><body>
+ <canvas id="sea"></canvas><canvas id="under"></canvas><canvas id="world" aria-label="Interactive LDraw assembly"></canvas><canvas id="over"></canvas>

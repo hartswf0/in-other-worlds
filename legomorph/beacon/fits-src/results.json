@@ -1,0 +1,1246 @@
+{
+ "date": "2026-12-12",
+ "machine": "The machine was a cloud container with software GL (SwiftShader, headless Chromium), not a phone. No number here is a frame rate or a time of a real phone.",
+ "page": "legomorph/beacon/fits.html",
+ "builtFrom": "the owner's LegoMorph-Island-Source.zip with gesture.js, scene.js and shell.html of this directory; pack.py output is byte-identical to fits.html",
+ "sha256": "781f53819a34c30f133d27c06d10eddc6842129f0d5c1e8d048185bc966c9782",
+ "input": {
+  "phone": "Playwright devices['iPhone 13'] (390 x 664 CSS px), touch through CDP Input.dispatchTouchEvent. The piece rides 46 px above the finger.",
+  "desktop": "1440 x 900, mouse. The aim point is the pointer.",
+  "reachPx": {
+   "phone": 44,
+   "desktop": 63.4
+  },
+  "note": "CDP could not lift one of two fingers in this Chromium (a touchMove without the point left it down), so each turn in the touch tests is one more finger that stays down until the release."
+ },
+ "a_whereThePieceEnds": {
+  "method": "Each drag takes a loose piece from the rim to an aim point. Before release the test reads the ghost and all seats through the ?check hook and finds the nearest seat itself. After release it reads the model through window.LegoMorph and casts 18 rays at the set piece (LegoMorph.hit) to see if it shows. Hidden means none of the 18 points shows.",
+  "phone": {
+   "total": {
+    "drags": 22,
+    "ghostAtRelease": 21,
+    "setExactlyOnGhostSeat": 21,
+    "ghostWasNearestLitSeatToAim": 21,
+    "noSeatInReachPieceWentBack": 1,
+    "endedHiddenBehindModel": 0,
+    "endedOnWaterBehindModel": 0
+   },
+   "byCase": {
+    "plate studs": {
+     "drags": 5,
+     "ghostAtRelease": 5,
+     "setExactlyOnGhostSeat": 5,
+     "ghostWasNearestLitSeatToAim": 5,
+     "noSeatInReachPieceWentBack": 0,
+     "endedHiddenBehindModel": 0,
+     "endedOnWaterBehindModel": 0,
+     "ruleProblemsAfter": 0
+    },
+    "stack top": {
+     "drags": 4,
+     "ghostAtRelease": 4,
+     "setExactlyOnGhostSeat": 4,
+     "ghostWasNearestLitSeatToAim": 4,
+     "noSeatInReachPieceWentBack": 0,
+     "endedHiddenBehindModel": 0,
+     "endedOnWaterBehindModel": 0,
+     "ruleProblemsAfter": 0
+    },
+    "smooth or covered top": {
+     "drags": 5,
+     "ghostAtRelease": 4,
+     "setExactlyOnGhostSeat": 4,
+     "ghostWasNearestLitSeatToAim": 4,
+     "noSeatInReachPieceWentBack": 1,
+     "endedHiddenBehindModel": 0,
+     "endedOnWaterBehindModel": 0,
+     "ruleProblemsAfter": 0
+    },
+    "wall side": {
+     "drags": 2,
+     "ghostAtRelease": 2,
+     "setExactlyOnGhostSeat": 2,
+     "ghostWasNearestLitSeatToAim": 2,
+     "noSeatInReachPieceWentBack": 0,
+     "endedHiddenBehindModel": 0,
+     "endedOnWaterBehindModel": 0,
+     "ruleProblemsAfter": 0
+    },
+    "finger off a stud": {
+     "drags": 3,
+     "ghostAtRelease": 3,
+     "setExactlyOnGhostSeat": 3,
+     "ghostWasNearestLitSeatToAim": 3,
+     "noSeatInReachPieceWentBack": 0,
+     "endedHiddenBehindModel": 0,
+     "endedOnWaterBehindModel": 0,
+     "ruleProblemsAfter": 0
+    },
+    "open water": {
+     "drags": 1,
+     "ghostAtRelease": 1,
+     "setExactlyOnGhostSeat": 1,
+     "ghostWasNearestLitSeatToAim": 1,
+     "noSeatInReachPieceWentBack": 0,
+     "endedHiddenBehindModel": 0,
+     "endedOnWaterBehindModel": 0,
+     "ruleProblemsAfter": 0
+    },
+    "needs a quarter turn": {
+     "drags": 2,
+     "ghostAtRelease": 2,
+     "setExactlyOnGhostSeat": 2,
+     "ghostWasNearestLitSeatToAim": 2,
+     "noSeatInReachPieceWentBack": 0,
+     "endedHiddenBehindModel": 0,
+     "endedOnWaterBehindModel": 0,
+     "ruleProblemsAfter": 0
+    }
+   },
+   "lowestVisiblePointsOf18": 3,
+   "rows": [
+    {
+     "case": "plate studs",
+     "piece": "r7",
+     "aimedAt": "3795@3",
+     "aim": {
+      "x": 86.7,
+      "y": 347
+     },
+     "ghost": "-9.5/3.5/0",
+     "water": false,
+     "studsJoined": 1,
+     "gapAimToSeatPx": 0.2,
+     "ghostIsNearestLitSeat": true,
+     "setAsShown": true,
+     "visiblePoints": "12/18",
+     "seats": 124,
+     "litStuds": 124,
+     "pickupMs": 37.9
+    },
+    {
+     "case": "plate studs",
+     "piece": "r8",
+     "aimedAt": "3020@2",
+     "aim": {
+      "x": 137.7,
+      "y": 402.1
+     },
+     "ghost": "0/9/0",
+     "water": false,
+     "studsJoined": 4,
+     "gapAimToSeatPx": 1.7,
+     "ghostIsNearestLitSeat": true,
+     "setAsShown": true,
+     "visiblePoints": "16/18",
+     "seats": 148,
+     "litStuds": 101,
+     "pickupMs": 46.5
+    },
+    {
+     "case": "plate studs",
+     "piece": "r0",
+     "aimedAt": "3034@3",
+     "aim": {
+      "x": 159.9,
+      "y": 311.8
+     },
+     "ghost": "-6/-5/0",
+     "water": false,
+     "studsJoined": 8,
+     "gapAimToSeatPx": 1.7,
+     "ghostIsNearestLitSeat": true,
+     "setAsShown": true,
+     "visiblePoints": "11/18",
+     "seats": 172,
+     "litStuds": 95,
+     "pickupMs": 29.7
+    },
+    {
+     "case": "plate studs",
+     "piece": "r1",
+     "aimedAt": "3034@3",
+     "aim": {
+      "x": 179.8,
+      "y": 359.4
+     },
+     "ghost": "0.5/3/0",
+     "water": false,
+     "studsJoined": 1,
+     "gapAimToSeatPx": 9.7,
+     "ghostIsNearestLitSeat": true,
+     "setAsShown": true,
+     "visiblePoints": "17/18",
+     "seats": 164,
+     "litStuds": 101,
+     "pickupMs": 31.6
+    },
+    {
+     "case": "plate studs",
+     "piece": "r10",
+     "aimedAt": "3795@1",
+     "aim": {
+      "x": 242.6,
+      "y": 428.7
+     },
+     "ghost": "11/6.5/0",
+     "water": false,
+     "studsJoined": 1,
+     "gapAimToSeatPx": 4.5,
+     "ghostIsNearestLitSeat": true,
+     "setAsShown": true,
+     "visiblePoints": "17/18",
+     "seats": 139,
+     "litStuds": 116,
+     "pickupMs": 30.6
+    },
+    {
+     "case": "stack top",
+     "piece": "r7",
+     "aimedAt": "4589@43",
+     "aim": {
+      "x": 126.6,
+      "y": 205.3
+     },
+     "ghost": "-7/0/0",
+     "water": false,
+     "studsJoined": 1,
+     "gapAimToSeatPx": 0.2,
+     "ghostIsNearestLitSeat": true,
+     "setAsShown": true,
+     "visiblePoints": "14/18",
+     "seats": 124,
+     "litStuds": 124,
+     "pickupMs": 25.4
+    },
+    {
+     "case": "stack top",
+     "piece": "r8",
+     "aimedAt": "3031@28",
+     "aim": {
+      "x": 111.1,
+      "y": 252.8
+     },
+     "ghost": "-8/3/0",
+     "water": false,
+     "studsJoined": 1,
+     "gapAimToSeatPx": 16.3,
+     "ghostIsNearestLitSeat": true,
+     "setAsShown": true,
+     "visiblePoints": "16/18",
+     "seats": 148,
+     "litStuds": 101,
+     "pickupMs": 30.2
+    },
+    {
+     "case": "stack top",
+     "piece": "r0",
+     "aimedAt": "11213@27",
+     "aim": {
+      "x": 109.2,
+      "y": 268.9
+     },
+     "ghost": "-7/3/0",
+     "water": false,
+     "studsJoined": 2,
+     "gapAimToSeatPx": 1.7,
+     "ghostIsNearestLitSeat": true,
+     "setAsShown": true,
+     "visiblePoints": "16/18",
+     "seats": 172,
+     "litStuds": 95,
+     "pickupMs": 38.4
+    },
+    {
+     "case": "stack top",
+     "piece": "r1",
+     "aimedAt": "6141@8",
+     "aim": {
+      "x": 170.1,
+      "y": 407.2
+     },
+     "ghost": "4.5/11/0",
+     "water": false,
+     "studsJoined": 1,
+     "gapAimToSeatPx": 3.5,
+     "ghostIsNearestLitSeat": true,
+     "setAsShown": true,
+     "visiblePoints": "17/18",
+     "seats": 164,
+     "litStuds": 101,
+     "pickupMs": 30.3
+    },
+    {
+     "case": "smooth or covered top",
+     "piece": "r10",
+     "aimedAt": "3037@17",
+     "aim": {
+      "x": 200.4,
+      "y": 332.6
+     },
+     "ghost": "-1/-1.5/0",
+     "water": false,
+     "studsJoined": 2,
+     "gapAimToSeatPx": 21,
+     "ghostIsNearestLitSeat": true,
+     "setAsShown": true,
+     "visiblePoints": "8/18",
+     "seats": 139,
+     "litStuds": 116,
+     "pickupMs": 30.4
+    },
+    {
+     "case": "smooth or covered top",
+     "piece": "r7",
+     "aimedAt": "3068b@27",
+     "aim": {
+      "x": 269.2,
+      "y": 302.9
+     },
+     "ghost": null,
+     "gapAimToSeatPx": null,
+     "ghostIsNearestLitSeat": true,
+     "wentBack": true,
+     "seats": 124,
+     "litStuds": 124,
+     "pickupMs": 24.8
+    },
+    {
+     "case": "smooth or covered top",
+     "piece": "r8",
+     "aimedAt": "3069b@4",
+     "aim": {
+      "x": 218.1,
+      "y": 387.9
+     },
+     "ghost": "8/4/0",
+     "water": false,
+     "studsJoined": 1,
+     "gapAimToSeatPx": 16.7,
+     "ghostIsNearestLitSeat": true,
+     "setAsShown": true,
+     "visiblePoints": "16/18",
+     "seats": 148,
+     "litStuds": 101,
+     "pickupMs": 33.1
+    },
+    {
+     "case": "smooth or covered top",
+     "piece": "r0",
+     "aimedAt": "54200@4",
+     "aim": {
+      "x": 239.3,
+      "y": 412.3
+     },
+     "ghost": "11/6/0",
+     "water": false,
+     "studsJoined": 1,
+     "gapAimToSeatPx": 10.5,
+     "ghostIsNearestLitSeat": true,
+     "setAsShown": true,
+     "visiblePoints": "17/18",
+     "seats": 172,
+     "litStuds": 95,
+     "pickupMs": 30.6
+    },
+    {
+     "case": "smooth or covered top",
+     "piece": "r1",
+     "aimedAt": "2431@5",
+     "aim": {
+      "x": 204,
+      "y": 403.3
+     },
+     "ghost": "7.5/10/0",
+     "water": false,
+     "studsJoined": 1,
+     "gapAimToSeatPx": 11.6,
+     "ghostIsNearestLitSeat": true,
+     "setAsShown": true,
+     "visiblePoints": "17/18",
+     "seats": 164,
+     "litStuds": 101,
+     "pickupMs": 29.5
+    },
+    {
+     "case": "wall side",
+     "piece": "r10",
+     "aimedAt": "87081@5",
+     "aim": {
+      "x": 116,
+      "y": 337.2
+     },
+     "ghost": "-8/3.5/0",
+     "water": false,
+     "studsJoined": 2,
+     "gapAimToSeatPx": 21.7,
+     "ghostIsNearestLitSeat": true,
+     "setAsShown": true,
+     "visiblePoints": "4/18",
+     "seats": 139,
+     "litStuds": 116,
+     "pickupMs": 28.7
+    },
+    {
+     "case": "wall side",
+     "piece": "r7",
+     "aimedAt": "3009@4",
+     "aim": {
+      "x": 189,
+      "y": 366.1
+     },
+     "ghost": "1.5/2.5/0",
+     "water": false,
+     "studsJoined": 1,
+     "gapAimToSeatPx": 9.4,
+     "ghostIsNearestLitSeat": true,
+     "setAsShown": true,
+     "visiblePoints": "7/18",
+     "seats": 124,
+     "litStuds": 124,
+     "pickupMs": 27.7
+    },
+    {
+     "case": "finger off a stud",
+     "piece": "r8",
+     "aimedAt": "3034@2",
+     "aim": {
+      "x": 137.8,
+      "y": 391.1
+     },
+     "aimOffStudPx": 12,
+     "ghost": "-1/7/0",
+     "water": false,
+     "studsJoined": 4,
+     "gapAimToSeatPx": 3.8,
+     "ghostIsNearestLitSeat": true,
+     "setAsShown": true,
+     "visiblePoints": "16/18",
+     "seats": 148,
+     "litStuds": 101,
+     "pickupMs": 29.8
+    },
+    {
+     "case": "finger off a stud",
+     "piece": "r0",
+     "aimedAt": "3034@3",
+     "aim": {
+      "x": 150.9,
+      "y": 320.8
+     },
+     "aimOffStudPx": 12.7,
+     "ghost": "-6/-4/0",
+     "water": false,
+     "studsJoined": 8,
+     "gapAimToSeatPx": 6.5,
+     "ghostIsNearestLitSeat": true,
+     "setAsShown": true,
+     "visiblePoints": "10/18",
+     "seats": 172,
+     "litStuds": 95,
+     "pickupMs": 29.1
+    },
+    {
+     "case": "finger off a stud",
+     "piece": "r1",
+     "aimedAt": "3020@3",
+     "aim": {
+      "x": 206.9,
+      "y": 375.2
+     },
+     "aimOffStudPx": 14,
+     "ghost": "4.5/3/0",
+     "water": false,
+     "studsJoined": 1,
+     "gapAimToSeatPx": 5.5,
+     "ghostIsNearestLitSeat": true,
+     "setAsShown": true,
+     "visiblePoints": "17/18",
+     "seats": 164,
+     "litStuds": 101,
+     "pickupMs": 30
+    },
+    {
+     "case": "open water",
+     "piece": "r8",
+     "aim": {
+      "x": 121.2,
+      "y": 150.8
+     },
+     "ghost": "w/-25/-28/0",
+     "water": true,
+     "studsJoined": 0,
+     "gapAimToSeatPx": null,
+     "ghostIsNearestLitSeat": null,
+     "setAsShown": true,
+     "visiblePoints": "16/18",
+     "seats": 148,
+     "litStuds": 101,
+     "pickupMs": 31.1
+    },
+    {
+     "case": "needs a quarter turn",
+     "piece": "r0",
+     "aim": {
+      "x": 141.8,
+      "y": 273.6
+     },
+     "ghost": "-4/2/1",
+     "water": false,
+     "studsJoined": 1,
+     "gapAimToSeatPx": 0,
+     "ghostIsNearestLitSeat": true,
+     "setAsShown": true,
+     "visiblePoints": "18/18",
+     "seats": 156,
+     "litStuds": 86,
+     "pickupMs": 25,
+     "unturnedGhost": "-5/3/0",
+     "wantedTurnedSeat": "-4/2/1",
+     "turnedGhostIsWanted": true
+    },
+    {
+     "case": "needs a quarter turn",
+     "piece": "r9",
+     "aim": {
+      "x": 187.7,
+      "y": 348.6
+     },
+     "ghost": "-0.5/-1/1",
+     "water": false,
+     "studsJoined": 4,
+     "gapAimToSeatPx": 0,
+     "ghostIsNearestLitSeat": true,
+     "setAsShown": true,
+     "visiblePoints": "3/18",
+     "seats": 136,
+     "litStuds": 104,
+     "pickupMs": 16.3,
+     "unturnedGhost": "1/3.5/0",
+     "wantedTurnedSeat": "-0.5/-1/1",
+     "turnedGhostIsWanted": true
+    }
+   ],
+   "pageErrors": 0
+  },
+  "desktop": {
+   "total": {
+    "drags": 14,
+    "ghostAtRelease": 13,
+    "setExactlyOnGhostSeat": 13,
+    "ghostWasNearestLitSeatToAim": 13,
+    "noSeatInReachPieceWentBack": 1,
+    "endedHiddenBehindModel": 0,
+    "endedOnWaterBehindModel": 0
+   },
+   "byCase": {
+    "plate studs": {
+     "drags": 3,
+     "ghostAtRelease": 3,
+     "setExactlyOnGhostSeat": 3,
+     "ghostWasNearestLitSeatToAim": 3,
+     "noSeatInReachPieceWentBack": 0,
+     "endedHiddenBehindModel": 0,
+     "endedOnWaterBehindModel": 0,
+     "ruleProblemsAfter": 0
+    },
+    "stack top": {
+     "drags": 3,
+     "ghostAtRelease": 3,
+     "setExactlyOnGhostSeat": 3,
+     "ghostWasNearestLitSeatToAim": 3,
+     "noSeatInReachPieceWentBack": 0,
+     "endedHiddenBehindModel": 0,
+     "endedOnWaterBehindModel": 0,
+     "ruleProblemsAfter": 0
+    },
+    "smooth or covered top": {
+     "drags": 3,
+     "ghostAtRelease": 2,
+     "setExactlyOnGhostSeat": 2,
+     "ghostWasNearestLitSeatToAim": 2,
+     "noSeatInReachPieceWentBack": 1,
+     "endedHiddenBehindModel": 0,
+     "endedOnWaterBehindModel": 0,
+     "ruleProblemsAfter": 0
+    },
+    "wall side": {
+     "drags": 2,
+     "ghostAtRelease": 2,
+     "setExactlyOnGhostSeat": 2,
+     "ghostWasNearestLitSeatToAim": 2,
+     "noSeatInReachPieceWentBack": 0,
+     "endedHiddenBehindModel": 0,
+     "endedOnWaterBehindModel": 0,
+     "ruleProblemsAfter": 0
+    },
+    "open water": {
+     "drags": 1,
+     "ghostAtRelease": 1,
+     "setExactlyOnGhostSeat": 1,
+     "ghostWasNearestLitSeatToAim": 1,
+     "noSeatInReachPieceWentBack": 0,
+     "endedHiddenBehindModel": 0,
+     "endedOnWaterBehindModel": 0,
+     "ruleProblemsAfter": 0
+    },
+    "needs a quarter turn": {
+     "drags": 2,
+     "ghostAtRelease": 2,
+     "setExactlyOnGhostSeat": 2,
+     "ghostWasNearestLitSeatToAim": 2,
+     "noSeatInReachPieceWentBack": 0,
+     "endedHiddenBehindModel": 0,
+     "endedOnWaterBehindModel": 0,
+     "ruleProblemsAfter": 0
+    }
+   },
+   "lowestVisiblePointsOf18": 8,
+   "rows": [
+    {
+     "case": "plate studs",
+     "piece": "r7",
+     "aimedAt": "3021@3",
+     "aim": {
+      "x": 558,
+      "y": 559.1
+     },
+     "ghost": "-3.5/5.5/0",
+     "water": false,
+     "studsJoined": 1,
+     "gapAimToSeatPx": 0.5,
+     "ghostIsNearestLitSeat": true,
+     "setAsShown": true,
+     "visiblePoints": "14/18",
+     "seats": 116,
+     "litStuds": 116,
+     "pickupMs": 38.7
+    },
+    {
+     "case": "plate studs",
+     "piece": "r8",
+     "aimedAt": "3020@2",
+     "aim": {
+      "x": 647.6,
+      "y": 631.6
+     },
+     "ghost": "2/9/0",
+     "water": false,
+     "studsJoined": 4,
+     "gapAimToSeatPx": 6.9,
+     "ghostIsNearestLitSeat": true,
+     "setAsShown": true,
+     "visiblePoints": "16/18",
+     "seats": 145,
+     "litStuds": 100,
+     "pickupMs": 54.8
+    },
+    {
+     "case": "plate studs",
+     "piece": "r0",
+     "aimedAt": "3020@2",
+     "aim": {
+      "x": 838.3,
+      "y": 644.4
+     },
+     "ghost": "10/8/0",
+     "water": false,
+     "studsJoined": 2,
+     "gapAimToSeatPx": 26.5,
+     "ghostIsNearestLitSeat": true,
+     "setAsShown": true,
+     "visiblePoints": "17/18",
+     "seats": 167,
+     "litStuds": 94,
+     "pickupMs": 39
+    },
+    {
+     "case": "stack top",
+     "piece": "r1",
+     "aimedAt": "4589@43",
+     "aim": {
+      "x": 531.1,
+      "y": 108.2
+     },
+     "ghost": "-7/0.5/0",
+     "water": false,
+     "studsJoined": 1,
+     "gapAimToSeatPx": 7.7,
+     "ghostIsNearestLitSeat": true,
+     "setAsShown": true,
+     "visiblePoints": "18/18",
+     "seats": 166,
+     "litStuds": 98,
+     "pickupMs": 45.3
+    },
+    {
+     "case": "stack top",
+     "piece": "r10",
+     "aimedAt": "3031@28",
+     "aim": {
+      "x": 503.2,
+      "y": 260.8
+     },
+     "ghost": "-7/2.5/0",
+     "water": false,
+     "studsJoined": 2,
+     "gapAimToSeatPx": 23.6,
+     "ghostIsNearestLitSeat": true,
+     "setAsShown": true,
+     "visiblePoints": "17/18",
+     "seats": 139,
+     "litStuds": 109,
+     "pickupMs": 36.3
+    },
+    {
+     "case": "stack top",
+     "piece": "r7",
+     "aimedAt": "11213@27",
+     "aim": {
+      "x": 465.2,
+      "y": 247
+     },
+     "ghost": "-9.5/0.5/0",
+     "water": false,
+     "studsJoined": 1,
+     "gapAimToSeatPx": 0.5,
+     "ghostIsNearestLitSeat": true,
+     "setAsShown": true,
+     "visiblePoints": "8/18",
+     "seats": 116,
+     "litStuds": 116,
+     "pickupMs": 29.9
+    },
+    {
+     "case": "smooth or covered top",
+     "piece": "r8",
+     "aimedAt": "3037@17",
+     "aim": {
+      "x": 742.6,
+      "y": 429.6
+     },
+     "ghost": "-1/-2/0",
+     "water": false,
+     "studsJoined": 4,
+     "gapAimToSeatPx": 61.1,
+     "ghostIsNearestLitSeat": true,
+     "setAsShown": true,
+     "visiblePoints": "8/18",
+     "seats": 145,
+     "litStuds": 100,
+     "pickupMs": 32
+    },
+    {
+     "case": "smooth or covered top",
+     "piece": "r0",
+     "aimedAt": "3068b@27",
+     "aim": {
+      "x": 929.4,
+      "y": 331.1
+     },
+     "ghost": null,
+     "gapAimToSeatPx": null,
+     "ghostIsNearestLitSeat": true,
+     "wentBack": true,
+     "seats": 167,
+     "litStuds": 94,
+     "pickupMs": 39.3
+    },
+    {
+     "case": "smooth or covered top",
+     "piece": "r1",
+     "aimedAt": "3069b@4",
+     "aim": {
+      "x": 802.5,
+      "y": 571.2
+     },
+     "ghost": "4.5/3/0",
+     "water": false,
+     "studsJoined": 1,
+     "gapAimToSeatPx": 30.7,
+     "ghostIsNearestLitSeat": true,
+     "setAsShown": true,
+     "visiblePoints": "18/18",
+     "seats": 166,
+     "litStuds": 98,
+     "pickupMs": 42.4
+    },
+    {
+     "case": "wall side",
+     "piece": "r10",
+     "aimedAt": "87081@5",
+     "aim": {
+      "x": 579.8,
+      "y": 456
+     },
+     "ghost": "-6/-3.5/0",
+     "water": false,
+     "studsJoined": 2,
+     "gapAimToSeatPx": 24.3,
+     "ghostIsNearestLitSeat": true,
+     "setAsShown": true,
+     "visiblePoints": "10/18",
+     "seats": 139,
+     "litStuds": 109,
+     "pickupMs": 33
+    },
+    {
+     "case": "wall side",
+     "piece": "r7",
+     "aimedAt": "3009@4",
+     "aim": {
+      "x": 715.9,
+      "y": 524.3
+     },
+     "ghost": "1.5/3.5/0",
+     "water": false,
+     "studsJoined": 1,
+     "gapAimToSeatPx": 24.1,
+     "ghostIsNearestLitSeat": true,
+     "setAsShown": true,
+     "visiblePoints": "14/18",
+     "seats": 116,
+     "litStuds": 116,
+     "pickupMs": 30.1
+    },
+    {
+     "case": "open water",
+     "piece": "r8",
+     "aim": {
+      "x": 715.2,
+      "y": 260
+     },
+     "ghost": "w/-7/-19/0",
+     "water": true,
+     "studsJoined": 0,
+     "gapAimToSeatPx": null,
+     "ghostIsNearestLitSeat": null,
+     "setAsShown": true,
+     "visiblePoints": "16/18",
+     "seats": 145,
+     "litStuds": 100,
+     "pickupMs": 32.8
+    },
+    {
+     "case": "needs a quarter turn",
+     "piece": "r0",
+     "aim": {
+      "x": 824.1,
+      "y": 668.1
+     },
+     "ghost": "9/9/1",
+     "water": false,
+     "studsJoined": 2,
+     "gapAimToSeatPx": 0,
+     "ghostIsNearestLitSeat": true,
+     "setAsShown": true,
+     "visiblePoints": "18/18",
+     "seats": 155,
+     "litStuds": 88,
+     "pickupMs": 15.5,
+     "unturnedGhost": "10/8/0",
+     "wantedTurnedSeat": "9/9/1",
+     "turnedGhostIsWanted": true
+    },
+    {
+     "case": "needs a quarter turn",
+     "piece": "r9",
+     "aim": {
+      "x": 575.9,
+      "y": 681
+     },
+     "ghost": "0.5/13/1",
+     "water": false,
+     "studsJoined": 1,
+     "gapAimToSeatPx": 0,
+     "ghostIsNearestLitSeat": true,
+     "setAsShown": true,
+     "visiblePoints": "9/18",
+     "seats": 135,
+     "litStuds": 103,
+     "pickupMs": 11.9,
+     "unturnedGhost": "2/11.5/0",
+     "wantedTurnedSeat": "0.5/13/1",
+     "turnedGhostIsWanted": true
+    }
+   ],
+   "pageErrors": 0
+  }
+ },
+ "b_builtStack": {
+  "phone": {
+   "base": "3003 i282",
+   "parts": 5,
+   "heldParts": 5,
+   "turnedBy": [
+    "second finger"
+   ],
+   "turnBefore": 0,
+   "turnAfter": 1,
+   "seatsBefore": 158,
+   "seatsAfter": 158,
+   "wanted": "18/-10/1",
+   "ghost": "18/-10/1",
+   "ghostIsWanted": true,
+   "setAsShown": true,
+   "rigidQuarterTurns": true,
+   "from": [
+    -3,
+    2,
+    11,
+    0
+   ],
+   "to": [
+    15,
+    1,
+    1,
+    1
+   ],
+   "audit": 0,
+   "world": 305,
+   "visible": "4/18",
+   "pickupMs": 38,
+   "reseatMs": 27.2
+  },
+  "desktop": {
+   "base": "3003 i193",
+   "parts": 3,
+   "heldParts": 3,
+   "turnedBy": [
+    "R key",
+    "wheel"
+   ],
+   "turnBefore": 0,
+   "turnAfter": 2,
+   "seatsBefore": 152,
+   "seatsAfter": 152,
+   "wanted": "-23/5/2",
+   "ghost": "-23/5/2",
+   "ghostIsWanted": true,
+   "setAsShown": true,
+   "rigidQuarterTurns": true,
+   "from": [
+    9,
+    20,
+    -1,
+    0
+   ],
+   "to": [
+    -14,
+    1,
+    4,
+    2
+   ],
+   "audit": 0,
+   "world": 305,
+   "visible": "4/18",
+   "pickupMs": 57,
+   "reseatMs": 20
+  }
+ },
+ "c_twoSecondsAtRest": {
+  "fits": {
+   "phone": {
+    "seconds": 2,
+    "requestAnimationFrame": 121,
+    "glDrawCalls": 0,
+    "shadowPasses": 0
+   },
+   "desktop": {
+    "seconds": 2,
+    "requestAnimationFrame": 120,
+    "glDrawCalls": 0,
+    "shadowPasses": 0
+   }
+  },
+  "original": {
+   "phone": {
+    "seconds": 2,
+    "requestAnimationFrame": 121,
+    "glDrawCalls": 0,
+    "shadowPasses": 0
+   },
+   "desktop": {
+    "seconds": 2,
+    "requestAnimationFrame": 120,
+    "glDrawCalls": 0,
+    "shadowPasses": 0
+   }
+  },
+  "note": "The owner's page keeps one requestAnimationFrame loop running at rest (about 60 calls a second) and draws nothing with GL. The new page is the same: the loop was not changed."
+ },
+ "d_sixtyMovesWithAPieceInHand": {
+  "fits": {
+   "phone": {
+    "sent": 60,
+    "handled": 59,
+    "scriptMsPerMove": {
+     "n": 59,
+     "mean": 0.75,
+     "p50": 0.7,
+     "p95": 1.4,
+     "max": 1.6
+    },
+    "frameScriptMs": {
+     "n": 575,
+     "mean": 0.75,
+     "p50": 0.4,
+     "p95": 3.7,
+     "max": 7.1
+    },
+    "shadowPassesGL": 33,
+    "shadowRequestsByHand": 33,
+    "differentGhosts": 32,
+    "glDrawCalls": 30324
+   },
+   "desktop": {
+    "sent": 60,
+    "handled": 60,
+    "scriptMsPerMove": {
+     "n": 60,
+     "mean": 0.88,
+     "p50": 0.8,
+     "p95": 1.7,
+     "max": 2
+    },
+    "frameScriptMs": {
+     "n": 366,
+     "mean": 1.04,
+     "p50": 0.5,
+     "p95": 4.1,
+     "max": 8.4
+    },
+    "shadowPassesGL": 30,
+    "shadowRequestsByHand": 30,
+    "differentGhosts": 27,
+    "glDrawCalls": 27564
+   },
+   "sixtyMovesOnOneSeat": {
+    "phone": {
+     "sent": 60,
+     "shadowPassesGL": 0,
+     "glDrawCalls": 0,
+     "differentGhosts": 1
+    },
+    "desktop": {
+     "sent": 60,
+     "shadowPassesGL": 0,
+     "glDrawCalls": 0,
+     "differentGhosts": 1
+    }
+   }
+  },
+  "original": {
+   "phone": {
+    "sent": 60,
+    "handled": 59,
+    "scriptMsPerMove": {
+     "n": 59,
+     "mean": 1.83,
+     "p50": 1.5,
+     "p95": 5.7,
+     "max": 6.6
+    },
+    "frameScriptMs": {
+     "n": 580,
+     "mean": 1.14,
+     "p50": 0.4,
+     "p95": 4.9,
+     "max": 16.9
+    },
+    "shadowPassesGL": 59,
+    "shadowRequestsByHand": null,
+    "differentGhosts": null,
+    "glDrawCalls": 54185
+   },
+   "desktop": {
+    "sent": 60,
+    "handled": 60,
+    "scriptMsPerMove": {
+     "n": 60,
+     "mean": 1.84,
+     "p50": 1.7,
+     "p95": 2.6,
+     "max": 5.4
+    },
+    "frameScriptMs": {
+     "n": 387,
+     "mean": 1.47,
+     "p50": 0.5,
+     "p95": 5,
+     "max": 21.6
+    },
+    "shadowPassesGL": 60,
+    "shadowRequestsByHand": null,
+    "differentGhosts": null,
+    "glDrawCalls": 55140
+   }
+  },
+  "note": "scriptMsPerMove is the time inside the pointermove listeners. shadowPassesGL counts gl.viewport(0,0,2048,2048). The sweep crosses many seats; the shadow map is drawn once for each change of the ghost."
+ },
+ "pickupMs": {
+  "note": "Time to find all seats once at pickup, on this machine.",
+  "singlePiecePhone": {
+   "min": 16.3,
+   "max": 46.5
+  },
+  "singlePieceDesktop": {
+   "min": 11.9,
+   "max": 54.8
+  },
+  "stackOf5Phone": 38,
+  "stackOf3Desktop": 57,
+  "stacksOf11To25Desktop": "35 to 65 (one run)"
+ },
+ "e_oldBehaviours": {
+  "phone": {
+   "undoRestoresStack": true,
+   "tapOpensCard": true,
+   "park": {
+    "toRim": true,
+    "world": 304,
+    "rim": 13,
+    "onRim": true,
+    "home": true
+   },
+   "home": {
+    "ghost": "0/0/0",
+    "world": 305,
+    "backInPlace": true,
+    "audit": 0
+   },
+   "undo": {
+    "world": 305,
+    "rim": 12,
+    "capBack": true,
+    "audit": 0
+   },
+   "pinch": {
+    "from": 10.07,
+    "to": 7.05,
+    "zooms": true,
+    "fitAfter": 10.07
+   }
+  },
+  "desktop": {
+   "undoRestoresStack": true,
+   "tapOpensCard": true,
+   "park": {
+    "toRim": true,
+    "world": 304,
+    "rim": 13,
+    "onRim": true,
+    "home": true
+   },
+   "home": {
+    "ghost": "0/0/0",
+    "world": 305,
+    "backInPlace": true,
+    "audit": 0
+   },
+   "undo": {
+    "world": 305,
+    "rim": 12,
+    "capBack": true,
+    "audit": 0
+   }
+  },
+  "pageErrors": {
+   "phone": 0,
+   "desktop": 0
+  }
+ },
+ "more": {
+  "turnsByItselfAtPickup": {
+   "phone": {
+    "world": 5,
+    "audit0": 0,
+    "rimTurnOfPiece": 0,
+    "turnAtPickup": 1,
+    "seats": 7,
+    "ghost": "0.5/0/1",
+    "placed": [
+     0.5,
+     1,
+     0,
+     1
+    ],
+    "setAsShown": true,
+    "audit": 0,
+    "errors": []
+   },
+   "desk": {
+    "world": 5,
+    "audit0": 0,
+    "rimTurnOfPiece": 0,
+    "turnAtPickup": 1,
+    "seats": 7,
+    "ghost": "0.5/0/1",
+    "placed": [
+     0.5,
+     1,
+     0,
+     1
+    ],
+    "setAsShown": true,
+    "audit": 0,
+    "errors": []
+   }
+  },
+  "pieceFromASheet": {
+   "phone": {
+    "design": "3005",
+    "from": "catalog",
+    "seats": 121,
+    "dots": 121,
+    "ghost": "3.5/5.5/0",
+    "world": 1,
+    "setAsShown": true,
+    "audit": 0,
+    "errors": []
+   },
+   "desk": {
+    "design": "24866",
+    "from": "catalog",
+    "seats": 116,
+    "dots": 116,
+    "ghost": "2.5/3.5/0",
+    "world": 1,
+    "setAsShown": true,
+    "audit": 0,
+    "errors": []
+   }
+  },
+  "withoutCheckHook": {
+   "phone": {
+    "title": "Beacon Island · LegoMorph Desk · lit places",
+    "hookWithoutCheck": "undefined",
+    "proposalStuds": 1,
+    "world": 1,
+    "audit": 0,
+    "errors": []
+   },
+   "desk": {
+    "title": "Beacon Island · LegoMorph Desk · lit places",
+    "hookWithoutCheck": "undefined",
+    "proposalStuds": 3,
+    "world": 1,
+    "audit": 0,
+    "errors": []
+   }
+  }
+ },
+ "notTested": [
+  "A real phone, a real second finger that lifts again, and iOS Safari.",
+  "Night mode, the plan view and the CPU renderer with a piece in the hand.",
+  "Joining two loose things on the rim after a turn.",
+  "Seats when the view is zoomed far in or out."
+ ],
+ "limits": [
+  "A seat is offered only where a stud that it joins shows and two of five points of the top of the piece would show. A place behind the model takes no piece until the view is turned.",
+  "The reach is 44 px on the phone. That is 4.4 studs there, so an aim on a roof or a wall can take a seat on the ground beside it. The ghost shows it before release.",
+  "On touch a seat within reach of the piece comes before a loose thing under the finger. Near the lower edge of the island a piece cannot be joined to another loose piece.",
+  "The seats are found for the view at pickup. The view cannot change while a piece is held.",
+  "The original requestAnimationFrame loop still runs at rest."
+ ]
+}
