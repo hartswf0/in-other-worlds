@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en"><head>
 <meta charset="utf-8"><link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<title>Elsewhere · LegoMorph Spatial</title><meta name="theme-color" content="#045366">
+<title>Elsewhere · LegoMorph LDraw</title><meta name="theme-color" content="#045366">
 <style>/* Copyright 2020 The DM Mono Project Authors (https://www.github.com/googlefonts/dm-mono)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -488,6 +488,8 @@ body.expanded #toast{bottom:7px}
 <script src="elsewhere-data.js"></script>
 <script src="legomorph-surface.js?v=2"></script>
 <script src="legomorph-language.js?v=2"></script>
+<script src="lm-ldraw-data.js?v=4"></script>
+<script src="legomorph-ldraw.js?v=4"></script>
 <script src="kit/three.js"></script>
 <script src="kit/models.js"></script>
 <script src="kit/parts.js"></script>
@@ -4805,6 +4807,7 @@ function lm3Build(keepCamera=false){
 }
 function lm3Open(a,stop){
  if(!a||!stop)return;let url=lm3LocalURL(stop.url);if(!url)return;
+ const adapter=LDrawMorph.route(url.href);if(adapter){lm3Save();location.assign(adapter);return}
  if(url.origin!==location.origin||url.pathname===location.pathname){window.open(url.href,'_blank','noopener');return}
  const prior=LM.active&&LM.returnCam?LM.returnCam:{...cam};closeThings();LM.active=true;LM.returnCam=prior;LM.token++;
  const stops=pStops(a);LM.source={title:pTitle(a),url:url.href,anchor:{x:a.x,z:a.z},id:a.id,repo:a.repo,route:a.route,stops,stopIndex:Math.max(0,stops.findIndex(s=>s.url===stop.url))};
@@ -4814,6 +4817,7 @@ function lm3Open(a,stop){
 }
 function lm3Navigate(url,{record=true}={}){
  const u=lm3LocalURL(url,lm3FrameURL());if(!u)return;
+ const adapter=LDrawMorph.route(u.href);if(adapter){lm3Save();location.assign(adapter);return}
  if(u.origin!==location.origin||u.pathname===location.pathname){window.open(u.href,'_blank','noopener');return}
  const old=Spatial.frame,oldURL=lm3FrameURL(old);
  if(record)Spatial.history.push({url:oldURL,frame:lm3FrameHasPieces(old)?old:null});
@@ -4853,7 +4857,7 @@ function lm3Cut(el,frame){
 }
 function lm3Bind(frame){
  let doc;try{doc=frame.contentDocument;if(!doc?.body||Spatial.bound.has(doc))return}catch{return}
- Spatial.bound.add(doc);
+ Spatial.bound.add(doc);LDrawMorph.morphDOM(doc);
  // Preserve trusted native clicks, hover, focus, pointer movement, scroll, key
  // events, animation timelines and browser layout rather than simulating them.
  // Only a deliberate hold becomes a spatial lift.

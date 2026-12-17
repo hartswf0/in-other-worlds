@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><base href="https://hartswf0.github.io/contaminant-jelly/current/drift/"><script src="/in-other-worlds/legomorph/worlds/lm-ldraw-data.js?v=4"></script><script src="/in-other-worlds/legomorph/worlds/legomorph-ldraw.js?v=4"></script><style>.lm-world-link{position:absolute;top:42px;right:9px;z-index:40;font:11px/1.3 system-ui;text-decoration:none;color:inherit;opacity:.65;pointer-events:auto}.lm-world-link:hover{opacity:1}html[data-lm-embedded] .lm-world-link{display:none}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Choose Your Jelly · jelly-films</title>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<script type="importmap">{"imports":{"three":"https://hartswf0.github.io/contaminant-jelly/paeleo/scion/videotext/vendor/three.module.min.js","three/addons/":"https://hartswf0.github.io/contaminant-jelly/paeleo/scion/videotext/vendor/addons/"}}</script>
+<style>
+:root{color-scheme:dark}html,body{margin:0;height:100%;background:#020611;color:#e6edf3;overflow:hidden;font:300 16px/1.5 Jost,system-ui,sans-serif}a{color:inherit;text-decoration:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.ui{position:fixed;left:0;right:0;pointer-events:none;padding:0 clamp(16px,5vw,60px)}
+.top{top:max(18px,env(safe-area-inset-top));display:flex;justify-content:space-between;align-items:baseline;gap:12px}.top b{font:400 13px Anton,Impact,sans-serif;letter-spacing:.34em;color:#8293a4}.top a{pointer-events:auto;font:300 12px 'JetBrains Mono',monospace;color:#55687a}
+.who{bottom:max(22px,env(safe-area-inset-bottom));max-width:760px}
+.no{font:300 12px 'JetBrains Mono',monospace;color:#f0a35a}.who h1{margin:4px 0 0;font:200 clamp(38px,6.5vw,76px)/1 Jost,system-ui,sans-serif}.who .fr{font:400 12px Anton,Impact,sans-serif;letter-spacing:.24em;color:#8293a4;margin-top:8px}
+.who p{margin:8px 0 0;color:#b7c9d8;max-width:560px}.who .tr{font:300 12px 'JetBrains Mono',monospace;color:#55687a;margin-top:6px}
+.go{pointer-events:auto;display:inline-flex;gap:16px;align-items:center;margin-top:16px;font:300 clamp(20px,2.6vw,30px)/1 Jost,system-ui,sans-serif;padding-bottom:10px;border-bottom:1.5px solid rgba(240,163,90,.7)}.go:hover{color:#f0a35a}
+.chips{pointer-events:auto;display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:16px;font:300 12px 'JetBrains Mono',monospace;color:#55687a}.chips button{all:unset;cursor:pointer}.chips button.on{color:#f0a35a}.chips button:hover{color:#e6edf3}
+.arw{position:fixed;top:42%;pointer-events:auto;font:200 54px Jost,system-ui,sans-serif;color:#55687a;cursor:pointer;user-select:none;padding:10px}.arw:hover{color:#f0a35a}.l{left:clamp(4px,2vw,30px)}.r{right:clamp(4px,2vw,30px)}
+.mine{color:#f0a35a}
+</style></head><body>
+<canvas id="gl" aria-label="The chosen jellyfish, turning slowly in dark water"></canvas>
+<div class="ui top"><b>CONTAMINANT · CHOOSE YOUR JELLY</b><a href="./">the drifts →</a></div>
+<div class="arw l" id="prev" aria-label="previous">‹</div><div class="arw r" id="next" aria-label="next">›</div>
+<div class="ui who"><div class="no" id="no"></div><h1 id="nm"></h1><div class="fr" id="fr"></div><p id="ln"></p><div class="tr" id="tr"></div>
+  <a class="go" id="go" href="./"><span>Swim as this jelly</span><span aria-hidden="true">→</span></a><div class="chips" id="chips"></div><div class="tr" style="margin-top:10px">try it: hold and drag in the water to swim it · tap to pulse · W A S D, Q E to swim, space to pulse · ‹ › to change jelly</div></div>
+<script type="module">
+import * as THREE from 'three';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {RIGS, makeRig} from 'https://hartswf0.github.io/contaminant-jelly/current/drift/rigs.js';
+const Q = new URLSearchParams(location.search), $ = id => document.getElementById(id);
+let mine = 'celluloid'; try { mine = localStorage.getItem('cj-rig') || 'celluloid'; } catch (e) {}
+let k = Math.max(0, RIGS.findIndex(r => r.id === (Q.get('rig') || mine)));
+const R = new THREE.WebGLRenderer({canvas: $('gl'), antialias: true}); R.setPixelRatio(Math.min(2, devicePixelRatio)); R.toneMapping = THREE.ACESFilmicToneMapping;
+const scene = new THREE.Scene(); scene.background = new THREE.Color('#03070d'); scene.fog = new THREE.FogExp2('#03070d', .05); LDrawMorph.light(THREE,scene);
+const cam = new THREE.PerspectiveCamera(42, 1, .1, 100); cam.position.set(0, -.2, 6.2);
+const comp = new EffectComposer(R); comp.addPass(new RenderPass(scene, cam)); const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), .8, .6, .62); comp.addPass(bloom); comp.addPass(new OutputPass());
+// marine snow
+{ const n = 700, P = new Float32Array(n * 3); for (let i = 0; i < n; i++) P.set([(Math.random() - .5) * 16, (Math.random() - .5) * 10, (Math.random() - .5) * 8 - 2], i * 3); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); const snow=LDrawMorph.batch(THREE,'3024',n),m=new THREE.Matrix4();for(let i=0;i<n;i++){m.makeScale(.018,.018,.018);m.setPosition(P[i*3],P[i*3+1],P[i*3+2]);snow.setMatrixAt(i,m);snow.setColorAt(i,new THREE.Color(0x7f97a8));}snow.instanceMatrix.needsUpdate=true;snow.instanceColor.needsUpdate=true;scene.add(snow); }
+// a real film for the jellies that carry one: a Crash Lab film, frame by frame
+const fc = document.createElement('canvas'); fc.width = 160; fc.height = 120; const fx = fc.getContext('2d'), ftex = new THREE.CanvasTexture(fc); ftex.colorSpace = THREE.SRGBColorSpace; const frames = []; let fOK = false;
+fetch('data/crashlab.json').then(r => r.json()).then(C => { const f = C.films[(Math.random() * C.films.length) | 0]; for (let i = 0; i < f.n; i++) { const im = new Image(); im.src = `${f.dir}/f${String(i).padStart(3, '0')}.jpg`; frames.push(im); } fOK = true; }).catch(() => {});
+let cur = null, morphed = null, holder = new THREE.Group(); scene.add(holder);
+function show(i) { k = (i + RIGS.length) % RIGS.length; const r = RIGS[k]; if (cur) { morphed?.dispose(); holder.remove(cur.group); cur.dispose(); }
+  cur = makeRig(THREE, r.id); cur.group.scale.setScalar(1.35 * cur.norm); holder.add(cur.group); morphed=LDrawMorph.rig(THREE,cur.group,holder,r.id,cur.tentacles); if (fOK) cur.setFilm(ftex);
+  $('no').textContent = `${String(k + 1).padStart(2, '0')} / ${RIGS.length}${r.id === mine ? '  ·  your jelly' : ''}`; $('nm').textContent = r.name; $('fr').textContent = r.from.toUpperCase(); $('ln').textContent = r.line; $('tr').textContent = r.traits;
+  $('chips').innerHTML = RIGS.map((x, j) => `<button class="${j === k ? 'on' : ''}${x.id === mine ? ' mine' : ''}" data-j="${j}">${x.name.replace(/^The /, '')}</button>`).join(''); $('chips').querySelectorAll('button').forEach(b => b.onclick = () => show(+b.dataset.j));
+  const back = Q.get('next') || './'; $('go').href = back; history.replaceState(null, '', location.pathname+`?rig=${r.id}${Q.get('next') ? '&next=' + encodeURIComponent(Q.get('next')) : ''}`); }
+$('go').addEventListener('click', () => { try { localStorage.setItem('cj-rig', RIGS[k].id); } catch (e) {} });
+$('prev').onclick = () => show(k - 1); $('next').onclick = () => show(k + 1);
+addEventListener('keydown', e => { if (e.target.closest && e.target.closest('button')) return; if (e.key === 'ArrowLeft') show(k - 1); if (e.key === 'ArrowRight') show(k + 1); if (e.key === 'Enter') $('go').click(), location.href = $('go').href; });
+// play: the jelly is yours to swim in the tank. Hold and drag: it swims toward your finger, crown first; tap: a stroke of the bell
+const B = {p: new THREE.Vector3(), v: new THREE.Vector3(), ph: 0, kick: 0, hold: null, keys: new Set(), up: new THREE.Vector3(0, 1, 0), q: new THREE.Quaternion()};
+const ray = new THREE.Raycaster(), plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0), hit = new THREE.Vector3(), ndc = new THREE.Vector2();
+const aim = (x, y) => { ndc.set(x / innerWidth * 2 - 1, -(y / innerHeight) * 2 + 1); ray.setFromCamera(ndc, cam); plane.constant = -B.p.z; return ray.ray.intersectPlane(plane, hit) ? hit.clone() : null; };
+const stroke = () => { B.ph = 0; B.kick = 1; const dir = B.up.clone().applyQuaternion(holder.quaternion); B.v.addScaledVector(dir, 2.4); };
+$('gl').addEventListener('pointerdown', e => { B.hold = {x: e.clientX, y: e.clientY, t: performance.now(), moved: 0}; try { $('gl').setPointerCapture(e.pointerId); } catch (x) {} });
+$('gl').addEventListener('pointermove', e => { if (B.hold) { B.hold.moved = Math.max(B.hold.moved, Math.hypot(e.clientX - B.hold.x, e.clientY - B.hold.y)); B.hold.cx = e.clientX; B.hold.cy = e.clientY; } });
+const upP = () => { if (B.hold && performance.now() - B.hold.t < 240 && B.hold.moved < 12) stroke(); B.hold = null; }; $('gl').addEventListener('pointerup', upP); $('gl').addEventListener('pointercancel', upP);
+addEventListener('keydown', e => { const kk = e.key.toLowerCase(); B.keys.add(kk); if (kk === ' ') { e.preventDefault(); stroke(); } if (kk === '[') show(k - 1); if (kk === ']') show(k + 1); }); addEventListener('keyup', e => B.keys.delete(e.key.toLowerCase()));
+const size = () => { R.setSize(innerWidth, innerHeight, false); comp.setSize(innerWidth, innerHeight); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); }; addEventListener('resize', size); size();
+show(k);
+const lmInventory=LDrawMorph.inventory(THREE,scene,cam,()=>morphed?.entries.map(e=>e.b)||[]);
+let t = 0, last = performance.now(), fi = 0, ft = 0;
+(function loop(now) { requestAnimationFrame(loop); const dt = Math.min(.05, (now - last) / 1000); last = now; t += dt;
+  if (fOK && frames.length) { ft += dt; if (ft > 1 / 6) { ft = 0; fi = (fi + 1) % frames.length; const im = frames[fi]; if (im.complete && im.naturalWidth) { fx.drawImage(im, 0, 0, 160, 120); ftex.needsUpdate = true; } } }
+  // swim: toward the finger, or the keys; strokes come faster as it works; drag of the water; soft walls of the tank
+  const acc = new THREE.Vector3(); let effort = 0;
+  if (B.hold && performance.now() - B.hold.t > 150) { const a = aim(B.hold.cx ?? B.hold.x, B.hold.cy ?? B.hold.y); if (a) { acc.copy(a).sub(B.p); const d = acc.length(); acc.setLength(Math.min(6, d * 3)); effort = Math.min(1, d / 2); } }
+  const kx = (B.keys.has('d') ? 1 : 0) - (B.keys.has('a') ? 1 : 0), ky = (B.keys.has('w') ? 1 : 0) - (B.keys.has('s') ? 1 : 0), kz = (B.keys.has('q') ? 1 : 0) - (B.keys.has('e') ? 1 : 0); if (kx || ky || kz) { acc.set(kx, ky, -kz).setLength(5); effort = 1; }
+  const wide = innerWidth > innerHeight, lim = [wide ? 4.6 : 2.2, 2.6, 2.4]; ['x', 'y', 'z'].forEach((ax, i) => { const o = Math.abs(B.p[ax]) - lim[i]; if (o > 0) acc[ax] -= Math.sign(B.p[ax]) * o * 8; });
+  if (!effort && !B.hold) acc.set(Math.sin(t * .23) * .25, Math.sin(t * .31) * .2 + .05, Math.cos(t * .19) * .15);   // left alone, it drifts
+  B.v.addScaledVector(acc, dt); B.v.multiplyScalar(Math.pow(.35, dt)); B.p.addScaledVector(B.v, dt);
+  B.ph += dt / (2.6 - 1.5 * effort); if (B.kick > 0) B.kick -= dt;
+  // the crown leads: turn toward the motion, settle upright when still
+  const sp = B.v.length(), want = sp > .25 ? B.v.clone().normalize().lerp(B.up, .25).normalize() : B.up, q = new THREE.Quaternion().setFromUnitVectors(B.up, want); holder.quaternion.slerp(q, 1 - Math.pow(.08, dt));
+  holder.position.copy(B.p);
+  // the camera keeps the jelly to the right of the words on a wide screen, above them on a tall one
+  const off = new THREE.Vector3(wide ? -1.4 : 0, wide ? -.1 : -.9, 6.4 + sp * .4), camT = B.p.clone().add(off); cam.position.lerp(camT, 1 - Math.pow(.15, dt)); cam.lookAt(cam.position.x, cam.position.y + .05, B.p.z);
+  const ps = innerHeight * R.getPixelRatio(); cur.update({t, dt, cam: cam.position, ph: B.ph % 1, glow: .1 + .4 * Math.max(0, B.kick), hurt: 0, scale: ps * .0095 * 1.35, lit: 4});
+  morphed.tick({t,dt,ph:B.ph%1}); lmInventory.tick(); comp.render(); })(performance.now());
+window.__rigs = {show, RIGS, B, stroke}; window.__lm4={get adapter(){return morphed},inventory:lmInventory};
+</script><a href="/in-other-worlds/legomorph/worlds/elsewhere-morph.html" class="lm-world-link" title="Return to Elsewhere">Elsewhere ↗</a><script>if(window.parent!==window)document.documentElement.setAttribute('data-lm-embedded','');LDrawMorph.morphDOM(document);document.addEventListener('click',e=>{const a=e.target.closest?.('a[href]');if(!a||e.defaultPrevented||e.ctrlKey||e.metaKey)return;const u=a.getAttribute('href');if(u&&u.startsWith('#')){e.preventDefault();document.getElementById(decodeURIComponent(u.slice(1)))?.scrollIntoView({behavior:'smooth'});history.replaceState(null,'',location.pathname+location.search+u);return}const r=LDrawMorph.route(a.href);if(r){e.preventDefault();location.href=r}});</script></body></html>
