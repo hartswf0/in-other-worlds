@@ -448,10 +448,14 @@ body.expanded #toast{bottom:7px}
 #lm-source{position:fixed;left:-14000px;top:0;width:720px;height:900px;opacity:0;pointer-events:none;border:0}
 #lm-editor{position:absolute;z-index:12;transform:translate(-50%,-50%);background:#fff8df;color:#18333a;border:2px solid #e5b84f;border-radius:4px;font:16px Body,sans-serif;padding:8px;box-shadow:0 2px 12px #142e3aaa;pointer-events:auto}
 #lm-editor[hidden]{display:none}
+#lm-surfaces{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}
+.lm-native-face{position:absolute;left:0;top:0;overflow:hidden;transform-origin:0 0;pointer-events:none;contain:layout paint style}
+.lm-native-face.engaged{pointer-events:auto}
+.lm-native-face iframe{pointer-events:inherit}
 </style></head><body>
 <main id="ocean">
 <canvas id="water"></canvas><canvas id="mist"></canvas>
-<div id="stage" aria-label="Drag a toy to move it. Tap to play or edit. Drag the sea to turn. Pinch or scroll to zoom."><canvas id="scene"></canvas><canvas id="hud"></canvas>
+<div id="stage" aria-label="Drag a toy to move it. Tap to play or edit. Drag the sea to turn. Pinch or scroll to zoom."><canvas id="scene"></canvas><canvas id="hud"></canvas><div id="lm-surfaces" aria-label="Native media faces"></div>
 <button id="pilotMap" aria-label="Toggle map size" data-do="map" hidden><canvas id="map" width="420" height="315"></canvas></button></div>
 <div id="menu"></div>
 <div id="loose"></div>
@@ -480,7 +484,8 @@ body.expanded #toast{bottom:7px}
 <script>window.mailStage=n=>{let e=document.getElementById("load");if(e)e.style.setProperty("--loaded",(n*1.38)+"%")}</script>
 <iframe id="lm-source" title="Live source document" tabindex="-1" aria-hidden="true" sandbox="allow-scripts allow-forms allow-same-origin allow-presentation allow-downloads allow-popups allow-pointer-lock"></iframe>
 <script src="elsewhere-data.js"></script>
-<script src="legomorph-language.js"></script>
+<script src="legomorph-surface.js?v=2"></script>
+<script src="legomorph-language.js?v=2"></script>
 <script src="kit/three.js"></script>
 <script src="kit/models.js"></script>
 <script src="kit/parts.js"></script>
@@ -2870,7 +2875,7 @@ function renderGL(rows){
    if(a.morph?.mat){
      const p=a.morph;let face=pool[n++];if(!face){face=new T.Mesh(lmFaceGeo,p.mat);scene.add(face);pool.push(face)}
      face.geometry=lmFaceGeo;face.material=p.mat;face.visible=true;face.position.set(a.x,a.y*.4+p.h+.015,a.z);
-     face.scale.set(p.w-1.55,1,p.d-1.55);face.rotation.set(0,0,0);face.castShadow=false;face.receiveShadow=false;face.userData.ref=a.ref;face.renderOrder=1;
+     face.scale.set(p.w-lmInset,1,p.d-lmInset);face.rotation.set(0,0,0);face.castShadow=false;face.receiveShadow=false;face.userData.ref=a.ref;face.renderOrder=1;
    }
   }
  }
@@ -3123,7 +3128,7 @@ function drawMap(a){
  p.translate(a.x,a.z);p.rotate(-a.a);p.beginPath();p.moveTo(0,-18);p.lineTo(13,13);p.lineTo(0,8);p.lineTo(-13,13);p.closePath();p.fillStyle='#ff633d';p.fill();p.strokeStyle='#fff';p.lineWidth=3;p.stroke();p.restore()
 }
 function extraOverlay(t){
- islandLabels();if(LM.active)lmDrawCPU();else pOverlay();
+ islandLabels();if(LM.active){lmVisualTick(t);lmDrawCPU()}else pOverlay();
  if(!gridDay&&!inChase()){
     for(let a of S.objs)if(a.c===46){
      let p=point(a,a.y*.4+1),r=clamp(C.scale*3,8,54);
@@ -4361,13 +4366,13 @@ function pOverlay(){
  }pen.restore()
 }
 
-// LM/1 runtime. No iframe is drawn on the screen: the DOM is compiled into physical parts.
+// LM/2 runtime: native optical material surfaces on physical parts.
 const LM={active:false,parts:[],rows:[],ir:null,source:null,origin:null,offsets:new Map(),page:0,observer:null,refreshTimer:0,token:0,editing:null,returnCam:null,loading:false};
-const lmFrame=$('lm-source'),lmEdit=$('lm-editor');
+const lmFrame=$('lm-source'),lmEdit=$('lm-editor'),lmSurfaces=$('lm-surfaces');
 const lmFaceGeo=new T.PlaneGeometry(1,1).rotateX(-PI/2);
 const lmGeomCache=new Map(),lmTextCtx=document.createElement('canvas').getContext('2d');
 const lmBox=new T.BoxGeometry().toNonIndexed(),lmStud=new T.CylinderGeometry(.27,.30,.17,10,1,false).toNonIndexed();
-const lmWidth=32, lmPageSize=28, lmPPU=48;
+const lmWidth=32, lmPageSize=28, lmPPU=48, lmInset=.92;
 const lmInk=c=>{let rr=parseInt(c.slice(1,3),16),g=parseInt(c.slice(3,5),16),b=parseInt(c.slice(5,7),16);return .299*rr+.587*g+.114*b>148?'#172a34':'#fff9e7'};
 function lmGeo(w,d,h,color,kind){
  const id=[w,d,h,color,kind].join('/');if(lmGeomCache.has(id))return lmGeomCache.get(id);
@@ -4435,38 +4440,67 @@ function lmDims(node,width){
  const longest=Math.max(1,...words.slice(0,500).map(w=>lmTextCtx.measureText(w).width));
  fs=Math.max(.78,Math.min(fs,fs*(width-2.3)*lmPPU/longest));
  const lines=lmWrap(lmDisplay(node),font,fs*lmPPU,(width-2.3)*lmPPU);
- const media=node.kind==='media';
- const depth=media?Math.max(7,Math.min(20,Math.round(width*(node.rect?.h||240)/Math.max(1,node.rect?.w||400)))):Math.max(strong?3:2.8,Math.ceil((lines.length*fs*1.3+1.7)*2)/2);
- return {w:width,d:depth,h:node.kind==='heading'?1.24:['button','link','gate','toggle'].includes(node.kind)?1.5:node.kind==='field'||node.kind==='dial'?1.0:node.kind==='media'?1.12:.44,lines,fs,font}
+ const media=node.kind==='media'||node.kind==='graphic',r=node.rect;
+ const cssDepth=r&&r.w>0?Math.max(2.5,Math.min(media?28:25,(width-lmInset)*r.h/r.w+lmInset)):0;
+ const depth=node.element?Math.max(media?3:2.65,cssDepth):Math.max(strong?3:2.8,Math.ceil((lines.length*fs*1.3+1.7)*2)/2);
+ return {w:width,d:depth,h:node.kind==='heading'?1.24:['button','link','gate','toggle'].includes(node.kind)?1.5:node.kind==='field'||node.kind==='dial'?1.0:media?1.12:.44,lines,fs,font}
 }
 function lmPrint(part){
- const {node,w,d,lines,fs,font}=part;const cn=document.createElement('canvas');
- const factor=Math.min(lmPPU,1024/Math.max(w,d));cn.width=Math.max(8,Math.round((w-1.55)*factor));cn.height=Math.max(8,Math.round((d-1.55)*factor));const c=cn.getContext('2d');
- const W0=cn.width,H0=cn.height,ink=lmInk(part.color);
- c.textBaseline='middle';c.fillStyle=ink;c.font=font+' '+Math.max(10,fs*factor)+'px sans-serif';
- const media=node.kind==='media',el=node.element;
- if(media&&el&&['IMG','CANVAS','VIDEO'].includes(el.tagName)){
-  try{let sw=el.naturalWidth||el.videoWidth||el.width,sh=el.naturalHeight||el.videoHeight||el.height;if(sw>0&&sh>0){
-    let scale=Math.min(W0/sw,(H0-factor*1.25)/sh),dw=sw*scale,dh=sh*scale;
-    c.drawImage(el,(W0-dw)/2,(H0-factor*1.25-dh)/2,dw,dh)
-    // Reading one pixel catches cross-origin media instead of poisoning the texture.
-    c.getImageData(0,0,1,1);c.fillText(node.text.slice(0,50),factor*.1,H0-factor*.55,W0-factor*.2)
-   }else c.fillText(node.text,W0*.05,H0*.5,W0*.9)
-  }catch{cn.width=cn.width;c.fillStyle=ink;c.font=font+' '+fs*factor+'px sans-serif';c.textBaseline='middle';c.fillText(node.text+' · media',W0*.05,H0*.5,W0*.9)}
- }else{
-  const gap=fs*factor*1.28,center=['heading','button','gate','toggle','dial'].includes(node.kind);
-  c.textAlign=center?'center':'left';
-  let y=H0/2-(lines.length-1)*gap/2;
-  for(let line of lines){c.fillText(line,center?W0/2:factor*.13,y,W0-factor*.25);y+=gap}
-  if(node.kind==='link'){c.strokeStyle=ink;c.lineWidth=Math.max(1,factor*.035);c.beginPath();c.moveTo(factor*.16,H0-factor*.25);c.lineTo(W0-factor*.16,H0-factor*.25);c.stroke()}
-  if(node.kind==='field'){c.strokeStyle=ink;c.globalAlpha=.45;c.strokeRect(1,1,W0-2,H0-2);c.globalAlpha=1}
+ const node=part.visualNode||part.node,{w,d}=part,cn=document.createElement('canvas');
+ const fs=part.fs||1.0,font=part.font||'500',lines=part.lines||[];
+ const factor=Math.min(lmPPU,1200/Math.max(w,d));cn.width=Math.max(8,Math.round((w-lmInset)*factor));cn.height=Math.max(8,Math.round((d-lmInset)*factor));const c=cn.getContext('2d');
+ const W0=cn.width,H0=cn.height,ink=node.style?.color||lmInk(part.color);
+ // Immediate optical material keeps the deck legible while the asynchronous
+ // composited CSS face loads its images and browser-rendered text.
+ if(!node.backgroundOnly&&node.kind!=='graphic'&&node.kind!=='media'){
+  c.textBaseline='middle';c.fillStyle=ink;c.font=(node.style?.fontStyle||'normal')+' '+(node.style?.weight||font)+' '+Math.max(10,Math.min(fs*factor,H0*.65))+'px '+(node.style?.font||'sans-serif');
+  const gap=Math.min(fs*factor*1.28,H0/Math.max(1,lines.length)),center=['heading','button','gate','toggle','dial'].includes(node.kind)||node.style?.textAlign==='center';
+  c.textAlign=center?'center':'left';let y=H0/2-(lines.length-1)*gap/2;
+  for(let line of lines){c.fillText(line,center?W0/2:factor*.12,y,W0-factor*.24);y+=gap}
  }
  const tex=new T.CanvasTexture(cn);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=gl?Math.min(4,gl.capabilities.getMaxAnisotropy()):1;
  const mat=new T.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1});
- part.print=cn;part.tex=tex;part.mat=mat;
+ part.print=cn;part.tex=tex;part.mat=mat;part.visualKind='pending';
+ if(!node.element)return;
+ const alive=()=>LM.active&&!part.disposed;
+ LMSurface.submit(async()=>{
+   if(!alive())return;
+   const result=await LMSurface.bake(node,cn,alive);if(!alive())return;
+   part.visualKind=result.kind;part.live=result.live||result.kind==='pending';tex.needsUpdate=true;draw=true;
+   if(result.kind==='native')await lmAttachSurface(part,node);
+ });
+ // A late image or video metadata load must not be frozen on its initial frame.
+ if(node.tag==='img'||node.tag==='video'){
+  const e=node.element;if(node.tag==='img')e.loading='eager';if(node.tag==='video'&&e.preload==='none')e.preload='metadata';const refresh=()=>{if(!alive())return;const status=LMSurface.media(node,cn);if(status==='texture'){part.visualKind=status;part.tex.needsUpdate=true;draw=true;if(part.native){part.native.remove();part.native=null}}else if(status==='protected')lmAttachSurface(part,node)};
+  e.addEventListener('load',refresh,{once:true});e.addEventListener('loadeddata',refresh,{once:true});
+ }
+}
+async function lmAttachSurface(part,node){
+ if(part.disposed||part.native||part.mounting)return;part.mounting=true;
+ const surface=await LMSurface.nativeFace(node);part.mounting=false;if(!surface||part.disposed||!LM.active)return;
+ const wrap=document.createElement('div');wrap.className='lm-native-face';wrap.dataset.part=node.id;
+ const sw=Math.max(1,Math.min(1200,node.rect?.w||480)),sh=Math.max(1,Math.min(1200,node.rect?.h||270));wrap.style.width=sw+'px';wrap.style.height=sh+'px';
+ Object.assign(surface.style,{width:'100%',height:'100%',maxWidth:'none',maxHeight:'none',margin:'0',border:node.tag==='iframe'?'0':surface.style.border,display:surface.style.display==='none'?'block':surface.style.display||'block'});
+ wrap.append(surface);lmSurfaces.append(wrap);part.native=wrap;part.nativeSource=surface;part.visualKind='native';part.live=false;part.nativeSize=[sw,sh];part.print.getContext('2d').clearRect(0,0,part.print.width,part.print.height);part.tex.needsUpdate=true;draw=true
+}
+let lmLastVisual=0,lmVisualCursor=0;
+function lmVisualTick(t){
+ if(!LM.active)return;
+ const visible=lmRows().map(r=>r.morph),seen=new Set(visible);
+ for(const b of LM.parts){if(!b.native)continue;
+   if(!seen.has(b)){b.native.style.display='none';continue}
+   const y=b.y+b.h+.025,w=(b.w-lmInset)/2,d=(b.d-lmInset)/2,aa=C.project(b.x-w,y,b.z-d),bb=C.project(b.x+w,y,b.z-d),cc=C.project(b.x-w,y,b.z+d),[sw,sh]=b.nativeSize;
+   b.native.style.display='block';b.native.style.transform='matrix('+[(bb.x-aa.x)/sw,(bb.y-aa.y)/sw,(cc.x-aa.x)/sh,(cc.y-aa.y)/sh,aa.x,aa.y].join(',')+')';
+   b.native.style.zIndex=String(Math.round((C.s*b.x+C.c*b.z)*C.cp+C.sp*(b.y+b.h)+1e5));
+   if(b.nativeSource?.tagName==='VIDEO'&&b.node?.element){const src=b.node.element,v=b.nativeSource;if(src.paused&&!v.paused)v.pause();if(!src.paused&&v.paused)v.play().catch(()=>{});if(src.readyState>1&&v.readyState>1&&Math.abs(v.currentTime-src.currentTime)>.55)try{v.currentTime=src.currentTime}catch{}}
+ }
+ if(t-lmLastVisual<65)return;lmLastVisual=t;
+ const live=visible.filter(b=>b.live&&b.node?.element&&!b.native);
+ for(let i=0;i<Math.min(5,live.length);i++){let b=live[(lmVisualCursor+i)%live.length],el=b.node.element;if(el.tagName==='VIDEO'&&el.paused&&b.visualKind==='texture')continue;const status=LMSurface.media(b.node,b.print);if(status==='texture'){b.visualKind=status;b.tex.needsUpdate=true;draw=true;if(el.tagName==='IMG')b.live=false}else if(status==='protected'){b.live=false;lmAttachSurface(b,b.node)}}
+ lmVisualCursor=(lmVisualCursor+5)%Math.max(1,live.length)
 }
 function lmDisposeParts(){
- for(let p of LM.parts){p.mat?.dispose();p.tex?.dispose()}
+ for(let p of LM.parts){p.disposed=true;p.native?.remove();p.mat?.dispose();p.tex?.dispose()}
  LM.parts=[];LM.rows=[];stillKey='';draw=true;cacheDirty=true
 }
 const lmGate=(id,text,color='#158c8b')=>({id,kind:'gate',text,tag:'gate',material:color,style:{}});
@@ -4491,16 +4525,16 @@ function lmBuild(ir,keepCamera=false){
    let n=nodes[i];const group=[n];let j=i+1;
    while(j<nodes.length&&group.length<3){
      const q=nodes[j],prev=group.at(-1),sameY=Math.abs(q.rect.y-n.rect.y)<Math.max(8,Math.min(n.rect.h,q.rect.h)*.4),separate=q.rect.x>=prev.rect.x+prev.rect.w-4;
-     if(!sameY||!separate||['heading','media'].includes(n.kind)||['heading','media'].includes(q.kind)||q.rect.w+group.reduce((a,b)=>a+b.rect.w,0)>ir.viewport*1.1)break;
+     if(!sameY||!separate||['heading','media','graphic'].includes(n.kind)||['heading','media','graphic'].includes(q.kind)||q.rect.w+group.reduce((a,b)=>a+b.rect.w,0)>ir.viewport*1.1)break;
      group.push(q);j++;
    }
    // Vertical gaps are material joints; use source size ratios for joined assemblies.
    const sum=group.reduce((a,b)=>a+Math.max(1,b.rect.w),0),avail=inside-(group.length-1)*1;
    let left=-inside/2,depth=0;
    for(let g of group){
-     let ww=group.length===1?inside:Math.max(6,Math.round(avail*Math.max(1,g.rect.w)/sum));
+     let ww=group.length===1?(g.element?Math.min(inside,Math.max(7,Math.round(inside*g.rect.w/ir.viewport))):inside):Math.max(6,Math.round(avail*Math.max(1,g.rect.w)/sum));
      if(group.length>1)ww=Math.min(ww,inside/2+3);
-     const p=add(g,left+ww/2,z,ww);left+=ww+1;depth=Math.max(depth,p.d)
+     const p=add(g,group.length===1?clamp((g.rect.x+g.rect.w/2)/ir.viewport*inside-inside/2,-inside/2+ww/2,inside/2-ww/2):left+ww/2,z,ww);left+=ww+1;depth=Math.max(depth,p.d)
    }
    const cssSpace=Math.min(1.35,Math.max(.15,(parseFloat(n.style?.margin)||0)/24+(parseFloat(n.style?.gap)||0)/30));z+=depth+(.45+cssSpace+(n.kind==='heading'?.4:0));i=j
  }
@@ -4516,7 +4550,7 @@ function lmBuild(ir,keepCamera=false){
  LM.origin=center;
  function foundation(id,c,w,d,h,y){let p={id:'lm:'+id,kind:'foundation',color:c,w,d,h,x:center.x,z:center.z+deckDepth/2,y,geo:lmGeo(w,d,h,c,id==='base'?'foundation':'underside')};LM.parts.push(p)}
  foundation('hull','#c69f6e',width+3,deckDepth+3,.8,-.9);
- foundation('base','#779b62',width,deckDepth,.75,-.1);
+ foundation('base',ir.rootPaint?.material||'#779b62',width,deckDepth,.75,-.1);
  // CSS grouping becomes nested support plates. Each visible child gets the closest
  // structural parent slab; padding and source background shape its material.
  const supports=new Map();
@@ -4531,7 +4565,8 @@ function lmBuild(ir,keepCamera=false){
    let l=Math.min(...parts.map(p=>p.x-p.w/2))-pad,r=Math.max(...parts.map(p=>p.x+p.w/2))+pad,t=Math.min(...parts.map(p=>p.z-p.d/2))-.3,b=Math.max(...parts.map(p=>p.z+p.d/2))+.3;
    l=Math.max(l,-width/2+.15);r=Math.min(r,width/2-.15);
    let color=parent.material==='#f4f4e8'?'#d1c5a5':parent.material,w=r-l,d=b-t,h=.29;
-   LM.parts.push({id:'lm:support:'+parent.id,kind:'support',color,w,d,h,x:center.x+(r+l)/2,z:center.z+(b+t)/2,y:.65,geo:lmGeo(w,d,h,color,'underside')});
+   const slab={id:'lm:support:'+parent.id,kind:'support',color,w,d,h,x:center.x+(r+l)/2,z:center.z+(b+t)/2,y:.65,geo:lmGeo(w,d,h,color,'underside'),visualNode:parent};
+   if(parent.style?.backgroundImage&&parent.style.backgroundImage!=='none'||parent.style?.borderWidth&&parseFloat(parent.style.borderWidth)>0)lmPrint(slab);LM.parts.push(slab);
    for(const p of parts)p.y+=h
  }
  for(let p of items){
@@ -4551,7 +4586,7 @@ function lmRows(){
  return LM.rows.filter(row=>{let p=C.project(row.x,row.y*.4,row.z),r=cam.s*Math.hypot(row.morph.w,row.morph.d)*.62+70;return p.x>-r&&p.x<W+r&&p.y>-r&&p.y<V+r});
 }
 function lmFallback(irTitle,msg,url){
- return {version:'LM/1',title:irTitle,url,viewport:720,containers:[],parts:[{id:'fallback',kind:'heading',text:irTitle,rect:{x:0,y:0,w:680,h:70},style:{fontSize:'28px'},material:'#24343e'},{id:'message',kind:'text',text:msg,rect:{x:0,y:90,w:680,h:70},style:{},material:'#f4f4e8'}]}
+ return {version:'LM/2',title:irTitle,url,viewport:720,containers:[],parts:[{id:'fallback',kind:'heading',text:irTitle,rect:{x:0,y:0,w:680,h:70},style:{fontSize:'28px'},material:'#24343e'},{id:'message',kind:'text',text:msg,rect:{x:0,y:90,w:680,h:70},style:{},material:'#f4f4e8'}]}
 }
 function lmSchedule(delay=300){
  clearTimeout(LM.refreshTimer);if(!LM.active)return;
@@ -4562,7 +4597,7 @@ function lmCompile(keepCamera=false){
  try{doc=lmFrame.contentDocument;if(!doc?.body||lmFrame.contentWindow.location.protocol==='about:')return;const ir=LegoMorphLanguage.compile(doc);
    LM.loading=false;LM.page=Math.min(LM.page,Math.max(0,Math.ceil(ir.parts.length/lmPageSize)-1));
    lmBuild(ir,keepCamera);LM.observer?.disconnect();
-   LM.observer=new MutationObserver(records=>{if(Date.now()<(LM.suppressUntil||0)||LM.editing||!records.some(r=>r.type==='childList'||r.type==='characterData'||['hidden','class','style','aria-expanded','checked','value','disabled'].includes(r.attributeName)))return;lmSchedule(550)});
+   LM.observer=new MutationObserver(records=>{if(Date.now()<(LM.suppressUntil||0)||LM.editing||!records.some(r=>r.type==='childList'||r.type==='characterData'||['hidden','class','style','aria-expanded','checked','value','disabled'].includes(r.attributeName)))return;lmSchedule(750)});
    LM.observer.observe(doc.body,{subtree:true,childList:true,characterData:true,attributes:true}); 
  }catch(e){LM.loading=false;lmBuild(lmFallback(LM.source.title,'This source cannot be read cross-origin. Its original page is still available on the Live brick.',LM.source.url),keepCamera)}
 }
@@ -4589,7 +4624,7 @@ function lmPick(p){
  for(let b of LM.parts){
    if(!b.node)continue;const q=C.plane(p.x,p.y,b.y+b.h+.1);
    if(Math.abs(q.x-b.x)>b.w/2+.18||Math.abs(q.z-b.z)>b.d/2+.18)continue;
-   const depth=(C.s*b.x+C.c*b.z)*C.cp+C.sp*(b.y+b.h);
+   const depth=(C.s*q.x+C.c*q.z)*C.cp+C.sp*(b.y+b.h);
    if(depth>bestDepth){bestDepth=depth;best=b}
  }return best
 }
@@ -4607,7 +4642,7 @@ function lmDrop(d){
  let el=b.node.element;if(el?.style&&b.node.kind!=='gate'){LM.suppressUntil=Date.now()+1000;let u=(LM.ir.viewport||720)/(lmWidth-4);el.style.translate=off.x*u+'px '+off.z*u+'px'}sound('snap')
 }
 function lmExport(){
- const out={version:'LM/1',document:{...LM.ir,parts:LM.ir.parts.map(({value,checked,...p})=>p)},assembly:LM.parts.filter(b=>b.node).map(b=>({id:b.node.id,kind:b.kind,material:b.color,studs:[b.w,b.d],position:[b.x,b.y,b.z],height:b.h})),offsets:[...LM.offsets]};
+ const out={version:'LM/2',document:{...LM.ir,parts:LM.ir.parts.map(({value,checked,...p})=>p)},assembly:LM.parts.filter(b=>b.node).map(b=>({id:b.node.id,kind:b.kind,material:b.color,studs:[b.w,b.d],position:[b.x,b.y,b.z],height:b.h})),offsets:[...LM.offsets]};
  const blob=new Blob([JSON.stringify(out,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(LM.source?.repo||'legomorph')+'.lm.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
 }
 function lmEditPart(b){
@@ -4652,7 +4687,9 @@ function lmActivate(b,p){
        const old=el.target;el.target='_self';el.click();el.target=old;lmSchedule(500);return
     }
   }
-  if(n.kind==='media'&&el.tagName==='VIDEO'){if(el.paused)el.play().catch(()=>{});else el.pause();lmSchedule(350);return}
+  if(n.kind==='media'&&el.tagName==='VIDEO'){if(el.paused){el.play().catch(()=>{});b.nativeSource?.play?.().catch(()=>{})}else {el.pause();b.nativeSource?.pause?.()}return}
+  if(n.kind==='media'&&el.tagName==='IFRAME'&&b.native){const was=b.native.classList.contains('engaged');lmSurfaces.querySelectorAll('.engaged').forEach(e=>e.classList.remove('engaged'));if(!was)b.native.classList.add('engaged');return}
+  if(n.kind==='graphic'||n.kind==='media'&&el.tagName==='IMG')return;
   if(n.kind==='media'&&el.tagName==='CANVAS'){
     let q=C.plane(p.x,p.y,b.y+b.h),r=el.getBoundingClientRect(),x=r.left+(q.x-b.x+b.w/2)/b.w*r.width,y0=r.top+(q.z-b.z+b.d/2)/b.d*r.height;
     for(let type of ['pointerdown','pointerup','click'])el.dispatchEvent(new win.MouseEvent(type,{bubbles:true,clientX:x,clientY:y0}));lmSchedule(300);return
@@ -4665,7 +4702,7 @@ function lmDrawCPU(){
  if(gl||!LM.active)return;
  // Canvas fallback paints the same printed face using the four projected corners.
  for(const b of LM.parts.filter(x=>x.print).sort((a,b)=>(point(a).y-point(b).y))){
-   let y=b.y+b.h+.012,w=(b.w-1.55)/2,d=(b.d-1.55)/2,aa=C.project(b.x-w,y,b.z-d),bb=C.project(b.x+w,y,b.z-d),cc=C.project(b.x-w,y,b.z+d);
+   let y=b.y+b.h+.012,w=(b.w-lmInset)/2,d=(b.d-lmInset)/2,aa=C.project(b.x-w,y,b.z-d),bb=C.project(b.x+w,y,b.z-d),cc=C.project(b.x-w,y,b.z+d);
    if(aa.x< -W||aa.x>W*2||aa.y< -V||aa.y>V*2)continue;
    pen.save();pen.transform((bb.x-aa.x)/b.print.width,(bb.y-aa.y)/b.print.width,(cc.x-aa.x)/b.print.height,(cc.y-aa.y)/b.print.height,aa.x,aa.y);pen.drawImage(b.print,0,0);pen.restore()
  }
@@ -4687,7 +4724,7 @@ frame();$('load').remove();
 say(landings.has(portName)?(islandView===0?'Tap an island to visit.':islandNames[islandView]+' · Drag a toy here.'):S.mode==='pad'?'Tap a stud to see what fits.':isUp()?'Touch an island, then a project to build its HTML in bricks. Pinch to travel.':'Drag to move. Tap a stud to build.',5200);
 const params=new URLSearchParams(location.search);
 const target=params.get('morph')||params.get('repo'),lmRoute=params.get('route');
-if(target||lmRoute){const a=pAnchor(target?'repo':'route',target||lmRoute);if(a)lmOpen(a,pStops(a)[0])}
+if(target||lmRoute){const a=pAnchor(target?'repo':'route',target||lmRoute);if(a){const stops=pStops(a),index=Math.max(0,Math.min(stops.length-1,Number(params.get('page')||1)-1));lmOpen(a,params.get('lab')==='1'?{title:'Optical materials laboratory',url:new URL('lm-visual-lab.html',location.href).href}:stops[index])}}
 requestAnimationFrame(tick)
 }
 

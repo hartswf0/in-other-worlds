@@ -1,28 +1,21 @@
-# LegoMorph Language / LM/1
+# LegoMorph Language / LM/2
 
-**Information is a part.** An element is not a screenshot. It has a material, an address, a footprint, a printed face, a parent, and an operation.
+Information has a material, address, footprint, surface, parent, and operation.
 
-## Grammar
+LM/2 retains the LM/1 DOM-to-physical grammar and adds optical material. A document is compiled from live same-origin HTML, with stable DOM paths, actual element rectangles, semantic roles, CSS, color, visual element types and original control wiring. CSS color is no longer reduced to a palette. Source hierarchy becomes support plates; side-by-side source elements become neighboring assemblies.
 
-An LM/1 document has a title, source URL, measured viewport, ordered parts, and container records. Each part carries a stable DOM-tree path, HTML tag, semantic kind, role, text, source rectangle, selected computed CSS, material, parent, and optional link or control type. Runtime DOM references are deliberately not serialized. A blueprint contains the grammar and its physical assembly: dimensions in studs, world positions, height, color, and user offsets. Form values and checked state are omitted from the blueprint.
+| Source | Physical material |
+| --- | --- |
+| HTML text and controls | Molded assemblies with native CSS-composed faces; physical press, drag and input |
+| CSS paint | Actual computed color, gradient, background images, borders, shadows, typography, layout, and generated content on the face |
+| SVG and decorative shapes | Graphic plates retaining the source visual |
+| Image | Pixels mapped to a stud-bordered physical face |
+| Native video and canvas | Live face texture, updated for visible media |
+| Embedded media | When permitted, a native surface mapped to the projected face footprint |
+| Containers | Actual painted structural support plates |
 
-| HTML | Material form | Operation |
-| --- | --- | --- |
-| Heading | Raised printed header brick | Reading |
-| Text, lists, code | Thin printed plates, reflowed into readable courses | Reading |
-| Section, form, styled group | Supporting tiled foundation | Group membership |
-| Button, label, submit | Raised tactile brick | Press; invoke source control |
-| Link | Printed raised link brick | Follow original anchor in live source |
-| Input or editable element | Recessed text field brick | Enter value; dispatch input/change |
-| Select | Field brick | Tap to cycle options; dispatch change |
-| Checkbox or radio | Marked raised brick | Toggle original control |
-| Range | Dial brick | Tap at physical position to set value |
-| Image, video, canvas | Framed printed media tile | Snapshot where readable; simple media/canvas actions |
+The optical compiler clones the rendered element with computed styles, inlines accessible image assets, and rasterizes the styled element through the browser's SVG foreignObject renderer. The result becomes an origin-clean canvas texture on a real 3D mesh. It is not an image of the entire site. Video and canvas use direct pixel copying where origin-clean. WebGL's security rules still apply: protected content cannot be read as a texture. Native media faces use the same projected footprint when texture access is unavailable. The operator taps real physical controls, pauses/plays native video, follows source links, and drags bricks to write live CSS translation.
 
-CSS becomes material: background quantization, typography, source row proportions, spacing, and container support; dimensions quantize to studs. Live DOM events and changes are reflected back into the assembly; moving parts writes CSS translate in the live document and records spatial offsets. The source page stays mounted offscreen, not projected onto the canvas. This is a session-local interpretation, not a write to the original repository.
+The assembly is session-local. The source stays mounted offscreen; blueprint export includes physical positions and CSS, not the original scripts or form values. Longer pages extend across physical decks. No fixed project panels.
 
-Each build is a temporary physical island in the existing Elsewhere archipelago. Tap a project brick to assemble the project. The return, original, blueprint, and next-deck bricks are physical gateways, not fixed menus. Longer pages have multiple decks.
-
-## Boundaries
-
-LM/1 is a DOM/semantic compiler, not a native-browser renderer or universal JavaScript emulator. It reads same-origin accessible HTML. Cross-origin, non-published, and unreadable pages get an explicit physical source landmark. A canvas or video is represented as a readable still when allowed; synthetic events cannot reproduce every trusted browser input or game interaction. Complex widgets, shadow DOM, CSS pseudo-elements, full stylesheet cascade, animations, media, nested framing, and all possible CSS layout behavior are not fully translated. The original source remains available on the Live brick. Source CSS edits are local to the session; the blueprint retains spatial offsets, not hidden source scripts or user form values.
+Limitations: the clone is a rendered approximation, not a complete browser implementation. Exact web fonts, complex compositing, animation, pseudo-elements, SVG external references, shadow DOM, trusted input events, WebGL canvases with discarded buffers, and protected/blocked embeds can differ or fail. Native media overlays are projected surfaces rather than WebGL textures, and cannot always reproduce physically occluded surfaces. The original page remains available from its physical Live brick.
