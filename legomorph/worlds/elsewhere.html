@@ -4264,7 +4264,7 @@ function pRing(){
  const list=selected(),a=list[0],proj=pIs(a),b=[];
  if(proj){
   const n=pStops(a).length;
-  b.push(['p-engage',pEngaged?'Surface':'Enter','play','main'],['p-open','Open','expand','']);
+  b.push(['p-engage',pEngaged?'Surface':'Enter','play','main'],['p-morph','Morph','split',''],['p-open','Open','expand','']);
   if(n>1)b.push(['p-next','Next','next','']);
   b.push(['p-trace',pLinkView?'Return':'Links','group',''],['back','Close','close','']);
   if(n>1)b.push(['p-prev','Previous','prev','']);
@@ -4284,6 +4284,7 @@ function pConnections(a){
 }
 function pRun(k){
  if(!isUp())return false;
+ if(k==='p-morph'){const a=by(sel[0]);if(pIs(a))location.href='elsewhere-morph.html?'+(a.repo?'morph='+encodeURIComponent(a.repo):'route='+encodeURIComponent(a.route));return true}
  if(k==='p-engage'){
   const a=by(sel[0]);if(!pIs(a))return true;
   if(pLinkView){pLinkView=false;pApproach(a)}else{pEngaged=!pEngaged;if(pEngaged)pApproach(a)}
