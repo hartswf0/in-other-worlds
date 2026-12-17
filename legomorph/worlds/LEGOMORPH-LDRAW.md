@@ -26,3 +26,7 @@ The Forge binds all four editable grammars to one real Three.js assembly. Downlo
 This is an extensible compiler and two source adapters, not a universal lossless HTML/CSS/GLSL/JS-to-LDraw interpreter. Source semantics, animation and spatial translation are distinct. Unsupported games still need scene-specific adapters. Cross-origin input, DRM and inaccessible textures remain browser-constrained. The native HTML remains authoritative for layout and accessible interaction. No React.
 
 Local tests verified all seven DAT meshes and source simulation updates for all ten jelly rigs, using the original source module with the unused custom-own-jelly import stubbed; all matrices were finite and CSS/LDraw round-tripped. Visual browser tests are separate.
+
+## Document forge
+
+The physical LDraw block on the side dock compiles the visible viewport into independent smooth tiles, using measured DOM footprints, foreground/background, font and source provenance. Actual image URLs and permitted video textures are individually printed on those parts; accessible canvas/SVG graphics can supply a per-element snapshot. The resulting scene has no parent screenshot and can be edited in any of the four languages. Linked tiles remain navigable. It is a view of the current layout rather than a replacement for the native document's complete interaction model; generic canvas snapshots are not real game ports.

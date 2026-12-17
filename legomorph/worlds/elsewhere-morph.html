@@ -489,7 +489,7 @@ body.expanded #toast{bottom:7px}
 <script src="legomorph-surface.js?v=2"></script>
 <script src="legomorph-language.js?v=2"></script>
 <script src="lm-ldraw-data.js?v=4"></script>
-<script src="legomorph-ldraw.js?v=4"></script>
+<script src="legomorph-ldraw.js?v=4.2"></script>
 <script src="kit/three.js"></script>
 <script src="kit/models.js"></script>
 <script src="kit/parts.js"></script>
@@ -4755,7 +4755,7 @@ function lm3Gate(id,label,x,z,w,d,color){
  const node=lmGate(id,label,color),o=lmDims(node,w),p={...o,d,h:.62,id:'lm3:'+id,node,kind:'gate',color,x,z,y:.47};p.geo=lmGeo(w,d,p.h,color,'gate');lmPrint(p);LM.parts.push(p);return p
 }
 function lm3LayoutPins(){
- let x=Spatial.box.x+Spatial.ux/2+Spatial.rackWidth/2+2.4,at=Spatial.box.z-Spatial.uy/2+5.3;
+ let x=Spatial.box.x+Spatial.ux/2+Spatial.rackWidth/2+2.4,at=Spatial.box.z-Spatial.uy/2+8.1;
  for(let p of Spatial.pins){
   if(p.zone==='page'){
    p.x=Spatial.box.x+p.rx;p.z=Spatial.box.z+p.rz;p.y=Spatial.plane+.02;
@@ -4797,11 +4797,12 @@ function lm3Build(keepCamera=false){
  // molded bed, without adding any artificial spacing between source elements.
  lm3MakeBed(ir);
  const rackX=x+u/2+Spatial.rackWidth/2+2.4,top=z-d/2;
- const rackDepth=Math.max(d,Spatial.pins.filter(p=>p.zone!=='page').reduce((a,p)=>a+p.d+.7,6));
+ const rackDepth=Math.max(d,Spatial.pins.filter(p=>p.zone!=='page').reduce((a,p)=>a+p.d+.7,9));
  lm3Plate('dock',rackX,top+rackDepth/2,Spatial.rackWidth+1.2,rackDepth+.9,.5,-.05,'#607f69','foundation');
  lm3Gate('return','Elsewhere',rackX,top+1.35,Spatial.rackWidth,2.6,'#26665a');
  lm3Gate('back','Back',rackX-3.1,top+3.8,5.7,2.15,'#294852');
  lm3Gate('nextpage','Next',rackX+3.1,top+3.8,5.7,2.15,'#294852');
+ lm3Gate('forge','LDraw',rackX,top+6.15,Spatial.rackWidth,2.15,'#ae782f');
  lm3LayoutPins();lm3RefillRows();Spatial.lastClip='';
  if(!keepCamera){cam.cx=x+(W<V?2:6);cam.cz=z;cam.cy=.25;cam.yaw=.015;cam.pitch=1.26;cam.s=Math.min(W/(W<V?38:50),V/(d+4));islandView=-1;focus=null;syncCam()}
 }
@@ -4923,6 +4924,7 @@ lmActivate=function(b,p){
  if(b.node.kind==='gate'){
   if(b.node.id==='return')return lm3Return();
   if(b.node.id==='back')return lm3Back();
+  if(b.node.id==='forge'){try{const doc=Spatial.frame.contentDocument,assembly=LDrawMorph.fromDocument(doc).slice(0,120);let content=JSON.stringify(assembly);if(content.length>2800000){for(const r of assembly)if(r.paint?.media?.startsWith('data:'))r.paint.media='';content=JSON.stringify(assembly)}sessionStorage.setItem('lm4-document-assembly',content);lm3Save();location.assign(new URL('lm-language.html?document=1',location.href).href)}catch{say('This document cannot be compiled in this browser.')}return}
   if(b.node.id==='nextpage'){let a=by(LM.source.id),s=LM.source.stops[(LM.source.stopIndex+1)%LM.source.stops.length];if(a&&s){LM.source.stopIndex=(LM.source.stopIndex+1)%LM.source.stops.length;lm3Navigate(s.url)}return}
  }
  if(!b.pinned)return;

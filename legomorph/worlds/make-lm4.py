@@ -3,7 +3,7 @@ from urllib.request import urlretrieve
 for name,url in [('source-wave.html','https://hartswf0.github.io/wave/index.html'),('source-jelly-characters.html','https://hartswf0.github.io/contaminant-jelly/current/drift/characters.html')]:
  if not Path(name).exists():urlretrieve(url,name)
 root='/in-other-worlds/legomorph/worlds/'
-scripts=f'<script src="{root}lm-ldraw-data.js?v=4"></script><script src="{root}legomorph-ldraw.js?v=4"></script>'
+scripts=f'<script src="{root}lm-ldraw-data.js?v=4"></script><script src="{root}legomorph-ldraw.js?v=4.2"></script>'
 return_link=f'<a href="{root}elsewhere-morph.html" class="lm-world-link" title="Return to Elsewhere">Elsewhere ↗</a>'
 css='''<style>.lm-world-link{position:absolute;top:7px;right:9px;z-index:40;font:11px/1.3 system-ui;text-decoration:none;color:inherit;opacity:.65;pointer-events:auto}.lm-world-link:hover{opacity:1}html[data-lm-embedded] .lm-world-link{display:none}</style>'''
 post='''<script>if(window.parent!==window)document.documentElement.setAttribute('data-lm-embedded','');LDrawMorph.morphDOM(document);document.addEventListener('click',e=>{const a=e.target.closest?.('a[href]');if(!a||e.defaultPrevented||e.ctrlKey||e.metaKey)return;const u=a.getAttribute('href');if(u&&u.startsWith('#')){e.preventDefault();document.getElementById(decodeURIComponent(u.slice(1)))?.scrollIntoView({behavior:'smooth'});history.replaceState(null,'',location.pathname+location.search+u);return}const r=LDrawMorph.route(a.href);if(r){e.preventDefault();location.href=r}});</script>'''
