@@ -26,6 +26,11 @@
    function emit(el,kind,info,txt,idSuffix='',extra={}){
      const tag=el.tagName.toLowerCase(),type=(el.getAttribute('type')||'').toLowerCase(),id=key(el)+idSuffix;
      let label=clean(txt);
+     // A long article is a series of finite plates, never a single enormous mesh.
+     if(kind==='text'&&label.length>340){
+       let chunks=[],buf='';for(const word of label.split(' ')){if(word.length>340){if(buf){chunks.push(buf);buf=''}for(let i=0;i<word.length;i+=340)chunks.push(word.slice(i,i+340));continue}if(buf&&buf.length+word.length+1>340){chunks.push(buf);buf=word}else buf+=(buf?' ':'')+word}if(buf)chunks.push(buf);
+       chunks.forEach((chunk,i)=>emit(el,kind,{...info,rect:{...info.rect,y:info.rect.y+i*Math.max(1,info.rect.h/chunks.length),h:Math.max(1,info.rect.h/chunks.length)}},chunk,idSuffix+':plate'+i,extra));return
+     }
      if(!label&&!['media','field','toggle','dial'].includes(kind))return;
      // Passwords never enter the IR; form values are a transient presentation only.
      const value=kind==='field'?(type==='password'?'':String(el.value||'')):undefined;
@@ -50,7 +55,7 @@
      if(isLink){emit(el,'link',info,name(el));return}
      if(isControl||el.isContentEditable||el.hasAttribute('onclick')){
        let kind=tag==='input'&&['checkbox','radio'].includes(type)||['checkbox','radio','switch'].includes(role)?'toggle':type==='range'||role==='slider'?'dial':tag==='textarea'||tag==='select'||el.isContentEditable||tag==='input'&&!['button','submit','reset','image','file'].includes(type)?'field':'button';
-       let title=name(el);
+       let title=kind==='field'?(clean(el.getAttribute('aria-label')||el.getAttribute('placeholder')||el.labels?.[0]?.innerText||el.getAttribute('name')||el.getAttribute('title'))|| (tag==='select'?'Select':type==='password'?'Password':tag==='textarea'?'Text area':'Input')):name(el);
        if(tag==='label'&&el.control){title=clean(el.innerText)||name(el.control);if(el.control.type==='file')kind='button'}
        if(tag==='input'&&type==='file')title=title==='INPUT'?'Choose file':title;
        emit(el,kind,info,title,'',{options:tag==='select'?[...el.options].map(o=>({label:clean(o.text),value:o.value})):undefined});return
