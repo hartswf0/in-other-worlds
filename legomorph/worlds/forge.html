@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>LegoMorph · Operative</title>
+<style>html,body{margin:0;width:100%;height:100%;background:#082b38;color:#cbe0d7;font:16px system-ui}#loading{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:13px;letter-spacing:.08em;text-align:center}a{color:#d8bd84}canvas{display:block;touch-action:none}</style></head>
+<body><div id="loading">Assembling the source program…</div><script>
+(async()=>{
+const forgeBase=new URL('./',location.href).href,args=new URLSearchParams(location.search),url=args.get('source')||args.get('site');
+if(!url){let u=new URL('forge.html',forgeBase);u.searchParams.set('source',new URL('forge-atlas.html',forgeBase).href);location.replace(u.href);return}
+let source;try{source=new URL(url,location.origin);if(source.origin!==location.origin||source.pathname===location.pathname)throw new Error('This build accepts same-origin portfolio documents.');let response=await fetch(source.href);if(!response.ok)throw new Error('Source returned '+response.status);let html=await response.text();let doc=new DOMParser().parseFromString(html,'text/html');
+for(let b of doc.querySelectorAll('base'))b.remove();let base=doc.createElement('base');base.href=source.href;doc.head.prepend(base);
+for(let s of doc.querySelectorAll('script:not([src])')){if(s.type&&s.type!=='module'&&s.type!=='text/javascript'&&s.type!=='application/javascript')continue;let js=s.textContent;
+js=js.replace(/new URLSearchParams\(location.search\)/g,'new URLSearchParams(LMForge.source.search)');
+if(source.pathname.includes('/contaminant-jelly/')&&source.pathname.endsWith('/characters.html')){js=js.replace('comp.render();','LMForge.three(scene, cam, {rig:RIGS[k].id,holder, key:"jelly"});');js=js.replace(/history\.replaceState\(null, '', `\?rig=.*?\);/,'LMForge.virtualURL = LMForge.source.pathname + "?rig=" + r.id;');}
+else js=js.replace(/\b([A-Za-z_$][\w$]*)\.render\(\s*([A-Za-z_$][\w$]*)\s*,\s*([A-Za-z_$][\w$]*)\s*\)/g,'LMForge.three($2,$3,{key:"$1"})');
+s.textContent=js}
+const boot=doc.createElement('script');boot.textContent='window.__LM_SOURCE='+JSON.stringify(source.href)+';window.__LM_FORGE_BASE='+JSON.stringify(forgeBase)+';';base.after(boot);
+const cap=doc.createElement('script');cap.src=new URL('lm-operative-capture.js?v=6',forgeBase);boot.after(cap);
+const engine=doc.createElement('script');engine.type='module';engine.src=new URL('lm-operative-engine.mjs?v=6',forgeBase);doc.body.append(engine);
+let t=doc.querySelector('title');if(t)t.textContent='LegoMorph · '+t.textContent;
+const loaderCSS=doc.createElement('style');loaderCSS.textContent='html{overscroll-behavior:none}#lm-stage{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;z-index:2147483644!important;opacity:1!important;visibility:visible!important;transform:none!important;pointer-events:auto!important;mix-blend-mode:normal!important;clip-path:none!important;filter:none!important;border:0!important;margin:0!important;padding:0!important}';doc.head.append(loaderCSS);
+document.open();document.write('<!doctype html>\n'+doc.documentElement.outerHTML);document.close();
+}catch(e){document.getElementById('loading').textContent='Could not assemble source: '+e.message}
+})();
+</script></body></html>
