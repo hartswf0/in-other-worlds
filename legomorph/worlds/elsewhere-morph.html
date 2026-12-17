@@ -2783,6 +2783,7 @@ function resize(fit=true,keepPose=false){
  hud.width=round(W*ratio);hud.height=round(V*ratio);$('mist').width=hud.width;$('mist').height=round($('ocean').clientHeight*ratio)
  pen.setTransform(ratio,0,0,ratio,0,0);;tideFx.resize(W,$('ocean').clientHeight,!gridDay);
  if(gl){gl.setPixelRatio(ratio);gl.setSize(W,V,false)}
+ if(LM.active){syncCam();if(LM.editing){const b=LM.editing,p=C.project(b.x,b.y+b.h+.1,b.z);Object.assign(lmEdit.style,{left:clamp(p.x,80,W-80)+'px',top:clamp(p.y,25,V-35)+'px'})}return}
  if(ride){rideCamera(hero(),true)}
  else if(fit){if(focus&&sel.length)showSelection();else if(isUp()&&islandView>=0)seeIslands(islandView);else if(keepPose&&C){frameRows(S.objs,W<550?.97:.938,true);startScale=cam.s}else home()}else syncCam()
 }
@@ -4386,7 +4387,14 @@ function lmGeo(w,d,h,color,kind){
  }else{
    // Stacked molded courses, a physical printed tile, and studs left uncovered at its edges.
    const courses=Math.max(1,Math.ceil(h/1.18)),ch=h/courses;
-   for(let j=0;j<courses;j++)form(lmBox,0,ch*(j+.5),0,w-.08,ch-.025,d-.08,j===courses-1?1:.88);
+   for(let j=0;j<courses;j++){
+     // Courses use interlocking 2/4/8-stud modules. The printed face spans
+     // the assembly, but the material under it retains molded seams.
+     let x=-w/2,z0=-d/2;
+     for(let col=0;x<w/2-.01;col++){let ww=Math.min(w/2-x,col===0&&j%2?2:8);
+       for(let z=z0;z<d/2-.01;){let dd=Math.min(4,d/2-z);form(lmBox,x+ww/2,ch*(j+.5),z+dd/2,Math.max(.06,ww-.055),ch-.025,Math.max(.06,dd-.055),j===courses-1?1:.88);z+=dd}x+=ww
+     }
+   }
    if(kind==='button'||kind==='link'||kind==='gate'||kind==='toggle')form(lmBox,0,h-.11,0,w-.42,.22,d-.42,1.05);
    for(let x=-w/2+.48;x<w/2-.18;x+=1)for(let z=-d/2+.48;z<d/2-.18;z+=1){
       if(Math.abs(x)<w/2-1.02&&Math.abs(z)<d/2-1.02)continue;
@@ -4422,7 +4430,10 @@ function lmDisplay(node){
 function lmDims(node,width){
  const strong=['heading','button','link','gate','toggle'].includes(node.kind),font=strong?'700':'500';
  const px=parseFloat(node.style?.fontSize)||16;
- const fs=node.kind==='heading'?Math.max(1.2,Math.min(2.05,px/20)):node.kind==='text'?1.02:1.12;
+ let fs=node.kind==='heading'?Math.max(1.2,Math.min(2.05,px/20)):node.kind==='text'?1.02:1.12;
+ const words=lmDisplay(node).split(/\s+/);lmTextCtx.font=font+' '+fs*lmPPU+'px sans-serif';
+ const longest=Math.max(1,...words.slice(0,500).map(w=>lmTextCtx.measureText(w).width));
+ fs=Math.max(.78,Math.min(fs,fs*(width-2.3)*lmPPU/longest));
  const lines=lmWrap(lmDisplay(node),font,fs*lmPPU,(width-2.3)*lmPPU);
  const media=node.kind==='media';
  const depth=media?Math.max(7,Math.min(20,Math.round(width*(node.rect?.h||240)/Math.max(1,node.rect?.w||400)))):Math.max(strong?3:2.8,Math.ceil((lines.length*fs*1.3+1.7)*2)/2);
@@ -4547,7 +4558,7 @@ function lmSchedule(delay=300){
  LM.refreshTimer=setTimeout(()=>lmCompile(true),delay)
 }
 function lmCompile(keepCamera=false){
- if(!LM.active||LM.editing)return;let doc;
+ if(!LM.active||LM.editing)return;if(drag?.kind==='lm'&&drag.active){lmSchedule(250);return}let doc;
  try{doc=lmFrame.contentDocument;if(!doc?.body||lmFrame.contentWindow.location.protocol==='about:')return;const ir=LegoMorphLanguage.compile(doc);
    LM.loading=false;LM.page=Math.min(LM.page,Math.max(0,Math.ceil(ir.parts.length/lmPageSize)-1));
    lmBuild(ir,keepCamera);LM.observer?.disconnect();
