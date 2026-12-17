@@ -137,10 +137,10 @@ function inventory(T,scene,camera,getBatches,doc=document){
  const key='lm4-part-rack',rack=new T.Group(),loose=new T.Group(),ray=new T.Raycaster(),ndc=new T.Vector2(),plane=new T.Plane(),temp=new T.Matrix4(),pos=new T.Vector3(),quat=new T.Quaternion(),scale=new T.Vector3(),normal=new T.Vector3(),c=new T.Color();scene.add(camera,loose);camera.add(rack);
  const read=()=>{try{return JSON.parse(localStorage.getItem(key)||'[]').filter(a=>partIDs.includes(a.part)).slice(0,8)}catch{return []}};
  let saved=read(),hold=null,rendered=[];
- const rail=new T.Mesh(geometry(T,'3023b'),new T.MeshPhongMaterial({color:0x426a61,shininess:36,side:T.DoubleSide}));rail.scale.set(.16,.1,.45);rail.rotation.set(Math.PI/2,0,Math.PI/2);rail.position.set(0,-.27,-.13);rack.add(rail);
+ const rail=new T.Mesh(geometry(T,'3023b'),new T.MeshPhongMaterial({color:0x426a61,shininess:36,side:T.DoubleSide}));rail.scale.set(.08,.065,.17);rail.rotation.set(Math.PI/2,0,Math.PI/2);rail.position.set(0,-.06,-.075);rack.add(rail);
  function build(){for(let m of rendered){rack.remove(m);m.material.dispose()}rendered=[];
-   saved.forEach((a,i)=>{const m=new T.Mesh(geometry(T,a.part),new T.MeshPhongMaterial({color:a.color,shininess:50,side:T.DoubleSide}));m.userData.inventory=i;m.scale.setScalar(.145);m.rotation.set(-.24,.48,0);m.position.y=-i*.19;rack.add(m);rendered.push(m)})}
- build();function layout(){let h=Math.tan(camera.fov*Math.PI/360)*3; rack.position.set(h*camera.aspect-.15,h*.52,-3);rack.updateMatrixWorld(true)}
+   saved.forEach((a,i)=>{const m=new T.Mesh(geometry(T,a.part),new T.MeshPhongMaterial({color:a.color,shininess:50,side:T.DoubleSide}));m.userData.inventory=i;m.scale.setScalar(.09);m.rotation.set(-.24,.48,0);m.position.y=-i*.12;rack.add(m);rendered.push(m)})}
+ build();function layout(){let h=Math.tan(camera.fov*Math.PI/360)*3; rack.position.set(h*camera.aspect-.09,h*.56,-3);rack.updateMatrixWorld(true)}
  function pointer(e){ndc.set(e.clientX/innerWidth*2-1,-e.clientY/innerHeight*2+1);ray.setFromCamera(ndc,camera)}
  function pick(e){layout();pointer(e);const r=ray.intersectObjects(rendered,false)[0];if(r)return {saved:saved[r.object.userData.inventory],fromRack:true};
   const hit=ray.intersectObjects(getBatches().filter(Boolean),false)[0];if(!hit||hit.instanceId==null)return null;

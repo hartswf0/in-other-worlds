@@ -1,4 +1,7 @@
 from pathlib import Path
+from urllib.request import urlretrieve
+for name,url in [('source-wave.html','https://hartswf0.github.io/wave/index.html'),('source-jelly-characters.html','https://hartswf0.github.io/contaminant-jelly/current/drift/characters.html')]:
+ if not Path(name).exists():urlretrieve(url,name)
 root='/in-other-worlds/legomorph/worlds/'
 scripts=f'<script src="{root}lm-ldraw-data.js?v=4"></script><script src="{root}legomorph-ldraw.js?v=4"></script>'
 return_link=f'<a href="{root}elsewhere-morph.html" class="lm-world-link" title="Return to Elsewhere">Elsewhere ↗</a>'
