@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GENETICS · Elsewhere Semiosis</title>
+<style>
+:root{color-scheme:dark;--sea:#0a252a;--ink:#eff0db;--muted:#9eb9b4;--sand:#c2a778;--gold:#eac264;--cyan:#61c6c5;--red:#e58668;--shadow:#061416;--wood:#4c3f29}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 55% 0,#225255 0,transparent 57%),repeating-linear-gradient(167deg,#0b272d 0,#0b272d 19px,#0f3034 20px,#0b272d 22px,#0c282c 40px);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,sans-serif;min-height:100dvh}
+header{max-width:1420px;margin:0 auto;padding:24px 22px 11px;display:flex;align-items:flex-end;justify-content:space-between;gap:18px}
+h1{font:clamp(32px,5vw,60px)/.9 Georgia,serif;letter-spacing:-.045em;margin:0}
+header p{font-size:clamp(12px,1.5vw,14px);max-width:420px;line-height:1.5;margin:8px 0 0;color:var(--muted)}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}.back{min-height:44px;display:flex;align-items:center;font-size:12px;color:#b5d2c9;white-space:nowrap}
+main{max-width:1420px;margin:auto;padding:0 16px 28px}
+.grove{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:stretch}
+.habitat{min-width:0;position:relative;display:flex;flex-direction:column;background:linear-gradient(158deg,#b59a6f,#86714f);border:2px solid #f1d9ae;border-bottom:6px solid #685034;border-radius:8px 8px 10px 10px;box-shadow:0px 12px 24px #061519bf,0 2px 0 #ead1a2 inset;padding:7px 7px 10px}
+.nameplate{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 8px;background:#233a38;color:#eadbbf;border:1px solid #c8ac77;box-shadow:0 2px 0 #65583d,inset 0 0 11px #07191e88;border-radius:2px}
+.nameplate h2{font:22px/1 Georgia,serif;margin:0}.nameplate a{font:10px/1.25 ui-monospace,monospace;text-align:right;color:#adc6bd;min-width:72px}
+.canvas-wrap{position:relative;background:#172b29;overflow:hidden;border:2px solid #6d5c43;border-top:0;border-radius:0 0 5px 5px;box-shadow:inset 0 3px 8px #0b201b8c}
+canvas.world{display:block;width:100%;aspect-ratio:1.40;height:auto;touch-action:pan-y}
+.details{padding:6px 8px;display:flex;justify-content:space-between;gap:8px;background:#263b38;color:#dce8d9;min-height:57px;border:1px solid #607369;font-family:ui-monospace,monospace;font-size:10px;line-height:1.35}
+.details span{display:block}.details .status{font:600 11px system-ui,sans-serif;max-width:66%;overflow-wrap:anywhere}.details .status small{display:block;font-weight:400;margin-top:3px;color:#b8ccc1}
+.readout{white-space:nowrap;text-align:right;color:#a6c5bb}.controls{display:flex;gap:6px;align-items:center;margin-top:8px;flex-wrap:wrap}
+button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:40px}
+button:focus-visible,a:focus-visible{outline:3px solid #fff0ab;outline-offset:3px}
+.brick-control{flex:1;min-width:54px;display:flex;flex-direction:column;justify-content:center;align-items:center;line-height:1.06;gap:2px;background:radial-gradient(circle at 50% 5px,#ffffff33 0 3px,#00000025 3.9px,transparent 4.5px) 0 0/17px 12px,linear-gradient(170deg,#2d6565,#1d4446);border:1px solid #7baba0;border-bottom:4px solid #103032;border-radius:4px;box-shadow:0 2px 2px #20180b77;color:#f1ecd5;font:600 11px system-ui;padding:10px 4px 6px}
+.brick-control:active{transform:translateY(2px);border-bottom-width:2px}.brick-control.paused{background-color:#dcae4f}.brick-control small{font:9px ui-monospace,monospace;color:#c5d2c2}.media{flex:1.22;background-color:#713e2c;background-image:radial-gradient(circle at 50% 5px,#ffffff26 0 3px,#00000026 3.9px,transparent 4.5px),linear-gradient(170deg,#75602f,#4d412a)}
+.deck{position:relative;margin-top:9px;padding:8px 7px 10px;background:radial-gradient(circle,#c1aa7d 0 3.5px,#6c5738 4.2px,transparent 4.8px) 0 0/20px 20px,linear-gradient(#544a34,#796344);border:1px solid #e6d3a2;border-bottom:3px solid #4b3e28;border-radius:4px;display:grid;grid-template-columns:minmax(0,2fr) minmax(82px,1fr);gap:8px;align-items:stretch}
+.socket{min-height:82px;padding:5px;background:#1e3431;box-shadow:inset 0 3px 9px #071510b0;outline:1px solid #cfb98a;outline-offset:-2px;border-radius:4px;display:flex;align-items:stretch;justify-content:stretch;touch-action:none;position:relative}
+.socket.selected{outline:3px solid #fff1b5;outline-offset:2px;box-shadow:0 0 15px #f6db8688}.socket.drop{outline:3px dashed #91efdb;outline-offset:2px}
+.gene{width:100%;min-width:0;position:relative;touch-action:none;border:1px solid #fff7d780;box-shadow:0 6px 0 #0004,inset 0 1px 0 #fff4;background:linear-gradient(145deg,var(--gene),var(--gene-dark));color:#112523;text-align:left;display:flex;flex-direction:column;align-items:flex-start;padding:21px 8px 8px;border-bottom:5px solid var(--gene-deep);border-radius:5px;line-height:1.1;font-size:clamp(12px,1.15vw,14px);font-weight:800}
+.gene::before{content:"";position:absolute;top:6px;left:9px;right:9px;height:12px;background:radial-gradient(ellipse at 50% 44%,#ffffff65 0 32%,#172b2050 43% 55%,transparent 63%) 0 0/24px 12px;pointer-events:none}
+.gene small{font-size:9px;font-weight:500;font-family:ui-monospace,monospace;margin-top:4px;letter-spacing:.03em}
+.gene[data-gene=encounter]{--gene:#efac70;--gene-dark:#d78456;--gene-deep:#985539}.gene[data-gene=cut]{--gene:#a4dad5;--gene-dark:#63b4b4;--gene-deep:#357e81}.gene[data-gene=trace]{--gene:#d4db99;--gene-dark:#a9ba64;--gene-deep:#6c7b38}
+.gene.ghost{position:fixed;z-index:200;pointer-events:none;opacity:.95;box-shadow:0 16px 26px #0009;transform:translate(-50%,-50%);width:150px}
+.express{background:radial-gradient(circle at 50% 10px,#fff8 0 6px,#79542b55 7px,transparent 8px) 50% 4px/38px 19px no-repeat,linear-gradient(#eed193,#cbac6a);color:#372b1b;border:1px solid #f6dfb4;border-bottom:5px solid #9e7c48;border-radius:4px;font:700 11px/1.2 system-ui;padding:25px 5px 6px;min-height:82px}
+.express:active{transform:translateY(2px);border-bottom-width:3px}
+.trace-line{min-height:26px;display:flex;align-items:center;gap:4px;padding:4px 6px 0;overflow:hidden;color:#27291f;font:10px ui-monospace,monospace}.bead{display:block;min-width:8px;height:9px;background:#d8d89a;border:1px solid #f1e9b7;box-shadow:0 3px 0 #827846;border-radius:2px}
+.repair{margin-top:13px;padding:12px 12px 10px;background:radial-gradient(ellipse,#a6b7a94d 0 3.2px,#28453f 4px,transparent 5px) 0 0/21px 18px,#254842;border:2px solid #698a75;border-bottom:6px solid #162a27;border-radius:6px;display:grid;grid-template-columns:minmax(170px,.9fr) minmax(185px,1.2fr) minmax(180px,1fr);gap:14px;align-items:center;box-shadow:0 10px 20px #05171b70}
+.repair h2{font:22px Georgia,serif;margin:0 0 5px}.repair p{color:#a5c6bb;font:12px/1.35 system-ui;margin:0}.bench{display:grid;grid-template-columns:1fr 1fr;gap:7px}.bench-patch{background:#233330;padding:8px;border:1px solid #9ba990;box-shadow:0 4px 0 #14221d;display:flex;align-items:center;gap:8px;min-height:46px;border-radius:5px;font:11px system-ui}.bench-patch em{font:9px ui-monospace,monospace;color:#bbd1b0}.lamp{height:22px;width:22px;flex:0 0 22px;border-radius:50%;border:2px solid #c2c7a0;background:#36504a;box-shadow:0 3px 0 #111e19}.bench-patch[aria-pressed=true] .lamp{background:#eecb77;box-shadow:0 3px 0 #987736,0 0 8px #ebd67c99}
+.proof{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.proof button{min-width:88px;flex:0;background:linear-gradient(#9dbbb2,#79a296);color:#132e2a;border:1px solid #d6e9dc;border-bottom:4px solid #47665c;padding:6px;border-radius:4px;font-size:12px;font-weight:bold}.proof output{flex:1;min-width:104px;font:11px/1.45 ui-monospace,monospace;color:#d6e6cf}.repair a{font-size:11px;color:#d1d9b5}
+footer{color:#a1b8b0;font-size:11px;text-align:center;padding-top:12px}#notice{min-height:19px;font-size:12px;color:#d3e5bf;padding:0 4px 8px;line-height:1.4}
+video{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+@media(max-width:880px){.grove{grid-template-columns:minmax(0,1fr);max-width:550px;margin:auto;gap:14px}.repair{max-width:550px;margin:14px auto 0;grid-template-columns:1fr}.repair .proof{margin-bottom:2px}header{max-width:580px;padding:20px 16px 12px;align-items:flex-start}.habitat{padding:7px}.nameplate h2{font-size:25px}.gene{font-size:15px}.details{min-height:51px}.deck{min-height:98px}.brick-control{min-height:44px}.express{min-height:80px}main{padding:0 10px 22px}.back{font-size:11px}.details .status{font-size:12px}#notice{max-width:550px;margin:auto}}
+</style>
+</head>
+<body>
+<header><div><h1>Genetics</h1><p>Three living habitats. Move a gene by its studs to another socket. Tap a gene, then a socket, to exchange them. Each world retains its own controls.</p></div><a class="back" href="swarm.html">Swarm grove ↗</a></header>
+<main>
+<div id="notice" role="status" aria-live="polite">The three genes begin at home. Breed a foreign operation.</div>
+<div class="grove" id="grove"></div>
+<section class="repair">
+<div><h2>Mutagenesis bench</h2><p>Rail's boolean latch recognizes occupied ↔ empty. A film has no empty interval between shots. Repair the gene by distinguishing identities.</p></div>
+<div class="bench"><button id="literal" class="bench-patch" aria-pressed="true"><i class="lamp"></i><span>Inherited<br><em>occupied:boolean</em></span></button><button id="repair" class="bench-patch" aria-pressed="false"><i class="lamp"></i><span>Repair<br><em>occupied:id</em></span></button></div>
+<div class="proof"><button id="test">A → B test</button><output id="proofResult">Two neighboring occupied shots. Try both latch variants.</output></div>
+</section>
+<footer>Specimens are adapted source operations, not full game, movie, or field-world runtimes. <a href="swarm-genetics.md">Source and experiment record ↗</a></footer>
+</main>
+<video id="nativeVideo" playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+<script>
+"use strict";
+const PATCHES =
+[{"t0":0,"t1":10.24,"chapter":"01","film":"OUT OF LIFE","title":"All My Babies","year":1953,"codes":["1","13"]},{"t0":10.24,"t1":19.319,"chapter":"01","film":"OUT OF LIFE","title":"Volkshuisvesting","year":1922,"codes":["20","1"]},{"t0":19.319,"t1":29.75,"chapter":"01","film":"OUT OF LIFE","title":"Hillsborough with New Hideaway Styling, The","year":1959,"codes":["18","44"]},{"t0":29.75,"t1":37.547,"chapter":"01","film":"OUT OF LIFE","title":"Moonwalk One, ca. 1970","year":1970,"codes":["6","34a"]},{"t0":37.547,"t1":46.184,"chapter":"01","film":"OUT OF LIFE","title":"JFK EXHIBIT 3: RECONSTRUCTION FILM","year":1943,"codes":["2","26"]},{"t0":46.184,"t1":54,"chapter":"01","film":"OUT OF LIFE","title":"Duck and Cover","year":1951,"codes":["25","27"]},{"t0":54,"t1":64.482,"chapter":"01","film":"OUT OF LIFE","title":"Lens, Hollands dorp in Frankrijk","year":1921,"codes":["44","34b"]},{"t0":64.482,"t1":75.25,"chapter":"01","film":"OUT OF LIFE","title":"Master Hands","year":"","codes":["7","8"]},{"t0":75.25,"t1":82.524,"chapter":"01","film":"OUT OF LIFE","title":"De Joodsche invalide","year":1939,"codes":["31","32"]},{"t0":82.524,"t1":90.5,"chapter":"01","film":"OUT OF LIFE","title":"All My Babies","year":1953,"codes":["25","13"]},{"t0":90.5,"t1":99.265,"chapter":"01","film":"OUT OF LIFE","title":"Children Must Learn, The","year":1940,"codes":["25","13"]},{"t0":99.265,"t1":108.75,"chapter":"01","film":"OUT OF LIFE","title":"Vrijheidsbond, feest in dierentuin","year":1922,"codes":["12","11"]},{"t0":108.75,"t1":115.566,"chapter":"01","film":"OUT OF LIFE","title":"Duck and Cover","year":1951,"codes":["29","39"]},{"t0":115.566,"t1":122.987,"chapter":"01","film":"OUT OF LIFE","title":"All My Babies","year":1953,"codes":["27","24"]},{"t0":123,"t1":132.493,"chapter":"02","film":"FLASHING LIGHTS","title":"NASA Searches for Life from the Moon in Recently Rediscovered Historic Footage","year":1969,"codes":["6","34a"]},{"t0":132.493,"t1":141.237,"chapter":"02","film":"FLASHING LIGHTS","title":"Master Hands","year":"","codes":["4","20"]},{"t0":141.237,"t1":152.112,"chapter":"02","film":"FLASHING LIGHTS","title":"Moonwalk One, ca. 1970","year":1970,"codes":["4","1"]},{"t0":152.112,"t1":160.237,"chapter":"02","film":"FLASHING LIGHTS","title":"Singing Wheels","year":"","codes":["28","29"]},{"t0":160.237,"t1":169.506,"chapter":"02","film":"FLASHING LIGHTS","title":"All My Babies","year":1953,"codes":["1","15"]},{"t0":169.506,"t1":179.237,"chapter":"02","film":"FLASHING LIGHTS","title":"Don't Talk to Strangers","year":"","codes":["14","22"]},{"t0":179.237,"t1":186.781,"chapter":"02","film":"FLASHING LIGHTS","title":"Beginning to Date","year":1953,"codes":["14","22"]},{"t0":186.781,"t1":195.487,"chapter":"02","film":"FLASHING LIGHTS","title":"Moonwalk One, ca. 1970","year":1970,"codes":["35","26"]},{"t0":195.487,"t1":204.684,"chapter":"02","film":"FLASHING LIGHTS","title":"Alice In Wonderland","year":1915,"codes":["35","26"]},{"t0":204.684,"t1":214.108,"chapter":"02","film":"FLASHING LIGHTS","title":"Verkade's fabrieken te Zaandam","year":1930,"codes":["33","8"]},{"t0":214.112,"t1":220.264,"chapter":"03","film":"HOW TO BREAK OFF AN ENGAGEMENT","title":"Sound Waves And Their Sources","year":1933,"codes":["27","31"]},{"t0":220.264,"t1":227.358,"chapter":"03","film":"HOW TO BREAK OFF AN ENGAGEMENT","title":"Panama-Pacific International Exposition","year":1940,"codes":["11","27"]},{"t0":227.358,"t1":237.108,"chapter":"03","film":"HOW TO BREAK OFF AN ENGAGEMENT","title":"The Playhouse","year":1921,"codes":["6","34a"]},{"t0":237.108,"t1":248.858,"chapter":"03","film":"HOW TO BREAK OFF AN ENGAGEMENT","title":"Wreckless","year":1935,"codes":["6","34a"]},{"t0":248.858,"t1":255.164,"chapter":"03","film":"HOW TO BREAK OFF AN ENGAGEMENT","title":"General Health Habits","year":1928,"codes":["19","21"]},{"t0":255.164,"t1":262.608,"chapter":"03","film":"HOW TO BREAK OFF AN ENGAGEMENT","title":"Nederlandsche Heide Maatschappij en haar werk","year":1934,"codes":["19","21"]},{"t0":262.608,"t1":272.358,"chapter":"03","film":"HOW TO BREAK OFF AN ENGAGEMENT","title":"Old Time Tractor Plowing Dry Land","year":1936,"codes":["34b","9"]},{"t0":272.358,"t1":278.872,"chapter":"03","film":"HOW TO BREAK OFF AN ENGAGEMENT","title":"Zuyderzee works","year":1930,"codes":["34a","6"]},{"t0":278.872,"t1":286.483,"chapter":"03","film":"HOW TO BREAK OFF AN ENGAGEMENT","title":"All My Babies","year":1953,"codes":["32","33"]},{"t0":286.513,"t1":295.358,"chapter":"04","film":"NEVERMORE","title":"Out West","year":1918,"codes":["41","34a"]},{"t0":295.358,"t1":304.089,"chapter":"04","film":"NEVERMORE","title":"Colaci Home Movies: Family 1952-1956 (Part I)","year":1952,"codes":["41","34a"]},{"t0":304.089,"t1":313.638,"chapter":"04","film":"NEVERMORE","title":"Mother Mack Trains Her Seven Puppies","year":1952,"codes":["10","33"]},{"t0":313.638,"t1":324.104,"chapter":"04","film":"NEVERMORE","title":"Oil Across Arabia","year":1950,"codes":["10","33"]},{"t0":324.104,"t1":335.763,"chapter":"04","film":"NEVERMORE","title":"Alice In Wonderland","year":1915,"codes":["8","37"]},{"t0":335.763,"t1":344.932,"chapter":"04","film":"NEVERMORE","title":"Garden Wise (Pt 2)","year":"","codes":["8","37"]},{"t0":344.932,"t1":354.263,"chapter":"04","film":"NEVERMORE","title":"Indië-materiaal van Willy Mullens","year":1926,"codes":["12","20"]},{"t0":354.263,"t1":362.347,"chapter":"04","film":"NEVERMORE","title":"Wheels of Progress","year":1950,"codes":["12","20"]},{"t0":362.347,"t1":371.519,"chapter":"04","film":"NEVERMORE","title":"Bacteria: Friend and Foe","year":"","codes":["27","37"]},{"t0":371.519,"t1":380.138,"chapter":"04","film":"NEVERMORE","title":"Who's Out There?","year":1975,"codes":["6","34b"]},{"t0":380.138,"t1":389.561,"chapter":"04","film":"NEVERMORE","title":"Moonwalk One, ca. 1970","year":1970,"codes":["6","34b"]},{"t0":389.561,"t1":398.638,"chapter":"04","film":"NEVERMORE","title":"ANTARTICA, 1939 - 1941","year":1939,"codes":["10","8"]},{"t0":398.638,"t1":405.908,"chapter":"04","film":"NEVERMORE","title":"Wording standbeeld van stadhouder Willem III","year":1921,"codes":["41","15"]},{"t0":405.908,"t1":413.872,"chapter":"04","film":"NEVERMORE","title":"EVOLUTION OF THE OIL INDUSTRY, THE","year":1934,"codes":["41","15"]},{"t0":413.872,"t1":422.184,"chapter":"04","film":"NEVERMORE","title":"Moonwalk One, ca. 1970","year":1970,"codes":["41","15"]},{"t0":422.184,"t1":428.385,"chapter":"05","film":"BLOODLINES","title":"Indië-materiaal van Willy Mullens","year":1926,"codes":["5","42"]},{"t0":428.385,"t1":434.434,"chapter":"05","film":"BLOODLINES","title":"[Amateur film: Parade of Krewe of Rex, New Orleans, February 25, 1941]","year":1941,"codes":["5","42"]},{"t0":434.434,"t1":441.504,"chapter":"05","film":"BLOODLINES","title":"Beginning to Date","year":1953,"codes":["5","42"]},{"t0":441.504,"t1":449.809,"chapter":"05","film":"BLOODLINES","title":"Moonwalk One, ca. 1970","year":1970,"codes":["5","42"]},{"t0":449.809,"t1":457.201,"chapter":"05","film":"BLOODLINES","title":"ANTARTICA, 1939 - 1941","year":1939,"codes":["5","42"]},{"t0":457.201,"t1":465.184,"chapter":"05","film":"BLOODLINES","title":"Appreciating Our Parents","year":1950,"codes":["19","37"]},{"t0":465.184,"t1":471.133,"chapter":"05","film":"BLOODLINES","title":"De Joodsche invalide","year":1939,"codes":["19","37"]},{"t0":471.133,"t1":477.934,"chapter":"05","film":"BLOODLINES","title":"Looking Ahead Through Plexiglas A","year":"","codes":["19","37"]},{"t0":477.934,"t1":485.599,"chapter":"05","film":"BLOODLINES","title":"Muller en co n.v. Rotterdam","year":1928,"codes":["13","29"]},{"t0":485.599,"t1":493.184,"chapter":"05","film":"BLOODLINES","title":"San Francisco Earthquake and Fire, April 18, 1906","year":1906,"codes":["13","29"]},{"t0":493.184,"t1":503.501,"chapter":"05","film":"BLOODLINES","title":"Moonwalk One, ca. 1970","year":1970,"codes":["33","43"]},{"t0":503.501,"t1":513.212,"chapter":"05","film":"BLOODLINES","title":"Towers, The","year":1957,"codes":["33","43"]},{"t0":513.212,"t1":523.61,"chapter":"06","film":"RESURRECTING ATLANTIS","title":"The Middleton Family at the New York World's Fair","year":"","codes":["16","19"]},{"t0":523.61,"t1":533.712,"chapter":"06","film":"RESURRECTING ATLANTIS","title":"Miss Clark Introduces Panorama","year":1960,"codes":["16","19"]},{"t0":533.712,"t1":542.697,"chapter":"06","film":"RESURRECTING ATLANTIS","title":"[Amateur film: San Francisco]","year":1940,"codes":["16","19"]},{"t0":542.697,"t1":552.587,"chapter":"06","film":"RESURRECTING ATLANTIS","title":"Friendship Seven","year":1962,"codes":["13","2"]},{"t0":552.587,"t1":560.042,"chapter":"06","film":"RESURRECTING ATLANTIS","title":"Volkshuisvesting","year":1922,"codes":["13","2"]},{"t0":560.042,"t1":568.212,"chapter":"06","film":"RESURRECTING ATLANTIS","title":"Oud-Amsterdam","year":1923,"codes":["13","2"]},{"t0":568.212,"t1":579.663,"chapter":"06","film":"RESURRECTING ATLANTIS","title":"Weesp","year":1928,"codes":["13","2"]},{"t0":579.663,"t1":590.212,"chapter":"06","film":"RESURRECTING ATLANTIS","title":"'Till It Helps!","year":1959,"codes":["13","2"]},{"t0":590.212,"t1":597.031,"chapter":"06","film":"RESURRECTING ATLANTIS","title":"Moonwalk One, ca. 1970","year":1970,"codes":["34a","34b"]},{"t0":597.031,"t1":602.712,"chapter":"06","film":"RESURRECTING ATLANTIS","title":"Amateur Film Medicus09a","year":"","codes":["34a","34b"]},{"t0":602.712,"t1":612.96,"chapter":"06","film":"RESURRECTING ATLANTIS","title":"Third Avenue El","year":"","codes":["34a","34b"]},{"t0":612.96,"t1":623.454,"chapter":"06","film":"RESURRECTING ATLANTIS","title":"Gouda","year":1923,"codes":["34a","34b"]},{"t0":623.462,"t1":631.374,"chapter":"07","film":"DJ TURN ME UP","title":"NASA Searches for Life from the Moon in Recently Rediscovered Historic Footage","year":1969,"codes":["17","34b"]},{"t0":631.374,"t1":639.454,"chapter":"07","film":"DJ TURN ME UP","title":"Moonwalk One, ca. 1970","year":1970,"codes":["17","34b"]},{"t0":639.454,"t1":646.304,"chapter":"07","film":"DJ TURN ME UP","title":"Spider Engineers","year":1956,"codes":["17","34b"]},{"t0":646.304,"t1":653.579,"chapter":"07","film":"DJ TURN ME UP","title":"Schedadxw: (pronounced cha-da-duch)","year":1987,"codes":["17","34b"]},{"t0":653.579,"t1":660.167,"chapter":"07","film":"DJ TURN ME UP","title":"SPACE AGE RAILROAD","year":1969,"codes":["17","34b"]},{"t0":660.167,"t1":667.704,"chapter":"07","film":"DJ TURN ME UP","title":"Moonwalk One, ca. 1970","year":1970,"codes":["4","5","42"]},{"t0":667.704,"t1":676.258,"chapter":"07","film":"DJ TURN ME UP","title":"The Middleton Family at the New York World's Fair","year":"","codes":["4","5","42"]},{"t0":676.258,"t1":684.579,"chapter":"07","film":"DJ TURN ME UP","title":"Dating: Do's and Don'ts","year":1949,"codes":["4","5","42"]},{"t0":684.579,"t1":691.026,"chapter":"07","film":"DJ TURN ME UP","title":"Garden Wise (Pt 1)","year":"","codes":["4","5","42"]},{"t0":691.026,"t1":698.704,"chapter":"07","film":"DJ TURN ME UP","title":"Amateur Film Northwest","year":"","codes":["4","5","42"]},{"t0":698.704,"t1":705.144,"chapter":"07","film":"DJ TURN ME UP","title":"Friendship Seven","year":1962,"codes":["4","5","42"]},{"t0":705.144,"t1":712.829,"chapter":"07","film":"DJ TURN ME UP","title":"Moonwalk One, ca. 1970","year":1970,"codes":["33","16","31"]},{"t0":712.829,"t1":721.862,"chapter":"07","film":"DJ TURN ME UP","title":"De Joodsche invalide","year":1939,"codes":["33","16","31"]},{"t0":721.862,"t1":732.136,"chapter":"07","film":"DJ TURN ME UP","title":"Mailboot 'Jan Pieterszoon Coen' vertrekt naar Indië","year":1922,"codes":["33","16","31"]},{"t0":732.136,"t1":740.902,"chapter":"08","film":"NEWLY SINGLE","title":"Under Western Stars","year":"","codes":["5","7"]},{"t0":740.902,"t1":750.136,"chapter":"08","film":"NEWLY SINGLE","title":"The Great Train Robbery","year":1903,"codes":["5","7"]},{"t0":750.136,"t1":756.947,"chapter":"08","film":"NEWLY SINGLE","title":"Kinderen naar buiten","year":1935,"codes":["5","7"]},{"t0":756.947,"t1":763.261,"chapter":"08","film":"NEWLY SINGLE","title":"De graal pinksterzegen","year":1932,"codes":["35","36"]},{"t0":763.261,"t1":769.231,"chapter":"08","film":"NEWLY SINGLE","title":"Vertrek mr. B. Fock als gouverneur Nederlands-Indië","year":1921,"codes":["35","36"]},{"t0":769.231,"t1":776.261,"chapter":"08","film":"NEWLY SINGLE","title":"De Joodsche invalide","year":1939,"codes":["35","36"]},{"t0":776.261,"t1":782.327,"chapter":"08","film":"NEWLY SINGLE","title":"Friendship Seven","year":1962,"codes":["43","3"]},{"t0":782.327,"t1":789.261,"chapter":"08","film":"NEWLY SINGLE","title":"ALASKAN EARTHQUAKE","year":1966,"codes":["43","3"]},{"t0":789.261,"t1":796.073,"chapter":"08","film":"NEWLY SINGLE","title":"South Dakota Saga (Part II)","year":1940,"codes":["43","3"]},{"t0":796.073,"t1":802.261,"chapter":"08","film":"NEWLY SINGLE","title":"Moonwalk One, ca. 1970","year":1970,"codes":["43","3"]},{"t0":802.261,"t1":808.821,"chapter":"08","film":"NEWLY SINGLE","title":"Master Hands","year":"","codes":["17","9"]},{"t0":808.821,"t1":815.261,"chapter":"08","film":"NEWLY SINGLE","title":"Zuurkoolfabricage","year":1918,"codes":["17","9"]},{"t0":815.261,"t1":824.239,"chapter":"08","film":"NEWLY SINGLE","title":"Eagle Has Landed: The Flight of Apollo 11","year":1969,"codes":["36","27"]},{"t0":824.239,"t1":833.385,"chapter":"08","film":"NEWLY SINGLE","title":"Third Avenue El","year":"","codes":["36","27"]},{"t0":833.386,"t1":843.442,"chapter":"09","film":"YET, HEARD","title":"Schedadxw: (pronounced cha-da-duch)","year":1987,"codes":["34a","20"]},{"t0":843.442,"t1":854.26,"chapter":"09","film":"YET, HEARD","title":"Delft","year":1923,"codes":["11","12"]},{"t0":854.26,"t1":864.711,"chapter":"09","film":"YET, HEARD","title":"Garden Wise (Pt 1)","year":"","codes":["29","38"]},{"t0":864.711,"t1":874.01,"chapter":"09","film":"YET, HEARD","title":"Moonwalk One, ca. 1970","year":1970,"codes":["22","33"]},{"t0":874.01,"t1":882.289,"chapter":"09","film":"YET, HEARD","title":"Town and the Telephone, The","year":1950,"codes":["22","33"]},{"t0":882.289,"t1":889.649,"chapter":"09","film":"YET, HEARD","title":"They Call It All-States","year":1950,"codes":["38","35"]},{"t0":889.649,"t1":897.135,"chapter":"09","film":"YET, HEARD","title":"Duck and Cover","year":1951,"codes":["38","35"]},{"t0":897.135,"t1":906.832,"chapter":"09","film":"YET, HEARD","title":"Manhattan Waterfront","year":"","codes":["39","36"]},{"t0":906.832,"t1":916.885,"chapter":"09","film":"YET, HEARD","title":"Dordrecht","year":1926,"codes":["39","36"]},{"t0":916.885,"t1":924.688,"chapter":"09","film":"YET, HEARD","title":"Boy in Court","year":1940,"codes":["29","30"]},{"t0":924.688,"t1":933.385,"chapter":"09","film":"YET, HEARD","title":"Duck and Cover","year":1951,"codes":["29","30"]},{"t0":933.385,"t1":941.662,"chapter":"09","film":"YET, HEARD","title":"Stadsuitbreidingen Den Haag","year":1925,"codes":["39","42"]},{"t0":941.662,"t1":950.937,"chapter":"09","film":"YET, HEARD","title":"Zaandam","year":1921,"codes":["39","42"]},{"t0":950.937,"t1":959.031,"chapter":"10","film":"MAGIC RIDE","title":"Industries of the United States: Steel - The Hardest Metal in the World","year":"","codes":["36","32"]},{"t0":959.031,"t1":968.062,"chapter":"10","film":"MAGIC RIDE","title":"Master Hands","year":"","codes":["36","32"]},{"t0":968.062,"t1":976.701,"chapter":"10","film":"MAGIC RIDE","title":"Your Permit to Drive","year":1951,"codes":["8","10"]},{"t0":976.701,"t1":986.062,"chapter":"10","film":"MAGIC RIDE","title":"Speaking of Rubber (Part II)","year":1951,"codes":["1","12"]},{"t0":986.062,"t1":993.698,"chapter":"10","film":"MAGIC RIDE","title":"AUTOMOBILE ECONOMY TEST, ca. 1938","year":"","codes":["1","12"]},{"t0":993.698,"t1":1001.062,"chapter":"10","film":"MAGIC RIDE","title":"Cancer","year":"","codes":["1","12"]},{"t0":1001.062,"t1":1012.065,"chapter":"10","film":"MAGIC RIDE","title":"San Francisco Earthquake Aftermath, Part 1","year":1906,"codes":["1","12"]},{"t0":1012.065,"t1":1021.937,"chapter":"10","film":"MAGIC RIDE","title":"South Chile","year":1945,"codes":["32","27"]},{"t0":1021.937,"t1":1029.968,"chapter":"10","film":"MAGIC RIDE","title":"Show 'Em the Road (Part II)","year":1954,"codes":["32","27"]},{"t0":1029.968,"t1":1036.937,"chapter":"10","film":"MAGIC RIDE","title":"Scatter radar: Space research from the ground","year":1963,"codes":["12","34b"]},{"t0":1036.937,"t1":1046.338,"chapter":"10","film":"MAGIC RIDE","title":"Indisch allerlei","year":1920,"codes":["12","34b"]},{"t0":1046.338,"t1":1056.659,"chapter":"10","film":"MAGIC RIDE","title":"SPACE AGE RAILROAD","year":1969,"codes":["12","34b"]},{"t0":1056.687,"t1":1067.305,"chapter":"11","film":"NEW DAY","title":"Moonwalk One, ca. 1970","year":1970,"codes":["28","31"]},{"t0":1067.305,"t1":1077.284,"chapter":"11","film":"NEW DAY","title":"Scatter radar: Space research from the ground","year":1963,"codes":["34a","34b"]},{"t0":1077.284,"t1":1086.137,"chapter":"11","film":"NEW DAY","title":"Stapelloopen stoomschip Slamat","year":1923,"codes":["34a","34b"]},{"t0":1086.137,"t1":1095.659,"chapter":"11","film":"NEW DAY","title":"Alice In Wonderland","year":1915,"codes":["34a","34b"]},{"t0":1095.659,"t1":1104.341,"chapter":"11","film":"NEW DAY","title":"Moonwalk One, ca. 1970","year":1970,"codes":["37","19"]},{"t0":1104.341,"t1":1114.034,"chapter":"11","film":"NEW DAY","title":"Another Suburban Sky - May 2007 Another Suburban Sky","year":2007,"codes":["37","19"]},{"t0":1114.034,"t1":1121.059,"chapter":"11","film":"NEW DAY","title":"Powering One Corner of the World","year":1987,"codes":["37","19"]},{"t0":1121.059,"t1":1129.284,"chapter":"11","film":"NEW DAY","title":"Taiwan","year":1960,"codes":["37","19"]},{"t0":1129.284,"t1":1138.033,"chapter":"11","film":"NEW DAY","title":"Moonwalk One, ca. 1970","year":1970,"codes":["44","33"]},{"t0":1138.033,"t1":1147.659,"chapter":"11","film":"NEW DAY","title":"Middle America","year":1953,"codes":["13","21"]},{"t0":1147.659,"t1":1157.375,"chapter":"11","film":"NEW DAY","title":"No Time for Ugliness (Part I)","year":1965,"codes":["13","21"]},{"t0":1157.375,"t1":1168.019,"chapter":"11","film":"NEW DAY","title":"St. John Virgin Islands National park","year":1990,"codes":["13","21"]},{"t0":1168.034,"t1":1177.159,"chapter":"12","film":"REUNION","title":"Under Western Stars","year":"","codes":["5","42"]},{"t0":1177.159,"t1":1185.144,"chapter":"12","film":"REUNION","title":"Kinderen naar buiten","year":1935,"codes":["5","42"]},{"t0":1185.144,"t1":1192.089,"chapter":"12","film":"REUNION","title":"Uitstapje naar de Kager-plassen","year":1922,"codes":["5","42"]},{"t0":1192.089,"t1":1199.519,"chapter":"12","film":"REUNION","title":"Opening tramlijn naar Wassenaar","year":1923,"codes":["5","42"]},{"t0":1199.519,"t1":1211.519,"chapter":"12","film":"REUNION","title":"Stemmen verkiezingen","year":1922,"codes":["17","18","39"]},{"t0":1211.519,"t1":1218.839,"chapter":"12","film":"REUNION","title":"De Joodsche invalide","year":1939,"codes":["17","18","39"]},{"t0":1218.839,"t1":1225.894,"chapter":"12","film":"REUNION","title":"All My Babies","year":1953,"codes":["17","18","39"]},{"t0":1225.894,"t1":1234.86,"chapter":"12","film":"REUNION","title":"Kinderen naar buiten","year":1935,"codes":["17","18","39"]},{"t0":1234.86,"t1":1243.003,"chapter":"12","film":"REUNION","title":"Duck and Cover","year":1951,"codes":["17","18","39"]},{"t0":1243.019,"t1":1253.645,"chapter":"13","film":"HOW TO WIN MY HEART","title":"Park Conscious","year":1938,"codes":["12","13"]},{"t0":1253.645,"t1":1263.503,"chapter":"13","film":"HOW TO WIN MY HEART","title":"Ramp sleepboot 'De Schelde' te Hoek van Holland","year":1925,"codes":["12","13"]},{"t0":1263.503,"t1":1270.782,"chapter":"13","film":"HOW TO WIN MY HEART","title":"Family Life","year":1949,"codes":["1","4"]},{"t0":1270.782,"t1":1279.128,"chapter":"13","film":"HOW TO WIN MY HEART","title":"California Picture Book","year":1946,"codes":["1","4"]},{"t0":1279.128,"t1":1287.407,"chapter":"13","film":"HOW TO WIN MY HEART","title":"All My Babies","year":1953,"codes":["27","19"]},{"t0":1287.407,"t1":1294.753,"chapter":"13","film":"HOW TO WIN MY HEART","title":"Winter in Den haag / IJs in Den Haag","year":1922,"codes":["21","42"]},{"t0":1294.753,"t1":1304.358,"chapter":"13","film":"HOW TO WIN MY HEART","title":"Kinderen naar buiten","year":1935,"codes":["21","42"]},{"t0":1304.358,"t1":1313.503,"chapter":"13","film":"HOW TO WIN MY HEART","title":"California Picture Book","year":1946,"codes":["42","33"]},{"t0":1313.503,"t1":1322.934,"chapter":"13","film":"HOW TO WIN MY HEART","title":"Vertrek mr. B. Fock als gouverneur Nederlands-Indië","year":1921,"codes":["42","33"]},{"t0":1322.934,"t1":1332.253,"chapter":"13","film":"HOW TO WIN MY HEART","title":"Amateur Film Northwest","year":"","codes":["37","27"]},{"t0":1332.253,"t1":1342.183,"chapter":"13","film":"HOW TO WIN MY HEART","title":"Gardening","year":1940,"codes":["37","27"]},{"t0":1342.183,"t1":1352.982,"chapter":"13","film":"HOW TO WIN MY HEART","title":"All My Babies","year":1953,"codes":["41","23"]},{"t0":1353.003,"t1":1362.338,"chapter":"14","film":"HOT MINUTE","title":"Muller en co n.v. Rotterdam","year":1928,"codes":["6","27"]},{"t0":1362.338,"t1":1370.857,"chapter":"14","film":"HOT MINUTE","title":"DEMOCRACY IN EDUCATION, ca. 1919","year":"","codes":["6","27"]},{"t0":1370.857,"t1":1381.732,"chapter":"14","film":"HOT MINUTE","title":"Vertrek mr. B. Fock als gouverneur Nederlands-Indië","year":1921,"codes":["41","34a"]},{"t0":1381.732,"t1":1390.357,"chapter":"14","film":"HOT MINUTE","title":"Master Hands","year":"","codes":["40","44"]},{"t0":1390.357,"t1":1398.282,"chapter":"14","film":"HOT MINUTE","title":"Let's Go To The Movies","year":1948,"codes":["40","44"]},{"t0":1398.282,"t1":1405.482,"chapter":"14","film":"HOT MINUTE","title":"Care of the Hair and Nails","year":1951,"codes":["33","27"]},{"t0":1405.482,"t1":1414.107,"chapter":"14","film":"HOT MINUTE","title":"Meet Your Federal Government","year":1946,"codes":["33","27"]},{"t0":1414.107,"t1":1420.318,"chapter":"14","film":"HOT MINUTE","title":"Kinderen naar buiten","year":1935,"codes":["31","30"]},{"t0":1420.318,"t1":1427.107,"chapter":"14","film":"HOT MINUTE","title":"Under Western Stars","year":"","codes":["31","30"]},{"t0":1427.107,"t1":1433.043,"chapter":"14","film":"HOT MINUTE","title":"Door to Heaven, The","year":1941,"codes":["32","44"]},{"t0":1433.043,"t1":1440.072,"chapter":"14","film":"HOT MINUTE","title":"Stemmen verkiezingen","year":1922,"codes":["32","44"]}]
+;
+const FILM_URL="https://github.com/hartswf0/cineosis-lab/releases/download/wygwyl-v1/wygwyl-suite.mp4";
+const FILM_END=PATCHES.at(-1).t1;
+const $=s=>document.querySelector(s), clamp=(x,a,b)=>Math.min(b,Math.max(a,x)), TAU=Math.PI*2;
+// Film source: at(P,t) is the upper-bound binary search. Original code, names retained.
+const at=(P,t)=>{let lo=0,hi=P.length-1;while(lo<hi){const m=(lo+hi+1)>>1;if(P[m].t0<=t)lo=m;else hi=m-1}return lo};
+const clockText=t=>{const s=Math.max(0,Math.floor(t));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
+// Original railway worldPosToGrid, adapted to test cell centers (45m, 5m).
+function worldPosToGrid(worldX,worldZ){const gridSize=45,cellSize=5;const cellX=Math.floor((worldX+gridSize/2)/cellSize),cellZ=Math.floor((worldZ+gridSize/2)/cellSize);const col=clamp(cellX,0,8),row=clamp(cellZ,0,8);return {row,col,index:row*9+col}}
+// Exact terrain height expression from field source.
+function heightAt(x,z){const base=Math.sin(x*.075)*.34+Math.cos(z*.085)*.28+Math.sin((x+z)*.04)*.22;const commonsFlatten=Math.max(0,1-Math.hypot(x,z)/15);return base*(1-commonsFlatten*.85)}
+const gridRoute=[];for(let i=0;i<9;i++)gridRoute.push([i,i]);for(let i=7;i>=0;i--)gridRoute.push([8,i]);for(let i=7;i>=1;i--)gridRoute.push([i,0]);
+const railwayEntities=[{row:2,col:2,label:"Reach the Station",type:"Goal"},{row:4,col:4,label:"Bridge Out",type:"Obstacle"},{row:6,col:6,label:"Station Master",type:"Entity"},{row:7,col:7,label:"Repair Kit",type:"Solution"}];
+const fieldRoute=[[-38,-34],[-30,-24],[-18,-6],[-6,5],[6,2],[15,12],[26,5],[28,-22],[-38,-34]];
+const fieldPathExtras=[[[-30,-24],[-25,-16]],[[-6,5],[0,0]],[[6,2],[22,-5]],[[15,12],[14,23]],[[-6,5],[-14,26]]];
+const fieldNames=["Boundary","School path","Western approach","Commons approach","Commons crossing","Institution path","Eastern approach","Sensor path","Boundary return"];
+const fieldSensors=[[-12,-7],[10,-7],[29,-15],[5,16],[-24,14],[-4,27]];
+const buildingInfo=[[-25,-16,"School", "#b0a671"],[0,0,"Commons","#8e789a"],[22,-5,"Lab","#7caa92"],[14,23,"Chamber","#8e8479"],[-14,26,"Normalization","#a5856b"]];
+const hostDefs=[
+ {id:"rail",title:"Railway",source:"The Fork",url:"https://hartswf0.github.io/the-fork/RAILWAY%20GAME/railway-full-integration.html",gene:"encounter",end:gridRoute.length-.001,rate:1.35,unit:"cell"},
+ {id:"film",title:"Montage",source:"WYGWYL",url:"https://hartswf0.github.io/cineosis-lab/lab/wygwyl.html",gene:"cut",end:FILM_END-.05,rate:1,unit:"second"},
+ {id:"field",title:"Fieldwork",source:"Unsettled Atlas",url:"https://hartswf0.github.io/unsettled-atlas/field-of-unsettled-coordinates-mobile-time-map.html",gene:"trace",end:fieldRoute.length-1,rate:.42,unit:"path"}
+];
+const genes={
+ encounter:{name:"Encounter latch",origin:"railway",action:"Re-arm latch",intent:"pause on a new occupied landmark"},
+ cut:{name:"Cut forward",origin:"montage",action:"Jump next "+String.fromCharCode(8594),intent:"seek next ordered landmark"},
+ trace:{name:"Situated trace",origin:"fieldwork",action:"Stamp observation",intent:"place a time-stamped marker"}
+};
+const states=Object.fromEntries(hostDefs.map(d=>[d.id,{...d,t:0,playing:false,latch:false,priorKey:null,lastLandmark:null,events:[],stops:0,messages:"At origin",activeMs:0,media:"shot clock"}]));
+const host=id=>states[id];
+const formatPlace=h=>{
+ if(h.id==="rail"){let i=Math.min(gridRoute.length-1,Math.floor(h.t)),p=gridRoute[i];return "cell "+p[0]+","+p[1]}
+ if(h.id==="film")return "shot "+(at(PATCHES,h.t)+1)+"/"+PATCHES.length;
+ return fieldNames[Math.min(fieldNames.length-1,Math.floor(h.t))];
+};
+function point(h){
+ if(h.id==="rail"){let n=Math.floor(h.t)%gridRoute.length,f=h.t-Math.floor(h.t),a=gridRoute[n],b=gridRoute[(n+1)%gridRoute.length];return [a[1]+(b[1]-a[1])*f,a[0]+(b[0]-a[0])*f]}
+ if(h.id==="field"){let i=Math.min(fieldRoute.length-2,Math.floor(h.t)),f=Math.min(1,h.t-i),a=fieldRoute[i],b=fieldRoute[i+1];return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]}
+ return [h.t,0];
+}
+function occupancy(h){
+ if(h.id==="film"){const i=at(PATCHES,h.t);return {key:"shot-"+i,label:"Shot "+(i+1)+" · "+PATCHES[i].title}}
+ if(h.id==="rail"){const [x,z]=point(h),g=worldPosToGrid(x*5-20,z*5-20);const e=railwayEntities.find(e=>g.row===e.row&&g.col===e.col);return e?{key:e.row+","+e.col,label:e.label}:null}
+ const index=fieldRoute.findIndex((p,i)=>Math.abs(h.t-i)<.15);return index>=0?{key:"point-"+index,label:fieldNames[index]}:null;
+}
+function landmarks(h){
+ if(h.id==="film")return PATCHES.map((p,i)=>({t0:p.t0,label:"Shot "+(i+1)}));
+ if(h.id==="rail")return railwayEntities.map(e=>({t0:gridRoute.findIndex(p=>p[0]===e.row&&p[1]===e.col),label:e.label})).sort((a,b)=>a.t0-b.t0);
+ return fieldRoute.map((p,i)=>({t0:i,label:fieldNames[i]}));
+}
+let identityMode=false;
+// Two latch variants share the same dispatcher. Literal source loses identity when both adjacent landmarks remain occupied.
+function latchEvent(memory,occupant,mode){
+ const key=occupant?.key??null;let fired=false;
+ if(mode){if(key!==null&&memory.priorKey!==key)fired=true;memory.priorKey=key;memory.latch=key!==null}
+ else {if(key!==null&&!memory.latch){memory.latch=true;fired=true}else if(key===null&&memory.latch){memory.latch=false}memory.priorKey=key}
+ return fired;
+}
+function baseline(h){const e=occupancy(h);h.priorKey=e?.key??null;h.latch=!!e;h.lastLandmark=e?.key??null}
+let notifiedTimer;
+function notify(s){$("#notice").textContent=s;clearTimeout(notifiedTimer)}
+let mediaWanted=false,mediaFailed=false,mediaReady=false,mediaStarting=false;
+const v=$("#nativeVideo");
+function stop(h){h.playing=false;if(h.id==="film"&&mediaReady)v.pause()}
+function start(h){h.playing=true;if(h.id==="film"&&mediaReady){v.play().catch(e=>{h.media="Video play refused; shot clock";mediaReady=false;mediaFailed=true;notify("Native video play failed; source shot clock remains available.")})}else if(h.id==="film"&&mediaWanted&&!mediaFailed&&!mediaReady)v.play().catch(()=>{})}
+function record(h,label){const ev={t:h.t,elapsed:h.activeMs,place:formatPlace(h),label};h.events.unshift(ev);h.events=h.events.slice(0,18);h.messages="Stamped "+label;return ev}
+function process(h,why){
+ const occ=occupancy(h), key=occ?.key??null;
+ if(h.gene==="encounter"){
+  if(latchEvent(h,occ,identityMode)){h.stops++;stop(h);h.messages="Encounter · "+occ.label;notify(h.title+" halted: "+occ.label+" ("+(identityMode?"identity":"boolean")+" latch).")}
+ }else if(h.gene==="trace"&&key!==null&&key!==h.lastLandmark){record(h,occ.label)} 
+ h.lastLandmark=key;
+}
+function setPos(h,t,why="seek",sync=true){
+ h.t=clamp(t,0,h.end); if(h.id==="film"&&mediaReady&&sync){try{v.currentTime=h.t}catch{}}
+ process(h,why);renderHost(h)
+}
+function stepNative(h,delta=1){h.messages="Native "+(h.id==="film"?"seek":"move");setPos(h,h.t+(h.id==="field"?delta*.22:delta),"native");notify(h.title+" native control moved "+formatPlace(h))}
+function express(h){
+ if(h.gene==="cut"){
+  const L=landmarks(h);let i=h.t<L[0].t0-.05?0:at(L,h.t+.05)+1;if(i>=L.length)i=0;const t=L[i].t0+.002;
+  h.messages="Cut → "+L[i].label;setPos(h,t,"gene cut");notify("Cut forward now traverses "+h.title.toLowerCase()+" landmarks.")
+ } else if(h.gene==="trace"){record(h,"Manual observation");notify("Trace deposited in "+h.title.toLowerCase()+".")}
+ else{h.latch=false;h.priorKey=null;h.messages="Encounter latch re-armed";notify("Encounter latch re-armed in "+h.title.toLowerCase()+".")}
+ renderHost(h)
+}
+function modePatch(on){identityMode=on;$("#literal").setAttribute("aria-pressed",String(!on));$("#repair").setAttribute("aria-pressed",String(on));Object.values(states).forEach(baseline);notify((on?"Identity":"Boolean")+" latch installed wherever Encounter is seated.");}
+$("#literal").onclick=()=>modePatch(false);$("#repair").onclick=()=>modePatch(true);
+function compareLatch(mode){const mem={latch:false,priorKey:null};return [{key:"A"},{key:"A"},{key:"B"},{key:"B"}].map(x=>latchEvent(mem,x,mode)).filter(Boolean).length}
+$("#test").onclick=()=>{const actual=compareLatch(identityMode);$("#proofResult").textContent=actual+" encounter"+(actual===1?"":"s")+" / 2 expected · "+(actual===2?"two identities retained":"B was lost; no empty interval")};
+function loadVideo(){
+ const h=host("film");if(mediaWanted&&!mediaFailed){if(mediaReady){mediaReady=false;mediaWanted=false;v.pause();v.removeAttribute("src");v.load();h.media="Shot clock";notify("Native film unloaded; shot clock active.");renderHost(h)}return}
+ mediaWanted=true;mediaFailed=false;mediaStarting=true;h.media="Loading the release…";v.src=FILM_URL;v.load();notify("Loading verified WYGWYL suite release. Shot clock remains operable.");renderHost(h)
+}
+v.addEventListener("loadedmetadata",()=>{if(!mediaWanted)return;mediaReady=true;mediaStarting=false;const h=host("film");h.media="Native film";v.currentTime=clamp(h.t,0,Math.min(h.end,v.duration-.05));if(h.playing)v.play().catch(()=>{h.playing=false;h.messages="Tap Run to play"});notify("Native WYGWYL media loaded; decoded frames feed the brick mosaic.");renderHost(h)});
+v.addEventListener("error",()=>{if(!mediaWanted)return;mediaFailed=true;mediaStarting=false;mediaReady=false;host("film").media="Media unavailable · shot clock";notify("Release could not decode here. The real shot manifest remains playable as a clock.");renderHost(host("film"))});
+v.addEventListener("ended",()=>stop(host("film")));
+v.addEventListener("seeked",()=>{if(!mediaReady)return;const h=host("film");h.t=clamp(v.currentTime,0,h.end);process(h,"video seek");renderHost(h)});
+const hostUI={};
+for(const d of hostDefs){
+ const el=document.createElement("section");el.className="habitat";el.dataset.host=d.id;
+ el.innerHTML='<div class="nameplate"><h2>'+d.title+'</h2><a href="'+d.url+'" target="_blank" rel="noopener">'+d.source+' ↗</a></div><div class="canvas-wrap"><canvas class="world" width="480" height="344" aria-label="'+d.title+' brick habitat" role="img"></canvas></div><div class="details"><span class="status"></span><span class="readout"></span></div><div class="controls"><button class="brick-control run">Run</button><button class="brick-control prev" aria-label="'+d.title+' move backward">←<small>native</small></button><button class="brick-control next" aria-label="'+d.title+' move forward">→<small>native</small></button>'+(d.id==="film"?'<button class="brick-control media">Load film<small>native source</small></button>':'<button class="brick-control origin">Origin<small>reset position</small></button>')+'</div><div class="deck"><div class="socket" data-socket="'+d.id+'"></div><button class="express"></button></div><div class="trace-line" aria-live="polite"></div>';
+ $("#grove").append(el);
+ const ui={el,canvas:el.querySelector("canvas"),ctx:el.querySelector("canvas").getContext("2d",{alpha:false}),readout:el.querySelector(".readout"),status:el.querySelector(".status"),run:el.querySelector(".run"),deck:el.querySelector(".deck"),socket:el.querySelector(".socket"),express:el.querySelector(".express"),trace:el.querySelector(".trace-line"),media:el.querySelector(".media")};hostUI[d.id]=ui;
+ ui.run.onclick=()=>{let h=host(d.id);h.playing?stop(h):start(h);renderHost(h)};
+ el.querySelector(".prev").onclick=()=>stepNative(host(d.id),-1);
+ el.querySelector(".next").onclick=()=>stepNative(host(d.id),1);
+ el.querySelector(".origin")?.addEventListener("click",()=>{const h=host(d.id);stop(h);h.t=0;baseline(h);h.messages="At origin";renderHost(h)});
+ if(ui.media)ui.media.onclick=loadVideo;
+ ui.express.onclick=()=>express(host(d.id));
+ ui.canvas.addEventListener("pointerdown",e=>{const h=host(d.id),r=ui.canvas.getBoundingClientRect(),x=(e.clientX-r.left)*480/r.width,y=(e.clientY-r.top)*344/r.height;
+  if(d.id==="film"&&y>=267&&y<=322){const fraction=clamp((x-20)/440,0,.9999);h.messages="Scrubbed source clock";setPos(h,fraction*h.end,"scrub")}
+  else if(d.id!=="film"){const i=pickPoint(h,x,y);if(i!==null){h.messages="Moved to landmark";setPos(h,i,"point")} }
+ });
+}
+let selected=null,drag=null; // Actual one-to-one permutation (transfer without cloning), per-host runtime context.
+function geneButton(h){
+ let b=document.createElement("button");b.className="gene";b.dataset.gene=h.gene;b.dataset.home=h.id;
+ b.setAttribute("aria-label","Lift "+genes[h.gene].name+" from "+h.title+" socket");b.innerHTML=genes[h.gene].name+'<small>from '+genes[h.gene].origin+'</small>';return b;
+}
+function seatAll(){for(const h of Object.values(states)){let s=hostUI[h.id].socket;s.replaceChildren(geneButton(h));s.classList.toggle("selected",selected===h.id);s.querySelector("button").setAttribute("aria-pressed",String(selected===h.id));renderHost(h)}}
+function markSelected(){for(const id in hostUI){const s=hostUI[id].socket;s.classList.toggle("selected",selected===id);s.querySelector("button")?.setAttribute("aria-pressed",String(selected===id))}}
+function swap(from,to){
+ if(from===to){selected=null;markSelected();return}
+ const a=host(from),b=host(to),nameA=genes[a.gene].name,nameB=genes[b.gene].name;
+ [a.gene,b.gene]=[b.gene,a.gene];[a,b].forEach(h=>{baseline(h);h.messages=genes[h.gene].name+" seated; state retained"});
+ selected=null;seatAll();notify(nameA+" → "+b.title+" · "+nameB+" → "+a.title+". Position, time and traces stayed with their hosts.")
+}
+let skipClickUntil=0;
+$("#grove").addEventListener("pointerdown",e=>{const b=e.target.closest(".gene");if(!b)return;e.preventDefault();b.setPointerCapture(e.pointerId);drag={from:b.dataset.home,x:e.clientX,y:e.clientY,b,id:e.pointerId,active:false}});
+$("#grove").addEventListener("pointermove",e=>{if(!drag||drag.id!==e.pointerId)return;const d=drag;if(!d.active&&Math.hypot(e.clientX-d.x,e.clientY-d.y)>8){d.active=true;const g=d.b.cloneNode(true);g.classList.add("ghost");g.setAttribute("aria-hidden","true");g.tabIndex=-1;document.body.append(g);d.ghost=g}
+ if(d.active){d.ghost.style.left=e.clientX+"px";d.ghost.style.top=e.clientY+"px";const target=document.elementFromPoint(e.clientX,e.clientY)?.closest(".socket");for(const ui of Object.values(hostUI))ui.socket.classList.toggle("drop",ui.socket===target)}
+});
+function endDrag(e,cancel=false){
+ if(!drag||drag.id!==e.pointerId)return;const d=drag;drag=null;d.ghost?.remove();for(const ui of Object.values(hostUI))ui.socket.classList.remove("drop");if(cancel)return;
+ skipClickUntil=performance.now()+350;
+ if(d.active){const target=document.elementFromPoint(e.clientX,e.clientY)?.closest(".socket");if(target)swap(d.from,target.dataset.socket);else{selected=d.from;markSelected();notify("Gene held. Tap another socket to seat it.")}}
+ else tap(d.from)
+}
+$("#grove").addEventListener("pointerup",e=>endDrag(e));$("#grove").addEventListener("pointercancel",e=>endDrag(e,true));
+function tap(id){if(selected!==null&&selected!==id){swap(selected,id);return}selected=selected===id?null:id;markSelected();notify(selected?genes[host(id).gene].name+" lifted. Tap another socket.":"Gene back at rest.")}
+$("#grove").addEventListener("click",e=>{const b=e.target.closest(".socket");if(!b||performance.now()<skipClickUntil)return;tap(b.dataset.socket)});
+function renderHost(h){
+ const ui=hostUI[h.id];if(!ui)return;
+ ui.run.textContent=h.playing?"Hold":"Run";ui.run.setAttribute("aria-label",h.title+(h.playing?" hold":" run"));
+ ui.express.textContent=genes[h.gene].action;ui.express.setAttribute("aria-label",h.title+" express "+genes[h.gene].name);
+ ui.status.textContent=h.messages;
+ const nativeInfo=h.id==="film"?(h.media+" · "+PATCHES[at(PATCHES,h.t)].title):formatPlace(h);
+ const little=document.createElement("small");little.textContent=nativeInfo;ui.status.append(little);
+ ui.readout.textContent=h.id==="film"?clockText(h.t)+"/"+clockText(FILM_END):h.id==="rail"?h.t.toFixed(1)+" / "+gridRoute.length.toString():h.t.toFixed(2)+" / 8";
+ let count=document.createElement("span");count.textContent=h.stops+" stops · "+h.events.length+" traces";ui.readout.append(count);
+ const key=h.events.length+":"+(h.events[0]?.elapsed??"null")+":"+(h.events[0]?.t??"null");
+ if(ui.trace.dataset.key!==key){ui.trace.dataset.key=key;ui.trace.replaceChildren();const last=h.events[0];h.events.slice().reverse().forEach(p=>{let b=document.createElement("span");b.className="bead";b.title=p.label+" at "+clockText(p.elapsed/1e3);ui.trace.append(b)});let t=document.createElement("span");t.textContent=last?clockText(last.elapsed/1000)+" · "+last.place:"No deposited traces";ui.trace.append(t)}
+ if(ui.media){ui.media.innerHTML=mediaReady?"Unload film<small>shot clock</small>":mediaStarting?"Loading…<small>release</small>":mediaFailed?"Retry film<small>release</small>":"Load film<small>native source</small>";ui.media.disabled=mediaStarting}
+}
+const shade=(hex,k)=>{const n=parseInt(hex.slice(1),16),v=[n>>16,(n>>8)&255,n&255].map(n=>clamp(Math.round(n*k),0,255));return "rgb("+v.join(",")+")"};
+function poly(ctx,xy,fill,stroke){ctx.beginPath();xy.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=.6;ctx.stroke()}}
+function iso(ctx,origin,unit,x,y,w,d,h,col,stu=true,z=0){
+ const p=(X,Y,Z)=>[origin[0]+(X-Y)*unit,origin[1]+(X+Y)*unit*.51-Z];const A=p(x,y,z+h),B=p(x+w,y,z+h),C=p(x+w,y+d,z+h),D=p(x,y+d,z+h),b=p(x+w,y,z),c=p(x+w,y+d,z),d0=p(x,y+d,z);
+ poly(ctx,[D,C,c,d0],shade(col,.60),"#17211f");poly(ctx,[B,C,c,b],shade(col,.77),"#17211f");poly(ctx,[A,B,C,D],col,shade(col,.88));
+ if(stu){const nx=Math.max(1,Math.ceil(w)),ny=Math.max(1,Math.ceil(d)); for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const C=p(x+(i+.5)*w/nx,y+(j+.5)*d/ny,z+h);ctx.beginPath();ctx.ellipse(C[0],C[1]+.85,unit*.28,unit*.13,0,0,TAU);ctx.fillStyle=shade(col,.54);ctx.fill();ctx.beginPath();ctx.ellipse(C[0],C[1]-1,unit*.26,unit*.12,0,0,TAU);ctx.fillStyle=shade(col,1.17);ctx.fill();}}
+}
+function text(ctx,s,x,y,color="#dce4c5",size=12,align="left"){ctx.fillStyle=color;ctx.font=size+"px ui-monospace, monospace";ctx.textAlign=align;ctx.fillText(s,x,y)}
+function ambient(ctx){const g=ctx.createLinearGradient(0,0,480,344);g.addColorStop(0,"#243a35");g.addColorStop(1,"#071e23");ctx.fillStyle=g;ctx.fillRect(0,0,480,344);ctx.strokeStyle="#93b7b20e";ctx.lineWidth=1;for(let i=0;i<50;i++){let y=(i*43)%350,x=(i*79)%470;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+21,y-3);ctx.stroke()}}
+const railOrigin=[240,65],railUnit=21;
+const fieldOrigin=[240,63],fieldUnit=11.9;
+function railPt(x,y,z=0){return [railOrigin[0]+(x-y)*railUnit,railOrigin[1]+(x+y)*railUnit*.51-z]}
+function fieldPt(x,z,ht=0){return [fieldOrigin[0]+((x+60)/8-(z+60)/8)*fieldUnit,fieldOrigin[1]+((x+60)/8+(z+60)/8)*fieldUnit*.51-ht]}
+function line(ctx,p,q,col,w){ctx.strokeStyle=col;ctx.lineWidth=w;ctx.lineCap="round";ctx.beginPath();ctx.moveTo(...p);ctx.lineTo(...q);ctx.stroke()}
+function drawRail(h,ctx){
+ ambient(ctx);iso(ctx,railOrigin,railUnit,-.4,-.4,9.8,9.8,13,"#b6a67a",false,-13);
+ const routeSet=new Set(gridRoute.map(p=>p.join(",")));
+ for(let r=0;r<9;r++)for(let c=0;c<9;c++){let t=routeSet.has(r+","+c),color=t?"#51584a":((r+c)%3===0?"#9d946e":"#888d6d");iso(ctx,railOrigin,railUnit,c,r,.97,.97,5,color,true)}
+ for(let i=1;i<=gridRoute.length;i++){let a=gridRoute[i-1],b=gridRoute[i%gridRoute.length],p=railPt(a[1]+.5,a[0]+.5,7),q=railPt(b[1]+.5,b[0]+.5,7);line(ctx,p,q,"#1a2c2b",9);line(ctx,p,q,"#b4b4a0",2.5)}
+ railwayEntities.forEach(e=>{let color=e.type==="Goal"?"#c1d385":e.type==="Obstacle"?"#bd6750":e.type==="Entity"?"#9cc1ad":"#e3c66d";iso(ctx,railOrigin,railUnit,e.col+.14,e.row+.14,.72,.72,16,color,true,5);let p=railPt(e.col+.5,e.row+.5,26);text(ctx,e.type.toUpperCase(),p[0],p[1]-3,"#efe4b9",8,"center")});
+ h.events.slice().reverse().forEach(e=>{const p=gridRoute[Math.min(gridRoute.length-1,Math.floor(e.t))];iso(ctx,railOrigin,railUnit,p[1]+.1,p[0]+.1,.35,.35,9,"#cfd98d",true,20)});
+ const [x,y]=point(h);iso(ctx,railOrigin,railUnit,x+.05,y+.05,.91,.91,10,"#273438",true,6);iso(ctx,railOrigin,railUnit,x+.11,y+.12,.78,.74,15,"#d48650",true,16);iso(ctx,railOrigin,railUnit,x+.22,y+.16,.35,.48,6,"#ebd19c",false,31);
+ text(ctx,"45 × 45m SOURCE GRID",16,22,"#d3c6a0",10);text(ctx,h.gene==="encounter"?(identityMode?"IDENTITY LATCH":"BOOLEAN LATCH"):"NATIVE MOVEMENT",465,22,"#c6d6c2",10,"right");
+ if(!h.playing&&h.messages.startsWith("Encounter")){let p=railPt(x+.5,y+.5,50);text(ctx,"HALT",p[0],p[1],"#ffd388",12,"center")}
+}
+const mini=document.createElement("canvas");mini.width=48;mini.height=26;const mctx=mini.getContext("2d");
+const chapColors=["#aea66e","#969365","#586f68","#75948b","#c4ae79","#7a9596","#a58b6d","#73908a","#9eac76","#bfa384","#79999a","#c29a69","#a8ad79","#ad9782"];
+function drawFilm(h,ctx){
+ ambient(ctx);
+ const current=at(PATCHES,h.t),p=PATCHES[current];
+ // Decoded native video is downsampled to a 48x26 grid; canvas is never read back, so no CORS pixel read required.
+ let isDecoded=mediaReady&&v.readyState>=2;ctx.fillStyle="#776e52";ctx.fillRect(18,28,444,224);ctx.fillStyle="#111e1b";ctx.fillRect(25,34,430,212);
+ if(isDecoded){try{mctx.drawImage(v,0,0,48,26);ctx.imageSmoothingEnabled=false;ctx.drawImage(mini,28,37,424,208);ctx.imageSmoothingEnabled=true;const cw=424/48,ch=208/26;
+  for(let row=0;row<26;row++)for(let col=0;col<48;col++){const xx=28+col*cw,yy=37+row*ch;ctx.strokeStyle="#1017105c";ctx.strokeRect(xx,yy,cw,ch);ctx.beginPath();ctx.ellipse(xx+cw/2,yy+ch*.44,cw*.24,ch*.19,0,0,TAU);ctx.fillStyle="#fff2d331";ctx.fill();ctx.strokeStyle="#171d1a46";ctx.stroke()}
+ }catch{isDecoded=false}}
+ if(!isDecoded){ // Real shot metadata, not invented movie images: patch duration / chapter / codes rendered as plates.
+   const n=18,start=clamp(current-8,0,PATCHES.length-n),sizeX=424/9,sizeY=84;
+   for(let i=0;i<n;i++){let q=PATCHES[start+i],x=28+(i%9)*sizeX,y=37+Math.floor(i/9)*sizeY,sel=start+i===current,col=chapColors[(+q.chapter-1)%14];ctx.fillStyle=shade(col,.55);ctx.fillRect(x+2,y+2,sizeX-5,sizeY-5);ctx.fillStyle=col;ctx.fillRect(x+2,y+1,sizeX-6,Math.min(sizeY-9,15+(q.t1-q.t0)*3.7));for(let a=0;a<2;a++){ctx.beginPath();ctx.ellipse(x+13+a*17,y+9,6,3,0,0,TAU);ctx.fillStyle=shade(col,1.18);ctx.fill();}if(sel){ctx.strokeStyle="#ffdb83";ctx.lineWidth=3;ctx.strokeRect(x+1,y+1,sizeX-3,sizeY-4)}text(ctx,String(start+i+1),x+sizeX/2,y+sizeY-11,sel?"#ffeab2":"#e0e1d0",10,"center")}
+   text(ctx,"SOURCE SHOT CLOCK · "+p.chapter+" / "+p.film,33,221,"#f3e8c5",12);
+   text(ctx,"Film frame mosaic appears when native video loads",33,236,"#b6c4ba",9);
+ }
+ // all 169 shot records, duration proportional, not time-averaged bars
+ const x0=20,w=440,top=268,ht=35;
+ ctx.fillStyle="#8c7753";ctx.fillRect(x0-3,top-4,w+6,ht+11);
+ for(let i=0;i<PATCHES.length;i++){let q=PATCHES[i],x=x0+q.t0/FILM_END*w,ww=Math.max(1,(q.t1-q.t0)/FILM_END*w);ctx.fillStyle=chapColors[(+q.chapter-1)%14];ctx.fillRect(x,top,ww,ht);ctx.strokeStyle="#26342e90";ctx.strokeRect(x,top,ww,ht)}
+ const mark=x0+h.t/FILM_END*w;ctx.fillStyle="#ffe1a0";ctx.fillRect(mark-2,top-7,4,ht+14);
+ h.events.forEach(e=>{ctx.fillStyle="#e3dd90";ctx.fillRect(x0+e.t/FILM_END*w-1,top-9,3,6)});
+ text(ctx,"WYGWYL · 169 ACTUAL SHOTS",16,21,"#d3c6a0",10);text(ctx,clockText(h.t),465,21,"#e9d7ab",10,"right");
+ text(ctx,"00:00",20,324,"#c8cfc3",10);text(ctx,clockText(FILM_END),460,324,"#c8cfc3",10,"right");
+}
+function drawField(h,ctx){
+ ambient(ctx);iso(ctx,fieldOrigin,fieldUnit,-.32,-.32,15.65,15.65,11,"#b3a177",false,-11);
+ for(let r=0;r<15;r++)for(let c=0;c<15;c++){const x=c*8-60,z=r*8-60,high=heightAt(x,z),col=high>.16?"#758e75":high<-.18?"#677e6b":"#899477";iso(ctx,fieldOrigin,fieldUnit,c,r,.98,.98,4+2*high,col,true)}
+ function path(a,b,color="#b9a880"){const p=fieldPt(a[0],a[1],5),q=fieldPt(b[0],b[1],5);line(ctx,p,q,"#324740",6);line(ctx,p,q,color,3.5)}
+ fieldRoute.slice(1).forEach((p,i)=>path(fieldRoute[i],p));fieldPathExtras.forEach(([a,b])=>path(a,b,"#bca78b"));
+ const objects=[];for(const [x,z,label,col] of buildingInfo){objects.push({x,z,label,col,building:true})}
+ fieldSensors.forEach(([x,z])=>objects.push({x,z,label:"Sensor",col:"#91b8a9",building:false}));
+ objects.sort((a,b)=>(a.x+a.z)-(b.x+b.z)).forEach(o=>{const c=(o.x+60)/8,r=(o.z+60)/8,sz=o.building?1.55:.45;
+   iso(ctx,fieldOrigin,fieldUnit,c-sz/2,r-sz/2,sz,sz,o.building?20:13,o.col,true,5);
+   if(o.building){iso(ctx,fieldOrigin,fieldUnit,c-sz*.43,r-sz*.43,sz*.86,sz*.86,6,shadeHex(o.col,.8),true,25);const pp=fieldPt(o.x,o.z,36);text(ctx,o.label,pp[0],pp[1],"#efe3bf",8,"center")}
+ });
+ h.events.forEach(e=>{let i=Math.min(fieldRoute.length-1,Math.round(e.t)),[x,z]=fieldRoute[i];iso(ctx,fieldOrigin,fieldUnit,(x+60)/8,(z+60)/8,.44,.44,9,"#e1df96",true,7)});
+ const [x,z]=point(h);iso(ctx,fieldOrigin,fieldUnit,(x+60)/8-.22,(z+60)/8-.22,.80,.80,12,"#e3cb72",true,6);
+ text(ctx,"SOURCE SETTLEMENT · 120m FIELD",16,22,"#d3c6a0",10);
+ text(ctx,"X "+x.toFixed(1)+"  Z "+z.toFixed(1),464,22,"#cad9c7",10,"right");
+}
+function shadeHex(hex,k){const n=parseInt(hex.slice(1),16);return "#"+[n>>16,(n>>8)&255,n&255].map(x=>clamp(Math.round(x*k),0,255).toString(16).padStart(2,"0")).join("")}
+function pickPoint(h,x,y){let L=h.id==="rail"?gridRoute.map((p,i)=>({i,p:railPt(p[1]+.5,p[0]+.5,5)})):fieldRoute.map((p,i)=>({i,p:fieldPt(p[0],p[1],5)}));let p=L.sort((a,b)=>Math.hypot(a.p[0]-x,a.p[1]-y)-Math.hypot(b.p[0]-x,b.p[1]-y))[0];return Math.hypot(p.p[0]-x,p.p[1]-y)<22?p.i:null;}
+let last=performance.now(),lastPaint=0,lastRead=0;
+function frame(now){
+ const dt=Math.min(.16,(now-last)/1000);last=now;
+ for(const h of Object.values(states)){
+  if(h.playing){h.activeMs+=dt*1000;
+    if(h.id==="film"&&mediaReady){h.t=clamp(v.currentTime,0,h.end)}
+    else h.t+=dt*h.rate;
+    if(h.t>=h.end){if(h.id==="film"){h.t=h.end;stop(h)}else{h.t=0}}
+    process(h,"tick");
+  }
+ }
+ if(now-lastPaint>60){drawRail(host("rail"),hostUI.rail.ctx);drawFilm(host("film"),hostUI.film.ctx);drawField(host("field"),hostUI.field.ctx);lastPaint=now}
+ if(now-lastRead>200){Object.values(states).forEach(renderHost);lastRead=now}
+ requestAnimationFrame(frame)
+}
+Object.values(states).forEach(baseline);seatAll();requestAnimationFrame(frame);
+// Transparent test hook; actual interaction dispatches identical functions and browser tests verify visible UI too.
+window.Genetics={snapshot:()=>Object.fromEntries(Object.values(states).map(h=>[h.id,{gene:h.gene,t:h.t,playing:h.playing,stops:h.stops,events:h.events.slice(),message:h.messages}])),compareLatch,mode:()=>identityMode,patch,onSourceVideo:()=>({ready:mediaReady,failed:mediaFailed,source:v.currentSrc})};
+function patch(){return {patchCount:PATCHES.length,duration:FILM_END,first:PATCHES[0],last:PATCHES.at(-1)}}
+</script>
+</body>
+</html>
