@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en"><head>
 <meta charset="utf-8"><link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<title>Elsewhere · LegoMorph</title><meta name="theme-color" content="#045366">
+<title>Elsewhere · LegoMorph — Archipelago</title><meta name="theme-color" content="#045366">
 <style>/* Copyright 2020 The DM Mono Project Authors (https://www.github.com/googlefonts/dm-mono)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -429,15 +429,21 @@ body.expanded #toast{bottom:7px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 </style><style>#load::after{content:"";position:absolute;left:0;bottom:0;width:var(--loaded,0%);height:4px;transition:width .25s;background:#ffd34d}</style><style>
-.p-brand{position:absolute;left:17px;top:14px;color:#fff8e6;pointer-events:none;text-shadow:0 2px 4px #073344;font:700 24px Face,Body,sans-serif;letter-spacing:.055em}.p-brand small{display:block;font:600 10px Mono,monospace;letter-spacing:.08em;margin-top:3px}
-#portfolio-card,#portfolio-locator{position:fixed;z-index:11000;background:#fffaf0;color:#18333a;padding:13px 15px;box-shadow:0 8px 30px #00202d70;border:1px solid #c2beb0;border-radius:7px;font:14px Body,sans-serif}
-#portfolio-card[hidden],#portfolio-locator[hidden]{display:none}
-#portfolio-card{left:50%;bottom:74px;transform:translateX(-50%);width:min(420px,calc(100% - 30px));max-height:33vh;overflow:auto}
-.p-kicker{font:700 10px Mono,monospace;letter-spacing:.08em;text-transform:uppercase;color:#507079}.p-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.p-head h2{font:700 20px Face,Body,sans-serif;margin:4px 0;line-height:1.1;overflow-wrap:anywhere}.p-x{border:0;background:transparent;color:#385861;font-size:24px;line-height:1;cursor:pointer;min-width:34px;min-height:34px}
-#portfolio-card p{font-size:13px;line-height:1.34;margin:4px 0 9px} .p-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.p-actions a{color:#175362;font-size:12px;font-weight:700}.p-actions .p-open{padding:8px 12px;background:#174b59;border-radius:4px;color:#fff;text-decoration:none}.p-related{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}.p-related button{border:1px solid #98b5ae;border-radius:20px;color:#28545c;background:#e7f0e6;padding:5px 8px;font-size:11px}
-#portfolio-card details{margin-top:8px;font-size:12px;border-top:1px solid #d2cdc0;padding-top:7px}.p-links{display:grid;gap:3px;margin-top:5px}.p-links a{display:flex;justify-content:space-between;gap:15px;color:#234b53;padding:6px 0;border-bottom:1px solid #dedacf;text-decoration:none}.p-links small{color:#5b7273}
-#portfolio-locator{top:60px;right:13px;width:min(340px,calc(100% - 26px))}.p-loc-head{display:flex;justify-content:space-between;align-items:center;font-weight:700}.p-loc-head button{font-size:24px;border:0;background:none;color:#18333a}#portfolio-search{display:block;width:100%;border:1px solid #969c91;border-radius:4px;padding:12px;margin:6px 0;background:#fff;color:#18333a;font:16px Body}#portfolio-results button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;color:#18333a;background:none;border:0;border-bottom:1px solid #d9d7cd;padding:10px 3px;font:13px Body}#portfolio-results small{color:#52717a;text-transform:uppercase;font:10px Mono}
-@media(min-width:850px){#portfolio-card{left:18px;bottom:82px;transform:none;width:330px;max-height:46vh}}@media(max-width:600px){.p-brand{font-size:18px}.p-brand small{font-size:8px}#portfolio-card{bottom:70px;max-height:31vh;padding:9px 12px}}
+#portal{position:absolute;z-index:5;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;isolation:isolate;overflow:hidden;border:1px solid #b4fff2ce;box-shadow:0 0 16px #62e9ff65,inset 0 0 17px #5ef3d7aa;background:#67d6e027}
+#portal[hidden],#portal [hidden]{display:none!important}
+#portal-frame{border:0;position:absolute;left:50%;top:50%;transform-origin:center;opacity:.73;pointer-events:none;background:#ebfff91c;filter:saturate(.84) contrast(.94)}
+#portal.entered #portal-frame{pointer-events:auto;opacity:.94;filter:none}
+#portal:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:50%;background:repeating-linear-gradient(0deg,#b7ffe811 0px,#b7ffe811 1px,transparent 2px,transparent 5px),radial-gradient(circle,transparent 47%,#70ffe529 74%,#b3fff27a 100%);z-index:2}
+#portal.entered:after{opacity:.23}
+#portal-gate{position:absolute;inset:0;z-index:3;border:none;border-radius:50%;background:transparent;color:#fff;cursor:pointer;pointer-events:auto;padding:0;text-shadow:0 1px 8px #07363e}
+#portal-gate span{position:absolute;bottom:17%;left:50%;transform:translateX(-50%);font:700 10px Mono,monospace;text-transform:uppercase;letter-spacing:.1em;white-space:nowrap;background:#073d4bb8;border:1px solid #9af5e2a0;padding:5px 9px;border-radius:12px}
+#portal-fallback{position:absolute;inset:12%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;padding:12px;border-radius:50%;color:#fffdf0;background:#073e4b9c;font:12px Body,sans-serif;pointer-events:auto;overflow:hidden}
+#portal-fallback strong{font-size:15px;overflow-wrap:anywhere}#portal-fallback span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}#portal-fallback a{color:#e4fff2;font-weight:bold}
+#portal-foot{position:absolute;left:10%;right:10%;top:13%;text-align:center;color:#f5fff5;font:9px Mono,monospace;text-shadow:0 1px 4px #002d39;pointer-events:none;z-index:4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.9}
+#portal.entered #portal-foot{display:none}
+#actions .p-caption{background:transparent;box-shadow:none;backdrop-filter:none;text-shadow:0 1px 5px #06363b,0 2px 4px #06363b;min-height:25px;font-size:17px;max-width:75vw}
+#actions .orb .cap{background:#06333b9f;font-size:10px}
+#toast{bottom:18px;font-size:14px;max-width:86%}
 </style></head><body>
 <main id="ocean">
 <canvas id="water"></canvas><canvas id="mist"></canvas>
@@ -445,7 +451,7 @@ body.expanded #toast{bottom:7px}
 <button id="pilotMap" aria-label="Toggle map size" data-do="map" hidden><canvas id="map" width="420" height="315"></canvas></button></div>
 <div id="menu"></div>
 <div id="loose"></div>
-<div id="actions" hidden></div>
+<div id="portal" hidden><iframe id="portal-frame" title="Live project" sandbox="allow-scripts allow-forms allow-same-origin allow-pointer-lock allow-popups allow-downloads allow-presentation" referrerpolicy="strict-origin-when-cross-origin"></iframe><div id="portal-fallback" hidden></div><div id="portal-foot"></div><button id="portal-gate" aria-label="Enter the live project surface"><span>Touch surface</span></button></div><div id="actions" hidden></div>
 <div id="bubble" hidden></div>
 <div id="toast" role="status" aria-live="polite"></div>
 </main>
@@ -468,7 +474,6 @@ body.expanded #toast{bottom:7px}
 </section>
 <div id="palm" hidden></div><div id="load" role="status">Opening Elsewhere…</div>
 <script>window.mailStage=n=>{let e=document.getElementById("load");if(e)e.style.setProperty("--loaded",(n*1.38)+"%")}</script>
-<aside id="portfolio-card" hidden aria-live="polite"></aside><aside id="portfolio-locator" hidden><div class="p-loc-head">Locate a brick<button id="portfolio-close" aria-label="Close locator">×</button></div><input id="portfolio-search" type="search" placeholder="Project or route…" autocomplete="off" aria-label="Find any repository or route"><div id="portfolio-results"></div></aside>
 <script src="elsewhere-data.js"></script>
 <script src="kit/three.js"></script>
 <script src="kit/models.js"></script>
@@ -1362,7 +1367,7 @@ let S,sel=[],old=[],next=[],activeSite=null,drag=null,ride=null,walk=null,flying
 let pins=[],custom=[],showMix=false,wide=false,section='Mix',facet=[],query='',starMode=false,multiple=false,stretch=false,paused=false;
 let active=[],cursor=0,dropPlan=null,keys={},pedals=new Set(),padMove=null,uid=0,lastToast=0,zoom=1,focus=null,preferLow=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let dock='home',dockBefore='',inspect=false,drawer='All',gridDay=true,planView=false,stampId=0;
-const scenes={},slot='legomorph-elsewhere-01';
+const scenes={},slot='legomorph-elsewhere-02';
 let serial=()=>++uid,by=id=>S.objs.find(a=>a.id===id),selected=()=>sel.map(by).filter(Boolean),others=ls=>{let ids=new Set(ls.map(a=>a.id));return S.objs.filter(a=>!ids.has(a.id))};
 const pack=a=>!a?[]:a.g?S.objs.filter(b=>a.g===b.g):[a];
 function first(mode){
@@ -1462,7 +1467,7 @@ function plan(ls,target,rest=S.objs,stack=true,forced=false){
  let lift=0,contacts=0,bad=false,blocked=[];
  for(let a of group){
   if(a.name){
-    if(!submerged(a)&&limit(a.x,a.z)>.01||abs(a.x)>(isUp()?240:58)||abs(a.z)>(isUp()?185:45))return null;
+    if(!submerged(a)&&limit(a.x,a.z)>.01||abs(a.x)>(isUp()?350:58)||abs(a.z)>(isUp()?240:45))return null;
     if(cat(a)==='sea'&&limit(a.x,a.z)<0)return null;
   }else if(isUp()? !archipelago.some(isl=>border(isl.x+abs(a.x-isl.x)+width(a)/2,isl.z+abs(a.z-isl.z)+depth(a)/2,isl)<=.01):limit(abs(a.x)+width(a)/2,abs(a.z)+depth(a)/2)>.01)return null;
   for(let b of rest){
@@ -1577,10 +1582,18 @@ function paintIt(){
 // The airfield, paddock, lane and orchard are one continuous play surface.
 const archipelago=[
  {x:0,z:0,u:76,v:54,cut:14},
- {x:135,z:46,u:24,v:20,cut:12},
+ {x:140,z:-30,u:26,v:23,cut:8},
  {x:-135,z:-48,u:19,v:17,cut:10},
- {x:-59,z:106,u:16,v:13,cut:9},
- {x:56,z:-113,u:15,v:11,cut:7}
+ {x:-88,z:144,u:22,v:18,cut:7},
+ {x:56,z:-145,u:18,v:16,cut:6},
+ {x:-220,z:70,u:46,v:42,cut:10},
+ {x:180,z:120,u:38,v:33,cut:9},
+ {x:35,z:145,u:27,v:25,cut:8},
+ {x:220,z:-120,u:29,v:26,cut:8},
+ {x:-180,z:-150,u:23,v:21,cut:7},
+ {x:290,z:25,u:18,v:16,cut:6},
+ {x:-280,z:-20,u:19,v:17,cut:6},
+ {x:-6,z:-190,u:18,v:16,cut:6}
 ];
 const isUp=()=>S.mode==='up';
 function border(x,z,is){
@@ -2352,7 +2365,7 @@ function airborne(dt){
     drive=lift;
     r.h=clamp(r.h+dt*14*((r.trim?.dy||0)+input(' ','e')-input('shift','q')),1,50)
  }else r.h=clamp(r.h+dt*clamp(lift+(r.trim?.dy||0)+input('e')-input('q'),-1,1)*16,.1,50);
- const fenceX=isUp()?235:97,fenceZ=isUp()?176:72;
+ const fenceX=isUp()?350:97,fenceZ=isUp()?240:72;
  if(!r.landing&&((abs(a.x)>fenceX-24&&a.x*sin(a.a)<0)||(abs(a.z)>fenceZ-24&&a.z*cos(a.a)<0))){
     steer=wrap(Math.atan2(a.x,a.z)-a.a)>0?1:-1
  }
@@ -2494,7 +2507,8 @@ function bigGround(){
       let color;
       if(!k&&abs(z+38)<10&&abs(x)<66)color=tarmac;
       else if(!k&&yardCheck(x,z))color=abs(z-10)<8?'#67727b':dirt;
-      else if(dist>-(k?5:3))color=sand;
+      else if(dist>-(k?3:3))color=sand;
+      else if(k){let xx=x-cx,zz=z-cz;const terrain=['#92b848','#a9be78','#97b34b','#8aa468','#b2c17b','#94ad61','#a5baa3','#a6ae68','#b1c278','#91b46c','#adc082','#90af68','#a7bd6d'];color=(abs(xx)<1.1||abs(zz)<1.1||Math.abs((xx+28)%22)<1.1)?'#c5b997':terrain[k]}
       else if(!k&&(x>6&&x<52&&z>=20&&z<40||x< -6&&x> -20&&z>=-6&&z<2||x>24&&x<70&&z<-3&&z>-20))color=concrete;
       else if(!k&&z>22&&x<2)color=(Math.floor(i/6)%2?'#aabe4e':'#9dbc48');
       else if(!k&&(abs(z-10)<10||abs(z+38)<12))color='#d7cc9e';
@@ -2504,7 +2518,7 @@ function bigGround(){
       }
       last=color;
       if(i<cx+l&&color!==tarmac&&color!=='#67727b'&&color!==dirt&&color!==concrete)
-       for(let dz of [-.5,.5])studs.push([x,z+dz,hues.get(color)||new T.Color(color)])
+       for(let dz of [-.5,.5])studs.push([x,z+dz,hues.get(color)||new T.Color(color),k])
     }
   }
  }
@@ -2531,30 +2545,22 @@ function bigGround(){
  const g=new T.BufferGeometry();
  for(const [k,r]of [['position',xyz],['color',rgb],['normal',ns]])g.setAttribute(k,new T.Float32BufferAttribute(r,3));
  g.computeBoundingSphere();
- // A separate draw for studs keeps the flying view light.
- let peg=new T.CylinderGeometry(.277,.308,.17,8,1,false).toNonIndexed(),pl=new T.BufferGeometry();
- const N=peg.attributes.position.count*3,ps=new Float32Array(N*studs.length),cs=new Float32Array(ps.length),no=new Float32Array(ps.length);
- for(let j=0;j<studs.length;j++){
-   const [x,z,c]=studs[j],t=j*N,p=peg.attributes.position.array,n=peg.attributes.normal.array;
-   no.set(n,t);
-   for(let k=0;k<N;k+=3){
-    let v=n[k+1]>.8?1.054:.77;
-    ps[t+k]=x+p[k];ps[t+k+1]=p[k+1]+.075;ps[t+k+2]=z+p[k+2];
-    cs[t+k]=c.r*v;cs[t+k+1]=c.g*v;cs[t+k+2]=c.b*v
+ // Only the currently approached island needs its high-poly molded studs.
+ const peg=new T.CylinderGeometry(.277,.308,.17,8,1,false).toNonIndexed(),N=peg.attributes.position.count*3;
+ const cache=new Map();
+ g.getStuds=(isle)=>{
+   if(isle===2)return null;
+   const rx=round(cam.cx/16)*16,rz=round(cam.cz/16)*16,reach=Math.ceil(Math.max(W,V)/(cam.s*.65*2)/16)*16+16,key=isle+':'+rx+':'+rz+':'+reach;
+   if(cache.has(key))return cache.get(key);
+   const local=studs.filter(s=>s[3]===isle&&abs(s[0]-rx)<=reach&&abs(s[1]-rz)<=reach),pl=new T.BufferGeometry(),ps=new Float32Array(N*local.length),cs=new Float32Array(ps.length),no=new Float32Array(ps.length);
+   for(let j=0;j<local.length;j++){
+    const [x,z,c]=local[j],t=j*N,p=peg.attributes.position.array,n=peg.attributes.normal.array;no.set(n,t);
+    for(let k=0;k<N;k+=3){let v=n[k+1]>.8?1.054:.77;ps[t+k]=x+p[k];ps[t+k+1]=p[k+1]+.075;ps[t+k+2]=z+p[k+2];cs[t+k]=c.r*v;cs[t+k+1]=c.g*v;cs[t+k+2]=c.b*v}
    }
- }
- pl.setAttribute('position',new T.BufferAttribute(ps,3));pl.setAttribute('normal',new T.BufferAttribute(no,3));pl.setAttribute('color',new T.BufferAttribute(cs,3));pl.computeBoundingSphere();
- g.studs=pl;
- function select(src,start,end,invert=false){
-   let sub=new T.BufferGeometry();
-   for(const key of ['position','normal','color']){
-    let z=src.attributes[key].array,arr;
-    if(invert){arr=new Float32Array(z.length-end+start);arr.set(z.subarray(0,start));arr.set(z.subarray(end),start)}else arr=z.subarray(start,end);
-    sub.setAttribute(key,new T.BufferAttribute(arr,3))
-   }
-   sub.computeBoundingSphere();return sub
- }
- g.outside=select(g,remote,outerEnd);g.core=select(g,remote,outerEnd,true);g.core.studs=select(pl,0,outerStud*N);
+   pl.setAttribute('position',new T.BufferAttribute(ps,3));pl.setAttribute('normal',new T.BufferAttribute(no,3));pl.setAttribute('color',new T.BufferAttribute(cs,3));pl.computeBoundingSphere();
+   cache.set(key,pl);if(cache.size>2){let key=cache.keys().next().value;cache.get(key).dispose();cache.delete(key)}return pl;
+ };
+ g.disposeStuds=()=>{for(const geo of cache.values())geo.dispose();peg.dispose()};
  return g
 }
 
@@ -2706,7 +2712,7 @@ function setup(){
   if(!context)throw Error('Use canvas');
   gl=new T.WebGLRenderer({canvas:world,context,alpha:true,antialias:true});
   gl.setClearColor(0,0);gl.shadowMap.enabled=true;gl.shadowMap.type=T.PCFSoftShadowMap;
-  scene=new T.Scene();eye=new T.OrthographicCamera(-1,1,1,-1,.1,600);
+  scene=new T.Scene();eye=new T.OrthographicCamera(-1,1,1,-1,.1,1800);
   const hemi=new T.HemisphereLight(0xfffaff,0xb1e3ff,1.58),sun=new T.DirectionalLight(0xffefd3,2.14),bounce=new T.DirectionalLight(0xaae8ff,.67);
   sun.position.set(-44,74,30);sun.castShadow=true;
   sun.position.multiplyScalar(2.7);Object.assign(sun.shadow.camera,{left:-104,right:104,top:104,bottom:-104,near:1,far:490});sun.shadow.camera.updateProjectionMatrix();
@@ -2752,6 +2758,7 @@ function frameRows(rows,margin=.91,includeLand=false){
 }
 function home(){
  if(ride)stopRide(false);
+ if(isUp()){seeIslands(0);startScale=cam.s;return}
  islandView=-1;focus=null;planView=false;const portrait=W/V<1.17;
  cam.yaw=isUp()?(portrait?-1.347:.27):S.mode==='pad'?(portrait?-.09:.34):(portrait?-1.155:.335);cam.pitch=isUp()?(portrait?.88:.64):S.mode==='pad'?.79:(portrait?.88:.585);
  frameRows(S.objs,Math.min(W<550?.946:W<900?.807:.849,1-Math.min(158,V*.19)/V),true);startScale=cam.s;
@@ -2761,7 +2768,7 @@ function showSelection(){if(!sel.length)return home();focus=sel[0];frameRows(sel
 function closer(f,x=W*.5,y=V*.5){
  if(mapOpen())islandView=-1;
  let origin=C.plane(x,y),s=cam.s;
- cam.s=clamp(s*f,Math.min(W,V)/(isUp()?405:140),115);let k=1-s/cam.s;
+ cam.s=clamp(s*f,Math.min(W,V)/(isUp()?950:140),180);let k=1-s/cam.s;
  cam.cx+=(origin.x-cam.cx)*k;cam.cz+=(origin.z-cam.cz)*k;coarseUntil=now()+130;syncCam()
 }
 function resize(fit=true,keepPose=false){
@@ -2828,7 +2835,7 @@ function renderGL(rows){
  let n=0;liveMeshes.length=0;
  const u=W/2/cam.s,v=V/2/cam.s;
  Object.assign(eye,{left:-u,right:u,top:v,bottom:-v});eye.updateProjectionMatrix();
- eye.position.set(cam.cx+210*C.cp*C.s,cam.cy+210*C.sp,cam.cz+210*C.cp*C.c);
+ eye.position.set(cam.cx+700*C.cp*C.s,cam.cy+700*C.sp,cam.cz+700*C.cp*C.c);
  eye.lookAt(cam.cx,cam.cy,cam.cz);eye.updateMatrixWorld(true);
  if(skyRig){
     const {hemi,sun,bounce}=skyRig;
@@ -2867,7 +2874,7 @@ function renderCPU(rows){
  const q=quick?Math.min(1,Math.sqrt(550000/(W*V))):Math.min(1.8,Math.sqrt(1840000/(W*V)));
  let w=round(W*q),h=round(V*q),K0=G.camera(C.x*q,C.y*q,C.scale*q,cam.yaw,cam.pitch);
  if(world.width!==w||world.height!==h){world.width=w;world.height=h;buf=null}
- let key=[quick,w,h,cam.s,cam.cx,cam.cy,cam.cz,cam.pitch,cam.yaw,S.mode,rows[0].geo.id,rows[1]?.land,gridDay].join('_');
+ let key=[quick,w,h,cam.s,cam.cx,cam.cy,cam.cz,cam.pitch,cam.yaw,S.mode,rows[0].geo.id,rows[1]?.land?rows[1].geo.id:0,gridDay].join('_');
  const pauseKey=key+' '+stampId+' '+(aim?.bb?.x??'')+' '+(aim?.list[0]?.n??'')+' '+(aim?.list.length??'');
  
  pausedFrame=quick||aim?'':pauseKey;
@@ -2917,16 +2924,22 @@ function hit(p){
 let shownIsles=null;
 function frame(){
  if(!landGeo||S.mode!==boardMode){
-   if(landGeo){landGeo.core?.studs?.dispose();landGeo.core?.dispose();landGeo.outside?.dispose();landGeo.studs?.dispose();landGeo.dispose()}landGeo=isUp()?bigGround():makeGround(S.mode==='pad');boardMode=S.mode;
+   if(landGeo){landGeo.disposeStuds?.();landGeo.core?.studs?.dispose();landGeo.core?.dispose();landGeo.outside?.dispose();landGeo.studs?.dispose();landGeo.dispose()}landGeo=isUp()?bigGround():makeGround(S.mode==='pad');boardMode=S.mode;
  }
  const src=drag?.active&&drag.rest&&drag.kind!=='pan'?drag.rest:S.objs;
- const zoomedOut=isUp()&&!ride&&islandView<0&&!focus&&cam.s>=startScale*.86&&Math.abs(cam.cx)<27&&Math.abs(cam.cz)<27;
- const terrain=zoomedOut?landGeo.core:landGeo;
- shownIsles=!isUp()?null:zoomedOut?[archipelago[0]]:archipelago;
- const rows=[{land:true,geo:terrain,x:0,y:0,z:0,r:0,c:15},...rowsFor(zoomedOut?src.filter(a=>submerged(a)||abs(a.x)<104&&abs(a.z)<83):src)];
+ const terrain=landGeo;
+ shownIsles=isUp()?archipelago:null;
+ const visible=isUp()&&!ride?src.filter(a=>{
+   if(cam.s<2.6&&a.repo&&!a.pAnchor&&a.y!==1)return false;
+   const p=C.project(a.x,a.y*.4,a.z),margin=Math.min(160,40+cam.s*(a.name?22:8));
+   return p.x>-margin&&p.x<W+margin&&p.y>-margin&&p.y<V+margin;
+ }):src;
+ const rows=[{land:true,geo:terrain,x:0,y:0,z:0,r:0,c:15},...rowsFor(visible)];
  if((!drag||drag.hold&&!drag.active)&&!ride&&aim)rows.push(...rowsFor(aim.list,true));
  if(ride?.load)rows.push(...rowsFor(held(hero())));
- if(terrain.studs&&(gl||(!ride&&!drag&&!walk&&coarseUntil<now())))rows.splice(1,0,{x:0,z:0,y:0,r:0,c:15,land:true,geo:terrain.studs});
+ const nearIsland=isUp()?archipelago.reduce((best,isl,i)=>border(cam.cx,cam.cz,isl)<border(cam.cx,cam.cz,archipelago[best])?i:best,0):0;
+ const studs=terrain.getStuds?(cam.s>5&&border(cam.cx,cam.cz,archipelago[nearIsland])<18?terrain.getStuds(nearIsland):null):terrain.studs;
+ if(studs&&(gl||(!ride&&!drag&&!walk&&coarseUntil<now())))rows.splice(1,0,{x:0,z:0,y:0,r:0,c:15,land:true,geo:studs});
  if(drag?.plan?.list)rows.push(...rowsFor(drag.plan.list,true));
  for(let f of flying){
    const a=rowsFor([f.b])[0];a.rx=f.rate*f.t;a.r+=f.rot*f.t/Q;a.rz=f.rate*f.t*.63;rows.push(a)
@@ -2990,7 +3003,7 @@ function overlay(t){
 let perspective=null,flightSea=null,skyColor=null,dawn=null,threeFog=null,beamLight=null;
 const inChase=()=>!!(gl&&ride&&followAngle&&!person(hero()));
 function horizon(){
- perspective=new T.PerspectiveCamera(54,W/V,.25,660);
+ perspective=new T.PerspectiveCamera(54,W/V,.25,1300);
  threeFog=new T.FogExp2(0x95dcf2,.0052);
  skyColor=new T.Color(0x97daf0);
  const gg=new T.PlaneGeometry(1520,1520);gg.rotateX(-PI/2);
@@ -3121,24 +3134,25 @@ function extraOverlay(t){
 
 // The same physical yard, seen in relation to the four outer islands.
 let islandView=-1;
-const islandNames=['Elsewhere Harbour','Time & Sound','Beacon Island','Worlds & Philosophy','Archive & Teaching'];
+const islandNames=['Harbour','Time & Memory','Beacon Island','3D Worlds','Collections','Open Archive','AI Systems','Narrative','Media Theory','Experiences','Sound','Philosophy','Teaching'];
 const mapOpen=()=>isUp()&&islandView===0&&!ride;
 function seeIslands(i=0){
  if(!isUp())return;
  focus=null;planView=false;islandView=i;
  if(i){
-   const s=archipelago[i];
-   cam.yaw=i===2?.31:.29;cam.pitch=i===2?.455:.68;
-   cam.cx=s.x;cam.cz=s.z;cam.cy=3;
-   cam.s=Math.min(W/(s.u*2+.72*s.v+11),V/(s.v*1.6+.6*s.u+17));
-   if(i===2){cam.cy=5;cam.s=Math.min(W/(W<580?36:45),V/33)}
+   const s=archipelago[i<0?0:i];
+   cam.yaw=i===2?.31:W<V?-1.34:.25;cam.pitch=i===2?.455:.78;
+   cam.cx=s.x;cam.cz=s.z;cam.cy=i===2?5:1.2;
+   const u=s.u,v=s.v,fw=2*(abs(cos(cam.yaw))*u+abs(sin(cam.yaw))*v),fh=2*(abs(sin(cam.yaw))*u+abs(cos(cam.yaw))*v)*sin(cam.pitch);
+   cam.s=Math.min(W/(fw+10),V/(fh+14));
+   if(i===2)cam.s=Math.min(W/(W<580?36:45),V/33)
  }else{
-   const portrait=W/V<1.05;
-   cam.yaw=portrait?-PI/2+.075:.045;cam.pitch=.87;
-   cam.cx=0;cam.cz=0;cam.cy=0;
-   cam.s=Math.max(.2,Math.min((W-28)/(portrait?286:345),(V-58)/(portrait?270:219)));
- }
- syncCam()
+   cam.yaw=W/V<1.05?-PI/2+.045:.025;cam.pitch=.88;cam.cy=0;
+   let base=G.camera(0,0,1,cam.yaw,cam.pitch),xs=[],ys=[];
+   for(const s of archipelago)for(const x of [-s.u,s.u])for(const z of [-s.v,s.v]){let p=base.project(s.x+x,0,s.z+z);xs.push(p.x);ys.push(p.y)}
+   let l=Math.min(...xs),r=Math.max(...xs),t=Math.min(...ys),b=Math.max(...ys),pos=base.plane((l+r)/2,(t+b)/2);
+   cam.cx=pos.x;cam.cz=pos.z;cam.s=Math.min((W-30)/(r-l),(V-66)/(b-t))*.97;
+ }syncCam()
 }
 function mapLabel(b){const p=point(b);return {x:clamp(p.x,50,W-50),y:Math.min(V-15,p.y+cam.s*(abs(sin(cam.yaw))*b.u+abs(cos(cam.yaw))*b.v)*C.sp+16)}}
 function islandTaps(p){
@@ -3147,12 +3161,12 @@ function islandTaps(p){
    let q=point(b),h=mapLabel(b),d=Math.min(cursorDist(p,q)-Math.max(22,cam.s*b.u),Math.max(abs(h.x-p.x)-45,abs(h.y-p.y)-15));
    if(d<best){j=i;best=d}
  });
- if(j<1||best>8){home();return}
+ if(j<0||best>8)return;if(j===0){seeIslands(-1);return}
  seeIslands(j);say(islandNames[j]+' · Drag a toy here.',2100)
 }
 function islandLabels(){
  if(!mapOpen()||drag?.active)return;
- pen.save();pen.font='bold '+(W<600?12:15)+'px Body,sans-serif';pen.fillStyle='#fff9e8';pen.textAlign='center';pen.shadowColor='#002933';pen.shadowBlur=4;pen.shadowOffsetY=1;
+ pen.save();pen.font='bold '+(W<600?9:13)+'px Body,sans-serif';pen.fillStyle='#fff9e8';pen.textAlign='center';pen.shadowColor='#002933';pen.shadowBlur=4;pen.shadowOffsetY=1;
  for(let [i,b] of archipelago.entries()){
    const h=mapLabel(b);
    pen.fillText(islandNames[i],h.x,h.y)
@@ -3518,7 +3532,7 @@ function freeToken(key,x,y,name,art,cls='',label=name,sz=33){
 const badge=(k,n,x,y,i,cls='')=>freeToken(k,x,y,n,disk(i||k),cls);
 const card=(key,count,tilt)=>'<i class="stack" style="--angle:'+tilt+'deg">'+pic(key)+(count?'<b>'+count+'</b>':'')+'</i>';
 function drawEdges(){
- if(isUp()&&!ride&&!wide&&['home','edit'].includes(dock))return pEdges();
+ if(isUp()&&!ride)return pEdges();
  const mini=W<630,low=V<520,sw=Math.min(W,V),gap=clamp(W*.041,34,70);
  let c='',name=isUp()&&islandView>0?islandNames[islandView]:worldLabels[S.mode],center=W*.5;
  let port=V-Math.max(45,Math.min(62,V*.062));
@@ -3625,7 +3639,7 @@ function readouts(){
 }
 function actions(){
  const first=by(sel[0]),edit=!!first&&dock==='edit'&&!ride;
- pPanel(edit?first:null);
+ pPortalUpdate(edit?first:null);
  if(!first&&dock==='edit'&&!multiple)dock='home';
  const sampling=!wide&&dock==='pile'&&!ride;
  for(let [k,on] of Object.entries({driving:!!ride,expanded:wide,sampling,editing:edit}))document.body.classList.toggle(k,on);
@@ -3648,7 +3662,7 @@ function actions(){
  if(edit&&C)followRing()
 }
 function makeRing(){
- if(isUp()&&pIs(by(sel[0])))return pRing();
+ if(isUp())return pRing();
  const list=selected(),a=list[0],one=list.length===1,group=a.g&&list.every(b=>b.g===a.g),primary=one&&vehicle(a),human=one&&person(a);
  let title=one?label(a):group&&items[a.kit]?.cat==='Kits'?items[a.kit].label:list.length+' pieces';
  let buttons=[];
@@ -3690,11 +3704,11 @@ function followRing(){
  if(!screenRing||ride||!C)return;
  const {a,n,list}=screenRing,b=bounds(list),p=C.project(b.x,(b.h+b.y)*.2,b.z);
  if(screenRing.p&&Math.hypot(p.x-screenRing.p.x,p.y-screenRing.p.y)<.4&&screenRing.scale===cam.s&&screenRing.w===W&&screenRing.h===V)return;
- let r=clamp((Math.max(b.w,b.d,(b.h-b.y)*.4)*cam.s)*.51+35,n>=7?100:86,Math.min(161,W*.36,V*.305));
- if(V<490)r=Math.min(r,n>=7?88:78);
+ let project=isUp()&&pIs(a)&&!pLinkView;
+ let r=project?Math.min(pEngaged?195:155,W*.41,V*.34):clamp((Math.max(b.w,b.d,(b.h-b.y)*.4)*cam.s)*.51+35,n>=7?100:86,Math.min(161,W*.36,V*.305));
+ if(V<490&&!project)r=Math.min(r,n>=7?88:78);
  let x=clamp(p.x,r+35,W-r-35),y=clamp(p.y,r+88,V-r-53);
  if(V<330)y=V*.52;
- if(pIs(a)&&W<700&&!$('portfolio-card').hidden){const cy=$('portfolio-card').getBoundingClientRect().top-stage.getBoundingClientRect().top;y=Math.min(y,Math.max(r+70,cy-r-18))}
  const nodes=$('actions').children;
  if(!nodes.length)return;
  const h=Math.min(y-r-53,Math.max(22,y-r-56));
@@ -3704,6 +3718,7 @@ function followRing(){
    nodes[1+j].style.cssText=pointCSS(x+cos(t)*r,y+sin(t)*r)
  }
  Object.assign(screenRing,{x,y,p,r,scale:cam.s,w:W,h:V});
+ if(project)pPosition(x,y,r);
  for(let el of $('menu').children){
     const dx=el.offsetLeft-x,dy=el.offsetTop-y;
     const clear=Math.hypot(dx,dy)>r+49&&!(Math.abs(dx)<el.offsetWidth/2+100&&Math.abs(el.offsetTop-Math.max(20,h))<48);
@@ -3711,6 +3726,7 @@ function followRing(){
  }
 }
 function drawControls(t){
+ if(pID&&isUp())lens.style.visibility=drag?.active?'hidden':'';
  if(!ride&&screenRing&&!drag?.active){
    followRing();const {x,y,p,r}=screenRing;
    pen.save();pen.globalAlpha=.71;
@@ -3902,11 +3918,11 @@ stage.addEventListener('pointerdown',e=>{
   return
  }
  if(touches.size===2){
-  drag?.tile?.classList.remove('lit');drag=null;let [a,b]=touches.values();pinch={d:cursorDist(a,b),x:(a.x+b.x)/2,y:(a.y+b.y)/2};draw=true;return
+  drag?.tile?.classList.remove('lit');drag=null;let [a,b]=touches.values();pinch={d:cursorDist(a,b),x:(a.x+b.x)/2,y:(a.y+b.y)/2,angle:Math.atan2(b.y-a.y,b.x-a.x)};draw=true;return
  }
 
  if(drag)return;
- if(litNames&&dock==='home'&&!wide&&!quiet&&!mapOpen()){
+ if(!isUp()&&litNames&&dock==='home'&&!wide&&!quiet&&!mapOpen()){
   const n=nameSpots.find(v=>abs(v.x-p.x)<v.half+3&&abs(v.y-p.y)<13);
   if(n&&by(n.id)){touches.delete(e.pointerId);watchWorker(by(n.id));return}
  }
@@ -3920,7 +3936,7 @@ stage.addEventListener('pointerdown',e=>{
    }
  }
  const group=a?(sel.includes(a.id)?selected():pack(a)):[];
- let kind=e.altKey&&a?'copy':e.button===2||e.button===1||keys[' ']?'pan':a?'model':'orbit';
+ let kind=e.altKey&&a?'copy':e.button===2||e.shiftKey&&!a?'orbit':e.button===1||keys[' ']?'pan':a?'model':isUp()?'pan':'orbit';
  const list=a?carried(group):[],b=list.length?bounds(list):null;
  const pivot=b?C.plane(p.x,p.y,b.y*.4):null;
  drag={id:e.pointerId,kind,p0:p,p,a,time:now(),touch:e.pointerType==='touch',more:multiple||e.shiftKey,cam:{...cam},list,rest:kind==='copy'?S.objs:others(list),shift:b?{x:b.x-pivot.x,z:b.z-pivot.z}:{x:0,z:0},level:b?b.y:0,group};
@@ -3959,7 +3975,7 @@ window.addEventListener('pointermove',e=>{
   if(ride){padMove=null;return}
   let [a,b]=touches.values(),d=cursorDist(a,b),x=(a.x+b.x)/2,y=(a.y+b.y)/2;
   if(pinch.d>3&&!ride)closer(d/pinch.d,x,y);
-  let u=C.plane(x,y),v=C.plane(pinch.x,pinch.y);cam.cx+=v.x-u.x;cam.cz+=v.z-u.z;pinch={d,x,y};syncCam();return
+  let u=C.plane(x,y),v=C.plane(pinch.x,pinch.y);cam.cx+=v.x-u.x;cam.cz+=v.z-u.z;let angle=Math.atan2(b.y-a.y,b.x-a.x);if(!ride&&isUp())cam.yaw+=wrap(angle-pinch.angle);pinch={d,x,y,angle};syncCam();return
  }
  if(ride&&ride.trim?.id===e.pointerId){ride.trim.dy=clamp((ride.trim.o.y-p.y)/45,-1,1);return}
  if(ride&&padMove?.id===e.pointerId){
@@ -4101,7 +4117,6 @@ window.addEventListener('keydown',e=>{
    if(['z','y','d','c'].includes(k)){e.preventDefault();run(k==='z'&&!e.shiftKey?'undo':k==='c'||k==='d'?'copy':'redo')}return
  }
  if(k==='escape'){
-  if(!$('portfolio-locator').hidden){$('portfolio-locator').hidden=true;return}
   if(ride)return stopRide();
   if(quiet)quiet=false;
   if(extras==='closet'){finishDress();actions();return}
@@ -4118,7 +4133,6 @@ window.addEventListener('keydown',e=>{
  }
  if(e.repeat)return;
  if(k==='h'){run('quiet');return}
- if(k==='/'){pLocatorOpen();return}
  if(k==='j'&&!ride){run('crew');return}
  let op=({q:'load',e:'load',l:'glide',v:'follow',b:'bricks',z:'undo',y:'redo',r:'rotate',c:'copy',m:'move',g:ride?'auto':'join',x:'smash',p:'paint',backspace:'remove',delete:'remove',f:sel.length&&dock==='edit'?'focus':'takeoff',home:'fit','+':'more','=':'more','-':'less',tab:'desk','/':'find'})[k];
  if(k==='tab')return;
@@ -4153,231 +4167,178 @@ function tick(t){
 document.addEventListener('visibilitychange',()=>{prev=0;acc=0});
 
 // Direct arrivals from the world index use the existing saved scene and camera.
-// Elsewhere: spatial index. All project objects are ordinary Harbour bricks.
+// The portfolio is built of navigable physical objects; the aperture is the only project UI.
 const PORT=window.ELSEWHERE_PORTFOLIO;
 const P_REPOS=new Map(PORT.repos.map(r=>[r.name,r]));
-const P_ROUTES=new Map(PORT.routes.map(r=>[r.key,r]));
+const routes=PORT.routes.concat([{key:'selected',title:'Selected work',blurb:'Works featured in Elsewhere.',items:PORT.featured.map(x=>['','',x['@type'],x.name,x.description,x.url])}]);
+const P_ROUTES=new Map(routes.map(r=>[r.key,r]));
 const themeColors=[72,25,14,1,4,22,3,19,321,85,2];
-const themeNames=['Open archive','Narrative','Media theory','AI systems','Experiences','Time & memory','Sound','Collections','3D worlds','Philosophy','Teaching'];
-const routes=PORT.routes.concat([{key:'selected',title:'Selected work',blurb:'The works featured on the Elsewhere home page.',items:PORT.featured.map(x=>['','',x['@type'],x.name,x.description,x.url])}]);
-P_ROUTES.set('selected',routes.at(-1));
-// [theme, start x, start z, columns, pitch, island index]
-const districts=[
- [0,-65,19,13,2.95,0],[3,-25,19,10,3.15,0],[1,9,19,7,3.15,0],[2,34,19,8,3.05,0],[4,12,34,5,3.1,0],
- [5,116,35,7,3.1,1],[6,138,48,5,3.1,1],
- [8,-70,99,5,2.95,3],[9,-64,109,5,2.9,3],
- [7,48,-117,3,2.85,4],[10,58,-117,4,2.8,4]
-];
-const pDistricts=[];
-let pHits=[],pTrace=true,pNetworkID='',pCardID='';
+const districtIsle=[5,7,8,6,9,1,10,4,3,11,12],colsByTheme=[12,7,7,10,5,6,4,3,4,4,3];
 const escP=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 function pageLink(repo,path){
- const r=P_REPOS.get(repo);
- const enc=p=>p.split('/').map(encodeURIComponent).join('/');
- if(!r)return 'https://github.com/hartswf0/'+encodeURIComponent(repo);
- if(!r.site)return path&&path!=='index.html'?'https://raw.githack.com/hartswf0/'+encodeURIComponent(repo)+'/'+encodeURIComponent(r.branch)+'/'+enc(path):'https://github.com/hartswf0/'+encodeURIComponent(repo);
+ const r=P_REPOS.get(repo),enc=p=>p.split('/').map(encodeURIComponent).join('/');
+ if(!r?.site)return 'https://github.com/hartswf0/'+encodeURIComponent(repo);
  return 'https://hartswf0.github.io/'+(repo.toLowerCase()==='hartswf0.github.io'?'':encodeURIComponent(repo)+'/')+enc(path||r.entry||'index.html').replace(/(^|\/)index\.html?$/i,'$1');
 }
-function portalURL(a){
- if(a?.repo)return pageLink(a.repo,P_REPOS.get(a.repo)?.entry);
- const r=P_ROUTES.get(a?.route),i=r?.items?.[0];return i?(i[5]||pageLink(i[0],i[1])):null
-}
 function pTitle(a){return a?.repo||P_ROUTES.get(a?.route)?.title||''}
-function pInfo(a){return a?.repo?P_REPOS.get(a.repo):P_ROUTES.get(a?.route)}
 function pIs(a){return !!(a?.repo||a?.route)}
+function pAnchor(kind,key){return S.objs.find(a=>a[kind]===key&&a.pAnchor)||S.objs.find(a=>a[kind]===key)}
+function pStops(a){
+ if(a?.repo){const r=P_REPOS.get(a.repo);if(!r)return [];let items=[{title:r.name,url:pageLink(r.name,r.entry),desc:r.note||r.desc}];if(r.site)for(const p of r.pages){let url=pageLink(r.name,p[2]);if(!items.some(x=>x.url===url))items.push({url,title:p[0]})}return items}
+ return (P_ROUTES.get(a?.route)?.items||[]).map(i=>({title:i[3],url:i[5]||pageLink(i[0],i[1]),repo:i[0],desc:i[4]}))
+}
 function portfolioScenery(out,add){
  out.bests={};out.mown=0;out.badges=[];
- pDistricts.length=0;
  function brick(n,c,x,z,y,meta={},g=0){let b={n:String(n),c,x,z,y,r:0,g,kit:String(n),id:serial(),...meta};out.objs.push(b);return b}
- // Airport and road are kept clear of archival cargo. Beacon is retained intact.
  add('Floatplane',-28,-38,3);add('Farm tractor',-46,10,3,4);add('Town car',33,10,3,14);
- add('Helicopter',60,-38,0,14);add('Rowboat',57,53,1);add('Jo',-10,10);add('Ada',49,10);
+ add('Helicopter',60,-8,0,14);add('Rowboat',57,53,1);add('Jo',-10,10);add('Ada',49,10);
+ add('lookout',29,-12);add('pier',72,43);add('beacon',65,49);add('cottage',-50,-12);add('silo',-65,-12);
  for(let x of [-60,-40,-20,0,20,40,60])for(let z of [-49,-27])add('stripe',x,z);
- const groups={};const kitAt=i=>i<122?'shore':i<147?'beacon':i<211?'cottage':i<272?null:i<294?'pier':'launch';
+ for(let [x,z] of [[-65,-13],[-53,-13],[-37,-6],[3,-13],[43,-13],[69,-21],[67,-40],[-69,-42],[-55,43],[-40,42],[65,41]])add('fir',x,z);
+ const groups={},kitAt=i=>i<122?'shore':i<147?'beacon':i<211?'cottage':i<272?null:i<294?'pier':'launch';
  K.island().forEach((b,i)=>{let kit=kitAt(i);out.objs.push({...b,kit:kit||b.n,id:serial(),x:b.x-135,z:b.z-48,g:kit&&kit!=='shore'?(groups[kit]??=serial()):0})});
- // 359 physical records. Colour is Grove theme; plates mean no published site.
- for(const [theme,x,z,cols,pitch,isl] of districts){
-   const rs=PORT.repos.filter(r=>r.theme===theme).sort((a,b)=>a.rank-b.rank);
-   const points=[];
+ for(let theme=0;theme<11;theme++){
+   const rs=PORT.repos.filter(r=>r.theme===theme).sort((a,b)=>a.rank-b.rank),isl=archipelago[districtIsle[theme]],cols=colsByTheme[theme],nr=Math.ceil(rs.length/cols);
+   const lattice=(i,n)=>((i-(n-1)/2)*5.5+(Math.floor(i/4)-Math.floor((n-1)/4)/2)*1.4);
    for(let i=0;i<rs.length;i++){
-     let px=x+(i%cols)*pitch,pz=z+Math.floor(i/cols)*pitch;
-     // Keep the whole 2x2 on the cut corner of the island.
-     const island=archipelago[isl];
-     if(border(px,pz,island)>-1.2){ 
-       let q=0;while(border(px,pz,island)>-1.2&&q++<24){px+=(island.x-px)*.13;pz+=(island.z-pz)*.13}
-     }
-     // Some remote islands use the coast as a natural edge; snap to studs.
-     px=Math.round(px);pz=Math.round(pz);
-     const r=rs[i];brick(r.site?'3003':'3022',themeColors[theme],px,pz,0,{repo:r.name,theme});
-     points.push({x:px,z:pz});
+     const r=rs[i],x=Math.round(isl.x+lattice(i%cols,cols)),z=Math.round(isl.z+lattice(Math.floor(i/cols),nr)),g=serial(),meta={repo:r.name,theme},c=themeColors[theme];
+     const hash=[...r.name].reduce((v,k)=>(v*31+k.charCodeAt(0))>>>0,0),height=r.site?(1+(hash%3===0?1:0)+(r.pages.length>8?1:0)):0;
+     brick('3022',r.site?71:72,x,z,0,{...meta,pAnchor:true},g);
+     for(let j=0;j<height;j++)brick('3003',j===height-1?c:(hash%2?72:15),x,z,1+j*3,meta,g);
+     if(r.site&&hash%4===0)brick('3022',hash%2?15:c,x,z,1+height*3,meta,g);
    }
-   const cx=points.reduce((s,p)=>s+p.x,0)/points.length,cz=points.reduce((s,p)=>s+p.z,0)/points.length;
-   pDistricts.push({theme,x:cx,z:cz,count:rs.length,isl});
+   // Island landmarks: an authored local texture, not a menu.
+   for(let j=0;j<4;j++){
+     let x=isl.x+(j%2?1:-1)*(isl.u-7),z=isl.z+(j<2?-1:1)*(isl.v-8);
+     if(rs.length>60||j%2===0)add(j%2?'sunset':'fir',x,z);
+     else add(j%3===0?'fig':'bloom',x,z);
+   }
+   add('post',isl.x,isl.z-isl.v+5);
+   if(isl.u>24)add('cottage',isl.x-isl.u+7,isl.z);
  }
- // The upper plaza is a set of actual grouped, movable route monuments.
- // Height distinguishes routes from individual repository bricks, not merit.
+ // Cultural routes make a monumental promenade along the southern shoreline.
  for(let i=0;i<routes.length;i++){
-   const route=routes[i],x=-65+(i%14)*10,z=-17+Math.floor(i/14)*7;
-   const g=serial(),c=i<11?25:route.key.startsWith('poem-')?22:route.key==='selected'?14:3;
-   brick('3003',72,x,z,0,{route:route.key},g);
-   brick('3003',c,x,z,3,{route:route.key},g);
-   brick('3003',c,x,z,6,{route:route.key},g);
-   if(i<11||route.key==='selected'){brick('3003',15,x,z,9,{route:route.key},g);brick('3022',c,x,z,12,{route:route.key},g)}
+   const r=routes[i],x=-63+(i%13)*10,z=23+Math.floor(i/13)*9,g=serial(),c=i<11?25:r.key.startsWith('poem-')?22:r.key==='selected'?14:3,meta={route:r.key};
+   brick('3003',72,x,z,0,{...meta,pAnchor:true},g);
+   brick('3003',c,x,z,3,meta,g);brick('3003',c,x,z,6,meta,g);
+   if(i<11||r.key==='selected'){brick('3003',15,x,z,9,meta,g);brick('3022',c,x,z,12,meta,g)}
  }
 }
-function districtData(){
- return districts.map(([theme,x,z,cols,pitch,isl])=>{
-   let rs=S.objs.filter(a=>a.repo&&a.theme===theme),n=PORT.repos.filter(r=>r.theme===theme).length;
-   return {theme,x:x+(Math.min(cols,n)-1)*pitch*.5,z:z+(Math.ceil(n/cols)-1)*pitch*.5,count:n,isl,rs}
- })
+let pID='',pIndex=0,pEngaged=false,pLinkView=false,pLastURL='',pLastWater=0,pWaterPt=null;
+const lens=$('portal'),pFrame=$('portal-frame'),pGate=$('portal-gate'),pFallback=$('portal-fallback'),pFoot=$('portal-foot');
+function pCurrent(){return pStops(by(sel[0]))[pIndex]}
+function pHide(){lens.hidden=true;pID='';pIndex=0;pEngaged=false;pLinkView=false;pLastURL='';if(pFrame.hasAttribute('src'))pFrame.removeAttribute('src')}
+function pPortalUpdate(a){
+ if(!isUp()||!pIs(a)||ride||wide||tool!=='pick'||dock!=='edit'){if(pID)pHide();return}
+ const id=a.repo?'repo:'+a.repo:'route:'+a.route;
+ if(id!==pID){pIndex=0;pEngaged=false;pLinkView=false;pID=id}
+ const stop=pCurrent();if(!stop){pHide();return}
+ let u;try{u=new URL(stop.url,location.href)}catch{}
+ const embeddable=u?.protocol==='https:'&&u.hostname==='hartswf0.github.io'&&u.pathname!==location.pathname;
+ lens.hidden=pLinkView;
+ lens.classList.toggle('entered',pEngaged);lens.classList.toggle('has-frame',!!embeddable);
+ pGate.hidden=!embeddable||pEngaged;pFrame.hidden=!embeddable;pFallback.hidden=!!embeddable;
+ pFallback.innerHTML='<strong>'+escP(stop.title)+'</strong><span>'+escP(stop.desc||'Source repository')+'</span><a target="_blank" rel="noopener" href="'+escP(stop.url)+'">Open source ↗</a>';
+ pFoot.textContent=pStops(a).length>1?(pIndex+1)+' / '+pStops(a).length+' · '+stop.title:stop.title;
+ if(pLastURL!==stop.url){pLastURL=stop.url;if(embeddable){pFrame.title=stop.title;pFrame.src=stop.url}else pFrame.removeAttribute('src')}
 }
-function pPanel(a){
- const el=$('portfolio-card'),id=pIs(a)?(a.repo?'repo:'+a.repo:'route:'+a.route):'';
- if(!id||ride||wide||dock!=='edit'){el.hidden=true;pCardID='';return}
- if(pCardID===id&&!el.hidden)return;
- el.hidden=false;pCardID=id;pNetworkID='';
- const r=pInfo(a),repo=!!a.repo,links=[];
- if(repo){
-   for(const page of r.pages)links.push([page[0],pageLink(a.repo,page[2]),page[1]]);
- }else for(const item of r.items)links.push([item[3],item[5]||pageLink(item[0],item[1]),item[0]||item[2]]);
- let related=repo?routes.filter(q=>q.items.some(i=>i[0]===a.repo)):[],url=portalURL(a);
- const header=repo?PORT.themes[r.theme].n:(r.key==='selected'?'Homepage selections':'Cross-repository route · '+r.items.length+' stops');
- el.innerHTML='<div class="p-kicker">'+escP(header)+'</div><div class="p-head"><h2>'+escP(pTitle(a))+'</h2><button type="button" class="p-x" data-do="back" aria-label="Close project">×</button></div>'+
- '<p>'+escP(repo?(r.note||r.desc||'Repository in the Elsewhere archive.'):r.blurb)+'</p>'+
- '<div class="p-actions"><a class="p-open" href="'+escP(url||'#')+'" target="_blank" rel="noopener">'+(repo?(r.site?'Enter project':'View repository'):'Enter first stop')+' ↗</a>'+
- (repo?'<a href="https://hartswf0.github.io/elsewhere/grove.html#pick='+encodeURIComponent(a.repo)+'" target="_blank" rel="noopener">Grove record ↗</a>':'')+'</div>'+
- (related.length?'<div class="p-related">'+related.map(q=>'<button type="button" data-p-route="'+escP(q.key)+'">'+escP(q.title)+'</button>').join('')+'</div>':'')+
- (links.length?'<details><summary>'+(repo?'Inside this repository':'Follow all '+links.length+' stops')+'</summary><div class="p-links">'+links.map(l=>'<a href="'+escP(l[1])+'" target="_blank" rel="noopener"><b>'+escP(l[0])+'</b><small>'+escP(l[2])+'</small></a>').join('')+'</div></details>':'');
- el.querySelectorAll('[data-p-route]').forEach(b=>b.onclick=()=>pFind('route',b.dataset.pRoute));
+function pPosition(x,y,r){
+ if(lens.hidden)return;
+ const d=Math.max(90,2*r-31);
+ Object.assign(lens.style,{left:x+'px',top:y+'px',width:d+'px',height:d+'px'});
+ // In preview render a normal phone-sized site, then fit it in the aperture.
+ const vw=pEngaged?Math.max(290,d):440,scale=d/vw;
+ Object.assign(pFrame.style,{width:vw+'px',height:vw+'px',transform:'translate(-50%,-50%) scale('+scale+')'});
 }
 function pFind(kind,key){
  if(ride)stopRide(false);if(wide)fold(false);
- let a=S.objs.find(a=>a[kind]===key);
- if(!a){say('This brick is parked or outside this world. Reset restores the archive.');return}
- if(mapOpen())islandView=-1;
- choose(pack(a));showSelection();cam.s=Math.min(cam.s,Math.max(15,Math.min(W,V)/14));syncCam();actions();
+ const a=pAnchor(kind,key);if(!a){say('This object is not in the world.');return}
+ islandView=-1;choose(pack(a));pApproach(a);actions();
 }
-function pDistrict(t){
- if(ride)stopRide(false);closeThings();islandView=-1;
- let rs=S.objs.filter(a=>a.repo&&a.theme===t);
- if(!rs.length)return;
- cam.yaw=W<V?-.18:.22;cam.pitch=.85;frameRows(rs,.68);cam.s=Math.min(cam.s,28);syncCam();actions();
- say(themeNames[t]+' · '+PORT.repos.filter(r=>r.theme===t).length+' repositories. Tap or move a brick.',2400)
-}
-function pRoutes(){
- if(ride)stopRide(false);closeThings();islandView=-1;
- let rs=S.objs.filter(a=>a.route);if(!rs.length)return;
- cam.yaw=W<V?-1.43:.14;cam.pitch=.93;frameRows(rs,.78);cam.s=Math.min(cam.s,14);syncCam();actions();say('Project routes. Tap a tower to reveal the works it connects.',2500)
-}
-function pLocatorOpen(){
- const el=$('portfolio-locator');el.hidden=!el.hidden;if(el.hidden)return;
- const input=$('portfolio-search');input.value='';pResults();input.focus()
-}
-function pResults(){
- const q=$('portfolio-search').value.toLowerCase().trim(),all=[
-  ...routes.map(r=>({kind:'route',key:r.key,label:r.title,hay:r.title+' '+(r.aliases||[]).join(' ')+' '+r.blurb})),
-  ...PORT.repos.map(r=>({kind:'repo',key:r.name,label:r.name,hay:r.name+' '+r.desc+' '+r.note}))
- ];
- let rs=q?all.filter(r=>r.hay.toLowerCase().includes(q)).sort((a,b)=>Number(!a.label.toLowerCase().startsWith(q))-Number(!b.label.toLowerCase().startsWith(q))).slice(0,10):all.slice(0,6);
- $('portfolio-results').innerHTML=rs.map(r=>'<button type="button" data-kind="'+r.kind+'" data-key="'+escP(r.key)+'"><span>'+escP(r.label)+'</span><small>'+r.kind+'</small></button>').join('')||'<p>No matching brick.</p>';
- $('portfolio-results').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('portfolio-locator').hidden=true;pFind(b.dataset.kind,b.dataset.key)})
-}
-function pBillboard(x,z,txt,sub,cl,cmd){
- let p=C.project(x,.1,z);if(p.x<36||p.x>W-36||p.y<68||p.y>V-60)return;
- const fs=W<600?11:13;pen.font='700 '+fs+'px Body,sans-serif';let width=Math.min(W-24,Math.max(pen.measureText(txt).width+22,68));let h=sub?35:23;
- let xx=clamp(p.x-width/2,8,W-width-8),yy=clamp(p.y-h/2,52,V-h-50);
- if(pHits.some(r=>xx<r.x+r.w+4&&xx+width+4>r.x&&yy<r.y+r.h+4&&yy+h+4>r.y))return;
- pen.fillStyle='#15333de8';pen.strokeStyle='#fffce1bb';pen.lineWidth=1;pen.beginPath();pen.roundRect(xx,yy,width,h,5);pen.fill();pen.stroke();
- pen.fillStyle=cl;pen.fillRect(xx+4,yy+4,4,h-8);pen.fillStyle='#fff9e5';pen.textAlign='center';pen.textBaseline='middle';pen.fillText(txt,xx+width/2+2,yy+(sub?11:h/2));
- if(sub){pen.font='10px Body,sans-serif';pen.fillStyle='#ccebe8';pen.fillText(sub,xx+width/2+2,yy+25)}
- pHits.push({x:xx,y:yy,w:width,h,cmd});
-}
-function pOverlay(){
- pHits=[];if(!isUp()||ride||drag?.active||wide||!C)return;
- pen.save();
- let a=by(sel[0]);
- if(pIs(a)&&pTrace){
-   const src=point(a,top(a)*.4),connected=a.route?(P_ROUTES.get(a.route)?.items||[]).map(i=>['repo',i[0]]):routes.filter(r=>r.items.some(i=>i[0]===a.repo)).map(r=>['route',r.key]);
-   let targets=new Set();
-   for(const [kind,key] of connected){
-     if(!key||targets.has(key))continue;targets.add(key);
-     const b=S.objs.find(b=>b[kind]===key);if(!b)continue;
-     const q=point(b,top(b)*.4);
-     pen.strokeStyle='#fff0a6b9';pen.lineWidth=1.55;pen.setLineDash([4,5]);pen.beginPath();pen.moveTo(src.x,src.y);pen.lineTo(q.x,q.y);pen.stroke();pen.setLineDash([]);
-     pen.fillStyle='#ffe77d';pen.beginPath();pen.arc(q.x,q.y,3,0,2*PI);pen.fill()
-   }
- }
- if(!mapOpen()&&!pIs(a)){
-   if(cam.s<9){
-     pBillboard(0,-11,'PROJECT ROUTES',routes.length+' landmarks','#ffce63','routes');
-     for(const d of districtData()){
-       if(!d.rs.length||(shownIsles&&!shownIsles.includes(archipelago[d.isl])))continue;const rgb=K.pal[themeColors[d.theme]]?.[1]||'#d5e7e1';
-       pBillboard(d.x,d.z,themeNames[d.theme].toUpperCase(),d.count+' repositories',rgb,d.theme)
-     }
-   }else if(cam.s>=9){
-     // Sparse labels stay legible in a district; the objects themselves stay the target.
-     const seen=[];pen.font='700 '+(W<600?11:12)+'px Body,sans-serif';pen.textAlign='center';pen.textBaseline='middle';
-     const eligible=S.objs.filter(a=>pIs(a)&&(!a.route||a.y===0)).sort((a,b)=>(pIs(a)&&a.repo?P_REPOS.get(a.repo).rank:0)-(pIs(b)&&b.repo?P_REPOS.get(b.repo).rank:0));
-     for(const b of eligible){
-       let p=point(b,(b.route?4.2:1.1)),text=pTitle(b),short=text.length>21?text.slice(0,19)+'…':text;
-       let w=pen.measureText(short).width+8,y=p.y-7;
-       if(p.x-w/2<10||p.x+w/2>W-10||y<58||y>V-55||seen.some(q=>Math.abs(q.y-y)<19&&Math.abs(q.x-p.x)<(w+q.w)/2+5))continue;
-       seen.push({x:p.x,y,w});pen.fillStyle='#102e3cde';pen.fillRect(p.x-w/2,y-8,w,16);pen.fillStyle='#fffbed';pen.fillText(short,p.x,y)
-     }
-   }
- }
- pen.restore()
-}
-function pTap(p,a){
- if(!isUp()||wide||ride)return false;
- const h=pHits.find(b=>p.x>=b.x&&p.x<=b.x+b.w&&p.y>=b.y&&p.y<=b.y+b.h);
- if(h){h.cmd==='routes'?pRoutes():pDistrict(h.cmd);return true}
- if(mapOpen()||a||cam.s<6||tool!=='pick')return false;
- let best=17,b=null;for(const v of S.objs){if(!pIs(v))continue;let q=point(v,top(v)*.4*.6),d=cursorDist(p,q);if(d<best){best=d;b=v}}
- if(b){choose(pack(b));return true}return false
+function pApproach(a){
+ const b=bounds(pack(a));
+ cam.cx=b.x;cam.cz=b.z;cam.cy=(b.h+b.y)*.2;
+ cam.s=Math.max(10,Math.min(32,Math.min(W,V)/15));focus=a.id;syncCam();
 }
 function pRing(){
- const list=selected(),a=list[0],name=pTitle(a),repo=!!a.repo;
- const buttons=[['p-enter','Enter','play','main'],['focus','Zoom','find',''],['p-trace',pNetworkID===name?'Focus':'Map links','group',pNetworkID===name?'lit':''],['rotate','Turn','rotate',''],['back','Close','close','']];
- const head='<button class="caption" data-do="focus"><span>'+escP(name)+'<small>'+(repo?'Repository':'Project route')+'</small></span>'+icon('find')+'</button>';
- $('actions').innerHTML=head+buttons.map(([k,t,sym,cls])=>'<button class="float orb '+cls+'" aria-label="'+t+'" data-do="'+k+'">'+disk(sym)+cap(t)+'</button>').join('');
- screenRing={a,list,n:buttons.length};
+ const list=selected(),a=list[0],proj=pIs(a),b=[];
+ if(proj){
+  const n=pStops(a).length;
+  b.push(['p-engage',pEngaged?'Surface':'Enter','play','main'],['p-open','Open','expand','']);
+  if(n>1)b.push(['p-next','Next','next','']);
+  b.push(['p-trace',pLinkView?'Return':'Links','group',''],['back','Close','close','']);
+  if(n>1)b.push(['p-prev','Previous','prev','']);
+ }else{
+  if(vehicle(a))b.push(['drive',cat(a)==='air'?'Fly':cat(a)==='sea'?'Row':'Drive','drive','main']);
+  if(person(a))b.push(['roam','Walk','walk','main']);
+  b.push(['rotate','Turn','rotate',''],['back','Close','close','']);
+ }
+ $('actions').innerHTML='<button class="caption p-caption" data-do="'+(proj?'p-engage':'focus')+'"><span>'+escP(proj?pTitle(a):label(a))+'</span></button>'+b.map(([k,t,sym,cl])=>'<button class="float orb '+cl+'" aria-label="'+t+'" data-do="'+k+'">'+disk(sym)+cap(t)+'</button>').join('');
+ screenRing={a,list,n:b.length};
 }
 function pEdges(){
- const mini=W<630,gap=mini?35:49,port=V-(mini?38:49);
- const badgeP=(k,n,x,y,i)=>badge(k,n,x,y,i,'tiny');
- let c='<div class="p-brand"><b>ELSEWHERE</b><small>'+PORT.repos.length+' REPOSITORIES · '+PORT.routes.length+' ROUTES</small></div>';
- if(!quiet){
-   c+=badgeP('p-find','Locate',W-gap,34,'find');
-   c+=badgeP('p-routes','Routes',W-gap,111,'group');
-   c+=badgeP('p-all','Islands',gap,port,'compass');
-   c+=badgeP('fit','Harbour',gap+66,port,'fit');
-   c+=badgeP('p-turn','Turn',W-gap-65,port,'rotate');
-   c+=badgeP('tools','Tools',W-gap,port,'tools');
-   if(old.length)c+=badgeP('undo','Undo',W-gap,181,'undo');
-   if(next.length)c+=badgeP('redo','Redo',W-gap,245,'redo')
- }else c+=badgeP('quiet','Tools',W-gap,port,'quiet');
- $('menu').innerHTML=c;looseTools();
+ $('menu').innerHTML='';$('loose').innerHTML='';
+}
+function pConnections(a){
+ return (a.route?(P_ROUTES.get(a.route)?.items||[]).map(i=>['repo',i[0]]):routes.filter(r=>r.items.some(i=>i[0]===a.repo)).map(r=>['route',r.key])).map(([k,v])=>pAnchor(k,v)).filter(Boolean);
 }
 function pRun(k){
- if(k==='p-find'){pLocatorOpen();return true}
- if(k==='p-routes'){pRoutes();return true}
- if(k==='p-all'){closeThings();seeIslands(0);actions();return true}
- if(k==='p-turn'){cam.yaw+=PI/4;syncCam();sound('turn');actions();return true}
- if(k==='p-enter'){const u=portalURL(by(sel[0]));if(u)window.open(u,'_blank','noopener');return true}
+ if(!isUp())return false;
+ if(k==='p-engage'){
+  const a=by(sel[0]);if(!pIs(a))return true;
+  if(pLinkView){pLinkView=false;pApproach(a)}else{pEngaged=!pEngaged;if(pEngaged)pApproach(a)}
+  actions();return true
+ }
+ if(k==='p-open'){const stop=pCurrent();if(stop)window.open(stop.url,'_blank','noopener');return true}
+ if(k==='p-next'||k==='p-prev'){const n=pStops(by(sel[0])).length;if(n){pIndex=(pIndex+(k==='p-next'?1:-1)+n)%n;pEngaged=false;actions()}return true}
  if(k==='p-trace'){
-   const a=by(sel[0]);if(!pIs(a))return true;
-   if(pNetworkID===pTitle(a)){pNetworkID='';showSelection();actions();return true}
-   const keys=a.route?(P_ROUTES.get(a.route)?.items||[]).map(i=>['repo',i[0]]):routes.filter(r=>r.items.some(i=>i[0]===a.repo)).map(r=>['route',r.key]);
-   const connected=keys.map(([kind,key])=>S.objs.find(o=>o[kind]===key)).filter(Boolean);
-   if(!connected.length){say('No curated cross-project route yet.',1800);return true}
-   pTrace=true;pNetworkID=pTitle(a);islandView=-1;cam.yaw=W<V?-1.35:.16;cam.pitch=.86;frameRows([a,...connected],.73);syncCam();actions();say('Lines lead to the linked project bricks.',1900);return true
+  const a=by(sel[0]);if(!pIs(a))return true;
+  if(pLinkView){pLinkView=false;pApproach(a)}else{
+    const connected=pConnections(a);if(!connected.length){say('No indexed cross-project links.');return true}
+    pLinkView=true;pEngaged=false;islandView=-1;cam.yaw=W<V?-1.52:.08;cam.pitch=.85;frameRows([a,...connected],.81)
+  }actions();return true
  }
  return false
 }
-$('portfolio-search').addEventListener('input',pResults);
-$('portfolio-search').addEventListener('keydown',e=>{if(e.key==='Escape')$('portfolio-locator').hidden=true;if(e.key==='Enter')$('portfolio-results').querySelector('button')?.click()});
-$('portfolio-close').onclick=()=>{$('portfolio-locator').hidden=true};
+pGate.onclick=()=>pRun('p-engage');
+function pTap(p,a){
+ if(!isUp()||wide||ride)return false;
+ if(pLinkView){const source=by(sel[0]);const connected=pConnections(source);let best=19,target=null;for(const b of connected){const d=cursorDist(p,point(b,1.3));if(d<best){best=d;target=b}}if(target){pFind(target.repo?'repo':'route',target.repo||target.route);return true}}
+ const q=C.plane(p.x,p.y),isle=archipelago.findIndex(i=>border(q.x,q.z,i)<3);
+ if(mapOpen()||cam.s<2.6){
+   let n=isle;
+   if(n<0){let best=26;archipelago.forEach((i,j)=>{let d=cursorDist(p,mapLabel(i));if(d<best){best=d;n=j}})}
+   if(n>=0){closeThings();seeIslands(n||-1);actions();return true}
+ }
+ if(a&&pIs(a)){
+   if(sel.includes(a.id)){closeThings();return true}
+   if(mapOpen())islandView=-1;choose(pack(a));pApproach(a);actions();return true
+ }
+ if(!a&&isle<0){
+  const t=now();
+  if(t-pLastWater<420&&pWaterPt&&cursorDist(p,pWaterPt)<38){closeThings();seeIslands(0);actions();pLastWater=0;return true}
+  pLastWater=t;pWaterPt=p;
+ }
+ return false
+}
+function pOverlay(){
+ if(!isUp()||ride||wide||drag?.active)return;
+ const a=by(sel[0]);pen.save();
+ if(pIs(a)&&pLinkView){
+   const src=point(a,1.3);
+   for(const b of pConnections(a)){
+     const q=point(b,1.3);pen.strokeStyle='#e7fff0c9';pen.lineWidth=1.5;pen.setLineDash([3,5]);pen.beginPath();pen.moveTo(src.x,src.y);pen.lineTo(q.x,q.y);pen.stroke();pen.setLineDash([]);ellipse(q,4,4,'#ffed97','#e7a134',1.4);
+   }
+ }else if(!pIs(a)&&!mapOpen()&&cam.s>6){
+   // Quiet, sparse, world-anchored names rather than a catalog.
+   const used=[];pen.font='bold 10px Body';pen.textAlign='center';pen.textBaseline='middle';pen.shadowColor='#002d38';pen.shadowBlur=4;pen.fillStyle='#fff9e8';
+   for(const b of S.objs.filter(a=>a.pAnchor)){
+     const p=point(b,top(b)*.4+.7),name=pTitle(b),t=name.length>22?name.slice(0,20)+'…':name,w=pen.measureText(t).width;
+     if(p.x-w/2<5||p.x+w/2>W-5||p.y<10||p.y>V-10||used.some(q=>abs(q.y-p.y)<20&&abs(q.x-p.x)<(q.w+w)/2+9))continue;
+     used.push({x:p.x,y:p.y,w});pen.fillText(t,p.x,p.y)
+   }
+ }pen.restore()
+}
 
 const portName=new URLSearchParams(location.search).get('world')||'airstrip';
 const landings=new Map([['islands',0],['cottage-cove',1],['beacon-island',2],['twin-pines',3],['north-buoy',4]]);
@@ -4392,7 +4353,7 @@ if(S.mode==='pad'&&!S.objs.length)askSite({x:-.5,z:.5,y:0});
 new ResizeObserver(()=>{if(Math.abs(stage.clientWidth-W)>1||Math.abs(stage.clientHeight-V)>1){resize();actions()}}).observe(stage);
 if(landings.has(portName)){seeIslands(landings.get(portName));actions();drawEdges();}
 frame();$('load').remove();
-say(landings.has(portName)?(islandView===0?'Tap an island to visit.':islandNames[islandView]+' · Drag a toy here.'):S.mode==='pad'?'Tap a stud to see what fits.':isUp()?'Tap a district to come closer. Drag a brick to rearrange; tap to open.':'Drag to move. Tap a stud to build.',5200);
+say(landings.has(portName)?(islandView===0?'Tap an island to visit.':islandNames[islandView]+' · Drag a toy here.'):S.mode==='pad'?'Tap a stud to see what fits.':isUp()?'Touch an island. Pinch to travel. Double-tap the sea to return.':'Drag to move. Tap a stud to build.',5200);
 const params=new URLSearchParams(location.search);
 if(params.get('repo'))pFind('repo',params.get('repo'));else if(params.get('route'))pFind('route',params.get('route'));
 requestAnimationFrame(tick)
