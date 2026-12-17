@@ -5045,16 +5045,25 @@ function lm5PinAt(el,frame){return Spatial.pins.find(p=>p.sourceFrame===frame&&(
 lm3Bind=function(frame){
  let doc;try{doc=frame.contentDocument;if(!doc?.body||Spatial.bound.has(doc))return}catch{return}Spatial.bound.add(doc);LMNative.mount(doc);LMNative.replay(doc);
  const held=e=>{const h=Spatial.hold;return h&&h.id===e.pointerId&&h.frame===frame?h:null};
+ const lift=(h,e)=>{
+  if(Spatial.hold!==h||!LM.active||h.cut)return false;
+  clearTimeout(h.timer);h.pin=h.pinned||lm3Cut(h.el,frame);if(!h.pin)return false;h.cut=true;Live5.grip=false;h.pin.dragging=true;
+  try{h.capture.setPointerCapture(h.id)}catch{}LMNative.park(h.el);h.pin._portalSig='';
+  doc.documentElement.style.cursor='grabbing';Spatial.suppressClick=performance.now()+900;sound('tick');draw=true;return true
+ };
  doc.addEventListener('pointerdown',e=>{
   if(!LM.active||e.button!==0||e.isPrimary===false||e.ctrlKey||e.metaKey)return;
   let pinned=lm5PinAt(e.target,frame);if(frame!==Spatial.frame&&!pinned)return;
   let el=pinned?.node.element||lm3Candidate(e.target,doc);if(e.shiftKey&&!pinned)el=e.target.closest?.('article,figure,section,details,li,[role=group],.card')||el;if(!LMNative.safe(el))return;
   if(!pinned&&!Live5.grip&&!e.altKey&&el.matches('input,textarea,select,[contenteditable=true],canvas,iframe,video'))return;
-  const h={frame,el,pinned,id:e.pointerId,x:e.clientX,y:e.clientY,cut:false,dragged:false,at:performance.now(),lastX:e.clientX,lastY:e.clientY};Spatial.hold=h;
-  h.timer=setTimeout(()=>{if(Spatial.hold!==h||!LM.active)return;h.pin=h.pinned||lm3Cut(el,frame);if(!h.pin)return;h.cut=true;Live5.grip=false;h.pin.dragging=true;LMNative.park(el);h.pin._portalSig='';
-   try{e.target.setPointerCapture(e.pointerId)}catch{}doc.documentElement.style.cursor='grabbing';Spatial.suppressClick=performance.now()+900;sound('tick');draw=true},e.altKey?0:520)
+  const h={frame,el,pinned,id:e.pointerId,x:e.clientX,y:e.clientY,cut:false,dragged:false,at:performance.now(),lastX:e.clientX,lastY:e.clientY,capture:e.target,instantDrag:!!pinned&&(pinned.kind==='gate'||el.matches('button,a,[role=button]')||Live5.grip||e.altKey)};Spatial.hold=h;
+  // A pocket's live button still taps normally, but a direct drag of that
+  // physical piece should begin as soon as it passes the drag threshold.
+  if(h.instantDrag)try{h.capture.setPointerCapture(h.id)}catch{}
+  h.timer=setTimeout(()=>lift(h,e),e.altKey||Live5.grip?0:520)
  },true);
  doc.addEventListener('pointermove',e=>{const h=held(e);if(!h)return;h.lastX=e.clientX;h.lastY=e.clientY;const dis=Math.hypot(e.clientX-h.x,e.clientY-h.y);
+  if(!h.cut&&dis>8&&h.instantDrag)lift(h,e);
   if(!h.cut&&dis>12){clearTimeout(h.timer);Spatial.hold=null;return}
   if(h.cut&&dis>7){h.dragged=true;e.preventDefault();let g=lm5Project(frame,e.clientX,e.clientY),q=C.plane(g.x,g.y,Spatial.plane);h.pin.x=q.x;h.pin.z=q.z;h.pin.y=Spatial.plane+.65;lmUpdateRow(h.pin)}
  },true);
@@ -5080,7 +5089,11 @@ function lm5PortalFrames(){
  const visible=Spatial.pins.filter(p=>!p.disposed&&!p.dragging&&p.sourceFrame!==active&&p.node.element?.isConnected);
  const left=b.x-pageW/2,right=b.x+pageW/2+Spatial.rackWidth+3,top=b.z-pageD/2;
  const bottom=Math.max(b.z+pageD/2,...visible.map(p=>p.z+p.d/2+.3)),cw=right-left,cd=bottom-top;
- for(const f of Spatial.frames){if(f===active)continue;let pins=visible.filter(p=>p.sourceFrame===f);if(!pins.length){if(f.classList.contains('lm-page-active'))lm5HideFrame(f);continue}
+ for(const f of Spatial.frames){if(f===active)continue;
+  // A captured pointer's coordinates are in this realm. Do not change the
+  // realm's affine transform or clipping until the captured drag ends.
+  if(Spatial.hold?.frame===f&&Spatial.hold.cut)continue;
+  let pins=visible.filter(p=>p.sourceFrame===f);if(!pins.length){if(f.classList.contains('lm-page-active'))lm5HideFrame(f);continue}
   const fw=f._lm5W||Spatial.vw,fh=f._lm5H||Spatial.vh;lm5ShowFrame(f,4);lm5Transform(f,(left+right)/2,(top+bottom)/2,cw,cd,Spatial.plane+.05,fw,fh);
   let boxes=[];for(const p of pins){let a={x:(p.x-p.w/2-left)/cw*fw,y:(p.z-p.d/2-top)/cd*fh,w:p.w/cw*fw,h:p.d/cd*fh},sig=Object.values(a).map(v=>v.toFixed(2)).join('/');
     if(p._portalSig!==sig){if(LMNative.portal(p.node.element,a))p._portalSig=sig}
