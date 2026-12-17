@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Graft · LegoMorph</title>
+<style>html{background:#123c3b;color:#f4e7c8;font:16px system-ui}body{margin:3rem;max-width:36rem}a{color:inherit}p{line-height:1.5}</style>
+<h1>Graft</h1><p id="state">Opening the original document…</p><a href="semiosis.html">Return to the stones</a>
+<script>
+(async()=>{
+ const graftScript=new URL('semiosis-graft.js',location.href).href;
+ const back=new URL('semiosis.html',location.href).href;
+ const path=new URLSearchParams(location.search).get('source')||'/bifurcator/index.html';
+ const src=new URL(path,location.origin);
+ if(src.origin!==location.origin||!/^\/[a-z0-9_-]+\/.*\.html$/i.test(src.pathname))throw new Error('Choose an owned, same-origin HTML page.');
+ const res=await fetch(src,{cache:'no-store'}); if(!res.ok)throw new Error('Source returned '+res.status);
+ let html=await res.text();
+ // Only the original document is rendered. The <base> keeps original relative assets and links.
+ const base='<base href="'+src.href.replaceAll('"','&quot;')+'">';
+ if(/<base\b/i.test(html))throw new Error('This page already defines its own document base; use the original page.');
+ html=/<head[^>]*>/i.test(html)?html.replace(/<head[^>]*>/i,m=>m+base):base+html;
+ const hook='<script src="'+graftScript+'" data-source="'+src.href+'" data-return="'+back+'"><\/script>';
+ html=/<\/body>/i.test(html)?html.replace(/<\/body>/i,hook+'</body>'):html+hook;
+ document.open();document.write(html);document.close();
+})().catch(e=>{document.getElementById('state').textContent=e.message});
+</script></html>
