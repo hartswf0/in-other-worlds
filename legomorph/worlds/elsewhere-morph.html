@@ -4721,7 +4721,7 @@ function lm3FrameURL(f=Spatial.frame){try{return f?.contentWindow.location.href|
 function lm3LocalURL(raw,base=location.href){try{let u=new URL(raw,base);return /^(https?:)$/.test(u.protocol)?u:null}catch{return null}}
 function lm3FrameHasPieces(f){return Spatial.pins.some(p=>p.sourceFrame===f)}
 function lm3Park(f){
- if(!f)return;f.classList.remove('lm-page-active');f.removeAttribute('id');f.style.transform='none';f.style.clipPath='none';
+ if(!f)return;f.classList.remove('lm-page-active');f.setAttribute('aria-hidden','true');f.removeAttribute('id');f.style.transform='none';f.style.clipPath='none';
  if(!lm3FrameHasPieces(f)){f.remove();Spatial.frames=Spatial.frames.filter(a=>a!==f)}
 }
 function lm3Viewport(){
@@ -4731,7 +4731,7 @@ function lm3Viewport(){
 }
 function lm3SourceFrame(url,existing=null){
  const prior=Spatial.frame;if(prior&&prior!==existing)lm3Park(prior);
- const f=existing||document.createElement('iframe');Spatial.frame=f;f.id='lm-source';f.className='lm-page-frame lm-page-active';f.title='Live spatial document';
+ const f=existing||document.createElement('iframe');Spatial.frame=f;f.id='lm-source';f.className='lm-page-frame lm-page-active';f.title='Live spatial document';f.removeAttribute('aria-hidden');
  f.setAttribute('sandbox','allow-scripts allow-forms allow-same-origin allow-presentation allow-downloads allow-popups allow-pointer-lock allow-modals');
  f.setAttribute('allow','autoplay; fullscreen; encrypted-media; picture-in-picture');f.setAttribute('allowfullscreen','');
  f.style.width=Spatial.vw+'px';f.style.height=Spatial.vh+'px';f.style.opacity='1';
@@ -4753,7 +4753,7 @@ function lm3Gate(id,label,x,z,w,d,color){
  const node=lmGate(id,label,color),o=lmDims(node,w),p={...o,d,h:.62,id:'lm3:'+id,node,kind:'gate',color,x,z,y:.47};p.geo=lmGeo(w,d,p.h,color,'gate');lmPrint(p);LM.parts.push(p);return p
 }
 function lm3LayoutPins(){
- let x=Spatial.box.x+Spatial.ux/2+Spatial.rackWidth/2+2.4,at=Spatial.box.z-Spatial.uy/2+4.5;
+ let x=Spatial.box.x+Spatial.ux/2+Spatial.rackWidth/2+2.4,at=Spatial.box.z-Spatial.uy/2+5.3;
  for(let p of Spatial.pins){
   if(p.zone==='page'){
    p.x=Spatial.box.x+p.rx;p.z=Spatial.box.z+p.rz;p.y=Spatial.plane+.02;
@@ -4766,7 +4766,7 @@ function lm3LayoutPins(){
 }
 function lm3Study(){
  let doc;try{doc=Spatial.frame?.contentDocument;if(!doc?.body)return null}catch{return null}
- if(Spatial.measuredDoc===doc&&Spatial.measuredIR)return Spatial.measuredIR;try{Spatial.measuredDoc=doc;return Spatial.measuredIR=LegoMorphLanguage.compile(doc)}catch{return null}
+ if(Spatial.measuredDoc===doc&&Spatial.measuredIR)return Spatial.measuredIR;try{Spatial.measuredDoc=doc;let ir=LegoMorphLanguage.compile(doc);ir.interactions={links:doc.querySelectorAll('a[href]').length,disclosures:doc.querySelectorAll('details').length,menus:doc.querySelectorAll('[role=menu],[aria-expanded],dialog').length,fields:doc.querySelectorAll('input,textarea,select').length,canvases:doc.querySelectorAll('canvas').length,video:doc.querySelectorAll('video').length,embedded:doc.querySelectorAll('iframe').length,animations:doc.getAnimations?.().length||0};return Spatial.measuredIR=ir}catch{return null}
 }
 function lm3MakeBed(ir){
  if(!ir)return;
@@ -4795,11 +4795,11 @@ function lm3Build(keepCamera=false){
  // molded bed, without adding any artificial spacing between source elements.
  lm3MakeBed(ir);
  const rackX=x+u/2+Spatial.rackWidth/2+2.4,top=z-d/2;
- const rackDepth=Math.max(d,Spatial.pins.filter(p=>p.zone!=='page').reduce((a,p)=>a+p.d+.7,5));
+ const rackDepth=Math.max(d,Spatial.pins.filter(p=>p.zone!=='page').reduce((a,p)=>a+p.d+.7,6));
  lm3Plate('dock',rackX,top+rackDepth/2,Spatial.rackWidth+1.2,rackDepth+.9,.5,-.05,'#607f69','foundation');
  lm3Gate('return','Elsewhere',rackX,top+1.35,Spatial.rackWidth,2.6,'#26665a');
- lm3Gate('back','←',rackX-3.2,top+3.4,5.2,1.55,'#294852');
- lm3Gate('nextpage','→',rackX+3.1,top+3.4,5.2,1.55,'#294852');
+ lm3Gate('back','Back',rackX-3.1,top+3.8,5.7,2.15,'#294852');
+ lm3Gate('nextpage','Next',rackX+3.1,top+3.8,5.7,2.15,'#294852');
  lm3LayoutPins();lm3RefillRows();Spatial.lastClip='';
  if(!keepCamera){cam.cx=x+(W<V?2:6);cam.cz=z;cam.cy=.25;cam.yaw=.015;cam.pitch=1.26;cam.s=Math.min(W/(W<V?38:50),V/(d+4));islandView=-1;focus=null;syncCam()}
 }
@@ -4858,10 +4858,10 @@ function lm3Bind(frame){
  // events, animation timelines and browser layout rather than simulating them.
  // Only a deliberate hold becomes a spatial lift.
  doc.addEventListener('pointerdown',e=>{
-   if(frame!==Spatial.frame||!LM.active||e.button!==0||e.isPrimary===false||e.altKey||e.ctrlKey||e.metaKey)return;
-   const el=lm3Candidate(e.target,doc);if(!el||el.matches('input,textarea,select,[contenteditable=true],canvas,video,iframe'))return;
+   if(frame!==Spatial.frame||!LM.active||e.button!==0||e.isPrimary===false||e.ctrlKey||e.metaKey)return;
+   let el=lm3Candidate(e.target,doc);if(e.shiftKey)el=e.target.closest?.('article,figure,section,details,li,[role=group],.card')||el;if(!el||!e.altKey&&el.matches('input,textarea,select,[contenteditable=true],canvas,iframe'))return;
    let hold={frame,el,id:e.pointerId,x:e.clientX,y:e.clientY,cut:false};Spatial.hold=hold;
-   hold.timer=setTimeout(()=>{if(Spatial.hold!==hold||Spatial.frame!==frame)return;hold.pin=lm3Cut(el,frame);hold.cut=!!hold.pin;if(hold.cut){try{e.target.setPointerCapture(e.pointerId)}catch{}doc.documentElement.style.cursor='grabbing';Spatial.suppressClick=performance.now()+1100}},520);
+   hold.timer=setTimeout(()=>{if(Spatial.hold!==hold||Spatial.frame!==frame)return;hold.pin=lm3Cut(el,frame);hold.cut=!!hold.pin;if(hold.cut){try{e.target.setPointerCapture(e.pointerId)}catch{}doc.documentElement.style.cursor='grabbing';Spatial.suppressClick=performance.now()+1100}},e.altKey?15:520);
  },true);
  doc.addEventListener('pointermove',e=>{const h=Spatial.hold;if(!h||h.id!==e.pointerId||h.frame!==frame)return;let dx=e.clientX-h.x,dy=e.clientY-h.y;
    if(!h.cut&&Math.hypot(dx,dy)>11){clearTimeout(h.timer);Spatial.hold=null}
@@ -4904,6 +4904,10 @@ lmVisualTick=function(t){
   lm3Clip();
  }
  lm2Tick(t);
+ if(t-(Spatial.animateAt||0)>140){
+  Spatial.animateAt=t;let a=Spatial.pins.filter(p=>!p.disposed&&!p.repainting&&p.node.kind!=='media'&&p.node.element?.isConnected&&p.node.element.getAnimations?.({subtree:true}).some(v=>v.playState==='running'));
+  if(a.length){const p=a[(Spatial.animateCursor=(Spatial.animateCursor||0)+1)%a.length];p.repainting=true;LMSurface.submit(async()=>{try{let q=await LMSurface.bake(p.node,p.print,()=>!p.disposed&&LM.active);if(q.kind==='texture'){p.tex.needsUpdate=true;draw=true}}finally{p.repainting=false}})}
+ }
 };
 lmOpen=lm3Open;lmReturn=lm3Return;
 lmCompile=function(){if(LM.active)lm3Build(true)};
