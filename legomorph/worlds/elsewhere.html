@@ -3694,6 +3694,7 @@ function followRing(){
  if(V<490)r=Math.min(r,n>=7?88:78);
  let x=clamp(p.x,r+35,W-r-35),y=clamp(p.y,r+88,V-r-53);
  if(V<330)y=V*.52;
+ if(pIs(a)&&W<700&&!$('portfolio-card').hidden){const cy=$('portfolio-card').getBoundingClientRect().top-stage.getBoundingClientRect().top;y=Math.min(y,Math.max(r+70,cy-r-18))}
  const nodes=$('actions').children;
  if(!nodes.length)return;
  const h=Math.min(y-r-53,Math.max(22,y-r-56));
@@ -4168,7 +4169,7 @@ const districts=[
  [7,48,-117,3,2.85,4],[10,58,-117,4,2.8,4]
 ];
 const pDistricts=[];
-let pHits=[],pTrace=true,pCardID='',pLocator=false,pHovered=null;
+let pHits=[],pTrace=true,pNetworkID='',pCardID='';
 const escP=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 function pageLink(repo,path){
  const r=P_REPOS.get(repo);
@@ -4234,7 +4235,7 @@ function pPanel(a){
  const el=$('portfolio-card'),id=pIs(a)?(a.repo?'repo:'+a.repo:'route:'+a.route):'';
  if(!id||ride||wide||dock!=='edit'){el.hidden=true;pCardID='';return}
  if(pCardID===id&&!el.hidden)return;
- el.hidden=false;pCardID=id;
+ el.hidden=false;pCardID=id;pNetworkID='';
  const r=pInfo(a),repo=!!a.repo,links=[];
  if(repo){
    for(const page of r.pages)links.push([page[0],pageLink(a.repo,page[2]),page[1]]);
@@ -4310,7 +4311,7 @@ function pOverlay(){
    if(cam.s<9){
      pBillboard(0,-11,'PROJECT ROUTES',routes.length+' landmarks','#ffce63','routes');
      for(const d of districtData()){
-       if(!d.rs.length)continue;const rgb=K.pal[themeColors[d.theme]]?.[1]||'#d5e7e1';
+       if(!d.rs.length||(shownIsles&&!shownIsles.includes(archipelago[d.isl])))continue;const rgb=K.pal[themeColors[d.theme]]?.[1]||'#d5e7e1';
        pBillboard(d.x,d.z,themeNames[d.theme].toUpperCase(),d.count+' repositories',rgb,d.theme)
      }
    }else if(cam.s>=9){
@@ -4337,7 +4338,7 @@ function pTap(p,a){
 }
 function pRing(){
  const list=selected(),a=list[0],name=pTitle(a),repo=!!a.repo;
- const buttons=[['p-enter','Enter','play','main'],['focus','Zoom','find',''],['p-trace',pTrace?'Trace on':'Trace off','group',pTrace?'lit':''],['rotate','Turn','rotate',''],['back','Close','close','']];
+ const buttons=[['p-enter','Enter','play','main'],['focus','Zoom','find',''],['p-trace',pNetworkID===name?'Focus':'Map links','group',pNetworkID===name?'lit':''],['rotate','Turn','rotate',''],['back','Close','close','']];
  const head='<button class="caption" data-do="focus"><span>'+escP(name)+'<small>'+(repo?'Repository':'Project route')+'</small></span>'+icon('find')+'</button>';
  $('actions').innerHTML=head+buttons.map(([k,t,sym,cls])=>'<button class="float orb '+cls+'" aria-label="'+t+'" data-do="'+k+'">'+disk(sym)+cap(t)+'</button>').join('');
  screenRing={a,list,n:buttons.length};
@@ -4364,7 +4365,14 @@ function pRun(k){
  if(k==='p-all'){closeThings();seeIslands(0);actions();return true}
  if(k==='p-turn'){cam.yaw+=PI/4;syncCam();sound('turn');actions();return true}
  if(k==='p-enter'){const u=portalURL(by(sel[0]));if(u)window.open(u,'_blank','noopener');return true}
- if(k==='p-trace'){pTrace=!pTrace;actions();draw=true;return true}
+ if(k==='p-trace'){
+   const a=by(sel[0]);if(!pIs(a))return true;
+   if(pNetworkID===pTitle(a)){pNetworkID='';showSelection();actions();return true}
+   const keys=a.route?(P_ROUTES.get(a.route)?.items||[]).map(i=>['repo',i[0]]):routes.filter(r=>r.items.some(i=>i[0]===a.repo)).map(r=>['route',r.key]);
+   const connected=keys.map(([kind,key])=>S.objs.find(o=>o[kind]===key)).filter(Boolean);
+   if(!connected.length){say('No curated cross-project route yet.',1800);return true}
+   pTrace=true;pNetworkID=pTitle(a);islandView=-1;cam.yaw=W<V?-1.35:.16;cam.pitch=.86;frameRows([a,...connected],.73);syncCam();actions();say('Lines lead to the linked project bricks.',1900);return true
+ }
  return false
 }
 $('portfolio-search').addEventListener('input',pResults);
