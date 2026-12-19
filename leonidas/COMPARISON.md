@@ -56,7 +56,18 @@ Spartan 300 keeps v3's text where v3 is strongest and turns the Up Back specific
 
 `tools/muster.py` joins the two tools. Like v1, it validates receipts (shape, dependencies, blocked and released prerequisites, critic ≠ builder, verdict values). Like v2, it gates the pilot and orders the work. It hands out waves no wider than `--wave`, and finishes open cards before opening new ones.
 
-## Recommendation for the next Up Back run
+## If you can run only one
+
+Run [`LEONIDAS.md`](LEONIDAS.md), not any of the 300-order kits. All three generations, and Spartan 300 driven by `muster.py`, are built to open every card: 300 worker runs, each with its own context. That is what exhausts a usage budget.
+
+`LEONIDAS.md` takes v3's content (the axle minute, the sled fight, the nested questions, the contract) and changes the shape of the army:
+
+- **Front line.** One squad of three (observer, builder, critic and path guard) works the playable minute. The squad watches the game, not the videos.
+- **Reserve.** The 100 cards are a roster. A card is opened only by a written call after a *breakthrough* (something failed that the squad cannot explain) or an *opening* (something worked and could carry a second consequence). A trigger map says which card to call first for each kind of event.
+- **Second-order watching.** A Spartan predicts what a player would expect before playing anything. It then watches at most 60 seconds of one card and returns five lines plus the *watching move* that produced the answer. Every fourth call, the conductor keeps the watching moves that changed a decision and drops the rest.
+- **Budget.** 3 live workers and 8 calls, so about 11 worker runs instead of 300.
+
+## Recommendation for a full Up Back run (if usage allows)
 
 1. Run **Spartan 300 filled with `examples/up-back.brief.json`**. That is v3's content in the general frame, with the path guard order "no scripted flip, per-shot break flag, cloned salvage, whole-model scaling or visible label".
 2. Restore v1's mode line before dispatch: say whether the run is HANDOFF, FULL or AUDIT, and report actual workers.

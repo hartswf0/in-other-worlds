@@ -9,6 +9,8 @@ This folder holds three generations of the Leonidas 300 conductor prompt for Up 
 - see where each of the 100 cards came from, and how its video and test changed across the generations
 - compare the same work order (observer, builder or critic) as each kit writes it
 
+**If you can run only one, paste [`LEONIDAS.md`](LEONIDAS.md).** It is a single prompt of about 5,000 tokens. It keeps one front line of three workers on the first playable minute. The 100 cards wait as a reserve roster, and a card is opened, one 60-second window at a time, only when the game breaks unexpectedly or opens a new possibility. The default budget is 3 live workers and 8 calls, against 300 orders in each kit. Rebuild it with `python3 tools/single.py`.
+
 Start with [COMPARISON.md](COMPARISON.md) for the written comparison and the recommendation for the next run.
 
 ## Layout
