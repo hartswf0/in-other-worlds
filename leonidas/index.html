@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leonidas 300 · four swarm prompts, side by side</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#141615;--panel:#1b1e1c;--ink:#f2efe4;--dim:#b9bdb2;--rule:#3d413b;--hot:#ff814a;
+  --v1:#e9c46a;--v2:#7fc8a9;--v3:#ff814a;--u:#9db4ff;--del:#5a2d2d;--ins:#24452f}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:inherit}
+.mono,small,.label,button,select,summary,th{font:600 12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em;text-transform:uppercase}
+header,main section{max-width:1400px;margin:auto;padding:0 20px}
+header{padding-top:28px}
+header .label{display:flex;justify-content:space-between;gap:12px;color:var(--hot);border-bottom:1px solid var(--hot);padding-bottom:10px;flex-wrap:wrap}
+h1{font-size:clamp(36px,7vw,88px);letter-spacing:-.06em;line-height:.95;margin:22px 0 10px;font-weight:900}
+h2{font-size:clamp(22px,3vw,32px);letter-spacing:-.03em;margin:44px 0 6px}
+.lede{max-width:820px;color:var(--dim)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+nav div{max-width:1400px;margin:auto;padding:10px 20px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button,select,.btn{background:#232622;border:1px solid #555a51;color:var(--ink);padding:8px 11px;min-height:38px;border-radius:3px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button:hover,.btn:hover,button.on{background:var(--hot);border-color:var(--hot);color:#111}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+.gens{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:14px}
+.gen{background:var(--panel);border:1px solid var(--rule);border-top:4px solid var(--c);padding:14px;border-radius:3px;display:flex;flex-direction:column;gap:8px}
+.gen h3{margin:0;font-size:22px;letter-spacing:-.02em}
+.gen .sub{color:var(--dim);font-size:14px;margin:0}
+.gen dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:4px 0;font-size:13px}
+.gen dt{color:var(--dim)} .gen dd{margin:0;font-variant-numeric:tabular-nums}
+.gen .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.tag{color:var(--c)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.controls label{display:inline-flex;gap:6px;align-items:center;font-size:14px;color:var(--dim);flex-wrap:wrap;max-width:100%}
+.controls select{max-width:42vw}
+.facet{border-top:1px solid var(--rule);padding:16px 0 8px}
+.facet header{padding:0;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;max-width:none}
+.facet h3{margin:0;font-size:20px}
+.facet .about{color:var(--dim);font-size:14px;flex:1;min-width:200px}
+.cols{display:grid;gap:10px;margin-top:10px;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+@media(max-width:820px){.cols{grid-template-columns:1fr}}
+.cell{background:var(--panel);border:1px solid var(--rule);border-left:4px solid var(--c);padding:10px 12px;border-radius:3px;min-width:0}
+.cell .top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.cell .body{font-size:14.5px;line-height:1.5;overflow-wrap:anywhere}
+.cell .body p{margin:0 0 8px}.cell .body ul,.cell .body ol{margin:0 0 8px;padding-left:20px}
+.cell .body table{border-collapse:collapse;font-size:13px;display:block;overflow-x:auto}
+.cell .body td,.cell .body th{border:1px solid var(--rule);padding:4px 6px;vertical-align:top;text-transform:none;font:inherit}
+.cell .body pre{white-space:pre-wrap;font-size:12px;background:#111;padding:8px}
+.cell.empty{opacity:.45}
+.cell.playing{outline:2px solid var(--c)}
+.collapsed .body{max-height:220px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 70%,transparent)}
+del{background:var(--del);text-decoration:line-through;color:#ffcfc4}
+ins{background:var(--ins);text-decoration:none;color:#d4ffe0}
+.player{position:fixed;left:0;right:0;bottom:0;z-index:9;background:#0d0f0e;border-top:1px solid var(--hot);display:none}
+.player.show{display:block}
+.player div{max-width:1400px;margin:auto;padding:8px 20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.player .now{flex:1;min-width:180px;font-size:14px}
+.player progress{width:180px;accent-color:var(--hot)}
+table.matrix{border-collapse:collapse;width:100%;font-size:13px}
+.matrix th,.matrix td{border-bottom:1px solid var(--rule);padding:6px 8px;text-align:left;vertical-align:top}
+.matrix th{background:var(--bg)}
+.matrix td.vid a{font:12px ui-monospace,monospace;text-decoration:none;border-bottom:1px dotted}
+.matrix tr.changed td.vid{color:var(--hot)}
+.matrix details summary{text-transform:none;font:inherit;color:var(--dim)}
+.matrix .tests{display:grid;gap:4px;margin-top:6px}
+.wrap{overflow-x:auto}
+.orders{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:980px){.orders{grid-template-columns:1fr}}
+.orders pre{white-space:pre-wrap;font:12.5px/1.45 ui-monospace,monospace;background:var(--panel);border:1px solid var(--rule);border-top:4px solid var(--c);padding:10px;margin:0;max-height:440px;overflow:auto}
+.files{columns:2 320px;font-size:14px}.files li{break-inside:avoid;margin-bottom:6px}
+footer{max-width:1400px;margin:60px auto 120px;padding:0 20px;color:var(--dim);font-size:13px}
+.v1{--c:var(--v1)}.v2{--c:var(--v2)}.v3{--c:var(--v3)}.u{--c:var(--u)}
+</style>
+</head>
+<body>
+<header>
+  <div class="label"><span>Leonidas 300 · comparison desk</span><span>3 kits + 1 general form · 900 orders · 47 voiced sections</span></div>
+  <h1>Four swarm prompts,<br>side by side</h1>
+  <p class="lede">Three generations of the Leonidas 300 conductor prompt for Up Back, plus <b>Spartan 300</b>, a general form you can use for any work, drawn from a research pass on Thermopylae. The prompts are cut into the same thirteen facets so you can read, play and diff one facet across all four. The same offline voice reads every prompt, so the only difference you hear is the wording.</p>
+</header>
+
+<nav aria-label="Sections"><div>
+  <a class="btn" href="#listen">Listen</a><a class="btn" href="#facets">Facets</a><a class="btn" href="#cards">100 cards</a><a class="btn" href="#orders">Orders</a><a class="btn" href="#files">Files</a>
+  <span style="flex:1"></span>
+  <button id="speedBtn" title="Playback speed">1×</button>
+</div></nav>
+
+<main>
+<section id="listen">
+  <h2>Listen to each prompt</h2>
+  <p class="lede">“Whole prompt” plays the conductor text before the card register, facet by facet. On the facets below, ▶ plays one cell, and ▶ row plays the same facet in every prompt one after another.</p>
+  <div class="gens" id="gens"></div>
+</section>
+
+<section id="facets">
+  <h2>Facet by facet</h2>
+  <div class="controls" id="colpick"></div>
+  <div class="controls">
+    <label>Diff <select id="diffA"></select> → <select id="diffB"></select></label>
+    <button id="diffBtn">Show word diff</button>
+    <button id="expandBtn">Expand all</button>
+  </div>
+  <div id="facetList"></div>
+</section>
+
+<section id="cards">
+  <h2>The 100 cards across generations</h2>
+  <p class="lede" id="cardLede"></p>
+  <div class="controls"><select id="coFilter"><option value="">All companies</option></select>
+    <label><input type="checkbox" id="onlyChanged"> only trials whose video changed</label></div>
+  <div class="wrap"><table class="matrix"><thead><tr><th>Trial</th><th>Co.</th><th>v1 video</th><th>v2 A / B</th><th>v3 video</th><th>v3 title · tests per generation</th></tr></thead><tbody id="matrixBody"></tbody></table></div>
+</section>
+
+<section id="orders">
+  <h2>One assignment, three generations</h2>
+  <p class="lede">The same work order (an observer, builder or critic on trial 001 or 065) as each kit hands it to a worker. Use ▶ to hear it in your browser's voice.</p>
+  <div class="controls" id="orderPick"></div>
+  <div class="orders" id="orderCols"></div>
+</section>
+
+<section id="files">
+  <h2>Files</h2>
+  <ul class="files">
+    <li><a href="COMPARISON.md">COMPARISON.md</a>: the written comparison, with the lineage and a recommendation</li>
+    <li><a href="prompts/universal/SPARTAN-300.md">prompts/universal/SPARTAN-300.md</a>: the general prompt, with fill-in slots</li>
+    <li><a href="research/thermopylae.md">research/thermopylae.md</a>: the research brief, cited to Herodotus book and chapter</li>
+    <li><a href="tools/muster.py">tools/muster.py</a>: fills the slots for any brief and cards, and gives the orders, waves, receipt checks and ledger</li>
+    <li><a href="examples/">examples/</a>: Up Back and a checkout flow, each filled into Spartan 300</li>
+    <li><a href="prompts/v1-up-back/">prompts/v1-up-back/</a>: the Leonidas-Dispatch kit, unchanged</li>
+    <li><a href="prompts/v2-second-impact/">prompts/v2-second-impact/</a>: the Leonidas-Swarm kit, unchanged</li>
+    <li><a href="prompts/v3-create-to-demolish/">prompts/v3-create-to-demolish/</a>: the pasted directive, its register, and the cards and jobs parsed from them</li>
+    <li><a href="compare/metrics.md">compare/metrics.md</a> · <a href="compare/card-matrix.csv">compare/card-matrix.csv</a></li>
+  </ul>
+</section>
+</main>
+
+<div class="player" id="player" role="region" aria-label="Audio player"><div>
+  <button id="pPlay">Pause</button><button id="pNext">Next ›</button>
+  <span class="now" id="pNow"></span><progress id="pProg" max="1" value="0"></progress>
+  <button id="pStop">Stop</button>
+</div></div>
+
+<footer>Source videos are linked, not copied. The tests on the cards are design proposals, and the samples are leads, not findings. Audio was made offline with Piper (en_US ryan, high). When an MP3 is missing, the page reads the text in your browser's own voice instead. Rebuild everything with <code>python3 tools/build.py</code>, then <code>tools/speak.py</code>.</footer>
+
+<audio id="audio" preload="none"></audio>
+<script src="compare/data.js"></script>
+<script src="audio/manifest.js"></script>
+<script>
+const D = window.LEONIDAS, AU = window.LEONIDAS_AUDIO || {clips:{}, full:{}};
+const G = D.generations, F = D.facets, $ = s => document.querySelector(s);
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const mins = s => s ? (s/60).toFixed(1) + ' min' : '';
+
+// --- tiny markdown: paragraphs, lists, tables, code, bold, italics, links
+function md(src){
+  const blocks = src.split(/\n\n+/); let html = '';
+  for (const b of blocks){
+    if (/^(~~~|```)/.test(b)) { html += '<pre>' + esc(b.replace(/^(~~~|```)\w*\n?|(~~~|```)$/g,'')) + '</pre>'; continue; }
+    if (/^\|/.test(b)) {
+      const rows = b.split('\n').filter(r => !/^\|[-| :]+\|$/.test(r));
+      html += '<table>' + rows.map((r,i) => '<tr>' + r.replace(/^\||\|$/g,'').split('|').map(c => (i?'<td>':'<th>') + inl(c.trim()) + (i?'</td>':'</th>')).join('') + '</tr>').join('') + '</table>'; continue;
+    }
+    const lines = b.split('\n');
+    if (/^\s*([-*]|\d+\.)\s/.test(lines[0])) {
+      const ol = /^\s*\d+\./.test(lines[0]);
+      html += (ol?'<ol>':'<ul>') + b.split(/\n(?=\s*(?:[-*]|\d+\.)\s)/).map(li => '<li>' + inl(li.replace(/^\s*([-*]|\d+\.)\s+/,'')) + '</li>').join('') + (ol?'</ol>':'</ul>');
+      continue;
+    }
+    html += '<p>' + inl(b) + '</p>';
+  }
+  return html;
+}
+function inl(s){
+  return esc(s).replace(/\[([^\]]+)\]\(([^)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>')
+    .replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/(^|\W)\*([^*\n]+)\*(?=\W|$)/g,'$1<i>$2</i>')
+    .replace(/\{\{([A-Z_]+)\}\}/g,'<span class="mono" style="color:var(--u)">{{$1}}</span>').replace(/\n/g,' ');
+}
+const plainText = s => s.replace(/~~~[\s\S]*?~~~/g,' ').replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/https?:\/\/\S+/g,'').replace(/[*_`#|>]+/g,' ').replace(/\{\{([A-Z_]+)\}\}/g,(m,k)=>' blank '+k.toLowerCase().replace(/_/g,' ')+' ').replace(/\s+/g,' ');
+
+// --- player: a queue of {clip, label, text, el}
+const audio = $('#audio'); let queue = [], qi = -1, speeds = [1,1.25,1.5,2], si = 0;
+function playQueue(items){ stopAll(); queue = items; qi = -1; $('#player').classList.add('show'); next(); }
+function next(){
+  document.querySelectorAll('.playing').forEach(e => e.classList.remove('playing'));
+  qi++; if (qi >= queue.length) { stopAll(); return; }
+  const it = queue[qi]; $('#pNow').textContent = it.label + (queue.length>1 ? `  (${qi+1}/${queue.length})` : '');
+  it.el && it.el.classList.add('playing');
+  if (it.clip && AU.clips[it.clip]) { audio.src = 'audio/' + it.clip + '.mp3'; audio.playbackRate = speeds[si]; audio.play(); $('#pPlay').textContent = 'Pause'; }
+  else if ('speechSynthesis' in window) {
+    const u = new SpeechSynthesisUtterance(it.text); u.rate = speeds[si]; u.onend = () => { if (queue[qi] === it) next(); };
+    speechSynthesis.cancel(); speechSynthesis.speak(u); $('#pPlay').textContent = 'Pause';
+  } else next();
+}
+function stopAll(){ audio.pause(); audio.removeAttribute('src'); if ('speechSynthesis' in window) speechSynthesis.cancel(); queue = []; $('#player').classList.remove('show'); document.querySelectorAll('.playing').forEach(e => e.classList.remove('playing')); }
+audio.onended = next;
+audio.ontimeupdate = () => { $('#pProg').value = audio.duration ? audio.currentTime/audio.duration : 0; };
+$('#pNext').onclick = next; $('#pStop').onclick = stopAll;
+$('#pPlay').onclick = () => {
+  if (audio.src) { if (audio.paused) { audio.play(); $('#pPlay').textContent = 'Pause'; } else { audio.pause(); $('#pPlay').textContent = 'Play'; } }
+  else if (speechSynthesis.speaking) { if (speechSynthesis.paused) { speechSynthesis.resume(); $('#pPlay').textContent='Pause'; } else { speechSynthesis.pause(); $('#pPlay').textContent='Play'; } }
+};
+$('#speedBtn').onclick = () => { si = (si+1) % speeds.length; $('#speedBtn').textContent = speeds[si] + '×'; audio.playbackRate = speeds[si]; };
+
+const cell = (g,f) => D.cells[g + '/' + f];
+const item = (g,f) => { const c = cell(g,f); const gen = G.find(x => x.key === g); return c && {clip: g+'-'+f, label: gen.name + ' · ' + F.find(x=>x.key===f).name, text: plainText(c.md), el: document.getElementById('c-'+g+'-'+f)}; };
+
+// --- generation cards
+$('#gens').innerHTML = G.map(g => {
+  const m = g.metrics, full = AU.full && AU.full[g.key];
+  return `<article class="gen ${g.key}"><span class="label tag">${g.key === 'u' ? 'General form' : g.key.toUpperCase()} · ${esc(g.kit)}</span>
+  <h3>${esc(g.name)}</h3><p class="sub">${esc(g.subtitle)}</p>
+  <dl><dt>Target</dt><dd>${esc(g.target)}</dd><dt>Core words</dt><dd>${m.core_words} · ${m.sentences} sentences · ${m.mean_sentence_words} w/sentence</dd>
+  <dt>Listening</dt><dd>${full ? mins(full) : '≈ ' + m.speech_minutes + ' min (browser voice)'}</dd>
+  <dt>Orders</dt><dd>${m.orders ? m.orders + ' · median ' + m.order_words_median + ' words each' : 'made by tools/muster.py for any brief'}</dd>
+  <dt>Roles</dt><dd>${g.roles.join(' → ')}</dd></dl>
+  <div class="row"><button data-full="${g.key}">▶ Whole prompt</button>${full ? `<a class="btn" href="audio/${g.key}-full.mp3" download>MP3</a>` : ''}<a class="btn" href="prompts/${g.file}">Text</a></div></article>`;
+}).join('');
+document.querySelectorAll('[data-full]').forEach(b => b.onclick = () => playQueue(F.map(f => item(b.dataset.full, f.key)).filter(Boolean)));
+
+// --- facets
+let shown = new Set(G.map(g => g.key)), diffOn = false;
+$('#colpick').innerHTML = 'Show ' + G.map(g => `<label class="${g.key}"><input type="checkbox" checked data-col="${g.key}"> <span class="tag mono">${esc(g.name)}</span></label>`).join(' ');
+document.querySelectorAll('[data-col]').forEach(c => c.onchange = () => { c.checked ? shown.add(c.dataset.col) : shown.delete(c.dataset.col); renderFacets(); });
+for (const s of ['#diffA','#diffB']) $(s).innerHTML = G.map(g => `<option value="${g.key}">${esc(g.name)}</option>`).join('');
+$('#diffA').value = 'v1'; $('#diffB').value = 'v3';
+$('#diffBtn').onclick = () => { diffOn = !diffOn; $('#diffBtn').classList.toggle('on', diffOn); $('#diffBtn').textContent = diffOn ? 'Hide word diff' : 'Show word diff'; renderFacets(); };
+$('#diffA').onchange = $('#diffB').onchange = () => diffOn && renderFacets();
+let expanded = false;
+$('#expandBtn').onclick = () => { expanded = !expanded; $('#expandBtn').textContent = expanded ? 'Collapse all' : 'Expand all'; document.querySelectorAll('.cell').forEach(c => c.classList.toggle('collapsed', !expanded)); };
+
+function wdiff(a, b){
+  const A = a.split(/(\s+)/).filter(x=>x.trim()), B = b.split(/(\s+)/).filter(x=>x.trim());
+  if (A.length * B.length > 4e6) return esc(b);
+  const n = A.length, m = B.length, L = Array.from({length:n+1}, () => new Uint16Array(m+1));
+  for (let i = n-1; i >= 0; i--) for (let j = m-1; j >= 0; j--) L[i][j] = A[i] === B[j] ? L[i+1][j+1] + 1 : Math.max(L[i+1][j], L[i][j+1]);
+  let i = 0, j = 0, out = [];
+  while (i < n && j < m) { if (A[i] === B[j]) { out.push(esc(A[i])); i++; j++; } else if (L[i+1][j] >= L[i][j+1]) out.push('<del>' + esc(A[i++]) + '</del>'); else out.push('<ins>' + esc(B[j++]) + '</ins>'); }
+  while (i < n) out.push('<del>' + esc(A[i++]) + '</del>'); while (j < m) out.push('<ins>' + esc(B[j++]) + '</ins>');
+  return '<p>' + out.join(' ') + '</p>';
+}
+function renderFacets(){
+  const cols = G.filter(g => shown.has(g.key));
+  const dA = $('#diffA').value, dB = $('#diffB').value;
+  $('#facetList').innerHTML = F.map(f => `<div class="facet"><header><h3>${esc(f.name)}</h3><span class="about">${esc(f.about)}</span><button data-row="${f.key}">▶ row</button></header>
+    <div class="cols" style="--n:${diffOn ? 1 : cols.length}">${(diffOn ? [G.find(g=>g.key===dB)] : cols).map(g => {
+      const c = cell(g.key, f.key);
+      if (!c) return `<div class="cell empty ${g.key}"><div class="top"><span class="label tag">${esc(g.name)}</span></div><div class="body"><p>No counterpart.</p></div></div>`;
+      let body = md(c.md);
+      if (diffOn) { const a = cell(dA, f.key); body = wdiff(a ? plainText(a.md) : '', plainText(c.md)); }
+      return `<div class="cell ${g.key} ${expanded ? '' : 'collapsed'}" id="c-${g.key}-${f.key}"><div class="top"><span class="label tag">${esc(g.name)}${diffOn ? ' vs ' + esc(G.find(x=>x.key===dA).name) : ''} · ${c.words} w</span><button data-play="${g.key}/${f.key}" aria-label="Play ${esc(g.name)} ${esc(f.name)}">▶</button></div><div class="body">${body}</div></div>`;
+    }).join('')}</div></div>`).join('');
+  document.querySelectorAll('[data-play]').forEach(b => b.onclick = () => { const [g,f] = b.dataset.play.split('/'); playQueue([item(g,f)]); });
+  document.querySelectorAll('[data-row]').forEach(b => b.onclick = () => playQueue(cols.map(g => item(g.key, b.dataset.row)).filter(Boolean)));
+  document.querySelectorAll('.cell .body').forEach(b => b.onclick = e => { if (e.target.tagName !== 'A') b.parentElement.classList.remove('collapsed'); });
+}
+renderFacets();
+
+// --- card matrix
+const M = D.matrix, yt = id => id ? `<a href="https://www.youtube.com/watch?v=${esc(id)}" target="_blank" rel="noopener">${esc(id)}</a>` : '—';
+const changed = r => r.v1_id !== r.v3_id || r.v2A_id !== r.v3_id;
+$('#cardLede').textContent = `${M.filter(r=>r.same_video_v2A_v3==='yes').length} of 100 v3 videos are the v2 A-side video, and ${M.filter(r=>r.same_video_v1_v3==='yes').length} are the v1 video. ${M.filter(r=>r.v3_test_from_v2==='yes').length} of 100 v3 tests are copied word for word from v2, and ${M.filter(r=>r.v3_sample_from_v1_earlier_note==='yes').length} v3 samples are the earlier note kept in v1. So v3 is a recombination: v2's sources and tests with v1's older visual notes. The three video swaps (031, 032, 060) date from v1's metadata failures. v2 also adds a second comparison video (B) to every trial.`;
+$('#coFilter').innerHTML += Object.entries(D.companies).map(([k,v]) => `<option value="${k}">${k} · ${esc(v.division)}</option>`).join('');
+function renderMatrix(){
+  const co = $('#coFilter').value, only = $('#onlyChanged').checked;
+  $('#matrixBody').innerHTML = M.filter(r => (!co || r.company === co) && (!only || changed(r))).map(r => `<tr class="${changed(r) ? 'changed' : ''}">
+    <td class="mono">${r.trial}</td><td>${r.company}</td><td class="vid">${yt(r.v1_id)}</td><td class="vid">${yt(r.v2A_id)}<br>${yt(r.v2B_id)}</td><td class="vid">${yt(r.v3_id)}</td>
+    <td>${esc(r.v3_title)}<details><summary>tests</summary><div class="tests">
+      <div class="v1"><span class="tag mono">v1 try</span> ${esc(r.v1_try)} <span class="tag mono">v1 challenge</span> ${esc(r.v1_test)}</div>
+      <div class="v2"><span class="tag mono">v2 · ${esc(r.v2_case)}</span> ${esc(r.v2_test)}</div>
+      <div class="v3"><span class="tag mono">v3</span> ${esc(r.v3_test)}</div></div></details></td></tr>`).join('');
+}
+$('#coFilter').onchange = $('#onlyChanged').onchange = renderMatrix; renderMatrix();
+
+// --- orders
+const picks = [['001','Observer'],['001','Builder'],['001','Critic'],['065','Observer'],['065','Builder'],['065','Critic']];
+const roleIdx = {Observe:0,Observer:0,Build:1,Builder:1,Challenge:2,Critic:2};
+let pick = 3;
+function renderOrders(){
+  const [t, r] = picks[pick];
+  $('#orderPick').innerHTML = picks.map(([t,r],i) => `<button class="${i===pick?'on':''}" data-pick="${i}">${t} · ${r}</button>`).join('');
+  document.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => { pick = +b.dataset.pick; renderOrders(); });
+  $('#orderCols').innerHTML = ['v1','v2','v3'].map(k => {
+    const o = (D.orders[k]||[]).find(o => o.trial === t && roleIdx[o.role] === roleIdx[r]); const g = G.find(x=>x.key===k);
+    return o ? `<div class="${k}"><div class="controls"><span class="label tag">${esc(g.name)} · ${o.id} · ${o.prompt.split(/\s+/).length} words</span><button data-say="${k}">▶</button></div><pre id="o-${k}">${esc(o.prompt)}</pre></div>` : '';
+  }).join('');
+  document.querySelectorAll('[data-say]').forEach(b => b.onclick = () => { const k = b.dataset.say; playQueue([{label: G.find(x=>x.key===k).name + ' · ' + t + ' ' + r, text: plainText($('#o-'+k).textContent), el: $('#o-'+k)}]); });
+}
+renderOrders();
+</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+title: The last axle
+location: spur
+entities:
+  - {id: rig, type: vehicle, name: Recovery truck, traits: [empty_receiver], location: spur}
+  - {id: axle, type: part, name: Bent axle, traits: [bent_left], location: spur}
+  - {id: shed, type: structure, name: Tin shed, traits: [braced], location: spur}
+  - {id: train, type: vehicle, name: Smelter train, traits: [advancing], location: spur}
+goals:
+  - {id: clear, name: Clear the rail envelope, owner: rig}
+obstacles:
+  - {id: brace, name: Loaded diagonal, affects: clear}
+shifts:
+  - {id: catch, name: Hook takes load, from: mounted, to: tensioned, causes: [brace], results_in: axle_loaded}
+relations:
+  - {morphism: carries, from: rig, to: axle}
+  - {morphism: catches, from: axle, to: shed}
+  - {morphism: approaches, from: train, to: shed}
+timeline:
+  - id: approach
+    description: Before clearance is measured
+    scenes:
+      - {id: pull, description: Tension rises at the diagonal, entities: [rig, axle, shed, train], shifts: [catch]}

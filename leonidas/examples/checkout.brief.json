@@ -1,0 +1,17 @@
+{
+ "NAME": "Checkout under bad networks",
+ "TARGET": "the web shop's checkout flow in an isolated branch of its repository",
+ "OBJECTIVE": "make a customer's order go through exactly once when the network drops, stalls or repeats requests",
+ "DONE_WHEN": "a scripted flaky-network run of 50 checkouts yields 50 orders, zero duplicate charges and a clear message at every stall, replayable from a seed",
+ "POINTING_QUESTION": "Did my order go through, and how many times was I charged?",
+ "FIRST_MOVE": "One customer, one item, one card. Press Pay; the connection drops for four seconds after the request leaves; the customer presses Pay again. They must end with one order, one charge and a page that says so.",
+ "FIRST_TRIAL": "Replay the same recorded request trace twice against a test payment provider. A: no idempotency key. B: one key per checkout attempt, stored before the request leaves. Count orders and charges. If A and B match, the duplicate is not where you think; find the other path.",
+ "SOURCE_KIND": "documentation page or engineering article (read in full by the observer; the sample line is a lead only)",
+ "INTERFACE": "The customer touches one Pay button by mouse, touch and keyboard. Tests drive the same button, not an internal function. Every state must be reachable with JavaScript slowed and the network throttled.",
+ "CONTRACT": ["Every checkout attempt has one ID created before the first request and reused on every retry.", "An order moves through one state at a time: draft, submitted, authorised, captured, failed. No state is skipped silently.", "The page never claims success before the server confirms it."],
+ "BYPASS": "no run may pass because the test network was healthy, a mock always returned 200, retries were turned off, or the duplicate check counted the wrong table",
+ "SCENARIOS": ["**A / DROP** · the connection dies after the request leaves.", "**B / STALL** · the response takes 40 seconds.", "**C / DOUBLE TAP** · the customer presses Pay three times in one second.", "**D / RESUME** · the tab is closed mid-payment and reopened an hour later."],
+ "DELIVERABLES": "a patch, the flaky-network test harness, 50-run results with seeds, the ledger and the smallest reproducible failure",
+ "companies": {"I": "Retries and idempotency", "II": "What the customer sees"},
+ "pilot": ["C01"]
+}
