@@ -1,0 +1,105 @@
+{
+ "ok": true,
+ "candidate": "/home/user/in-other-worlds/leonidas/breeder/pop/gen0/g0u07/candidate.py",
+ "sand3d_version": "1.8.0",
+ "glb": true,
+ "META": {
+  "name": "g0u07 two-lane gravity columns over a rocking phased drum gate",
+  "ball_diameter_mm": [
+   15.5,
+   16.5
+  ],
+  "hopper_capacity_claim": 300,
+  "gear_ratio": 3.0,
+  "motor_part": "LEGO SPIKE/Technic Medium Angular Motor 45603 (LDraw 54696, 24 x 32 x 71.6 mm); torque per arena motor.json, real value ASSUMED",
+  "pockets_per_rev": 2,
+  "run_speed_dps": 360.0,
+  "open_loop_deg": 540.0,
+  "drive_direction": 1,
+  "parts": [
+   {
+    "ldraw_id": "3003",
+    "count": 36
+   },
+   {
+    "ldraw_id": "3004",
+    "count": 48
+   },
+   {
+    "ldraw_id": "3008",
+    "count": 104
+   },
+   {
+    "ldraw_id": "3009",
+    "count": 12
+   },
+   {
+    "ldraw_id": "3010",
+    "count": 29
+   },
+   {
+    "ldraw_id": "3022",
+    "count": 4
+   },
+   {
+    "ldraw_id": "3647",
+    "count": 1
+   },
+   {
+    "ldraw_id": "3648b",
+    "count": 1
+   },
+   {
+    "ldraw_id": "3708",
+    "count": 1
+   },
+   {
+    "ldraw_id": "37308",
+    "count": 1
+   },
+   {
+    "ldraw_id": "41539",
+    "count": 12
+   },
+   {
+    "ldraw_id": "4519",
+    "count": 1
+   },
+   {
+    "ldraw_id": "54696",
+    "count": 1
+   },
+   {
+    "ldraw_id": "60481",
+    "count": 44
+   },
+   {
+    "custom": "drum_custom",
+    "count": 1,
+    "why": "D64 x 176 drum with two D19.2 x 19.2 pockets; no LEGO part has a pocketed cylinder this size"
+   },
+   {
+    "custom": "shroudA_custom",
+    "count": 1,
+    "why": "lane A half-tube shroud, bore 65.6 (0.8 clearance), exit window psi 110..200"
+   },
+   {
+    "custom": "shroudB_custom",
+    "count": 1,
+    "why": "lane B half-tube shroud, exit window psi -110..-47, axle hole"
+   },
+   {
+    "custom": "saddle_custom",
+    "count": 1,
+    "why": "lane divider under the middle wall, bored to the drum (0.8 clearance)"
+   },
+   {
+    "custom": "funnel_custom",
+    "count": 1,
+    "why": "shared 30 deg cone that joins both drop chutes at one 20.8 mm hole over the sensor cup"
+   }
+  ],
+  "notes": "Ball count (S): per lane column 80x80 inside x 115.2 (12 courses) = 737 cm3 gross, 699 cm3 net of 20 slope bricks; both lanes 1398 cm3 (P said ~1450). Balls per lane at packing 0.58 (ASSUMED) = 189; both = 378 (derived). Arena volume estimate from marker_hopper (176x80x96 = 1352 cm3, includes the 16 mm middle wall) = 366 balls; the fill test pours 1.25x that + 10, capped at 260, so the fill test can show at most 260. Target 150; reference ref_wheel held 138 (README). Claim 300 (below the 378 derived, for wall effects). Balls per drum turn: 2 (one per lane pocket); per command 1. Continuous rotation (arena): A pocket opens at drum 110 deg, B at 250 deg; rocking lane selection (control.py: A swings to +110 and back, B to -110 and back) is R0, not tested by the arena. Custom parts: drum, two shrouds, saddle, funnel (see parts). Studs not modelled. Drum keyed to the axle is ASSUMED (no axle bore modelled). Motor body is a box with the LDraw 54696 envelope; output position from the LDraw axle hole. B's window is met from below in continuous rotation: the ball must roll out within ~20 drum degrees (psi -110..-90) or it rides back into the column (a zero, not a double)."
+ },
+ "build_seconds": 2.501
+}
