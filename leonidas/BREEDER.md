@@ -7,7 +7,7 @@ Inverse kinematics starts from where the hand must end up and solves for the joi
 
 **Loaded mission.** A **universal** LEGO dispenser. Gumballs come first, but the machine is bred to dispense *anything that pours*:
 - **Payloads:** spheres from 10 to 25 mm, lentils (M&M-like), capsules, wrapped cubes, and irregular nut-like pieces.
-- **Motorized:** real LEGO motors and hub.
+- **Motorized:** one LEGO Powered Up / WeDo 2.0 Medium Motor, LDraw `21980.dat`, on a Pybricks hub. It has no rotation sensor, so the mechanism itself must index each dispense. See `breeder/forage/motor-21980.md`.
 - **Phone-controlled.**
 - **High capacity.**
 - **Meters without a sensor:** the geometry alone makes it one unit per actuation, so a sensor only confirms.
