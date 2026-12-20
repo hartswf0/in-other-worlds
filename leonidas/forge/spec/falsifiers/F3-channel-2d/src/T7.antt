@@ -1,0 +1,41 @@
+-- T7 Gear train on the grid.
+--
+-- Spur rule (R1 here; the rule itself was checked on the .dat tooth tips by
+-- the Observer, facts/gear_rule_output.txt): two spur gears with t1 and t2
+-- teeth mesh at centre distance 5 (t1 + t2) / 4 LDU, i.e. (t1 + t2) / 16 studs.
+-- On one row of Technic holes the centres are 20 n LDU apart.
+from Prim.Native.Nat use ℕ, ◌+◌, ◌*◌
+from std.Path use refl, ◌≡◌
+from std.Logic use ◌≢◌, ◌⊎◌
+
+-- a spur mesh at n hole pitches is legal iff 4 * 20 n = 5 (t1 + t2)
+abbrev pub Mesh : ℕ → ℕ → ℕ → Type 0
+Mesh t1 t2 n = 80 * n ≡ 5 * (t1 + t2)
+
+-- the spur gears of the parts list (8, 16, 24, 40 teeth)
+abbrev pub Spur : ℕ → Type 0
+Spur t = ((t ≡ 8) ⊎ (t ≡ 16)) ⊎ ((t ≡ 24) ⊎ (t ≡ 40))
+
+-- (a) no single on-grid spur stage turns a 4-pocket wheel by one pocket per
+-- crank turn: that needs t2 = 4 t1, and no legal pair has it
+pub t7_no_spur_quarter : (t1 t2 n : ℕ) → Spur t1 → Spur t2 → Mesh t1 t2 n → t2 ≢ 4 * t1
+t7_no_spur_quarter t1 t2 n s1 s2 m = λ e. grind
+
+-- (b) the chosen train: a single-start worm (4716) on the crank axle drives a
+-- 24-tooth gear (3648b) on the wheel axle.  One wheel turn = 24 crank turns,
+-- so with k = 4 pockets, one pocket = N = 6 crank turns.
+abbrev pub worm_teeth : ℕ
+worm_teeth = 24
+abbrev pub pockets : ℕ
+pockets = 4
+pub t7_turns_per_pocket : worm_teeth ≡ pockets * 6
+t7_turns_per_pocket = refl
+
+-- (c) the worm-to-24t centre distance. ASSUMED (R0): the worm's pitch radius is
+-- taken as that of an 8-tooth spur (10 LDU), giving 10 + 30 = 40 LDU = two
+-- hole pitches.  The tip radii (12.7 + 32.4 = 45.1 LDU, facts/gears_output.txt)
+-- overlap that distance by 5.1 LDU, like the spur pairs (about 4.8).
+abbrev pub worm_pitch_r : ℕ
+worm_pitch_r = 10
+pub t7_worm_on_grid : worm_pitch_r + 30 ≡ 20 * 2
+t7_worm_on_grid = refl

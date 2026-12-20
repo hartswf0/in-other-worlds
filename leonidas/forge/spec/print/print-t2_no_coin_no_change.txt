@@ -1,0 +1,205 @@
+src/T2.antt: note: this answer rests on 3707 kernel item(s) admitted on trust, from the cache; 1 native extension(s) enabled (--allow-native-ext, or the project file); 40 module(s) whose elaboration came from the cache (--no-cache elaborates and checks them afresh) (`antt report` has more, under `trust`)
+src/T2.antt: note: a native extension is enabled, and `antt check` uses none in a core file: this print may not check by itself
+data "Prim.Native.Nat.ℕ" : Type 0 where
+  "Prim.Native.Nat.zero" : "Prim.Native.Nat.ℕ"
+  "Prim.Native.Nat.suc" : "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ"
+
+data "Prim.⊥" : Type 0 where
+
+"Prim.absurd" {ℓ} : (A : Type ℓ) → "Prim.⊥" → A
+"Prim.absurd" = λ A x. elim "Prim.⊥" {ℓ} (λ x'. A) x
+
+"Prim.coerced" {ℓ} : (r : 𝕀) → (s : 𝕀) → (A : 𝕀 → Type ℓ) → A r → A s
+"Prim.coerced" = λ (r : 𝕀) (s : 𝕀). λ A x. coe r s (i. A i) x
+
+data "forge.Dispenser.Ev" : Type 0 where
+  "forge.Dispenser.coin" : "forge.Dispenser.Ev"
+  "forge.Dispenser.fwd" : "forge.Dispenser.Ev"
+  "forge.Dispenser.back" : "forge.Dispenser.Ev"
+  "forge.Dispenser.shake" : "forge.Dispenser.Ev"
+  "forge.Dispenser.tilt" : "forge.Dispenser.Ev"
+
+data "std.Bool.Bool" : Type 0 where
+  "std.Bool.false" : "std.Bool.Bool"
+  "std.Bool.true" : "std.Bool.Bool"
+
+record "forge.Dispenser.St" : Type 0 where
+  hopper : "Prim.Native.Nat.ℕ"
+  wheel : "Prim.Native.Nat.ℕ"
+  phase : "Prim.Native.Nat.ℕ"
+  pocket : "Prim.Native.Nat.ℕ"
+  paid : "std.Bool.Bool"
+  coins : "Prim.Native.Nat.ℕ"
+  out : "Prim.Native.Nat.ℕ"
+
+symbol "forge.Dispenser.@{run}" ≤ ⊤
+
+symbol "forge.Dispenser.@{step}" ≤ ⊤
+
+symbol "forge.Dispenser.@{step_back}" ≤ ⊤
+
+"forge.Dispenser.step_back.@where.go" : "forge.Dispenser.St" → "Prim.Native.Nat.ℕ" → "forge.Dispenser.St"
+"forge.Dispenser.step_back.@where.go" = λ s. let "go.@elim" : "Prim.Native.Nat.ℕ" → "forge.Dispenser.St" = elim "Prim.Native.Nat.ℕ" {0} (λ x. "forge.Dispenser.St") s (λ n hn. record {hopper = s.hopper; wheel = s.wheel; phase = n; pocket = s.pocket; paid = s.paid; coins = s.coins; out = s.out}) in λ x. "go.@elim" x
+
+"forge.Dispenser.step_back.@unfolding" : "forge.Dispenser.St" → "forge.Dispenser.St"
+"forge.Dispenser.step_back.@unfolding" = λ s. "forge.Dispenser.step_back.@where.go" s s.phase
+
+sealed "forge.Dispenser.step_back" : Sub ("forge.Dispenser.St" → "forge.Dispenser.St") [Υ "forge.Dispenser.@{step_back}" ↦ "forge.Dispenser.step_back.@unfolding"]
+
+symbol "forge.Dispenser.@{step_coin}" ≤ ⊤
+
+"std.Bool.cond" {ℓ} : (A : Type ℓ) → "std.Bool.Bool" → A → A → A
+"std.Bool.cond" = λ A. let "cond.@elim" : "std.Bool.Bool" → A → A → A = elim "std.Bool.Bool" {ℓ} (λ x. A → A → A) (λ x y. y) (λ x y. x) in λ x x' y. "cond.@elim" x x' y
+
+"forge.Dispenser.step_coin.@unfolding" : "forge.Dispenser.St" → "forge.Dispenser.St"
+"forge.Dispenser.step_coin.@unfolding" = λ s. "std.Bool.cond" {0} "forge.Dispenser.St" s.paid s record {hopper = s.hopper; wheel = s.wheel; phase = s.phase; pocket = s.pocket; paid = "std.Bool.true"; coins = "Prim.Native.Nat.suc" s.coins; out = s.out}
+
+sealed "forge.Dispenser.step_coin" : Sub ("forge.Dispenser.St" → "forge.Dispenser.St") [Υ "forge.Dispenser.@{step_coin}" ↦ "forge.Dispenser.step_coin.@unfolding"]
+
+symbol "forge.Dispenser.@{step_fwd}" ≤ ⊤
+
+symbol "forge.Dispenser.@{advance}" ≤ ⊤
+
+symbol "forge.Dispenser.@{dump}" ≤ ⊤
+
+symbol "Prim.Native.Nat.@{◌+◌}" ≤ ⊤
+
+"Prim.Native.Nat.◌+◌.@unfolding" : "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ"
+"Prim.Native.Nat.◌+◌.@unfolding" = let "◌+◌.@elim" : "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ" = elim "Prim.Native.Nat.ℕ" {0} (λ x. "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ") (λ n. n) (λ m hm n. "Prim.Native.Nat.suc" (hm n)) in λ x n. "◌+◌.@elim" x n
+
+sealed "Prim.Native.Nat.◌+◌" : Sub ("Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ") [Υ "Prim.Native.Nat.@{◌+◌}" ↦ "Prim.Native.Nat.◌+◌.@unfolding"]
+
+symbol "forge.Dispenser.@{next_wheel}" ≤ ⊤
+
+symbol "Prim.Native.Nat.@{compare}" ≤ ⊤
+
+data "Prim.Native.Nat.Ordering" : Type 0 where
+  "Prim.Native.Nat.lt" : "Prim.Native.Nat.Ordering"
+  "Prim.Native.Nat.eq" : "Prim.Native.Nat.Ordering"
+  "Prim.Native.Nat.gt" : "Prim.Native.Nat.Ordering"
+
+"Prim.Native.Nat.compare.@unfolding" : "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.Ordering"
+"Prim.Native.Nat.compare.@unfolding" = let "compare.@elim" : "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.Ordering" = elim "Prim.Native.Nat.ℕ" {0} (λ x. "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.Ordering") (λ x. elim "Prim.Native.Nat.ℕ" {0} (λ x'. "Prim.Native.Nat.Ordering") "Prim.Native.Nat.eq" (λ n hn. "Prim.Native.Nat.lt") x) (λ m hm x. elim "Prim.Native.Nat.ℕ" {0} (λ x'. "Prim.Native.Nat.Ordering") "Prim.Native.Nat.gt" (λ n hn. hm n) x) in λ x x'. "compare.@elim" x x'
+
+sealed "Prim.Native.Nat.compare" : Sub ("Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.Ordering") [Υ "Prim.Native.Nat.@{compare}" ↦ "Prim.Native.Nat.compare.@unfolding"]
+
+"native.Compare.is_le" : "Prim.Native.Nat.Ordering" → "std.Bool.Bool"
+"native.Compare.is_le" = let "is_le.@elim" : "Prim.Native.Nat.Ordering" → "std.Bool.Bool" = elim "Prim.Native.Nat.Ordering" {0} (λ x. "std.Bool.Bool") "std.Bool.true" "std.Bool.true" "std.Bool.false" in λ x. "is_le.@elim" x
+
+"native.Bool.leb" : "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ" → "std.Bool.Bool"
+"native.Bool.leb" = λ m n. "native.Compare.is_le" ("Prim.Native.Nat.compare" m n)
+
+"native.Bool.ltb" : "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ" → "std.Bool.Bool"
+"native.Bool.ltb" = λ m n. "native.Bool.leb" ("Prim.Native.Nat.suc" m) n
+
+"forge.Dispenser.next_wheel.@unfolding" : "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ"
+"forge.Dispenser.next_wheel.@unfolding" = λ k w. "std.Bool.cond" {0} "Prim.Native.Nat.ℕ" ("native.Bool.ltb" ("Prim.Native.Nat.suc" w) k) ("Prim.Native.Nat.suc" w) (\nat 0)
+
+sealed "forge.Dispenser.next_wheel" : Sub ("Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ") [Υ "forge.Dispenser.@{next_wheel}" ↦ "forge.Dispenser.next_wheel.@unfolding"]
+
+"forge.Dispenser.dump.@unfolding" : "Prim.Native.Nat.ℕ" → "forge.Dispenser.St" → "forge.Dispenser.St"
+"forge.Dispenser.dump.@unfolding" = λ k s. record {hopper = s.hopper; wheel = "forge.Dispenser.next_wheel" k s.wheel; phase = \nat 0; pocket = \nat 0; paid = "std.Bool.false"; coins = s.coins; out = "Prim.Native.Nat.◌+◌" s.out s.pocket}
+
+sealed "forge.Dispenser.dump" : Sub ("Prim.Native.Nat.ℕ" → "forge.Dispenser.St" → "forge.Dispenser.St") [Υ "forge.Dispenser.@{dump}" ↦ "forge.Dispenser.dump.@unfolding"]
+
+"forge.Dispenser.advance.@where.go" : "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ" → "forge.Dispenser.St" → "forge.Dispenser.St"
+"forge.Dispenser.advance.@where.go" = λ k p t. "std.Bool.cond" {0} "forge.Dispenser.St" ("native.Bool.ltb" ("Prim.Native.Nat.suc" t.phase) p) record {hopper = t.hopper; wheel = t.wheel; phase = "Prim.Native.Nat.suc" t.phase; pocket = t.pocket; paid = t.paid; coins = t.coins; out = t.out} ("forge.Dispenser.dump" k t)
+
+symbol "forge.Dispenser.@{load_at}" ≤ ⊤
+
+symbol "forge.Dispenser.@{load}" ≤ ⊤
+
+"forge.Dispenser.load.@where.go" : "forge.Dispenser.St" → "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ" → "forge.Dispenser.St"
+"forge.Dispenser.load.@where.go" = λ s. let "go.@elim" : "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ" → "forge.Dispenser.St" = elim "Prim.Native.Nat.ℕ" {0} (λ x. "Prim.Native.Nat.ℕ" → "forge.Dispenser.St") (λ q. let h : "Prim.Native.Nat.ℕ" = \nat 0 in s) (λ h hh q. elim "Prim.Native.Nat.ℕ" {0} (λ q'. "forge.Dispenser.St") record {hopper = h; wheel = s.wheel; phase = s.phase; pocket = \nat 1; paid = s.paid; coins = s.coins; out = s.out} (λ x h_. let h' : "Prim.Native.Nat.ℕ" = "Prim.Native.Nat.suc" h in let q' : "Prim.Native.Nat.ℕ" = "Prim.Native.Nat.suc" x in s) q) in λ x q. "go.@elim" x q
+
+"forge.Dispenser.load.@unfolding" : "forge.Dispenser.St" → "forge.Dispenser.St"
+"forge.Dispenser.load.@unfolding" = λ s. "forge.Dispenser.load.@where.go" s s.hopper s.pocket
+
+sealed "forge.Dispenser.load" : Sub ("forge.Dispenser.St" → "forge.Dispenser.St") [Υ "forge.Dispenser.@{load}" ↦ "forge.Dispenser.load.@unfolding"]
+
+"forge.Dispenser.load_at.@where.go" : "forge.Dispenser.St" → "Prim.Native.Nat.ℕ" → "forge.Dispenser.St"
+"forge.Dispenser.load_at.@where.go" = λ s. let "go.@elim" : "Prim.Native.Nat.ℕ" → "forge.Dispenser.St" = elim "Prim.Native.Nat.ℕ" {0} (λ x. "forge.Dispenser.St") ("forge.Dispenser.load" s) (λ n hn. s) in λ x. "go.@elim" x
+
+"forge.Dispenser.load_at.@unfolding" : "forge.Dispenser.St" → "forge.Dispenser.St"
+"forge.Dispenser.load_at.@unfolding" = λ s. "forge.Dispenser.load_at.@where.go" s s.phase
+
+sealed "forge.Dispenser.load_at" : Sub ("forge.Dispenser.St" → "forge.Dispenser.St") [Υ "forge.Dispenser.@{load_at}" ↦ "forge.Dispenser.load_at.@unfolding"]
+
+"forge.Dispenser.advance.@unfolding" : "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ" → "forge.Dispenser.St" → "forge.Dispenser.St"
+"forge.Dispenser.advance.@unfolding" = λ k p s. "forge.Dispenser.advance.@where.go" k p ("forge.Dispenser.load_at" s)
+
+sealed "forge.Dispenser.advance" : Sub ("Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ" → "forge.Dispenser.St" → "forge.Dispenser.St") [Υ "forge.Dispenser.@{advance}" ↦ "forge.Dispenser.advance.@unfolding"]
+
+"forge.Dispenser.step_fwd.@unfolding" : "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ" → "forge.Dispenser.St" → "forge.Dispenser.St"
+"forge.Dispenser.step_fwd.@unfolding" = λ k p s. "std.Bool.cond" {0} "forge.Dispenser.St" s.paid ("forge.Dispenser.advance" k p s) s
+
+sealed "forge.Dispenser.step_fwd" : Sub ("Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ" → "forge.Dispenser.St" → "forge.Dispenser.St") [Υ "forge.Dispenser.@{step_fwd}" ↦ "forge.Dispenser.step_fwd.@unfolding"]
+
+"forge.Dispenser.step.@unfolding" : "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ" → "forge.Dispenser.St" → "forge.Dispenser.Ev" → "forge.Dispenser.St"
+"forge.Dispenser.step.@unfolding" = λ k p s. let "step.@elim" : "forge.Dispenser.Ev" → "forge.Dispenser.St" = elim "forge.Dispenser.Ev" {0} (λ x. "forge.Dispenser.St") ("forge.Dispenser.step_coin" s) ("forge.Dispenser.step_fwd" k p s) ("forge.Dispenser.step_back" s) s s in λ x. "step.@elim" x
+
+sealed "forge.Dispenser.step" : Sub ("Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ" → "forge.Dispenser.St" → "forge.Dispenser.Ev" → "forge.Dispenser.St") [Υ "forge.Dispenser.@{step}" ↦ "forge.Dispenser.step.@unfolding"]
+
+data "std.List.Defs.List" {ℓ} (A : Type ℓ) : Type ℓ where
+  "std.List.Defs.[]" : "std.List.Defs.List" {ℓ} A
+  "std.List.Defs.◌∷◌" : A → "std.List.Defs.List" {ℓ} A → "std.List.Defs.List" {ℓ} A
+
+"forge.Dispenser.run.@unfolding" : "Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ" → "forge.Dispenser.St" → "std.List.Defs.List" {0} "forge.Dispenser.Ev" → "forge.Dispenser.St"
+"forge.Dispenser.run.@unfolding" = λ k p. let "run.@elim" : "std.List.Defs.List" {0} "forge.Dispenser.Ev" → "forge.Dispenser.St" → "forge.Dispenser.St" = elim "std.List.Defs.List" {0, 0} "forge.Dispenser.Ev" (λ x. "forge.Dispenser.St" → "forge.Dispenser.St") (λ s. s) (λ e es hes s. hes ("forge.Dispenser.step" k p s e)) in λ s x. "run.@elim" x s
+
+sealed "forge.Dispenser.run" : Sub ("Prim.Native.Nat.ℕ" → "Prim.Native.Nat.ℕ" → "forge.Dispenser.St" → "std.List.Defs.List" {0} "forge.Dispenser.Ev" → "forge.Dispenser.St") [Υ "forge.Dispenser.@{run}" ↦ "forge.Dispenser.run.@unfolding"]
+
+symbol "forge.T2.@{back_at_rest}" ≤ Υ "forge.Dispenser.@{step}" ∧ Υ "forge.Dispenser.@{step_back}"
+
+"std.Path.◌≡◌" {ℓ} : (A : Type ℓ) → A → A → Type ℓ
+"std.Path.◌≡◌" = λ A a b. Path A a b
+
+"forge.T2.back_at_rest.@unfolding" : [Υ "forge.Dispenser.@{step}" ∧ Υ "forge.Dispenser.@{step_back}"] → (k : "Prim.Native.Nat.ℕ") → (p : "Prim.Native.Nat.ℕ") → (s : "forge.Dispenser.St") → "std.Path.◌≡◌" {0} "Prim.Native.Nat.ℕ" s.phase (\nat 0) → "std.Path.◌≡◌" {0} "forge.Dispenser.St" ("forge.Dispenser.step" k p s "forge.Dispenser.back") s
+"forge.T2.back_at_rest.@unfolding" = λ [Υ "forge.Dispenser.@{step}" ∧ Υ "forge.Dispenser.@{step_back}"]. λ k p s e. ⟨x⟩ elim "Prim.Native.Nat.ℕ" {0} (λ x'. "forge.Dispenser.St") s (λ n hn. record {hopper = s.hopper; wheel = s.wheel; phase = n; pocket = s.pocket; paid = s.paid; coins = s.coins; out = s.out}) (e @ x)
+
+sealed "forge.T2.back_at_rest" : Sub ((k : "Prim.Native.Nat.ℕ") → (p : "Prim.Native.Nat.ℕ") → (s : "forge.Dispenser.St") → "std.Path.◌≡◌" {0} "Prim.Native.Nat.ℕ" s.phase (\nat 0) → "std.Path.◌≡◌" {0} "forge.Dispenser.St" ("forge.Dispenser.step" k p s "forge.Dispenser.back") s) [Υ "forge.T2.@{back_at_rest}" ↦ "forge.T2.back_at_rest.@unfolding" *]
+
+symbol "forge.T2.@{has_coin}" ≤ ⊤
+
+"forge.T2.has_coin.@unfolding" : "std.List.Defs.List" {0} "forge.Dispenser.Ev" → "std.Bool.Bool"
+"forge.T2.has_coin.@unfolding" = let "has_coin.@elim" : "std.List.Defs.List" {0} "forge.Dispenser.Ev" → "std.Bool.Bool" = elim "std.List.Defs.List" {0, 0} "forge.Dispenser.Ev" (λ x. "std.Bool.Bool") "std.Bool.false" (λ e es hes. elim "forge.Dispenser.Ev" {0} (λ e'. "std.List.Defs.List" {0} "forge.Dispenser.Ev" → "std.Bool.Bool" → "std.Bool.Bool") (λ es' hes'. "std.Bool.true") (λ es' hes'. let e' : "forge.Dispenser.Ev" = "forge.Dispenser.fwd" in hes') (λ es' hes'. let e' : "forge.Dispenser.Ev" = "forge.Dispenser.back" in hes') (λ es' hes'. let e' : "forge.Dispenser.Ev" = "forge.Dispenser.shake" in hes') (λ es' hes'. let e' : "forge.Dispenser.Ev" = "forge.Dispenser.tilt" in hes') e es hes) in λ x. "has_coin.@elim" x
+
+sealed "forge.T2.has_coin" : Sub ("std.List.Defs.List" {0} "forge.Dispenser.Ev" → "std.Bool.Bool") [Υ "forge.T2.@{has_coin}" ↦ "forge.T2.has_coin.@unfolding"]
+
+symbol "forge.T2.@{t2_pawl_blocks}" ≤ Υ "forge.Dispenser.@{step}" ∧ Υ "forge.Dispenser.@{step_fwd}"
+
+"std.Path.refl" {ℓ} : (A : Type ℓ) → (a : A) → "std.Path.◌≡◌" {ℓ} A a a
+"std.Path.refl" = λ A a. ⟨x⟩ a
+
+"forge.T2.t2_pawl_blocks.@unfolding" : [Υ "forge.Dispenser.@{step}" ∧ Υ "forge.Dispenser.@{step_fwd}"] → (k : "Prim.Native.Nat.ℕ") → (p : "Prim.Native.Nat.ℕ") → (s : "forge.Dispenser.St") → "std.Path.◌≡◌" {0} "std.Bool.Bool" s.paid "std.Bool.false" → "std.Path.◌≡◌" {0} "forge.Dispenser.St" ("forge.Dispenser.step" k p s "forge.Dispenser.fwd") s
+"forge.T2.t2_pawl_blocks.@unfolding" = λ [Υ "forge.Dispenser.@{step}" ∧ Υ "forge.Dispenser.@{step_fwd}"]. λ k p s e. "Prim.coerced" {0} 1 0 (λ (i : 𝕀). let x : "std.Bool.Bool" = e @ i in Path "forge.Dispenser.St" ("std.Bool.cond" {0} "forge.Dispenser.St" x ("forge.Dispenser.advance" k p record {hopper = s.hopper; wheel = s.wheel; phase = s.phase; pocket = s.pocket; paid = x; coins = s.coins; out = s.out}) record {hopper = s.hopper; wheel = s.wheel; phase = s.phase; pocket = s.pocket; paid = x; coins = s.coins; out = s.out}) record {hopper = s.hopper; wheel = s.wheel; phase = s.phase; pocket = s.pocket; paid = x; coins = s.coins; out = s.out}) ("std.Path.refl" {0} "forge.Dispenser.St" ("std.Bool.cond" {0} "forge.Dispenser.St" "std.Bool.false" ("forge.Dispenser.advance" k p record {hopper = s.hopper; wheel = s.wheel; phase = s.phase; pocket = s.pocket; paid = "std.Bool.false"; coins = s.coins; out = s.out}) record {hopper = s.hopper; wheel = s.wheel; phase = s.phase; pocket = s.pocket; paid = "std.Bool.false"; coins = s.coins; out = s.out}))
+
+sealed "forge.T2.t2_pawl_blocks" : Sub ((k : "Prim.Native.Nat.ℕ") → (p : "Prim.Native.Nat.ℕ") → (s : "forge.Dispenser.St") → "std.Path.◌≡◌" {0} "std.Bool.Bool" s.paid "std.Bool.false" → "std.Path.◌≡◌" {0} "forge.Dispenser.St" ("forge.Dispenser.step" k p s "forge.Dispenser.fwd") s) [Υ "forge.T2.@{t2_pawl_blocks}" ↦ "forge.T2.t2_pawl_blocks.@unfolding" *]
+
+record "Prim.Unit" {ℓ} : Type ℓ where
+
+"Prim.tt" {ℓ} : "Prim.Unit" {ℓ}
+"Prim.tt" = record {}
+
+"std.Bool.code" : "std.Bool.Bool" → Type 0
+"std.Bool.code" = let "code.@elim" : "std.Bool.Bool" → Type 0 = elim "std.Bool.Bool" {1} (λ x. Type 0) "Prim.⊥" ("Prim.Unit" {0}) in λ x. "code.@elim" x
+
+"Prim.¬◌" {ℓ} : Type ℓ → Type ℓ
+"Prim.¬◌" = λ A. A → "Prim.⊥"
+
+"std.Logic.◌≢◌" {ℓ} : (A : Type ℓ) → A → A → Type ℓ
+"std.Logic.◌≢◌" = λ A a b. "Prim.¬◌" {ℓ} ("std.Path.◌≡◌" {ℓ} A a b)
+
+"std.Path.subst" {ℓ ℓ'} : (A : Type ℓ) → (P : A → Type ℓ') → (x : A) → (y : A) → "std.Path.◌≡◌" {ℓ} A x y → P x → P y
+"std.Path.subst" = λ A P x y p u. coe 0 1 (i. P (p @ i)) u
+
+"std.Bool.true≢false" : "std.Logic.◌≢◌" {0} "std.Bool.Bool" "std.Bool.true" "std.Bool.false"
+"std.Bool.true≢false" = λ e. "std.Path.subst" {0, 0} "std.Bool.Bool" "std.Bool.code" "std.Bool.true" "std.Bool.false" e ("Prim.tt" {0})
+
+symbol "forge.T2.@{t2_no_coin_no_change}" ≤ Υ "forge.Dispenser.@{run}" ∧ Υ "forge.Dispenser.@{step}" ∧ Υ "forge.T2.@{has_coin}"
+
+"forge.T2.t2_no_coin_no_change.@unfolding" : [Υ "forge.Dispenser.@{run}" ∧ Υ "forge.Dispenser.@{step}" ∧ Υ "forge.T2.@{has_coin}"] → (k : "Prim.Native.Nat.ℕ") → (p : "Prim.Native.Nat.ℕ") → (s : "forge.Dispenser.St") → (es : "std.List.Defs.List" {0} "forge.Dispenser.Ev") → "std.Path.◌≡◌" {0} "std.Bool.Bool" s.paid "std.Bool.false" → "std.Path.◌≡◌" {0} "Prim.Native.Nat.ℕ" s.phase (\nat 0) → "std.Path.◌≡◌" {0} "std.Bool.Bool" ("forge.T2.has_coin" es) "std.Bool.false" → "std.Path.◌≡◌" {0} "forge.Dispenser.St" ("forge.Dispenser.run" k p s es) s
+"forge.T2.t2_no_coin_no_change.@unfolding" = λ [Υ "forge.Dispenser.@{run}" ∧ Υ "forge.Dispenser.@{step}" ∧ Υ "forge.T2.@{has_coin}"]. λ k p s. let "t2_no_coin_no_change.@elim" : (es : "std.List.Defs.List" {0} "forge.Dispenser.Ev") → "std.Path.◌≡◌" {0} "std.Bool.Bool" s.paid "std.Bool.false" → "std.Path.◌≡◌" {0} "Prim.Native.Nat.ℕ" s.phase (\nat 0) → "std.Path.◌≡◌" {0} "std.Bool.Bool" ("forge.T2.has_coin" es) "std.Bool.false" → "std.Path.◌≡◌" {0} "forge.Dispenser.St" ("forge.Dispenser.run" k p s es) s = elim "std.List.Defs.List" {0, 0} "forge.Dispenser.Ev" (λ es. "std.Path.◌≡◌" {0} "std.Bool.Bool" s.paid "std.Bool.false" → "std.Path.◌≡◌" {0} "Prim.Native.Nat.ℕ" s.phase (\nat 0) → "std.Path.◌≡◌" {0} "std.Bool.Bool" ("forge.T2.has_coin" es) "std.Bool.false" → "std.Path.◌≡◌" {0} "forge.Dispenser.St" ("forge.Dispenser.run" k p s es) s) (λ e1 e2 e3. "std.Path.refl" {0} "forge.Dispenser.St" ("forge.Dispenser.run" k p s "std.List.Defs.[]")) (λ x es hes e1 e2 e3. elim "forge.Dispenser.Ev" {0} (λ x'. (es' : "std.List.Defs.List" {0} "forge.Dispenser.Ev") → ("std.Path.◌≡◌" {0} "std.Bool.Bool" s.paid "std.Bool.false" → "std.Path.◌≡◌" {0} "Prim.Native.Nat.ℕ" s.phase (\nat 0) → "std.Path.◌≡◌" {0} "std.Bool.Bool" ("forge.T2.has_coin" es') "std.Bool.false" → "std.Path.◌≡◌" {0} "forge.Dispenser.St" ("forge.Dispenser.run" k p s es') s) → "std.Path.◌≡◌" {0} "std.Bool.Bool" s.paid "std.Bool.false" → "std.Path.◌≡◌" {0} "Prim.Native.Nat.ℕ" s.phase (\nat 0) → "std.Path.◌≡◌" {0} "std.Bool.Bool" ("forge.T2.has_coin" ("std.List.Defs.◌∷◌" x' es')) "std.Bool.false" → "std.Path.◌≡◌" {0} "forge.Dispenser.St" ("forge.Dispenser.run" k p s ("std.List.Defs.◌∷◌" x' es')) s) (λ es' hes' e1' e2' e3'. "Prim.absurd" {0} ("std.Path.◌≡◌" {0} "forge.Dispenser.St" ("forge.Dispenser.run" k p s ("std.List.Defs.◌∷◌" "forge.Dispenser.coin" es')) s) ("std.Bool.true≢false" e3')) (λ es' hes' e1' e2' e3'. "Prim.coerced" {0} 1 0 (λ (i : 𝕀). let x' : "forge.Dispenser.St" = "forge.T2.t2_pawl_blocks" k p s e1' @ i in Path "forge.Dispenser.St" ("forge.Dispenser.run" k p x' es') s) (hes' e1' e2' e3')) (λ es' hes' e1' e2' e3'. "Prim.coerced" {0} 1 0 (λ (i : 𝕀). let x' : "forge.Dispenser.St" = "forge.T2.back_at_rest" k p s e2' @ i in Path "forge.Dispenser.St" ("forge.Dispenser.run" k p x' es') s) (hes' e1' e2' e3')) (λ es' hes' e1' e2' e3'. hes' e1' e2' e3') (λ es' hes' e1' e2' e3'. hes' e1' e2' e3') x es hes e1 e2 e3) in λ es e1 e2 e3. "t2_no_coin_no_change.@elim" es e1 e2 e3
+
+sealed "forge.T2.t2_no_coin_no_change" : Sub ((k : "Prim.Native.Nat.ℕ") → (p : "Prim.Native.Nat.ℕ") → (s : "forge.Dispenser.St") → (es : "std.List.Defs.List" {0} "forge.Dispenser.Ev") → "std.Path.◌≡◌" {0} "std.Bool.Bool" s.paid "std.Bool.false" → "std.Path.◌≡◌" {0} "Prim.Native.Nat.ℕ" s.phase (\nat 0) → "std.Path.◌≡◌" {0} "std.Bool.Bool" ("forge.T2.has_coin" es) "std.Bool.false" → "std.Path.◌≡◌" {0} "forge.Dispenser.St" ("forge.Dispenser.run" k p s es) s) [Υ "forge.T2.@{t2_no_coin_no_change}" ↦ "forge.T2.t2_no_coin_no_change.@unfolding" *]
+

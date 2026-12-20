@@ -1,0 +1,34 @@
+-- T4, T5, T6, T8, T9, T10: statements to be written in the design round.
+-- Each is a hole on purpose. None of these is claimed.
+from Prim.Native.Nat use ℕ, ◌+◌, ◌*◌, ◌<◌, ◌≤◌
+
+-- TODO(design round) T4 No bridging: throat width < k_arch * d for the chosen
+-- throat, or an agitator that sweeps the throat every cycle.
+pub T4 : Type 0
+T4 = ?t4_statement
+
+-- TODO(design round) T5 No interference: pairwise disjoint integer boxes from the
+-- .mpd, except modelled connections; ball and coin paths clear.
+-- (forge/tools/interference.py checks this informally on the file: not R1.)
+pub T5 : Type 0
+T5 = ?t5_statement
+
+-- TODO(design round) T6 Connected: the stud/pin/axle connection graph from the
+-- baseplate reaches every part.
+pub T6 : Type 0
+T6 = ?t6_statement
+
+-- TODO(design round) T8 Build order: each step's parts lower along their insertion
+-- axis without passing through placed parts.
+pub T8 : Type 0
+T8 = ?t8_statement
+
+-- TODO(design round) T9 Stable: centre of mass inside the support polygon with a
+-- margin, hopper empty and full, under a stated crank force.
+pub T9 : Type 0
+T9 = ?t9_statement
+
+-- TODO(design round) T10 Coin gate: a 24.26 x 1.75 mm coin lifts the pawl; a coin
+-- 0.5 mm smaller, or a thin washer, does not.
+pub T10 : Type 0
+T10 = ?t10_statement

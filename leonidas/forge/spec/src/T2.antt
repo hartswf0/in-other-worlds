@@ -1,0 +1,45 @@
+-- T2 No free ball.
+from Prim.Native.Nat use suc, zero, ℕ
+from std.Bool use Bool, false, true, true≢false
+from std.List use List, [], ◌∷◌
+from std.Path use refl, ◌≡◌, ◌∙◌
+from forge.Dispenser use Ev, St, coin, fwd, back, shake, tilt, step_fwd, step_back, step, run, backs
+
+-- (a) without an accepted coin the pawl blocks the forward turn: nothing changes
+pub t2_pawl_blocks : (k p : ℕ) (s : St) → s.paid ≡ false → step k p s fwd ≡ s
+unfolding step step_fwd
+t2_pawl_blocks k p s e = rw e refl
+
+back_keeps_out : (k p : ℕ) (s : St) → (step k p s back).out ≡ s.out
+unfolding step step_back
+back_keeps_out k p s = grind_qf
+
+back_keeps_hopper : (k p : ℕ) (s : St) → (step k p s back).hopper ≡ s.hopper
+unfolding step step_back
+back_keeps_hopper k p s = grind_qf
+
+back_at_rest : (k p : ℕ) (s : St) → s.phase ≡ 0 → step k p s back ≡ s
+unfolding step step_back
+back_at_rest k p s e = grind_qf
+
+-- (b) any number of backward turns, from any state, moves no ball to the chute
+-- and takes none from the hopper
+pub t2_back_no_ball : (k p n : ℕ) (s : St) → ((run k p s (backs n)).out ≡ s.out) × ((run k p s (backs n)).hopper ≡ s.hopper)
+unfolding run backs
+t2_back_no_ball k p zero s = (refl, refl)
+t2_back_no_ball k p (suc n) s = ((t2_back_no_ball k p n (step k p s back)).0 ∙ back_keeps_out k p s, (t2_back_no_ball k p n (step k p s back)).1 ∙ back_keeps_hopper k p s)
+
+-- (c) from rest with no coin, every event list without a coin leaves the machine as it was
+pub has_coin : List Ev → Bool
+has_coin [] = false
+has_coin (coin ∷ es) = true
+has_coin (e ∷ es) = has_coin es
+
+pub t2_no_coin_no_change : (k p : ℕ) (s : St) (es : List Ev) → s.paid ≡ false → s.phase ≡ 0 → has_coin es ≡ false → run k p s es ≡ s
+unfolding run has_coin step
+t2_no_coin_no_change k p s [] e1 e2 e3 = refl
+t2_no_coin_no_change k p s (coin ∷ es) e1 e2 e3 = absurd (true≢false e3)
+t2_no_coin_no_change k p s (fwd ∷ es) e1 e2 e3 = rw (t2_pawl_blocks k p s e1) (t2_no_coin_no_change k p s es e1 e2 e3)
+t2_no_coin_no_change k p s (back ∷ es) e1 e2 e3 = rw (back_at_rest k p s e2) (t2_no_coin_no_change k p s es e1 e2 e3)
+t2_no_coin_no_change k p s (shake ∷ es) e1 e2 e3 = t2_no_coin_no_change k p s es e1 e2 e3
+t2_no_coin_no_change k p s (tilt ∷ es) e1 e2 e3 = t2_no_coin_no_change k p s es e1 e2 e3

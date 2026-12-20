@@ -1,0 +1,106 @@
+-- The dispenser as a discrete state machine (the model behind T1 and T2).
+--
+-- k : pockets on the dispensing wheel (the wheel index runs 0 .. k-1).
+-- p : ratchet detents per pocket pitch; one crank cycle = p forward detents
+--     = one pocket pitch (T7 supplies the gear ratio that makes this true).
+--
+-- Mechanism modelled (an ASSUMPTION about the plastic, i.e. the far side of
+-- "model is not plastic"):
+--   * A ball reaches the chute only by riding a pocket through the drop.
+--   * The pocket under the throat is loaded at the first detent of a cycle,
+--     with at most one ball (pocket capacity 1 is what T3 proves geometrically).
+--   * At the last detent of the cycle that pocket empties into the chute.
+--   * The coin lifts the pawl; the pawl drops again when the cycle completes.
+--   * Without a lifted pawl the forward turn is blocked; the anti-back ratchet
+--     blocks a backward turn at rest (phase 0); inside a cycle a backward turn
+--     only moves the detent index back and never crosses the drop.
+--   * Shake and tilt change no state: no ball path exists other than a pocket.
+from Prim.Native.Nat use suc, zero, ℕ, ◌+◌
+from native.Bool use ltb
+from std.Bool use Bool, cond, false, true
+from std.List use List, [], ◌∷◌
+
+pub data Ev : Type 0 where
+  coin : Ev
+  fwd : Ev
+  back : Ev
+  shake : Ev
+  tilt : Ev
+
+pub record St : Type 0 where
+  pub hopper : ℕ
+  pub wheel : ℕ
+  pub phase : ℕ
+  pub pocket : ℕ
+  pub paid : Bool
+  pub coins : ℕ
+  pub out : ℕ
+
+-- the pocket under the throat takes one ball if it is empty and the hopper is not
+unfoldable pub load : St → St
+load s = go s.hopper s.pocket
+  where
+    go : ℕ → ℕ → St
+    go (suc h) zero = record s { hopper = h; pocket = 1 }
+    go h q = s
+
+-- only at the first detent of a cycle is a pocket under the throat
+unfoldable pub load_at : St → St
+load_at s = go s.phase
+  where
+    go : ℕ → St
+    go zero = load s
+    go (suc n) = s
+
+unfoldable pub next_wheel : ℕ → ℕ → ℕ
+next_wheel k w = cond (ltb (suc w) k) (suc w) 0
+
+-- the pocket reaches the drop: its ball (if any) goes to the chute, the pawl drops
+unfoldable pub dump : ℕ → St → St
+dump k s = record s { phase = 0; pocket = 0; out = s.out + s.pocket; paid = false; wheel = next_wheel k s.wheel }
+
+unfoldable pub advance : ℕ → ℕ → St → St
+advance k p s = go (load_at s)
+  where
+    go : St → St
+    go t = cond (ltb (suc t.phase) p) (record t { phase = suc t.phase }) (dump k t)
+
+-- forward one detent: blocked by the pawl unless a coin has lifted it
+unfoldable pub step_fwd : ℕ → ℕ → St → St
+step_fwd k p s = advance k p s
+
+-- back one detent: the anti-back ratchet holds at rest; inside a cycle the
+-- detent index goes back and the pocket keeps what it holds
+unfoldable pub step_back : St → St
+step_back s = go s.phase
+  where
+    go : ℕ → St
+    go zero = s
+    go (suc n) = record s { phase = n }
+
+-- a coin is accepted only when the pawl is down; otherwise it is returned
+unfoldable pub step_coin : St → St
+step_coin s = cond s.paid s (record s { paid = true; coins = suc s.coins })
+
+unfoldable pub step : ℕ → ℕ → St → Ev → St
+step k p s coin = step_coin s
+step k p s fwd = step_fwd k p s
+step k p s back = step_back s
+step k p s shake = s
+step k p s tilt = s
+
+unfoldable pub run : ℕ → ℕ → St → List Ev → St
+run k p s [] = s
+run k p s (e ∷ es) = run k p (step k p s e) es
+
+unfoldable pub fwds : ℕ → List Ev
+fwds zero = []
+fwds (suc n) = fwd ∷ fwds n
+
+unfoldable pub backs : ℕ → List Ev
+backs zero = []
+backs (suc n) = back ∷ backs n
+
+-- a full machine at rest, nothing paid
+unfoldable pub fresh : ℕ → St
+fresh n = record { hopper = n; wheel = 0; phase = 0; pocket = 0; paid = false; coins = 0; out = 0 }

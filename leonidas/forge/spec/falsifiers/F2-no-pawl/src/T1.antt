@@ -1,0 +1,69 @@
+-- T1 One per coin.
+from Prim.Native.Nat use suc, zero, ℕ, ◌+◌, ◌<◌, ◌≤◌
+from std.Bool use cond, false, true
+from std.List use List, [], ◌∷◌
+from std.Path use refl, ◌≡◌
+from forge.Dispenser use Ev, St, coin, fwd, back, shake, tilt, load, load_at, dump, advance, step_fwd, step_back, step_coin, step, run, fwds, fresh
+
+-- the invariant: the pocket holds at most one ball; an unpaid machine is at
+-- rest with an empty pocket; a paid cycle owes at most one ball.
+pub Inv : St → Type 0
+Inv s = (s.pocket ≤ 1) × ((s.paid ≡ false) → (s.phase ≡ 0) × (s.pocket ≡ 0)) × (s.out + cond s.paid 1 0 ≤ s.coins)
+
+pub inv_step : (k p : ℕ) (s : St) (e : Ev) → Inv s → Inv (step k p s e)
+unfolding Inv step step_coin step_fwd step_back advance load_at load dump
+inv_step k p s coin h = grind_qf
+inv_step k p s fwd h = grind_qf
+inv_step k p s back h = grind_qf
+inv_step k p s shake h = h
+inv_step k p s tilt h = h
+
+pub inv_run : (k p : ℕ) (s : St) (es : List Ev) → Inv s → Inv (run k p s es)
+unfolding run
+inv_run k p s [] h = h
+inv_run k p s (e ∷ es) h = inv_run k p (step k p s e) es (inv_step k p s e h)
+
+inv_fresh : (n : ℕ) → Inv (fresh n)
+unfolding Inv fresh
+inv_fresh n = grind_qf
+
+inv_le : (s : St) → Inv s → s.out ≤ s.coins
+unfolding Inv
+inv_le s h = grind
+
+-- T1a: over every finite event list, balls out ≤ coins accepted
+pub t1_out_le_coins : (k p n : ℕ) (es : List Ev) → (run k p (fresh n) es).out ≤ (run k p (fresh n) es).coins
+t1_out_le_coins k p n es = inv_le (run k p (fresh n) es) (inv_run k p (fresh n) es (inv_fresh n))
+
+-- one forward detent inside a paid cycle, pocket full, not the last detent
+fwd_mid : (k p : ℕ) (s : St) → s.paid ≡ true → s.pocket ≡ 1 → suc s.phase < p → step k p s fwd ≡ record s { phase = suc s.phase }
+unfolding step step_fwd advance load_at load
+fwd_mid k p s e1 e2 e3 = grind_qf
+
+-- the last detent of a paid cycle empties the pocket into the chute
+fwd_last : (k p : ℕ) (s : St) → s.paid ≡ true → s.pocket ≡ 1 → suc s.phase ≡ p → step k p s fwd ≡ dump k s
+unfolding step step_fwd advance load_at load
+fwd_last k p s e1 e2 e3 = grind_qf
+
+fwd_rest : (k p m : ℕ) (s : St) → s.paid ≡ true → s.pocket ≡ 1 → suc (s.phase + m) ≡ p
+    → ((run k p s (fwds (suc m))).out ≡ s.out + 1) × ((run k p s (fwds (suc m))).hopper ≡ s.hopper) × ((run k p s (fwds (suc m))).paid ≡ false)
+unfolding run fwds dump
+fwd_rest k p zero s e1 e2 e3 = rw (fwd_last k p s e1 e2 (omega e3)) (grind_qf e2)
+fwd_rest k p (suc m) s e1 e2 e3 = rw (fwd_mid k p s e1 e2 (omega e3)) (fwd_rest k p m (record s { phase = suc s.phase }) e1 e2 (omega e3))
+
+-- the coin and the first detent of a cycle of at least two detents: the pawl is
+-- up and the pocket under the throat takes one ball from the hopper
+first_fwd : (k m h : ℕ) (s : St) → s.paid ≡ false → s.phase ≡ 0 → s.pocket ≡ 0 → s.hopper ≡ suc h
+    → step_fwd k (suc (suc m)) (step_coin s) ≡ record s { paid = true; coins = suc s.coins; hopper = h; pocket = 1; phase = 1 }
+unfolding step_coin step_fwd advance load_at load
+first_fwd k m h s e1 e2 e3 e4 = grind_qf
+
+-- T1b: an accepted coin and one full forward cycle (p detents) from rest, with
+-- a non-empty hopper, give exactly one ball and take exactly one from the hopper
+pub t1_exactly_one : (k q h : ℕ) (s : St) → s.paid ≡ false → s.phase ≡ 0 → s.pocket ≡ 0 → s.hopper ≡ suc h
+    → ((run k (suc q) s (coin ∷ fwds (suc q))).out ≡ s.out + 1)
+    × ((run k (suc q) s (coin ∷ fwds (suc q))).hopper ≡ h)
+    × ((run k (suc q) s (coin ∷ fwds (suc q))).paid ≡ false)
+unfolding run fwds step step_coin step_fwd advance load_at load dump
+t1_exactly_one k zero h s e1 e2 e3 e4 = grind_qf
+t1_exactly_one k (suc m) h s e1 e2 e3 e4 = rw (first_fwd k m h s e1 e2 e3 e4) (fwd_rest k (suc (suc m)) m (record s { paid = true; coins = suc s.coins; hopper = h; pocket = 1; phase = 1 }) refl refl omega)

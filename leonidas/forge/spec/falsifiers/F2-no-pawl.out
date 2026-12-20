@@ -1,0 +1,32 @@
+src/T2.antt:11:31: TypeMismatch: in `t2_pawl_blocks`: as printed, the two types differ only where one has `record s {paid = false}` (expected), right after `advance k p (record s {paid = false}) ≡`
+  and the other has `advance k p (record s {paid = false})` (found)
+  expected type `advance k p (record s {paid = false}) ≡ record s {paid = false}`, but this has type `advance k p (record s {paid = false}) ≡ advance k p (record s {paid = false})`
+src/T2.antt:11:26: note: `rw` looks inside a term of a record type, so it also rewrote its field at the goal › face 1 of the path type › argument 3 of `advance` › projection .paid. (in `t2_pawl_blocks`)
+  Rewrite the proof too, as in `rw L (rw L at t)`, or use `simp` with the same list (`simp (← e)` for `rw⁻¹ e`), which leaves such a term whole
+src/T2.antt:11:26: note: `rw` rewrote the goal; its last argument is checked against what is left: the type that the error shows as expected (in `t2_pawl_blocks`)
+src/T2.antt:9:5: note: the last of 2 trial runs of this declaration was refused too. (in `t2_pawl_blocks`)
+  That run had the line `unfolding step step_fwd advance load_at` under its signature.
+  antt tried what this refusal may wait on.
+  What that run's refusal may wait on and no module but its own may unfold: `compare` (`Prim.Native.Nat.compare`).
+  What to do: look first for a lemma about a definition in the two types as written, since they reach the operation only through one.
+  Else: a native operation computes only at literals.
+  Rewrite by its laws: the modules below `Prim.Native.Nat` state the clauses of the operations (`use Prim.Native.Nat.compare`, then `compare.suc-suc`; likewise `div` and `mod`; `bit_and-bitwise`, `shift_right-div` and their kin stand in `Prim.Native.Nat` itself), and the library `native` proves more (`native.Nat` and the modules beside it).
+  That run's refusal: as printed, the two types differ only where one has `record s {paid = false}`
+  (expected), right after `… ↦ load (record s {paid = false}) | suc n ↦ record s {paid = false} ])) ≡`
+  and the other has `cond {A = St} (is_le (compare (suc (suc (elim s.phase as (λ x. St) [ zero ↦ load (record s {paid …[996 bytes]…rd s {paid = false}) | suc n ↦ record s {paid = false} ]))`
+  (found)
+  computed as far as they go, the two types differ only where one has `record s {paid = false}`
+  (expected) and the other has `cond {A = St} (is_le (compare (suc (suc (elim s.phase as (λ x. St) [ zero ↦ load (record s {paid …[996 bytes]…rd s {paid = false}) | suc n ↦ record s {paid = false} ]))`
+  (found)
+  expected type `cond {A = St} (is_le (compare (suc (suc (elim s.phase as (λ x. St) [ zero ↦ load (record s {paid = false}) | suc n ↦ record s {paid = false} ]).phase)) p)) record {hopper = (elim s.phase as (λ x. St) [ zero ↦ load (record s {paid = false}) | suc n ↦ record s {paid = false} ]).hopper; wheel = (elim s.phase as (λ x. St) [ zero ↦ load (record s {paid = false}) | suc n
+    ↦ record s {paid = false} ]).wheel; phase = suc (elim s.phase as (λ x. St) [ zero ↦ load (record s {paid = false}) | suc n ↦ record s {paid = false} ]).phase; pocket = (elim s.phase as (λ x. St) [ zero ↦ load (record s {paid = false}) | suc n ↦ record s {paid = false} ]).pocket; paid = (elim s.phase as (λ x. St) [ zero ↦ load (record s {paid = false}) | suc n ↦ record s {paid
+    = false} ]).paid; coins = (elim s.phase as (λ x. St) [ zero ↦ load (record s {paid = false}) | suc n ↦ record s {paid = false} ]).coins; out = (elim s.phase as (λ x. St) [ zero ↦ load (record s {paid = false}) | suc n ↦ record s {paid = false} ]).out} (dump k (elim s.phase as (λ x. St) [ zero ↦ load (record s {paid = false}) | suc n ↦ record s {paid = false} ])) ≡ record s
+    {paid = false}`
+  but this has type `cond {A = St} (is_le (compare (suc (suc (elim s.phase as (λ x. St) [ zero ↦ load (record s {paid = false}) | suc n ↦ record s {paid = false} ]).phase)) p)) record {hopper = (elim s.phase as (λ x. St) [ zero ↦ load (record s {paid = false}) | suc n ↦ record s {paid = false} ]).hopper; wheel = (elim s.phase as (λ x. St) [ zero ↦ load (record s {paid = false}) | suc
+    n ↦ record s {paid = false} ]).wheel; phase = suc (elim s.phase as (λ x. St) [ zero ↦ load (record s {paid = false}) | suc n ↦ record s {paid = false} ]).phase; pocket = (elim s.phase as (λ x. St) [ zero ↦ load (record s {paid = false}) | suc n ↦ record s {paid = false} ]).pocket; paid = (elim s.phase as (λ x. St) [ zero ↦ load (record s {paid = false}) | suc n ↦ record s
+    {paid = false} ]).paid; coins = (elim s.phase as (λ x. St) [ zero ↦ load (record s {paid = false}) | suc n ↦ record s {paid …[1117 bytes]… {paid = false}) | suc n ↦ record s {paid = false} ]).coins; out = (elim s.phase as (λ x. St) [ zero ↦ load (record s {paid = false}) | suc n ↦ record s {paid = false} ]).out} (dump k (elim s.phase as (λ x. St) [ zero ↦ load (record s
+    {paid = false}) | suc n ↦ record s {paid = false} ]))`
+  (to paste this, add: from Prim.Native.Nat use compare; from native.Compare use is_le; from std.Bool use cond).
+src/T2.antt:38:5: DependsOnUnadmitted: 1 declaration that depends on `t2_pawl_blocks`, which was rejected, was not checked: t2_no_coin_no_change
+src/T2.antt: 6 declaration(s) admitted, 2 rejected, 0 with holes; nothing from the cache (37 imported module(s) elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 36 of the kernel item(s) this session admitted
+EXIT=1

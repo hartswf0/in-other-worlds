@@ -1,0 +1,73 @@
+-- T3 Single file, one ball per pocket. Integer LDU (1 LDU = 0.4 mm).
+--
+-- Rounding (outward): ball diameters in mm are converted to LDU with the
+-- larger diameter rounded UP (it is the obstacle in "fits") and the smaller
+-- rounded DOWN (it is what must be too big in "cannot hold two").  For the
+-- assumed bag [14.0, 16.0] mm both ends are exact: [35, 40] LDU.
+-- Part geometry is exact in LDU (stud grid 20, plate 8, brick 24, as read
+-- from the .dat files by forge/facts/tools/ldraw_bbox.py).
+--
+-- Every inequality below is monotone in d over [dmin, dmax] (each "fits" side
+-- is worst at dmax, each "cannot hold two" side at dmin), so the integer
+-- statement covers real d in the interval.  That monotonicity argument is
+-- written here, not proved.
+from Prim.Native.Nat use suc, zero, ℕ, ◌+◌, ◌-◌, ◌*◌, ◌<◌, ◌≤◌
+from std.Path use subst, ◌≡◌
+
+-- clearance between a ball of dmax and each wall of a pocket or the feed
+abbrev pub clear : ℕ
+clear = 8
+
+-- the pocket at rest, in the rotor frame (from model/first-fight.mpd):
+-- x from the up-arm face (20) to the right housing wall (80)
+-- y from the top of the right arm (18 above the axle) to the sweep radius (66)
+-- z between the channel walls (-10 .. 40)
+abbrev pub pocket_x : ℕ
+pocket_x = 60
+abbrev pub pocket_y : ℕ
+pocket_y = 48
+abbrev pub pocket_z : ℕ
+pocket_z = 50
+
+-- the single-file feed tube cross-section: x 20 .. 80, z -10 .. 40
+abbrev pub tube_x : ℕ
+tube_x = 60
+abbrev pub tube_z : ℕ
+tube_z = 50
+
+abbrev pub sq : ℕ → ℕ
+sq n = n * n
+
+-- one ball fits, with clearance on every side
+abbrev pub Fits : ℕ → Type 0
+Fits d = (d + clear ≤ pocket_x) × (d + clear ≤ pocket_y) × (d + clear ≤ pocket_z)
+
+-- two balls of diameter d cannot both lie in the pocket box: the farthest two
+-- centres can be is the diagonal of the box shrunk by d, and it is shorter than d
+abbrev pub NotTwo : ℕ → Type 0
+NotTwo d = sq (pocket_x - d) + sq (pocket_y - d) + sq (pocket_z - d) < sq d
+
+-- the feed is single file: a ball passes with clearance, and two balls cannot
+-- stand side by side at one height (the cross-section's shrunk diagonal < d),
+-- in particular w < 2d in each direction
+abbrev pub SingleFile : ℕ → Type 0
+SingleFile d = (d + clear ≤ tube_x) × (d + clear ≤ tube_z) × (tube_x < 2 * d) × (tube_z < 2 * d) × (sq (tube_x - d) + sq (tube_z - d) < sq d)
+
+abbrev pub T3At : ℕ → Type 0
+T3At d = Fits d × NotTwo d × SingleFile d
+
+-- each integer diameter of the assumed bag, decided on closed numbers
+t3_at : (d : ℕ) → 35 ≤ d → d ≤ 40 → T3At (35 + (d - 35))
+t3_at d lo hi = go (d - 35) omega
+  where
+    go : (i : ℕ) → i ≤ 5 → T3At (35 + i)
+    go zero h = ((omega, omega, omega), omega, (omega, omega, omega, omega, omega))
+    go (suc zero) h = ((omega, omega, omega), omega, (omega, omega, omega, omega, omega))
+    go (suc (suc zero)) h = ((omega, omega, omega), omega, (omega, omega, omega, omega, omega))
+    go (suc (suc (suc zero))) h = ((omega, omega, omega), omega, (omega, omega, omega, omega, omega))
+    go (suc (suc (suc (suc zero)))) h = ((omega, omega, omega), omega, (omega, omega, omega, omega, omega))
+    go (suc (suc (suc (suc (suc zero))))) h = ((omega, omega, omega), omega, (omega, omega, omega, omega, omega))
+    go (suc (suc (suc (suc (suc (suc i)))))) h = absurd omega
+
+pub t3 : (d : ℕ) → 35 ≤ d → d ≤ 40 → Fits d × NotTwo d × SingleFile d
+t3 d lo hi = let e : 35 + (d - 35) ≡ d = omega in subst T3At e (t3_at d lo hi)

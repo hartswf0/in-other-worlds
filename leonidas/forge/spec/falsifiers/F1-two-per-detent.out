@@ -1,0 +1,30 @@
+src/T1.antt:16:24: NoProofFound: in `inv_step`: list the fact that is missing, such as a lemma at its arguments; or call `grind`, which looks for one
+  `grind_qf` finds no proof from the facts alone. As far as they tell, the goal fails, where it asks for `(step k p s fwd).pocket ≤ 1`, at `(step k p s fwd).pocket` = `2`, `p` = `2`, `s.paid` = `true`, `ltb (suc (load_at s).phase) p` = `true`, `(load_at s).pocket` = `2`, `(load_at s).paid` = `true`, `(load_at s).coins` = `1`, `s.phase` = `0`, `(load_at s).phase` = `0`, `(load_at s).hopper` =
+    `0`, `(load_at s).out` = `0`, `cond {A = ℕ} s.paid 1 0` = `1`, and 4 more terms. It knows nothing more about `next_wheel`
+  (to paste this, add: from forge.Dispenser use next_wheel; from native.Bool use ltb)
+src/T1.antt:13:5: note: a trial run of this declaration was refused too. (in `inv_step`)
+  That run had the line `unfolding Inv step step_coin step_fwd step_back advance load_at load dump forge.Dispenser.next_wheel` under its signature.
+  antt tried what this refusal may wait on.
+  That run's refusal: `grind_qf`: the goal does not follow.
+  The hypotheses hold, and the goal fails, where it asks for `(step k p s fwd).pocket ≤ 1`, at `(step k p s fwd).pocket` = `2`, `k` = `4`, `p` = `2`, `s.paid` = `true`, `ltb (suc (load_at s).phase) p` = `true`, `(load_at s).wheel` = `1`, `(load_at s).pocket` = `2`, `(load_at …[+398 bytes].
+src/T1.antt:21:5: DependsOnUnadmitted: 2 declarations that depend on `inv_step`, which was rejected, were not checked: inv_run, t1_out_le_coins (via inv_run)
+src/T1.antt:59:33: NoProofFound: in `first_fwd`: list the fact that is missing, such as a lemma at its arguments; or call `grind`, which looks for one
+  `grind_qf` finds no proof from the facts alone. As far as they tell, the goal fails, where it asks for `(step_fwd k (suc (suc m)) (step_coin s)).hopper ≡ h`, at `(step_fwd k (suc (suc m)) (step_coin s)).hopper` = `0`, `h` = `1`, `s.hopper` = `2`, `s.paid` = `false`, `(step_coin s).paid` = `true`, `ltb (suc (load_at (step_coin s)).phase) (suc (suc m))` = `true`,
+    `(load_at (step_coin s)).pocket` = `2`, `(load_at (step_coin s)).paid` = `true`, `(load_at (step_coin s)).coins` = `1`, `m` = `0`, `s.pocket` = `0`, `s.phase` = `0`, and 11 more terms. It knows nothing more about `dump`
+  (to paste this, add: from native.Bool use ltb)
+src/T1.antt:56:1: note: the last of 2 trial runs of this declaration was refused too. (in `first_fwd`)
+  That run had the line `unfolding step_coin step_fwd advance load_at load dump forge.Dispenser.next_wheel` under its signature.
+  antt tried what this refusal may wait on.
+  That run's refusal: `grind_qf`: the goal does not follow.
+  The hypotheses hold, and the goal fails, where it asks for `step_fwd k (suc (suc m)) (step_coin s) ≡ record s {hopper = h; …[+634 bytes].
+src/T1.antt:68:41: NoProofFound: in `t1_exactly_one`: list the fact that is missing, such as a lemma at its arguments; or call `grind`, which looks for one
+  `grind_qf` finds no proof from the facts alone. As far as they tell, the goal fails, where it asks for `(run k (suc 0) s (coin ∷ fwds (suc 0))).out ≡ s.out + 1`, at `(run k 1 s (coin ∷ fwds 1)).out` = `2`, `s.hopper` = `2`, `s.paid` = `false`, `compare (suc (suc (load_at (step k 1 s coin)).phase)) 1` = `gt`, `ltb (suc (load_at (step k 1 s coin)).phase) 1` = `false`,
+    `(load_at (step k 1 s coin)).pocket` = `2`, `(load_at (step k 1 s coin)).paid` = `true`, `(load_at (step k 1 s coin)).coins` = `1`, `s.pocket` = `0`, `s.phase` = `0`, `s.coins` = `0`, `s.out` = `0`, and 10 more terms. It knows nothing more about `next_wheel`
+  (to paste this, add: from Prim.Native.Nat use compare, gt; from forge.Dispenser use next_wheel; from native.Bool use ltb)
+src/T1.antt:63:5: note: a trial run of this declaration was refused too. (in `t1_exactly_one`)
+  That run had the line `unfolding run fwds step step_coin step_fwd advance load_at load dump forge.Dispenser.next_wheel` under its signature.
+  antt tried what this refusal may wait on.
+  That run's refusal: `grind_qf`: the goal does not follow.
+  The hypotheses hold, and the goal fails, where it asks for `(run k (suc 0) s (coin ∷ fwds (suc 0))).out ≡ s.out + 1`, at `(run k 1 s (coin ∷ fwds 1)).out` = `2`, `s.hopper` = `2`, `s.paid` = `false`, `compare (suc (suc (load_at (step k 1 s coin)).phase)) 1` = `gt`, `ltb (suc …[+518 bytes].
+src/T1.antt: 7 declaration(s) admitted, 5 rejected, 0 with holes; nothing from the cache (37 imported module(s) elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 42 of the kernel item(s) this session admitted
+EXIT=1
