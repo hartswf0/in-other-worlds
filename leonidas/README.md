@@ -11,6 +11,8 @@ This folder holds three generations of the Leonidas 300 conductor prompt for Up 
 
 **If you can run only one, paste [`LEONIDAS.md`](LEONIDAS.md).** It is a single prompt of about 5,000 tokens. It keeps one front line of three workers on the first playable minute. The 100 cards wait as a reserve roster, and a card is opened, one 60-second window at a time, only when the game breaks unexpectedly or opens a new possibility. The default budget is 3 live workers and 8 calls, against 300 orders in each kit. Rebuild it with `python3 tools/single.py`.
 
+**For mechanisms and product engineering, paste [`LEONIDAS-FORGE.md`](LEONIDAS-FORGE.md).** It keeps the same small front line. It adds a ladder of truth (assumed → proved over the model in AnTT → checked on the file in Rattle → simulated → built), a theorem table with a falsifier for every theorem, and reserve cards that point to sources. Its loaded mission is a buildable LEGO gumball machine proved with [Rattle](https://github.com/anthropics/rattle). To aim it at another mechanism, rewrite only its mission block.
+
 Start with [COMPARISON.md](COMPARISON.md) for the written comparison and the recommendation for the next run.
 
 ## Layout
