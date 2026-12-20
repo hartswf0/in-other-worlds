@@ -36,11 +36,27 @@ Expensive tests only run on machines that earn them.
 | **G5 Mount and axle load** | Peak radial reaction force at the drive axle and motor mount ≤ the stated limit (ASSUMED 20 N until measured), with gear tooth force = torque ÷ pitch radius reported. | LEGO axles bend and pins pull out before the motor stalls. |
 | **G6 No penetration** | Ball–part penetration ≤ 0.5 mm throughout. | Otherwise the physics is lying. |
 | **G7 Buildable** | Every part is a real LDraw ID. Custom parts are declared and counted (0 for full marks). Parts sit on the LEGO lattice (legality ≥ 0.95). | The machine has to be buildable. |
+| **G9 Sensorless** | The open-loop controller is run separately: it gives a fixed actuation per command, such as one pitch, one stroke or one pocket, and the exit sensor is ignored for stopping. That run must pass G1 and G2 at S2. | The geometry, not the sensor, must make it "one". |
+| **G10 Universal** | Each class in the payload suite below passes G1–G6 at S2. A machine may use at most one declared **change part** per class (for example a pocket insert, plate or strike-off), and its LDraw IDs are counted under G7. A machine that passes spheres only is ranked as a gumball machine, not a universal one. | Dispense anything that pours. |
 | **G8 Phone loop** | `control.py`, run in the referee's Pybricks mock with scripted stdin (emotion labels, empty and jam cases), answers `OK <emotion> n`, `EMPTY` and `JAM` correctly. | Phone-commanded, closed loop. |
+
+## Payload suite (G10)
+
+All densities and friction values below are ASSUMED until sourced.
+
+| Class | Shape in the sim | Size | Stands for |
+|---|---|---|---|
+| P1 gumball | sphere | 16 mm ±0.5 | the mission |
+| P2 small ball | sphere | 10 mm ±0.3 | jawbreaker minis, beads |
+| P3 large ball | sphere | 25 mm ±0.5 | 1-inch gumballs, capsules toys |
+| P4 lentil | oblate ellipsoid (convex mesh) | 14 × 7 mm | M&M-type candy |
+| P5 capsule | capsule | 8 mm diameter × 20 mm | pills, jelly beans |
+| P6 cube | box with rounded edges | 12 mm | wrapped cubes |
+| P7 irregular | random convex hull, 8–14 vertices | about 14 mm | nuts, pieces |
 
 ## Ranking (lexicographic, so the contract cannot be gamed by averaging)
 
-1. Number of gates passed, highest stage reached.
+1. Number of gates passed, highest stage reached. Within that: G9 passed before failed, then the number of payload classes passed under G10.
 2. **Clog robustness:** the rule-of-three upper bound on the unrecovered-jam probability, lower is better.
 3. **Exactly-one:** the Wilson lower bound.
 4. **Torque margin:** 1 − peak/stall.
