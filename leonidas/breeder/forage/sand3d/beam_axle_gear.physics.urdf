@@ -1,0 +1,117 @@
+<?xml version='1.0' encoding='us-ascii'?>
+<robot name="beam_axle_gear">
+  <link name="beam_axle_gear">
+    <inertial>
+      <origin xyz="-4.92414269e-14 1.41691008e-13 0.00491765809" rpy="0 0 0" />
+      <mass value="0.00217975369" />
+      <inertia ixx="3.294783e-08" ixy="3.911456e-19" ixz="1.098265e-19" iyy="2.291745e-07" iyz="-4.517879e-19" izz="2.174602e-07" />
+    </inertial>
+    <visual name="3701_technic_brick_1x4">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="beam_axle_gear_meshes/3701_technic_brick_1x4.obj" />
+      </geometry>
+      <material name="plastic #969696">
+        <color rgba="0.588235294 0.588235294 0.588235294 1" />
+      </material>
+    </visual>
+    <collision name="3701_technic_brick_1x4_col">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="beam_axle_gear_meshes/3701_technic_brick_1x4.obj" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="3647_gear_8t_on_axle">
+    <inertial>
+      <origin xyz="1.51467121e-19 0 0.00319981503" rpy="0 0 0" />
+      <mass value="0.000716772423" />
+      <inertia ixx="5.147058e-08" ixy="-4.851423e-26" ixz="-5.211439e-25" iyy="5.147058e-08" iyz="4.240916e-25" izz="4.463968e-09" />
+    </inertial>
+    <visual name="3647_gear_8t">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="beam_axle_gear_meshes/3647_gear_8t.obj" />
+      </geometry>
+      <material name="plastic #646464">
+        <color rgba="0.392156863 0.392156863 0.392156863 1" />
+      </material>
+    </visual>
+    <visual name="3705_axle_4">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="beam_axle_gear_meshes/3705_axle_4.obj" />
+      </geometry>
+      <material name="plastic #1b2a34">
+        <color rgba="0.105882353 0.164705882 0.203921569 1" />
+      </material>
+    </visual>
+    <collision name="3647_gear_8t_col">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="beam_axle_gear_meshes/3647_gear_8t.obj" />
+      </geometry>
+    </collision>
+    <collision name="3705_axle_4_col">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="beam_axle_gear_meshes/3705_axle_4.obj" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="3648b_gear_24t_on_axle">
+    <inertial>
+      <origin xyz="3.91884875e-15 9.5800104e-16 0.00714986011" rpy="0 0 0" />
+      <mass value="0.00404714595" />
+      <inertia ixx="2.157881e-07" ixy="9.017884e-21" ixz="-4.539265e-20" iyy="2.157881e-07" iyz="-9.610764e-21" izz="2.703936e-07" />
+    </inertial>
+    <visual name="3648b_gear_24t">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="beam_axle_gear_meshes/3648b_gear_24t.obj" />
+      </geometry>
+      <material name="plastic #646464">
+        <color rgba="0.392156863 0.392156863 0.392156863 1" />
+      </material>
+    </visual>
+    <visual name="3705_axle_4_2">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="beam_axle_gear_meshes/3705_axle_4_2.obj" />
+      </geometry>
+      <material name="plastic #1b2a34">
+        <color rgba="0.105882353 0.164705882 0.203921569 1" />
+      </material>
+    </visual>
+    <collision name="3648b_gear_24t_col">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="beam_axle_gear_meshes/3648b_gear_24t.obj" />
+      </geometry>
+    </collision>
+    <collision name="3705_axle_4_2_col">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="beam_axle_gear_meshes/3705_axle_4_2.obj" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="motor" type="continuous">
+    <origin xyz="-0.008 0 0.0055999999" rpy="-1.57079633 0 0" />
+    <parent link="beam_axle_gear" />
+    <child link="3647_gear_8t_on_axle" />
+    <axis xyz="0 0 1" />
+    <dynamics damping="1e-7" friction="0" />
+  </joint>
+  <joint name="mesh_24" type="continuous">
+    <origin xyz="0.008 0 0.0055999999" rpy="-1.57079633 0 0" />
+    <parent link="beam_axle_gear" />
+    <child link="3648b_gear_24t_on_axle" />
+    <axis xyz="0 0 1" />
+    <mimic joint="motor" multiplier="-0.333333333" offset="0" />
+    <dynamics damping="1e-7" friction="0" />
+  </joint>
+  <mujoco>
+    <compiler discardvisual="false" balanceinertia="true" />
+  </mujoco>
+</robot>

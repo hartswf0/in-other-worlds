@@ -98,6 +98,7 @@ def run(D_over_d, seed, n=120, cone_deg=None, eps=0.0, settle=1.0, tmax=6.0,
     last_exit = settle
     clog_t = None
     vib_start = None
+    drained_residue = None
     unclog_t = None
     g = 9.81
     A = vib_gamma * g / (2 * math.pi * vib_hz) ** 2 if vib_gamma > 0 else 0.0
@@ -123,6 +124,13 @@ def run(D_over_d, seed, n=120, cone_deg=None, eps=0.0, settle=1.0, tmax=6.0,
                 break
             if t > settle + clog_window and t - last_exit > clog_window and not exited.all():
                 if clog_t is None:
+                    # arch test: any remaining sphere centred over the hole, low down?
+                    xyz = np.array([dd.qpos[m.jnt_qposadr[j]:m.jnt_qposadr[j]+3] for j in range(n)])
+                    rem = xyz[~exited]
+                    over = (np.hypot(rem[:,0], rem[:,1]) < (D_over_d*2*r)/2 + r) & (rem[:,2] < base + 6*r)
+                    if not over.any():
+                        drained_residue = int((~exited).sum())
+                        break
                     clog_t = last_exit
                     if vib_gamma > 0:
                         vib_start = t
@@ -138,7 +146,7 @@ def run(D_over_d, seed, n=120, cone_deg=None, eps=0.0, settle=1.0, tmax=6.0,
     return dict(D_over_d=D_over_d, seed=seed, eps=eps, cone=cone_deg, mu=mu,
                 clogged=clog_t is not None, avalanche=first_clog_count,
                 exited_total=int(exited.sum()), n=n, vib_gamma=vib_gamma,
-                unclog_s=unclog_t, exit_times=exit_times)
+                unclog_s=unclog_t, residue=drained_residue, exit_times=exit_times)
 
 if __name__ == "__main__":
     args = json.loads(sys.argv[1])

@@ -1,0 +1,1064 @@
+{
+ "candidate": "/home/user/in-other-worlds/leonidas/breeder/arena/tests/jam_wheel.py",
+ "arena_version": "leonidas-arena-0.1",
+ "started": "2026-12-20T22:15:23",
+ "quick": true,
+ "config": {
+  "timestep": 0.0005,
+  "solref": [
+   0.001,
+   1.0
+  ],
+  "solimp": [
+   0.99,
+   0.999,
+   0.001,
+   0.5,
+   2
+  ],
+  "control_dt": 0.01,
+  "n_balls": 60,
+  "ball_d_mm": [
+   15.5,
+   16.5
+  ],
+  "ball_density": 1200.0,
+  "commands": 8,
+  "cmd_timeout": 6.0,
+  "settle_after": 0.6,
+  "initial_settle": 1.5,
+  "jam_s": 0.5,
+  "reverse_s": 0.3,
+  "speed_kp": 0.5,
+  "speed_ki": 5.0,
+  "pen_fail_mm": 0.5,
+  "abort_after_stuck": 3,
+  "friction_range": [
+   0.3,
+   0.6
+  ],
+  "size_jitter": 0.03,
+  "part_jitter_mm": 0.2,
+  "record_fps": 30,
+  "park_delay": 0.3,
+  "fill_max_balls": 260,
+  "fill_settle": 3.0,
+  "fill_solver": "solver=\"PGS\" iterations=\"30\"",
+  "solver": "solver=\"Newton\"",
+  "motor": {
+   "tau_stall": 0.1596,
+   "omega0": 19.17,
+   "armature": 0.000301,
+   "damping": 0.0,
+   "friction": 0.0214,
+   "source": "CITED (derived): Pybricks motor model 'technic_m_angular' in pybricks-micropython lib/pbio/doc/control/motor_data.py (data 'from experiments by Pybricks authors': V=7.2, tau_x=1018.64 gf.cm = 0.0999 N m at w_x=4.6 rad/s, i_x=0.51 A; w_0=16.6 rad/s at i_0=0.09 A; a=920 deg/s per 0.035 s) run through the same file set's make_model() formulas (motor_model.py): Kt=0.2379 N m/A, R=10.73 ohm, Ke=0.3756 V s/rad, Coulomb friction 0.0214 N m, inertia 3.01e-4 kg m2. Read from a local clone at commit 922d142 (2026-11-26) made by the LEONIDAS phone forager (forage/phone.md source S3); github.com page not opened in a browser. tau_stall here = Kt V / R (before friction); omega0 = tau_stall / (Kt Ke / R). Linear DC-motor model, battery at 7.2 V, no gearbox losses beyond the Coulomb term, no thermal or current limiting: ASSUMED.",
+   "motor": "LEGO Technic Medium Angular Motor (SPIKE, set no. 45603), at 7.2 V"
+  }
+ },
+ "META": {
+  "name": "jam_wheel",
+  "ball_diameter_mm": [
+   15.5,
+   16.5
+  ],
+  "hopper_capacity_claim": 100,
+  "gear_ratio": 1.0,
+  "motor_part": "LEGO SPIKE Medium Angular Motor 45603 (body dims ASSUMED)",
+  "pockets_per_rev": 4,
+  "open_loop_deg": 90.0,
+  "run_speed_dps": 180.0,
+  "parts": [
+   {
+    "ldraw_id": "3003",
+    "count": 12
+   },
+   {
+    "ldraw_id": "3008",
+    "count": 32
+   },
+   {
+    "ldraw_id": "3009",
+    "count": 16
+   },
+   {
+    "ldraw_id": "3010",
+    "count": 22
+   },
+   {
+    "ldraw_id": "3020",
+    "count": 4
+   },
+   {
+    "ldraw_id": "3023",
+    "count": 4
+   },
+   {
+    "ldraw_id": "3031",
+    "count": 1
+   },
+   {
+    "ldraw_id": "3034",
+    "count": 4
+   },
+   {
+    "ldraw_id": "3460",
+    "count": 2
+   },
+   {
+    "ldraw_id": "3666",
+    "count": 2
+   },
+   {
+    "ldraw_id": "3705",
+    "count": 1
+   },
+   {
+    "ldraw_id": "3795",
+    "count": 4
+   },
+   {
+    "ldraw_id": "41539",
+    "count": 4
+   },
+   {
+    "ldraw_id": "45603",
+    "count": 1
+   },
+   {
+    "ldraw_id": "collar_custom",
+    "count": 1
+   },
+   {
+    "ldraw_id": "rotor_disc_custom",
+    "count": 1
+   }
+  ],
+  "notes": "harness test: rotor 9.6 mm thick, expected to jam"
+ },
+ "load": {
+  "stats": {
+   "parts": 111,
+   "methods": {
+    "hull": 109,
+    "coacd": 2
+   },
+   "pieces": 226,
+   "nonwatertight": 0,
+   "max_protrusion_mm": 0.352
+  },
+  "timing": {
+   "build_s": 1.19,
+   "convert_s": 0.19
+  },
+  "build": {
+   "sand3d_version": "1.8.0",
+   "build_seconds": 1.045,
+   "build_wall_seconds": 1.19,
+   "glb": true
+  },
+  "markers_mm": {
+   "hopper": [
+    [
+     -46.0,
+     -46.0,
+     50.4
+    ],
+    [
+     46.0,
+     46.0,
+     112.0
+    ]
+   ],
+   "outlet": [
+    [
+     16.0,
+     -16.0,
+     3.2
+    ],
+    [
+     48.0,
+     16.0,
+     30.0
+    ]
+   ]
+  },
+  "aabb_mm": [
+   [
+    -64.0,
+    -64.0,
+    0.0
+   ],
+   [
+    64.0,
+    64.0,
+    112.0
+   ]
+  ],
+  "log": [],
+  "links": {
+   "ref_wheel": {
+    "parts": 109,
+    "mass_g": 445.37
+   },
+   "rotor": {
+    "parts": 2,
+    "mass_g": 39.11
+   }
+  }
+ },
+ "legality": {
+  "legality": 0.994,
+  "parts": 111,
+  "dims_on_lattice": 1.0,
+  "xy_on_lattice": 1.0,
+  "z_on_lattice": 0.982,
+  "ldraw_id_fraction": 0.982,
+  "ldraw_dims_match_fraction_of_ided": 0.9908,
+  "ldraw_mismatches": [],
+  "unknown_ids": [
+   "45603"
+  ],
+  "joints": [
+   {
+    "joint": "drive",
+    "origin_mm": [
+     0.0,
+     0.0,
+     35.2
+    ],
+    "xy_on_4mm": true,
+    "z_on_0.8mm": true
+   }
+  ],
+  "worst_parts": [
+   {
+    "part": "collar_custom",
+    "score": 0.833,
+    "dims": 1.0,
+    "xy": 1.0,
+    "z": 0.5,
+    "extent_mm": [
+     96.0,
+     96.0,
+     3.2
+    ],
+    "centre_mm": [
+     0.0,
+     0.0,
+     44.0
+    ]
+   },
+   {
+    "part": "axle4_3705",
+    "score": 0.833,
+    "dims": 1.0,
+    "xy": 1.0,
+    "z": 0.5,
+    "extent_mm": [
+     4.8,
+     4.8,
+     32.0
+    ],
+    "centre_mm": [
+     0.0,
+     0.0,
+     -5.6
+    ]
+   },
+   {
+    "part": "rotor_disc_custom",
+    "score": 0.833,
+    "dims": 1.0,
+    "xy": 1.0,
+    "z": 0.5,
+    "extent_mm": [
+     80.0,
+     80.0,
+     9.6
+    ],
+    "centre_mm": [
+     0.0,
+     0.0,
+     5.6
+    ]
+   },
+   {
+    "part": "guard_plate4x4_3031",
+    "score": 0.917,
+    "dims": 1.0,
+    "xy": 1.0,
+    "z": 0.75,
+    "extent_mm": [
+     32.0,
+     32.0,
+     3.2
+    ],
+    "centre_mm": [
+     32.0,
+     0.0,
+     48.0
+    ]
+   },
+   {
+    "part": "motor_body_45603",
+    "score": 0.917,
+    "dims": 1.0,
+    "xy": 1.0,
+    "z": 0.75,
+    "extent_mm": [
+     24.0,
+     40.0,
+     24.0
+    ],
+    "centre_mm": [
+     0.0,
+     0.0,
+     20.0
+    ]
+   },
+   {
+    "part": "base0_plate8x8_41539",
+    "score": 1.0,
+    "dims": 1.0,
+    "xy": 1.0,
+    "z": 1.0,
+    "extent_mm": [
+     64.0,
+     64.0,
+     3.2
+    ],
+    "centre_mm": [
+     -32.0,
+     -32.0,
+     1.6
+    ]
+   },
+   {
+    "part": "base1_plate8x8_41539",
+    "score": 1.0,
+    "dims": 1.0,
+    "xy": 1.0,
+    "z": 1.0,
+    "extent_mm": [
+     64.0,
+     64.0,
+     3.2
+    ],
+    "centre_mm": [
+     32.0,
+     -32.0,
+     1.6
+    ]
+   },
+   {
+    "part": "base2_plate8x8_41539",
+    "score": 1.0,
+    "dims": 1.0,
+    "xy": 1.0,
+    "z": 1.0,
+    "extent_mm": [
+     64.0,
+     64.0,
+     3.2
+    ],
+    "centre_mm": [
+     -32.0,
+     32.0,
+     1.6
+    ]
+   },
+   {
+    "part": "base3_plate8x8_41539",
+    "score": 1.0,
+    "dims": 1.0,
+    "xy": 1.0,
+    "z": 1.0,
+    "extent_mm": [
+     64.0,
+     64.0,
+     3.2
+    ],
+    "centre_mm": [
+     32.0,
+     32.0,
+     1.6
+    ]
+   },
+   {
+    "part": "col0c0_brick2x2_3003",
+    "score": 1.0,
+    "dims": 1.0,
+    "xy": 1.0,
+    "z": 1.0,
+    "extent_mm": [
+     16.0,
+     16.0,
+     9.6
+    ],
+    "centre_mm": [
+     -48.0,
+     -48.0,
+     8.0
+    ]
+   }
+  ]
+ },
+ "summary": {
+  "commands": 8,
+  "balls": 60,
+  "seeds": 1,
+  "closed": {
+   "exactly_one_rate": {
+    "mean": 0.0,
+    "worst": 0.0,
+    "per_seed": [
+     0.0
+    ]
+   },
+   "zero_rate": {
+    "mean": 1.0,
+    "worst": 1.0,
+    "per_seed": [
+     1.0
+    ]
+   },
+   "double_rate": {
+    "mean": 0.0,
+    "worst": 0.0,
+    "per_seed": [
+     0.0
+    ]
+   },
+   "jams": {
+    "mean": 12.0,
+    "worst": 12,
+    "per_seed": [
+     12
+    ]
+   },
+   "commands_with_jam": {
+    "mean": 4.0,
+    "worst": 4,
+    "per_seed": [
+     4
+    ]
+   },
+   "mean_seconds_per_dispense": {
+    "mean": null,
+    "worst": null
+   },
+   "balls_lost": {
+    "mean": 0.0,
+    "worst": 0,
+    "per_seed": [
+     0
+    ]
+   },
+   "max_penetration_mm": {
+    "mean": 0.099,
+    "worst": 0.099,
+    "per_seed": [
+     0.099
+    ]
+   },
+   "penetration_fail_ticks": {
+    "mean": 0.0,
+    "worst": 0,
+    "per_seed": [
+     0
+    ]
+   },
+   "leaked_before_start": {
+    "mean": 0.0,
+    "worst": 0,
+    "per_seed": [
+     0
+    ]
+   },
+   "balls_remaining": {
+    "mean": 60.0,
+    "worst": null,
+    "per_seed": [
+     60
+    ]
+   },
+   "balls_dispensed": {
+    "mean": 0.0,
+    "worst": null,
+    "per_seed": [
+     0
+    ]
+   },
+   "physics_failure_any": false,
+   "seeds": [
+    0
+   ]
+  },
+  "capacity": {
+   "from_volume": {
+    "hopper_box_cm3": 521.4,
+    "packing_fraction_assumed": 0.58,
+    "estimate": 141
+   },
+   "fill_test": {
+    "poured": 187,
+    "held_level_full": 163,
+    "heaped_above_rim": 13,
+    "fell_out": 11,
+    "reached_outlet": 0,
+    "max_ball_speed_end": 0.0044,
+    "sim_seconds": 3.0,
+    "wall_seconds": 14.06,
+    "max_penetration_mm": 0.1,
+    "ok": true,
+    "job_wall_seconds": 14.1
+   },
+   "claim": 100
+  },
+  "parts_count": 111,
+  "legality": 0.994,
+  "fitness": -0.1
+ },
+ "runs": [
+  {
+   "mode": "closed",
+   "seed": 0,
+   "commands": 8,
+   "exactly_one_rate": 0.0,
+   "zero_rate": 1.0,
+   "double_rate": 0.0,
+   "jams": 12,
+   "aborted_after_cmd": 4,
+   "commands_with_jam": 4,
+   "mean_seconds_per_dispense": null,
+   "seconds_per_ball_overall": null,
+   "balls_start": 60,
+   "balls_dispensed": 0,
+   "leaked_before_start": 0,
+   "balls_lost": 0,
+   "lost_before_start": 0,
+   "balls_remaining": 60,
+   "max_penetration_mm": 0.099,
+   "max_penetration_pair": [
+    "ball9",
+    "collar_custom",
+    0.04
+   ],
+   "max_ball_ball_penetration_mm": 0.105,
+   "penetration_fail_ticks": 0,
+   "physics_failure": false,
+   "penetration_events": [],
+   "friction": 0.4564,
+   "ball_size_scale": 1.0062,
+   "ball_d_mm_range": [
+    15.599,
+    16.591
+   ],
+   "part_jitter_mm": 0.2,
+   "spawned_above_hopper_box": 0,
+   "spawn_fixes": 0,
+   "open_loop_deg": null,
+   "run_speed_dps": 180.0,
+   "sim_seconds": 27.97,
+   "wall_seconds": 43.96,
+   "per_command": [
+    {
+     "cmd": 0,
+     "t_start": 1.51,
+     "duration": 6.62,
+     "balls": 0,
+     "outcome": "zero",
+     "t_first": null,
+     "motor_deg": 81.2,
+     "jams": 3,
+     "lost": 0,
+     "timed_out": true
+    },
+    {
+     "cmd": 1,
+     "t_start": 8.13,
+     "duration": 6.6,
+     "balls": 0,
+     "outcome": "zero",
+     "t_first": null,
+     "motor_deg": 1.8,
+     "jams": 3,
+     "lost": 0,
+     "timed_out": true
+    },
+    {
+     "cmd": 2,
+     "t_start": 14.73,
+     "duration": 6.62,
+     "balls": 0,
+     "outcome": "zero",
+     "t_first": null,
+     "motor_deg": 0.0,
+     "jams": 3,
+     "lost": 0,
+     "timed_out": true
+    },
+    {
+     "cmd": 3,
+     "t_start": 21.35,
+     "duration": 6.62,
+     "balls": 0,
+     "outcome": "zero",
+     "t_first": null,
+     "motor_deg": -0.0,
+     "jams": 3,
+     "lost": 0,
+     "timed_out": true
+    },
+    {
+     "cmd": 4,
+     "t_start": null,
+     "duration": 0.0,
+     "balls": 0,
+     "outcome": "zero",
+     "t_first": null,
+     "motor_deg": 0.0,
+     "jams": 0,
+     "lost": 0,
+     "timed_out": false,
+     "skipped": true
+    },
+    {
+     "cmd": 5,
+     "t_start": null,
+     "duration": 0.0,
+     "balls": 0,
+     "outcome": "zero",
+     "t_first": null,
+     "motor_deg": 0.0,
+     "jams": 0,
+     "lost": 0,
+     "timed_out": false,
+     "skipped": true
+    },
+    {
+     "cmd": 6,
+     "t_start": null,
+     "duration": 0.0,
+     "balls": 0,
+     "outcome": "zero",
+     "t_first": null,
+     "motor_deg": 0.0,
+     "jams": 0,
+     "lost": 0,
+     "timed_out": false,
+     "skipped": true
+    },
+    {
+     "cmd": 7,
+     "t_start": null,
+     "duration": 0.0,
+     "balls": 0,
+     "outcome": "zero",
+     "t_first": null,
+     "motor_deg": 0.0,
+     "jams": 0,
+     "lost": 0,
+     "timed_out": false,
+     "skipped": true
+    }
+   ],
+   "traces": [
+    {
+     "cmd": 0,
+     "time": 1.51,
+     "outcome": "zero",
+     "balls": 0,
+     "jams": [
+      {
+       "t": 3.2,
+       "motor_deg": 83.2,
+       "top_pairs": [
+        [
+         "ball6",
+         "guard_plate4x4_3031",
+         10.0864
+        ],
+        [
+         "ball6",
+         "rotor_disc_custom",
+         9.4949
+        ],
+        [
+         "ball6",
+         "deckS_plate2x1_3023",
+         3.6807
+        ]
+       ]
+      },
+      {
+       "t": 5.02,
+       "motor_deg": 83.2,
+       "top_pairs": [
+        [
+         "ball6",
+         "guard_plate4x4_3031",
+         10.0904
+        ],
+        [
+         "ball6",
+         "rotor_disc_custom",
+         9.4954
+        ],
+        [
+         "ball6",
+         "deckS_plate2x1_3023",
+         3.6905
+        ]
+       ]
+      },
+      {
+       "t": 6.86,
+       "motor_deg": 83.2,
+       "top_pairs": [
+        [
+         "ball6",
+         "guard_plate4x4_3031",
+         10.1033
+        ],
+        [
+         "ball6",
+         "rotor_disc_custom",
+         9.4971
+        ],
+        [
+         "ball6",
+         "deckS_plate2x1_3023",
+         3.778
+        ]
+       ]
+      }
+     ],
+     "decisive": {
+      "t": 7.52,
+      "why": "timeout",
+      "top_pairs": [
+       [
+        "ball6",
+        "rotor_disc_custom",
+        2.3102
+       ],
+       [
+        "ball6",
+        "guard_plate4x4_3031",
+        2.1878
+       ],
+       [
+        "ball6",
+        "deckS_plate2x1_3023",
+        1.2461
+       ]
+      ]
+     },
+     "lost": 0,
+     "text": "no ball at the outlet within 6.0 s; motor turned 81 deg; 3 jam(s): stalled at the torque limit > 0.5 s (first at t=3.2 s, hardest contact [('ball6', 'guard_plate4x4_3031', 10.0864)]); at timeout the largest contact force was ball6 <-> rotor_disc_custom: 2.310 N; 60 balls still in the machine"
+    },
+    {
+     "cmd": 1,
+     "time": 8.13,
+     "outcome": "zero",
+     "balls": 0,
+     "jams": [
+      {
+       "t": 9.37,
+       "motor_deg": 2.0,
+       "top_pairs": [
+        [
+         "ball6",
+         "guard_plate4x4_3031",
+         10.0996
+        ],
+        [
+         "ball6",
+         "rotor_disc_custom",
+         9.4901
+        ],
+        [
+         "ball6",
+         "deckS_plate2x1_3023",
+         3.7601
+        ]
+       ]
+      },
+      {
+       "t": 11.19,
+       "motor_deg": 2.0,
+       "top_pairs": [
+        [
+         "ball6",
+         "guard_plate4x4_3031",
+         10.0464
+        ],
+        [
+         "ball6",
+         "rotor_disc_custom",
+         9.4452
+        ],
+        [
+         "ball6",
+         "deckS_plate2x1_3023",
+         3.7231
+        ]
+       ]
+      },
+      {
+       "t": 13.01,
+       "motor_deg": 2.0,
+       "top_pairs": [
+        [
+         "ball6",
+         "guard_plate4x4_3031",
+         10.0898
+        ],
+        [
+         "ball6",
+         "rotor_disc_custom",
+         9.4816
+        ],
+        [
+         "ball6",
+         "deckS_plate2x1_3023",
+         3.7662
+        ]
+       ]
+      }
+     ],
+     "decisive": {
+      "t": 14.13,
+      "why": "timeout",
+      "top_pairs": [
+       [
+        "ball6",
+        "guard_plate4x4_3031",
+        8.1158
+       ],
+       [
+        "ball6",
+        "rotor_disc_custom",
+        7.6252
+       ],
+       [
+        "ball6",
+        "deckS_plate2x1_3023",
+        3.0459
+       ]
+      ]
+     },
+     "lost": 0,
+     "text": "no ball at the outlet within 6.0 s; motor turned 2 deg; 3 jam(s): stalled at the torque limit > 0.5 s (first at t=9.37 s, hardest contact [('ball6', 'guard_plate4x4_3031', 10.0996)]); at timeout the largest contact force was ball6 <-> guard_plate4x4_3031: 8.116 N; 60 balls still in the machine"
+    },
+    {
+     "cmd": 2,
+     "time": 14.73,
+     "outcome": "zero",
+     "balls": 0,
+     "jams": [
+      {
+       "t": 15.96,
+       "motor_deg": 0.2,
+       "top_pairs": [
+        [
+         "ball6",
+         "guard_plate4x4_3031",
+         10.0737
+        ],
+        [
+         "ball6",
+         "rotor_disc_custom",
+         9.4677
+        ],
+        [
+         "ball6",
+         "deckS_plate2x1_3023",
+         3.7462
+        ]
+       ]
+      },
+      {
+       "t": 17.8,
+       "motor_deg": 0.2,
+       "top_pairs": [
+        [
+         "ball6",
+         "guard_plate4x4_3031",
+         9.9946
+        ],
+        [
+         "ball6",
+         "rotor_disc_custom",
+         9.3921
+        ],
+        [
+         "ball6",
+         "deckS_plate2x1_3023",
+         3.7216
+        ]
+       ]
+      },
+      {
+       "t": 19.64,
+       "motor_deg": 0.2,
+       "top_pairs": [
+        [
+         "ball6",
+         "guard_plate4x4_3031",
+         10.0354
+        ],
+        [
+         "ball6",
+         "rotor_disc_custom",
+         9.4302
+        ],
+        [
+         "ball6",
+         "deckS_plate2x1_3023",
+         3.7331
+        ]
+       ]
+      }
+     ],
+     "decisive": {
+      "t": 20.74,
+      "why": "timeout",
+      "top_pairs": [
+       [
+        "ball6",
+        "guard_plate4x4_3031",
+        7.8486
+       ],
+       [
+        "ball6",
+        "rotor_disc_custom",
+        7.3721
+       ],
+       [
+        "ball6",
+        "deckS_plate2x1_3023",
+        2.947
+       ]
+      ]
+     },
+     "lost": 0,
+     "text": "no ball at the outlet within 6.0 s; motor turned 0 deg; 3 jam(s): stalled at the torque limit > 0.5 s (first at t=15.96 s, hardest contact [('ball6', 'guard_plate4x4_3031', 10.0737)]); at timeout the largest contact force was ball6 <-> guard_plate4x4_3031: 7.849 N; 60 balls still in the machine"
+    },
+    {
+     "cmd": 3,
+     "time": 21.35,
+     "outcome": "zero",
+     "balls": 0,
+     "jams": [
+      {
+       "t": 22.58,
+       "motor_deg": 0.1,
+       "top_pairs": [
+        [
+         "ball6",
+         "guard_plate4x4_3031",
+         10.0645
+        ],
+        [
+         "ball6",
+         "rotor_disc_custom",
+         9.4532
+        ],
+        [
+         "ball6",
+         "deckS_plate2x1_3023",
+         3.7485
+        ]
+       ]
+      },
+      {
+       "t": 24.42,
+       "motor_deg": 0.1,
+       "top_pairs": [
+        [
+         "ball6",
+         "guard_plate4x4_3031",
+         10.0762
+        ],
+        [
+         "ball6",
+         "rotor_disc_custom",
+         9.4666
+        ],
+        [
+         "ball6",
+         "deckS_plate2x1_3023",
+         3.7532
+        ]
+       ]
+      },
+      {
+       "t": 26.26,
+       "motor_deg": 0.1,
+       "top_pairs": [
+        [
+         "ball6",
+         "guard_plate4x4_3031",
+         10.0907
+        ],
+        [
+         "ball6",
+         "rotor_disc_custom",
+         9.4912
+        ],
+        [
+         "ball6",
+         "deckS_plate2x1_3023",
+         3.7139
+        ]
+       ]
+      }
+     ],
+     "decisive": {
+      "t": 27.36,
+      "why": "timeout",
+      "top_pairs": [
+       [
+        "ball6",
+        "guard_plate4x4_3031",
+        6.8563
+       ],
+       [
+        "ball6",
+        "rotor_disc_custom",
+        6.593
+       ],
+       [
+        "ball6",
+        "deckS_plate2x1_3023",
+        2.5518
+       ]
+      ]
+     },
+     "lost": 0,
+     "text": "no ball at the outlet within 6.0 s; motor turned -0 deg; 3 jam(s): stalled at the torque limit > 0.5 s (first at t=22.58 s, hardest contact [('ball6', 'guard_plate4x4_3031', 10.0645)]); at timeout the largest contact force was ball6 <-> guard_plate4x4_3031: 6.856 N; 60 balls still in the machine"
+    },
+    {
+     "cmd": 4,
+     "time": 27.97,
+     "outcome": "aborted",
+     "balls": 0,
+     "jams": [],
+     "decisive": null,
+     "lost": 0,
+     "text": "run aborted: the last 3 commands were jammed zeros with the motor stuck (< 30 deg in total); commands 4..7 counted as zero"
+    }
+   ],
+   "recording": "/home/user/in-other-worlds/leonidas/breeder/arena/runs/jam_wheel_quick/rec_closed_seed0.npz",
+   "ok": true,
+   "job_wall_seconds": 44.09
+  }
+ ],
+ "errors": [],
+ "ok": true,
+ "seconds_per_eval": 45.5,
+ "sim_wall_seconds": 44.11,
+ "jobs": 2
+}

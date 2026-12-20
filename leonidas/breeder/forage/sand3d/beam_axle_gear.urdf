@@ -1,0 +1,68 @@
+<?xml version="1.0"?>
+<!-- written by sand3d: beam_axle_gear at rest, metres and radians -->
+<robot name="beam_axle_gear">
+  <link name="beam_axle_gear">
+    <visual name="3701_technic_brick_1x4">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="beam_axle_gear_meshes/3701_technic_brick_1x4.obj" />
+      </geometry>
+      <material name="plastic #969696">
+        <color rgba="0.588235294 0.588235294 0.588235294 1" />
+      </material>
+    </visual>
+  </link>
+  <link name="3647_gear_8t_on_axle">
+    <visual name="3647_gear_8t">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="beam_axle_gear_meshes/3647_gear_8t.obj" />
+      </geometry>
+      <material name="plastic #646464">
+        <color rgba="0.392156863 0.392156863 0.392156863 1" />
+      </material>
+    </visual>
+    <visual name="3705_axle_4">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="beam_axle_gear_meshes/3705_axle_4.obj" />
+      </geometry>
+      <material name="plastic #1b2a34">
+        <color rgba="0.105882353 0.164705882 0.203921569 1" />
+      </material>
+    </visual>
+  </link>
+  <link name="3648b_gear_24t_on_axle">
+    <visual name="3648b_gear_24t">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="beam_axle_gear_meshes/3648b_gear_24t.obj" />
+      </geometry>
+      <material name="plastic #646464">
+        <color rgba="0.392156863 0.392156863 0.392156863 1" />
+      </material>
+    </visual>
+    <visual name="3705_axle_4_2">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="beam_axle_gear_meshes/3705_axle_4_2.obj" />
+      </geometry>
+      <material name="plastic #1b2a34">
+        <color rgba="0.105882353 0.164705882 0.203921569 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="motor" type="continuous">
+    <origin xyz="-0.008 0 0.0055999999" rpy="-1.57079633 0 0" />
+    <parent link="beam_axle_gear" />
+    <child link="3647_gear_8t_on_axle" />
+    <axis xyz="0 0 1" />
+  </joint>
+  <joint name="mesh_24" type="continuous">
+    <origin xyz="0.008 0 0.0055999999" rpy="-1.57079633 0 0" />
+    <parent link="beam_axle_gear" />
+    <child link="3648b_gear_24t_on_axle" />
+    <axis xyz="0 0 1" />
+    <mimic joint="motor" multiplier="-0.333333333" offset="0" />
+  </joint>
+</robot>

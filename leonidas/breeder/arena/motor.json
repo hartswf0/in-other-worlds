@@ -1,0 +1,12 @@
+{
+  "motor": "LEGO Technic Medium Angular Motor (SPIKE, set no. 45603), at 7.2 V",
+  "tau_stall": 0.1596,
+  "omega0": 19.17,
+  "friction": 0.0214,
+  "armature": 0.000301,
+  "damping": 0.0,
+  "net_stall_torque_Nm": 0.138,
+  "net_no_load_speed_rad_s": 16.6,
+  "source": "CITED (derived): Pybricks motor model 'technic_m_angular' in pybricks-micropython lib/pbio/doc/control/motor_data.py (data 'from experiments by Pybricks authors': V=7.2, tau_x=1018.64 gf.cm = 0.0999 N m at w_x=4.6 rad/s, i_x=0.51 A; w_0=16.6 rad/s at i_0=0.09 A; a=920 deg/s per 0.035 s) run through the same file set's make_model() formulas (motor_model.py): Kt=0.2379 N m/A, R=10.73 ohm, Ke=0.3756 V s/rad, Coulomb friction 0.0214 N m, inertia 3.01e-4 kg m2. Read from a local clone at commit 922d142 (2026-11-26) made by the LEONIDAS phone forager (forage/phone.md source S3); github.com page not opened in a browser. tau_stall here = Kt V / R (before friction); omega0 = tau_stall / (Kt Ke / R). Linear DC-motor model, battery at 7.2 V, no gearbox losses beyond the Coulomb term, no thermal or current limiting: ASSUMED.",
+  "snippet_only": "LEGO Education fact sheet (search snippet, not opened, per phone.md): stall 18 N cm, 185 rpm no-load. Not used."
+}
