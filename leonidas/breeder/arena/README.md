@@ -7,6 +7,118 @@ would, and reports how often exactly one ball came out, with failure traces and 
 Everything here is **SIMULATION**. Nothing was built or run on real LEGO. The candidate contract is in
 [CONTRACT.md](CONTRACT.md).
 
+## v2 referee (FITNESS.md) -- added 2026-12-20
+
+v1 (below) screened 20 commands x 3 seeds with 60 balls. That cannot see a realistic jam rate: with 60
+dispenses and 0 jams, the 95 % upper bound on the jam probability is still 3/60 = 5 %. v2 implements
+`breeder/FITNESS.md` as code. Candidate rules: [CONTRACT_V2.md](CONTRACT_V2.md).
+
+| file | role |
+|---|---|
+| `evaluate_v2.py` | CLI: build, static gates (G7 legality, G8 phone loop), fill test, staged runs S1/S2/S3 (+ G9 open loop, G10 payload classes), parallel seeds, `report.json` with the verdict; partial results per finished seed in `partial_<stage>.jsonl` |
+| `sim2.py` | v2 episode: the FITNESS controller (stall > 0.5 s, reverse 0.3 s, 3 retries, unrecovered jam), screen and empty-the-hopper runs, torque and axle-load logging every 0.5 ms substep, failure traces, payload shapes |
+| `contract.py` | the verdict: per-gate PASS / PROVISIONAL / FAIL / NOT_RUN per stage, Wilson and rule-of-three bounds, lexicographic rank key, Pareto front (`contract.py rank`) |
+| `g8.py`, `pbmock/` | G8: a fake `pybricks` package (Motor, ColorSensor, UltrasonicSensor, ForceSensor, hubs, wait, StopWatch) + `usys`/`uselect` stdin with a virtual clock and a scripted machine stub |
+| `seeds/ref_wheel_control.py` | reference Pybricks control program (protocol `OK <emotion> n` / `EMPTY` / `JAM`) |
+| `runs/ref_wheel_v2/` | validation run of `seeds/ref_wheel.py`: `report.json`, `traces/*.json`, `partial_*.jsonl` |
+
+```bash
+cd /home/user/in-other-worlds/leonidas/breeder/arena; PY=/home/user/s3dvenv/bin/python
+$PY evaluate_v2.py CANDIDATE.py --upto S1              # the screen every phenotype gets
+$PY evaluate_v2.py CANDIDATE.py                        # --auto: S1 -> S2 (+G9) if passed -> S3 if passed
+$PY evaluate_v2.py CANDIDATE.py --stages S2 --force --g9 --reuse-machine --jobs 10
+$PY evaluate_v2.py CANDIDATE.py --stages S2 --force --payloads P2,P3,P4,P5,P6,P7 --reuse-machine
+$PY contract.py runs/CANDIDATE_v2/report.json           # verdict table
+$PY contract.py rank runs/*_v2/report.json              # ranking + Pareto front
+$PY g8.py my_control.py --deg-per-ball 90               # G8 alone (0.3 s)
+```
+
+How each FITNESS item is measured (details and limits in CONTRACT_V2.md):
+
+* **Jams (G1):** a command is an unrecovered jam after the 4th stall (3 retries failed). Recovered stalls are
+  counted separately. Bound: rule of three (3/n) at 0 jams, exact Clopper-Pearson otherwise.
+* **Exactly one (G2):** Wilson 95 % lower bound. Zeros, doubles, jams counted separately.
+* **Capacity (G3):** fill test + S2/S3 runs until the hopper is empty; a run ends after 3 EMPTY replies in a
+  row and the balls left are **stranded**.
+* **Torque (G4):** `MjData.actuator_force` of the drive every substep: peak, p99, RMS (motor-on), time at the
+  limit. The motor is the FITNESS 45603: 18 N cm stall = actuator limit, 185 rpm (ASSUMED, search snippets).
+* **Axle / mount load (G5):** `mj_rnePostConstraint` -> `cfrc_int` of every driven body (drive + gear
+  followers) every substep -> force perpendicular to the joint axis. Peak = max of the 5 ms moving mean (raw
+  substep peak and p99.9 also reported). Gear tooth force = torque / (0.5 t mm) from `META["gears"]`, added to
+  that axle's radial force. Limit 14 N radial, 10 N tooth from `forage/loads.md` (DERIVED / SNIPPET;
+  FITNESS said 20 N ASSUMED until loads.md existed).
+* **Failure traces:** per run `traces/<stage>_<ctrl>_<payload>_seed<k>.json`: time, command, the top 3
+  contact pairs by normal force, a 1 s trace (100 control ticks: |torque| max, torque mean, speed, radial
+  force, duty), every ball within 3 diameters of the throat (position, speed, size) and how many are at rest
+  (arch detection). Kinds: unrecovered_jam, zero, double, recovered_stall, lost, plus one `torque_peak` and
+  one `load_peak` snapshot per run (the worst moment, so G4/G5 failures have a cause too). `--clips` saves
+  2 s of poses before failures (S3) as npz for `render.py`.
+
+### v2 validation on `seeds/ref_wheel.py` (SIMULATION, 2026-12-20/21)
+
+Run: `evaluate_v2.py seeds/ref_wheel.py --stages S1` then `--stages S2 --force --g9 --reuse-machine --jobs 10`.
+Report: `runs/ref_wheel_v2/report.json`. S3 was **not run** (wall time, below).
+
+| | S1 (80 balls, 60 cmds, 2 seeds) | S2 (full fill, until empty, 5 seeds) | G9 open loop at S2 (5 seeds) |
+|---|---|---|---|
+| loaded per seed | 80 | 144-147 poured as 150 (3-6 spilled during the pour) | 145-147 |
+| dispense commands | 120 | 711 | 714 |
+| exactly one / zero / double / unrecovered jam | 120 / 0 / 0 / 0 | 692 / 19 / 0 / 0 | 612 / 66 / 36 / 0 |
+| Wilson 95 % lower bound | 0.969 | **0.959** | 0.830 |
+| jam upper bound (rule of three) | 0.025 | 0.0042 | 0.0042 |
+| recovered stalls | 0 | 1 | 0 |
+| balls lost outside the outlet ("free balls"), during commands | 0 | 5 (plus 20 spilled during the pour) | 3 (plus 20 spilled during the pour) |
+| stranded per seed (balls left when 3 EMPTY replies in a row) | n/a | 15, 1, 13, 1, 3 | 16, 4, 5, 13, 5 |
+| drive torque peak / p99 / RMS motor-on (N cm) | 11.34 / 6.32 / 1.91 | **18.00** (= stall) / 9.06 / 2.48; 0.38 s at the limit | 18.00 / 9.76 / 2.72; 0.71 s at the limit |
+| drive-axle radial force, 5 ms peak / raw substep peak / p99 (N) | 16.3 / 61.3 / 3.6 | **21.2** / 98.1 / 4.3 | |
+| max ball-part penetration (mm) | 0.34 | 0.36 | |
+| throughput (exactly-one per minute of command time) | 53.6 | 43.0 | |
+| wall time on this machine | 467 s | 2524 s (S2 + G9 together, 10 processes) | |
+
+Fill test: 180 poured, **141 held** level full, 19 heaped above the rim, 20 fell out.
+Static: legality 0.994; `motor_body_45603` carries an ID LDraw does not know (the LDraw number of the motor is 54696 per
+`forage/phone.md`), 2 custom parts (rotor disc, collar), declared. G8: the reference control program answers all three
+gated scenarios and the jam-recovery scenario (0.3 s wall).
+
+Verdict at S2 (`contract.py runs/ref_wheel_v2/report.json`): **3 of 10 gates** (G1 PROVISIONAL, G6 PROVISIONAL, G8 PASS).
+G2 FAIL (19 zeros, every one within the last 10 commands of its run: the last balls rest in the hopper's corners and
+on the collar where no pocket reaches them), G3 FAIL (holds 141 < 150; 13-15 balls stranded in 2 seeds), G4 FAIL (the drive hit the 18 N cm
+limit for 0.38 s in total without a 0.5 s stall, so the controller never reversed), G5 FAIL (21.2 N > 14 N),
+G7 FAIL (unknown ID 45603), G9 FAIL (open loop: 66 zeros, 36 doubles), G10 FAIL (only P1 run).
+Rank key `[-3, -2, 0, 0, 0.004219, -0.95864, -0.0, -42.961, 111]`.
+The v1 arena scored the same machine 1.0 (60/60 exactly one over 3 seeds); S1 alone also looks perfect (120/120).
+S1 already fails G4 (11.3 N cm peak) and G5 (16.3 N); only the empty-the-hopper stage shows the stranding,
+the end-of-hopper zeros, the free balls and the drive reaching the 18 N cm limit.
+
+Jam path check (`tests/jam_wheel.py`, S1 dev run, 1 seed, 5 commands; `runs/jam_wheel_v2_dev/`): 3 unrecovered
+jams in 3 commands, run ended "dead" (3 in a row), G1 FAIL, 3.8 s at the torque limit, radial p99 31.6 N.
+Before the "timeout inside a retry cycle = jam" rule the same machine was reported as 5 zeros (EMPTY):
+the PI speed loop takes about 1 s to re-saturate after each reverse, so only 3 stalls fit in 6 s.
+
+Speed (this container, 4 cores, shared with other agents' jobs; load average 15-30 during the runs):
+the instrumentation (`mj_rnePostConstraint` every substep) costs about 3 % (1.78 vs 1.83 CPU s per 1000 steps
+with 150 balls). An S2 seed of ref_wheel is about 180-220 s of simulated time and about 650 CPU s; with the
+machine to itself S2 (5 seeds) should take about 15-20 min on 4 cores and S3 (10 seeds) about 30-40 min
+(estimates from CPU time, not measured). Here S2 + G9 took 42 min of wall time.
+
+### v2 limits (what this referee does not do yet)
+
+* **S3 not run** for ref_wheel; G10 payload classes P2-P7 were only smoke-tested (10 objects, 1 seed:
+  P4 lentils and P7 hulls load, settle, dispense and are counted). Change parts for G10 are not implemented
+  (each class runs the same candidate).
+* Part-part contact is still not simulated: gear teeth, cams and a rotor sitting on the deck do not carry load
+  in the sim, so the axle force includes only what the joint carries. The bending moment is about the sand3d
+  joint origin, not the real bearing face, so it is reported, not gated.
+* G5 "peak" is the max of a 5 ms moving mean; single-substep spikes up to 98 N appear when the CG solver hits its
+  100-iteration cap with a ball pinched between the rotor and the collar (seen at 18.16 s in a dev run: 38 N on
+  one ball-rotor contact with 0.026 mm penetration). Whether such pinches are real loads is not settled.
+* G6 penetration is sampled every 10 ms control tick, not every substep.
+* The S1/S2 runs above were made before two fixes: failure traces for zeros now capture the 1 s window at the
+  timeout (the S2 zero traces show the motor-off window after the command), and per-run `torque_peak`/`load_peak`
+  snapshots now exist (absent from this report). Neither changes the counts.
+* All motor, ball, friction and load numbers are ASSUMED or SNIPPET-sourced as marked in FITNESS.md, motor.json
+  and forage/loads.md. Nothing was built.
+
 ## Files
 
 | file | role |
@@ -288,3 +400,112 @@ Harness tests (`--quick`, seed 0, 8 commands):
   upstream repository github.com/pybricks/pybricks-micropython, not opened in a browser by me). Copies
   with the repository LICENSE are kept in `sources/pybricks/`.
   No web page was opened by the arena builder; no video was watched.
+
+## Motor 21980
+
+Added 2026-12-21 (arena integrator). The user's drive motor is the **LEGO Powered Up / WeDo 2.0 Medium Motor,
+LDraw `21980.dat`**. Its identity is in `forage/motor-21980.md`. The rules are in [CONTRACT_V2.md](CONTRACT_V2.md),
+section "Motor 21980". All of it is **opt-in through `META["motor"] = "21980"`**: without that key the referee
+behaves as before. There is one deliberate exception, noted under G8 below.
+
+### What changed
+
+| file | change |
+|---|---|
+| `motor_21980.json` | new: the 21980 motor model and its source status (ASSUMED proxy, see below) |
+| `sim2.py` | `motor_for(cfg, META)` selects the motor and the clutch; `Episode2.command_dc` is the sensorless controller; `_at_end_stop`; dc fields in the run metrics (`replies`, `jam_replies_with_free_drive`, `retried_commands`, `duty`, `open_loop_s`, `attempt_s`, `force_limit_Ncm`, per-command `attempts` and `motor_deg`) |
+| `mjcf.py` | actuator `forcerange` = clutch if `clutch_Ncm` is set; `META["joint_ranges_deg"]` ranges on the drive and on followers; for opted-in machines, contact stiffness on joint ranges and on gear equalities |
+| `evaluate_v2.py` | applies `motor_for`; runs G8 with the DCMotor mock for 21980 machines |
+| `contract.py` | `motor_id()`; G4 uses the 21980 stall for 21980 machines; the G9 text notes timed pulses |
+| `g8.py`, `pbmock/world.py`, `pbmock/pybricks/pupdevices.py` | dc machine; `DCMotor` with the real API; `Motor()` raises on a 21980 port; `--dc PULSE_S` on the command line |
+| `forge/facts/tools/ldraw_bbox.py` | `Library.find` accepts bare IDs (`21980`), `parts/...` and `p/...` paths and absolute paths. Before, it raised FileNotFoundError for anything but the exact `21980.dat` form |
+| `seeds/ref_wheel_21980.py`, `seeds/ref_wheel_21980_control.py` | reference seed and its DCMotor program |
+| `tests/endstop_21980.py`, `tests/test_motor_21980.py` | end-stop and clutch harness test, plus 19 checks (all pass; about 1 min) |
+
+Referee fixes for end-stop machines and the self-contained rule (2026-12-21; full text: `CONTRACT_V2.md`,
+"Strokes, index models, change parts"):
+
+| file | change |
+|---|---|
+| `pbmock/world.py`, `g8.py` | G8 index model `META["index"]`: `rotary` (default, unchanged) or `endstop_cycle` (one ball per forward-to-stop + return-to-stop cycle; stop timing from `META["stroke"]`, else from `open_loop_s`) |
+| `sim2.py` | `META["stroke"]` cycle controller `command_stroke` (closed loop repeats cycles until the sensor counts or the 6 s budget is spent → JAM; open loop G9 = one cycle); `META["clutch"]` = 76019 / 60c01 → per-seed slip U(2.5, 5) N·cm (`clutch_for_seed`) |
+| `mjcf.py` | stiff joint ranges also when `META["clutch"]` is set |
+| `selfcontained.py` (new), `evaluate_v2.py`, `contract.py` | G7 runs `to_ldraw.py` + `connect.py` and needs 0 custom parts, `self_contained: true` and a real sensor at the outlet box; G10 change parts (`LEONIDAS_PAYLOAD`, `META["change_parts"]`, at most one per class) |
+| `to_ldraw.py` | joint-parent parts (e.g. a base plate a joint hangs on) are exported too |
+| `tests/shuttle_21980.py`, `tests/shuttle_21980_control.py` | reciprocating harness machine (247 real LDraw parts) and its DCMotor stroke program |
+| `tests/test_strokes_21980.py` | 17 checks: G8 index models, stroke spec, clutch draws, G9 one cycle per command (all pass; about 10 s) |
+| `tests/regress_quick.py` | snapshot of ref_wheel / ref_wheel_21980 G8 and short closed/open episodes; `--compare BASE.json` (identical to the pre-change baseline) |
+
+**G8 change for every machine.** In the mock, `DCMotor` used to be an alias of `Motor`, so it had `angle()`. It is
+now the real-API class (`dc`, `stop`, `brake`, `settings`). On the default machine `dc(duty)` still moves the
+mock at `duty × 10` deg/s, as before. `seeds/ref_wheel_control.py` uses `Motor` and gives the same G8 result as
+before (virtual times 12.732 / 17.314 / 13.693 / 12.307 s).
+
+### Motor model: ASSUMED (proxy), not measured
+
+`motor_21980.json` gives **stall 12.39 N cm, no-load 255 rpm, armature 2.37e-4 kg m² at 9 V**, using the same
+linear DC model as v2.
+
+* **Source.** These are the Pybricks model numbers of a sibling Powered Up motor, the BOOST Interactive Motor
+  (`interactive` in `sources/pybricks/motor_data.py`: 4.08 N cm at 171 rpm and 255 rpm no-load at 9 V; stall =
+  the straight line through those points = the file's Kt V/R − friction).
+* **What was searched.** The local pybricks-micropython copy has no model for the 21980, because Pybricks has no
+  observer for sensorless motors. Four web searches (two on 2026-12-20, two on 2026-12-21) found only product
+  pages and other motors' sheets. philohome.com (Philo's motor comparison) is blocked from this machine, so its
+  table was not read.
+* **Range check.** The result is in the range of the other LEGO medium motors used here (45603: 18 N cm / 185 rpm
+  ASSUMED; Pybricks technic_m_angular: 13.8 N cm).
+* **G4.** It is gated on 50 % / 25 % of this stall: 6.19 / 3.10 N cm.
+
+### Validation: `seeds/ref_wheel_21980.py` (SIMULATION, 2026-12-21)
+
+**The seed.**
+* ref_wheel with the 45603 body replaced by `motor_21980`: 48 × 24 × 22.4 mm, the measured LDraw bbox without
+  studs. It lies under the deck, output toward +X, axle 15.2 mm above z = 0.
+* An 8t gear (`3647`) on the motor (joint `drive`, axis +X) drives a 24t crown gear (`3650c`) on the rotor
+  (joint `wheel`, follows at 1/3). The rotor axle is now an Axle 5 (`32073`).
+* A Control+ Hub `hub_22127` (72 × 71.2 × 40 mm) lies beside the base on the −X side.
+* Duty is 60 % for both loops (ASSUMED design choice).
+* `open_loop_s = 0.305` s, calibrated in the sim (seed 0, 25 pulses: 267.0 ± 5.2 motor deg against the 270 deg
+  target; 0.33 s gave 287 ± 31 deg with doubles). The reduction is needed because direct drive at 255 rpm would
+  spin the wheel at 1530 deg/s.
+
+**How it was run.** Contract-standard settings, `--jobs 2`:
+```
+$PY evaluate_v2.py seeds/ref_wheel_21980.py --stages S1 --jobs 2
+$PY evaluate_v2.py seeds/ref_wheel_21980.py --stages S2 --g9-only --force --reuse-machine --jobs 2
+```
+Report: `runs/ref_wheel_21980_v2/report.json`. Wall time: S1 88 s, open-loop S2 927 s.
+
+| gate | status | evidence |
+|---|---|---|
+| G1 | PROVISIONAL | 0 unrecovered jams in 120 (S1) |
+| G2 | PROVISIONAL | 120/120 exactly one (S1; Wilson lb 0.969, n too small for 0.99) |
+| G3 | FAIL | fill test held 139 balls (< 150); the ref_wheel hopper, unchanged |
+| G4 | FAIL | peak 7.52 N cm > 6.19, p99 6.77; RMS (motor on) 2.29 ≤ 3.10. The peak is the start torque: a DC motor at duty d starts with d × stall = 0.6 × 12.39 = 7.43 N cm. **So with the 21980, the G4 peak rule caps the duty at 50 %, or needs a clutch ≤ 6.19 N cm** |
+| G5 | FAIL | tooth force 18.8 N on the 8t (7.52 N cm / 4 mm) > 10 N. Wheel-axle radial peak 74.9 N (5 ms mean) from balls pinched between rotor and guard (27–60 N contacts). The 1:3 reduction reflects 9 × the motor armature into the wheel, so pinch impacts are harder |
+| G6 | PROVISIONAL | max penetration 0.339 mm |
+| G7 | PASS | legality 0.992; `21980`, `22127`, `3647`, `3650c`, `32073` all known LDraw IDs with matching bboxes; 2 declared custom parts |
+| G8 | PASS | `ref_wheel_21980_control.py` (DCMotor): `OK happy 1, OK sad 2, OK angry 3` / `OK calm 1, JAM` / `JAM` (+ transient `OK joy 1`). `ref_wheel_control.py` (Motor) on the same machine: FAIL (OSError ENODEV at `Motor(Port.A)`) |
+| G9 | FAIL | open loop, 5 seeds at S2: 669/737 exactly one (0.908, Wilson lb 0.885), 56 zeros, 12 doubles, 0 jams. Stranded per seed 12 / 3 / 5 / 3 / 7. The plain pocket wheel does not self-index, so timed pulses drift. For comparison, ref_wheel with 45603 and open_loop_deg gave 612/714 |
+| G10 | NOT_RUN | |
+
+Closed-loop S2/S3 were not run, as the task asked only for S1 + G9. S1 closed loop: 60 OK replies per seed, no
+retries, throughput 65.7 balls/min. On the S2 pour, 4–7 balls spill and are counted lost before the first command,
+as in ref_wheel.
+
+### Limits
+
+* **The 21980 numbers are a proxy** (see above). The real motor's torque and speed are not known. Every G4/G5
+  figure and the open_loop_s calibration scale with them.
+* **Outcome labels use simulation ground truth.** The labels (zero vs jam) come from drive speed, which the real
+  hub cannot see; the referee's reply is OK or JAM only. A phone talking to a 21980 machine gets JAM for an empty
+  hopper too.
+* **Spill accounting.** The hub beside the base widens the machine AABB to x = −136 mm. Balls that spill onto that
+  area during the pour stay "in the machine" instead of being counted lost. In these runs the spills were still
+  counted lost (4–7 per S2 seed).
+* **End stops.** End stops are MuJoCo joint limits and the clutch is an ideal torque cap. There is no
+  part–part contact, static friction, backlash or slip-stick. A follower stop held to about 1° under a 2.5 N cm
+  clutch, then sprang back about 4° once braked (`tests/test_motor_21980.py`).
+* **Not exercised.** `open_loop_return_s` and `joint_ranges_deg` are exercised only by the harness test, not by
+  a dispensing seed.

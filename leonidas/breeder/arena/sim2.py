@@ -175,6 +175,72 @@ def motor_for(cfg, META):
     return cfg
 
 
+# ---------------------------------------------------------------- clutch gear model (additive, 2026-12-21)
+# META['clutch'] = '76019' (or its alias '60c01', or {'part': '76019', 'joint': <joint>}) -> slip torque drawn per seed
+# from U(2.5, 5) N cm: forage/loads.md G1 ("always slips above 5.0, never below 2.5", stamped on the part; SNIPPET),
+# the per-seed uniform draw is ASSUMED (loads.md 'NEW (optional): clutch-gear fuse'). A clutch on a follower axle
+# (joint given) caps the motor at slip x |ratio| (ratio = follower turns per drive turn). META['clutch_Ncm'] still
+# overrides with a fixed value and is flagged nonstandard.
+CLUTCH_PARTS = {"76019": "76019", "60c01": "76019"}
+CLUTCH_SLIP_NCM = (2.5, 5.0)
+CLUTCH_SRC = ("forage/loads.md G1: 76019 slips at 2.5-5 N cm (SNIPPET, stamped on the part); "
+              "per-seed uniform draw U(2.5, 5) ASSUMED")
+
+
+def clutch_spec(META):
+    """(part, joint) for META['clutch'], or None. Raises on an unknown clutch part."""
+    c = (META or {}).get("clutch")
+    if not c:
+        return None
+    part, joint = (c.get("part"), c.get("joint")) if isinstance(c, dict) else (c, None)
+    part = str(part).strip().split("_")[-1]
+    if part not in CLUTCH_PARTS:
+        raise ValueError(f"META['clutch'] = {c!r}: unknown clutch part (known: {sorted(CLUTCH_PARTS)})")
+    return CLUTCH_PARTS[part], joint
+
+
+def clutch_for_seed(cfg, machine, seed):
+    """Per-seed slip torque of a declared clutch gear (META['clutch']). No META['clutch'], or META['clutch_Ncm']
+    set (fixed override, applied by motor_for) -> cfg unchanged (same object)."""
+    META = machine.get("META") or {}
+    spec = clutch_spec(META)
+    if spec is None or META.get("clutch_Ncm") is not None:
+        return cfg
+    part, joint = spec
+    slip = float(np.random.default_rng(7000 + int(seed)).uniform(*CLUTCH_SLIP_NCM))   # own stream: other draws unchanged
+    ratio = 1.0
+    if joint and joint != "drive":
+        J = machine["joints"].get(joint)
+        if J is None or not J.get("mimic"):
+            raise ValueError(f"META['clutch'] joint {joint!r} is not the drive or a follower of it")
+        ratio = abs(float(J["mimic"]["multiplier"]))
+    cfg = json.loads(json.dumps(cfg))
+    st = cfg["motor"]["tau_stall"]
+    at_motor = slip * ratio / 100.0
+    cfg["motor"].update({"clutch_part": part, "clutch_joint": joint or "drive", "clutch_slip_Ncm": round(slip, 4),
+                         "clutch_Ncm": round(slip * ratio, 4), "force_limit": min(at_motor, st),
+                         "clutch_source": CLUTCH_SRC})
+    if at_motor >= st:
+        cfg["motor"]["clutch_note"] = f"clutch {slip * ratio:.2f} N cm at the motor >= stall {st * 100:.2f} N cm: no effect"
+    return cfg
+
+
+def stroke_spec(META):
+    """META['stroke'] (motor without rotation sensor): one dispense = forward dc(duty_fwd) for fwd_s, brake dwell_s,
+    reverse dc(-duty_ret) for ret_s. Returns a normalised dict or None (no stroke = command_dc as before)."""
+    st = (META or {}).get("stroke")
+    if not st:
+        return None
+    fwd_s, ret_s = float(st["fwd_s"]), float(st["ret_s"])
+    duty_f = float(st.get("duty_fwd", META.get("open_loop_duty", 100.0)))
+    duty_r = float(st.get("duty_ret", duty_f))
+    dwell = float(st.get("dwell_s", 0.0) or 0.0)
+    if fwd_s <= 0 or ret_s <= 0 or dwell < 0 or not (0 < abs(duty_f) <= 100) or not (0 < abs(duty_r) <= 100):
+        raise ValueError(f"META['stroke'] = {st!r}: need fwd_s > 0, ret_s > 0, dwell_s >= 0, 0 < duty <= 100")
+    return {"fwd_s": fwd_s, "ret_s": ret_s, "duty_fwd": abs(duty_f), "duty_ret": abs(duty_r), "dwell_s": dwell,
+            "cycle_s": fwd_s + dwell + ret_s}
+
+
 def _q(a, p):
     return float(np.percentile(a, p)) if len(a) else 0.0
 
@@ -185,6 +251,7 @@ class Episode2(sim.Episode):
     def __init__(self, machine, cfg, seed, n_balls, kind="screen", clips=False, ctrl="closed", payload="P1"):
         import mjcf
         cfg = motor_for(cfg, machine.get("META"))     # no META['motor'] / clutch_Ncm: cfg unchanged
+        cfg = clutch_for_seed(cfg, machine, seed)     # no META['clutch']: cfg unchanged
         self.payload_class = payload
         pl = PAYLOADS[payload]
         if payload != "P1":       # P1 keeps the candidate's declared ball range (default 15.5-16.5)
@@ -580,6 +647,108 @@ class Episode2(sim.Episode):
             self.log_failure("lost", c, {"n_lost": len(lost_now)})
         return r
 
+    # ------------------------------------------------------------ one command, sensorless stroke machine
+    def command_stroke(self, c, sign, stk, open_loop=False):
+        """Referee controller for a 21980 machine that declares META['stroke'] (added 2026-12-21): an oscillating
+        end-stop mechanism (shuttle, rocking sector, verge, scoop). One CYCLE = dc(+duty_fwd) for fwd_s (into the
+        drop stop), brake (duty 0) for dwell_s, dc(-duty_ret) for ret_s (back onto the fill stop). Directions times
+        META drive_direction (sign).
+        open loop (G9): exactly one cycle per command, then brake; the sensor is ignored; outcome = arrivals (one /
+            zero / double); no jam outcome (as command_dc).
+        closed loop: cycles are repeated until the outlet sensor has counted a ball by the END of a cycle (the cycle
+            that saw the ball is completed, so the mechanism is back on its fill stop), or until the cycle budget is
+            spent: n_max = min(max_retries + 1, max(1, floor(cmd_timeout / cycle_s))) cycles (4 with the FITNESS
+            numbers when a cycle is <= 1.5 s). No ball after n_max cycles = reply JAM (the sensorless controller
+            cannot tell empty from blocked, as command_dc). Each cycle's return stroke is the FITNESS back-off.
+            Outcome label for the statistics (ground truth): no ball + the drive blocked (|speed| < stall_speed_frac x
+            free speed at that duty for > jam_s, not within 1.5 deg of a joint-range end stop) during a stroke of
+            the LAST cycle = 'jam'; else 'zero'. Arrivals are counted until settle_after after the motor stops."""
+        cfg, mot, dt = self.cfg, self.cfg["motor"], self.cfg["control_dt"]
+        d = self.d
+        w0 = mot["omega0"]
+        t_start, q_start = d.time, self.angle()
+        n_max = 1 if open_loop else min(cfg["max_retries"] + 1, max(1, int(math.floor(cfg["cmd_timeout"] / stk["cycle_s"] + 1e-9))))
+        plan = [("fwd", stk["fwd_s"], sign * stk["duty_fwd"] / 100.0), ("dwell", stk["dwell_s"], 0.0),
+                ("ret", stk["ret_s"], -sign * stk["duty_ret"] / 100.0)]
+        arrivals, lost_now, blocked = [], [], []
+        snap = None
+        t_first = None
+        cycle, k = 0, 0
+        phase_end = t_start + plan[0][1]
+        motor_on, t_stop, gave_up = True, None, False
+        blk_t, blk_logged, blocked_last = 0.0, False, False
+        while True:
+            t = d.time
+            if motor_on:
+                while motor_on and t >= phase_end:          # next phase (skips a zero-length dwell)
+                    k += 1
+                    if k == len(plan):                       # a cycle is complete
+                        cycle += 1
+                        if arrivals or open_loop or cycle >= n_max:
+                            motor_on, t_stop = False, t
+                            gave_up = not arrivals and not open_loop
+                            if gave_up and snap is None:
+                                snap = self._snapshot("timeout", {})
+                            break
+                        k = 0
+                        blk_t, blk_logged, blocked_last = 0.0, False, False
+                    phase_end = t + plan[k][1]
+            u = plan[k][2] if motor_on else 0.0
+            self.motor_on_flag = motor_on and u != 0.0
+            if motor_on and u != 0.0:                         # ground truth only (outcome label)
+                w = self.omega()
+                if abs(w) < cfg["stall_speed_frac"] * abs(u) * w0 and not self._at_end_stop():
+                    blk_t += dt
+                else:
+                    blk_t = 0.0
+                if blk_t > cfg["jam_s"] and not blk_logged:
+                    blk_logged, blocked_last = True, True
+                    blocked.append({"t": round(t, 3), "cycle": cycle, "phase": plan[k][0],
+                                    "motor_deg": round(math.degrees(self.angle() - q_start), 1),
+                                    "top_pairs": self.contact_pairs(top=2)})
+            elif motor_on:
+                blk_t = 0.0
+            ev = self.tick(u)
+            for i, kind in ev:
+                if kind == "outlet":
+                    arrivals.append((round(d.time - t_start, 3), i))
+                    if len(arrivals) == 2 and snap is None:
+                        snap = self._snapshot("double", {})
+                    if t_first is None:
+                        t_first = d.time - t_start
+                else:
+                    lost_now.append(i)
+            if not motor_on and d.time - t_stop >= cfg["settle_after"]:
+                break
+        self.motor_on_flag = False
+        n_out = len(arrivals)
+        if n_out:
+            outcome = "one" if n_out == 1 else "double"
+        elif not open_loop and gave_up and blocked_last:
+            outcome = "jam"
+        else:
+            outcome = "zero"
+        reply = ("OK" if n_out else "JAM") if not open_loop else ("OK" if n_out else "EMPTY")
+        if outcome == "jam" and snap is not None:
+            snap = dict(snap, kind="unrecovered_jam")
+        r = {"cmd": c, "t_start": round(t_start, 3), "duration": round(d.time - t_start, 3), "balls": n_out,
+             "outcome": outcome, "reply": reply, "t_first": None if t_first is None else round(t_first, 3),
+             "motor_deg": round(math.degrees(self.angle() - q_start), 1), "stalls": len(blocked),
+             "lost": len(lost_now), "timed_out": gave_up, "attempts": cycle, "cycles": cycle,
+             "jam_by_timeout": outcome == "jam"}
+        if outcome == "jam":
+            self.log_failure("unrecovered_jam", c, {"blocked": blocked, "cycles": cycle}, snap)
+        elif outcome == "zero":
+            self.log_failure("zero", c, {"motor_deg": r["motor_deg"], "blocked": blocked, "cycles": cycle,
+                                         "reply": reply}, snap)
+        elif outcome == "double":
+            self.log_failure("double", c, {"arrivals_s": [a for a, _ in arrivals], "blocked": blocked, "cycles": cycle}, snap)
+        elif blocked or cycle > 1:
+            self.log_failure("recovered_stall" if blocked else "retried", c, {"blocked": blocked, "cycles": cycle})
+        if lost_now:
+            self.log_failure("lost", c, {"n_lost": len(lost_now)})
+        return r
+
     # ------------------------------------------------------------ a whole run
     def run(self, n_commands=None, cap=300):
         cfg, mot = self.cfg, self.cfg["motor"]
@@ -590,6 +759,7 @@ class Episode2(sim.Episode):
         v = float(np.clip(v, -0.95 * w0, 0.95 * w0))
         kp, ki = cfg["speed_kp"] / w0, cfg["speed_ki"] / w0
         open_rad = None
+        stk = None
         dc = mot.get("kind") == "dc"
         if dc:   # motor without rotation sensor (META['motor'] == '21980'): duty + time, see command_dc
             od_pct = float(META.get("open_loop_duty", 100.0))
@@ -597,7 +767,8 @@ class Episode2(sim.Episode):
             duty_run = float(np.clip(sign * float(META.get("run_duty", od_pct)) / 100.0, -1, 1))
             attempt_s = float(META.get("attempt_s", DC_ATTEMPT_S))
             open_s = None
-            if self.ctrl == "open":
+            stk = stroke_spec(META)     # META['stroke'] (2026-12-21): cycle controller; None = as before
+            if self.ctrl == "open" and stk is None:
                 if META.get("open_loop_s") is None:
                     raise ValueError("motor without rotation sensor: the open-loop run (G9) needs META['open_loop_s']")
                 open_s = float(META["open_loop_s"])
@@ -627,7 +798,9 @@ class Episode2(sim.Episode):
                 break
             c = len(results)
             self.overlay["cmd"] = c + 1
-            if dc:
+            if dc and stk is not None:
+                r = self.command_stroke(c, sign, stk, open_loop=self.ctrl == "open")
+            elif dc:
                 r = self.command_dc(c, duty_open if open_s is not None else duty_run, open_s=open_s,
                                     attempt_s=attempt_s, return_s=return_s)
             else:
@@ -729,11 +902,19 @@ class Episode2(sim.Episode):
                 "replies": {k: sum(1 for r in results if r["reply"] == k) for k in ("OK", "EMPTY", "JAM")},
                 "jam_replies_with_free_drive": sum(1 for r in results if r["reply"] == "JAM" and r["outcome"] == "zero"),
                 "retried_commands": sum(1 for r in results if r.get("attempts", 1) > 1)} if dc else {}),
+            **({"controller": "dc stroke cycle (no rotation sensor; META['stroke'])", "stroke": stk,
+                "duty": None, "attempt_s": None,
+                "cycles_max": 1 if self.ctrl == "open" else min(cfg["max_retries"] + 1, max(1, int(math.floor(cfg["cmd_timeout"] / stk["cycle_s"] + 1e-9)))),
+                "cycles_total": sum(r["cycles"] for r in results)} if (dc and stk is not None) else {}),
+            **({"clutch": {k: mot[k] for k in ("clutch_part", "clutch_joint", "clutch_slip_Ncm", "clutch_Ncm", "clutch_source")
+                           if k in mot}} if mot.get("clutch_part") else {}),
+            **({"clutch_override_Ncm_nonstandard": mot["clutch_Ncm"]} if (META.get("clutch_Ncm") is not None) else {}),
             "sim_seconds": round(self.d.time, 3), "wall_seconds": round(time.time() - t0, 2),
             "n_unrecovered_jam_by_timeout": sum(1 for r in results if r["jam_by_timeout"]),
             "per_command": [dict({k: r[k] for k in ("cmd", "outcome", "reply", "balls", "duration", "stalls", "lost", "t_first",
                                                     "jam_by_timeout")},
-                                 **({"attempts": r["attempts"], "motor_deg": r["motor_deg"]} if dc else {}))
+                                 **({"attempts": r["attempts"], "motor_deg": r["motor_deg"]} if dc else {}),
+                                 **({"cycles": r["cycles"]} if "cycles" in r else {}))
                             for r in results],
             "failures": self.failures + [v[1] for v in self.snaps.values() if v[1] is not None],
         }

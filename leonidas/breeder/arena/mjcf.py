@@ -27,6 +27,19 @@ def build_xml(machine, balls, cfg, rng=None, part_jitter=0.0, friction=0.5, opti
     links, joints = machine["links"], machine["joints"]
     assets, info = [], {"jitter": {}}
     tau, w0 = cfg["motor"]["tau_stall"], cfg["motor"]["omega0"]
+    # actuator force limit: the stall torque; or a slip clutch below it (META['clutch_Ncm'] -> sim2.motor_for)
+    flim = cfg["motor"].get("force_limit", tau)
+    jranges = (machine.get("META") or {}).get("joint_ranges_deg") or {}
+    # Opt-in (META['joint_ranges_deg'], META['clutch_Ncm'] or a dc motor such as 21980): joint-range end stops get the
+    # contact stiffness (cfg solref / solimp) instead of MuJoCo's soft default limit. Without it a follower's limit
+    # on a light link loses to the joint equality and is overrun by ~10 deg (tests/test_motor_21980.py).
+    M_ = machine.get("META") or {}
+    stiff_lim = (bool(jranges) or M_.get("clutch_Ncm") is not None or cfg["motor"].get("kind") == "dc"
+                 or bool(M_.get("clutch")))      # META['clutch'] (76019 per-seed slip, 2026-12-21)
+    lim_attr = ""
+    if stiff_lim:
+        lim_attr = (f' solreflimit="{cfg["solref"][0]} {cfg["solref"][1]}"'
+                    f' solimplimit="{_v(cfg.get("solimp", [0.99, 0.999, 0.001, 0.5, 2]))}"')
     fr = f"{friction:.4g} 0.002 0.00002"
 
     def body_xml(lname, indent):
@@ -43,6 +56,11 @@ def build_xml(machine, balls, cfg, rng=None, part_jitter=0.0, friction=0.5, opti
                 rng_attr = ""
                 if j["type"] == "revolute" and j["limit"]:
                     rng_attr = f' limited="true" range="{j["limit"][0]:.6g} {j["limit"][1]:.6g}"'
+                if j["name"] in jranges:   # META['joint_ranges_deg'] (2026-12-21): end stops on drive / followers
+                    lo, hi = (np.radians(float(x)) for x in jranges[j["name"]])
+                    rng_attr = f' limited="true" range="{lo:.6g} {hi:.6g}"'
+                if rng_attr:
+                    rng_attr += lim_attr
                 arm = cfg["motor"]["armature"] if j["name"] == "drive" else 1e-7
                 damp = cfg["motor"]["damping"] if j["name"] == "drive" else 1e-5
                 fl = cfg["motor"].get("friction", 0.0) if j["name"] == "drive" else 0.0
@@ -82,7 +100,8 @@ def build_xml(machine, balls, cfg, rng=None, part_jitter=0.0, friction=0.5, opti
     for j in joints.values():
         if j["mimic"]:
             mj = j["mimic"]
-            eq.append(f'<joint joint1="{j["name"]}" joint2="{mj["joint"]}" polycoef="{mj["offset"]:.6g} {mj["multiplier"]:.9g} 0 0 0" solref="0.002 1"/>')
+            eq.append(f'<joint joint1="{j["name"]}" joint2="{mj["joint"]}" polycoef="{mj["offset"]:.6g} {mj["multiplier"]:.9g} 0 0 0" solref="0.002 1"'
+                      + (f' solimp="{_v(cfg.get("solimp", [0.99, 0.999, 0.001, 0.5, 2]))}"' if stiff_lim else "") + '/>')
     ball_xml = []
     rho = cfg["ball_density"]
     for i, (pos, d) in enumerate(balls):
@@ -136,7 +155,7 @@ def build_xml(machine, balls, cfg, rng=None, part_jitter=0.0, friction=0.5, opti
     {chr(10).join('    ' + e for e in eq)}
   </equality>
   <actuator>
-    <general name="motor" joint="drive" ctrlrange="-1 1" gaintype="fixed" biastype="affine" forcerange="{-tau:.6g} {tau:.6g}" gainprm="{tau:.6g}" biasprm="0 0 {-tau / w0:.6g}"/>
+    <general name="motor" joint="drive" ctrlrange="-1 1" gaintype="fixed" biastype="affine" forcerange="{-flim:.6g} {flim:.6g}" gainprm="{tau:.6g}" biasprm="0 0 {-tau / w0:.6g}"/>
   </actuator>
 </mujoco>
 """

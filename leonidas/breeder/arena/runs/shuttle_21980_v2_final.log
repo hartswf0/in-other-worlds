@@ -1,0 +1,19 @@
+[S1] 3 jobs on 3 processes ...
+  job done: None None None seed None ok=True wall 1.5 s
+  job done: S1 closed P1 seed 0 ok=True wall 4.65 s
+  job done: S1 closed P1 seed 1 ok=True wall 7.91 s
+[S1] wall 7.94 s; stage passed: False
+stage reached: S1   gates passed (PASS+PROVISIONAL): 2/10   contract met: False
+  G1   FAIL         3 unrecovered jam(s) in 12 dispense commands
+  G2   FAIL         9/12 exactly one; zeros 0, doubles 0, jams 3
+  G3   FAIL         fill test held 13; emptying is measured at S2/S3
+  G4   FAIL         peak 5.34, p99 4.35, RMS(motor on) 3.62 N cm; 0.0 s at the torque limit. Motor 21980: stall 12.39 N cm from motor_21980.json (ASSUMED proxy model, not measured)
+  G5   FAIL         worst axle rotor: radial peak (5 ms mean) 44.6306 N, raw substep peak 112.7163 N, p99.9 47.0536 N, p99 7.1984 N; tooth force peak 13.363 N. Limit source: forage/loads.md 'Flat radial cap (if the referee cannot compute overhang) <= 14 N' (DERIVED from a SNIPPET ABS strength; 1-stud overhang ASSUMED); FITNESS default was 20 N ASSUMED
+  G6   FAIL         max ball-part penetration 1.644 mm (sampled every 10 ms control tick)
+  G7   PASS         legality 0.9973; unknown LDraw IDs []; LDraw bbox mismatches 0; custom parts 0 (0 = full marks); undeclared custom []; self-contained: self-contained: 0 custom, 1 component, motor + hub + sensor connected, sensor at the outlet; change parts 1 declared over 1 class build(s)
+  G8   PASS         all gated scenarios answered correctly (informative: transient pass)
+  G9   NOT_RUN      open-loop S2 not run (S2 not run)
+  G10  NOT_RUN      0/7 classes pass; not run: ['P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7']
+  rank items: {"1_gates_passed": 2, "1_stage_reached": "S1", "1_G9_passed": false, "1_payload_classes_passed": 0, "2_jam_ub": 0.527327, "3_wilson_lb": 0.46769, "4_torque_margin": 0.5685, "5_throughput_per_min": 12.371, "6_part_count": 247}
+  rank key:   [-2, -1, 0, 0, 0.527327, -0.46769, -0.5685, -12.371, 247]
+report: /home/user/in-other-worlds/leonidas/breeder/arena/runs/shuttle_21980_v2_final/report.json

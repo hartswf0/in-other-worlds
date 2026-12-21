@@ -7,6 +7,14 @@ for 60 ms. Scenarios:
   jam = "permanent"  : the drive cannot turn at all (stalled() after 200 ms of commanded motion)
   jam = "transient"  : the drive cannot turn forward until it has been reversed once (>= 5 deg back)
 motor_kind = "dc" (21980, no rotation sensor): the drive is a DCMotor; one ball per pulse_s of dc(ref_duty).
+index = "rotary" (default, the behaviour above) | "endstop_cycle" (added 2026-12-21, META['index']): the drive is a
+  shuttle between two hard stops, home (angle 0) and drop (angle stroke_deg, default 90 virtual deg). It starts at
+  home with a ball in its pocket; reaching the drop stop with a loaded pocket ejects one ball (if any are left);
+  reaching home again reloads the pocket. So one ball per completed forward-to-stop + return-to-stop cycle, and a
+  program that never returns to home, or whose pulses stop short of a stop, gets no further balls. Pushing into a
+  stop does not move (stalled() true after 200 ms, as on a real hub). DCMotor speed: travel_s seconds from stop to
+  stop at duty_fwd (META['stroke']['travel_s'], default 0.75 x fwd_s, ASSUMED), proportional to |duty|.
+  Transient jam: blocked forward until the program has commanded reverse for >= 0.1 s.
 Stdin: scripted lines; a line becomes readable 0.3 s (virtual) after the previous reply line was
 printed (the first one at t = 0.5 s). When the script is exhausted and the program waits for input
 for 10 s of virtual time, the run ends (SystemExit).
@@ -55,6 +63,21 @@ class World:
             ps, rd = float(cfg.get("pulse_s") or 0.5), abs(float(cfg.get("ref_duty") or 100.0))
             self.dc_deg_per_pct = self.deg_per_ball / (ps * rd)
             self.max_speed = max(self.max_speed, 100.0 * self.dc_deg_per_pct * 1.01)
+        # index model (added 2026-12-21, META['index']); "rotary" = everything above, unchanged
+        self.index = cfg.get("index") or "rotary"
+        if self.index not in ("rotary", "endstop_cycle"):
+            raise ValueError(f"unknown index model {self.index!r}")
+        if self.index == "endstop_cycle":
+            st = cfg.get("stroke") or {}
+            self.stroke_deg = float(cfg.get("stroke_deg") or 90.0)
+            self.loaded = True                     # the pocket starts full at the home stop
+            self.cycles = 0                        # completed forward-to-stop + return-to-stop cycles
+            if self.dc_machine:
+                fwd_s = float(st.get("fwd_s") or 0.5)
+                duty_f = abs(float(st.get("duty_fwd") or 100.0))
+                self.travel_s = float(st.get("travel_s") or 0.75 * fwd_s)
+                self.dc_deg_per_pct = self.stroke_deg / (self.travel_s * duty_f)
+                self.max_speed = max(1000.0, 100.0 * self.dc_deg_per_pct * 1.01)
 
     # ---- time
     def advance(self, dt):
@@ -69,6 +92,8 @@ class World:
         if self.jam == "permanent":
             return v != 0
         if self.jam == "transient":
+            if self.index == "endstop_cycle":      # at the home stop a reverse command cannot move: count time
+                return v > 0 and self.reverse_cmd_s < 0.1
             return v > 0 and self.reversed_deg < 5.0
         return False
 
@@ -92,6 +117,9 @@ class World:
             self.stall_time += h
             self.cur_speed = 0.0
             return
+        if self.index == "endstop_cycle":
+            self._step_endstop(v, h)
+            return
         self.stall_time = 0.0
         self.cur_speed = v
         self.angle += v * h
@@ -105,6 +133,31 @@ class World:
                     self.ejected += 1
                     self.beam.append((self.t + 0.15, self.t + 0.21))
                 self.next_eject += self.deg_per_ball
+
+    def _step_endstop(self, v, h):
+        """Shuttle between hard stops at 0 (home, fill) and stroke_deg (drop)."""
+        new = min(self.stroke_deg, max(0.0, self.angle + v * h))
+        moved = new - self.angle
+        if v != 0 and abs(moved) < 1e-12:          # pushing into a stop
+            self.stall_time += h
+            self.cur_speed = 0.0
+        else:
+            self.stall_time = 0.0
+            self.cur_speed = moved / h
+        self.angle = new
+        if moved < 0:
+            self.reversed_deg += -moved
+        if self.angle > self.max_fwd:
+            self.max_fwd = self.angle
+        if self.angle >= self.stroke_deg - 1e-9 and self.loaded:
+            self.loaded = False
+            if self.balls > 0:
+                self.balls -= 1
+                self.ejected += 1
+                self.beam.append((self.t + 0.15, self.t + 0.21))
+        elif self.angle <= 1e-9 and not self.loaded:
+            self.loaded = True
+            self.cycles += 1
 
     def in_beam(self):
         return any(a <= self.t <= b for a, b in self.beam)

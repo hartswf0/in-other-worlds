@@ -1,0 +1,33 @@
+{
+  "id": "21980",
+  "motor": "LEGO Powered Up / WeDo 2.0 Medium Motor, LDraw 21980.dat (retail 45303), at 9 V (6 x AA hub, e.g. Control+ Hub 22127)",
+  "kind": "dc",
+  "pybricks_class": "DCMotor",
+  "has_rotation_sensor": false,
+  "status": "ASSUMED (proxy). No measurement of the 21980 itself was found. The numbers below are the Pybricks model of a SIBLING motor, the BOOST Interactive Motor ('interactive'), used as a stand-in.",
+  "tau_stall": 0.12386,
+  "omega0": 26.7035,
+  "omega0_rpm": 255.0,
+  "friction": 0.0,
+  "damping": 0.0,
+  "armature": 0.000237,
+  "derivation": {
+    "input_source": "CITED (sibling motor, not the 21980): pybricks-micropython lib/pbio/doc/control/motor_data.py, model name='interactive', comment 'Partially based on https://www.philohome.com/motors/motorcomp.htm': V=9, load point tau_x=4.08 N cm at w_x=171 rpm (i_x=0.19 A), no load w_0=255 rpm (i_0=0.041 A), a=3000 deg/s per 0.1 s (Pybricks estimate). Local copy: arena/sources/pybricks/motor_data.py (commit 922d142, see PROVENANCE.txt).",
+    "tau_stall": "Output-shaft (net) stall of the straight line through the two measured points: tau_x * w_0 / (w_0 - w_x) = 4.08 * 255 / 84 = 12.39 N cm. Equals the make_model() result Kt*V/R - tau_s = 13.508 - 1.123 = 12.39 N cm (Kt 0.2738 N m/A, R 18.24 ohm, Ke 0.3090 V s/rad, Coulomb friction tau_s 1.123 N cm).",
+    "omega0": "w_0 = 255 rpm = 26.70 rad/s (no-load point of the same data).",
+    "armature": "make_model() inertia In = (Kt V / R - tau_s) / a = 2.37e-4 kg m^2 (a is a Pybricks estimate, not a measurement).",
+    "model": "Same linear DC model as the v2 default (sim2.V2['motor']): actuator torque = tau_stall * (duty - omega/omega0), clipped to +-tau_stall (or to +-clutch_Ncm when META['clutch_Ncm'] is set). friction = 0 because tau_stall is already the net output-shaft figure (as in v2 for 45603)."
+  },
+  "why_this_proxy": [
+    "Same family: the 21980 and the BOOST Interactive Motor (88008) are both Powered Up (LPF2) motors run from the same 9 V battery hubs; the Pybricks data for 'interactive' is also at 9 V.",
+    "No source for the 21980 was found: two web searches on 2026-12-20 (motor-21980.md) and two more on 2026-12-21 (product pages and spec sheets of other LEGO motors only); philohome.com (Philo's motor comparison, the source the Pybricks comment points to) cannot be reached from this machine (DNS refused by the session's network policy), so its 21980/WeDo 2.0 row, if it has one, was NOT read.",
+    "The result (12.4 N cm stall, 255 rpm no-load) lies in the range of LEGO medium motors used elsewhere in this arena: 45603 at 18 N cm / 185 rpm (FITNESS, ASSUMED) and 13.8 N cm / 159 rpm (Pybricks technic_m_angular, motor.json).",
+    "Direction of the risk: if the real 21980 is weaker, G4 (peak <= 50 % of stall) is optimistic and jams are under-counted; if it is faster, open_loop_s pulses turn further than simulated. Measure stall torque (torque arm + weight) and no-load speed (count turns of a marked axle) before trusting any 21980 result."
+  ],
+  "siblings_in_the_same_file_not_used": {
+    "movehub": "BOOST Move Hub internal motor: 9 V, 4.08 N cm at 264 rpm, 350 rpm no-load (built into the hub; not a separate motor)",
+    "technic_l / technic_xl": "Powered Up Technic L / XL motors: 9 V, 8.81 N cm at 198 rpm, 315 / 330 rpm no-load (larger motors)"
+  },
+  "g4_stall_Ncm": 12.39,
+  "g4_limits_Ncm": {"peak": 6.19, "rms_motor_on": 3.10, "rule": "FITNESS G4 fractions 0.50 / 0.25 of this ASSUMED stall"}
+}

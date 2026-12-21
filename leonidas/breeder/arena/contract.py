@@ -268,10 +268,35 @@ def static_gates(static):
     cond = not unknown and not mism and leg >= LIMITS["legality"][0] and not undeclared
     why = (f"legality {leg}; unknown LDraw IDs {unknown}; LDraw bbox mismatches {len(mism)}; "
            f"custom parts {len(custom)} ({'0 = full marks' if not custom else ', '.join(custom)}); undeclared custom {undeclared}")
-    G = {"G7": _g("PASS" if cond else "FAIL", {"legality": leg, "unknown_ids": unknown, "mismatches": len(mism),
-                                                "custom_count": len(custom), "undeclared": undeclared,
-                                                "full_marks": cond and not custom},
-                  "real LDraw IDs; customs declared; legality >= 0.95", why)}
+    # SELF-CONTAINED, FULLY BUILT rule (user requirement, hard gate; 2026-12-21): 0 custom parts, connect.py
+    # self_contained (one component with motor 21980 + hub + sensor), a real sensor at the outlet box.
+    sc = static.get("self_contained")
+    if sc is None:
+        sc_ok, sc_why = False, "self-contained check not run (report predates the 2026-12-21 rule): FAIL"
+    else:
+        sc_ok, sc_why = bool(sc.get("pass")) and not custom, "self-contained: " + str(sc.get("why", sc.get("reason")))
+    # G10 change parts (2026-12-21): every class build that was made must be legal and self-contained too
+    cps = static.get("change_parts") or {}
+    cp_bad = {c: v.get("why") for c, v in cps.items() if not v.get("ok")}
+    n_cp = sum(len(v.get("declared") or []) for v in cps.values())
+    why += "; " + sc_why + (f"; change parts {n_cp} declared over {len(cps)} class build(s)" if cps else "")
+    if cp_bad:
+        why += f"; failing class builds {sorted(cp_bad)}"
+    cl = static.get("clutch_part")      # META['clutch'] declared: a real 76019 / 60c01 must be in the build
+    if cl is not None and not cl.get("ok"):
+        why += f"; META['clutch'] = {cl.get('declared')} but no such part in the build"
+    cond_all = cond and sc_ok and not cp_bad and (cl is None or cl.get("ok"))
+    G = {"G7": _g("PASS" if cond_all else "FAIL", {"legality": leg, "unknown_ids": unknown, "mismatches": len(mism),
+                                                    "custom_count": len(custom), "undeclared": undeclared,
+                                                    "self_contained": None if sc is None else {k: sc.get(k) for k in (
+                                                        "pass", "custom_parts", "self_contained", "components",
+                                                        "largest_component", "electronics_connected",
+                                                        "sensor_on_ball_path", "sensors", "floating")},
+                                                    "change_parts": {c: {"declared": v.get("declared"), "ok": v.get("ok")}
+                                                                     for c, v in cps.items()},
+                                                    "full_marks": cond_all and not custom},
+                  "real LDraw IDs; legality >= 0.95; SELF-CONTAINED (0 custom, 1 connected component with motor, hub "
+                  "and sensor; sensor at the outlet); change-part builds legal and self-contained", why)}
     g8 = static.get("g8")
     if g8 is None:
         G["G8"] = _g("NOT_RUN", None, "OK/EMPTY/JAM", "no control program checked")
@@ -323,8 +348,12 @@ def evaluate(report):
     classes = {}
     for c in PAYLOAD_CLASSES:
         runs = stages.get("S2", {}).get("runs") if c == "P1" else report.get("g10", {}).get(c, {}).get("S2", {}).get("runs")
-        if not runs:
+        chg = (report.get("static", {}).get("change_parts") or {}).get(c)   # G10 change part check (2026-12-21)
+        if not runs and not (chg is not None and not chg.get("ok")):
             classes[c] = {"status": "NOT_RUN"}
+            continue
+        if chg is not None and not chg.get("ok"):     # change part rule broken (2026-12-21): the class fails
+            classes[c] = {"status": "FAIL", "failed": ["change_part"], "why": chg.get("why")}
             continue
         Pc = pool(runs, META, None)
         Gc = physics_gates(Pc, "S2", fill_held if c == "P1" else (report.get("g10", {}).get(c, {}).get("fill_held") or fill_held),
@@ -363,7 +392,8 @@ def evaluate(report):
         "3_wilson_lb": P["wilson_lb"] if P else 0.0,
         "4_torque_margin": P["torque"]["margin"] if P else -1.0,
         "5_throughput_per_min": P["throughput_per_min"] if P else 0.0,
-        "6_part_count": report.get("static", {}).get("parts", 10 ** 6),
+        "6_part_count": report.get("static", {}).get("parts", 10 ** 6)
+                        + sum(len(v.get("declared") or []) for v in (report.get("static", {}).get("change_parts") or {}).values()),
     }
     out["rank_items"] = items
     out["rank_key"] = rank_key(items)

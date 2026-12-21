@@ -19,6 +19,13 @@ drive port holds a DCMotor. Motor() on it raises OSError (ENODEV), so a program 
 DCMotor has dc/stop/brake/settings only (angle, run_angle, stalled... raise AttributeError). The machine ejects one
 ball per open_loop_s seconds of forward dc(open_loop_duty), the first at half a pulse. In 'empty', JAM is accepted
 in place of EMPTY (a sensorless program cannot tell an empty hopper from a blocked drive).
+
+Index model (META['index'], added 2026-12-21; `--index endstop_cycle --stroke JSON` on the command line):
+  'rotary' (default)  : the behaviour above (one ball per deg_per_ball / pulse of NEW forward travel).
+  'endstop_cycle'     : a shuttle between two hard stops (oscillating pocket, rocking sector, verge, scoop): one ball
+                        per completed forward-to-stop + return-to-stop cycle (pbmock/world.py). Stop timing from
+                        META['stroke'] (fwd_s, duty_fwd, optional travel_s = stop-to-stop seconds at duty_fwd, default
+                        0.75 x fwd_s ASSUMED). Same scenarios and expected replies.
 """
 import argparse
 import json
@@ -86,13 +93,37 @@ def dc_kwargs(META):
             "ref_duty": abs(float(META.get("open_loop_duty", 100.0))) or 100.0}
 
 
+INDEX_MODELS = ("rotary", "endstop_cycle")
+
+
+def index_kwargs(META):
+    """G8 mock index model from META (added 2026-12-21). No META['index'] (or 'rotary') -> {} = unchanged."""
+    ix = str((META or {}).get("index") or "rotary").strip()
+    if ix == "rotary":
+        return {}
+    kw = {"index": ix, "stroke": dict(META.get("stroke") or {})}
+    if is_dc(META) and not kw["stroke"] and META.get("open_loop_s"):
+        # no META['stroke']: the older shuttle keys (open_loop_s forward pulse, open_loop_return_s back) give the timing
+        kw["stroke"] = {"fwd_s": float(META["open_loop_s"]),
+                        "duty_fwd": abs(float(META.get("open_loop_duty", 100.0))) or 100.0,
+                        "from": "open_loop_s (no META['stroke'])"}
+    if not is_dc(META):     # servo drive: the stroke in motor degrees (META stroke 'deg', else open_loop_deg)
+        kw["stroke_deg"] = float((META.get("stroke") or {}).get("deg") or deg_per_ball(META))
+    return kw
+
+
 def run(control, deg_per_ball=90.0, first_ball_at=0.5, wall_timeout=60, workdir=None, motor_kind=None,
-        pulse_s=None, ref_duty=100.0):
+        pulse_s=None, ref_duty=100.0, index=None, stroke=None, stroke_deg=None):
     workdir = workdir or os.path.join(os.path.dirname(os.path.abspath(control)), ".g8")
     os.makedirs(workdir, exist_ok=True)
     out = {"control": os.path.abspath(control), "deg_per_ball": deg_per_ball, "scenarios": []}
     if motor_kind == "dc":
         out.update({"motor_kind": "dc", "pulse_s": pulse_s, "ref_duty": ref_duty})
+    if index and index != "rotary":
+        out.update({"index": index, "stroke": stroke, **({"stroke_deg": stroke_deg} if stroke_deg else {})})
+        if index not in INDEX_MODELS:
+            out.update({"pass": False, "reason": f"unknown META['index'] {index!r} (known: {list(INDEX_MODELS)})"})
+            return out
     if not os.path.exists(control):
         out.update({"pass": False, "reason": f"no control program at {control}"})
         return out
@@ -102,6 +133,10 @@ def run(control, deg_per_ball=90.0, first_ball_at=0.5, wall_timeout=60, workdir=
         if motor_kind == "dc":
             cfg.update({"motor_kind": "dc", "pulse_s": pulse_s, "ref_duty": ref_duty, "deg_per_ball": 90.0})
             sc = dict(sc, expect_alt=DC_ALT.get(sc["name"], []))
+        if index and index != "rotary":
+            cfg.update({"index": index, "stroke": stroke or {}})
+            if stroke_deg:
+                cfg["stroke_deg"] = stroke_deg
         env = dict(os.environ, PBMOCK_SCENARIO=json.dumps(cfg))
         jpath = os.path.join(workdir, f"g8_{sc['name']}.json")
         if os.path.exists(jpath):
@@ -169,8 +204,15 @@ if __name__ == "__main__":
     ap.add_argument("--dc", type=float, default=None, metavar="PULSE_S",
                     help="motor without rotation sensor (21980): one ball per PULSE_S seconds of dc(--duty)")
     ap.add_argument("--duty", type=float, default=100.0)
+    ap.add_argument("--index", default=None, choices=INDEX_MODELS, help="mechanism index model (META['index'])")
+    ap.add_argument("--stroke", default=None, help="META['stroke'] as JSON, for --index endstop_cycle")
     a = ap.parse_args()
+    ix = {}
+    if a.index and a.index != "rotary":
+        ix = {"index": a.index, "stroke": json.loads(a.stroke or "{}")}
+        if a.dc is None:
+            ix["stroke_deg"] = float(ix["stroke"].get("deg") or a.deg_per_ball)
     if a.dc is not None:
-        print(json.dumps(run(a.control, a.deg_per_ball, motor_kind="dc", pulse_s=a.dc, ref_duty=a.duty), indent=1))
+        print(json.dumps(run(a.control, a.deg_per_ball, motor_kind="dc", pulse_s=a.dc, ref_duty=a.duty, **ix), indent=1))
     else:
-        print(json.dumps(run(a.control, a.deg_per_ball), indent=1))
+        print(json.dumps(run(a.control, a.deg_per_ball, **ix), indent=1))

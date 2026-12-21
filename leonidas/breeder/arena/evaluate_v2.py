@@ -29,6 +29,7 @@ import contract  # noqa: E402
 import g8  # noqa: E402
 import legality  # noqa: E402
 import loader  # noqa: E402
+import selfcontained  # noqa: E402
 import sim  # noqa: E402
 import sim2  # noqa: E402
 
@@ -85,13 +86,70 @@ def static_checks(machine, candidate, outdir):
     undeclared = [c for c in custom if c not in declared]
     ctl = g8.find_control(candidate, META)
     t0 = time.time()
+    ix = g8.index_kwargs(META)   # META['index'] (2026-12-21): 'rotary' (default) -> {} = unchanged
     if g8.is_dc(META):   # motor without rotation sensor (21980): DCMotor mock, one ball per open_loop_s pulse
-        g8res = g8.run(ctl, deg_per_ball=g8.deg_per_ball(META), workdir=os.path.join(outdir, "g8"), **g8.dc_kwargs(META))
+        g8res = g8.run(ctl, deg_per_ball=g8.deg_per_ball(META), workdir=os.path.join(outdir, "g8"), **g8.dc_kwargs(META), **ix)
     else:
-        g8res = g8.run(ctl, deg_per_ball=g8.deg_per_ball(META), workdir=os.path.join(outdir, "g8"))
+        g8res = g8.run(ctl, deg_per_ball=g8.deg_per_ball(META), workdir=os.path.join(outdir, "g8"), **ix)
     g8res["wall_seconds"] = round(time.time() - t0, 2)
-    return {"legality": L, "parts": machine["stats"]["parts"], "custom_parts": custom, "custom_undeclared": undeclared,
-            "g8": g8res}
+    # SELF-CONTAINED, FULLY BUILT rule (G7, 2026-12-21): to_ldraw.py + connect.py on the build in outdir/export
+    t0 = time.time()
+    sc = selfcontained.check(outdir, machine)
+    sc["wall_seconds"] = round(time.time() - t0, 2)
+    out = {"legality": L, "parts": machine["stats"]["parts"], "custom_parts": custom, "custom_undeclared": undeclared,
+           "g8": g8res, "self_contained": sc}
+    spec = sim2.clutch_spec(META) if META.get("clutch") else None   # META['clutch'] (2026-12-21): the part must exist
+    if spec:
+        ids = {p.get("ldraw_id") for Lk in machine["links"].values() for p in Lk["parts"]}
+        present = sorted(i for i in ids if i and sim2.CLUTCH_PARTS.get(i) == spec[0])
+        out["clutch_part"] = {"declared": spec[0], "joint": spec[1] or "drive", "present": present, "ok": bool(present)}
+    return out
+
+
+def change_part_build(candidate, out, cls, p1_machine, a):
+    """G10 change parts (2026-12-21): rebuild the candidate with LEONIDAS_PAYLOAD=<cls> into OUT/payload_<cls>/,
+    check that it differs from the P1 build only by the class's declared change part (META['change_parts'][cls],
+    at most one), and run G7's legality + self-contained checks on the class build. Returns (mpath, info)."""
+    META = p1_machine.get("META", {})
+    decl = (META.get("change_parts") or {})
+    wd = os.path.join(out, f"payload_{cls}")
+    mpath = os.path.join(wd, "machine.json")
+    info = {"class": cls, "declared": list(decl.get(cls) or []), "build_dir": os.path.relpath(wd, out)}
+    old = os.environ.get("LEONIDAS_PAYLOAD")
+    os.environ["LEONIDAS_PAYLOAD"] = cls
+    try:
+        if a.reuse_machine and os.path.exists(mpath):
+            m = json.load(open(mpath))
+        else:
+            m = loader.load(candidate, wd, timeout=a.timeout)
+    except loader.LoadError as e:
+        info.update({"ok": False, "why": f"class build failed: {e}"[:800]})
+        return None, info
+    finally:
+        if old is None:
+            os.environ.pop("LEONIDAS_PAYLOAD", None)
+        else:
+            os.environ["LEONIDAS_PAYLOAD"] = old
+    if m.get("META", {}).get("change_parts") != META.get("change_parts"):
+        info.update({"ok": False, "why": "META['change_parts'] differs between the P1 build and this class build"})
+        return None, info
+    D = selfcontained.change_diff(out, wd, info["declared"], (decl.get("P1") or []))
+    L = legality.score(m)
+    custom = [p["name"] for Lk in m["links"].values() for p in Lk["parts"] if not p.get("ldraw_id")]
+    sc = selfcontained.check(wd, m)
+    leg_ok = not L["unknown_ids"] and not L["ldraw_mismatches"] and L["legality"] >= contract.LIMITS["legality"][0] and not custom
+    ok = D["ok"] and leg_ok and sc["pass"]
+    why = [D["why"]] if not D["ok"] else []
+    if not leg_ok:
+        why.append(f"class build legality {L['legality']}, unknown IDs {L['unknown_ids']}, bbox mismatches "
+                   f"{len(L['ldraw_mismatches'])}, custom {custom}")
+    if not sc["pass"]:
+        why.append("class build not self-contained: " + sc["why"])
+    info.update({"ok": ok, "diff": D, "legality": {k: L[k] for k in ("legality", "unknown_ids", "ldraw_mismatches")},
+                 "custom_parts": custom, "self_contained": {k: sc.get(k) for k in ("pass", "custom_parts", "self_contained",
+                                                                                   "components", "sensor_on_ball_path", "why")},
+                 "why": "; ".join(why) if why else D["why"] + "; class build legal and self-contained"})
+    return mpath, info
 
 
 def fill_n(machine, cfg):
@@ -173,6 +231,7 @@ def main(argv=None):
         if a.reuse_machine and os.path.exists(mpath):
             machine = json.load(open(mpath))
         else:
+            os.environ["LEONIDAS_PAYLOAD"] = "P1"   # G10 change parts (2026-12-21): the main build is the P1 build
             machine = loader.load(a.candidate, out, timeout=a.timeout)
     except loader.LoadError as e:
         report.update({"ok": False, "load_error": str(e)})
@@ -182,10 +241,18 @@ def main(argv=None):
         return report
     report["wall_seconds"]["load"] = round(time.time() - t0, 2)
     cfg = sim2.motor_for(sim2.cfg_v2(), machine.get("META"))   # META['motor'] / clutch_Ncm; default: unchanged
+    if machine.get("META", {}).get("clutch_Ncm") is not None:   # fixed clutch override (2026-12-21): not the 76019 model
+        report["nonstandard_overrides"]["clutch_Ncm"] = machine["META"]["clutch_Ncm"]
     report["config"] = cfg
     report["META"] = machine["META"]
     t0 = time.time()
     report["static"] = static_checks(machine, a.candidate, out)
+    dp1 = (machine.get("META", {}).get("change_parts") or {}).get("P1")
+    if dp1:      # the P1 build's own change part (2026-12-21): at most one, and present in the main build
+        D = selfcontained.change_diff(out, out, dp1, dp1)
+        report["static"].setdefault("change_parts", {})["P1"] = {
+            "class": "P1", "declared": list(dp1), "build_dir": ".", "ok": D["ok"] and report["static"]["self_contained"]["pass"],
+            "diff": D, "why": D["why"] + ("" if report["static"]["self_contained"]["pass"] else "; main build not self-contained")}
     report["wall_seconds"]["static_G7_G8"] = round(time.time() - t0, 2)
     errors = report.setdefault("errors", [])
 
@@ -223,8 +290,17 @@ def main(argv=None):
         if st == "S2" and (a.g9 or a.g9_only or auto):
             jobs += stage_jobs("S2", mpath, cfg, fill_held, out, a, ctrl="open")
         if st == "S2":
+            cps = machine.get("META", {}).get("change_parts") or {}
             for c in [c for c in a.payloads.split(",") if c]:
-                jobs += stage_jobs("S2", mpath, cfg, fill_held, out, a, payload=c)
+                mp_c = mpath
+                if c in cps:      # G10 change part: rebuild with LEONIDAS_PAYLOAD=c (2026-12-21)
+                    mp_c, cinfo = change_part_build(a.candidate, out, c, machine, a)
+                    report.setdefault("g10", {}).setdefault(c, {})["change"] = cinfo
+                    report["static"].setdefault("change_parts", {})[c] = cinfo
+                    print(f"[S2] change part for {c}: ok={cinfo['ok']} {cinfo['why']}", flush=True)
+                    if mp_c is None:
+                        continue
+                jobs += stage_jobs("S2", mp_c, cfg, fill_held, out, a, payload=c)
         print(f"[{st}] {len(jobs)} jobs on {min(a.jobs, len(jobs))} processes ...", flush=True)
         res = run_pool(jobs, a.jobs, os.path.join(out, f"partial_{st}.jsonl"))
         errors += [r for r in res if not r.get("ok")]
@@ -242,7 +318,7 @@ def main(argv=None):
                 report["g9"] = {"S2": {"runs": o}}
             for c in [c for c in a.payloads.split(",") if c]:
                 pr = [r for r in res if r.get("ok") and r.get("payload") == c]
-                report.setdefault("g10", {})[c] = {"S2": {"runs": pr}}
+                report.setdefault("g10", {}).setdefault(c, {})["S2"] = {"runs": pr}
         report["wall_seconds"][st] = round(time.time() - t0, 2)
         save()
         v = report["verdict"]

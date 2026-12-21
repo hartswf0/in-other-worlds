@@ -1,0 +1,202 @@
+{
+ "legality": {
+  "legality": 0.9904,
+  "unknown_ids": [],
+  "ldraw_mismatches": []
+ },
+ "custom": [],
+ "self_contained": {
+  "rule": "0 custom parts; connect.py self_contained (1 component; motor 21980 + Pybricks hub + sensor connected); a real sensor (26912/37308/37316) within 16 mm of the outlet box (ASSUMED)",
+  "rung": "geometric check on real LDraw geometry (connect.py), not a physical build",
+  "pass": true,
+  "custom_parts": 0,
+  "custom": [],
+  "real_parts": 763,
+  "ldraw_unmatched": [],
+  "max_fit_err_ldu": 0.0,
+  "self_contained": true,
+  "components": 1,
+  "largest_component": 763,
+  "connected_fraction": 1.0,
+  "links": {
+   "stud": 1076,
+   "technic": 44
+  },
+  "electronics_connected": {
+   "motor_21980": true,
+   "hub": true,
+   "sensor": true
+  },
+  "floating": [],
+  "sensors": [
+   {
+    "part": "sensor_37308",
+    "id": "37308",
+    "gap_to_outlet_mm": 5.2
+   }
+  ],
+  "sensor_on_ball_path": true,
+  "files": {
+   "mpd": "model.mpd",
+   "ldraw_report": "ldraw_report.json",
+   "connect": "connect.json"
+  },
+  "why": "self-contained: 0 custom, 1 component, motor + hub + sensor connected, sensor at the outlet"
+ },
+ "g8": {
+  "control": "/home/user/in-other-worlds/leonidas/breeder/pop/pat/g0/pat-s01/a/control.py",
+  "deg_per_ball": 900.0,
+  "scenarios": [
+   {
+    "name": "normal",
+    "gated": true,
+    "pass": true,
+    "replies": [
+     "OK happy 1",
+     "OK sad 2",
+     "OK angry 3"
+    ],
+    "expected": [
+     "OK happy 1",
+     "OK sad 2",
+     "OK angry 3"
+    ],
+    "balls_out": 3,
+    "virtual_s": 30.596,
+    "reversed_deg": 438.1,
+    "reverse_cmd_s": 7.414,
+    "end": "SystemExit: stdin exhausted",
+    "why": "",
+    "all_lines": [
+     [
+      0.0,
+      "READY"
+     ],
+     [
+      4.21,
+      "OK happy 1"
+     ],
+     [
+      12.39,
+      "OK sad 2"
+     ],
+     [
+      20.575,
+      "OK angry 3"
+     ]
+    ],
+    "wall_s": 0.06,
+    "stderr_tail": ""
+   },
+   {
+    "name": "empty",
+    "gated": true,
+    "pass": true,
+    "replies": [
+     "OK calm 1",
+     "JAM"
+    ],
+    "expected": [
+     "OK calm 1",
+     "EMPTY"
+    ],
+    "also_accepted": [
+     [
+      "OK calm 1",
+      "JAM"
+     ]
+    ],
+    "balls_out": 1,
+    "virtual_s": 30.757,
+    "reversed_deg": 442.1,
+    "reverse_cmd_s": 7.894,
+    "end": "SystemExit: stdin exhausted",
+    "why": "",
+    "all_lines": [
+     [
+      0.0,
+      "READY"
+     ],
+     [
+      4.208,
+      "OK calm 1"
+     ],
+     [
+      20.736,
+      "JAM"
+     ]
+    ],
+    "wall_s": 0.06,
+    "stderr_tail": ""
+   },
+   {
+    "name": "jam",
+    "gated": true,
+    "pass": true,
+    "replies": [
+     "JAM"
+    ],
+    "expected": [
+     "JAM"
+    ],
+    "balls_out": 0,
+    "virtual_s": 26.745,
+    "reversed_deg": 0.0,
+    "reverse_cmd_s": 6.604,
+    "end": "SystemExit: stdin exhausted",
+    "why": "",
+    "all_lines": [
+     [
+      0.0,
+      "READY"
+     ],
+     [
+      16.724,
+      "JAM"
+     ]
+    ],
+    "wall_s": 0.05,
+    "stderr_tail": ""
+   },
+   {
+    "name": "transient",
+    "gated": false,
+    "pass": true,
+    "replies": [
+     "OK joy 1"
+    ],
+    "expected": [
+     "OK joy 1"
+    ],
+    "balls_out": 1,
+    "virtual_s": 18.4,
+    "reversed_deg": 86.0,
+    "reverse_cmd_s": 3.061,
+    "end": "SystemExit: stdin exhausted",
+    "why": "",
+    "all_lines": [
+     [
+      0.0,
+      "READY"
+     ],
+     [
+      8.379,
+      "OK joy 1"
+     ]
+    ],
+    "wall_s": 0.05,
+    "stderr_tail": ""
+   }
+  ],
+  "motor_kind": "dc",
+  "pulse_s": 1.8,
+  "ref_duty": 50.0,
+  "index": "endstop_cycle",
+  "stroke": {
+   "fwd_s": 1.8,
+   "duty_fwd": 50.0,
+   "from": "open_loop_s (no META['stroke'])"
+  },
+  "pass": true
+ }
+}

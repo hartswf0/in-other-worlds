@@ -54,6 +54,20 @@ class Library:
         key = name.replace("/", "\\").lower().strip()
         if key in self.index:
             return self.index[key]
+        # 2026-12-21 (arena integrator, motor 21980): tolerate the forms callers actually pass --
+        # a bare ID ("21980"), a library-relative path ("parts/21980.dat", "parts\\s\\x.dat", "p/48/x.dat")
+        # or an absolute path inside the library. Before, these raised FileNotFoundError.
+        if os.path.isabs(name) and os.path.exists(name):
+            return name
+        k2 = key
+        for pre in ("parts\\", "p\\"):
+            if k2.startswith(pre):
+                k2 = k2[len(pre):]
+                break
+        cands = [k2] if k2.endswith((".dat", ".ldr", ".mpd")) else [k2 + ".dat", k2]
+        for c in cands:
+            if c in self.index:
+                return self.index[c]
         raise FileNotFoundError(name)
 
     def header(self, name):

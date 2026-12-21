@@ -1,0 +1,23 @@
+[S1] 2 jobs on 2 processes ...
+  job done: None None None seed None ok=True wall 1.58 s
+  job done: S1 closed P1 seed 0 ok=True wall 4.72 s
+[S1] wall 4.74 s; stage passed: False
+[S2] change part for P2: ok=True change part pocketwallP2_3002 only; class build legal and self-contained
+[S2] 2 jobs on 2 processes ...
+  job done: S2 closed P2 seed 100 ok=True wall 1.91 s
+  job done: S2 closed P1 seed 100 ok=True wall 10.31 s
+[S2] wall 14.18 s; stage passed: False
+stage reached: S2   gates passed (PASS+PROVISIONAL): 2/10   contract met: False
+  G1   FAIL         3 unrecovered jam(s) in 3 dispense commands
+  G2   FAIL         0/3 exactly one; zeros 0, doubles 0, jams 3
+  G3   FAIL         fill test held 13; stranded per seed [10]; ends ['dead (consecutive unrecovered jams)']
+  G4   FAIL         peak 6.03, p99 4.47, RMS(motor on) 4.03 N cm; 0.0 s at the torque limit. Motor 21980: stall 12.39 N cm from motor_21980.json (ASSUMED proxy model, not measured)
+  G5   FAIL         worst axle rotor: radial peak (5 ms mean) 68.0214 N, raw substep peak 200.3704 N, p99.9 68.001 N, p99 13.7004 N; tooth force peak 15.075 N. Limit source: forage/loads.md 'Flat radial cap (if the referee cannot compute overhang) <= 14 N' (DERIVED from a SNIPPET ABS strength; 1-stud overhang ASSUMED); FITNESS default was 20 N ASSUMED
+  G6   FAIL         max ball-part penetration 1.644 mm (sampled every 10 ms control tick)
+  G7   PASS         legality 0.9973; unknown LDraw IDs []; LDraw bbox mismatches 0; custom parts 0 (0 = full marks); undeclared custom []; self-contained: self-contained: 0 custom, 1 component, motor + hub + sensor connected, sensor at the outlet; change parts 2 declared over 2 class build(s)
+  G8   PASS         all gated scenarios answered correctly (informative: transient pass)
+  G9   NOT_RUN      open-loop S2 not run
+  G10  FAIL         0/7 classes pass; not run: ['P3', 'P4', 'P5', 'P6', 'P7']
+  rank items: {"1_gates_passed": 2, "1_stage_reached": "S2", "1_G9_passed": false, "1_payload_classes_passed": 0, "2_jam_ub": 1.0, "3_wilson_lb": 0.0, "4_torque_margin": 0.5132, "5_throughput_per_min": 0.0, "6_part_count": 248}
+  rank key:   [-2, -2, 0, 0, 1.0, -0.0, -0.5132, -0.0, 248]
+report: /home/user/in-other-worlds/leonidas/breeder/arena/runs/shuttle_21980_v2_g10/report.json

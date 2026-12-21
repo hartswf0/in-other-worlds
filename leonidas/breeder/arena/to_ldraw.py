@@ -81,6 +81,43 @@ def leaves(node, out):
     return out
 
 
+def all_parts(tr, trace_path):
+    """Every physical part of the trace: the leaves, plus (fix 2026-12-21) the parts that are joint parents. A part
+    used as a joint frame (`s3d.joint(..., on=local(part, ...))`) becomes a trace node WITH children, and its trace
+    bbox is the union with its children, so leaves() alone dropped it from the export (ref_wheel's base0 plate, for
+    one). Its own bbox is read from the GLB written next to the trace (glTF is Y-up: sand3d (x, y, z) = (X, -Z, Y))."""
+    out = leaves(tr, [])
+    parents = []
+
+    def walk(n):
+        for k in n.get("parts") or []:
+            if k.get("parts") and k.get("volume"):
+                parents.append(k)
+            walk(k)
+    walk(tr)
+    if not parents:
+        return out, []
+    unresolved = []
+    glb = os.path.splitext(os.path.splitext(trace_path)[0])[0] + ".glb"
+    try:
+        import trimesh
+        sc = trimesh.load(glb)
+        names = set(sc.graph.nodes_geometry)
+    except Exception as e:  # no GLB: report the parents as unresolved
+        return out, [{"part": p["name"], "why": f"no GLB ({e!r})"[:200]} for p in parents]
+    for p in parents:
+        if p["name"] not in names:
+            unresolved.append({"part": p["name"], "why": "not a GLB geometry node"})
+            continue
+        T, g = sc.graph[p["name"]]
+        m = sc.geometry[g].copy()
+        m.apply_transform(T)
+        lo, hi = m.bounds
+        bb = [[float(lo[0]), float(-hi[2]), float(lo[1])], [float(hi[0]), float(-lo[2]), float(hi[1])]]
+        out.append(dict(p, bbox=bb, parts=[], own_bbox_from="glb"))
+    return out, unresolved
+
+
 def place(lib, pid, bb_m):
     V, _ = lib.flatten(pid + ".dat")
     lo, hi = V.min(0), V.max(0)
@@ -121,10 +158,13 @@ def main():
     lib = Library(a.lib)
     cols = load_colours(a.lib)
     tr = json.load(open(a.trace))
-    parts = leaves(tr, [])
+    parts, unresolved = all_parts(tr, a.trace)
     lines = [f"0 FILE {os.path.basename(a.out)}", f"0 {tr.get('name', 'machine')} (LEONIDAS breeder export)",
              "0 Name: " + os.path.basename(a.out), "0 Author: LEONIDAS to_ldraw.py (geometric export of a simulated design)"]
-    rep = {"real": 0, "custom": [], "unmatched": [], "max_fit_err_ldu": 0.0}
+    rep = {"real": 0, "custom": [], "unmatched": [], "max_fit_err_ldu": 0.0, "joint_parents_unresolved": unresolved}
+    for u in unresolved:   # a part we could not place is counted as not real LEGO (honest: it is missing)
+        rep["custom"].append(u["part"])
+        lines.append(f"0 // CUSTOM (joint parent, own bbox unknown): {u['part']}")
     for p in parts:
         name = p["name"]
         tok = name.split("_")[-1] if "_" in name else ""
