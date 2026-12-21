@@ -195,6 +195,7 @@ footer{max-width:1000px;margin:0 auto;padding:0 clamp(16px,4vw,40px) 30px;font-s
 .bounce{animation:bounce 1.2s ease-in-out infinite}
 @keyframes bounce{50%{transform:translateY(-8px)}}
 .scr .mega{flex:none}
+.green{background:var(--green);color:#fff}
 #intro{justify-content:center}
 @media (max-width:640px){.share{flex-direction:column;gap:10px}.qr{width:clamp(150px,44vw,210px)}.pin6 i{width:clamp(30px,9vw,44px);font-size:clamp(26px,8vw,38px)}}
 .crewbig .nm{white-space:normal;font-size:13px;line-height:1.15;text-align:center;overflow:visible}
@@ -208,6 +209,7 @@ footer{max-width:1000px;margin:0 auto;padding:0 clamp(16px,4vw,40px) 30px;font-s
   <div class="hero" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i></div>
   <h1 class="big">Let’s build<br>together!</h1>
   <p class="lead">Up to 4 friends, one machine. Everyone builds a part, then you snap them together.</p>
+  <button class="mega green" id="goBack" hidden><b>Back to your party</b><small></small></button>
   <div class="two">
     <button class="mega blue" id="goStart"><b>Start a party</b><small>Get a code for your friends</small></button>
     <button class="mega primary" id="goJoin"><b>Join a party</b><small>Scan or type the code</small></button>

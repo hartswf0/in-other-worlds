@@ -103,20 +103,28 @@ class PeerNet {
       });
       this.iv = setInterval(() => this.push(), 2500);
     } else {
-      this.c = pe.connect(HUB(pin), {reliable: true});
-      this.c.on('open', () => this.send());
-      this.c.on('data', m => { if (m && Array.isArray(m.list)) { this.list = m.list.slice(0, 8); this.emit(); } });
-      this.c.on('close', () => { this.list = []; this.emit(); });
-      pe.on('error', e => { if (e && e.type === 'peer-unavailable') { this.nohost = true; this.emit(); } });
-      this.iv = setInterval(() => this.send(), 3000);
+      this.pin = pin; this.dial();
+      pe.on('error', e => { if (e && e.type === 'peer-unavailable') { this.nohost = !this.everHost; this.emit(); } });
+      // keep trying: the host may be reloading, or a phone may have slept
+      this.iv = setInterval(() => { if (this.c && this.c.open) this.send(); else if (Date.now() - this.dialed > 4000) this.dial(); }, 3000);
     }
+    pe.on('disconnected', () => { if (!this.gone) try { pe.reconnect(); } catch {} });
+  }
+  dial() {
+    if (this.pe.disconnected) { try { this.pe.reconnect(); } catch {} }
+    this.dialed = Date.now();
+    try { if (this.c) this.c.close(); } catch {}
+    const c = this.c = this.pe.connect(HUB(this.pin), {reliable: true});
+    c.on('open', () => { this.everHost = true; this.nohost = false; this.send(); });
+    c.on('data', m => { if (c === this.c && m && Array.isArray(m.list)) { this.list = m.list.slice(0, 8); this.emit(); } });
+    c.on('close', () => { if (c === this.c) { this.list = []; this.emit(); } });
   }
   on(cb) { this.cb = cb; }
   set(obj) { this.mine = obj; if (this.host) this.push(); else { this.send(); this.emit(); } }
   send() { if (this.c && this.c.open) this.c.send({id: myId, p: this.mine}); }
   push() { const list = [{id: myId, p: this.mine}, ...[...this.peers].map(([id, v]) => ({id, p: v.p}))]; for (const c of this.conns) if (c.open) c.send({list}); this.list = list; this.emit(); }
   emit() { if (!this.cb) return; this.cb([{id: myId, me: true, presence: this.mine}, ...this.list.filter(x => x && x.id !== myId).map(x => ({id: String(x.id), me: false, presence: x.p}))]); }
-  leave() { clearInterval(this.iv); try { this.pe.destroy(); } catch {} }
+  leave() { this.gone = true; clearInterval(this.iv); try { this.pe.destroy(); } catch {} }
 }
 
 // ---------------------------------------------------------------- shared state
@@ -182,7 +190,12 @@ function derive() {
 }
 function pres(seat) { return LOCAL ? LOCAL.P[seat] : mine; }
 let rq = 0;
+const SAVE = 'bt-session';
+function save() { try { if (!LOCAL && PIN && mine.seat != null) localStorage.setItem(SAVE, JSON.stringify({t: Date.now(), mine})); } catch {} }
+function saved() { try { const x = JSON.parse(localStorage.getItem(SAVE) || 'null'); return x && Date.now() - x.t < 3 * 3600e3 && x.mine && /^\d{6}$/.test(x.mine.pin) ? x : null; } catch { return null; } }
+function forget() { try { localStorage.removeItem(SAVE); } catch {} }
 function commit() {
+  save();
   if (NET) NET.set({...mine});
   schedule();
 }
@@ -302,12 +315,24 @@ function pickSeat() {
   derive();
   if (mine.seat != null) return;
   const taken = new Set(Object.entries(G.roster).filter(([, r]) => !r.me).map(([s]) => +s));
-  const s = [1, 2, 3].find(x => !taken.has(x));
+  // after the start, first fill the place of a builder who dropped out (their finished bags are kept by the host)
+  const s = (G.started ? G.crew.filter(x => x > 0) : []).concat([1, 2, 3]).find(x => !taken.has(x));
   if (s === undefined) { $('partyMsg').textContent = 'This party is full (4 builders).'; $('partyMsg').className = 'lead'; return; }
   mine.seat = s; if (!mine.name) mine.name = funName(s);
   commit();
 }
-{ const m = location.hash.match(/^#join\/(\d{6})$/); if (m) doJoin(m[1]); }
+async function resume(x) {
+  screen('party'); $('shareBox').hidden = true; $('goBtn').hidden = true; $('partyT').textContent = 'Back to your party…';
+  $('partyMsg').textContent = 'Finding your friends'; $('partyMsg').className = 'lead dots';
+  let k = await connect(x.mine.pin, !!x.mine.host);
+  for (let i = 0; k === 'taken' && i < 8; i++) { await new Promise(r => setTimeout(r, 2500)); k = await connect(x.mine.pin, true); }   // the server may still hold the old tab's id
+  mine = x.mine; joinedAt = Date.now(); netNotes(); if (mine.host) drawShare(); commit();
+}
+{ const m = location.hash.match(/^#join\/(\d{6})$/), x = saved();
+  if (x && (!m || m[1] === x.mine.pin) && m) resume(x);
+  else if (m) doJoin(m[1]);
+  else if (x) { const b = $('goBack'); b.hidden = false; b.querySelector('small').textContent = `Party ${x.mine.pin} · you are ${x.mine.name}`; b.onclick = () => resume(x); }
+}
 
 // ---- the party screen
 function drawShare() {
@@ -327,7 +352,7 @@ $('shareBtn').onclick = async () => {
   try { if (navigator.share) { await navigator.share({title: 'Build together', text: `Come build the ${b ? b.title : 'machine'} with me! Code ${PIN}`, url}); return; } } catch { return; }
   try { await navigator.clipboard.writeText(url); $('shareBtn').textContent = 'Link copied!'; setTimeout(() => $('shareBtn').textContent = 'Send the link', 1800); } catch { $('shareBtn').textContent = url; }
 };
-$('leaveBtn').onclick = () => { if (NET) NET.leave(); if (roomNS) try { roomNS.presence({party: null}); } catch {} location.hash = ''; location.reload(); };
+$('leaveBtn').onclick = () => { forget(); if (NET) NET.leave(); if (roomNS) try { roomNS.presence({party: null}); } catch {} location.hash = ''; location.reload(); };
 const seenSeats = new Set();
 function renderParty() {
   const amHost = LOCAL ? true : mine.host;
@@ -511,6 +536,8 @@ function render() {
   derive();
   // my seat clashed with an earlier builder: take another
   if (!LOCAL && mine.seat != null && !mine.host && G.clash && !G.started) { mine.seat = null; commit(); setTimeout(pickSeat, 300 + Math.random() * 700); }
+  // the host keeps every finished bag in its own presence, so a builder who drops out loses nobody's work
+  if (!LOCAL && mine.host && G.started) { const all = Object.keys(G.done).map(Number), have = new Set(mine.done || []); if (all.some(n => !have.has(n))) { mine.done = [...new Set([...(mine.done || []), ...all])]; commit(); } }
   if ($('party').hidden && $('play').hidden) return;
   if (G.build && (!K || K.id !== G.build)) preload(G.build);
   if (!G.started || !K || K.id !== G.build) { $('party').hidden = false; $('play').hidden = true; renderParty(); return; }
