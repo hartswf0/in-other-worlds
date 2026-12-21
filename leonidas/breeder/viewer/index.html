@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gumball dispenser designs in motion</title>
-<meta name="claude:search" content="An interactive 3D viewer for motorised LEGO gumball dispenser designs, built from real LDraw parts and animated from a physics simulation. Pick a design, play or scrub the run, see through the housing or cut it open, and watch the balls, the rotor and the motor torque as each dispense command succeeds or jams. A mechanism explainer and simulation playback in one page.">
+<title>Gumball dispenser builds</title>
+<meta name="claude:search" content="An index of every motorised LEGO gumball dispenser build so far, each shown as a card with a picture and its result, opening into an interactive 3D viewer built from real LDraw parts and animated from a physics simulation. Pick a build, play or scrub the run, see through the housing or cut it open, and watch the balls, the rotor and the motor torque as each dispense command succeeds or jams. A mechanism explainer and simulation playback in one page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -55,14 +55,32 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc)}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 footer{padding:12px clamp(16px,3vw,28px) 24px;font-size:13px;color:var(--mute);max-width:1100px}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+#gallery{max-width:1400px;margin:0 auto;padding:18px clamp(16px,3vw,28px) 8px}
+#gallery h2{font:700 22px/1.15 "Red Hat Display",sans-serif;margin:22px 0 4px}
+#gallery .gsub{color:var(--mute);font-size:15px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;color:inherit;text-decoration:none;cursor:pointer;text-align:left;padding:0;font:inherit}
+.card:hover{border-color:var(--acc)}.card:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.card .pic{aspect-ratio:16/10;background:radial-gradient(circle at 50% 35%,#1a2f66,#070f26 75%);display:block;width:100%;object-fit:cover}
+.card .body{padding:10px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font:700 18px/1.2 "Red Hat Display",sans-serif;margin:0}
+.card p{margin:0;font-size:14px;color:var(--mute)}
+.chip{align-self:flex-start;border-radius:999px;padding:3px 10px;font:700 13px "Red Hat Display",sans-serif;color:#fff}
+.stats{font-size:13px;color:var(--mute);margin-top:auto}
+#bk{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:10px clamp(16px,3vw,28px);background:var(--band);border-top:1px solid #1d3570;color:#fff}
+#bk button{font:500 15px "Red Hat Text",sans-serif;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid #fff;background:#fff;color:var(--band);cursor:pointer}
+#bk span{font:700 18px "Red Hat Display",sans-serif}
+.ctl button:disabled{opacity:.4;cursor:default}
 </style>
 </head>
 <body>
 <header>
-  <h1>Gumball dispenser designs, running in the simulator</h1>
-  <p>Real LDraw LEGO parts, moved exactly as the referee's physics run moved them. Each run is 40 balls and up to 20 dispense commands on the WeDo 2.0 / Powered Up motor 21980.</p>
+  <h1 id="headline">Every gumball dispenser build so far</h1>
+  <p id="lede">Each build is made of real LDraw LEGO parts. The ones with a run move exactly as the referee's physics simulation moved them: 40 balls and up to 20 dispense commands. Open a build to play it, see through it and cut it open.</p>
 </header>
-<nav id="picks" aria-label="Designs"></nav>
+<section id="gallery" aria-label="All builds"></section>
+<div id="viewer" hidden>
+<nav id="bk" aria-label="Build"><button id="back">← All builds</button><span id="bkname"></span></nav>
 <main>
   <div>
     <div id="stage"><div id="hud"></div><div id="flag" hidden></div><div id="load">Loading…</div></div>
@@ -95,6 +113,7 @@ footer{padding:12px clamp(16px,3vw,28px) 24px;font-size:13px;color:var(--mute);m
     <dl class="facts" id="facts"></dl>
   </aside>
 </main>
+</div>
 <footer>
   What this is: the referee's R3 simulation (MuJoCo, box approximations of each part) replayed on the real LDraw parts list that the same design exports. Nothing here has been built. The motor model for 21980 is an assumed proxy (stall 12.39 N·cm, from Boost motor data), not a measurement. Ball colours are for show. Part geometry comes from the LDraw parts library (CC BY 2.0). LEGO is a trademark of the LEGO Group, which has no part in this page.
 </footer>
@@ -104,11 +123,7 @@ import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {LDrawLoader} from 'three/addons/loaders/LDrawLoader.js';
 {
-const DESIGNS=[
- {id:'refwheel',label:'Pocket wheel (reference)'},
- {id:'shuttle',label:'Sliding shuttle'},
- {id:'pat-s01a',label:'Pocket plate a'},
- {id:'pat-s01b',label:'Pocket plate b'}];
+let DESIGNS=[];
 const COL={one:'#14a05a',zero:'#e0a400',double:'#e0a400',jam:'#e0115f'};
 const GC={PASS:'#14a05a',FAIL:'#e0115f',PROVISIONAL:'#8a6d00',NOT_RUN:'#5b6680'};
 const $=i=>document.getElementById(i);
@@ -152,16 +167,17 @@ async function load(id){
   if(!matsReady)matsReady=loader.preloadMaterials('data/LDConfig.ldr');
   await matsReady;
   const info=JSON.parse(await getText(`data/${id}.json`,'facts'));
-  const mot=JSON.parse(await getText(`data/${id}.motion.json`,'motion'));
+  const mot=info.static?null:JSON.parse(await getText(`data/${id}.motion.json`,'motion'));
+  const LINKS=mot?mot.links:info.links;
   const mpd=await getText(`data/${id}.mpd`,'LEGO parts');
   $('load').textContent='Building the model…';
   const g=await new Promise((ok,bad)=>loader.parse(mpd,ok));
   const root=new THREE.Group();
-  const linkNodes=mot.links.map(()=>{const n=new THREE.Group();n.matrixAutoUpdate=false;root.add(n);return n});
+  const linkNodes=LINKS.map(()=>{const n=new THREE.Group();n.matrixAutoUpdate=false;root.add(n);return n});
   const subs={};g.traverse(o=>{if(o.name&&/^link_\d+\.ldr$/i.test(o.name))subs[o.name.toLowerCase()]=o});
   const rest=[],restInv=[];
   const xr=new Map(),solid=[];
-  mot.links.forEach((ln,i)=>{
+  LINKS.forEach((ln,i)=>{
     const T=info.link_rest_T[ln];const M=new THREE.Matrix4();
     if(T)M.set(...T.flat());rest.push(M);restInv.push(M.clone().invert());
     const conv=new THREE.Group();conv.matrixAutoUpdate=false;conv.matrix.copy(L2S);linkNodes[i].add(conv);
@@ -179,14 +195,14 @@ async function load(id){
   });
   // custom (not LEGO) parts: magenta boxes, honest about what is not real
   for(const c of info.custom||[]){
-    const b=c.bounds_world_m;if(!b)continue;
+    const b=c.bounds_world_m||(c.bbox_mm&&c.bbox_mm.map(v=>v.map(x=>x/1000)));if(!b)continue;
     const s=[b[1][0]-b[0][0],b[1][1]-b[0][1],b[1][2]-b[0][2]];
     const m=new THREE.Mesh(new THREE.BoxGeometry(...s),new THREE.MeshStandardMaterial({color:0xff2bd6,transparent:true,opacity:.55}));
     m.position.set((b[0][0]+b[1][0])/2,(b[0][1]+b[1][1])/2,(b[0][2]+b[1][2])/2);
-    const li=mot.links.indexOf(info.links[c.link]);(linkNodes[li>=0?li:0]).add(m);
+    const li=LINKS.indexOf(info.links[c.link]);(linkNodes[li>=0?li:0]).add(m);
   }
   // balls
-  const nb=mot.ball_d.length;
+  const nb=mot?mot.ball_d.length:0;
   const bm=new THREE.InstancedMesh(new THREE.SphereGeometry(.5,20,14),new THREE.MeshStandardMaterial({roughness:.35,metalness:0}),nb);
   const pal=[0xff3b5c,0xffc21a,0x3ba7ff,0x2ed47a,0xff7a1a,0xb05cff,0xffffff,0xff5fb0];
   for(let i=0;i<nb;i++)bm.setColorAt(i,new THREE.Color(pal[i%pal.length]));
@@ -195,7 +211,7 @@ async function load(id){
   const ob=info.markers?.outlet;
   if(ob){const s=[0,1,2].map(k=>ob[1][k]-ob[0][k]);const e=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(...s)),new THREE.LineBasicMaterial({color:0x2ed47a}));e.position.set(...[0,1,2].map(k=>(ob[0][k]+ob[1][k])/2));root.add(e)}
   // bounds for camera / visibility
-  const fr=mot.frames;
+  const fr=mot?mot.frames:[{t:0}];
   const D={id,info,mot,root,linkNodes,rest,restInv,bm,solid,dur:fr[fr.length-1].t,t0:fr[0].t};
   cache[id]=D;return D;
 }
@@ -207,6 +223,7 @@ function frameAt(D,time){
   const a=f[lo],b=f[hi];const u=b.t>a.t?Math.min(1,Math.max(0,(time-a.t)/(b.t-a.t))):0;return [a,b,u,lo];
 }
 function pose(D,time){
+  if(!D.mot)return null;
   const [a,b,u]=frameAt(D,time);
   D.linkNodes.forEach((n,i)=>{
     const A=a.L[i],B=b.L[i];if(!A)return;
@@ -232,28 +249,31 @@ function gatesHTML(info){
   return order.map(k=>{const s=g[k]?.status||'NOT_RUN';return `<button class="gate" data-g="${k}" style="background:${GC[s]||'#5b6680'};border:0;min-height:44px;cursor:pointer" title="${esc(name[k])}">${k}<br><span style="font-weight:500;font-size:11px">${esc(name[k])}</span></button>`}).join('');
 }
 function verdict(D){
+  if(!D.mot){$('verdict').style.background='#5b6680';$('verdict').textContent=D.info.note||'Not simulated: shown still.';return}
   const c=D.mot.commands_log,n=c.length,ones=c.filter(x=>x.outcome==='one').length,jams=c.filter(x=>x.outcome==='jam').length;
   const passed=D.info.gates_passed;
-  let txt=`${ones} of ${n} commands gave exactly one ball`+(jams?`, ${jams} jammed`:'')+`. ${passed??'?'} of 10 referee checks pass.`;
+  const dbl=c.filter(x=>x.outcome==='double').length,pl=D.mot.payload&&D.mot.payload!=='P1'?` (payload ${D.mot.payload})`:'';
+  let txt=`${ones} of ${n} commands gave exactly one ball${pl}`+(jams?`, ${jams} jammed`:'')+(dbl?`, ${dbl} gave two`:'')+`. `+(passed!=null?`${passed} of 10 referee checks pass.`:'No referee report for this build.');
   const bg=jams||!n?'#e0115f':ones===n?'#14a05a':'#8a6d00';
   $('verdict').style.background=bg;$('verdict').textContent=txt;
 }
 function facts(D){
   const i=D.info,c=i.connect||{};
   const rows=[['Patent / origin',i.lineage],['Real LEGO parts',i.real_parts],['Custom (not LEGO)',(i.custom||[]).length?`${i.custom.length}, shown magenta`:'none'],
-   ['Connected pieces',c.components!=null?`${c.components}${c.components===1?' (one solid build)':' (falls apart)'}`:'?'],
+   ['Connected pieces',c.components==null?'not checked':`${c.components}${c.components===1?' (one solid build)':' (falls apart)'}`],
    ['Motor / hub / sensor',c.electronics_connected?Object.entries(c.electronics_connected).map(([k,v])=>`${k.replace('motor_','motor ')} ${v?'mounted':'loose'}`).join(', '):'?'],
    ['Moving links',i.links.slice(1).map(l=>`${l} (${i.link_parts[l]} parts)`).join(', ')||'none'],
-   ['Run',`${D.mot.balls} balls, seed ${D.mot.seed}, ${D.mot.frames.length} frames`]];
+   ['Run',D.mot?`${D.mot.balls} balls, seed ${D.mot.seed}, payload ${D.mot.payload||'P1'}, ${D.mot.frames.length} frames`:'not simulated']];
   $('facts').innerHTML=rows.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
 }
 function timeline(D){
+  $('tl').hidden=!D.mot;if(!D.mot)return;
   const span=D.dur-D.t0;
   $('bar').innerHTML=D.mot.commands_log.map(c=>`<div class="seg" style="left:${(c.t0-D.t0)/span*100}%;width:${Math.max(.4,(c.t1-c.t0)/span*100)}%;background:${COL[c.outcome]||'#888'}" title="${esc(c.outcome)}"></div>`).join('')+'<div class="ph" id="ph"></div>';
   drawTq();
 }
 function drawTq(){
-  const D=cur;if(!D)return;const svg=$('tq'),w=svg.clientWidth||600,h=70;svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+  const D=cur;if(!D||!D.mot)return;const svg=$('tq'),w=svg.clientWidth||600,h=70;svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
   const f=D.mot.frames,span=D.dur-D.t0,lim=6.19,top=Math.max(lim*1.4,...f.map(x=>x.tau));
   const y=v=>h-4-(v/top)*(h-10);
   const pts=f.map(x=>`${((x.t-D.t0)/span*w).toFixed(1)},${y(x.tau).toFixed(1)}`).join(' ');
@@ -261,18 +281,37 @@ function drawTq(){
 }
 const tqro=new ResizeObserver(drawTq);tqro.observe($('tq'));
 
-function picks(){
-  $('picks').innerHTML=DESIGNS.map(d=>`<button data-id="${d.id}" aria-pressed="false"><span class="dot" id="dot-${d.id}" style="background:#5b6680"></span>${esc(d.label)}</button>`).join('');
+function status(r){
+  if(r.static)return ['Not simulated','#5b6680'];
+  const o=r.run;
+  if(o.jam)return [`Jams: ${o.jam} of ${o.n} commands`,'#e0115f'];
+  if(o.double)return [`Gives two balls: ${o.double} of ${o.n}`,'#b07800'];
+  if(o.n&&o.one===o.n)return [`One ball every time: ${o.one} of ${o.n}`,'#14a05a'];
+  return [`${o.one} of ${o.n} exactly one`,'#b07800'];
+}
+function gallery(){
+  const groups=[...new Set(DESIGNS.map(d=>d.group))];
+  const clean=DESIGNS.filter(d=>!d.static&&d.run.n&&d.run.one===d.run.n).length;
+  const solid=DESIGNS.filter(d=>d.self_contained).length;
+  const best=Math.max(0,...DESIGNS.map(d=>d.gates_passed||0));
+  $('headline').textContent=`${DESIGNS.length} builds so far: ${clean} dispense cleanly in simulation, `+(best<10?`none passes all 10 checks (best ${best})`:'and at least one passes all 10 checks');
+  const sub={'Reference designs':'The hand-made baseline the evolved designs have to beat.','Gen-0 patent designs':'First designs bred from the patent forage, built from real LDraw parts only.','Referee test machines':'Machines built to test the referee itself, including ones made to fail.','Earlier builds':'From the FORGE run, before the breeder.'};
+  $('gallery').innerHTML=groups.map(g=>`<h2>${esc(g)}</h2><p class="gsub">${esc(sub[g]||'')}</p><div class="grid">`+DESIGNS.filter(d=>d.group===g).map(d=>{const [st,col]=status(d);
+    const pieces=d.components==null?'connections not checked':d.components!==1?`falls apart (${d.components} pieces)`:d.self_contained?'one solid build':'one piece, not self-contained';
+    return `<a class="card" href="#${esc(d.id)}"><img class="pic" src="data/thumbs/${esc(d.id)}.jpg" alt="${esc(d.title)}, rendered from its LDraw parts" loading="lazy" onerror="this.removeAttribute('src')"><div class="body"><h3>${esc(d.title)}</h3><span class="chip" style="background:${col}">${esc(st)}</span><p>${esc(d.species)}</p><p class="stats">${esc(d.real_parts)} real parts · ${d.custom?esc(d.custom)+' custom':'0 custom'} · ${esc(pieces)}${d.gates_passed!=null?` · ${esc(d.gates_passed)}/10 checks`:''}</p></div></a>`}).join('')+'</div>').join('')+`<p class="gsub" style="margin-top:18px">${solid} of ${DESIGNS.length} builds are one connected structure of real parts with the motor, hub and sensor mounted.</p>`;
 }
 async function show(id){
-  document.querySelectorAll('#picks button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id));
+  $('gallery').hidden=true;$('viewer').hidden=false;size();
+  const meta=DESIGNS.find(d=>d.id===id);$('bkname').textContent=meta?meta.title:id;
   let D;
   try{D=await load(id)}catch(e){$('load').hidden=false;$('load').textContent='Could not load this design: '+e.message;return}
   if(cur)simRoot.remove(cur.root);
   cur=D;simRoot.add(D.root);t=D.t0;playing=true;$('play').textContent='Pause';
   $('name').textContent=D.info.title;$('species').textContent=D.info.species;
   verdict(D);facts(D);$('gates').innerHTML=gatesHTML(D.info);$('gnote').textContent='Tap a check to read why.';timeline(D);
-  const c=D.mot.commands_log,dot=$('dot-'+id);if(dot)dot.style.background=c.some(x=>x.outcome==='jam')?'#e0115f':c.every(x=>x.outcome==='one')?'#14a05a':'#e0a400';
+  for(const b of ['play','restart','prevc','nextc','jamb'])$(b).disabled=!D.mot;
+  $('xray').checked=!!D.mot;applyXray();
+  window.scrollTo(0,0);
   applyXray();
   // frame the camera on the machine
   pose(D,D.t0);simRoot.updateMatrixWorld(true);
@@ -281,7 +320,10 @@ async function show(id){
   cam.near=r/200;cam.far=r*20;cam.updateProjectionMatrix();
   D.box=b;applyCut();
   $('load').hidden=true;
-  if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);
+}
+function home(){
+  playing=false;$('viewer').hidden=true;$('gallery').hidden=false;
+  if(location.hash)history.pushState(null,'',location.pathname);
 }
 function applyXray(){
   if(!cur)return;const on=$('xray').checked;
@@ -298,7 +340,7 @@ function applyCut(){
 }
 
 // ---------- controls
-$('picks').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.id)});
+$('back').onclick=home;
 $('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'Pause':'Play';last=performance.now()};
 $('restart').onclick=()=>{if(cur){t=cur.t0;playing=true;$('play').textContent='Pause'}};
 $('xray').onchange=applyXray;$('cut').oninput=applyCut;
@@ -314,10 +356,12 @@ $('nextc').onclick=()=>{if(!cur)return;const c=cur.mot.commands_log,i=c.findInde
 $('prevc').onclick=()=>{if(!cur)return;const c=cur.mot.commands_log;let i=-1;c.forEach((x,k)=>{if(x.t0<t-0.3)i=k});t=i>=0?c[i].t0:cur.t0};
 $('jamb').onclick=()=>{if(!cur)return;const j=cur.mot.commands_log.find(x=>x.outcome==='jam');if(j){t=j.t0;playing=true;$('play').textContent='Pause'}else{$('gnote').textContent='This run has no jam.'}};
 $('gates').addEventListener('click',e=>{const b=e.target.closest('.gate');if(!b||!cur)return;const g=cur.info.gates?.[b.dataset.g];$('gnote').textContent=`${b.dataset.g} ${g?.status||'NOT RUN'}: ${g?.why||'not run for this design yet'}`});
-addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(DESIGNS.some(d=>d.id===id))show(id)});
+function route(){const id=location.hash.slice(1);if(DESIGNS.some(d=>d.id===id))show(id);else{$('viewer').hidden=true;$('gallery').hidden=false}}
+addEventListener('hashchange',route);addEventListener('popstate',route);
 
 // ---------- loop
 function hud(a){
+  if(!a){$('hud').innerHTML='<b>Shown still</b>not simulated';$('flag').hidden=true;return}
   const D=cur,c=D.mot.commands_log;const k=c.findIndex(x=>t>=x.t0&&t<=x.t1);
   const out=a.S.filter(s=>s===1).length,inPlay=a.S.filter(s=>s===0).length;
   const fail=(D.mot.failures||[]).find(f=>Math.abs(f.t-t)<1.2);
@@ -330,18 +374,18 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function tick(now){
   requestAnimationFrame(tick);
   const dt=Math.min(.1,(now-last)/1000);last=now;
-  if(cur){
-    if(playing&&!drag){t+=dt*(+$('speed').value);if(t>cur.dur){t=cur.dur;playing=false;$('play').textContent='Play'}}
+  if(cur&&!$('viewer').hidden){
+    if(playing&&!drag&&cur.mot){t+=dt*(+$('speed').value);if(t>cur.dur){t=cur.dur;playing=false;$('play').textContent='Play'}}
     const a=pose(cur,t);hud(a);
     const span=cur.dur-cur.t0,fx=(t-cur.t0)/span;
     const ph=$('ph');if(ph)ph.style.left=`calc(${fx*100}% - 1px)`;
-    const tp=$('tqp');if(tp){const w=$('tq').clientWidth;tp.setAttribute('x1',fx*w);tp.setAttribute('x2',fx*w)}
+    const tp=$('tqp');if(tp&&cur.mot){const w=$('tq').clientWidth;tp.setAttribute('x1',fx*w);tp.setAttribute('x2',fx*w)}
     oc.autoRotate=$('spin').checked&&!reduce;oc.autoRotateSpeed=1.2;
   }
   oc.update();R.render(S,cam);
 }
-picks();size();requestAnimationFrame(tick);
-const first=location.hash.slice(1);show(DESIGNS.some(d=>d.id===first)?first:'refwheel');
+size();requestAnimationFrame(tick);
+fetch('data/builds.json').then(r=>r.json()).then(b=>{DESIGNS=b;gallery();route()}).catch(e=>{$('gallery').textContent='Could not load the list of builds: '+e.message});
 }
 </script>
 </body>

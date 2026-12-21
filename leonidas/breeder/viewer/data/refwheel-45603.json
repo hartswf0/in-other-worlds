@@ -1,0 +1,219 @@
+{
+ "id": "refwheel-45603",
+ "title": "Pocket wheel, first motor",
+ "species": "The same pocket wheel on the earlier motor model (45603, with rotation sensor)",
+ "lineage": "reference design, before the 21980 rule",
+ "note": "",
+ "links": [
+  "ref_wheel",
+  "rotor"
+ ],
+ "link_rest_T": {
+  "ref_wheel": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "rotor": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    0.0352000008
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ "link_parts": {
+  "ref_wheel": 108,
+  "rotor": 1
+ },
+ "static": false,
+ "real_parts": 109,
+ "custom": [
+  {
+   "name": "rotor_disc_custom",
+   "bbox_mm": [
+    [
+     -40.0,
+     -40.0,
+     36.0
+    ],
+    [
+     40.0,
+     40.0,
+     55.2
+    ]
+   ],
+   "link": 1,
+   "bounds_world_m": [
+    [
+     -0.04,
+     -0.04,
+     0.036000000037
+    ],
+    [
+     0.04,
+     0.04,
+     0.055200000799999996
+    ]
+   ]
+  },
+  {
+   "name": "collar_custom",
+   "bbox_mm": [
+    [
+     -48.0,
+     -48.0,
+     52.0
+    ],
+    [
+     48.0,
+     48.0,
+     55.2
+    ]
+   ],
+   "link": 0,
+   "bounds_world_m": [
+    [
+     -0.048,
+     -0.048,
+     0.052
+    ],
+    [
+     0.048,
+     0.048,
+     0.0552
+    ]
+   ]
+  }
+ ],
+ "unassigned_parts": 0,
+ "markers": {
+  "hopper": [
+   [
+    -0.046,
+    -0.046,
+    0.06
+   ],
+   [
+    0.046,
+    0.046,
+    0.112
+   ]
+  ],
+  "outlet": [
+   [
+    0.016,
+    -0.016,
+    0.00320000005
+   ],
+   [
+    0.048,
+    0.016,
+    0.0299999993
+   ]
+  ]
+ },
+ "gates": {
+  "G1": {
+   "status": "PROVISIONAL",
+   "why": "0 jams in 711; rule-of-three bound 0.0042 (S3 needs <= 0.002)"
+  },
+  "G2": {
+   "status": "FAIL",
+   "why": "692/711 exactly one; zeros 19, doubles 0, jams 0"
+  },
+  "G3": {
+   "status": "FAIL",
+   "why": "fill test held 141; stranded per seed [15, 1, 13, 1, 3]; ends ['stranded (consecutive EMPTY replies)']"
+  },
+  "G4": {
+   "status": "FAIL",
+   "why": "peak 18.00, p99 9.06, RMS(motor on) 2.48 N cm; 0.3835 s at the torque limit. Advisory (loads.md stall 13.8): peak <= 6.90 NOT met, RMS <= 3.45 met"
+  },
+  "G5": {
+   "status": "FAIL",
+   "why": "worst axle drive: radial peak (5 ms mean) 21.1956 N, raw substep peak 98.145 N, p99.9 20.0842 N, p99 4.2809 N; no gears declared (META['gears']). Limit source: forage/loads.md 'Flat radial cap (if the referee cannot compute overhang) <= 14 N' (DERIVED from a SNIPPET ABS strength; 1-stud overhang ASSUMED); FITNESS default was 20 N ASSUMED"
+  },
+  "G6": {
+   "status": "PROVISIONAL",
+   "why": "max ball-part penetration 0.3643 mm (sampled every 10 ms control tick)"
+  },
+  "G7": {
+   "status": "FAIL",
+   "why": "legality 0.994; unknown LDraw IDs ['45603']; LDraw bbox mismatches 0; custom parts 2 (collar_custom, rotor_disc_custom); undeclared custom []"
+  },
+  "G8": {
+   "status": "PASS",
+   "why": "all gated scenarios answered correctly (informative: transient pass)"
+  },
+  "G9": {
+   "status": "FAIL",
+   "why": "open loop: 612/714 exactly one, zeros 66, doubles 36, jams 0"
+  },
+  "G10": {
+   "status": "FAIL",
+   "why": "0/7 classes pass; not run: ['P2', 'P3', 'P4', 'P5', 'P6', 'P7']"
+  }
+ },
+ "gates_passed": 3,
+ "connect": {
+  "parts": 109,
+  "custom_parts": 2,
+  "components": 4,
+  "largest_component": 106,
+  "self_contained": false,
+  "electronics_connected": {
+   "motor_21980": false,
+   "hub": false,
+   "sensor": false
+  },
+  "floating": [
+   "3705 (Technic Axle  4) at [0.0, -98.0, 0.0]",
+   "3031 (Plate  4 x  4) at [80.0, -148.0, 0.0]",
+   "45 (Tile  1 x  2 with Ball) at [0.0, -28.0, 0.0]"
+  ]
+ },
+ "motor": null,
+ "group": "Reference designs",
+ "order": 2
+}

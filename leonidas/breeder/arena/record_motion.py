@@ -67,10 +67,11 @@ def main():
     ap.add_argument("--commands", type=int, default=20)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--fps", type=float, default=30.0)
+    ap.add_argument("--payload", default="P1", help="payload class (FITNESS G10), e.g. P2")
     a = ap.parse_args()
     machine = json.load(open(a.machine))
     cfg = sim2.motor_for(sim2.cfg_v2(), machine.get("META"))
-    ep = Rec(machine, cfg, seed=a.seed, n_balls=a.balls, kind="screen", ctrl="closed", payload="P1")
+    ep = Rec(machine, cfg, seed=a.seed, n_balls=a.balls, kind="screen", ctrl="closed", payload=a.payload)
     links = list(machine["links"].keys())
     ep.setup_rec(a.fps, links)
     # mark each command's start / end (wrap whichever command method this machine's controller uses)
@@ -91,7 +92,8 @@ def main():
         rest[ln] = machine["links"][ln].get("world_T")
     out = {
         "machine": os.path.abspath(a.machine),
-        "rung": "R3 simulation (referee sim2.Episode2, S1 screen, closed loop, P1), not a build",
+        "rung": f"R3 simulation (referee sim2.Episode2, S1 screen, closed loop, {a.payload}), not a build",
+        "payload": a.payload,
         "seed": a.seed, "balls": a.balls, "commands": a.commands, "fps": a.fps,
         "links": [ln for ln, _ in ep.link_ids],
         "link_rest_T": rest,

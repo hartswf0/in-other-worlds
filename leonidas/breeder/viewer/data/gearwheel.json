@@ -1,0 +1,209 @@
+{
+ "id": "gearwheel",
+ "title": "Geared wheel",
+ "species": "Pocket wheel behind a gear stage, to test torque and tooth-load measurement",
+ "lineage": "referee test fixture",
+ "note": "",
+ "links": [
+  "gear_wheel",
+  "motor_out",
+  "rotor"
+ ],
+ "link_rest_T": {
+  "gear_wheel": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "motor_out": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    -0.016
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    0.016
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "rotor": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    0.0352000008
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ "link_parts": {
+  "gear_wheel": 108,
+  "motor_out": 2,
+  "rotor": 2
+ },
+ "static": false,
+ "real_parts": 112,
+ "custom": [
+  {
+   "name": "rotor_disc_custom",
+   "bbox_mm": [
+    [
+     -40.0,
+     -40.0,
+     36.0
+    ],
+    [
+     40.0,
+     40.0,
+     55.2
+    ]
+   ],
+   "link": 2,
+   "bounds_world_m": [
+    [
+     -0.04,
+     -0.04,
+     0.036000000037
+    ],
+    [
+     0.04,
+     0.04,
+     0.055200000799999996
+    ]
+   ]
+  },
+  {
+   "name": "collar_custom",
+   "bbox_mm": [
+    [
+     -48.0,
+     -48.0,
+     52.0
+    ],
+    [
+     48.0,
+     48.0,
+     55.2
+    ]
+   ],
+   "link": 0,
+   "bounds_world_m": [
+    [
+     -0.048,
+     -0.048,
+     0.052
+    ],
+    [
+     0.048,
+     0.048,
+     0.0552
+    ]
+   ]
+  }
+ ],
+ "unassigned_parts": 0,
+ "markers": {
+  "hopper": [
+   [
+    -0.046,
+    -0.046,
+    0.06
+   ],
+   [
+    0.046,
+    0.046,
+    0.112
+   ]
+  ],
+  "outlet": [
+   [
+    0.016,
+    -0.016,
+    0.00320000005
+   ],
+   [
+    0.048,
+    0.016,
+    0.0299999993
+   ]
+  ]
+ },
+ "gates": null,
+ "gates_passed": null,
+ "connect": {
+  "parts": 112,
+  "custom_parts": 2,
+  "components": 6,
+  "largest_component": 106,
+  "self_contained": false,
+  "electronics_connected": {
+   "motor_21980": false,
+   "hub": false,
+   "sensor": false
+  },
+  "floating": [
+   "3704 (Technic Axle  2) at [-40.0, -60.0, 0.0]",
+   "3647 (Technic Gear  8 Tooth) at [-40.0, -60.0, 0.0]",
+   "3705 (Technic Axle  4) at [0.0, -98.0, 0.0]",
+   "3648b (Technic Gear 24 Tooth with Single Axle Hole) at [0.0, -59.6, 0.0]",
+   "3031 (Plate  4 x  4) at [80.0, -148.0, 0.0]",
+   "45 (Tile  1 x  2 with Ball) at [-60.0, -28.0, 0.0]"
+  ]
+ },
+ "motor": null,
+ "group": "Referee test machines",
+ "order": 9
+}

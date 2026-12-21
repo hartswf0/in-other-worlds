@@ -66,18 +66,47 @@ def main():
     ap.add_argument("--species", default="")
     ap.add_argument("--lineage", default="")
     ap.add_argument("--note", default="")
+    ap.add_argument("--group", default="")
+    ap.add_argument("--order", type=int, default=0)
     a = ap.parse_args()
     out_dir = os.path.join(HERE, "data")
     os.makedirs(out_dir, exist_ok=True)
-    machine = json.load(open(a.machine))
+    static = a.machine == "-"          # no referee machine: one fixed link, no motion
+    machine = json.load(open(a.machine)) if not static else {"links": {"static": {"parts": [], "world_T": None}}}
+    ldraw_in = a.trace.lower().endswith((".mpd", ".ldr"))   # an LDraw file given directly (e.g. FORGE's model)
+    con_auto = None
     with tempfile.TemporaryDirectory() as td:
         mpd = os.path.join(td, "named.mpd")
-        subprocess.run([sys.executable, os.path.join(ARENA, "to_ldraw.py"), a.trace, mpd, "--names"], check=True,
-                       stdout=subprocess.DEVNULL)
+        if ldraw_in:
+            open(mpd, "w").write(open(a.trace).read())
+        else:
+            subprocess.run([sys.executable, os.path.join(ARENA, "to_ldraw.py"), a.trace, mpd, "--names"], check=True,
+                           stdout=subprocess.DEVNULL)
         lines = open(mpd).read().splitlines()
+        if not a.connect:   # no saved connect.py result: compute it on this LDraw
+            cj = os.path.join(td, "connect.json")
+            subprocess.run([sys.executable, os.path.join(ARENA, "connect.py"), mpd, "--json", cj],
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            if os.path.exists(cj):
+                con_auto = json.load(open(cj))
+    if ldraw_in:   # keep the file's own sections; its first FILE becomes link_0.ldr
+        secs, cur = [], None
+        for ln in lines:
+            if ln.startswith("0 FILE "):
+                cur = [ln[7:].strip(), []]
+                secs.append(cur)
+            elif ln.startswith("0 NOFILE"):
+                cur = None
+            elif cur is not None:
+                cur[1].append(ln)
+        if not secs:
+            secs = [["main", lines]]
+        by_name = [(f"p{i}", l) for i, l in enumerate(x for x in secs[0][1] if x.startswith("1 "))]
+        customs = []
     # part name -> LDraw line ; custom comments
-    by_name, customs, pending = [], [], None   # list: the trace may repeat a part name
-    for ln in lines:
+    else:
+        by_name, customs, pending = [], [], None   # list: the trace may repeat a part name
+    for ln in ([] if ldraw_in else lines):
         if ln.startswith("0 // part "):
             pending = ln[len("0 // part "):].strip()
         elif ln.startswith("1 ") and pending:
@@ -101,7 +130,7 @@ def main():
     link_lines = {i: [] for i in range(len(links))}
     unassigned = 0
     for name, l in by_name:
-        li = part_link.get(name)
+        li = 0 if static else part_link.get(name)
         if li is None:   # the referee may have renamed a repeated name with a suffix
             li = next((v for k, v in part_link.items() if k.startswith(name)), None)
         if li is None:
@@ -115,9 +144,20 @@ def main():
         body.append(f"1 16 0 0 0 1 0 0 0 1 0 0 0 1 link_{i}.ldr")
     body.append("0 NOFILE")
     all_refs = []
-    for i in range(len(links)):
-        body += [f"0 FILE link_{i}.ldr", f"0 link {links[i]}", f"0 Name: link_{i}.ldr"] + link_lines[i] + ["0 NOFILE"]
-        all_refs += refs("\n".join(link_lines[i]))
+    own = set()
+    if ldraw_in:
+        body += [f"0 FILE link_0.ldr", "0 Name: link_0.ldr"] + secs[0][1] + ["0 NOFILE"]
+        all_refs += refs("\n".join(secs[0][1]))
+        for nm, sl in secs[1:]:
+            body += [f"0 FILE {nm}"] + sl + ["0 NOFILE"]
+            own.add(nm.replace("\\", "/").lower())
+            all_refs += refs("\n".join(sl))
+        all_refs = [r for r in all_refs if r.replace("\\", "/").lower() not in own]
+        real = sum(1 for nm_l in all_refs)
+    else:
+        for i in range(len(links)):
+            body += [f"0 FILE link_{i}.ldr", f"0 link {links[i]}", f"0 Name: link_{i}.ldr"] + link_lines[i] + ["0 NOFILE"]
+            all_refs += refs("\n".join(link_lines[i]))
     lib = Library(DEFAULT_LIB)
     for key, text in pack(lib, all_refs):
         # three.js LDrawLoader looks up s/... as parts/s/... and 48/... as p/48/...
@@ -132,18 +172,20 @@ def main():
     if rep:
         v = rep.get("verdict", rep)
         gates = {k: {"status": g.get("status"), "why": g.get("why")} for k, g in (v.get("gates") or {}).items()}
-    con = json.load(open(a.connect)) if a.connect and os.path.exists(a.connect) else None
+    con = json.load(open(a.connect)) if a.connect and os.path.exists(a.connect) else con_auto
     info = {
         "id": a.id, "title": a.title, "species": a.species, "lineage": a.lineage, "note": a.note,
         "links": links,
         "link_rest_T": {ln: machine["links"][ln].get("world_T") for ln in links},
         "link_parts": {ln: len(link_lines[i]) for i, ln in enumerate(links)},
-        "real_parts": len(by_name), "custom": customs, "unassigned_parts": unassigned,
+        "static": static,
+        "real_parts": (con or {}).get("parts", len(by_name)) if ldraw_in else len(by_name), "custom": customs, "unassigned_parts": unassigned,
         "markers": machine.get("markers"),
         "gates": gates, "gates_passed": (rep or {}).get("verdict", {}).get("gates_passed") if rep else None,
         "connect": {k: con.get(k) for k in ("parts", "custom_parts", "components", "largest_component",
                                              "self_contained", "electronics_connected", "floating")} if con else None,
         "motor": machine.get("META", {}).get("motor"),
+        "group": a.group, "order": a.order,
     }
     json.dump(info, open(os.path.join(out_dir, f"{a.id}.json"), "w"), indent=1)
     print(json.dumps({"id": a.id, "links": len(links), "real_parts": len(by_name), "custom": len(customs),

@@ -1,0 +1,72 @@
+{
+ "id": "endstop",
+ "title": "End-stop probe",
+ "species": "Motor 21980 pushing a lever into a hard stop: the stall test rig",
+ "lineage": "referee test rig",
+ "note": "A motor test rig with no hopper; nothing to dispense, so it is shown still.",
+ "links": [
+  "static"
+ ],
+ "link_rest_T": {
+  "static": null
+ },
+ "link_parts": {
+  "static": 1
+ },
+ "static": true,
+ "real_parts": 1,
+ "custom": [
+  {
+   "name": "arm_custom",
+   "bbox_mm": [
+    [
+     -24.0,
+     12.0,
+     8.0
+    ],
+    [
+     -8.0,
+     20.0,
+     11.2
+    ]
+   ],
+   "link": 0
+  },
+  {
+   "name": "lever_custom",
+   "bbox_mm": [
+    [
+     0.0,
+     -4.0,
+     8.0
+    ],
+    [
+     24.0,
+     4.0,
+     11.2
+    ]
+   ],
+   "link": 0
+  }
+ ],
+ "unassigned_parts": 0,
+ "markers": null,
+ "gates": null,
+ "gates_passed": null,
+ "connect": {
+  "parts": 1,
+  "custom_parts": 2,
+  "components": 1,
+  "largest_component": 1,
+  "self_contained": false,
+  "electronics_connected": {
+   "motor_21980": false,
+   "hub": false,
+   "sensor": false
+  },
+  "floating": []
+ },
+ "motor": null,
+ "group": "Referee test machines",
+ "order": 10
+}

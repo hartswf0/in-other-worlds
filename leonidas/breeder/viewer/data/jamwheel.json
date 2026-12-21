@@ -1,0 +1,219 @@
+{
+ "id": "jamwheel",
+ "title": "Jam wheel (built to fail)",
+ "species": "A pocket wheel made to jam on purpose, to prove the referee catches jams",
+ "lineage": "referee test fixture",
+ "note": "",
+ "links": [
+  "ref_wheel",
+  "rotor"
+ ],
+ "link_rest_T": {
+  "ref_wheel": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "rotor": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    0.0352000008
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ "link_parts": {
+  "ref_wheel": 108,
+  "rotor": 1
+ },
+ "static": false,
+ "real_parts": 109,
+ "custom": [
+  {
+   "name": "rotor_disc_custom",
+   "bbox_mm": [
+    [
+     -40.0,
+     -40.0,
+     36.0
+    ],
+    [
+     40.0,
+     40.0,
+     45.6
+    ]
+   ],
+   "link": 1,
+   "bounds_world_m": [
+    [
+     -0.04,
+     -0.04,
+     0.036000000037
+    ],
+    [
+     0.04,
+     0.04,
+     0.0456000004
+    ]
+   ]
+  },
+  {
+   "name": "collar_custom",
+   "bbox_mm": [
+    [
+     -48.0,
+     -48.0,
+     42.4
+    ],
+    [
+     48.0,
+     48.0,
+     45.6
+    ]
+   ],
+   "link": 0,
+   "bounds_world_m": [
+    [
+     -0.048,
+     -0.048,
+     0.0424000015
+    ],
+    [
+     0.048,
+     0.048,
+     0.0456000016
+    ]
+   ]
+  }
+ ],
+ "unassigned_parts": 0,
+ "markers": {
+  "hopper": [
+   [
+    -0.046,
+    -0.046,
+    0.0504000015
+   ],
+   [
+    0.046,
+    0.046,
+    0.112
+   ]
+  ],
+  "outlet": [
+   [
+    0.016,
+    -0.016,
+    0.00320000005
+   ],
+   [
+    0.048,
+    0.016,
+    0.0299999993
+   ]
+  ]
+ },
+ "gates": {
+  "G1": {
+   "status": "FAIL",
+   "why": "3 unrecovered jam(s) in 3 dispense commands"
+  },
+  "G2": {
+   "status": "FAIL",
+   "why": "0/3 exactly one; zeros 0, doubles 0, jams 3"
+  },
+  "G3": {
+   "status": "PROVISIONAL",
+   "why": "fill test held 163; emptying is measured at S2/S3"
+  },
+  "G4": {
+   "status": "FAIL",
+   "why": "peak 18.00, p99 18.00, RMS(motor on) 12.29 N cm; 3.7985 s at the torque limit. Advisory (loads.md stall 13.8): peak <= 6.90 NOT met, RMS <= 3.45 NOT met"
+  },
+  "G5": {
+   "status": "FAIL",
+   "why": "worst axle drive: radial peak (5 ms mean) 16.052 N, raw substep peak 78.3099 N, p99.9 37.4372 N, p99 31.6533 N; no gears declared (META['gears']). Limit source: forage/loads.md 'Flat radial cap (if the referee cannot compute overhang) <= 14 N' (DERIVED from a SNIPPET ABS strength; 1-stud overhang ASSUMED); FITNESS default was 20 N ASSUMED"
+  },
+  "G6": {
+   "status": "PROVISIONAL",
+   "why": "max ball-part penetration 0.126 mm (sampled every 10 ms control tick)"
+  },
+  "G7": {
+   "status": "FAIL",
+   "why": "legality 0.994; unknown LDraw IDs ['45603']; LDraw bbox mismatches 0; custom parts 2 (collar_custom, rotor_disc_custom); undeclared custom []"
+  },
+  "G8": {
+   "status": "FAIL",
+   "why": "not run; no control program at /home/user/in-other-worlds/leonidas/breeder/arena/tests/jam_wheel_control.py"
+  },
+  "G9": {
+   "status": "NOT_RUN",
+   "why": "open-loop S2 not run (S2 not run)"
+  },
+  "G10": {
+   "status": "NOT_RUN",
+   "why": "0/7 classes pass; not run: ['P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7']"
+  }
+ },
+ "gates_passed": 2,
+ "connect": {
+  "parts": 109,
+  "custom_parts": 2,
+  "components": 4,
+  "largest_component": 106,
+  "self_contained": false,
+  "electronics_connected": {
+   "motor_21980": false,
+   "hub": false,
+   "sensor": false
+  },
+  "floating": [
+   "3705 (Technic Axle  4) at [0.0, -74.0, 0.0]",
+   "3031 (Plate  4 x  4) at [80.0, -124.0, 0.0]",
+   "45 (Tile  1 x  2 with Ball) at [0.0, -28.0, 0.0]"
+  ]
+ },
+ "motor": null,
+ "group": "Referee test machines",
+ "order": 8
+}
