@@ -3,24 +3,167 @@
  "title": "FORGE first fight",
  "species": "One dispensing cycle: wheel, single-file feed and chute (hand-written LDraw, rev A)",
  "lineage": "FORGE run, before BREEDER",
- "note": "Hand-written LDraw from the FORGE run; never simulated.",
+ "note": "",
  "links": [
-  "static"
+  "first_fight",
+  "rotor"
  ],
  "link_rest_T": {
-  "static": null
+  "first_fight": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "rotor": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    0.006
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    0.0407999992
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
  },
  "link_parts": {
-  "static": 67
+  "first_fight": 63,
+  "rotor": 15
  },
- "static": true,
- "real_parts": 67,
+ "static": false,
+ "real_parts": 78,
  "custom": [],
  "unassigned_parts": 0,
- "markers": null,
- "gates": null,
- "gates_passed": null,
- "connect": null,
+ "markers": {
+  "hopper": [
+   [
+    0.008,
+    -0.004,
+    0.048
+   ],
+   [
+    0.032,
+    0.016,
+    0.140800003
+   ]
+  ],
+  "outlet": [
+   [
+    0.04,
+    -0.012,
+    0.00320000005
+   ],
+   [
+    0.088,
+    0.036,
+    0.0439999993
+   ]
+  ],
+  "throat": [
+   [
+    0.008,
+    -0.004,
+    0.048
+   ],
+   [
+    0.032,
+    0.016,
+    0.0528000002
+   ]
+  ]
+ },
+ "gates": {
+  "G1": {
+   "status": "PROVISIONAL",
+   "why": "0 jams in 5; rule-of-three bound 0.6000 (S3 needs <= 0.002)"
+  },
+  "G2": {
+   "status": "PROVISIONAL",
+   "why": "5/5 exactly one; zeros 0, doubles 0, jams 0; sample too small for the bound, point estimate used"
+  },
+  "G3": {
+   "status": "FAIL",
+   "why": "fill test held 5; emptying is measured at S2/S3"
+  },
+  "G4": {
+   "status": "FAIL",
+   "why": "peak 9.63, p99 9.48, RMS(motor on) 5.92 N cm; 0.0 s at the torque limit. Advisory (loads.md stall 13.8): peak <= 6.90 NOT met, RMS <= 3.45 NOT met"
+  },
+  "G5": {
+   "status": "FAIL",
+   "why": "worst axle drive: radial peak (5 ms mean) 34.6169 N, raw substep peak 91.8586 N, p99.9 18.7955 N, p99 13.1063 N; no gears declared (META['gears']). Limit source: forage/loads.md 'Flat radial cap (if the referee cannot compute overhang) <= 14 N' (DERIVED from a SNIPPET ABS strength; 1-stud overhang ASSUMED); FITNESS default was 20 N ASSUMED"
+  },
+  "G6": {
+   "status": "FAIL",
+   "why": "max ball-part penetration 2.332 mm (sampled every 10 ms control tick)"
+  },
+  "G7": {
+   "status": "FAIL",
+   "why": "legality 0.9594; unknown LDraw IDs []; LDraw bbox mismatches 0; custom parts 0 (0 = full marks); undeclared custom []; self-contained: connect.py: 1 components, electronics {'motor_21980': False, 'hub': False, 'sensor': False}, 0 floating part(s); no real sensor (26912/37308/37316) at the outlet box (none in the build)"
+  },
+  "G8": {
+   "status": "PASS",
+   "why": "all gated scenarios answered correctly (informative: transient pass)"
+  },
+  "G9": {
+   "status": "NOT_RUN",
+   "why": "open-loop S2 not run (S2 not run)"
+  },
+  "G10": {
+   "status": "NOT_RUN",
+   "why": "0/7 classes pass; not run: ['P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7']"
+  }
+ },
+ "gates_passed": 3,
+ "connect": {
+  "parts": 78,
+  "custom_parts": 0,
+  "components": 1,
+  "largest_component": 78,
+  "self_contained": false,
+  "electronics_connected": {
+   "motor_21980": false,
+   "hub": false,
+   "sensor": false
+  },
+  "floating": []
+ },
  "motor": null,
  "group": "Earlier builds",
  "order": 11

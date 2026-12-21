@@ -3,23 +3,226 @@
  "title": "Compartment ring",
  "species": "Peripheral compartment ring outside a fixed wall with a tapering entry slot",
  "lineage": "US 5,603,429",
- "note": "Not simulated: the build falls apart into separate pieces, so it never reached the referee.",
+ "note": "",
  "links": [
-  "static"
+  "pat_s03a_pa2_compartment_ring_21980",
+  "compartment_ring",
+  "drive_train",
+  "home_pawl",
+  "shaft2_set"
  ],
  "link_rest_T": {
-  "static": null
+  "pat_s03a_pa2_compartment_ring_21980": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "compartment_ring": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    0.0928000031
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "drive_train": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    -0.056
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    0.0528000031
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "home_pawl": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.088
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    -0.016
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    0.0791999969
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "shaft2_set": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    -0.04
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    0.0528000031
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
  },
  "link_parts": {
-  "static": 838
+  "pat_s03a_pa2_compartment_ring_21980": 551,
+  "compartment_ring": 279,
+  "drive_train": 2,
+  "home_pawl": 3,
+  "shaft2_set": 3
  },
- "static": true,
+ "static": false,
  "real_parts": 838,
  "custom": [],
  "unassigned_parts": 0,
- "markers": null,
- "gates": null,
- "gates_passed": null,
+ "markers": {
+  "hopper": [
+   [
+    -0.044,
+    -0.044,
+    0.136
+   ],
+   [
+    0.044,
+    0.044,
+    0.2
+   ]
+  ],
+  "outlet": [
+   [
+    0.12,
+    0.016,
+    0.0928000031
+   ],
+   [
+    0.144,
+    0.04,
+    0.108800003
+   ]
+  ]
+ },
+ "gates": {
+  "G1": {
+   "status": "FAIL",
+   "why": "3 unrecovered jam(s) in 3 dispense commands"
+  },
+  "G2": {
+   "status": "FAIL",
+   "why": "0/3 exactly one; zeros 0, doubles 0, jams 3"
+  },
+  "G3": {
+   "status": "PROVISIONAL",
+   "why": "fill test held 180; emptying is measured at S2/S3"
+  },
+  "G4": {
+   "status": "PROVISIONAL",
+   "why": "peak 1.67, p99 1.67, RMS(motor on) 1.67 N cm; 18.3635 s at the torque limit. Motor 21980: stall 12.39 N cm from motor_21980.json (ASSUMED proxy model, not measured)"
+  },
+  "G5": {
+   "status": "FAIL",
+   "why": "worst axle ring: radial peak (5 ms mean) 100.1653 N, raw substep peak 140.5951 N, p99.9 91.7307 N, p99 27.276 N; tooth force peak 5.01 N. Limit source: forage/loads.md 'Flat radial cap (if the referee cannot compute overhang) <= 14 N' (DERIVED from a SNIPPET ABS strength; 1-stud overhang ASSUMED); FITNESS default was 20 N ASSUMED"
+  },
+  "G6": {
+   "status": "PROVISIONAL",
+   "why": "max ball-part penetration 0.238 mm (sampled every 10 ms control tick)"
+  },
+  "G7": {
+   "status": "FAIL",
+   "why": "legality 0.9942; unknown LDraw IDs []; LDraw bbox mismatches 0; custom parts 0 (0 = full marks); undeclared custom []; self-contained: connect.py: 53 components, electronics {'motor_21980': True, 'hub': False, 'sensor': True}, 60 floating part(s)"
+  },
+  "G8": {
+   "status": "FAIL",
+   "why": "not run; no control program at /home/user/in-other-worlds/leonidas/breeder/pop/pat/g0/pat-s03/a/control.py"
+  },
+  "G9": {
+   "status": "NOT_RUN",
+   "why": "open-loop S2 not run (S2 not run)"
+  },
+  "G10": {
+   "status": "NOT_RUN",
+   "why": "0/7 classes pass; not run: ['P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7']"
+  }
+ },
+ "gates_passed": 3,
  "connect": {
   "parts": 838,
   "custom_parts": 0,
@@ -94,7 +297,7 @@
    "3005 (Brick  1 x  1) at [-130.0, -352.0, -110.0]"
   ]
  },
- "motor": null,
+ "motor": "21980",
  "group": "Gen-0 patent designs",
  "order": 5
 }

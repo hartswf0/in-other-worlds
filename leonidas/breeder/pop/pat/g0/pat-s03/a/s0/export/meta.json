@@ -1,0 +1,384 @@
+{
+ "ok": true,
+ "candidate": "/home/user/in-other-worlds/leonidas/breeder/pop/pat/g0/pat-s03/a/candidate.py",
+ "sand3d_version": "1.8.0",
+ "glb": true,
+ "META": {
+  "name": "pat_s03a_pa2_compartment_ring_21980",
+  "species": "PA2 peripheral compartment ring outside a fixed wall with tapering entry slot (US 5,603,429)",
+  "motor": "21980",
+  "motor_part": "LEGO Powered Up / WeDo 2.0 Medium Motor (LDraw 21980)",
+  "hub_part": "Control+ Hub (LDraw 22127)",
+  "sensor_part": "Powered Up Colour Sensor (LDraw 37308)",
+  "payload_class": "P1",
+  "ball_diameter_mm": [
+   15.5,
+   16.5
+  ],
+  "hopper_capacity_claim": 150,
+  "gear_ratio": 9.0,
+  "pockets_per_rev": 12,
+  "index_method": "one_way_home",
+  "open_loop_duty": 50,
+  "run_duty": 50,
+  "open_loop_s": 0.54,
+  "open_loop_return_s": 0.39,
+  "attempt_s": 1.3,
+  "t_rev_s": 0.58,
+  "clutch_Ncm": 1.67,
+  "clutch": "76019",
+  "open_loop_s_by_class": {
+   "P1": 0.54,
+   "P2": 0.54,
+   "P3": 0.54,
+   "P4": 0.54,
+   "P5": 0.54,
+   "P6": 0.54,
+   "P7": 0.54
+  },
+  "open_loop_return_s_by_class": {
+   "P1": 0.39,
+   "P2": 0.39,
+   "P3": 0.39,
+   "P4": 0.39,
+   "P5": 0.39,
+   "P6": 0.39,
+   "P7": 0.39
+  },
+  "open_loop_s_by_class_if_ring_swapped": {
+   "P1": 0.54,
+   "P2": 0.36,
+   "P3": 0.81,
+   "P4": 0.41,
+   "P5": 0.54,
+   "P6": 0.54,
+   "P7": 0.65
+  },
+  "open_loop_return_s_by_class_if_ring_swapped": {
+   "P1": 0.39,
+   "P2": 0.26,
+   "P3": 0.58,
+   "P4": 0.29,
+   "P5": 0.39,
+   "P6": 0.39,
+   "P7": 0.46
+  },
+  "index_stop": {
+   "joint": "ring",
+   "pitch_deg": 30.0,
+   "blocks": "reverse",
+   "pawl_joint": "pawl",
+   "home_lug_deg": 0.0
+  },
+  "gears": [
+   {
+    "joint": "drive",
+    "teeth": 8
+   },
+   {
+    "joint": "shaft2",
+    "teeth": 24
+   },
+   {
+    "joint": "shaft2",
+    "teeth": 20
+   },
+   {
+    "joint": "ring",
+    "teeth": 60
+   }
+  ],
+  "control": "control.py",
+  "change_parts": {
+   "P1": null,
+   "P2": null,
+   "P3": null,
+   "P4": null,
+   "P5": null,
+   "P6": null,
+   "P7": null
+  },
+  "custom_parts": [],
+  "why_one": "One compartment holds one unit: each of the 12 compartments is bounded by two fingers (Brick 2x2 Round 3941, 25.4 mm apart at r 80) on the sides, the fixed wall (inside, outer face <= 75.9 mm), the outer housing (inside face >= 98 mm) and the roof annulus 22.4 mm above the rim floor, so two 16.5 mm balls cannot fit side by side, one behind the other or stacked. Units can only enter through the one entry slot; its lintel steps down from 32 mm to 12.8 mm above the platform through two Slope 45 2x1 Inverted 3665a, which cams any second, half-entered unit back onto the platform (US 5,603,429 FIG. 8C). Between the slot and the exit the wall closes the compartments (3.2 mm gap). EXACTLY ONE per command comes from the index, not from timing: the fingers continue two plates below the ring as index lugs, and the one-way home pawl (Technic Beam 3 x 0.5 6632, gravity, counterweighted, on a fixed Axle 3) lets a lug pass forward but stops it backward. Each command is dc(50) for 0.54 s (aims 1.4 pitch: the next full compartment crosses the exit and rolls its unit out), then dc(-50) for 0.39 s, which brings the following lug back onto the pawl and stalls there through the 76019 slip clutch (5 N cm). Any forward travel between 1.05 pitch (the lug has cleared the pawl) and 1.75 pitch (ASSUMED) ends at the same HOME, so a hub running 25 % slow or fast still advances exactly one compartment; the clutch, not the motor, limits the force on the pawl and any wedge.",
+  "evidence": {
+   "compartments outside a fixed wall, one tapering entry slot, exit slot downstream": "US 5,603,429 FIG. 1-2, 8A-8D",
+   "floors slope down and outward (here: 3.2 mm steps per 8 mm, 22 deg)": "US 5,603,429 text (floors 46)",
+   "slip clutch in the drive": "US 5,603,429 FIG. 3, 6 (62/64); 76019 '2,5-5 N.cm' (lego-movers.md card L9, snippet)",
+   "pile on the centre platform, not on the compartments": "US 4,470,519 FIG. 1-5; US 5,749,797 FIG. 1-4",
+   "one vend = drive to a home stop": "US 6,008,597; US 4,600,119 FIG. 1; US 9,980,463",
+   "part sizes": "LDraw library bboxes (forge/facts/tools/ldraw_bbox.py)",
+   "motor model, w_nom, pulses": "ASSUMED (arena/motor_21980.json is a sibling-motor proxy)",
+   "lug-past-pawl window 1.05..1.75 pitch": "ASSUMED (geometry on paper, not run)"
+  },
+  "arena_gap": "Lug-on-pawl contact, the 76019 slip clutch's slip-stick, gear-tooth contact and the turntable's own snap joint are part-on-part effects the arena does not simulate (ATLAS-patents.md section 8). A referee run without index_stop support sees a linear follower that nets about 0.4 pitch per command (0.54 s forward, 0.39 s back at the same speed) and fails G9 by drift; that measures the arena, not this count. The closed-loop runs (G1, G2) and the G8 mock are unaffected. The centre spindle (Axle 5 32073 from the ring's 4032a plates down to a Technic Beam 3 bearing) is a real journal but its main job in connect.py is to stand in for the turntable top-bottom snap, which connect.py cannot see.",
+  "notes": "Rung R3 at best: nothing is built or run here (static build checks only). Change parts: P names the compartment ring with its roofs, a sub-assembly of about 90 parts; the referee allows ONE part per class, so no change part is declared and every class runs on the P1 ring (the per-class ring pulses P gives are kept in *_if_ring_swapped). Roof at 22.4 mm above the rim floor (1.36 d_max; 1.16 d_max above step 1) instead of 17 mm: the nearest plate multiple that lets a unit step down off the platform under the roof edge. Lugs are two plates deep (P: one) so the pawl tip engages 4.4 mm with 2 mm clearance below the ring.",
+  "variant": "a",
+  "parts": [
+   {
+    "ldraw_id": "14769",
+    "count": 8
+   },
+   {
+    "ldraw_id": "18938",
+    "count": 1
+   },
+   {
+    "ldraw_id": "18939",
+    "count": 1
+   },
+   {
+    "ldraw_id": "21980",
+    "count": 1
+   },
+   {
+    "ldraw_id": "22127",
+    "count": 1
+   },
+   {
+    "ldraw_id": "2445",
+    "count": 18
+   },
+   {
+    "ldraw_id": "2456",
+    "count": 3
+   },
+   {
+    "ldraw_id": "3001",
+    "count": 4
+   },
+   {
+    "ldraw_id": "3003",
+    "count": 70
+   },
+   {
+    "ldraw_id": "3004",
+    "count": 132
+   },
+   {
+    "ldraw_id": "3005",
+    "count": 107
+   },
+   {
+    "ldraw_id": "3008",
+    "count": 10
+   },
+   {
+    "ldraw_id": "3009",
+    "count": 33
+   },
+   {
+    "ldraw_id": "3010",
+    "count": 12
+   },
+   {
+    "ldraw_id": "3020",
+    "count": 9
+   },
+   {
+    "ldraw_id": "3021",
+    "count": 24
+   },
+   {
+    "ldraw_id": "3022",
+    "count": 7
+   },
+   {
+    "ldraw_id": "3023",
+    "count": 78
+   },
+   {
+    "ldraw_id": "3024",
+    "count": 73
+   },
+   {
+    "ldraw_id": "3027",
+    "count": 8
+   },
+   {
+    "ldraw_id": "3028",
+    "count": 2
+   },
+   {
+    "ldraw_id": "3030",
+    "count": 1
+   },
+   {
+    "ldraw_id": "3032",
+    "count": 3
+   },
+   {
+    "ldraw_id": "3033",
+    "count": 1
+   },
+   {
+    "ldraw_id": "3034",
+    "count": 7
+   },
+   {
+    "ldraw_id": "3040b",
+    "count": 24
+   },
+   {
+    "ldraw_id": "3045",
+    "count": 4
+   },
+   {
+    "ldraw_id": "32062",
+    "count": 1
+   },
+   {
+    "ldraw_id": "32073",
+    "count": 1
+   },
+   {
+    "ldraw_id": "32269",
+    "count": 1
+   },
+   {
+    "ldraw_id": "32523",
+    "count": 2
+   },
+   {
+    "ldraw_id": "32524",
+    "count": 1
+   },
+   {
+    "ldraw_id": "32525",
+    "count": 1
+   },
+   {
+    "ldraw_id": "3460",
+    "count": 16
+   },
+   {
+    "ldraw_id": "3622",
+    "count": 9
+   },
+   {
+    "ldraw_id": "3623",
+    "count": 2
+   },
+   {
+    "ldraw_id": "3647",
+    "count": 1
+   },
+   {
+    "ldraw_id": "3665a",
+    "count": 1
+   },
+   {
+    "ldraw_id": "3666",
+    "count": 4
+   },
+   {
+    "ldraw_id": "3673",
+    "count": 13
+   },
+   {
+    "ldraw_id": "3700",
+    "count": 3
+   },
+   {
+    "ldraw_id": "3701",
+    "count": 5
+   },
+   {
+    "ldraw_id": "3702",
+    "count": 2
+   },
+   {
+    "ldraw_id": "3705",
+    "count": 1
+   },
+   {
+    "ldraw_id": "3710",
+    "count": 13
+   },
+   {
+    "ldraw_id": "3713",
+    "count": 1
+   },
+   {
+    "ldraw_id": "37308",
+    "count": 1
+   },
+   {
+    "ldraw_id": "3749",
+    "count": 4
+   },
+   {
+    "ldraw_id": "3795",
+    "count": 6
+   },
+   {
+    "ldraw_id": "3832",
+    "count": 2
+   },
+   {
+    "ldraw_id": "3941",
+    "count": 16
+   },
+   {
+    "ldraw_id": "3958",
+    "count": 4
+   },
+   {
+    "ldraw_id": "39789",
+    "count": 2
+   },
+   {
+    "ldraw_id": "4032a",
+    "count": 26
+   },
+   {
+    "ldraw_id": "41539",
+    "count": 1
+   },
+   {
+    "ldraw_id": "44375a",
+    "count": 1
+   },
+   {
+    "ldraw_id": "4477",
+    "count": 4
+   },
+   {
+    "ldraw_id": "4519",
+    "count": 3
+   },
+   {
+    "ldraw_id": "50451",
+    "count": 2
+   },
+   {
+    "ldraw_id": "60479",
+    "count": 14
+   },
+   {
+    "ldraw_id": "6141",
+    "count": 16
+   },
+   {
+    "ldraw_id": "6558",
+    "count": 2
+   },
+   {
+    "ldraw_id": "6632",
+    "count": 1
+   },
+   {
+    "ldraw_id": "76019",
+    "count": 1
+   },
+   {
+    "ldraw_id": "91405",
+    "count": 5
+   },
+   {
+    "ldraw_id": "92438",
+    "count": 7
+   }
+  ]
+ },
+ "build_seconds": 23.985
+}

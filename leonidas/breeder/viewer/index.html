@@ -76,7 +76,7 @@ footer{padding:12px clamp(16px,3vw,28px) 24px;font-size:13px;color:var(--mute);m
 <body>
 <header>
   <h1 id="headline">Every gumball dispenser build so far</h1>
-  <p id="lede">Each build is made of real LDraw LEGO parts. The ones with a run move exactly as the referee's physics simulation moved them: 40 balls and up to 20 dispense commands. Open a build to play it, see through it and cut it open.</p>
+  <p id="lede">Each build is made of real LDraw LEGO parts. Every build moves exactly as the referee's physics simulation moved it: up to 40 balls (as many as its hopper holds) and up to 20 dispense commands, or for the test rig, its pulse test. Open a build to play it, see through it and cut it open.</p>
 </header>
 <section id="gallery" aria-label="All builds"></section>
 <div id="viewer" hidden>
@@ -87,7 +87,7 @@ footer{padding:12px clamp(16px,3vw,28px) 24px;font-size:13px;color:var(--mute);m
     <div id="tl">
       <div id="bar" role="slider" aria-label="Time" tabindex="0"></div>
       <svg id="tq" aria-label="Motor torque over time"></svg>
-      <div class="legend"><span><i style="background:var(--ok)"></i>one ball out</span><span><i style="background:var(--warn)"></i>none / two out</span><span><i style="background:var(--bad)"></i>jam</span><span><i style="background:#5aa9ff"></i>motor torque</span><span><i style="background:var(--acc);height:2px"></i>torque limit (half of stall)</span></div>
+      <div class="legend"><span><i style="background:var(--ok)"></i>one ball out</span><span><i style="background:var(--warn)"></i>none / two out</span><span><i style="background:var(--bad)"></i>jam / missed stop</span><span><i style="background:#5aa9ff"></i>motor torque</span><span><i style="background:var(--acc);height:2px"></i>torque limit (half of stall)</span></div>
     </div>
   </div>
   <aside>
@@ -124,6 +124,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 function status(r){
   if(r.static)return ['Not simulated','#5b6680'];
   const o=r.run;
+  if(o.kind==='rig')return [`Test rig: ${o.home} of ${o.n} pulses reached the stop`,o.home===o.n&&o.n?'#14a05a':'#e0115f'];
   if(o.jam)return [`Jams: ${o.jam} of ${o.n} commands`,'#e0115f'];
   if(o.double)return [`Gives two balls: ${o.double} of ${o.n}`,'#b07800'];
   if(o.n&&o.one===o.n)return [`One ball every time: ${o.one} of ${o.n}`,'#14a05a'];
@@ -156,7 +157,7 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {LDrawLoader} from 'three/addons/loaders/LDrawLoader.js';
 {
 let DESIGNS=[];
-const COL={one:'#14a05a',zero:'#e0a400',double:'#e0a400',jam:'#e0115f'};
+const COL={one:'#14a05a',zero:'#e0a400',double:'#e0a400',jam:'#e0115f',home:'#14a05a',miss:'#e0115f'};
 const GC={PASS:'#14a05a',FAIL:'#e0115f',PROVISIONAL:'#8a6d00',NOT_RUN:'#5b6680'};
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -282,6 +283,7 @@ function gatesHTML(info){
 }
 function verdict(D){
   if(!D.mot){$('verdict').style.background='#5b6680';$('verdict').textContent=D.info.note||'Not simulated: shown still.';return}
+  if(D.mot.kind==='rig'){const c=D.mot.commands_log,h=c.filter(x=>x.outcome==='home').length;$('verdict').style.background=h===c.length&&c.length?'#14a05a':'#e0115f';$('verdict').textContent=`Test rig: ${h} of ${c.length} pulses reached the stop. `+(D.mot.rig_result||'');return}
   const c=D.mot.commands_log,n=c.length,ones=c.filter(x=>x.outcome==='one').length,jams=c.filter(x=>x.outcome==='jam').length;
   const passed=D.info.gates_passed;
   const dbl=c.filter(x=>x.outcome==='double').length,pl=D.mot.payload&&D.mot.payload!=='P1'?` (payload ${D.mot.payload})`:'';
@@ -378,9 +380,9 @@ function hud(a){
   const D=cur,c=D.mot.commands_log;const k=c.findIndex(x=>t>=x.t0&&t<=x.t1);
   const out=a.S.filter(s=>s===1).length,inPlay=a.S.filter(s=>s===0).length;
   const fail=(D.mot.failures||[]).find(f=>Math.abs(f.t-t)<1.2);
-  $('hud').innerHTML=`<b>${out} out</b>${inPlay} in the hopper · t = ${t.toFixed(1)} s<br>motor ${a.u>0?'forward':a.u<0?'reverse':'off'} ${Math.abs(a.u*100).toFixed(0)}% · torque ${a.tau.toFixed(2)} N·cm`;
+  $('hud').innerHTML=(D.mot.kind==='rig'?`<b>Test rig</b>t = ${t.toFixed(1)} s<br>`:`<b>${out} out</b>${inPlay} in the hopper · t = ${t.toFixed(1)} s<br>`)+`motor ${a.u>0?'forward':a.u<0?'reverse':'off'} ${Math.abs(a.u*100).toFixed(0)}% · torque ${a.tau.toFixed(2)} N·cm`;
   const fl=$('flag');
-  if(k>=0){const o=c[k].outcome;fl.hidden=false;fl.style.background=COL[o]||'#0008';fl.textContent=`Command ${k+1}: ${o==='one'?'one ball':o==='jam'?'JAM':o==='zero'?'no ball':o==='double'?'two balls':o}`+(fail&&o==='jam'&&fail.top_contact_pairs_N?.[0]?` — ${fail.top_contact_pairs_N[0][0]} stuck on ${fail.top_contact_pairs_N[0][1]}`:'')}
+  if(k>=0){const o=c[k].outcome;fl.hidden=false;fl.style.background=COL[o]||'#0008';fl.textContent=`${D.mot.kind==='rig'?'Pulse':'Command'} ${k+1}: ${o==='home'?'reached the stop':o==='miss'?'missed the stop':o==='one'?'one ball':o==='jam'?'JAM':o==='zero'?'no ball':o==='double'?'two balls':o}`+(fail&&o==='jam'&&fail.top_contact_pairs_N?.[0]?` — ${fail.top_contact_pairs_N[0][0]} stuck on ${fail.top_contact_pairs_N[0][1]}`:'')}
   else fl.hidden=true;
 }
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;

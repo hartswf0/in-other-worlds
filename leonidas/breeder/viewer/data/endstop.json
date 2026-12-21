@@ -3,17 +3,98 @@
  "title": "End-stop probe",
  "species": "Motor 21980 pushing a lever into a hard stop: the stall test rig",
  "lineage": "referee test rig",
- "note": "A motor test rig with no hopper; nothing to dispense, so it is shown still.",
+ "note": "",
  "links": [
-  "static"
+  "endstop_21980",
+  "arm_custom",
+  "lever_custom"
  ],
  "link_rest_T": {
-  "static": null
+  "endstop_21980": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "arm_custom": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    -0.008
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    0.016
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    0.008
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "lever_custom": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    0.008
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
  },
  "link_parts": {
-  "static": 1
+  "endstop_21980": 1,
+  "arm_custom": 0,
+  "lever_custom": 0
  },
- "static": true,
+ "static": false,
  "real_parts": 1,
  "custom": [
   {
@@ -30,7 +111,19 @@
      11.2
     ]
    ],
-   "link": 0
+   "link": 1,
+   "bounds_world_m": [
+    [
+     -0.024,
+     0.012,
+     0.008
+    ],
+    [
+     -0.008,
+     0.02,
+     0.01120000005
+    ]
+   ]
   },
   {
    "name": "lever_custom",
@@ -46,11 +139,48 @@
      11.2
     ]
    ],
-   "link": 0
+   "link": 2,
+   "bounds_world_m": [
+    [
+     0.0,
+     -0.004,
+     0.008
+    ],
+    [
+     0.024,
+     0.004,
+     0.01120000005
+    ]
+   ]
   }
  ],
  "unassigned_parts": 0,
- "markers": null,
+ "markers": {
+  "hopper": [
+   [
+    0.004,
+    -0.028,
+    0.03
+   ],
+   [
+    0.028,
+    -0.004,
+    0.054
+   ]
+  ],
+  "outlet": [
+   [
+    -0.032,
+    -0.032,
+    0.00320000005
+   ],
+   [
+    -0.016,
+    -0.016,
+    0.0112
+   ]
+  ]
+ },
  "gates": null,
  "gates_passed": null,
  "connect": {
@@ -66,7 +196,7 @@
   },
   "floating": []
  },
- "motor": null,
+ "motor": "21980",
  "group": "Referee test machines",
  "order": 10
 }

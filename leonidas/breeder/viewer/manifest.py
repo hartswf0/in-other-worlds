@@ -16,7 +16,8 @@ for f in glob.glob(os.path.join(HERE, "data", "*.json")):
         m = json.load(open(mp))
         c = [x["outcome"] for x in m["commands_log"]]
         out = {"n": len(c), "one": c.count("one"), "zero": c.count("zero"), "double": c.count("double"),
-               "jam": c.count("jam"), "payload": m.get("payload", "P1"), "end": m["summary"].get("end_reason")}
+               "jam": c.count("jam"), "payload": m.get("payload", "P1"), "end": (m.get("summary") or {}).get("end_reason"),
+               "kind": m.get("kind", "dispense"), "home": c.count("home"), "miss": c.count("miss")}
     con = i.get("connect") or {}
     rows.append({"id": i["id"], "title": i["title"], "species": i["species"], "lineage": i["lineage"],
                  "group": i.get("group"), "order": i.get("order", 99), "note": i.get("note"),
