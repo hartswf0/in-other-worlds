@@ -1,0 +1,876 @@
+{
+ "candidate": "/home/user/in-other-worlds/leonidas/breeder/arena/tests/jam_wheel.py",
+ "arena_version": "leonidas-arena-0.2 (FITNESS.md)",
+ "contract_sha256_16": "8ab11971b01c9d13",
+ "started": "2026-12-21T00:01:48",
+ "nonstandard_overrides": {
+  "seeds": 1,
+  "s1_commands": 5
+ },
+ "stages": {
+  "S1": {
+   "runs": [
+    {
+     "kind": "screen",
+     "ctrl": "closed",
+     "payload": "P1",
+     "seed": 0,
+     "balls_poured": 80,
+     "balls_loaded": 80,
+     "leaked_before_start": 0,
+     "spilled_at_fill": 0,
+     "commands_issued": 3,
+     "commands_counted": 3,
+     "extrapolated_zero_commands": 0,
+     "terminal_empty_excluded": 0,
+     "end_reason": "dead (consecutive unrecovered jams)",
+     "n_one": 0,
+     "n_zero": 0,
+     "n_double": 0,
+     "n_unrecovered_jam": 3,
+     "recovered_stalls": 0,
+     "commands_with_recovered_stall": 0,
+     "balls_dispensed": 0,
+     "balls_lost": 0,
+     "balls_remaining": 80,
+     "stranded": null,
+     "command_seconds": 19.84,
+     "max_penetration_mm": 0.0952,
+     "max_penetration_pair": [
+      "ball6",
+      "rotor_disc_custom",
+      17.52
+     ],
+     "max_ball_ball_penetration_mm": 0.1686,
+     "penetration_events": [],
+     "torque": {
+      "stall_Ncm": 18.0,
+      "peak_Ncm": 18.0,
+      "p99_Ncm": 18.0,
+      "rms_motor_on_Ncm": 12.293,
+      "rms_all_command_time_Ncm": 11.716,
+      "seconds_at_limit": 3.7985,
+      "seconds_motor_on": 18.02,
+      "samples": 39680,
+      "sample_dt_s": 0.0005,
+      "signal": "MjData.actuator_force[motor] (= qfrc_actuator on the drive dof), every physics substep"
+     },
+     "axles": [
+      {
+       "joint": "drive",
+       "body": "rotor",
+       "ratio_to_drive": 1.0,
+       "radial_peak_raw_N": 78.3099,
+       "radial_peak_raw_t_s": 12.67,
+       "radial_peak_N": 16.052,
+       "radial_peak_filter": "max of the 5.0 ms moving mean (single-substep solver spikes removed)",
+       "radial_p999_N": 37.4372,
+       "radial_p99_N": 31.6533,
+       "radial_rms_N": 9.8291,
+       "axial_peak_N": 16.9274,
+       "bending_peak_Nmm": 1094.1,
+       "bending_p99_Nmm": 418.461
+      }
+     ],
+     "tooth_torque_Nm": {
+      "peak": 0.18,
+      "p99": 0.18
+     },
+     "friction": 0.4564,
+     "ball_d_mm_range": [
+      15.503,
+      16.488
+     ],
+     "throat_mm": [
+      32.0,
+      0.0,
+      50.4
+     ],
+     "throat_source": "fallback: outlet centre x,y at the hopper-box floor z",
+     "run_speed_dps": 180.0,
+     "sim_seconds": 21.35,
+     "wall_seconds": 47.52,
+     "n_unrecovered_jam_by_timeout": 3,
+     "per_command": [
+      {
+       "cmd": 0,
+       "outcome": "jam",
+       "reply": "JAM",
+       "balls": 0,
+       "duration": 6.62,
+       "stalls": 3,
+       "lost": 0,
+       "t_first": null,
+       "jam_by_timeout": true
+      },
+      {
+       "cmd": 1,
+       "outcome": "jam",
+       "reply": "JAM",
+       "balls": 0,
+       "duration": 6.6,
+       "stalls": 3,
+       "lost": 0,
+       "t_first": null,
+       "jam_by_timeout": true
+      },
+      {
+       "cmd": 2,
+       "outcome": "jam",
+       "reply": "JAM",
+       "balls": 0,
+       "duration": 6.62,
+       "stalls": 3,
+       "lost": 0,
+       "t_first": null,
+       "jam_by_timeout": true
+      }
+     ],
+     "traces_file": "traces/S1_closed_P1_seed0.json",
+     "n_failure_traces": 5,
+     "failure_kinds": {
+      "load_peak": 1,
+      "torque_peak": 1,
+      "unrecovered_jam": 3
+     },
+     "stage": "S1",
+     "ok": true,
+     "job_wall_seconds": 47.58
+    }
+   ],
+   "spec": {
+    "balls": 80,
+    "commands": 60,
+    "seeds": 2,
+    "kind": "screen"
+   },
+   "wall_seconds": 47.61,
+   "jobs": 1,
+   "jobs_main": 1
+  }
+ },
+ "wall_seconds": {
+  "load": 0.0,
+  "static_G7_G8": 0.0,
+  "S1": 47.61,
+  "total": 47.89
+ },
+ "config": {
+  "contract": "breeder/FITNESS.md",
+  "timestep": 0.0005,
+  "solref": [
+   0.001,
+   1.0
+  ],
+  "solver": "solver=\"CG\"",
+  "fill_solver": "solver=\"CG\"",
+  "control_dt": 0.01,
+  "ball_d_mm": [
+   15.5,
+   16.5
+  ],
+  "size_jitter": 0.0,
+  "ball_density": 1200.0,
+  "friction_range": [
+   0.3,
+   0.6
+  ],
+  "part_jitter_mm": 0.2,
+  "cmd_timeout": 6.0,
+  "jam_s": 0.5,
+  "reverse_s": 0.3,
+  "max_retries": 3,
+  "stall_speed_frac": 0.2,
+  "settle_after": 0.6,
+  "initial_settle": 1.5,
+  "fill_settle": 2.5,
+  "pen_fail_mm": 0.5,
+  "speed_kp": 0.5,
+  "speed_ki": 5.0,
+  "record_fps": 30,
+  "park_delay": 0.3,
+  "fill_max_balls": 320,
+  "stranded_zero_streak": 3,
+  "s1_abort_zero_streak": 5,
+  "dead_jam_streak": 3,
+  "trace_max_per_run": 40,
+  "clip_seconds": 2.0,
+  "motor": {
+   "tau_stall": 0.18,
+   "omega0": 19.373154697137057,
+   "friction": 0.0,
+   "damping": 0.0,
+   "armature": 0.000301,
+   "source": "FITNESS.md: stall 18 N cm, 185 rpm (ASSUMED, search snippets); armature from motor.json (cited)"
+  },
+  "solimp": [
+   0.99,
+   0.999,
+   0.001,
+   0.5,
+   2
+  ],
+  "n_balls": 60,
+  "commands": 20,
+  "abort_after_stuck": 3
+ },
+ "META": {
+  "name": "jam_wheel",
+  "ball_diameter_mm": [
+   15.5,
+   16.5
+  ],
+  "hopper_capacity_claim": 100,
+  "gear_ratio": 1.0,
+  "motor_part": "LEGO SPIKE Medium Angular Motor 45603 (body dims ASSUMED)",
+  "pockets_per_rev": 4,
+  "open_loop_deg": 90.0,
+  "run_speed_dps": 180.0,
+  "parts": [
+   {
+    "ldraw_id": "3003",
+    "count": 12
+   },
+   {
+    "ldraw_id": "3008",
+    "count": 32
+   },
+   {
+    "ldraw_id": "3009",
+    "count": 16
+   },
+   {
+    "ldraw_id": "3010",
+    "count": 22
+   },
+   {
+    "ldraw_id": "3020",
+    "count": 4
+   },
+   {
+    "ldraw_id": "3023",
+    "count": 4
+   },
+   {
+    "ldraw_id": "3031",
+    "count": 1
+   },
+   {
+    "ldraw_id": "3034",
+    "count": 4
+   },
+   {
+    "ldraw_id": "3460",
+    "count": 2
+   },
+   {
+    "ldraw_id": "3666",
+    "count": 2
+   },
+   {
+    "ldraw_id": "3705",
+    "count": 1
+   },
+   {
+    "ldraw_id": "3795",
+    "count": 4
+   },
+   {
+    "ldraw_id": "41539",
+    "count": 4
+   },
+   {
+    "ldraw_id": "45603",
+    "count": 1
+   },
+   {
+    "ldraw_id": "collar_custom",
+    "count": 1
+   },
+   {
+    "ldraw_id": "rotor_disc_custom",
+    "count": 1
+   }
+  ],
+  "notes": "harness test: rotor 9.6 mm thick, expected to jam"
+ },
+ "static": {
+  "legality": {
+   "legality": 0.994,
+   "parts": 111,
+   "dims_on_lattice": 1.0,
+   "xy_on_lattice": 1.0,
+   "z_on_lattice": 0.982,
+   "ldraw_id_fraction": 0.982,
+   "ldraw_dims_match_fraction_of_ided": 0.9908,
+   "ldraw_mismatches": [],
+   "unknown_ids": [
+    "45603"
+   ],
+   "joints": [
+    {
+     "joint": "drive",
+     "origin_mm": [
+      0.0,
+      0.0,
+      35.2
+     ],
+     "xy_on_4mm": true,
+     "z_on_0.8mm": true
+    }
+   ],
+   "worst_parts": [
+    {
+     "part": "collar_custom",
+     "score": 0.833,
+     "dims": 1.0,
+     "xy": 1.0,
+     "z": 0.5,
+     "extent_mm": [
+      96.0,
+      96.0,
+      3.2
+     ],
+     "centre_mm": [
+      0.0,
+      0.0,
+      44.0
+     ]
+    },
+    {
+     "part": "axle4_3705",
+     "score": 0.833,
+     "dims": 1.0,
+     "xy": 1.0,
+     "z": 0.5,
+     "extent_mm": [
+      4.8,
+      4.8,
+      32.0
+     ],
+     "centre_mm": [
+      0.0,
+      0.0,
+      -5.6
+     ]
+    },
+    {
+     "part": "rotor_disc_custom",
+     "score": 0.833,
+     "dims": 1.0,
+     "xy": 1.0,
+     "z": 0.5,
+     "extent_mm": [
+      80.0,
+      80.0,
+      9.6
+     ],
+     "centre_mm": [
+      0.0,
+      0.0,
+      5.6
+     ]
+    },
+    {
+     "part": "guard_plate4x4_3031",
+     "score": 0.917,
+     "dims": 1.0,
+     "xy": 1.0,
+     "z": 0.75,
+     "extent_mm": [
+      32.0,
+      32.0,
+      3.2
+     ],
+     "centre_mm": [
+      32.0,
+      0.0,
+      48.0
+     ]
+    },
+    {
+     "part": "motor_body_45603",
+     "score": 0.917,
+     "dims": 1.0,
+     "xy": 1.0,
+     "z": 0.75,
+     "extent_mm": [
+      24.0,
+      40.0,
+      24.0
+     ],
+     "centre_mm": [
+      0.0,
+      0.0,
+      20.0
+     ]
+    },
+    {
+     "part": "base0_plate8x8_41539",
+     "score": 1.0,
+     "dims": 1.0,
+     "xy": 1.0,
+     "z": 1.0,
+     "extent_mm": [
+      64.0,
+      64.0,
+      3.2
+     ],
+     "centre_mm": [
+      -32.0,
+      -32.0,
+      1.6
+     ]
+    },
+    {
+     "part": "base1_plate8x8_41539",
+     "score": 1.0,
+     "dims": 1.0,
+     "xy": 1.0,
+     "z": 1.0,
+     "extent_mm": [
+      64.0,
+      64.0,
+      3.2
+     ],
+     "centre_mm": [
+      32.0,
+      -32.0,
+      1.6
+     ]
+    },
+    {
+     "part": "base2_plate8x8_41539",
+     "score": 1.0,
+     "dims": 1.0,
+     "xy": 1.0,
+     "z": 1.0,
+     "extent_mm": [
+      64.0,
+      64.0,
+      3.2
+     ],
+     "centre_mm": [
+      -32.0,
+      32.0,
+      1.6
+     ]
+    },
+    {
+     "part": "base3_plate8x8_41539",
+     "score": 1.0,
+     "dims": 1.0,
+     "xy": 1.0,
+     "z": 1.0,
+     "extent_mm": [
+      64.0,
+      64.0,
+      3.2
+     ],
+     "centre_mm": [
+      32.0,
+      32.0,
+      1.6
+     ]
+    },
+    {
+     "part": "col0c0_brick2x2_3003",
+     "score": 1.0,
+     "dims": 1.0,
+     "xy": 1.0,
+     "z": 1.0,
+     "extent_mm": [
+      16.0,
+      16.0,
+      9.6
+     ],
+     "centre_mm": [
+      -48.0,
+      -48.0,
+      8.0
+     ]
+    }
+   ]
+  },
+  "parts": 111,
+  "custom_parts": [
+   "collar_custom",
+   "rotor_disc_custom"
+  ],
+  "custom_undeclared": [],
+  "g8": {
+   "control": "/home/user/in-other-worlds/leonidas/breeder/arena/tests/jam_wheel_control.py",
+   "deg_per_ball": 90.0,
+   "scenarios": [],
+   "pass": false,
+   "reason": "no control program at /home/user/in-other-worlds/leonidas/breeder/arena/tests/jam_wheel_control.py",
+   "wall_seconds": 0.0
+  }
+ },
+ "errors": [],
+ "fill_estimate": {
+  "hopper_box_cm3": 521.4,
+  "packing_fraction_assumed": 0.58,
+  "estimate": 141
+ },
+ "fill": {
+  "poured": 187,
+  "held_level_full": 163,
+  "heaped_above_rim": 12,
+  "fell_out": 12,
+  "reached_outlet": 0,
+  "max_ball_speed_end": 0.0099,
+  "sim_seconds": 2.5,
+  "wall_seconds": 11.16,
+  "max_penetration_mm": 0.126,
+  "ok": true,
+  "job_wall_seconds": 11.22
+ },
+ "verdict": {
+  "contract_sha256_16": "8ab11971b01c9d13",
+  "report_contract_sha256_16": "8ab11971b01c9d13",
+  "per_stage": {
+   "S1": {
+    "G1": {
+     "status": "FAIL",
+     "value": {
+      "unrecovered_jams": 3,
+      "n": 3,
+      "ub": 1.0
+     },
+     "limit": "0 jams, >= 1500 dispenses",
+     "why": "3 unrecovered jam(s) in 3 dispense commands"
+    },
+    "G2": {
+     "status": "FAIL",
+     "value": {
+      "wilson_lb": 0.0,
+      "rate": 0.0,
+      "n": 3,
+      "zeros": 0,
+      "doubles": 0,
+      "jams": 3
+     },
+     "limit": "Wilson lb >= 0.99",
+     "why": "0/3 exactly one; zeros 0, doubles 0, jams 3"
+    },
+    "G3": {
+     "status": "PROVISIONAL",
+     "value": {
+      "fill_held": 163
+     },
+     "limit": "fill >= 150",
+     "why": "fill test held 163; emptying is measured at S2/S3"
+    },
+    "G4": {
+     "status": "FAIL",
+     "value": {
+      "peak_Ncm": 18.0,
+      "p99_Ncm": 18.0,
+      "rms_motor_on_Ncm": 12.293,
+      "seconds_at_limit": 3.7985
+     },
+     "limit": "peak <= 9.0 N cm, RMS <= 4.5 N cm",
+     "why": "peak 18.00, p99 18.00, RMS(motor on) 12.29 N cm; 3.7985 s at the torque limit. Advisory (loads.md stall 13.8): peak <= 6.90 NOT met, RMS <= 3.45 NOT met"
+    },
+    "G5": {
+     "status": "FAIL",
+     "value": {
+      "radial_peak_N": 16.052,
+      "radial_peak_raw_N": 78.3099,
+      "radial_p99_N": 31.6533,
+      "radial_plus_tooth_peak_N": 16.052,
+      "axle": "drive",
+      "tooth_force_peak_N": null,
+      "bending_peak_Nmm_advisory": 1094.1
+     },
+     "limit": "radial (+ tooth) <= 14.0 N; tooth <= 10.0 N",
+     "why": "worst axle drive: radial peak (5 ms mean) 16.052 N, raw substep peak 78.3099 N, p99.9 37.4372 N, p99 31.6533 N; no gears declared (META['gears']). Limit source: forage/loads.md 'Flat radial cap (if the referee cannot compute overhang) <= 14 N' (DERIVED from a SNIPPET ABS strength; 1-stud overhang ASSUMED); FITNESS default was 20 N ASSUMED"
+    },
+    "G6": {
+     "status": "PROVISIONAL",
+     "value": {
+      "max_penetration_mm": 0.126
+     },
+     "limit": "<= 0.5 mm",
+     "why": "max ball-part penetration 0.126 mm (sampled every 10 ms control tick)"
+    },
+    "G7": {
+     "status": "FAIL",
+     "value": {
+      "legality": 0.994,
+      "unknown_ids": [
+       "45603"
+      ],
+      "mismatches": 0,
+      "custom_count": 2,
+      "undeclared": [],
+      "full_marks": false
+     },
+     "limit": "real LDraw IDs; customs declared; legality >= 0.95",
+     "why": "legality 0.994; unknown LDraw IDs ['45603']; LDraw bbox mismatches 0; custom parts 2 (collar_custom, rotor_disc_custom); undeclared custom []"
+    },
+    "G8": {
+     "status": "FAIL",
+     "value": {
+      "control": "/home/user/in-other-worlds/leonidas/breeder/arena/tests/jam_wheel_control.py"
+     },
+     "limit": "OK <emotion> n / EMPTY / JAM",
+     "why": "not run; no control program at /home/user/in-other-worlds/leonidas/breeder/arena/tests/jam_wheel_control.py"
+    },
+    "G9": {
+     "status": "NOT_RUN",
+     "value": null,
+     "limit": "open loop at S2",
+     "why": "open-loop S2 not run (S2 not run)"
+    },
+    "G10": {
+     "status": "NOT_RUN",
+     "value": {
+      "classes_passed": 0,
+      "classes_run": 0,
+      "classes": {
+       "P1": {
+        "status": "NOT_RUN"
+       },
+       "P2": {
+        "status": "NOT_RUN"
+       },
+       "P3": {
+        "status": "NOT_RUN"
+       },
+       "P4": {
+        "status": "NOT_RUN"
+       },
+       "P5": {
+        "status": "NOT_RUN"
+       },
+       "P6": {
+        "status": "NOT_RUN"
+       },
+       "P7": {
+        "status": "NOT_RUN"
+       }
+      }
+     },
+     "limit": "all 7 payload classes pass G1-G6 at S2",
+     "why": "0/7 classes pass; not run: ['P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7']"
+    }
+   }
+  },
+  "pooled": {
+   "S1": {
+    "seeds": [
+     0
+    ],
+    "dispense_attempts": 3,
+    "exactly_one": 0,
+    "zeros": 0,
+    "doubles": 0,
+    "unrecovered_jams": 3,
+    "recovered_stalls": 0,
+    "commands_with_recovered_stall": 0,
+    "balls_lost": 0,
+    "leaked_before_start": 0,
+    "exactly_one_rate": 0.0,
+    "wilson_lb": 0.0,
+    "jam_ub": 1.0,
+    "jam_ub_method": "Clopper-Pearson one-sided 95 %",
+    "throughput_per_min": 0.0,
+    "torque": {
+     "stall_Ncm": 18.0,
+     "peak_Ncm": 18.0,
+     "p99_Ncm": 18.0,
+     "rms_motor_on_Ncm": 12.293,
+     "rms_all_Ncm": 11.716,
+     "seconds_at_limit": 3.7985,
+     "margin": 0.0
+    },
+    "axles": [
+     {
+      "joint": "drive",
+      "ratio_to_drive": 1.0,
+      "radial_peak_N": 16.052,
+      "radial_peak_raw_N": 78.3099,
+      "radial_p999_N": 37.4372,
+      "radial_p99_N": 31.6533,
+      "axial_peak_N": 16.9274,
+      "bending_peak_Nmm": 1094.1,
+      "bending_p99_Nmm": 418.461,
+      "radial_plus_tooth_peak_N": 16.052
+     }
+    ],
+    "gears": [],
+    "max_penetration_mm": 0.126,
+    "stranded_max": null,
+    "stranded_per_seed": [],
+    "end_reasons": [
+     "dead (consecutive unrecovered jams)"
+    ],
+    "balls_loaded": [
+     80
+    ],
+    "sim_seconds": 21.35,
+    "wall_seconds_sum": 47.52
+   }
+  },
+  "stage_reached": "S1",
+  "gates": {
+   "G1": {
+    "status": "FAIL",
+    "value": {
+     "unrecovered_jams": 3,
+     "n": 3,
+     "ub": 1.0
+    },
+    "limit": "0 jams, >= 1500 dispenses",
+    "why": "3 unrecovered jam(s) in 3 dispense commands"
+   },
+   "G2": {
+    "status": "FAIL",
+    "value": {
+     "wilson_lb": 0.0,
+     "rate": 0.0,
+     "n": 3,
+     "zeros": 0,
+     "doubles": 0,
+     "jams": 3
+    },
+    "limit": "Wilson lb >= 0.99",
+    "why": "0/3 exactly one; zeros 0, doubles 0, jams 3"
+   },
+   "G3": {
+    "status": "PROVISIONAL",
+    "value": {
+     "fill_held": 163
+    },
+    "limit": "fill >= 150",
+    "why": "fill test held 163; emptying is measured at S2/S3"
+   },
+   "G4": {
+    "status": "FAIL",
+    "value": {
+     "peak_Ncm": 18.0,
+     "p99_Ncm": 18.0,
+     "rms_motor_on_Ncm": 12.293,
+     "seconds_at_limit": 3.7985
+    },
+    "limit": "peak <= 9.0 N cm, RMS <= 4.5 N cm",
+    "why": "peak 18.00, p99 18.00, RMS(motor on) 12.29 N cm; 3.7985 s at the torque limit. Advisory (loads.md stall 13.8): peak <= 6.90 NOT met, RMS <= 3.45 NOT met"
+   },
+   "G5": {
+    "status": "FAIL",
+    "value": {
+     "radial_peak_N": 16.052,
+     "radial_peak_raw_N": 78.3099,
+     "radial_p99_N": 31.6533,
+     "radial_plus_tooth_peak_N": 16.052,
+     "axle": "drive",
+     "tooth_force_peak_N": null,
+     "bending_peak_Nmm_advisory": 1094.1
+    },
+    "limit": "radial (+ tooth) <= 14.0 N; tooth <= 10.0 N",
+    "why": "worst axle drive: radial peak (5 ms mean) 16.052 N, raw substep peak 78.3099 N, p99.9 37.4372 N, p99 31.6533 N; no gears declared (META['gears']). Limit source: forage/loads.md 'Flat radial cap (if the referee cannot compute overhang) <= 14 N' (DERIVED from a SNIPPET ABS strength; 1-stud overhang ASSUMED); FITNESS default was 20 N ASSUMED"
+   },
+   "G6": {
+    "status": "PROVISIONAL",
+    "value": {
+     "max_penetration_mm": 0.126
+    },
+    "limit": "<= 0.5 mm",
+    "why": "max ball-part penetration 0.126 mm (sampled every 10 ms control tick)"
+   },
+   "G7": {
+    "status": "FAIL",
+    "value": {
+     "legality": 0.994,
+     "unknown_ids": [
+      "45603"
+     ],
+     "mismatches": 0,
+     "custom_count": 2,
+     "undeclared": [],
+     "full_marks": false
+    },
+    "limit": "real LDraw IDs; customs declared; legality >= 0.95",
+    "why": "legality 0.994; unknown LDraw IDs ['45603']; LDraw bbox mismatches 0; custom parts 2 (collar_custom, rotor_disc_custom); undeclared custom []"
+   },
+   "G8": {
+    "status": "FAIL",
+    "value": {
+     "control": "/home/user/in-other-worlds/leonidas/breeder/arena/tests/jam_wheel_control.py"
+    },
+    "limit": "OK <emotion> n / EMPTY / JAM",
+    "why": "not run; no control program at /home/user/in-other-worlds/leonidas/breeder/arena/tests/jam_wheel_control.py"
+   },
+   "G9": {
+    "status": "NOT_RUN",
+    "value": null,
+    "limit": "open loop at S2",
+    "why": "open-loop S2 not run (S2 not run)"
+   },
+   "G10": {
+    "status": "NOT_RUN",
+    "value": {
+     "classes_passed": 0,
+     "classes_run": 0,
+     "classes": {
+      "P1": {
+       "status": "NOT_RUN"
+      },
+      "P2": {
+       "status": "NOT_RUN"
+      },
+      "P3": {
+       "status": "NOT_RUN"
+      },
+      "P4": {
+       "status": "NOT_RUN"
+      },
+      "P5": {
+       "status": "NOT_RUN"
+      },
+      "P6": {
+       "status": "NOT_RUN"
+      },
+      "P7": {
+       "status": "NOT_RUN"
+      }
+     }
+    },
+    "limit": "all 7 payload classes pass G1-G6 at S2",
+    "why": "0/7 classes pass; not run: ['P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7']"
+   }
+  },
+  "gates_passed": 2,
+  "contract_met": false,
+  "stage_passed": {
+   "S1": false
+  },
+  "rank_items": {
+   "1_gates_passed": 2,
+   "1_stage_reached": "S1",
+   "1_G9_passed": false,
+   "1_payload_classes_passed": 0,
+   "2_jam_ub": 1.0,
+   "3_wilson_lb": 0.0,
+   "4_torque_margin": 0.0,
+   "5_throughput_per_min": 0.0,
+   "6_part_count": 111
+  },
+  "rank_key": [
+   -2,
+   -1,
+   0,
+   0,
+   1.0,
+   -0.0,
+   -0.0,
+   -0.0,
+   111
+  ]
+ },
+ "g9": {
+  "note": "S2 not run"
+ }
+}
