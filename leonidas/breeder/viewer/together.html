@@ -111,59 +111,143 @@ label.f{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mu
 }
 footer{max-width:1000px;margin:0 auto;padding:0 clamp(16px,4vw,40px) 30px;font-size:13px;color:var(--mute)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ---------- one-screen lobby for phones and kids */
+.scr{height:100dvh;display:flex;flex-direction:column;align-items:center;gap:clamp(8px,2vh,18px);padding:max(14px,env(safe-area-inset-top)) clamp(16px,5vw,40px) max(14px,env(safe-area-inset-bottom));overflow:hidden;max-width:720px;margin:0 auto;position:relative;text-align:center}
+.scr .back{position:absolute;left:14px;top:max(14px,env(safe-area-inset-top));width:44px;height:44px;border-radius:50%;background:var(--soft);display:grid;place-items:center;text-decoration:none;color:inherit;font-weight:700}
+.big{font:900 clamp(38px,11vw,72px)/.95 "Red Hat Display",sans-serif;margin:0;letter-spacing:-.02em}
+.lead{font-size:clamp(16px,4.4vw,20px);color:var(--mute);margin:0;max-width:30ch}
+.lead:empty{display:none}
+.fine{font-size:11.5px;color:var(--mute);margin:0;max-width:60ch}
+.fine:empty{display:none}
+.two{display:flex;flex-direction:column;gap:12px;width:100%;max-width:440px}
+@media (min-width:700px){.two{flex-direction:row;max-width:none}}
+.mega{flex:1;width:100%;max-width:440px;min-height:clamp(64px,10vh,96px);border-radius:22px;flex-direction:column;gap:2px;box-shadow:0 5px 0 #0002;transition:transform .08s}
+.mega b{font:900 clamp(22px,6vw,28px)/1.1 "Red Hat Display",sans-serif}
+.mega small{font:500 14px "Red Hat Text",sans-serif;opacity:.85}
+.mega:active,.modes button:active,.keys button:active,.count button:active{transform:translateY(3px) scale(.98);box-shadow:0 2px 0 #0002}
+.link{background:none;color:var(--blue);font-size:17px}
+.bar{display:flex;align-items:center;gap:12px;width:100%}
+.bar h2{font:900 clamp(22px,6vw,30px)/1.1 "Red Hat Display",sans-serif;margin:0;text-align:left;flex:1}
+.round{width:48px;height:48px;border-radius:50%;padding:0;flex:none}
+/* brick hero */
+.hero{position:relative;width:160px;height:clamp(90px,17vh,150px);flex:none}
+.hero i{position:absolute;left:50%;width:84px;height:30px;margin-left:-42px;border-radius:5px;background:var(--c);box-shadow:inset 0 -5px 0 #0002;animation:drop 6s cubic-bezier(.3,1.6,.6,1) infinite both}
+.hero i::before,.hero i::after{content:"";position:absolute;top:-8px;width:20px;height:9px;border-radius:4px 4px 0 0;background:var(--c);box-shadow:inset 0 -2px 0 #0001}
+.hero i::before{left:14px}.hero i::after{right:14px}
+.hero .b1{--c:#e3000b;bottom:0;animation-delay:0s}
+.hero .b2{--c:#0a5cd6;bottom:30px;margin-left:-30px;animation-delay:.5s}
+.hero .b3{--c:#ffcf00;bottom:60px;margin-left:-54px;animation-delay:1s}
+.hero .b4{--c:#13a05a;bottom:90px;animation-delay:1.5s}
+.hero .b5{--c:#ff7a1a;bottom:120px;width:44px;margin-left:-22px;animation-delay:2s}
+.hero .b5::after{display:none}.hero .b5::before{left:12px}
+@keyframes drop{0%{transform:translateY(-220px);opacity:0}8%{opacity:1}14%,82%{transform:none;opacity:1}92%,100%{transform:translateY(12px);opacity:0}}
+@media (max-height:640px){.hero{display:none}}
+/* pick */
+.carousel{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;width:calc(100% + 2*clamp(16px,5vw,40px));padding:6px clamp(16px,5vw,40px) 12px;flex:1;min-height:0;scrollbar-width:none}
+.carousel::-webkit-scrollbar{display:none}
+.carousel button{scroll-snap-align:center;flex:0 0 min(68vw,300px);flex-direction:column;justify-content:flex-start;padding:10px;border-radius:22px;background:var(--soft);border:4px solid transparent;gap:4px;min-height:0;height:100%;max-height:340px}
+.carousel button[aria-selected=true]{border-color:var(--blue);background:var(--callout)}
+.carousel img{width:100%;flex:1;min-height:0;object-fit:contain}
+.carousel b{font:900 18px/1.1 "Red Hat Display",sans-serif}
+.carousel small{font:500 13px "Red Hat Text",sans-serif;color:var(--mute)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.modes button{flex-direction:column;gap:0;min-height:clamp(70px,11vh,96px);border-radius:18px;border:3px solid transparent;padding:6px}
+.modes button[aria-pressed=true]{border-color:var(--blue);background:var(--callout)}
+.modes .ic{font-size:clamp(22px,5vh,30px);line-height:1}
+.modes b{font:900 16px "Red Hat Display",sans-serif}.modes small{font:500 12px "Red Hat Text",sans-serif;color:var(--mute)}
+.count{display:flex;align-items:center;gap:10px;font:700 17px "Red Hat Display",sans-serif}
+.count button{width:56px;height:56px;border-radius:50%;font:900 22px "Red Hat Display",sans-serif;padding:0}
+.count button[aria-pressed=true]{background:var(--blue);color:#fff}
+/* join */
+.digits{display:flex;gap:8px}
+.digits i{width:clamp(40px,12vw,58px);height:clamp(54px,15vw,72px);border-radius:14px;background:var(--soft);display:grid;place-items:center;font:900 clamp(28px,8vw,40px) "Red Hat Display",sans-serif;font-style:normal;border:3px solid transparent}
+.digits i.on{border-color:var(--blue);animation:pop .25s}
+.digits.bad{animation:shake .4s}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;max-width:340px;flex:1;min-height:0;max-height:360px}
+.keys button{font:900 clamp(22px,6vw,30px) "Red Hat Display",sans-serif;border-radius:18px;min-height:0;height:100%;box-shadow:0 4px 0 #0002}
+.near{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.near:empty{display:none}
+.near button{border-radius:999px;padding:6px 16px 6px 6px;min-height:56px;background:var(--callout);animation:pop .3s}
+.near .ava{width:44px;height:44px;border-width:5px;font-size:16px}
+/* party */
+.share{display:flex;gap:16px;align-items:center;justify-content:center;width:100%}
+.qr{background:#fff;border-radius:16px;padding:8px;width:clamp(120px,36vw,190px);aspect-ratio:1;flex:none;box-shadow:0 3px 12px #0002}
+.qr svg{display:block;width:100%;height:100%}
+.qr:empty{display:none}
+.code{display:flex;flex-direction:column;gap:6px;align-items:center}
+.code small{color:var(--mute);font-weight:700}
+.pin6{display:flex;gap:4px}
+.pin6 i{font:900 clamp(26px,7.5vw,40px)/1 "Red Hat Display",sans-serif;font-style:normal;background:var(--blue);color:#fff;border-radius:10px;padding:8px 0;width:clamp(28px,8vw,44px);text-align:center;animation:pop .4s both}
+.pin6 i:nth-child(3){margin-right:8px}
+.crewbig{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;flex:1;min-height:0;align-content:center}
+.crewbig .seat{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.crewbig .ava{width:clamp(58px,17vw,88px);height:clamp(58px,17vw,88px);border-width:clamp(6px,1.8vw,9px);font-size:clamp(20px,6vw,30px)}
+.crewbig .seat.empty .ava{border-style:dashed;opacity:.35}
+.crewbig .seat.new .ava{animation:pop .5s cubic-bezier(.3,1.8,.5,1)}
+.crewbig .nm{font:700 14px "Red Hat Display",sans-serif;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crewbig .nm input{width:100%;text-align:center;font:700 14px "Red Hat Display",sans-serif;border:2px solid var(--blue);border-radius:8px;padding:4px}
+.crewbig .role{font-size:12px;color:var(--mute)}
+.crewbig .me .ava{box-shadow:0 0 0 4px var(--bg),0 0 0 7px var(--ink)}
+.dots::after{content:"";animation:dots 1.4s steps(4) infinite}
+@keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.12);opacity:1}100%{transform:none}}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+.bounce{animation:bounce 1.2s ease-in-out infinite}
+@keyframes bounce{50%{transform:translateY(-8px)}}
+.scr .mega{flex:none}
+#intro{justify-content:center}
+@media (max-width:640px){.share{flex-direction:column;gap:10px}.qr{width:clamp(150px,44vw,210px)}.pin6 i{width:clamp(30px,9vw,44px);font-size:clamp(26px,8vw,38px)}}
+.crewbig .nm{white-space:normal;font-size:13px;line-height:1.15;text-align:center;overflow:visible}
+@media (max-height:700px){.qr{width:clamp(120px,30vh,170px)}.crewbig .ava{width:56px;height:56px;border-width:6px;font-size:20px}}
+@media(prefers-reduced-motion:reduce){.hero i,.pin6 i,.crewbig .seat.new .ava,.digits i.on,.bounce,.near button,.digits.bad{animation:none!important}}
 </style>
 </head>
 <body>
-<div id="lobby" class="wrap">
-  <p style="margin:0 0 10px"><a class="btn" href="index.html">← All builds</a></p>
-  <h1>Build together</h1>
-  <p>Two to four builders share one machine. Each gets bags and sub-assemblies (the rotor, the pinion) to build at the same time, then hands them over to be joined into the main build.</p>
-  <div class="cards">
-    <section class="card" aria-labelledby="h-start">
-      <h2 id="h-start">Start a party</h2>
-      <label class="f">Build<select id="buildSel"></select></label>
-      <label class="f">Your name<input id="nameIn" maxlength="16" placeholder="Builder 1" autocomplete="nickname"></label>
-      <button class="blue" id="startBtn">Start a party</button>
-    </section>
-    <section class="card" aria-labelledby="h-join">
-      <h2 id="h-join">Join a party</h2>
-      <label class="f">Party PIN<input id="pinIn" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="6 digits" autocomplete="off"></label>
-      <label class="f">Your name<input id="nameIn2" maxlength="16" placeholder="Builder 2" autocomplete="nickname"></label>
-      <button class="primary" id="joinBtn">Join</button>
-      <p class="err" id="joinErr"></p>
-    </section>
-    <section class="card" aria-labelledby="h-local">
-      <h2 id="h-local">One device, pass it round</h2>
-      <p class="note">Everyone plays on this screen. It tells you when to pass it on.</p>
-      <div class="row"><label class="f" style="flex:1">Builders<select id="localN"><option>2</option><option selected>3</option><option>4</option></select></label></div>
-      <button id="localBtn" style="background:var(--bg);border:2px solid var(--line)">Play on this device</button>
-    </section>
+<div id="intro" class="scr">
+  <a class="back" href="index.html" aria-label="All builds">←</a>
+  <div class="hero" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i></div>
+  <h1 class="big">Let’s build<br>together!</h1>
+  <p class="lead">Up to 4 friends, one machine. Everyone builds a part, then you snap them together.</p>
+  <div class="two">
+    <button class="mega blue" id="goStart"><b>Start a party</b><small>Get a code for your friends</small></button>
+    <button class="mega primary" id="goJoin"><b>Join a party</b><small>Scan or type the code</small></button>
   </div>
-  <p class="note" id="netNote" style="margin-top:16px"></p>
+  <button class="link" id="goLocal">One phone? Take turns →</button>
+  <p class="fine">Designs tested in a physics simulation only, not built. Steps made by a program. LDraw parts (CC BY 2.0), three.js (MIT). LEGO is a trademark of the LEGO Group, which has no part in this page.</p>
 </div>
 
-<div id="party" class="wrap" hidden>
-  <div class="pin"><small>Party PIN: others type this under “Join a party”</small><b id="pinShow">------</b></div>
-  <p class="note" id="netNote2" style="margin:12px 0"></p>
-  <div class="cards">
-    <section class="card">
-      <h2>Builders</h2>
-      <div class="seats" id="seats"></div>
-    </section>
-    <section class="card" id="hostCard">
-      <h2>Game</h2>
-      <label class="f">Build<select id="buildSel2"></select></label>
-      <div class="seg" role="group" aria-label="Mode"><button data-mode="together" aria-pressed="true">Build together</button><button data-mode="game" aria-pressed="false">Builders' game</button></div>
-      <p class="note" id="modeNote"></p>
-      <button class="primary" id="goBtn">Start</button>
-      <p class="err" id="goErr"></p>
-    </section>
-    <section class="card" id="guestCard" hidden>
-      <h2 id="guestH">Waiting for the host to start</h2>
-      <p class="note" id="guestP"></p>
-    </section>
+<div id="pick" class="scr" hidden>
+  <div class="bar"><button class="round" data-back aria-label="Back">←</button><h2>What shall we build?</h2></div>
+  <div class="carousel" id="carousel" role="listbox" aria-label="Machines"></div>
+  <div class="modes" role="group" aria-label="How to play">
+    <button data-m="together" aria-pressed="true"><span class="ic" aria-hidden="true">🧱</span><b>Build together</b><small>Everyone builds a part</small></button>
+    <button data-m="game" aria-pressed="false"><span class="ic" aria-hidden="true">📣</span><b>Builders’ game</b><small>One shouts, the others fetch</small></button>
   </div>
-  <p style="margin-top:16px"><button id="leaveBtn">Leave the party</button></p>
+  <div class="count" id="countRow" hidden><span>Builders</span><button data-n="2">2</button><button data-n="3" aria-pressed="true">3</button><button data-n="4">4</button></div>
+  <button class="mega blue" id="makeParty"><b>Make the party</b></button>
+</div>
+
+<div id="join" class="scr" hidden>
+  <div class="bar"><button class="round" data-back aria-label="Back">←</button><h2>Join a party</h2></div>
+  <div id="near" class="near"></div>
+  <p class="lead" id="joinLead">Type the party code</p>
+  <div class="digits" id="digits" aria-live="polite"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <p class="err" id="joinErr"></p>
+  <div class="keys" id="keys"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button><button>6</button><button>7</button><button>8</button><button>9</button><button data-k="paste" aria-label="Paste">📋</button><button>0</button><button data-k="del" aria-label="Delete">⌫</button></div>
+  <p class="fine">Or point your phone camera at the party’s QR code.</p>
+</div>
+
+<div id="party" class="scr" hidden>
+  <div class="bar"><button class="round" id="leaveBtn" aria-label="Leave the party">←</button><h2 id="partyT">Your party</h2></div>
+  <div class="share" id="shareBox">
+    <div class="qr" id="qr" aria-label="QR code to join"></div>
+    <div class="code"><small>Party code</small><div class="pin6" id="pinShow"></div><button class="primary" id="shareBtn">Send the link</button></div>
+  </div>
+  <div class="crewbig" id="seats"></div>
+  <p class="lead" id="partyMsg"></p>
+  <p class="fine" id="netNote2"></p>
+  <button class="mega primary" id="goBtn"><b>Let’s build!</b></button>
+  <p class="err" id="goErr"></p>
 </div>
 
 <div id="play" hidden>
@@ -197,7 +281,7 @@ footer{max-width:1000px;margin:0 auto;padding:0 clamp(16px,4vw,40px) 30px;font-s
   </div>
 </div>
 <canvas id="confetti" hidden></canvas>
-<footer id="foot">Instructions come from each design's parts list by a program and have not been checked by building. The designs were tested only in a physics simulation. Part shapes from the LDraw parts library (CC BY 2.0); 3D by three.js (MIT). LEGO is a trademark of the LEGO Group, which has no part in this page.</footer>
+<footer id="foot" hidden>Instructions come from each design's parts list by a program and have not been checked by building. The designs were tested only in a physics simulation. Part shapes from the LDraw parts library (CC BY 2.0); 3D by three.js (MIT). LEGO is a trademark of the LEGO Group, which has no part in this page.</footer>
 
 <script type="importmap">{"imports":{"three":"./lib/three/three.module.min.js","three/addons/":"./lib/three/addons/"}}</script>
 <script type="module" src="together.js"></script>

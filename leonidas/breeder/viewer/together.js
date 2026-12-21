@@ -1,6 +1,8 @@
+import qrcode from './lib/qrcode/qrcode.mjs';
 // together.js: Build Together (shared build, split into bags and sub-assemblies) and the builders' game
 // (Wittgenstein, Philosophical Investigations §2), for 1 to 4 builders.
 // Transport, in order: the Claude artifact "room" (everyone who has the page open in the Claude app),
+// else PeerJS (any phones: the free PeerJS server introduces them, then WebRTC phone to phone),
 // else BroadcastChannel (tabs in this browser only), or one device passed round.
 // Everything shared is ABSOLUTE state in each builder's presence; nothing depends on message history.
 import {THREE, loadKit, pages, stateAt, arrange, asmBox, modelBox, Stage, animateIn, partThumb, partName, callWord, inventory, asmOf, esc} from './kit.js';
@@ -24,9 +26,9 @@ let NET = null, PIN = '', LOCAL = null;   // LOCAL: {n, P:[presence per seat]}
 let BUILDS = [];
 const buildsReady = fetch('data/builds.json').then(r => r.json()).then(b => {
   BUILDS = b;
-  for (const sel of [$('buildSel'), $('buildSel2')]) sel.innerHTML = b.map(d => `<option value="${esc(d.id)}">${esc(d.title)} (${esc(d.pieces)} pieces)</option>`).join('');
   const want = location.hash.slice(1);
-  if (BUILDS.some(d => d.id === want)) $('buildSel').value = $('buildSel2').value = want;
+  PICK.build = BUILDS.some(d => d.id === want) ? want : (b[0] && b[0].id);
+  drawCarousel();
   return b;
 }).catch(() => []);
 
@@ -34,15 +36,8 @@ const buildsReady = fetch('data/builds.json').then(r => r.json()).then(b => {
 // The room capability may resolve late or to null: never block on it.
 let roomNS = null;
 const roomP = (async () => { try { return window.claude?.use ? await window.claude.use('room') : null; } catch { return null; } })();
-roomP.then(r => { roomNS = r; netNotes(); });
+roomP.then(r => { roomNS = r; if (r && !$('join').hidden) listParties(); });
 const timeout = (p, ms) => Promise.race([p, new Promise(ok => setTimeout(() => ok(null), ms))]);
-function netNotes() {
-  const t = roomNS ? 'Everyone who has this page open in the Claude app can join with the PIN, on any device.'
-    : 'On this site, Build together links tabs in this browser only. In the Claude app, everyone who opens the page can join. To play with people in the room, use “Play on this device” and pass it round.';
-  $('netNote').textContent = t;
-  if (NET) $('netNote2').textContent = NET.kind === 'room' ? 'Connected through the Claude app: other devices can join with this PIN.' : 'This PIN works in other tabs of this browser only (no server here). For several people, use one device and pass it round, or open the page in the Claude app.';
-}
-netNotes();
 
 class RoomNet {
   constructor(nr, onPeers) {
@@ -75,6 +70,53 @@ class BCNet {
   post() { this.ch.postMessage({id: myId, p: this.mine}); }
   emit() { this.cb([{id: myId, me: true, presence: this.mine}, ...[...this.peers].map(([id, v]) => ({id, me: false, presence: v.p}))]); }
   leave() { this.bye(); clearInterval(this.iv); removeEventListener('pagehide', this.bye); this.ch.close(); }
+}
+
+
+// PeerJS: phones find each other through the free PeerJS server, then talk directly (WebRTC). The host's
+// browser is the hub: it relays everyone's presence. ?peer=host:port points at another PeerJS server (tests).
+let peerLib = null;
+function loadPeer() {
+  if (window.Peer) return Promise.resolve(true);
+  return peerLib ||= new Promise(ok => { const s = document.createElement('script'); s.src = 'lib/peerjs/peerjs.min.js'; s.onload = () => ok(!!window.Peer); s.onerror = () => ok(false); document.head.append(s); });
+}
+function peerOpts() { const q = new URLSearchParams(location.search).get('peer'); if (q) { const [h, p] = q.split(':'); return {host: h, port: +p || 9000, path: '/', secure: false, debug: 0}; } return {debug: 0}; }
+const HUB = pin => 'gumball-bt-' + pin;
+class PeerNet {
+  static async open(pin, host) {
+    if (!await loadPeer()) return null;
+    return new Promise(ok => {
+      let done = false; const fin = v => { if (!done) { done = true; ok(v); } };
+      let pe; try { pe = host ? new Peer(HUB(pin), peerOpts()) : new Peer(peerOpts()); } catch { return fin(null); }
+      const t = setTimeout(() => { try { pe.destroy(); } catch {} fin(null); }, 8000);
+      pe.on('open', () => { clearTimeout(t); fin(new PeerNet(pe, pin, host)); });
+      pe.on('error', e => { if (!done) { clearTimeout(t); try { pe.destroy(); } catch {} fin(e && e.type === 'unavailable-id' ? 'taken' : null); } });
+    });
+  }
+  constructor(pe, pin, host) {
+    this.kind = 'peer'; this.pe = pe; this.host = host; this.mine = {}; this.peers = new Map(); this.conns = new Set(); this.cb = null; this.list = [];
+    if (host) {
+      pe.on('connection', c => {
+        c.on('open', () => { this.conns.add(c); this.push(); });
+        c.on('data', m => { if (m && typeof m.id === 'string' && m.id.length < 40 && m.p && typeof m.p === 'object') { this.peers.set(m.id, {p: m.p, c}); this.push(); } });
+        c.on('close', () => { this.conns.delete(c); for (const [id, v] of this.peers) if (v.c === c) this.peers.delete(id); this.push(); });
+      });
+      this.iv = setInterval(() => this.push(), 2500);
+    } else {
+      this.c = pe.connect(HUB(pin), {reliable: true});
+      this.c.on('open', () => this.send());
+      this.c.on('data', m => { if (m && Array.isArray(m.list)) { this.list = m.list.slice(0, 8); this.emit(); } });
+      this.c.on('close', () => { this.list = []; this.emit(); });
+      pe.on('error', e => { if (e && e.type === 'peer-unavailable') { this.nohost = true; this.emit(); } });
+      this.iv = setInterval(() => this.send(), 3000);
+    }
+  }
+  on(cb) { this.cb = cb; }
+  set(obj) { this.mine = obj; if (this.host) this.push(); else { this.send(); this.emit(); } }
+  send() { if (this.c && this.c.open) this.c.send({id: myId, p: this.mine}); }
+  push() { const list = [{id: myId, p: this.mine}, ...[...this.peers].map(([id, v]) => ({id, p: v.p}))]; for (const c of this.conns) if (c.open) c.send({list}); this.list = list; this.emit(); }
+  emit() { if (!this.cb) return; this.cb([{id: myId, me: true, presence: this.mine}, ...this.list.filter(x => x && x.id !== myId).map(x => ({id: String(x.id), me: false, presence: x.p}))]); }
+  leave() { clearInterval(this.iv); try { this.pe.destroy(); } catch {} }
 }
 
 // ---------------------------------------------------------------- shared state
@@ -148,100 +190,188 @@ function commit() {
 function schedule() { if (rq) return; const go = () => { rq = 0; render(); }; rq = document.hidden ? setTimeout(go, 30) : requestAnimationFrame(go); }
 function onPeers(list) { PEERS = list; schedule(); }
 
-// ---------------------------------------------------------------- lobby
+// ---------------------------------------------------------------- lobby: one screen at a time, no scrolling, big buttons
+const FUN = ['Rocket', 'Whale', 'Bee', 'Frog'];
+const funName = s => `${SEATS[s].n} ${FUN[s]}`;
+const PICK = {build: null, mode: 'together', n: 3, local: false};
+const SCREENS = ['intro', 'pick', 'join', 'party', 'play'];
+function screen(id) { for (const s of SCREENS) $(s).hidden = s !== id; }
 function newPin() { const a = new Uint32Array(1); crypto.getRandomValues(a); return String(100000 + a[0] % 900000); }
-async function connect(pin) {
-  PIN = pin;
-  const r = roomNS || await timeout(roomP, 4000);
-  if (r && r.join) {
-    try { const nr = await r.join('bt-' + pin); NET = new RoomNet(nr, onPeers); } catch { NET = null; }
-  }
+const joinLink = pin => location.origin + location.pathname + '#join/' + pin;
+
+async function connect(pin, host) {
+  PIN = pin; NET = null;
+  const r = roomNS || await timeout(roomP, 2500);
+  if (r && r.join) { try { const nr = await r.join('bt-' + pin); NET = new RoomNet(nr, onPeers); } catch { NET = null; } }
+  if (!NET) { const p = await PeerNet.open(pin, host); if (p === 'taken') return 'taken'; if (p) { NET = p; p.on(onPeers); } }
   if (!NET) NET = new BCNet(pin, onPeers);
-  netNotes();
+  return NET.kind;
 }
-$('startBtn').onclick = async () => {
-  $('startBtn').disabled = true;
-  await connect(newPin());
-  mine = {v: 1, pin: PIN, seat: 0, name: str($('nameIn').value, 16) || 'Builder 1', host: true, build: $('buildSel').value, mode: 'together', started: false, done: []};
-  $('buildSel2').value = mine.build;
-  joinedAt = Date.now(); showParty(); commit(); preload(mine.build);
+function netNotes() {
+  if (!NET || LOCAL) { $('netNote2').textContent = ''; return; }
+  $('netNote2').textContent = NET.kind === 'room' ? 'Connected in the Claude app: friends who open this page can tap Join and pick your party.'
+    : NET.kind === 'peer' ? 'Friends can join from any phone: scan the code or send the link. (Phones find each other through the free PeerJS service; the building itself goes phone to phone.)'
+    : 'No connection helper reached, so only other tabs in this browser can join. For friends in the room, go back and choose “One phone? Take turns”.';
+}
+
+// ---- intro
+$('goStart').onclick = () => { PICK.local = false; openPick(); };
+$('goJoin').onclick = () => { screen('join'); typed = ''; drawDigits(); $('joinErr').textContent = ''; listParties(); };
+$('goLocal').onclick = () => { PICK.local = true; openPick(); };
+document.querySelectorAll('[data-back]').forEach(b => b.onclick = () => screen('intro'));
+
+// ---- pick a machine
+function openPick() {
+  screen('pick');
+  $('countRow').hidden = !PICK.local;
+  $('makeParty').querySelector('b').textContent = PICK.local ? 'Start building' : 'Make the party';
+  const sel = $('carousel').querySelector('[aria-selected=true]'); if (sel) sel.scrollIntoView({inline: 'center', block: 'nearest'});
+}
+function drawCarousel() {
+  const c = $('carousel'); c.innerHTML = '';
+  for (const d of BUILDS) {
+    const b = document.createElement('button'); b.setAttribute('role', 'option'); b.dataset.id = d.id;
+    const im = document.createElement('img'); im.alt = ''; if (d.thumb) im.src = d.thumb;
+    b.append(im, el('b', d.title), el('small', `${d.pieces} pieces · ${d.steps} steps`));
+    b.onclick = () => { PICK.build = d.id; markPick(); preload(d.id); };
+    c.append(b);
+  }
+  markPick();
+}
+function markPick() { for (const b of $('carousel').children) b.setAttribute('aria-selected', b.dataset.id === PICK.build); }
+document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { PICK.mode = b.dataset.m; document.querySelectorAll('[data-m]').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+document.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { PICK.n = +b.dataset.n; document.querySelectorAll('[data-n]').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+$('makeParty').onclick = async () => {
+  const mk = $('makeParty'); mk.disabled = true;
+  try {
+    if (PICK.local) {   // one phone: straight into the build
+      PIN = 'local'; LOCAL = {n: PICK.n, P: []};
+      for (let s = 0; s < PICK.n; s++) LOCAL.P.push({v: 1, pin: PIN, seat: s, name: funName(s), host: s === 0, done: [], ...(s === 0 ? {build: PICK.build, mode: PICK.mode, started: false} : {})});
+      actor = 0; screen('party'); renderParty(); await start(); return;
+    }
+    mk.querySelector('b').textContent = 'Making your party…';
+    let k = 'taken';
+    for (let i = 0; i < 4 && k === 'taken'; i++) k = await connect(newPin(), true);
+    mine = {v: 1, pin: PIN, seat: 0, name: funName(0), host: true, build: PICK.build, mode: PICK.mode, started: false, done: []};
+    if (NET.kind === 'room') try { roomNS.presence({party: {pin: PIN, name: mine.name, build: PICK.build}}); } catch {}
+    joinedAt = Date.now(); screen('party'); netNotes(); drawShare(); commit(); preload(PICK.build);
+  } finally { mk.disabled = false; mk.querySelector('b').textContent = PICK.local ? 'Start building' : 'Make the party'; }
 };
-$('joinBtn').onclick = async () => {
-  const pin = $('pinIn').value.replace(/\D/g, '');
-  if (pin.length !== 6) { $('joinErr').textContent = 'A PIN has 6 digits.'; return; }
-  $('joinErr').textContent = ''; $('joinBtn').disabled = true;
-  await connect(pin);
-  mine = {v: 1, pin, seat: null, name: str($('nameIn2').value, 16), host: false, done: []};
-  joinedAt = Date.now(); showParty();
-  // listen a moment, then take the lowest free seat
+
+// ---- join: big number pad, or tap a party nearby (Claude app), or open a shared link
+let typed = '';
+function drawDigits() { [...$('digits').children].forEach((d, i) => { d.textContent = typed[i] || ''; d.classList.toggle('on', i === typed.length - 1); }); }
+function key(k) {
+  $('joinErr').textContent = '';
+  if (k === 'del') typed = typed.slice(0, -1); else if (/^\d$/.test(k) && typed.length < 6) typed += k;
+  drawDigits();
+  if (typed.length === 6) setTimeout(() => doJoin(typed), 250);
+}
+$('keys').onclick = async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.k === 'paste') { try { const t = (await navigator.clipboard.readText()).match(/\d{6}/); if (t) { typed = ''; for (const c of t[0]) key(c); } else $('joinErr').textContent = 'No code on the clipboard.'; } catch { $('joinErr').textContent = 'Paste is not allowed here: type the code.'; } return; }
+  key(b.dataset.k || b.textContent);
+};
+addEventListener('keydown', e => { if ($('join').hidden) return; if (/^\d$/.test(e.key)) key(e.key); if (e.key === 'Backspace') key('del'); });
+let partyWatch = null;
+function listParties() {
+  const box = $('near'); box.innerHTML = '';
+  if (!roomNS || partyWatch) return;
+  try {
+    partyWatch = roomNS.onPeers(ch => {
+      box.innerHTML = '';
+      for (const p of ch.peers || []) {
+        const pt = p.presence && p.presence.party; if (!pt || p.isMe || !/^\d{6}$/.test(String(pt.pin))) continue;
+        const b = document.createElement('button'); b.append(ava(0, str(pt.name, 16)), el('span', `Join ${str(pt.name, 16) || 'the'} party`));
+        b.onclick = () => doJoin(String(pt.pin)); box.append(b);
+      }
+      $('joinLead').textContent = box.children.length ? 'Tap a party, or type its code' : 'Type the party code';
+    }, () => {});
+  } catch {}
+}
+async function doJoin(pin) {
+  if (!$('party').hidden) return;
+  screen('party'); $('shareBox').hidden = true; $('goBtn').hidden = true; $('partyT').textContent = 'Joining…';
+  $('partyMsg').textContent = 'Looking for the party'; $('partyMsg').className = 'lead dots';
+  await connect(pin, false);
+  mine = {v: 1, pin, seat: null, name: '', host: false, done: []};
+  joinedAt = Date.now(); netNotes(); commit();
   setTimeout(pickSeat, 1500);
-};
+}
 function pickSeat() {
   derive();
+  if (mine.seat != null) return;
   const taken = new Set(Object.entries(G.roster).filter(([, r]) => !r.me).map(([s]) => +s));
   const s = [1, 2, 3].find(x => !taken.has(x));
-  if (s === undefined) { $('guestH').textContent = 'This party is full (4 builders).'; $('guestCard').hidden = false; return; }
-  mine.seat = s; if (!mine.name) mine.name = `Builder ${s + 1}`;
+  if (s === undefined) { $('partyMsg').textContent = 'This party is full (4 builders).'; $('partyMsg').className = 'lead'; return; }
+  mine.seat = s; if (!mine.name) mine.name = funName(s);
   commit();
 }
-$('localBtn').onclick = async () => {
-  const n = +$('localN').value; PIN = 'local';
-  LOCAL = {n, P: []};
-  for (let s = 0; s < n; s++) LOCAL.P.push({v: 1, pin: PIN, seat: s, name: `Builder ${s + 1}`, host: s === 0, done: [], ...(s === 0 ? {build: $('buildSel').value, mode: 'together', started: false} : {})});
-  actor = 0; $('buildSel2').value = $('buildSel').value;
-  showParty(); preload(LOCAL.P[0].build); schedule();
+{ const m = location.hash.match(/^#join\/(\d{6})$/); if (m) doJoin(m[1]); }
+
+// ---- the party screen
+function drawShare() {
+  const showQR = NET && NET.kind !== 'room';
+  $('shareBox').hidden = false;
+  $('pinShow').innerHTML = ''; for (const c of PIN) $('pinShow').append(el('i', c));
+  const q = $('qr'); q.innerHTML = '';
+  $('shareBtn').hidden = !showQR;
+  if (!showQR) return;
+  const qr = qrcode(0, 'M'); qr.addData(joinLink(PIN)); qr.make();
+  const n = qr.getModuleCount(); let d = '';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (qr.isDark(r, c)) d += `M${c} ${r}h1v1h-1z`;
+  q.innerHTML = `<svg viewBox="-2 -2 ${n + 4} ${n + 4}" shape-rendering="crispEdges" role="img" aria-label="QR code that opens the join link"><path d="${d}" fill="#141a26"/></svg>`;
+}
+$('shareBtn').onclick = async () => {
+  const url = joinLink(PIN), b = BUILDS.find(x => x.id === G?.build);
+  try { if (navigator.share) { await navigator.share({title: 'Build together', text: `Come build the ${b ? b.title : 'machine'} with me! Code ${PIN}`, url}); return; } } catch { return; }
+  try { await navigator.clipboard.writeText(url); $('shareBtn').textContent = 'Link copied!'; setTimeout(() => $('shareBtn').textContent = 'Send the link', 1800); } catch { $('shareBtn').textContent = url; }
 };
-$('pinIn').addEventListener('keydown', e => { if (e.key === 'Enter') $('joinBtn').click(); });
-// a shared link: together.html#join/123456
-{ const m = location.hash.match(/^#join\/(\d{6})$/); if (m) { $('pinIn').value = m[1]; $('nameIn2').focus(); } }
-$('leaveBtn').onclick = () => { if (NET) NET.leave(); location.hash = ''; location.reload(); };
-function showParty() { $('lobby').hidden = true; $('party').hidden = false; $('pinShow').textContent = LOCAL ? 'This device' : PIN; netNotes(); if (LOCAL) $('netNote2').textContent = 'Everyone plays on this screen. Type your names below.'; }
-document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { const h = pres(0); if (!h.host) return; h.mode = b.dataset.mode; commit(); });
-$('buildSel2').onchange = () => { const h = pres(0); if (!h.host) return; h.build = $('buildSel2').value; preload(h.build); commit(); };
-$('goBtn').onclick = async () => {
+$('leaveBtn').onclick = () => { if (NET) NET.leave(); if (roomNS) try { roomNS.presence({party: null}); } catch {} location.hash = ''; location.reload(); };
+const seenSeats = new Set();
+function renderParty() {
+  const amHost = LOCAL ? true : mine.host;
+  const b = BUILDS.find(d => d.id === G.build);
+  $('partyT').textContent = b ? b.title : (amHost ? 'Your party' : 'Joining…');
+  const seats = $('seats'); seats.innerHTML = '';
+  const n = LOCAL ? LOCAL.n : 4;
+  seats.style.gridTemplateColumns = `repeat(${n},1fr)`;
+  for (let s = 0; s < n; s++) {
+    const r = G.roster[s]; const d = document.createElement('div'); d.className = 'seat' + (r ? '' : ' empty') + (r && !seenSeats.has(s) ? ' new' : '') + (r && r.me ? ' me' : '');
+    if (r) seenSeats.add(s); else seenSeats.delete(s);
+    const a = ava(s, r ? r.name : '?'); if (r && r.me && !amHost) a.classList.add('bounce'); d.append(a);
+    const nm = el('div', r ? r.name : 'Free', 'nm');
+    if (r && (r.me || LOCAL)) { nm.title = 'Tap to change your name'; nm.style.cursor = 'pointer'; nm.textContent += ' ✏️'; nm.onclick = () => rename(s, nm); }
+    d.append(nm, el('div', G.mode === 'game' ? (s === 0 ? 'builder' : 'fetcher') : (s === 0 ? 'host' : r && r.me ? 'you' : ''), 'role'));
+    seats.append(d);
+  }
+  $('goBtn').hidden = !amHost || LOCAL;
+  const crewN = Object.keys(G.roster).length;
+  const msg = $('partyMsg');
+  if (G.started) { msg.textContent = 'Loading the build'; msg.className = 'lead dots'; }
+  else if (amHost) { msg.textContent = crewN < 2 ? 'Waiting for friends to join' : `${crewN} builders ready!`; msg.className = crewN < 2 ? 'lead dots' : 'lead'; }
+  else if (NET && NET.nohost) { msg.textContent = 'No party with that code. Check it and try again.'; msg.className = 'lead'; }
+  else if (!G.host) { const late = Date.now() - joinedAt > 7000; msg.textContent = late ? (NET?.kind === 'bc' ? 'Party not found. Only tabs in this browser can join here.' : 'Party not found. Check the code.') : 'Looking for the party'; msg.className = late ? 'lead' : 'lead dots'; if (!late) setTimeout(schedule, 1000); }
+  else { msg.textContent = `Waiting for ${G.host.name} to start`; msg.className = 'lead dots'; if ($('shareBox').hidden) { $('shareBox').hidden = false; $('pinShow').innerHTML = ''; for (const c of PIN) $('pinShow').append(el('i', c)); $('qr').innerHTML = ''; $('shareBtn').hidden = true; } }
+}
+function rename(s, nm) {
+  const inp = document.createElement('input'); inp.maxLength = 16; inp.value = (LOCAL ? LOCAL.P[s].name : mine.name) || ''; inp.setAttribute('aria-label', 'Your name');
+  nm.replaceWith(inp); inp.focus(); inp.select();
+  const done = () => { const v = str(inp.value, 16); if (v) { if (LOCAL) LOCAL.P[s].name = v; else mine.name = v; } commit(); };
+  inp.onblur = done; inp.onkeydown = e => { if (e.key === 'Enter') inp.blur(); };
+}
+async function start() {
   derive(); const h = pres(0); if (!h.host) return;
   const crew = Object.keys(G.roster).map(Number).sort();
-  if (h.mode === 'game' && crew.length < 2) { $('goErr').textContent = 'The builders’ game needs a builder and at least one assistant.'; return; }
+  if (h.mode === 'game' && crew.length < 2) { $('goErr').textContent = 'The builders’ game needs a builder and at least one fetcher.'; return; }
   $('goErr').textContent = ''; $('goBtn').disabled = true;
   await preload(h.build);
   const {plan, ord} = makePlan(K, crew);
   Object.assign(h, {started: true, plan: Object.entries(plan).map(([n, s]) => [+n, s]), ord, crew});
   if (h.mode === 'game') h.game = {gi: firstStepPage(-1), placed: [], calls: 0, wrong: 0, done: false, call: null, res: null};
   commit();
-};
-
-function renderParty() {
-  const amHost = LOCAL ? true : mine.host;
-  const seats = $('seats'); seats.innerHTML = '';
-  const n = LOCAL ? LOCAL.n : 4;
-  for (let s = 0; s < n; s++) {
-    const r = G.roster[s]; const d = document.createElement('div'); d.className = 'seat' + (r ? '' : ' empty');
-    d.append(ava(s, r ? r.name : '', ''));
-    let nm;
-    if (LOCAL && r) { nm = document.createElement('input'); nm.value = r.name; nm.maxLength = 16; nm.setAttribute('aria-label', `Name of builder ${s + 1}`); nm.style.cssText = 'width:100%;text-align:center;font-weight:700'; nm.onchange = () => { LOCAL.P[s].name = str(nm.value, 16) || `Builder ${s + 1}`; schedule(); }; }
-    else { nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = r ? r.name : 'Free seat'; }
-    d.append(nm);
-    const role = document.createElement('div'); role.className = 'note';
-    role.textContent = (G.mode === 'game' ? (s === 0 ? 'Builder' : 'Assistant') : SEATS[s].n) + (s === 0 && !LOCAL ? ' · host' : '');
-    d.append(role);
-    if (r && r.me && !LOCAL) { const y = document.createElement('span'); y.className = 'you'; y.textContent = 'you'; d.append(y); }
-    seats.append(d);
-  }
-  $('hostCard').hidden = !amHost; $('guestCard').hidden = amHost;
-  document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === G.mode));
-  if (G.build && $('buildSel2').value !== G.build) $('buildSel2').value = G.build;
-  $('modeNote').textContent = G.mode === 'game'
-    ? 'Builders’ game: the builder sees the instructions and can only call words (BRICK! PLATE!) and point (THIS, THERE). The assistants see only the calls and a tray of parts, and fetch.'
-    : 'Build together: the bags and sub-assemblies are shared out so you build at the same time, then hand over.';
-  if (!amHost) {
-    const b = BUILDS.find(d => d.id === G.build);
-    if (mine.seat == null && Date.now() - joinedAt < 2500) $('guestH').textContent = 'Looking for the party…';
-    else if (!G.host) $('guestH').textContent = Date.now() - joinedAt > 6000 ? 'No party found with that PIN.' : 'Looking for the party…';
-    else $('guestH').textContent = `Waiting for ${G.host.name} to start`;
-    $('guestP').textContent = G.host ? `${b ? b.title : G.build || ''} · ${G.mode === 'game' ? 'Builders’ game' : 'Build together'}` : (NET?.kind === 'bc' ? 'On this site only tabs in this browser can join. Check the PIN, or ask the host to open the page in the Claude app.' : '');
-    if (!G.host && Date.now() - joinedAt < 7000) setTimeout(schedule, 1000);
-  }
 }
+$('goBtn').onclick = start;
 
 // ---------------------------------------------------------------- the plan: share the bags out
 const bagOf = n => K.steps.bags.find(b => b.n === n);
@@ -383,8 +513,8 @@ function render() {
   if (!LOCAL && mine.seat != null && !mine.host && G.clash && !G.started) { mine.seat = null; commit(); setTimeout(pickSeat, 300 + Math.random() * 700); }
   if ($('party').hidden && $('play').hidden) return;
   if (G.build && (!K || K.id !== G.build)) preload(G.build);
-  if (!G.started || !K || K.id !== G.build) { $('party').hidden = false; $('play').hidden = true; $('foot').hidden = false; renderParty(); if (G.started) $('guestH').textContent = 'Loading the build…'; return; }
-  $('party').hidden = true; $('play').hidden = false; $('foot').hidden = true; $('load').hidden = true;
+  if (!G.started || !K || K.id !== G.build) { $('party').hidden = false; $('play').hidden = true; renderParty(); return; }
+  $('party').hidden = true; $('play').hidden = false; $('load').hidden = true;
   stage.size();
   const me = LOCAL ? actor : mine.seat;
   if (!LOCAL && (me == null || !G.crew.includes(me))) { watch(); return; }
