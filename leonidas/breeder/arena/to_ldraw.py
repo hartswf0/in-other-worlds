@@ -154,6 +154,7 @@ def main():
     ap.add_argument("out")
     ap.add_argument("--report")
     ap.add_argument("--lib", default=DEFAULT_LIB)
+    ap.add_argument("--names", action="store_true", help="write '0 // part <name>' before each part line (viewer)")
     a = ap.parse_args()
     lib = Library(a.lib)
     cols = load_colours(a.lib)
@@ -191,6 +192,8 @@ def main():
         col = nearest_colour(p.get("material"), cols)
         r = R.flatten()
         nums = " ".join(f"{v:g}" for v in [*np.round(T, 2), *r])
+        if a.names:
+            lines.append(f"0 // part {name}")
         lines.append(f"1 {col} {nums} {pid}.dat")
         rep["real"] += 1
     lines.append("0 NOFILE")

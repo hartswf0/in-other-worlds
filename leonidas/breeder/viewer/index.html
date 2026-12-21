@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gumball dispenser designs in motion</title>
+<meta name="claude:search" content="An interactive 3D viewer for motorised LEGO gumball dispenser designs, built from real LDraw parts and animated from a physics simulation. Pick a design, play or scrub the run, see through the housing or cut it open, and watch the balls, the rotor and the motor torque as each dispense command succeeds or jams. A mechanism explainer and simulation playback in one page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#070f26);--band:#0b1f4b;--panel:light-dark(#ffffff,#0f1d42);--ink:light-dark(#0b1f4b,#e8edf8);--mute:light-dark(#4a5878,#9fb0d4);--line:light-dark(#d6dcea,#22325e);--acc:#e0115f;--ok:#14a05a;--warn:#e0a400;--bad:#e0115f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--band);color:#fff;padding:14px clamp(16px,3vw,28px) 12px}
+h1{font:700 clamp(24px,3.4vw,38px)/1.05 "Red Hat Display",system-ui,sans-serif;margin:0 0 4px}
+header p{margin:0;color:#c9d5f2;font-size:15px;max-width:80ch}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding:12px clamp(16px,3vw,28px);background:var(--band);border-top:1px solid #1d3570}
+nav button{font:500 15px "Red Hat Text",sans-serif;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid #33508f;background:#12295e;color:#fff;cursor:pointer;display:flex;gap:8px;align-items:center}
+nav button[aria-pressed=true]{background:#fff;color:var(--band);border-color:#fff}
+nav .dot{width:10px;height:10px;border-radius:50%;flex:none}
+main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:0;max-width:1600px;margin:0 auto}
+@media(max-width:980px){main{grid-template-columns:minmax(0,1fr)}}
+#stage{position:relative;height:min(72vh,760px);min-height:380px;background:radial-gradient(circle at 50% 35%,#1a2f66,#070f26 75%)}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none}
+#hud{position:absolute;left:14px;top:12px;color:#fff;font-size:14px;line-height:1.35;pointer-events:none;text-shadow:0 1px 3px #000a}
+#hud b{font:700 26px/1.1 "Red Hat Display",sans-serif;display:block}
+#flag{position:absolute;right:14px;top:12px;padding:8px 12px;border-radius:8px;font:700 16px "Red Hat Display",sans-serif;color:#fff;background:#0008;pointer-events:none}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:16px;background:#070f26cc}
+#load[hidden]{display:none}
+aside{background:var(--panel);border-left:1px solid var(--line);padding:16px 18px}
+@media(max-width:980px){aside{border-left:0;border-top:1px solid var(--line)}}
+aside h2{font:700 20px/1.15 "Red Hat Display",sans-serif;margin:0 0 4px}
+aside h3{font:700 15px "Red Hat Display",sans-serif;margin:16px 0 6px}
+.sub{color:var(--mute);font-size:14px;margin:0}
+.verdict{margin:10px 0 0;padding:10px 12px;border-radius:8px;font-weight:500;font-size:15px;color:#fff}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.ctl button,.ctl select{font:500 15px "Red Hat Text",sans-serif;min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.ctl button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+label.row{display:flex;gap:10px;align-items:center;font-size:15px;min-height:36px}
+input[type=range]{width:100%;accent-color:var(--acc);height:32px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc)}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;font-size:14px;margin:0}
+.facts dt{color:var(--mute)}.facts dd{margin:0}
+.gates{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.gate{border-radius:6px;padding:4px 0;text-align:center;font:700 13px "Red Hat Display",sans-serif;color:#fff}
+.gnote{font-size:13px;color:var(--mute);margin:6px 0 0;min-height:2.6em}
+#tl{padding:10px clamp(16px,3vw,28px) 6px;background:var(--panel);border-top:1px solid var(--line)}
+#bar{position:relative;height:34px;border-radius:6px;background:var(--line);cursor:pointer;overflow:hidden}
+#bar .seg{position:absolute;top:0;bottom:0;opacity:.9}
+#bar .ph{position:absolute;top:-2px;bottom:-2px;width:3px;background:var(--ink)}
+#tq{display:block;width:100%;height:70px;margin-top:6px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);margin-top:4px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+footer{padding:12px clamp(16px,3vw,28px) 24px;font-size:13px;color:var(--mute);max-width:1100px}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Gumball dispenser designs, running in the simulator</h1>
+  <p>Real LDraw LEGO parts, moved exactly as the referee's physics run moved them. Each run is 40 balls and up to 20 dispense commands on the WeDo 2.0 / Powered Up motor 21980.</p>
+</header>
+<nav id="picks" aria-label="Designs"></nav>
+<main>
+  <div>
+    <div id="stage"><div id="hud"></div><div id="flag" hidden></div><div id="load">Loading…</div></div>
+    <div id="tl">
+      <div id="bar" role="slider" aria-label="Time" tabindex="0"></div>
+      <svg id="tq" aria-label="Motor torque over time"></svg>
+      <div class="legend"><span><i style="background:var(--ok)"></i>one ball out</span><span><i style="background:var(--warn)"></i>none / two out</span><span><i style="background:var(--bad)"></i>jam</span><span><i style="background:#5aa9ff"></i>motor torque</span><span><i style="background:var(--acc);height:2px"></i>torque limit (half of stall)</span></div>
+    </div>
+  </div>
+  <aside>
+    <h2 id="name"></h2>
+    <p class="sub" id="species"></p>
+    <div class="verdict" id="verdict"></div>
+    <h3>Playback</h3>
+    <div class="ctl">
+      <button id="play" aria-label="Play or pause">Pause</button>
+      <button id="restart">Restart</button>
+      <select id="speed" aria-label="Speed"><option value="0.25">¼×</option><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+    </div>
+    <div class="ctl"><button id="prevc">◀ Command</button><button id="nextc">Command ▶</button><button id="jamb">Go to first jam</button></div>
+    <h3>See inside</h3>
+    <label class="row"><input type="checkbox" id="xray" checked> See through the housing (moving parts stay solid)</label>
+    <label class="row" for="cut">Cut away the front</label>
+    <input type="range" id="cut" min="0" max="100" value="0">
+    <label class="row"><input type="checkbox" id="spin"> Turn the view slowly</label>
+    <h3>Referee checks (this design)</h3>
+    <div class="gates" id="gates"></div>
+    <p class="gnote" id="gnote">Tap a check to read why.</p>
+    <h3>Build facts</h3>
+    <dl class="facts" id="facts"></dl>
+  </aside>
+</main>
+<footer>
+  What this is: the referee's R3 simulation (MuJoCo, box approximations of each part) replayed on the real LDraw parts list that the same design exports. Nothing here has been built. The motor model for 21980 is an assumed proxy (stall 12.39 N·cm, from Boost motor data), not a measurement. Ball colours are for show. Part geometry comes from the LDraw parts library (CC BY 2.0). LEGO is a trademark of the LEGO Group, which has no part in this page.
+</footer>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {LDrawLoader} from 'three/addons/loaders/LDrawLoader.js';
+{
+const DESIGNS=[
+ {id:'refwheel',label:'Pocket wheel (reference)'},
+ {id:'shuttle',label:'Sliding shuttle'},
+ {id:'pat-s01a',label:'Pocket plate a'},
+ {id:'pat-s01b',label:'Pocket plate b'}];
+const COL={one:'#14a05a',zero:'#e0a400',double:'#e0a400',jam:'#e0115f'};
+const GC={PASS:'#14a05a',FAIL:'#e0115f',PROVISIONAL:'#8a6d00',NOT_RUN:'#5b6680'};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// ---------- three.js
+const stage=$('stage');
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setClearColor(0x000000,0);R.setPixelRatio(Math.min(devicePixelRatio,2));
+R.localClippingEnabled=true;stage.prepend(R.domElement);
+const S=new THREE.Scene();
+S.add(new THREE.HemisphereLight(0xffffff,0x334466,2.2));
+const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(1,2,1.4);S.add(sun);
+const fill=new THREE.DirectionalLight(0x9fc3ff,0.8);fill.position.set(-1.5,0.6,-1);S.add(fill);
+const cam=new THREE.PerspectiveCamera(32,1,0.002,20);
+const oc=new OrbitControls(cam,R.domElement);oc.enableDamping=true;
+const clip=new THREE.Plane(new THREE.Vector3(0,0,-1),10);
+function size(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+const ro=new ResizeObserver(size);ro.observe(stage);
+
+// sim (metres, Z up) -> three (Y up): (x, z, -y)
+const simRoot=new THREE.Group();simRoot.matrixAutoUpdate=false;
+simRoot.matrix.set(1,0,0,0, 0,0,1,0, 0,-1,0,0, 0,0,0,1);S.add(simRoot);
+// LDraw (LDU, -Y up) -> sim metres: x_sim = (Lx, Lz, -Ly) * 0.0004
+const L2S=new THREE.Matrix4().set(.0004,0,0,0, 0,0,.0004,0, 0,-.0004,0,0, 0,0,0,1);
+
+const loader=new LDrawLoader();loader.smoothNormals=true;
+let matsReady=null;
+const cache={};
+let cur=null,playing=true,t=0,last=performance.now();
+
+async function getText(url,label){
+  const r=await fetch(url);if(!r.ok)throw new Error(url+' '+r.status);
+  const rd=r.body.getReader();let n=0;const parts=[];
+  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;$('load').textContent=`Loading ${label}: ${(n/1048576).toFixed(1)} MB`}
+  return new TextDecoder().decode(await new Blob(parts).arrayBuffer());
+}
+
+async function load(id){
+  if(cache[id])return cache[id];
+  $('load').hidden=false;
+  if(!matsReady)matsReady=loader.preloadMaterials('data/LDConfig.ldr');
+  await matsReady;
+  const info=JSON.parse(await getText(`data/${id}.json`,'facts'));
+  const mot=JSON.parse(await getText(`data/${id}.motion.json`,'motion'));
+  const mpd=await getText(`data/${id}.mpd`,'LEGO parts');
+  $('load').textContent='Building the model…';
+  const g=await new Promise((ok,bad)=>loader.parse(mpd,ok));
+  const root=new THREE.Group();
+  const linkNodes=mot.links.map(()=>{const n=new THREE.Group();n.matrixAutoUpdate=false;root.add(n);return n});
+  const subs={};g.traverse(o=>{if(o.name&&/^link_\d+\.ldr$/i.test(o.name))subs[o.name.toLowerCase()]=o});
+  const rest=[],restInv=[];
+  const xr=new Map(),solid=[];
+  mot.links.forEach((ln,i)=>{
+    const T=info.link_rest_T[ln];const M=new THREE.Matrix4();
+    if(T)M.set(...T.flat());rest.push(M);restInv.push(M.clone().invert());
+    const conv=new THREE.Group();conv.matrixAutoUpdate=false;conv.matrix.copy(L2S);linkNodes[i].add(conv);
+    const sg=subs[`link_${info.links.indexOf(ln)}.ldr`];
+    if(sg){sg.parent?.remove(sg);conv.add(sg)}
+    if(sg)sg.traverse(o=>{
+      if(o.isConditionalLine){o.visible=false;return}
+      if(!o.material)return;
+      if(i===0){ // housing: x-ray copy of its materials
+        const ms=Array.isArray(o.material)?o.material:[o.material];
+        const xm=ms.map(m=>{if(!xr.has(m)){const c=m.clone();c.transparent=true;c.opacity=o.isLineSegments?0.08:0.16;c.depthWrite=false;xr.set(m,c)}return xr.get(m)});
+        o.userData.mats=[o.material,Array.isArray(o.material)?xm:xm[0]];
+      }else solid.push(o);
+    });
+  });
+  // custom (not LEGO) parts: magenta boxes, honest about what is not real
+  for(const c of info.custom||[]){
+    const b=c.bounds_world_m;if(!b)continue;
+    const s=[b[1][0]-b[0][0],b[1][1]-b[0][1],b[1][2]-b[0][2]];
+    const m=new THREE.Mesh(new THREE.BoxGeometry(...s),new THREE.MeshStandardMaterial({color:0xff2bd6,transparent:true,opacity:.55}));
+    m.position.set((b[0][0]+b[1][0])/2,(b[0][1]+b[1][1])/2,(b[0][2]+b[1][2])/2);
+    const li=mot.links.indexOf(info.links[c.link]);(linkNodes[li>=0?li:0]).add(m);
+  }
+  // balls
+  const nb=mot.ball_d.length;
+  const bm=new THREE.InstancedMesh(new THREE.SphereGeometry(.5,20,14),new THREE.MeshStandardMaterial({roughness:.35,metalness:0}),nb);
+  const pal=[0xff3b5c,0xffc21a,0x3ba7ff,0x2ed47a,0xff7a1a,0xb05cff,0xffffff,0xff5fb0];
+  for(let i=0;i<nb;i++)bm.setColorAt(i,new THREE.Color(pal[i%pal.length]));
+  root.add(bm);
+  // outlet box outline
+  const ob=info.markers?.outlet;
+  if(ob){const s=[0,1,2].map(k=>ob[1][k]-ob[0][k]);const e=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(...s)),new THREE.LineBasicMaterial({color:0x2ed47a}));e.position.set(...[0,1,2].map(k=>(ob[0][k]+ob[1][k])/2));root.add(e)}
+  // bounds for camera / visibility
+  const fr=mot.frames;
+  const D={id,info,mot,root,linkNodes,rest,restInv,bm,solid,dur:fr[fr.length-1].t,t0:fr[0].t};
+  cache[id]=D;return D;
+}
+
+const tmpM=new THREE.Matrix4(),tq=new THREE.Quaternion(),tq2=new THREE.Quaternion(),tp=new THREE.Vector3(),tp2=new THREE.Vector3(),one=new THREE.Vector3(1,1,1),dummy=new THREE.Object3D();
+function frameAt(D,time){
+  const f=D.mot.frames;let lo=0,hi=f.length-1;
+  while(hi-lo>1){const m=(lo+hi)>>1;if(f[m].t<=time)lo=m;else hi=m}
+  const a=f[lo],b=f[hi];const u=b.t>a.t?Math.min(1,Math.max(0,(time-a.t)/(b.t-a.t))):0;return [a,b,u,lo];
+}
+function pose(D,time){
+  const [a,b,u]=frameAt(D,time);
+  D.linkNodes.forEach((n,i)=>{
+    const A=a.L[i],B=b.L[i];if(!A)return;
+    tp.set(A[0],A[1],A[2]).lerp(tp2.set(B[0],B[1],B[2]),u);
+    tq.set(A[4],A[5],A[6],A[3]);tq2.set(B[4],B[5],B[6],B[3]);tq.slerp(tq2,u);
+    tmpM.compose(tp,tq,one);n.matrix.multiplyMatrices(tmpM,D.restInv[i]);n.matrixWorldNeedsUpdate=true;
+  });
+  const aabbR=0.35;
+  for(let i=0;i<a.B.length;i++){
+    const p=a.B[i],q=b.B[i],far=Math.hypot(p[0],p[1],p[2])>aabbR;
+    if(far||a.S[i]===2){dummy.position.set(0,0,0);dummy.scale.setScalar(0)}else{
+      dummy.position.set(p[0]+(q[0]-p[0])*u,p[1]+(q[1]-p[1])*u,p[2]+(q[2]-p[2])*u);dummy.scale.setScalar(D.mot.ball_d[i])}
+    dummy.updateMatrix();D.bm.setMatrixAt(i,dummy.matrix);
+  }
+  D.bm.instanceMatrix.needsUpdate=true;
+  return a;
+}
+
+// ---------- panel
+function gatesHTML(info){
+  const g=info.gates||{};const order=['G1','G2','G3','G4','G5','G6','G7','G8','G9','G10'];
+  const name={G1:'Jams',G2:'Exactly one',G3:'Capacity',G4:'Motor torque',G5:'Axle / tooth load',G6:'Overlap',G7:'Real & connected',G8:'Phone control',G9:'Sensorless',G10:'Any payload'};
+  return order.map(k=>{const s=g[k]?.status||'NOT_RUN';return `<button class="gate" data-g="${k}" style="background:${GC[s]||'#5b6680'};border:0;min-height:44px;cursor:pointer" title="${esc(name[k])}">${k}<br><span style="font-weight:500;font-size:11px">${esc(name[k])}</span></button>`}).join('');
+}
+function verdict(D){
+  const c=D.mot.commands_log,n=c.length,ones=c.filter(x=>x.outcome==='one').length,jams=c.filter(x=>x.outcome==='jam').length;
+  const passed=D.info.gates_passed;
+  let txt=`${ones} of ${n} commands gave exactly one ball`+(jams?`, ${jams} jammed`:'')+`. ${passed??'?'} of 10 referee checks pass.`;
+  const bg=jams||!n?'#e0115f':ones===n?'#14a05a':'#8a6d00';
+  $('verdict').style.background=bg;$('verdict').textContent=txt;
+}
+function facts(D){
+  const i=D.info,c=i.connect||{};
+  const rows=[['Patent / origin',i.lineage],['Real LEGO parts',i.real_parts],['Custom (not LEGO)',(i.custom||[]).length?`${i.custom.length}, shown magenta`:'none'],
+   ['Connected pieces',c.components!=null?`${c.components}${c.components===1?' (one solid build)':' (falls apart)'}`:'?'],
+   ['Motor / hub / sensor',c.electronics_connected?Object.entries(c.electronics_connected).map(([k,v])=>`${k.replace('motor_','motor ')} ${v?'mounted':'loose'}`).join(', '):'?'],
+   ['Moving links',i.links.slice(1).map(l=>`${l} (${i.link_parts[l]} parts)`).join(', ')||'none'],
+   ['Run',`${D.mot.balls} balls, seed ${D.mot.seed}, ${D.mot.frames.length} frames`]];
+  $('facts').innerHTML=rows.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
+}
+function timeline(D){
+  const span=D.dur-D.t0;
+  $('bar').innerHTML=D.mot.commands_log.map(c=>`<div class="seg" style="left:${(c.t0-D.t0)/span*100}%;width:${Math.max(.4,(c.t1-c.t0)/span*100)}%;background:${COL[c.outcome]||'#888'}" title="${esc(c.outcome)}"></div>`).join('')+'<div class="ph" id="ph"></div>';
+  drawTq();
+}
+function drawTq(){
+  const D=cur;if(!D)return;const svg=$('tq'),w=svg.clientWidth||600,h=70;svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+  const f=D.mot.frames,span=D.dur-D.t0,lim=6.19,top=Math.max(lim*1.4,...f.map(x=>x.tau));
+  const y=v=>h-4-(v/top)*(h-10);
+  const pts=f.map(x=>`${((x.t-D.t0)/span*w).toFixed(1)},${y(x.tau).toFixed(1)}`).join(' ');
+  svg.innerHTML=`<polyline points="${pts}" fill="none" stroke="#5aa9ff" stroke-width="1.5"/><line x1="0" x2="${w}" y1="${y(lim)}" y2="${y(lim)}" stroke="#e0115f" stroke-dasharray="5 4"/><text x="4" y="${y(lim)-4}" font-size="12" fill="currentColor">limit 6.19 N·cm</text><line id="tqp" x1="0" x2="0" y1="0" y2="${h}" stroke="currentColor" stroke-width="2"/>`;
+}
+const tqro=new ResizeObserver(drawTq);tqro.observe($('tq'));
+
+function picks(){
+  $('picks').innerHTML=DESIGNS.map(d=>`<button data-id="${d.id}" aria-pressed="false"><span class="dot" id="dot-${d.id}" style="background:#5b6680"></span>${esc(d.label)}</button>`).join('');
+}
+async function show(id){
+  document.querySelectorAll('#picks button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id));
+  let D;
+  try{D=await load(id)}catch(e){$('load').hidden=false;$('load').textContent='Could not load this design: '+e.message;return}
+  if(cur)simRoot.remove(cur.root);
+  cur=D;simRoot.add(D.root);t=D.t0;playing=true;$('play').textContent='Pause';
+  $('name').textContent=D.info.title;$('species').textContent=D.info.species;
+  verdict(D);facts(D);$('gates').innerHTML=gatesHTML(D.info);$('gnote').textContent='Tap a check to read why.';timeline(D);
+  const c=D.mot.commands_log,dot=$('dot-'+id);if(dot)dot.style.background=c.some(x=>x.outcome==='jam')?'#e0115f':c.every(x=>x.outcome==='one')?'#14a05a':'#e0a400';
+  applyXray();
+  // frame the camera on the machine
+  pose(D,D.t0);simRoot.updateMatrixWorld(true);
+  const b=new THREE.Box3();D.linkNodes.forEach(n=>b.expandByObject(n));const ctr=b.getCenter(new THREE.Vector3()),r=b.getSize(new THREE.Vector3()).length();
+  oc.target.copy(ctr);cam.position.copy(ctr).add(new THREE.Vector3(.9,.65,1.15).normalize().multiplyScalar(r*1.35));
+  cam.near=r/200;cam.far=r*20;cam.updateProjectionMatrix();
+  D.box=b;applyCut();
+  $('load').hidden=true;
+  if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);
+}
+function applyXray(){
+  if(!cur)return;const on=$('xray').checked;
+  cur.root.traverse(o=>{if(o.userData.mats)o.material=o.userData.mats[on?1:0]});
+}
+function applyCut(){
+  if(!cur?.box)return;const v=+$('cut').value/100;
+  if(v<=0){R.clippingPlanes=[];return}
+  // cut along the camera's depth: remove the part of the machine nearest the viewer
+  const dir=new THREE.Vector3().subVectors(oc.target,cam.position).normalize();
+  const b=cur.box,ctr=b.getCenter(new THREE.Vector3()),half=b.getSize(new THREE.Vector3()).length()/2;
+  const p=ctr.clone().addScaledVector(dir,-half+v*half*1.6);
+  clip.setFromNormalAndCoplanarPoint(dir,p);R.clippingPlanes=[clip];
+}
+
+// ---------- controls
+$('picks').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.id)});
+$('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'Pause':'Play';last=performance.now()};
+$('restart').onclick=()=>{if(cur){t=cur.t0;playing=true;$('play').textContent='Pause'}};
+$('xray').onchange=applyXray;$('cut').oninput=applyCut;
+oc.addEventListener('change',()=>{if(+$('cut').value>0)applyCut()});
+function seekFrac(x){if(!cur)return;const r=$('bar').getBoundingClientRect();t=cur.t0+Math.min(1,Math.max(0,(x-r.left)/r.width))*(cur.dur-cur.t0)}
+let drag=false;
+$('bar').addEventListener('pointerdown',e=>{drag=true;$('bar').setPointerCapture(e.pointerId);seekFrac(e.clientX)});
+$('bar').addEventListener('pointermove',e=>{if(drag)seekFrac(e.clientX)});
+$('bar').addEventListener('pointerup',()=>drag=false);
+$('bar').addEventListener('keydown',e=>{if(!cur)return;if(e.key==='ArrowRight')t=Math.min(cur.dur,t+0.5);if(e.key==='ArrowLeft')t=Math.max(cur.t0,t-0.5);if(e.key===' '){e.preventDefault();$('play').click()}});
+const cmdIdx=()=>cur.mot.commands_log.findIndex(c=>t<c.t1);
+$('nextc').onclick=()=>{if(!cur)return;const c=cur.mot.commands_log,i=c.findIndex(x=>x.t0>t+0.05);if(i>=0)t=c[i].t0};
+$('prevc').onclick=()=>{if(!cur)return;const c=cur.mot.commands_log;let i=-1;c.forEach((x,k)=>{if(x.t0<t-0.3)i=k});t=i>=0?c[i].t0:cur.t0};
+$('jamb').onclick=()=>{if(!cur)return;const j=cur.mot.commands_log.find(x=>x.outcome==='jam');if(j){t=j.t0;playing=true;$('play').textContent='Pause'}else{$('gnote').textContent='This run has no jam.'}};
+$('gates').addEventListener('click',e=>{const b=e.target.closest('.gate');if(!b||!cur)return;const g=cur.info.gates?.[b.dataset.g];$('gnote').textContent=`${b.dataset.g} ${g?.status||'NOT RUN'}: ${g?.why||'not run for this design yet'}`});
+addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(DESIGNS.some(d=>d.id===id))show(id)});
+
+// ---------- loop
+function hud(a){
+  const D=cur,c=D.mot.commands_log;const k=c.findIndex(x=>t>=x.t0&&t<=x.t1);
+  const out=a.S.filter(s=>s===1).length,inPlay=a.S.filter(s=>s===0).length;
+  const fail=(D.mot.failures||[]).find(f=>Math.abs(f.t-t)<1.2);
+  $('hud').innerHTML=`<b>${out} out</b>${inPlay} in the hopper · t = ${t.toFixed(1)} s<br>motor ${a.u>0?'forward':a.u<0?'reverse':'off'} ${Math.abs(a.u*100).toFixed(0)}% · torque ${a.tau.toFixed(2)} N·cm`;
+  const fl=$('flag');
+  if(k>=0){const o=c[k].outcome;fl.hidden=false;fl.style.background=COL[o]||'#0008';fl.textContent=`Command ${k+1}: ${o==='one'?'one ball':o==='jam'?'JAM':o==='zero'?'no ball':o==='double'?'two balls':o}`+(fail&&o==='jam'&&fail.top_contact_pairs_N?.[0]?` — ${fail.top_contact_pairs_N[0][0]} stuck on ${fail.top_contact_pairs_N[0][1]}`:'')}
+  else fl.hidden=true;
+}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function tick(now){
+  requestAnimationFrame(tick);
+  const dt=Math.min(.1,(now-last)/1000);last=now;
+  if(cur){
+    if(playing&&!drag){t+=dt*(+$('speed').value);if(t>cur.dur){t=cur.dur;playing=false;$('play').textContent='Play'}}
+    const a=pose(cur,t);hud(a);
+    const span=cur.dur-cur.t0,fx=(t-cur.t0)/span;
+    const ph=$('ph');if(ph)ph.style.left=`calc(${fx*100}% - 1px)`;
+    const tp=$('tqp');if(tp){const w=$('tq').clientWidth;tp.setAttribute('x1',fx*w);tp.setAttribute('x2',fx*w)}
+    oc.autoRotate=$('spin').checked&&!reduce;oc.autoRotateSpeed=1.2;
+  }
+  oc.update();R.render(S,cam);
+}
+picks();size();requestAnimationFrame(tick);
+const first=location.hash.slice(1);show(DESIGNS.some(d=>d.id===first)?first:'refwheel');
+}
+</script>
+</body>
+</html>

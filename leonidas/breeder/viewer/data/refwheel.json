@@ -1,0 +1,246 @@
+{
+ "id": "refwheel",
+ "title": "ref_wheel_21980  Pocket wheel",
+ "species": "Horizontal pocket wheel under the hopper",
+ "lineage": "reference design",
+ "note": "",
+ "links": [
+  "ref_wheel_21980",
+  "pinion",
+  "rotor"
+ ],
+ "link_rest_T": {
+  "ref_wheel_21980": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "pinion": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    -0.012
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    0.0151999998
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "rotor": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    0.0352000008
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ "link_parts": {
+  "ref_wheel_21980": 109,
+  "pinion": 1,
+  "rotor": 2
+ },
+ "real_parts": 112,
+ "custom": [
+  {
+   "name": "rotor_disc_custom",
+   "bbox_mm": [
+    [
+     -40.0,
+     -40.0,
+     36.0
+    ],
+    [
+     40.0,
+     40.0,
+     55.2
+    ]
+   ],
+   "link": 2,
+   "bounds_world_m": [
+    [
+     -0.04,
+     -0.04,
+     0.036000000037
+    ],
+    [
+     0.04,
+     0.04,
+     0.055200000799999996
+    ]
+   ]
+  },
+  {
+   "name": "collar_custom",
+   "bbox_mm": [
+    [
+     -48.0,
+     -48.0,
+     52.0
+    ],
+    [
+     48.0,
+     48.0,
+     55.2
+    ]
+   ],
+   "link": 0,
+   "bounds_world_m": [
+    [
+     -0.048,
+     -0.048,
+     0.052
+    ],
+    [
+     0.048,
+     0.048,
+     0.0552
+    ]
+   ]
+  }
+ ],
+ "unassigned_parts": 0,
+ "markers": {
+  "hopper": [
+   [
+    -0.046,
+    -0.046,
+    0.06
+   ],
+   [
+    0.046,
+    0.046,
+    0.112
+   ]
+  ],
+  "outlet": [
+   [
+    0.016,
+    -0.016,
+    0.00320000005
+   ],
+   [
+    0.048,
+    0.016,
+    0.0299999993
+   ]
+  ]
+ },
+ "gates": {
+  "G1": {
+   "status": "PROVISIONAL",
+   "why": "0 jams in 120; rule-of-three bound 0.0250 (S3 needs <= 0.002)"
+  },
+  "G2": {
+   "status": "PROVISIONAL",
+   "why": "120/120 exactly one; zeros 0, doubles 0, jams 0; sample too small for the bound, point estimate used"
+  },
+  "G3": {
+   "status": "FAIL",
+   "why": "fill test held 139; emptying is measured at S2/S3"
+  },
+  "G4": {
+   "status": "FAIL",
+   "why": "peak 7.52, p99 6.77, RMS(motor on) 2.29 N cm; 0.0 s at the torque limit. Motor 21980: stall 12.39 N cm from motor_21980.json (ASSUMED proxy model, not measured)"
+  },
+  "G5": {
+   "status": "FAIL",
+   "why": "worst axle wheel: radial peak (5 ms mean) 74.8761 N, raw substep peak 98.5477 N, p99.9 7.5168 N, p99 1.1654 N; tooth force peak 18.798 N. Limit source: forage/loads.md 'Flat radial cap (if the referee cannot compute overhang) <= 14 N' (DERIVED from a SNIPPET ABS strength; 1-stud overhang ASSUMED); FITNESS default was 20 N ASSUMED"
+  },
+  "G6": {
+   "status": "PROVISIONAL",
+   "why": "max ball-part penetration 0.3392 mm (sampled every 10 ms control tick)"
+  },
+  "G7": {
+   "status": "PASS",
+   "why": "legality 0.992; unknown LDraw IDs []; LDraw bbox mismatches 0; custom parts 2 (collar_custom, rotor_disc_custom); undeclared custom []"
+  },
+  "G8": {
+   "status": "PASS",
+   "why": "all gated scenarios answered correctly (informative: transient pass)"
+  },
+  "G9": {
+   "status": "FAIL",
+   "why": "open loop: 669/737 exactly one, zeros 56, doubles 12, jams 0 (motor 21980: timed dc pulses of open_loop_s = 0.305 s at 60.0 %; a timed pulse has no jam outcome, a blocked drive shows as zeros)"
+  },
+  "G10": {
+   "status": "NOT_RUN",
+   "why": "0/7 classes pass; not run: ['P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7']"
+  }
+ },
+ "gates_passed": 5,
+ "connect": {
+  "parts": 111,
+  "custom_parts": 2,
+  "components": 5,
+  "largest_component": 106,
+  "self_contained": false,
+  "electronics_connected": {
+   "motor_21980": true,
+   "hub": false,
+   "sensor": false
+  },
+  "floating": [
+   "32073 (Technic Axle  5) at [0.0, -88.0, 0.0]",
+   "3650c (Technic Gear 24 Tooth Crown Type 3) at [0.0, -60.0, 0.0]",
+   "3647 (Technic Gear  8 Tooth) at [-30.0, -38.0, 0.0]",
+   "3031 (Plate  4 x  4) at [80.0, -148.0, 0.0]",
+   "22127 (Electric Control+ Hub) at [-250.0, -50.0, 0.0]"
+  ]
+ },
+ "motor": "21980"
+}

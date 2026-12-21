@@ -1,0 +1,183 @@
+{
+ "id": "shuttle",
+ "title": "shuttle_21980  Sliding shuttle",
+ "species": "Shuttle driven into an end stop (sensorless metering)",
+ "lineage": "test machine",
+ "note": "",
+ "links": [
+  "shuttle_21980",
+  "pinion",
+  "rotorg"
+ ],
+ "link_rest_T": {
+  "shuttle_21980": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "pinion": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    0.012
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    0.0183999996
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "rotorg": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    0.04
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ "link_parts": {
+  "shuttle_21980": 212,
+  "pinion": 2,
+  "rotorg": 32
+ },
+ "real_parts": 246,
+ "custom": [],
+ "unassigned_parts": 0,
+ "markers": {
+  "hopper": [
+   [
+    0.0205,
+    -0.0115,
+    0.064
+   ],
+   [
+    0.0435,
+    0.0115,
+    0.198399994
+   ]
+  ],
+  "outlet": [
+   [
+    -0.0115,
+    -0.0435,
+    0.0064000001
+   ],
+   [
+    0.0115,
+    -0.0205,
+    0.0264000001
+   ]
+  ]
+ },
+ "gates": {
+  "G1": {
+   "status": "FAIL",
+   "why": "3 unrecovered jam(s) in 12 dispense commands"
+  },
+  "G2": {
+   "status": "FAIL",
+   "why": "9/12 exactly one; zeros 0, doubles 0, jams 3"
+  },
+  "G3": {
+   "status": "FAIL",
+   "why": "fill test held 13; emptying is measured at S2/S3"
+  },
+  "G4": {
+   "status": "FAIL",
+   "why": "peak 5.34, p99 4.35, RMS(motor on) 3.62 N cm; 0.0 s at the torque limit. Motor 21980: stall 12.39 N cm from motor_21980.json (ASSUMED proxy model, not measured)"
+  },
+  "G5": {
+   "status": "FAIL",
+   "why": "worst axle rotor: radial peak (5 ms mean) 44.6306 N, raw substep peak 112.7163 N, p99.9 47.0536 N, p99 7.1984 N; tooth force peak 13.363 N. Limit source: forage/loads.md 'Flat radial cap (if the referee cannot compute overhang) <= 14 N' (DERIVED from a SNIPPET ABS strength; 1-stud overhang ASSUMED); FITNESS default was 20 N ASSUMED"
+  },
+  "G6": {
+   "status": "FAIL",
+   "why": "max ball-part penetration 1.644 mm (sampled every 10 ms control tick)"
+  },
+  "G7": {
+   "status": "PASS",
+   "why": "legality 0.9973; unknown LDraw IDs []; LDraw bbox mismatches 0; custom parts 0 (0 = full marks); undeclared custom []; self-contained: self-contained: 0 custom, 1 component, motor + hub + sensor connected, sensor at the outlet; change parts 1 declared over 1 class build(s)"
+  },
+  "G8": {
+   "status": "PASS",
+   "why": "all gated scenarios answered correctly (informative: transient pass)"
+  },
+  "G9": {
+   "status": "NOT_RUN",
+   "why": "open-loop S2 not run (S2 not run)"
+  },
+  "G10": {
+   "status": "NOT_RUN",
+   "why": "0/7 classes pass; not run: ['P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7']"
+  }
+ },
+ "gates_passed": 2,
+ "connect": {
+  "parts": 246,
+  "custom_parts": 0,
+  "components": 1,
+  "largest_component": 246,
+  "self_contained": true,
+  "electronics_connected": {
+   "motor_21980": true,
+   "hub": true,
+   "sensor": true
+  },
+  "floating": []
+ },
+ "motor": "21980"
+}
