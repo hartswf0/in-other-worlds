@@ -27,3 +27,10 @@ for f in glob.glob(os.path.join(HERE, "data", "*.json")):
 rows.sort(key=lambda r: r["order"])
 json.dump(rows, open(os.path.join(HERE, "data", "builds.json"), "w"), indent=1)
 print(len(rows), "builds")
+# embed each thumbnail as a data: URI, so the index shows pictures even where the page cannot load image files
+import base64
+for r in rows:
+    t = os.path.join(HERE, "data", "thumbs", r["id"] + ".jpg")
+    if os.path.exists(t):
+        r["thumb"] = "data:image/jpeg;base64," + base64.b64encode(open(t, "rb").read()).decode()
+json.dump(rows, open(os.path.join(HERE, "data", "builds.json"), "w"), indent=1)

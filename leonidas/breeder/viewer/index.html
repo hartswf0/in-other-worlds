@@ -117,6 +117,38 @@ footer{padding:12px clamp(16px,3vw,28px) 24px;font-size:13px;color:var(--mute);m
 <footer>
   What this is: the referee's R3 simulation (MuJoCo, box approximations of each part) replayed on the real LDraw parts list that the same design exports. Nothing here has been built. The motor model for 21980 is an assumed proxy (stall 12.39 N·cm, from Boost motor data), not a measurement. Ball colours are for show. Part geometry comes from the LDraw parts library (CC BY 2.0). LEGO is a trademark of the LEGO Group, which has no part in this page.
 </footer>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function status(r){
+  if(r.static)return ['Not simulated','#5b6680'];
+  const o=r.run;
+  if(o.jam)return [`Jams: ${o.jam} of ${o.n} commands`,'#e0115f'];
+  if(o.double)return [`Gives two balls: ${o.double} of ${o.n}`,'#b07800'];
+  if(o.n&&o.one===o.n)return [`One ball every time: ${o.one} of ${o.n}`,'#14a05a'];
+  return [`${o.one} of ${o.n} exactly one`,'#b07800'];
+}
+function gallery(){
+  const DESIGNS=window.BUILDS;const groups=[...new Set(DESIGNS.map(d=>d.group))];
+  const clean=DESIGNS.filter(d=>!d.static&&d.run.n&&d.run.one===d.run.n).length;
+  const solid=DESIGNS.filter(d=>d.self_contained).length;
+  const best=Math.max(0,...DESIGNS.map(d=>d.gates_passed||0));
+  $('headline').textContent=`${DESIGNS.length} builds so far: ${clean} dispense cleanly in simulation, `+(best<10?`none passes all 10 checks (best ${best})`:'and at least one passes all 10 checks');
+  const sub={'Reference designs':'The hand-made baseline the evolved designs have to beat.','Gen-0 patent designs':'First designs bred from the patent forage, built from real LDraw parts only.','Referee test machines':'Machines built to test the referee itself, including ones made to fail.','Earlier builds':'From the FORGE run, before the breeder.'};
+  $('gallery').innerHTML=groups.map(g=>`<h2>${esc(g)}</h2><p class="gsub">${esc(sub[g]||'')}</p><div class="grid">`+DESIGNS.filter(d=>d.group===g).map(d=>{const [st,col]=status(d);
+    const pieces=d.components==null?'connections not checked':d.components!==1?`falls apart (${d.components} pieces)`:d.self_contained?'one solid build':'one piece, not self-contained';
+    return `<a class="card" href="#${esc(d.id)}"><img class="pic" src="${d.thumb||`data/thumbs/${esc(d.id)}.jpg`}" alt="${esc(d.title)}, rendered from its LDraw parts" loading="lazy" onerror="this.removeAttribute('src')"><div class="body"><h3>${esc(d.title)}</h3><span class="chip" style="background:${col}">${esc(st)}</span><p>${esc(d.species)}</p><p class="stats">${esc(d.real_parts)} real parts · ${d.custom?esc(d.custom)+' custom':'0 custom'} · ${esc(pieces)}${d.gates_passed!=null?` · ${esc(d.gates_passed)}/10 checks`:''}</p></div></a>`}).join('')+'</div>').join('')+`<p class="gsub" style="margin-top:18px">${solid} of ${DESIGNS.length} builds are one connected structure of real parts with the motor, hub and sensor mounted.</p>`;
+}
+
+function routeLite(){const id=location.hash.slice(1),b=window.BUILDS||[];const v=b.some(d=>d.id===id);$('gallery').hidden=v;$('viewer').hidden=!v;
+  if(v&&!window.viewerReady)$('load').textContent='Loading the 3D viewer…'}
+window.buildsReady=fetch('data/builds.json').then(r=>{if(!r.ok)throw new Error('builds.json '+r.status);return r.json()}).then(b=>{window.BUILDS=b;gallery();routeLite();return b})
+ .catch(e=>{$('gallery').textContent='Could not load the list of builds: '+e.message;return []});
+addEventListener('hashchange',()=>{if(!window.viewerReady)routeLite()});
+setTimeout(()=>{if(!window.viewerReady)$('load').textContent='The 3D viewer could not start here (its 3D library did not load). The list of builds still works.'},20000);
+}
+</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
@@ -281,25 +313,6 @@ function drawTq(){
 }
 const tqro=new ResizeObserver(drawTq);tqro.observe($('tq'));
 
-function status(r){
-  if(r.static)return ['Not simulated','#5b6680'];
-  const o=r.run;
-  if(o.jam)return [`Jams: ${o.jam} of ${o.n} commands`,'#e0115f'];
-  if(o.double)return [`Gives two balls: ${o.double} of ${o.n}`,'#b07800'];
-  if(o.n&&o.one===o.n)return [`One ball every time: ${o.one} of ${o.n}`,'#14a05a'];
-  return [`${o.one} of ${o.n} exactly one`,'#b07800'];
-}
-function gallery(){
-  const groups=[...new Set(DESIGNS.map(d=>d.group))];
-  const clean=DESIGNS.filter(d=>!d.static&&d.run.n&&d.run.one===d.run.n).length;
-  const solid=DESIGNS.filter(d=>d.self_contained).length;
-  const best=Math.max(0,...DESIGNS.map(d=>d.gates_passed||0));
-  $('headline').textContent=`${DESIGNS.length} builds so far: ${clean} dispense cleanly in simulation, `+(best<10?`none passes all 10 checks (best ${best})`:'and at least one passes all 10 checks');
-  const sub={'Reference designs':'The hand-made baseline the evolved designs have to beat.','Gen-0 patent designs':'First designs bred from the patent forage, built from real LDraw parts only.','Referee test machines':'Machines built to test the referee itself, including ones made to fail.','Earlier builds':'From the FORGE run, before the breeder.'};
-  $('gallery').innerHTML=groups.map(g=>`<h2>${esc(g)}</h2><p class="gsub">${esc(sub[g]||'')}</p><div class="grid">`+DESIGNS.filter(d=>d.group===g).map(d=>{const [st,col]=status(d);
-    const pieces=d.components==null?'connections not checked':d.components!==1?`falls apart (${d.components} pieces)`:d.self_contained?'one solid build':'one piece, not self-contained';
-    return `<a class="card" href="#${esc(d.id)}"><img class="pic" src="data/thumbs/${esc(d.id)}.jpg" alt="${esc(d.title)}, rendered from its LDraw parts" loading="lazy" onerror="this.removeAttribute('src')"><div class="body"><h3>${esc(d.title)}</h3><span class="chip" style="background:${col}">${esc(st)}</span><p>${esc(d.species)}</p><p class="stats">${esc(d.real_parts)} real parts · ${d.custom?esc(d.custom)+' custom':'0 custom'} · ${esc(pieces)}${d.gates_passed!=null?` · ${esc(d.gates_passed)}/10 checks`:''}</p></div></a>`}).join('')+'</div>').join('')+`<p class="gsub" style="margin-top:18px">${solid} of ${DESIGNS.length} builds are one connected structure of real parts with the motor, hub and sensor mounted.</p>`;
-}
 async function show(id){
   $('gallery').hidden=true;$('viewer').hidden=false;size();
   const meta=DESIGNS.find(d=>d.id===id);$('bkname').textContent=meta?meta.title:id;
@@ -385,7 +398,8 @@ function tick(now){
   oc.update();R.render(S,cam);
 }
 size();requestAnimationFrame(tick);
-fetch('data/builds.json').then(r=>r.json()).then(b=>{DESIGNS=b;gallery();route()}).catch(e=>{$('gallery').textContent='Could not load the list of builds: '+e.message});
+window.viewerReady=true;
+window.buildsReady.then(b=>{DESIGNS=b;route()});
 }
 </script>
 </body>
