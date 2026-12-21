@@ -16,4 +16,5 @@ $B jamwheel $R/jam_wheel_v2_dev/machine.json $R/jam_wheel_v2_dev/export/machine.
 $B gearwheel $R/gear_wheel_quick/machine.json $R/gear_wheel_quick/export/machine.trace.json --group "Referee test machines" --order 9 --title "Geared wheel" --species "Pocket wheel behind a gear stage, to test torque and tooth-load measurement" --lineage "referee test fixture"
 $B endstop arena/tests/.out_21980/machine.json arena/tests/.out_21980/export/machine.trace.json --group "Referee test machines" --order 10 --title "End-stop probe" --species "Motor 21980 pushing a lever into a hard stop: the stall test rig" --lineage "referee test rig"
 $B first-fight arena/runs/first_fight_v2/machine.json arena/runs/first_fight_v2/export/machine.trace.json --report arena/runs/first_fight_v2/report.json --group "Earlier builds" --order 11 --title "FORGE first fight" --species "One dispensing cycle: wheel, single-file feed and chute (hand-written LDraw, rev A)" --lineage "FORGE run, before BREEDER"
+$PY viewer/steps.py refwheel refwheel-45603 pat-s01a pat-s01b pat-s03a shuttle shuttle-p2 jamwheel gearwheel endstop first-fight
 $PY viewer/manifest.py

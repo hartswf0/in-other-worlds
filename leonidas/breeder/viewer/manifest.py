@@ -7,7 +7,7 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 rows = []
 for f in glob.glob(os.path.join(HERE, "data", "*.json")):
-    if f.endswith((".motion.json", "builds.json")):
+    if f.endswith((".motion.json", "builds.json", ".steps.json")):
         continue
     i = json.load(open(f))
     mp = f[:-5] + ".motion.json"
@@ -19,12 +19,18 @@ for f in glob.glob(os.path.join(HERE, "data", "*.json")):
                "jam": c.count("jam"), "payload": m.get("payload", "P1"), "end": (m.get("summary") or {}).get("end_reason"),
                "kind": m.get("kind", "dispense"), "home": c.count("home"), "miss": c.count("miss")}
     con = i.get("connect") or {}
+    sp = f[:-5] + ".steps.json"
+    st = json.load(open(sp)) if os.path.exists(sp) else None
     rows.append({"id": i["id"], "title": i["title"], "species": i["species"], "lineage": i["lineage"],
                  "group": i.get("group"), "order": i.get("order", 99), "note": i.get("note"),
                  "static": bool(i.get("static")) or out is None, "real_parts": i["real_parts"],
                  "custom": len(i.get("custom") or []), "components": con.get("components"),
                  "self_contained": con.get("self_contained"), "gates_passed": i.get("gates_passed"),
-                 "motor": i.get("motor"), "run": out})
+                 "motor": i.get("motor"), "run": out,
+                 "pieces": st["parts_total"] + len(i.get("custom") or []) if st else i["real_parts"],
+                 "steps": st["steps_total"] if st else None, "bags": len(st["bags"]) if st else None,
+                 "subassemblies": [a["name"] for a in st["assemblies"][1:] if a["steps"]] if st else [],
+                 "book": os.path.exists(os.path.join(HERE, "books", i["id"] + ".pdf"))})
 rows.sort(key=lambda r: r["order"])
 json.dump(rows, open(os.path.join(HERE, "data", "builds.json"), "w"), indent=1)
 print(len(rows), "builds")

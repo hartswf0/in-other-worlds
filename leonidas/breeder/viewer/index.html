@@ -2,148 +2,192 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gumball dispenser builds</title>
-<meta name="claude:search" content="An index of every motorised LEGO gumball dispenser build so far, each shown as a card with a picture and its result, opening into an interactive 3D viewer built from real LDraw parts and animated from a physics simulation. Pick a build, play or scrub the run, see through the housing or cut it open, and watch the balls, the rotor and the motor torque as each dispense command succeeds or jams. A mechanism explainer and simulation playback in one page.">
+<meta name="claude:search" content="Building instructions for every motorised gumball dispenser design bred so far, made of real LDraw LEGO parts. Pick a build and assemble it step by step in 3D: each step shows the parts needed and animates the new bricks into place, sub-assemblies such as the rotor are built separately and joined in. Print the instruction book as a PDF, build it together with friends on several devices, play Wittgenstein's builders' game, or switch to the test to watch the physics simulation dispense balls.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;900&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#070f26);--band:#0b1f4b;--panel:light-dark(#ffffff,#0f1d42);--ink:light-dark(#0b1f4b,#e8edf8);--mute:light-dark(#4a5878,#9fb0d4);--line:light-dark(#d6dcea,#22325e);--acc:#e0115f;--ok:#14a05a;--warn:#e0a400;--bad:#e0115f}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1424);--soft:light-dark(#f2f4f8,#151e33);--ink:light-dark(#141a26,#eef2fa);--mute:light-dark(#5a6478,#a3aec4);--line:light-dark(#e3e7ef,#26314d);
+ --blue:#0a5cd6;--yellow:#ffcf00;--red:#e3000b;--green:#13a05a;--amber:#b07800;--callout:light-dark(#e8f1ff,#16274a);--stageA:light-dark(#ffffff,#1b2438);--stageB:light-dark(#e9edf4,#0d1424)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
-header{background:var(--band);color:#fff;padding:14px clamp(16px,3vw,28px) 12px}
-h1{font:700 clamp(24px,3.4vw,38px)/1.05 "Red Hat Display",system-ui,sans-serif;margin:0 0 4px}
-header p{margin:0;color:#c9d5f2;font-size:15px;max-width:80ch}
-nav{display:flex;flex-wrap:wrap;gap:8px;padding:12px clamp(16px,3vw,28px);background:var(--band);border-top:1px solid #1d3570}
-nav button{font:500 15px "Red Hat Text",sans-serif;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid #33508f;background:#12295e;color:#fff;cursor:pointer;display:flex;gap:8px;align-items:center}
-nav button[aria-pressed=true]{background:#fff;color:var(--band);border-color:#fff}
-nav .dot{width:10px;height:10px;border-radius:50%;flex:none}
-main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:0;max-width:1600px;margin:0 auto}
-@media(max-width:980px){main{grid-template-columns:minmax(0,1fr)}}
-#stage{position:relative;height:min(72vh,760px);min-height:380px;background:radial-gradient(circle at 50% 35%,#1a2f66,#070f26 75%)}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Red Hat Text",system-ui,sans-serif}
+body{overflow-x:clip}
+[hidden]{display:none!important}
+button,a.btn{font:700 16px "Red Hat Text",system-ui,sans-serif;min-height:44px;border-radius:12px;border:0;cursor:pointer;color:inherit;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 16px;background:var(--soft)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+.primary{background:var(--yellow);color:#141a26}
+.blue{background:var(--blue);color:#fff}
+/* ---------- index */
+#home header{padding:28px clamp(16px,4vw,48px) 6px;max-width:1400px;margin:0 auto}
+#home h1{font:900 clamp(30px,4.6vw,54px)/1 "Red Hat Display",system-ui,sans-serif;margin:0 0 10px;letter-spacing:-.01em}
+#home header p{margin:0;color:var(--mute);font-size:17px;max-width:70ch}
+#gallery{max-width:1400px;margin:0 auto;padding:8px clamp(16px,4vw,48px) 24px}
+#gallery h2{font:700 22px/1.2 "Red Hat Display",sans-serif;margin:30px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.box{display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:var(--soft);color:inherit;text-decoration:none}
+.box .art{position:relative;aspect-ratio:4/3;background:linear-gradient(160deg,var(--stageA),var(--stageB));display:block}
+.box .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.box .pcs{position:absolute;left:12px;top:12px;background:var(--bg);border-radius:10px;padding:4px 10px;font:900 18px/1.1 "Red Hat Display",sans-serif}
+.box .pcs small{display:block;font:500 11px "Red Hat Text",sans-serif;color:var(--mute)}
+.box .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.box h3{font:700 20px/1.15 "Red Hat Display",sans-serif;margin:0}
+.box p{margin:0;font-size:14px;color:var(--mute)}
+.res{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:500}
+.res i{width:10px;height:10px;border-radius:50%;flex:none}
+.box .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.box .acts a{flex:1;min-width:84px;font-size:15px;padding:0 10px}
+/* ---------- build view */
+#app{position:fixed;inset:0;display:grid;grid-template-rows:auto auto 1fr;background:var(--bg)}
+#top{display:flex;align-items:center;gap:10px;padding:8px clamp(8px,2vw,16px);padding-top:max(8px,env(safe-area-inset-top))}
+#top .ttl{font:700 18px/1.15 "Red Hat Display",sans-serif;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.seg{display:inline-flex;background:var(--soft);border-radius:12px;padding:3px}
+.seg button{background:transparent;min-height:38px;border-radius:9px;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--bg);box-shadow:0 1px 3px #0002}
+.icon{width:44px;padding:0}
+#prog{height:8px;background:var(--soft);position:relative}
+#prog i{position:absolute;left:0;top:0;bottom:0;background:var(--yellow);transition:width .3s}
+#prog b{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--line)}
+#work{display:grid;grid-template-columns:clamp(190px,22vw,300px) minmax(0,1fr);min-height:0}
+#side{padding:14px;overflow:auto;border-right:1px solid var(--line)}
+#side>div{display:flex;flex-direction:column;gap:12px}
+#stage{position:relative;min-height:0;background:radial-gradient(ellipse at 50% 40%,var(--stageA),var(--stageB))}
 #stage canvas{display:block;width:100%;height:100%;touch-action:none}
-#hud{position:absolute;left:14px;top:12px;color:#fff;font-size:14px;line-height:1.35;pointer-events:none;text-shadow:0 1px 3px #000a}
-#hud b{font:700 26px/1.1 "Red Hat Display",sans-serif;display:block}
-#flag{position:absolute;right:14px;top:12px;padding:8px 12px;border-radius:8px;font:700 16px "Red Hat Display",sans-serif;color:#fff;background:#0008;pointer-events:none}
-#load{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:16px;background:#070f26cc}
-#load[hidden]{display:none}
-aside{background:var(--panel);border-left:1px solid var(--line);padding:16px 18px}
-@media(max-width:980px){aside{border-left:0;border-top:1px solid var(--line)}}
-aside h2{font:700 20px/1.15 "Red Hat Display",sans-serif;margin:0 0 4px}
-aside h3{font:700 15px "Red Hat Display",sans-serif;margin:16px 0 6px}
-.sub{color:var(--mute);font-size:14px;margin:0}
-.verdict{margin:10px 0 0;padding:10px 12px;border-radius:8px;font-weight:500;font-size:15px;color:#fff}
-.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
-.ctl button,.ctl select{font:500 15px "Red Hat Text",sans-serif;min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
-.ctl button.on{background:var(--acc);border-color:var(--acc);color:#fff}
-button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-label.row{display:flex;gap:10px;align-items:center;font-size:15px;min-height:36px}
-input[type=range]{width:100%;accent-color:var(--acc);height:32px}
-input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc)}
-.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;font-size:14px;margin:0}
-.facts dt{color:var(--mute)}.facts dd{margin:0}
-.gates{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
-.gate{border-radius:6px;padding:4px 0;text-align:center;font:700 13px "Red Hat Display",sans-serif;color:#fff}
-.gnote{font-size:13px;color:var(--mute);margin:6px 0 0;min-height:2.6em}
-#tl{padding:10px clamp(16px,3vw,28px) 6px;background:var(--panel);border-top:1px solid var(--line)}
-#bar{position:relative;height:34px;border-radius:6px;background:var(--line);cursor:pointer;overflow:hidden}
-#bar .seg{position:absolute;top:0;bottom:0;opacity:.9}
+.stepno{position:absolute;left:18px;top:12px;font:900 clamp(40px,7vw,72px)/1 "Red Hat Display",sans-serif;pointer-events:none}
+.stepno small{display:block;font:500 14px "Red Hat Text",sans-serif;color:var(--mute);margin-top:2px}
+.frame{position:absolute;inset:10px;border:3px solid var(--blue);border-radius:18px;pointer-events:none}
+.frame span{position:absolute;right:14px;top:-14px;background:var(--blue);color:#fff;border-radius:8px;padding:2px 10px;font:700 14px "Red Hat Display",sans-serif}
+.chev{position:absolute;bottom:18px;width:72px;height:72px;border-radius:50%;padding:0;font-size:38px;line-height:1;box-shadow:0 2px 10px #0003}
+#prev{left:18px;background:var(--bg)}#next{right:18px}
+.callout{background:var(--callout);border-radius:16px;padding:10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.callout:empty{display:none}
+.callout .p{display:flex;flex-direction:column;align-items:center;text-align:center;font-size:12px;line-height:1.2;color:var(--mute)}
+.callout img{width:80px;height:80px;object-fit:contain}
+.callout b{font:900 18px "Red Hat Display",sans-serif;color:var(--ink);align-self:flex-start}
+.callout .ph{width:80px;height:80px;border-radius:10px;background:#ff2bd6;opacity:.6}
+.note{font-size:14px;color:var(--mute);margin:0}
+.note:empty{display:none}
+.bag{display:inline-flex;align-items:center;gap:6px;font:700 14px "Red Hat Display",sans-serif;background:var(--soft);border-radius:999px;padding:4px 12px;align-self:flex-start}
+#load{position:absolute;inset:0;display:grid;place-items:center;font-size:16px;color:var(--mute);background:var(--bg);padding:20px;text-align:center}
+#done{position:absolute;left:0;right:0;top:16px;text-align:center;pointer-events:none}
+#done h2{font:900 40px/1 "Red Hat Display",sans-serif;margin:0 0 8px}
+#done .row{pointer-events:auto;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+/* test mode */
+.verdict{border-radius:12px;padding:10px 12px;font-weight:700;color:#fff}
+.ctl{display:flex;gap:8px;flex-wrap:wrap}
+.ctl select{font:500 15px "Red Hat Text",sans-serif;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px}
+#bar{position:relative;height:30px;border-radius:8px;background:var(--soft);cursor:pointer;overflow:hidden}
+#bar .s{position:absolute;top:0;bottom:0}
 #bar .ph{position:absolute;top:-2px;bottom:-2px;width:3px;background:var(--ink)}
-#tq{display:block;width:100%;height:70px;margin-top:6px}
-.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);margin-top:4px}
-.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-footer{padding:12px clamp(16px,3vw,28px) 24px;font-size:13px;color:var(--mute);max-width:1100px}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
-#gallery{max-width:1400px;margin:0 auto;padding:18px clamp(16px,3vw,28px) 8px}
-#gallery h2{font:700 22px/1.15 "Red Hat Display",sans-serif;margin:22px 0 4px}
-#gallery .gsub{color:var(--mute);font-size:15px;margin:0 0 12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
-.card{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;color:inherit;text-decoration:none;cursor:pointer;text-align:left;padding:0;font:inherit}
-.card:hover{border-color:var(--acc)}.card:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.card .pic{aspect-ratio:16/10;background:radial-gradient(circle at 50% 35%,#1a2f66,#070f26 75%);display:block;width:100%;object-fit:cover}
-.card .body{padding:10px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
-.card h3{font:700 18px/1.2 "Red Hat Display",sans-serif;margin:0}
-.card p{margin:0;font-size:14px;color:var(--mute)}
-.chip{align-self:flex-start;border-radius:999px;padding:3px 10px;font:700 13px "Red Hat Display",sans-serif;color:#fff}
-.stats{font-size:13px;color:var(--mute);margin-top:auto}
-#bk{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:10px clamp(16px,3vw,28px);background:var(--band);border-top:1px solid #1d3570;color:#fff}
-#bk button{font:500 15px "Red Hat Text",sans-serif;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid #fff;background:#fff;color:var(--band);cursor:pointer}
-#bk span{font:700 18px "Red Hat Display",sans-serif}
-.ctl button:disabled{opacity:.4;cursor:default}
+label.row{display:flex;gap:10px;align-items:center;font-size:15px;min-height:40px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--blue)}
+details{border-top:1px solid var(--line);padding-top:8px}
+summary{cursor:pointer;font:700 15px "Red Hat Display",sans-serif;min-height:36px;display:flex;align-items:center}
+.gates{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:6px}
+.gates span{border-radius:6px;text-align:center;font:700 12px "Red Hat Display",sans-serif;color:#fff;padding:3px 0}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:13px;margin:6px 0 0}
+.facts dt{color:var(--mute)}.facts dd{margin:0}
+#flag{position:absolute;right:16px;top:14px;border-radius:10px;padding:6px 12px;font:700 16px "Red Hat Display",sans-serif;color:#fff;pointer-events:none}
+#hud{position:absolute;left:18px;bottom:18px;font-size:14px;color:var(--mute);pointer-events:none}
+#hud b{display:block;font:900 30px/1 "Red Hat Display",sans-serif;color:var(--ink)}
+/* talk (SHRDLU) */
+#talk{display:flex;flex-direction:column;gap:6px}
+#talk form{display:flex;gap:6px}
+#talk input{flex:1;font:500 15px ui-monospace,Menlo,monospace;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px}
+#tlog{font:13px/1.35 ui-monospace,Menlo,monospace;max-height:9.5em;overflow:auto;margin:0;white-space:pre-wrap}
+#tlog .me{color:var(--mute)}
+@media (max-width:760px){
+  #work{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}
+  #side{order:2;border-right:0;border-top:1px solid var(--line);max-height:40vh;padding:10px}
+  .callout{grid-template-columns:repeat(auto-fill,minmax(70px,1fr))}.callout img,.callout .ph{width:64px;height:64px}
+  .chev{width:60px;height:60px}
+  #top .hide-s{display:none}
+  .show-s{display:inline!important}
+}
+.show-s{display:none}
+footer{max-width:1400px;margin:0 auto;padding:14px clamp(16px,4vw,48px) 30px;font-size:13px;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
+<div id="home">
 <header>
-  <h1 id="headline">Every gumball dispenser build so far</h1>
-  <p id="lede">Each build is made of real LDraw LEGO parts. Every build moves exactly as the referee's physics simulation moved it: up to 40 balls (as many as its hopper holds) and up to 20 dispense commands, or for the test rig, its pulse test. Open a build to play it, see through it and cut it open.</p>
+  <h1>Build the dispensers</h1>
+  <p id="lede">Every motorised gumball dispenser design bred so far, as building instructions made of real LEGO parts (from the LDraw library). Build one step by step, print its book, or build it together with friends. Each design was tested only in a physics simulation; none has been built yet.</p>
 </header>
-<section id="gallery" aria-label="All builds"></section>
-<div id="viewer" hidden>
-<nav id="bk" aria-label="Build"><button id="back">← All builds</button><span id="bkname"></span></nav>
-<main>
-  <div>
-    <div id="stage"><div id="hud"></div><div id="flag" hidden></div><div id="load">Loading…</div></div>
-    <div id="tl">
-      <div id="bar" role="slider" aria-label="Time" tabindex="0"></div>
-      <svg id="tq" aria-label="Motor torque over time"></svg>
-      <div class="legend"><span><i style="background:var(--ok)"></i>one ball out</span><span><i style="background:var(--warn)"></i>none / two out</span><span><i style="background:var(--bad)"></i>jam / missed stop</span><span><i style="background:#5aa9ff"></i>motor torque</span><span><i style="background:var(--acc);height:2px"></i>torque limit (half of stall)</span></div>
+<section id="gallery" aria-label="All builds"><p class="note">Loading the builds…</p></section>
+<footer>Instructions are made by a program from each design's parts list (bottom layer first, then parts that click onto what is already there). They have not been checked by building them, so a step can be awkward or impossible by hand. Results are from the referee's simulation (MuJoCo, box shapes for parts), not from a built machine. Part shapes come from the LDraw parts library (CC BY 2.0); 3D by three.js (MIT). LEGO is a trademark of the LEGO Group, which has no part in this page.</footer>
+</div>
+
+<div id="app" hidden>
+  <div id="top">
+    <a class="btn icon" href="#" id="back" aria-label="All builds">←</a>
+    <div class="ttl" id="ttl"></div>
+    <div class="seg" role="group" aria-label="Mode"><button id="mBuild" aria-pressed="true">Build</button><button id="mTest" aria-pressed="false">Test</button></div>
+    <a class="btn hide-s" id="bookA" target="_blank" rel="noopener">Book</a>
+    <a class="btn blue" id="togA" aria-label="Build together"><span class="hide-s">Build together</span><span class="show-s" aria-hidden="true">2+</span></a>
+  </div>
+  <div id="prog" aria-hidden="true"><i></i></div>
+  <div id="work">
+    <aside id="side">
+      <div id="buildSide">
+        <span class="bag" id="bag"></span>
+        <div class="callout" id="callout" aria-label="Parts for this step"></div>
+        <p class="note" id="snote"></p>
+        <details id="talkD"><summary>Talk to the builder</summary>
+          <div id="talk"><pre id="tlog" aria-live="polite"></pre>
+          <form id="tform"><input id="tin" autocomplete="off" placeholder="pick up a brick" aria-label="Command"><button>Say</button></form>
+          <p class="note">A literal-minded helper in the manner of SHRDLU (Winograd, 1970). Try: what is this · pick up a brick · put it on · next · back · go to step 5 · how many plates · why · run it.</p></div>
+        </details>
+      </div>
+      <div id="testSide" hidden>
+        <div class="verdict" id="verdict"></div>
+        <div class="ctl"><button id="play">Pause</button><button id="restart">Restart</button>
+          <select id="speed" aria-label="Speed"><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></div>
+        <div id="bar" role="slider" aria-label="Time" tabindex="0"></div>
+        <label class="row"><input type="checkbox" id="xray" checked> See through the housing</label>
+        <details><summary>Referee details</summary>
+          <p class="note" id="gsum"></p><div class="gates" id="gates"></div>
+          <dl class="facts" id="facts"></dl>
+        </details>
+      </div>
+    </aside>
+    <div id="stage">
+      <div class="frame" id="frame" hidden><span id="frameL"></span></div>
+      <div class="stepno" id="stepno"></div>
+      <div id="flag" hidden></div><div id="hud"></div>
+      <div id="done" hidden><h2>Finished!</h2><p class="note" id="doneP"></p><div class="row"><button class="primary" id="runIt">Watch it run (simulation)</button><a class="btn" id="bookB" target="_blank" rel="noopener">Print the book</a></div></div>
+      <button class="chev" id="prev" aria-label="Previous step">‹</button>
+      <button class="chev primary" id="next" aria-label="Next step">›</button>
+      <div id="load">Loading…</div>
     </div>
   </div>
-  <aside>
-    <h2 id="name"></h2>
-    <p class="sub" id="species"></p>
-    <div class="verdict" id="verdict"></div>
-    <h3>Playback</h3>
-    <div class="ctl">
-      <button id="play" aria-label="Play or pause">Pause</button>
-      <button id="restart">Restart</button>
-      <select id="speed" aria-label="Speed"><option value="0.25">¼×</option><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
-    </div>
-    <div class="ctl"><button id="prevc">◀ Command</button><button id="nextc">Command ▶</button><button id="jamb">Go to first jam</button></div>
-    <h3>See inside</h3>
-    <label class="row"><input type="checkbox" id="xray" checked> See through the housing (moving parts stay solid)</label>
-    <label class="row" for="cut">Cut away the front</label>
-    <input type="range" id="cut" min="0" max="100" value="0">
-    <label class="row"><input type="checkbox" id="spin"> Turn the view slowly</label>
-    <h3>Referee checks (this design)</h3>
-    <div class="gates" id="gates"></div>
-    <p class="gnote" id="gnote">Tap a check to read why.</p>
-    <h3>Build facts</h3>
-    <dl class="facts" id="facts"></dl>
-  </aside>
-</main>
 </div>
-<footer>
-  What this is: the referee's R3 simulation (MuJoCo, box approximations of each part) replayed on the real LDraw parts list that the same design exports. Nothing here has been built. The motor model for 21980 is an assumed proxy (stall 12.39 N·cm, from Boost motor data), not a measurement. Ball colours are for show. Part geometry comes from the LDraw parts library (CC BY 2.0). LEGO is a trademark of the LEGO Group, which has no part in this page.
-</footer>
+
 <script>
+// The list of builds renders without the 3D library, so it shows even if that fails to load.
 {
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function status(r){
-  if(r.static)return ['Not simulated','#5b6680'];
+function result(r){
+  if(r.static||!r.run)return ['Not tested','#5a6478'];
   const o=r.run;
-  if(o.kind==='rig')return [`Test rig: ${o.home} of ${o.n} pulses reached the stop`,o.home===o.n&&o.n?'#14a05a':'#e0115f'];
-  if(o.jam)return [`Jams: ${o.jam} of ${o.n} commands`,'#e0115f'];
-  if(o.double)return [`Gives two balls: ${o.double} of ${o.n}`,'#b07800'];
-  if(o.n&&o.one===o.n)return [`One ball every time: ${o.one} of ${o.n}`,'#14a05a'];
-  return [`${o.one} of ${o.n} exactly one`,'#b07800'];
+  if(o.kind==='rig')return [`Test rig: ${o.home} of ${o.n} pulses reached the stop`,o.home===o.n&&o.n?'#13a05a':'#e3000b'];
+  if(o.jam)return [`Jams in simulation (${o.jam} of ${o.n} turns)`,'#e3000b'];
+  if(o.double)return [`Sometimes gives two (${o.double} of ${o.n})`,'#b07800'];
+  if(o.n&&o.one===o.n)return [`One ball every turn (${o.one} of ${o.n})`,'#13a05a'];
+  return [`${o.one} of ${o.n} turns gave one ball`,'#b07800'];
 }
 function gallery(){
-  const DESIGNS=window.BUILDS;const groups=[...new Set(DESIGNS.map(d=>d.group))];
-  const clean=DESIGNS.filter(d=>!d.static&&d.run.n&&d.run.one===d.run.n).length;
-  const solid=DESIGNS.filter(d=>d.self_contained).length;
-  const best=Math.max(0,...DESIGNS.map(d=>d.gates_passed||0));
-  $('headline').textContent=`${DESIGNS.length} builds so far: ${clean} dispense cleanly in simulation, `+(best<10?`none passes all 10 checks (best ${best})`:'and at least one passes all 10 checks');
-  const sub={'Reference designs':'The hand-made baseline the evolved designs have to beat.','Gen-0 patent designs':'First designs bred from the patent forage, built from real LDraw parts only.','Referee test machines':'Machines built to test the referee itself, including ones made to fail.','Earlier builds':'From the FORGE run, before the breeder.'};
-  $('gallery').innerHTML=groups.map(g=>`<h2>${esc(g)}</h2><p class="gsub">${esc(sub[g]||'')}</p><div class="grid">`+DESIGNS.filter(d=>d.group===g).map(d=>{const [st,col]=status(d);
-    const pieces=d.components==null?'connections not checked':d.components!==1?`falls apart (${d.components} pieces)`:d.self_contained?'one solid build':'one piece, not self-contained';
-    return `<a class="card" href="#${esc(d.id)}"><img class="pic" src="${d.thumb||`data/thumbs/${esc(d.id)}.jpg`}" alt="${esc(d.title)}, rendered from its LDraw parts" loading="lazy" onerror="this.removeAttribute('src')"><div class="body"><h3>${esc(d.title)}</h3><span class="chip" style="background:${col}">${esc(st)}</span><p>${esc(d.species)}</p><p class="stats">${esc(d.real_parts)} real parts · ${d.custom?esc(d.custom)+' custom':'0 custom'} · ${esc(pieces)}${d.gates_passed!=null?` · ${esc(d.gates_passed)}/10 checks`:''}</p></div></a>`}).join('')+'</div>').join('')+`<p class="gsub" style="margin-top:18px">${solid} of ${DESIGNS.length} builds are one connected structure of real parts with the motor, hub and sensor mounted.</p>`;
+  const B=window.BUILDS;const groups=[...new Set(B.map(d=>d.group))];
+  $('gallery').innerHTML=groups.map(g=>`<h2>${esc(g)}</h2><div class="grid">`+B.filter(d=>d.group===g).map(d=>{const [txt,col]=result(d);
+    return `<article class="box"><a class="art" href="#build/${esc(d.id)}" aria-label="Build ${esc(d.title)}"><img src="${d.thumb||''}" alt="" loading="lazy"><span class="pcs">${esc(d.pieces)}<small>pieces</small></span></a>
+    <div class="body"><h3>${esc(d.title)}</h3><p>${esc(d.steps??'?')} steps${d.subassemblies?.length?` · ${d.subassemblies.length} sub-assembl${d.subassemblies.length>1?'ies':'y'}`:''}</p>
+    <div class="res"><i style="background:${col}"></i>${esc(txt)}</div>
+    <div class="acts"><a class="btn primary" href="#build/${esc(d.id)}">Build</a>${d.book?`<a class="btn" href="books/${esc(d.id)}.pdf" target="_blank" rel="noopener">Book</a>`:''}<a class="btn" href="together.html#${esc(d.id)}">Together</a></div></div></article>`}).join('')+'</div>').join('');
 }
-
-function routeLite(){const id=location.hash.slice(1),b=window.BUILDS||[];const v=b.some(d=>d.id===id);$('gallery').hidden=v;$('viewer').hidden=!v;
-  if(v&&!window.viewerReady)$('load').textContent='Loading the 3D viewer…'}
+function routeLite(){const h=location.hash.slice(1);const inApp=/^(build|test)\//.test(h)||(window.BUILDS||[]).some(d=>d.id===h);$('home').hidden=inApp;$('app').hidden=!inApp;if(inApp&&!window.viewerReady)$('load').textContent='Loading the 3D viewer…'}
 window.buildsReady=fetch('data/builds.json').then(r=>{if(!r.ok)throw new Error('builds.json '+r.status);return r.json()}).then(b=>{window.BUILDS=b;gallery();routeLite();return b})
  .catch(e=>{$('gallery').textContent='Could not load the list of builds: '+e.message;return []});
 addEventListener('hashchange',()=>{if(!window.viewerReady)routeLite()});
@@ -152,257 +196,167 @@ setTimeout(()=>{if(!window.viewerReady)$('load').textContent='The 3D viewer coul
 </script>
 <script type="importmap">{"imports":{"three":"./lib/three/three.module.min.js","three/addons/":"./lib/three/addons/"}}</script>
 <script type="module">
-import * as THREE from 'three';
-import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {LDrawLoader} from 'three/addons/loaders/LDrawLoader.js';
-{
-let DESIGNS=[];
-const COL={one:'#14a05a',zero:'#e0a400',double:'#e0a400',jam:'#e0115f',home:'#14a05a',miss:'#e0115f'};
-const GC={PASS:'#14a05a',FAIL:'#e0115f',PROVISIONAL:'#8a6d00',NOT_RUN:'#5b6680'};
+import {THREE,loadKit,pages,stateAt,arrange,asmBox,modelBox,Stage,animateIn,partThumb,partName,callWord,pose,runSummary,showWhole,asmOf,esc} from './kit.js';
 const $=i=>document.getElementById(i);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const stage=new Stage($('stage'));
+let K=null,P=[],page=0,mode='build',lastAsm=null,t=0,playing=false,last=performance.now(),held=null;
+const GC={PASS:'#13a05a',FAIL:'#e3000b',PROVISIONAL:'#b07800',NOT_RUN:'#8a93a6'};
+const COL={one:'#13a05a',zero:'#b07800',double:'#b07800',jam:'#e3000b',home:'#13a05a',miss:'#e3000b'};
+const viewDir=new THREE.Vector3(.85,.75,1.1).normalize();
 
-// ---------- three.js
-const stage=$('stage');
-const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setClearColor(0x000000,0);R.setPixelRatio(Math.min(devicePixelRatio,2));
-R.localClippingEnabled=true;stage.prepend(R.domElement);
-const S=new THREE.Scene();
-S.add(new THREE.HemisphereLight(0xffffff,0x334466,2.2));
-const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(1,2,1.4);S.add(sun);
-const fill=new THREE.DirectionalLight(0x9fc3ff,0.8);fill.position.set(-1.5,0.6,-1);S.add(fill);
-const cam=new THREE.PerspectiveCamera(32,1,0.002,20);
-const oc=new OrbitControls(cam,R.domElement);oc.enableDamping=true;
-const clip=new THREE.Plane(new THREE.Vector3(0,0,-1),10);
-function size(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
-const ro=new ResizeObserver(size);ro.observe(stage);
-
-// sim (metres, Z up) -> three (Y up): (x, z, -y)
-const simRoot=new THREE.Group();simRoot.matrixAutoUpdate=false;
-simRoot.matrix.set(1,0,0,0, 0,0,1,0, 0,-1,0,0, 0,0,0,1);S.add(simRoot);
-// LDraw (LDU, -Y up) -> sim metres: x_sim = (Lx, Lz, -Ly) * 0.0004
-const L2S=new THREE.Matrix4().set(.0004,0,0,0, 0,0,.0004,0, 0,-.0004,0,0, 0,0,0,1);
-
-const loader=new LDrawLoader();loader.smoothNormals=true;
-let matsReady=null;
-const cache={};
-let cur=null,playing=true,t=0,last=performance.now();
-
-async function getText(url,label){
-  const r=await fetch(url);if(!r.ok)throw new Error(url+' '+r.status);
-  const rd=r.body.getReader();let n=0;const parts=[];
-  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;$('load').textContent=`Loading ${label}: ${(n/1048576).toFixed(1)} MB`}
-  return new TextDecoder().decode(await new Blob(parts).arrayBuffer());
-}
-
-async function load(id){
-  if(cache[id])return cache[id];
-  $('load').hidden=false;
-  if(!matsReady)matsReady=loader.preloadMaterials('data/LDConfig.ldr');
-  await matsReady;
-  const info=JSON.parse(await getText(`data/${id}.json`,'facts'));
-  const mot=info.static?null:JSON.parse(await getText(`data/${id}.motion.json`,'motion'));
-  const LINKS=mot?mot.links:info.links;
-  const mpd=await getText(`data/${id}.mpd`,'LEGO parts');
-  $('load').textContent='Building the model…';
-  const g=await new Promise((ok,bad)=>loader.parse(mpd,ok));
-  const root=new THREE.Group();
-  const linkNodes=LINKS.map(()=>{const n=new THREE.Group();n.matrixAutoUpdate=false;root.add(n);return n});
-  const subs={};g.traverse(o=>{if(o.name&&/^link_\d+\.ldr$/i.test(o.name))subs[o.name.toLowerCase()]=o});
-  const rest=[],restInv=[];
-  const xr=new Map(),solid=[];
-  LINKS.forEach((ln,i)=>{
-    const T=info.link_rest_T[ln];const M=new THREE.Matrix4();
-    if(T)M.set(...T.flat());rest.push(M);restInv.push(M.clone().invert());
-    const conv=new THREE.Group();conv.matrixAutoUpdate=false;conv.matrix.copy(L2S);linkNodes[i].add(conv);
-    const sg=subs[`link_${info.links.indexOf(ln)}.ldr`];
-    if(sg){sg.parent?.remove(sg);conv.add(sg)}
-    if(sg)sg.traverse(o=>{
-      if(o.isConditionalLine){o.visible=false;return}
-      if(!o.material)return;
-      if(i===0){ // housing: x-ray copy of its materials
-        const ms=Array.isArray(o.material)?o.material:[o.material];
-        const xm=ms.map(m=>{if(!xr.has(m)){const c=m.clone();c.transparent=true;c.opacity=o.isLineSegments?0.08:0.16;c.depthWrite=false;xr.set(m,c)}return xr.get(m)});
-        o.userData.mats=[o.material,Array.isArray(o.material)?xm:xm[0]];
-      }else solid.push(o);
-    });
-  });
-  // custom (not LEGO) parts: magenta boxes, honest about what is not real
-  for(const c of info.custom||[]){
-    const b=c.bounds_world_m||(c.bbox_mm&&c.bbox_mm.map(v=>v.map(x=>x/1000)));if(!b)continue;
-    const s=[b[1][0]-b[0][0],b[1][1]-b[0][1],b[1][2]-b[0][2]];
-    const m=new THREE.Mesh(new THREE.BoxGeometry(...s),new THREE.MeshStandardMaterial({color:0xff2bd6,transparent:true,opacity:.55}));
-    m.position.set((b[0][0]+b[1][0])/2,(b[0][1]+b[1][1])/2,(b[0][2]+b[1][2])/2);
-    const li=LINKS.indexOf(info.links[c.link]);(linkNodes[li>=0?li:0]).add(m);
+async function open(id,m,n){
+  if(!K||K.id!==id){
+    $('load').hidden=false;$('load').textContent='Loading…';
+    try{K=await loadKit(id,{progress:s=>$('load').textContent=s,motion:false})}catch(e){$('load').textContent='Could not load this build: '+e.message;return}
+    stage.S.children.filter(o=>o.userData.kitRoot).forEach(o=>stage.S.remove(o));
+    K.root.userData.kitRoot=true;stage.S.add(K.root);
+    P=pages(K);lastAsm=null;
+    const meta=(window.BUILDS||[]).find(d=>d.id===id);
+    $('ttl').textContent=K.info.title||id;
+    for(const a of [$('bookA'),$('bookB')]){a.hidden=!meta?.book;a.href=`books/${id}.pdf`}
+    $('togA').href=`together.html#${id}`;
+    $('mTest').disabled=!!K.info.static;
+    $('talkD').open=false;$('tlog').textContent='';
+    let lastBag=null;
+    $('prog').innerHTML='<i></i>'+P.map((p,i)=>{const b=bagOf(p);const mk=b&&b!==lastBag&&i>0;lastBag=b||lastBag;return mk?`<b style="left:${i/(P.length-1)*100}%"></b>`:''}).join('');
   }
-  // balls
-  const nb=mot?mot.ball_d.length:0;
-  const bm=new THREE.InstancedMesh(new THREE.SphereGeometry(.5,20,14),new THREE.MeshStandardMaterial({roughness:.35,metalness:0}),nb);
-  const pal=[0xff3b5c,0xffc21a,0x3ba7ff,0x2ed47a,0xff7a1a,0xb05cff,0xffffff,0xff5fb0];
-  for(let i=0;i<nb;i++)bm.setColorAt(i,new THREE.Color(pal[i%pal.length]));
-  root.add(bm);
-  // outlet box outline
-  const ob=info.markers?.outlet;
-  if(ob){const s=[0,1,2].map(k=>ob[1][k]-ob[0][k]);const e=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(...s)),new THREE.LineBasicMaterial({color:0x2ed47a}));e.position.set(...[0,1,2].map(k=>(ob[0][k]+ob[1][k])/2));root.add(e)}
-  // bounds for camera / visibility
-  const fr=mot?mot.frames:[{t:0}];
-  const D={id,info,mot,root,linkNodes,rest,restInv,bm,solid,dur:fr[fr.length-1].t,t0:fr[0].t};
-  cache[id]=D;return D;
-}
-
-const tmpM=new THREE.Matrix4(),tq=new THREE.Quaternion(),tq2=new THREE.Quaternion(),tp=new THREE.Vector3(),tp2=new THREE.Vector3(),one=new THREE.Vector3(1,1,1),dummy=new THREE.Object3D();
-function frameAt(D,time){
-  const f=D.mot.frames;let lo=0,hi=f.length-1;
-  while(hi-lo>1){const m=(lo+hi)>>1;if(f[m].t<=time)lo=m;else hi=m}
-  const a=f[lo],b=f[hi];const u=b.t>a.t?Math.min(1,Math.max(0,(time-a.t)/(b.t-a.t))):0;return [a,b,u,lo];
-}
-function pose(D,time){
-  if(!D.mot)return null;
-  const [a,b,u]=frameAt(D,time);
-  D.linkNodes.forEach((n,i)=>{
-    const A=a.L[i],B=b.L[i];if(!A)return;
-    tp.set(A[0],A[1],A[2]).lerp(tp2.set(B[0],B[1],B[2]),u);
-    tq.set(A[4],A[5],A[6],A[3]);tq2.set(B[4],B[5],B[6],B[3]);tq.slerp(tq2,u);
-    tmpM.compose(tp,tq,one);n.matrix.multiplyMatrices(tmpM,D.restInv[i]);n.matrixWorldNeedsUpdate=true;
-  });
-  const aabbR=0.35;
-  for(let i=0;i<a.B.length;i++){
-    const p=a.B[i],q=b.B[i],far=Math.hypot(p[0],p[1],p[2])>aabbR;
-    if(far||a.S[i]===2){dummy.position.set(0,0,0);dummy.scale.setScalar(0)}else{
-      dummy.position.set(p[0]+(q[0]-p[0])*u,p[1]+(q[1]-p[1])*u,p[2]+(q[2]-p[2])*u);dummy.scale.setScalar(D.mot.ball_d[i])}
-    dummy.updateMatrix();D.bm.setMatrixAt(i,dummy.matrix);
-  }
-  D.bm.instanceMatrix.needsUpdate=true;
-  return a;
-}
-
-// ---------- panel
-function gatesHTML(info){
-  const g=info.gates||{};const order=['G1','G2','G3','G4','G5','G6','G7','G8','G9','G10'];
-  const name={G1:'Jams',G2:'Exactly one',G3:'Capacity',G4:'Motor torque',G5:'Axle / tooth load',G6:'Overlap',G7:'Real & connected',G8:'Phone control',G9:'Sensorless',G10:'Any payload'};
-  return order.map(k=>{const s=g[k]?.status||'NOT_RUN';return `<button class="gate" data-g="${k}" style="background:${GC[s]||'#5b6680'};border:0;min-height:44px;cursor:pointer" title="${esc(name[k])}">${k}<br><span style="font-weight:500;font-size:11px">${esc(name[k])}</span></button>`}).join('');
-}
-function verdict(D){
-  if(!D.mot){$('verdict').style.background='#5b6680';$('verdict').textContent=D.info.note||'Not simulated: shown still.';return}
-  if(D.mot.kind==='rig'){const c=D.mot.commands_log,h=c.filter(x=>x.outcome==='home').length;$('verdict').style.background=h===c.length&&c.length?'#14a05a':'#e0115f';$('verdict').textContent=`Test rig: ${h} of ${c.length} pulses reached the stop. `+(D.mot.rig_result||'');return}
-  const c=D.mot.commands_log,n=c.length,ones=c.filter(x=>x.outcome==='one').length,jams=c.filter(x=>x.outcome==='jam').length;
-  const passed=D.info.gates_passed;
-  const dbl=c.filter(x=>x.outcome==='double').length,pl=D.mot.payload&&D.mot.payload!=='P1'?` (payload ${D.mot.payload})`:'';
-  let txt=`${ones} of ${n} commands gave exactly one ball${pl}`+(jams?`, ${jams} jammed`:'')+(dbl?`, ${dbl} gave two`:'')+`. `+(passed!=null?`${passed} of 10 referee checks pass.`:'No referee report for this build.');
-  const bg=jams||!n?'#e0115f':ones===n?'#14a05a':'#8a6d00';
-  $('verdict').style.background=bg;$('verdict').textContent=txt;
-}
-function facts(D){
-  const i=D.info,c=i.connect||{};
-  const rows=[['Patent / origin',i.lineage],['Real LEGO parts',i.real_parts],['Custom (not LEGO)',(i.custom||[]).length?`${i.custom.length}, shown magenta`:'none'],
-   ['Connected pieces',c.components==null?'not checked':`${c.components}${c.components===1?' (one solid build)':' (falls apart)'}`],
-   ['Motor / hub / sensor',c.electronics_connected?Object.entries(c.electronics_connected).map(([k,v])=>`${k.replace('motor_','motor ')} ${v?'mounted':'loose'}`).join(', '):'?'],
-   ['Moving links',i.links.slice(1).map(l=>`${l} (${i.link_parts[l]} parts)`).join(', ')||'none'],
-   ['Run',D.mot?`${D.mot.balls} balls, seed ${D.mot.seed}, payload ${D.mot.payload||'P1'}, ${D.mot.frames.length} frames`:'not simulated']];
-  $('facts').innerHTML=rows.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
-}
-function timeline(D){
-  $('tl').hidden=!D.mot;if(!D.mot)return;
-  const span=D.dur-D.t0;
-  $('bar').innerHTML=D.mot.commands_log.map(c=>`<div class="seg" style="left:${(c.t0-D.t0)/span*100}%;width:${Math.max(.4,(c.t1-c.t0)/span*100)}%;background:${COL[c.outcome]||'#888'}" title="${esc(c.outcome)}"></div>`).join('')+'<div class="ph" id="ph"></div>';
-  drawTq();
-}
-function drawTq(){
-  const D=cur;if(!D||!D.mot)return;const svg=$('tq'),w=svg.clientWidth||600,h=70;svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
-  const f=D.mot.frames,span=D.dur-D.t0,lim=6.19,top=Math.max(lim*1.4,...f.map(x=>x.tau));
-  const y=v=>h-4-(v/top)*(h-10);
-  const pts=f.map(x=>`${((x.t-D.t0)/span*w).toFixed(1)},${y(x.tau).toFixed(1)}`).join(' ');
-  svg.innerHTML=`<polyline points="${pts}" fill="none" stroke="#5aa9ff" stroke-width="1.5"/><line x1="0" x2="${w}" y1="${y(lim)}" y2="${y(lim)}" stroke="#e0115f" stroke-dasharray="5 4"/><text x="4" y="${y(lim)-4}" font-size="12" fill="currentColor">limit 6.19 N·cm</text><line id="tqp" x1="0" x2="0" y1="0" y2="${h}" stroke="currentColor" stroke-width="2"/>`;
-}
-const tqro=new ResizeObserver(drawTq);tqro.observe($('tq'));
-
-async function show(id){
-  $('gallery').hidden=true;$('viewer').hidden=false;size();
-  const meta=DESIGNS.find(d=>d.id===id);$('bkname').textContent=meta?meta.title:id;
-  let D;
-  try{D=await load(id)}catch(e){$('load').hidden=false;$('load').textContent='Could not load this design: '+e.message;return}
-  if(cur)simRoot.remove(cur.root);
-  cur=D;simRoot.add(D.root);t=D.t0;playing=true;$('play').textContent='Pause';
-  $('name').textContent=D.info.title;$('species').textContent=D.info.species;
-  verdict(D);facts(D);$('gates').innerHTML=gatesHTML(D.info);$('gnote').textContent='Tap a check to read why.';timeline(D);
-  for(const b of ['play','restart','prevc','nextc','jamb'])$(b).disabled=!D.mot;
-  $('xray').checked=!!D.mot;applyXray();
-  window.scrollTo(0,0);
-  applyXray();
-  // frame the camera on the machine
-  pose(D,D.t0);simRoot.updateMatrixWorld(true);
-  const b=new THREE.Box3();D.linkNodes.forEach(n=>b.expandByObject(n));const ctr=b.getCenter(new THREE.Vector3()),r=b.getSize(new THREE.Vector3()).length();
-  oc.target.copy(ctr);cam.position.copy(ctr).add(new THREE.Vector3(.9,.65,1.15).normalize().multiplyScalar(r*1.35));
-  cam.near=r/200;cam.far=r*20;cam.updateProjectionMatrix();
-  D.box=b;applyCut();
   $('load').hidden=true;
-}
-function home(){
-  playing=false;$('viewer').hidden=true;$('gallery').hidden=false;
-  if(location.hash)history.pushState(null,'',location.pathname);
-}
-function applyXray(){
-  if(!cur)return;const on=$('xray').checked;
-  cur.root.traverse(o=>{if(o.userData.mats)o.material=o.userData.mats[on?1:0]});
-}
-function applyCut(){
-  if(!cur?.box)return;const v=+$('cut').value/100;
-  if(v<=0){R.clippingPlanes=[];return}
-  // cut along the camera's depth: remove the part of the machine nearest the viewer
-  const dir=new THREE.Vector3().subVectors(oc.target,cam.position).normalize();
-  const b=cur.box,ctr=b.getCenter(new THREE.Vector3()),half=b.getSize(new THREE.Vector3()).length()/2;
-  const p=ctr.clone().addScaledVector(dir,-half+v*half*1.6);
-  clip.setFromNormalAndCoplanarPoint(dir,p);R.clippingPlanes=[clip];
+  if(m==='test'&&!K.info.static)return test();
+  build(Math.max(0,Math.min(P.length-1,(n||1)-1)),{animate:false});
 }
 
-// ---------- controls
-$('back').onclick=home;
-$('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'Pause':'Play';last=performance.now()};
-$('restart').onclick=()=>{if(cur){t=cur.t0;playing=true;$('play').textContent='Pause'}};
-$('xray').onchange=applyXray;$('cut').oninput=applyCut;
-oc.addEventListener('change',()=>{if(+$('cut').value>0)applyCut()});
-function seekFrac(x){if(!cur)return;const r=$('bar').getBoundingClientRect();t=cur.t0+Math.min(1,Math.max(0,(x-r.left)/r.width))*(cur.dur-cur.t0)}
-let drag=false;
-$('bar').addEventListener('pointerdown',e=>{drag=true;$('bar').setPointerCapture(e.pointerId);seekFrac(e.clientX)});
-$('bar').addEventListener('pointermove',e=>{if(drag)seekFrac(e.clientX)});
-$('bar').addEventListener('pointerup',()=>drag=false);
-$('bar').addEventListener('keydown',e=>{if(!cur)return;if(e.key==='ArrowRight')t=Math.min(cur.dur,t+0.5);if(e.key==='ArrowLeft')t=Math.max(cur.t0,t-0.5);if(e.key===' '){e.preventDefault();$('play').click()}});
-const cmdIdx=()=>cur.mot.commands_log.findIndex(c=>t<c.t1);
-$('nextc').onclick=()=>{if(!cur)return;const c=cur.mot.commands_log,i=c.findIndex(x=>x.t0>t+0.05);if(i>=0)t=c[i].t0};
-$('prevc').onclick=()=>{if(!cur)return;const c=cur.mot.commands_log;let i=-1;c.forEach((x,k)=>{if(x.t0<t-0.3)i=k});t=i>=0?c[i].t0:cur.t0};
-$('jamb').onclick=()=>{if(!cur)return;const j=cur.mot.commands_log.find(x=>x.outcome==='jam');if(j){t=j.t0;playing=true;$('play').textContent='Pause'}else{$('gnote').textContent='This run has no jam.'}};
-$('gates').addEventListener('click',e=>{const b=e.target.closest('.gate');if(!b||!cur)return;const g=cur.info.gates?.[b.dataset.g];$('gnote').textContent=`${b.dataset.g} ${g?.status||'NOT RUN'}: ${g?.why||'not run for this design yet'}`});
-function route(){const id=location.hash.slice(1);if(DESIGNS.some(d=>d.id===id))show(id);else{$('viewer').hidden=true;$('gallery').hidden=false}}
-addEventListener('hashchange',route);addEventListener('popstate',route);
-
-// ---------- loop
-function hud(a){
-  if(!a){$('hud').innerHTML='<b>Shown still</b>not simulated';$('flag').hidden=true;return}
-  const D=cur,c=D.mot.commands_log;const k=c.findIndex(x=>t>=x.t0&&t<=x.t1);
-  const out=a.S.filter(s=>s===1).length,inPlay=a.S.filter(s=>s===0).length;
-  const fail=(D.mot.failures||[]).find(f=>Math.abs(f.t-t)<1.2);
-  $('hud').innerHTML=(D.mot.kind==='rig'?`<b>Test rig</b>t = ${t.toFixed(1)} s<br>`:`<b>${out} out</b>${inPlay} in the hopper · t = ${t.toFixed(1)} s<br>`)+`motor ${a.u>0?'forward':a.u<0?'reverse':'off'} ${Math.abs(a.u*100).toFixed(0)}% · torque ${a.tau.toFixed(2)} N·cm`;
-  const fl=$('flag');
-  if(k>=0){const o=c[k].outcome;fl.hidden=false;fl.style.background=COL[o]||'#0008';fl.textContent=`${D.mot.kind==='rig'?'Pulse':'Command'} ${k+1}: ${o==='home'?'reached the stop':o==='miss'?'missed the stop':o==='one'?'one ball':o==='jam'?'JAM':o==='zero'?'no ball':o==='double'?'two balls':o}`+(fail&&o==='jam'&&fail.top_contact_pairs_N?.[0]?` — ${fail.top_contact_pairs_N[0][0]} stuck on ${fail.top_contact_pairs_N[0][1]}`:'')}
-  else fl.hidden=true;
+// ---------- build mode
+function bagOf(p){if(!p||!p.asm)return null;return K.steps.bags.find(b=>b.assembly===p.asm&&p.step>=b.from_step&&p.step<=b.to_step)||null}
+async function build(i,{animate=true}={}){
+  mode='build';setMode();
+  page=i;const p=P[i];
+  const st=stateAt(K,P,i);
+  const added=arrange(K,p,st);
+  // camera: hold still within an assembly; frame the next one when it changes
+  const focus=p.kind==='done'?'all':p.kind==='merge'?'a0':p.asm;
+  if(focus!==lastAsm){stage.fit(focus==='all'?modelBox(K):asmBox(K,focus),{dir:lastAsm?null:viewDir,animate:!!lastAsm});lastAsm=focus}
+  const a=p.asm?asmOf(K,p.asm):null;
+  const isolate=a&&a.kind==='sub'&&p.kind!=='merge';
+  $('frame').hidden=!isolate;$('frameL').textContent=isolate?`${a.name}: build it on its own`:'';
+  $('stepno').innerHTML=p.kind==='done'?'':`${p.n}<small>of ${P.length-1}${p.kind==='merge'?' · join':''}</small>`;
+  $('done').hidden=p.kind!=='done';
+  if(p.kind==='done'){const pcs=K.steps.parts_total+(K.info.custom||[]).length;$('doneP').textContent=`${pcs} pieces in ${P.length-1} steps.`+(K.info.static?' This design was not simulated.':'');$('runIt').hidden=!!K.info.static}
+  $('prev').disabled=i===0;$('next').disabled=i===P.length-1;
+  $('prog').firstChild.style.width=`${i/(P.length-1)*100}%`;
+  const bag=bagOf(p);$('bag').hidden=!bag;$('bag').textContent=bag?(a.kind==='sub'?`Bag ${bag.n} · ${a.name}`:`Bag ${bag.n}`):'';
+  callout(p,a);
+  history.replaceState(null,'',`#build/${K.id}/${i+1}`);
+  await animateIn(stage,K,animate?added:[],{merge:p.kind==='merge'});
 }
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function tick(now){
-  requestAnimationFrame(tick);
+function callout(p,a){
+  const c=$('callout');$('snote').textContent='';
+  if(p.kind==='merge'){c.innerHTML='';$('snote').textContent=`Join the ${a.name.toLowerCase()} to the main build.`;return}
+  if(p.kind==='done'){c.innerHTML='';return}
+  if(p.kind==='custom'){c.innerHTML=p.s.custom.map(n=>`<div class="p"><b>1x</b><div class="ph"></div>${esc(n)}</div>`).join('');$('snote').textContent='Magenta: a custom part, not a LEGO part. The design needs it, but no real part was chosen for it.';return}
+  c.innerHTML=p.s.parts.map(q=>{const src=partThumb(K,q.id,q.color);return `<div class="p"><b>${q.qty}x</b>${src?`<img src="${src}" alt="">`:'<div class="ph"></div>'}${esc(partName(q.desc,q.id))}${q.color_name?`<br>${esc(q.color_name)}`:''}</div>`}).join('');
+  if(p.s.sub?.length)$('snote').textContent='Place the finished sub-model.';
+}
+$('next').onclick=()=>{if(mode==='build'&&page<P.length-1)build(page+1)};
+$('prev').onclick=()=>{if(mode==='build'&&page>0)build(page-1,{animate:false})};
+addEventListener('keydown',e=>{if($('app').hidden||mode!=='build'||e.target.closest('input,textarea,select'))return;if(e.key==='ArrowRight'){e.preventDefault();$('next').click()}if(e.key==='ArrowLeft'){e.preventDefault();$('prev').click()}});
+// a quick horizontal flick on a touch screen turns the page (dragging still turns the model)
+let sw=null;$('stage').addEventListener('pointerdown',e=>sw={x:e.clientX,y:e.clientY,t:performance.now()});
+$('stage').addEventListener('pointerup',e=>{if(!sw||mode!=='build')return;const dx=e.clientX-sw.x,dy=e.clientY-sw.y,dt=performance.now()-sw.t;sw=null;if(e.pointerType==='touch'&&dt<250&&Math.abs(dx)>80&&Math.abs(dy)<40)(dx<0?$('next'):$('prev')).click()});
+
+// ---------- talk to it: a small, literal-minded command parser
+const say=(who,txt)=>{const l=$('tlog');const d=document.createElement('div');if(who==='me')d.className='me';d.textContent=(who==='me'?'> ':'')+txt;l.append(d);l.scrollTop=l.scrollHeight};
+const needs=()=>(P[page]?.s?.parts||[]).map(q=>`${q.qty} ${partName(q.desc,q.id).toUpperCase()}`).join(', ');
+$('tform').onsubmit=e=>{
+  e.preventDefault();const raw=$('tin').value.trim();if(!raw)return;$('tin').value='';say('me',raw);
+  const w=raw.toLowerCase().replace(/[?.!,]/g,'');const p=P[page];
+  const kinds=['brick','plate','tile','slope','axle','gear','beam','pin','wheel','motor','hub','part'];
+  const kind=kinds.find(k=>new RegExp('\\b'+k).test(w));
+  let m;
+  if(/^(next|ok|done|continue)\b/.test(w)){if(page<P.length-1){build(page+1);say('it','OK.')}else say('it','THERE ARE NO MORE STEPS.');return}
+  if(/^(back|undo|previous)\b/.test(w)){if(page>0){build(page-1,{animate:false});say('it','OK.')}else say('it','I CAN\'T GO BACK BEFORE THE FIRST STEP.');return}
+  if((m=w.match(/step (\d+)/))){const n=+m[1];if(n>=1&&n<P.length){build(n-1,{animate:false});say('it','OK.')}else say('it',`THERE IS NO STEP ${n}. THE STEPS GO FROM 1 TO ${P.length-1}.`);return}
+  if(/^(run|test|start|turn it on)/.test(w)){if(K.info.static)say('it','I CAN\'T. THIS DESIGN WAS NEVER SIMULATED, SO I HAVE NOTHING TO SHOW.');else if(page<P.length-1)say('it',`I CAN'T RUN IT YET. ${P.length-1-page} STEPS ARE NOT DONE.`);else{say('it','OK. THIS IS THE SIMULATION, NOT A BUILT MACHINE.');test()}return}
+  if(/what is (this|that|it)|what do you see|what now/.test(w)){if(!p||!p.s){say('it',p&&p.kind==='merge'?`THIS IS WHERE THE ${asmOf(K,p.asm).name.toUpperCase()} JOINS THE MAIN BUILD.`:'THIS IS THE FINISHED MACHINE.');return}
+    say('it',`STEP ${p.n}. IT NEEDS ${needs()}.`);return}
+  if((m=w.match(/how many (\w+)/))){const k=kinds.find(k=>m[1].startsWith(k));if(!k){say('it',`I DON'T KNOW THE WORD "${m[1].toUpperCase()}".`);return}
+    let n=0;for(const a of K.steps.assemblies)for(const s of a.steps)for(const q of s.parts)if(k==='part'||callWord(q.desc)===k.toUpperCase())n+=q.qty;
+    say('it',`THE WHOLE MACHINE HAS ${n} ${k.toUpperCase()}${n===1?'':'S'}.`);return}
+  if(/^why/.test(w)){if(p&&p.s){const a=asmOf(K,p.asm);say('it',a.kind==='sub'?`BECAUSE THE ${a.name.toUpperCase()} MOVES ON ITS OWN, SO IT IS BUILT APART AND JOINED IN LATER.`:'BECAUSE THESE PARTS SIT ON (OR SLIDE ONTO) PARTS ALREADY PLACED, AND THE LOWEST LAYER COMES FIRST.')}else say('it','BECAUSE THAT IS THE ORDER THE PROGRAM FOUND. NOBODY HAS CHECKED IT BY HAND.');return}
+  if(/pick up|grasp|take|get|find|grab/.test(w)){if(!p||!p.s||!p.s.parts.length){say('it','THERE IS NOTHING TO PICK UP IN THIS STEP.');return}
+    if(!kind){say('it','I DON\'T UNDERSTAND WHICH PART YOU MEAN.');return}
+    const hit=p.s.parts.filter(q=>kind==='part'||callWord(q.desc)===kind.toUpperCase());
+    if(!hit.length){say('it',`I CAN'T. THIS STEP HAS NO ${kind.toUpperCase()}. IT NEEDS ${needs()}.`);held=null;return}
+    say('it',hit.length>1?`I'M NOT SURE WHICH ${kind.toUpperCase()} YOU MEAN: ${hit.map(q=>partName(q.desc,q.id).toUpperCase()).join(' OR ')}. I TOOK THE FIRST.`:'OK.');
+    held=hit[0];return}
+  if(/put|place|stack|press|attach/.test(w)){if(!held){say('it','I AM NOT HOLDING ANYTHING. PICK UP A PART FIRST.');return}
+    if(/\b(on|onto) (a |the )?tile/.test(w)&&callWord(held.desc)!=='TILE'){say('it','I CAN\'T. A TILE HAS NO STUDS ON TOP, SO NOTHING CAN CLICK ONTO IT.');return}
+    say('it',`OK. THE ${partName(held.desc,held.id).toUpperCase()} GOES WHERE STEP ${p.n} SHOWS IT.`);held=null;
+    animateIn(stage,K,arrange(K,p,stateAt(K,P,page)));return}
+  say('it','I DON\'T UNDERSTAND. TRY: WHAT IS THIS, PICK UP A BRICK, PUT IT ON, NEXT, BACK, GO TO STEP 3, HOW MANY PLATES, WHY, RUN IT.');
+};
+
+// ---------- test mode: replay the referee's simulation on the finished build
+async function test(){
+  $('load').hidden=false;
+  try{K=await loadKit(K.id,{progress:s=>$('load').textContent=s,motion:true})}catch(e){$('load').textContent='Could not load the test run: '+e.message;return}
+  $('load').hidden=true;
+  mode='test';setMode();await animateIn(stage,K,[]);showWhole(K);
+  t=K.t0;playing=true;$('play').textContent='Pause';
+  const r=runSummary(K);$('verdict').textContent=r.text;$('verdict').style.background={good:'#13a05a',bad:'#e3000b',mixed:'#b07800'}[r.tone]||'#5a6478';
+  const span=K.dur-K.t0;
+  $('bar').innerHTML=K.mot.commands_log.map(c=>`<div class="s" style="left:${(c.t0-K.t0)/span*100}%;width:${Math.max(.4,(c.t1-c.t0)/span*100)}%;background:${COL[c.outcome]||'#888'}"></div>`).join('')+'<div class="ph" id="ph"></div>';
+  const g=K.info.gates||{},names={G1:'Jams',G2:'Exactly one',G3:'Capacity',G4:'Motor torque',G5:'Axle load',G6:'Overlap',G7:'Real parts',G8:'Phone control',G9:'Sensorless',G10:'Any payload'};
+  $('gsum').textContent=K.info.gates_passed!=null?`${K.info.gates_passed} of 10 referee checks pass.`:'No referee report for this build.';
+  $('gates').innerHTML=Object.keys(names).map(k=>`<span style="background:${GC[g[k]?.status||'NOT_RUN']}" title="${esc(names[k])}: ${esc(g[k]?.why||'not run')}">${k}</span>`).join('');
+  const c=K.info.connect||{};
+  $('facts').innerHTML=[['Origin',K.info.lineage],['Real parts',K.info.real_parts],['Custom parts',(K.info.custom||[]).length||'none'],['Connected',c.components==null?'not checked':c.components===1?'one piece':`${c.components} pieces`],['Run',`${K.mot.balls} balls, seed ${K.mot.seed}, payload ${K.mot.payload||'P1'}`],['Motor model','21980 proxy, assumed (stall 12.39 N·cm)']].map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
+  xray();
+  stage.fit(modelBox(K),{animate:true});lastAsm='all';
+  history.replaceState(null,'',`#test/${K.id}`);
+}
+const xr=new Map();
+function xray(){if(!K)return;const on=mode==='test'&&$('xray').checked;(K.linkParts[0]||[]).forEach(o=>o.traverse(m=>{if(!m.isMesh&&!m.isLineSegments)return;if(!m.userData.m0)m.userData.m0=m.material;
+  if(on){const ms=Array.isArray(m.userData.m0)?m.userData.m0:[m.userData.m0];const x=ms.map(q=>{if(!xr.has(q)){const c=q.clone();c.transparent=true;c.opacity=m.isLineSegments?.08:.16;c.depthWrite=false;xr.set(q,c)}return xr.get(q)});m.material=Array.isArray(m.userData.m0)?x:x[0]}else m.material=m.userData.m0}))}
+$('xray').onchange=xray;
+$('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'Pause':'Play'};
+$('restart').onclick=()=>{t=K.t0;playing=true;$('play').textContent='Pause'};
+let drag=false;const seek=x=>{const r=$('bar').getBoundingClientRect();t=K.t0+Math.min(1,Math.max(0,(x-r.left)/r.width))*(K.dur-K.t0)};
+$('bar').onpointerdown=e=>{drag=true;$('bar').setPointerCapture(e.pointerId);seek(e.clientX)};$('bar').onpointermove=e=>{if(drag)seek(e.clientX)};$('bar').onpointerup=()=>drag=false;
+$('bar').onkeydown=e=>{if(e.key==='ArrowRight')t=Math.min(K.dur,t+.5);if(e.key==='ArrowLeft')t=Math.max(K.t0,t-.5)};
+stage.ticks.push(now=>{
   const dt=Math.min(.1,(now-last)/1000);last=now;
-  if(cur&&!$('viewer').hidden){
-    if(playing&&!drag&&cur.mot){t+=dt*(+$('speed').value);if(t>cur.dur){t=cur.dur;playing=false;$('play').textContent='Play'}}
-    const a=pose(cur,t);hud(a);
-    const span=cur.dur-cur.t0,fx=(t-cur.t0)/span;
-    const ph=$('ph');if(ph)ph.style.left=`calc(${fx*100}% - 1px)`;
-    const tp=$('tqp');if(tp&&cur.mot){const w=$('tq').clientWidth;tp.setAttribute('x1',fx*w);tp.setAttribute('x2',fx*w)}
-    oc.autoRotate=$('spin').checked&&!reduce;oc.autoRotateSpeed=1.2;
-  }
-  oc.update();R.render(S,cam);
+  if(mode!=='test'||!K||!K.mot)return;
+  if(playing&&!drag){t+=dt*(+$('speed').value);if(t>K.dur){t=K.dur;playing=false;$('play').textContent='Play'}}
+  const a=pose(K,t);const ph=$('ph');if(ph)ph.style.left=`calc(${(t-K.t0)/(K.dur-K.t0)*100}% - 1px)`;
+  const c=K.mot.commands_log,k=c.findIndex(x=>t>=x.t0&&t<=x.t1),out=a.S.filter(s=>s===1).length;
+  $('hud').innerHTML=K.mot.kind==='rig'?`<b>Test rig</b>${t.toFixed(1)} s`:`<b>${out}</b>balls out · ${t.toFixed(1)} s · motor ${a.tau.toFixed(1)} N·cm`;
+  const fl=$('flag');if(k>=0){const o=c[k].outcome;fl.hidden=false;fl.style.background=COL[o]||'#0008';fl.textContent=`${K.mot.kind==='rig'?'Pulse':'Turn'} ${k+1}: ${{one:'one ball',jam:'JAM',zero:'no ball',double:'two balls',home:'reached the stop',miss:'missed the stop'}[o]||o}`}else fl.hidden=true;
+});
+function setMode(){
+  $('mBuild').setAttribute('aria-pressed',mode==='build');$('mTest').setAttribute('aria-pressed',mode==='test');
+  $('buildSide').hidden=mode!=='build';$('testSide').hidden=mode!=='test';
+  for(const id of ['prev','next','stepno'])$(id).hidden=mode!=='build';
+  $('prog').style.visibility=mode==='build'?'visible':'hidden';
+  if(mode==='build'){$('flag').hidden=true;$('hud').innerHTML='';playing=false;if(K){if(K.balls)K.balls.visible=false;xray()}}else{$('frame').hidden=true;$('done').hidden=true}
 }
-size();requestAnimationFrame(tick);
+$('mBuild').onclick=()=>{if(mode!=='build'){lastAsm=null;build(page,{animate:false})}};
+$('mTest').onclick=()=>{if(mode!=='test')test()};
+$('runIt').onclick=()=>test();
+
+// ---------- routes: #build/<id>/<step>, #test/<id>, #<id> (old links)
+function route(){
+  const h=decodeURIComponent(location.hash.slice(1));const B=window.BUILDS||[];
+  let m=h.match(/^(build|test)\/([^/]+)(?:\/(\d+))?$/);
+  if(!m&&B.some(d=>d.id===h))m=[0,'build',h,null];
+  if(!m||!B.some(d=>d.id===m[2])){$('app').hidden=true;$('home').hidden=false;return}
+  $('home').hidden=true;$('app').hidden=false;stage.size();
+  if(K&&K.id===m[2]&&((m[1]==='build'&&mode==='build'&&page===(m[3]?+m[3]-1:page))||(m[1]==='test'&&mode==='test')))return;
+  open(m[2],m[1],m[3]?+m[3]:1);
+}
+addEventListener('hashchange',route);
 window.viewerReady=true;
-window.buildsReady.then(b=>{DESIGNS=b;route()});
-}
+window.buildsReady.then(()=>route());
+window.KIT={get K(){return K},get page(){return page},get P(){return P},build,test};
 </script>
 </body>
 </html>

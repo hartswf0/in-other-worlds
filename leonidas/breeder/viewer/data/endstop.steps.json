@@ -1,0 +1,115 @@
+{
+ "id": "endstop",
+ "title": "End-stop probe",
+ "assemblies": [
+  {
+   "id": "a0",
+   "link": 0,
+   "section": "link_0.ldr",
+   "name": "Main build",
+   "kind": "main",
+   "steps": [
+    {
+     "n": 1,
+     "start": 0,
+     "count": 1,
+     "parts": [
+      {
+       "id": "41539.dat",
+       "color": 71,
+       "color_name": "Light Bluish Grey",
+       "desc": "Plate  8 x  8",
+       "qty": 1
+      }
+     ],
+     "sub": []
+    }
+   ],
+   "parts": 1,
+   "floating": 0,
+   "bags": [
+    1
+   ]
+  },
+  {
+   "id": "a1",
+   "link": 1,
+   "section": "link_1.ldr",
+   "name": "Arm custom",
+   "kind": "sub",
+   "steps": [
+    {
+     "n": 1,
+     "start": 0,
+     "count": 0,
+     "parts": [],
+     "custom": [
+      "arm_custom"
+     ],
+     "sub": []
+    }
+   ],
+   "parts": 0,
+   "floating": 0,
+   "merge": {
+    "into": "a0",
+    "before_step": 2,
+    "bag": 1
+   },
+   "bag": 2
+  },
+  {
+   "id": "a2",
+   "link": 2,
+   "section": "link_2.ldr",
+   "name": "Lever custom",
+   "kind": "sub",
+   "steps": [
+    {
+     "n": 1,
+     "start": 0,
+     "count": 0,
+     "parts": [],
+     "custom": [
+      "lever_custom"
+     ],
+     "sub": []
+    }
+   ],
+   "parts": 0,
+   "floating": 0,
+   "merge": {
+    "into": "a0",
+    "before_step": 2,
+    "bag": 1
+   },
+   "bag": 3
+  }
+ ],
+ "bags": [
+  {
+   "n": 1,
+   "assembly": "a0",
+   "from_step": 1,
+   "to_step": 1,
+   "after": []
+  },
+  {
+   "n": 2,
+   "assembly": "a1",
+   "from_step": 1,
+   "to_step": 1,
+   "after": []
+  },
+  {
+   "n": 3,
+   "assembly": "a2",
+   "from_step": 1,
+   "to_step": 1,
+   "after": []
+  }
+ ],
+ "parts_total": 1,
+ "steps_total": 5,
+ "method": "bottom-up, connection-aware order on real LDraw geometry (arena/connect.py heuristic); steps cut by layer and part kind. Not checked by building it."
+}
