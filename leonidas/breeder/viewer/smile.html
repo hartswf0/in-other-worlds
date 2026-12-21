@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Smile machine: smile and get a gumball</title>
+<meta name="claude:search" content="A smile-operated gumball machine: the phone's camera reads your face on the device, and when you smile the 3D LEGO dispenser turns once and drops a gumball, replaying its physics simulation. Teach it your own happy and not-happy faces, Teachable Machine style.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;900&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+[hidden]{display:none!important}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1424);--soft:light-dark(#f2f4f8,#151e33);--ink:light-dark(#141a26,#eef2fa);--mute:light-dark(#5a6478,#a3aec4);--line:light-dark(#e3e7ef,#26314d);
+ --blue:#0a5cd6;--yellow:#ffcf00;--red:#e3000b;--green:#13a05a;--stageA:light-dark(#ffffff,#1b2438);--stageB:light-dark(#e9edf4,#0d1424)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.4 "Red Hat Text",system-ui,sans-serif;overflow:hidden}
+button,a.btn{font:700 16px "Red Hat Text",system-ui,sans-serif;min-height:44px;border-radius:14px;border:0;cursor:pointer;color:inherit;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 16px;background:var(--soft)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button:active{transform:translateY(2px)}
+.primary{background:var(--yellow);color:#141a26}
+#app{height:100dvh;display:grid;grid-template-rows:auto 1fr auto;padding:max(10px,env(safe-area-inset-top)) clamp(10px,3vw,24px) max(10px,env(safe-area-inset-bottom));gap:10px;max-width:1200px;margin:0 auto}
+header{display:flex;align-items:center;gap:10px}
+.back{width:44px;height:44px;border-radius:50%;padding:0;flex:none}
+.banner{flex:1;background:var(--yellow);color:#141a26;border-radius:12px;padding:6px 14px;font:900 clamp(20px,5.5vw,34px)/1.1 "Red Hat Display",sans-serif;letter-spacing:.06em;text-transform:uppercase;text-align:center}
+#main{display:grid;grid-template-columns:1fr 1fr;gap:12px;min-height:0}
+@media (max-width:760px){#main{grid-template-columns:1fr;grid-template-rows:1fr 1.15fr}}
+.panel{position:relative;border-radius:22px;overflow:hidden;min-height:0}
+#cam{background:#141a26;display:grid;place-items:center}
+#cam video,#cam canvas.ov{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+#camMsg{position:relative;z-index:2;color:#fff;text-align:center;padding:16px;display:flex;flex-direction:column;gap:10px;align-items:center;max-width:34ch}
+#meter{position:absolute;left:12px;right:12px;bottom:12px;z-index:3;display:flex;align-items:center;gap:10px;background:#000a;border-radius:999px;padding:6px 12px 6px 8px}
+#face{font-size:clamp(30px,8vw,44px);line-height:1;transition:transform .2s}
+#bar{flex:1;height:16px;border-radius:8px;background:#fff3;overflow:hidden;position:relative}
+#bar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#ffcf00,#13a05a);border-radius:8px;transition:width .15s}
+#bar b{position:absolute;top:-4px;bottom:-4px;width:3px;background:#fff;left:75%}
+#machine{background:radial-gradient(ellipse at 50% 40%,var(--stageA),var(--stageB))}
+#machine canvas{display:block;width:100%;height:100%;touch-action:none}
+#count{position:absolute;left:14px;top:10px;font:900 clamp(36px,9vw,60px)/1 "Red Hat Display",sans-serif;pointer-events:none}
+#count small{display:block;font:500 13px "Red Hat Text",sans-serif;color:var(--mute)}
+#say{position:absolute;left:0;right:0;bottom:14px;text-align:center;font:900 clamp(20px,5vw,28px)/1.1 "Red Hat Display",sans-serif;pointer-events:none;padding:0 10px}
+#pick{position:absolute;right:10px;top:10px;font:500 14px "Red Hat Text",sans-serif;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:38px;max-width:52%}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);background:var(--bg);text-align:center;padding:16px}
+footer{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}
+footer p{flex-basis:100%;margin:0;font-size:11.5px;color:var(--mute);text-align:center}
+/* teach it */
+#teach{position:fixed;inset:0;background:color-mix(in srgb,var(--bg) 85%,transparent);display:grid;place-items:center;z-index:5;padding:16px}
+#teach .box{background:var(--bg);border-radius:24px;box-shadow:0 8px 40px #0003;padding:18px;max-width:460px;width:100%;display:flex;flex-direction:column;gap:12px;text-align:center}
+#teach h2{font:900 26px/1.1 "Red Hat Display",sans-serif;margin:0}
+.cls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cls button{flex-direction:column;min-height:120px;border-radius:20px;font:900 18px "Red Hat Display",sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+.cls button span{font-size:40px;line-height:1}
+.cls button small{font:500 13px "Red Hat Text",sans-serif;color:var(--mute)}
+.cls button.rec{outline:4px solid var(--red)}
+.dots{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;min-height:14px}
+.dots i{width:10px;height:10px;border-radius:50%;animation:pop .3s}
+@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.3)}100%{transform:none}}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:4}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header><a class="btn back" href="index.html" aria-label="All builds">←</a><div class="banner">Smile machine</div></header>
+  <div id="main">
+    <div class="panel" id="cam">
+      <video id="vid" playsinline muted></video><canvas class="ov" id="ov"></canvas>
+      <div id="camMsg"><b style="font:900 24px 'Red Hat Display',sans-serif">Smile to get a gumball!</b><span>The camera looks for a smile on this phone. No picture leaves it.</span><button class="primary" id="camOn">Turn on the camera</button></div>
+      <div id="meter" hidden><span id="face" aria-hidden="true">😐</span><div id="bar" aria-label="How much you are smiling"><i></i><b></b></div></div>
+    </div>
+    <div class="panel" id="machine">
+      <div id="count">0<small>gumballs</small></div>
+      <select id="pick" aria-label="Machine"></select>
+      <div id="say" aria-live="polite"></div>
+      <div id="load">Loading the machine…</div>
+    </div>
+  </div>
+  <footer>
+    <button id="tap">😀 Tap to smile</button><button id="teachBtn">Teach it your smile</button>
+    <p>Face reading: face-api (MIT) runs on this device. The machine is a replay of its physics simulation, not a built machine. LDraw parts (CC BY 2.0), three.js (MIT). LEGO is a trademark of the LEGO Group, which has no part in this page.</p>
+  </footer>
+</div>
+<div id="teach" hidden><div class="box">
+  <h2>Teach it your smile</h2>
+  <p style="margin:0;color:var(--mute)">Hold a button and make that face. 20 dots each is plenty.</p>
+  <div class="cls"><button id="tHappy"><span>😀</span>Happy<small>hold</small></button><button id="tNot"><span>😐</span>Not happy<small>hold</small></button></div>
+  <div class="dots" id="dHappy"></div><div class="dots" id="dNot"></div>
+  <p id="tNote" style="margin:0;font-size:14px;color:var(--mute)"></p>
+  <div style="display:flex;gap:8px;justify-content:center"><button id="tReset">Start over</button><button class="primary" id="tDone">Done</button></div>
+</div></div>
+<canvas id="confetti"></canvas>
+<script type="importmap">{"imports":{"three":"./lib/three/three.module.min.js","three/addons/":"./lib/three/addons/"}}</script>
+<script type="module">
+import {THREE, loadKit, Stage, showWhole, pose, modelBox} from './kit.js';
+const $ = i => document.getElementById(i);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const stage = new Stage($('machine'));
+let K = null, t = 0, until = null, next = 0, count = 0, busy = false;
+
+// ---------- the machine: one recorded dispense turn per smile
+const B = await fetch('data/builds.json').then(r => r.json()).catch(() => []);
+const ok = B.filter(b => !b.static && b.run && b.run.kind !== 'rig');
+$('pick').innerHTML = ok.map(b => `<option value="${b.id}">${b.title.replace(/[<&]/g, '')}</option>`).join('');
+const want = new URLSearchParams(location.search).get('id');
+$('pick').value = ok.some(b => b.id === want) ? want : (ok.find(b => b.run.one === b.run.n) || ok[0])?.id;
+$('pick').onchange = () => open($('pick').value);
+const xr = new Map();
+function xray() {   // see through the housing so the wheel shows
+  (K.linkParts[0] || []).forEach(o => o.traverse(m => {
+    if (!m.isMesh && !m.isLineSegments) return; if (!m.userData.m0) m.userData.m0 = m.material;
+    const ms = Array.isArray(m.userData.m0) ? m.userData.m0 : [m.userData.m0];
+    const x = ms.map(q => { if (!xr.has(q)) { const c = q.clone(); c.transparent = true; c.opacity = m.isLineSegments ? .08 : .2; c.depthWrite = false; xr.set(q, c); } return xr.get(q); });
+    m.material = Array.isArray(m.userData.m0) ? x : x[0];
+  }));
+}
+async function open(id) {
+  $('load').hidden = false;
+  stage.S.children.filter(o => o.userData.kitRoot).forEach(o => stage.S.remove(o));
+  K = await loadKit(id, {motion: true, progress: s => $('load').textContent = s});
+  K.root.userData.kitRoot = true; stage.S.add(K.root); showWhole(K); xray();
+  next = 0; t = K.mot.commands_log[0]?.t0 ?? K.t0; until = null; pose(K, t);
+  stage.fit(modelBox(K), {dir: new THREE.Vector3(.85, .75, 1.1).normalize(), animate: false});
+  $('load').hidden = true; say('Smile!');
+}
+let last = performance.now();
+stage.ticks.push(now => {
+  const dt = Math.min(.1, (now - last) / 1000); last = now;
+  if (!K || until == null) return;
+  t = Math.min(until, t + dt); pose(K, t);
+  if (t >= until) { until = null; busy = false; const c = K.mot.commands_log[(next - 1 + K.mot.commands_log.length) % K.mot.commands_log.length];
+    if (c.outcome === 'one') { count++; $('count').firstChild.textContent = count; say('Here’s your gumball!'); confetti(); }
+    else say(c.outcome === 'jam' ? 'Oh no, it jammed! (that is what the simulation did)' : c.outcome === 'zero' ? 'Nothing came out… (as in the simulation)' : 'Two came out! (as in the simulation)');
+    setTimeout(() => { if (!busy) say(faceOn ? 'Smile again!' : 'Smile!'); }, 2200);
+  }
+});
+function dispense() {
+  if (!K || busy) return; busy = true;
+  const L = K.mot.commands_log; if (!L.length) return;
+  const c = L[next % L.length]; next++;
+  t = Math.max(K.t0, c.t0 - .2); until = Math.min(K.dur, c.t1 + .6);
+  say('Dispensing a smile…');
+}
+function say(s) { $('say').textContent = s; }
+$('tap').onclick = () => dispense();
+
+// ---------- gumball confetti (bouncy coloured balls)
+const cv = $('confetti'), cx = cv.getContext('2d'); let balls = [];
+function confetti() {
+  if (reduce) return;
+  cv.width = innerWidth; cv.height = innerHeight;
+  const pal = ['#ff3b5c', '#ffc21a', '#3ba7ff', '#2ed47a', '#ff7a1a', '#b05cff', '#ff5fb0'];
+  for (let i = 0; i < 46; i++) balls.push({x: innerWidth * (.2 + .6 * Math.random()), y: -20 - Math.random() * 200, vx: (Math.random() - .5) * 4, vy: Math.random() * 2, r: 8 + Math.random() * 12, c: pal[i % pal.length], life: 0});
+  if (balls.length <= 46) requestAnimationFrame(fall);
+}
+function fall() {
+  cx.clearRect(0, 0, cv.width, cv.height);
+  for (const b of balls) { b.vy += .45; b.x += b.vx; b.y += b.vy; b.life++; if (b.y > cv.height - b.r) { b.y = cv.height - b.r; b.vy *= -.55; b.vx *= .9; }
+    cx.beginPath(); cx.arc(b.x, b.y, b.r, 0, 7); cx.fillStyle = b.c; cx.globalAlpha = Math.max(0, 1 - b.life / 160); cx.fill();
+    cx.beginPath(); cx.arc(b.x - b.r * .35, b.y - b.r * .35, b.r * .3, 0, 7); cx.fillStyle = '#fff'; cx.globalAlpha *= .6; cx.fill(); cx.globalAlpha = 1; }
+  balls = balls.filter(b => b.life < 160);
+  if (balls.length) requestAnimationFrame(fall); else cx.clearRect(0, 0, cv.width, cv.height);
+}
+
+// ---------- the camera and the face
+let faceapi = null, faceOn = false, held = 0, armed = true;
+const KNN = {happy: [], not: []};
+try { const s = JSON.parse(localStorage.getItem('smile-teach') || 'null'); if (s && Array.isArray(s.happy)) Object.assign(KNN, s); } catch {}
+const vec = e => ['neutral', 'happy', 'sad', 'angry', 'fearful', 'disgusted', 'surprised'].map(k => e[k] || 0);
+function happiness(e) {
+  if (KNN.happy.length >= 5 && KNN.not.length >= 5) {   // taught: nearest neighbours among the taught faces
+    const v = vec(e), d = (a, b) => a.reduce((s, x, i) => s + (x - b[i]) ** 2, 0);
+    const all = [...KNN.happy.map(x => [d(v, x), 1]), ...KNN.not.map(x => [d(v, x), 0])].sort((a, b) => a[0] - b[0]).slice(0, 5);
+    return all.reduce((s, x) => s + x[1], 0) / all.length;
+  }
+  return e.happy || 0;
+}
+$('camOn').onclick = async () => {
+  $('camOn').disabled = true; $('camOn').textContent = 'Starting…';
+  try {
+    const st = await navigator.mediaDevices.getUserMedia({video: {facingMode: 'user', width: {ideal: 640}, height: {ideal: 480}}, audio: false});
+    $('vid').srcObject = st; await $('vid').play();
+    $('camOn').textContent = 'Waking up the face reader…';
+    faceapi = await import('./lib/face-api/face-api.esm.js');
+    await faceapi.nets.tinyFaceDetector.loadFromUri('lib/face-api/model');
+    await faceapi.nets.faceExpressionNet.loadFromUri('lib/face-api/model');
+    $('camMsg').hidden = true; $('meter').hidden = false; faceOn = true; loop();
+  } catch (e) {
+    $('camOn').disabled = false; $('camOn').textContent = 'Try the camera again';
+    $('camMsg').querySelector('span').textContent = (e && e.name === 'NotAllowedError') ? 'The camera was not allowed. You can still tap “Tap to smile”.' : 'The camera could not start here. You can still tap “Tap to smile”.';
+  }
+};
+const opts = () => new faceapi.TinyFaceDetectorOptions({inputSize: 224, scoreThreshold: .45});
+let lastE = null;
+async function loop() {
+  const v = $('vid');
+  if (v.readyState >= 2) {
+    let r = null; try { r = await faceapi.detectSingleFace(v, opts()).withFaceExpressions(); } catch {}
+    const ov = $('ov'), g = ov.getContext('2d'); ov.width = v.videoWidth; ov.height = v.videoHeight; g.clearRect(0, 0, ov.width, ov.height);
+    if (r) {
+      lastE = r.expressions; const h = happiness(r.expressions);
+      const b = r.detection.box; g.lineWidth = 6; g.strokeStyle = h > .75 ? '#13a05a' : '#ffcf00'; g.beginPath(); g.roundRect(b.x, b.y, b.width, b.height, 18); g.stroke();
+      $('bar').firstElementChild.style.width = (h * 100).toFixed(0) + '%';
+      $('face').textContent = h > .75 ? '😀' : h > .4 ? '🙂' : (r.expressions.sad > .5 ? '😢' : '😐');
+      $('face').style.transform = `scale(${1 + h * .3})`;
+      if (h > .75) { held++; if (held >= 4 && armed) { armed = false; dispense(); } } else { held = 0; if (h < .4) armed = true; }   // smile, relax, smile again
+      if (!busy && h <= .4 && $('say').textContent === '') say('Smile!');
+    } else { lastE = null; $('face').textContent = '🔍'; $('bar').firstElementChild.style.width = '0%'; held = 0; }
+    if (recording) { if (lastE) { KNN[recording].push(vec(lastE)); dots(); } }
+  }
+  setTimeout(loop, 90);
+}
+
+// ---------- teach it (in the spirit of Teachable Machine: show examples, it learns)
+let recording = null;
+function dots() {
+  for (const [k, id, c] of [['happy', 'dHappy', '#13a05a'], ['not', 'dNot', '#8a93a6']]) {
+    const d = $(id); while (d.children.length < Math.min(60, KNN[k].length)) { const i = document.createElement('i'); i.style.background = c; d.append(i); }
+    while (d.children.length > KNN[k].length) d.lastChild.remove();
+  }
+  const n = Math.min(KNN.happy.length, KNN.not.length);
+  $('tNote').textContent = !faceOn ? 'Turn on the camera first.' : n >= 5 ? 'It has learned your faces. Try it!' : 'Show it at least 5 of each.';
+  try { localStorage.setItem('smile-teach', JSON.stringify({happy: KNN.happy.slice(-120), not: KNN.not.slice(-120)})); } catch {}
+}
+for (const [id, k] of [['tHappy', 'happy'], ['tNot', 'not']]) {
+  const b = $(id);
+  b.onpointerdown = e => { if (!faceOn) return dots(); recording = k; b.classList.add('rec'); b.setPointerCapture(e.pointerId); };
+  b.onpointerup = b.onpointercancel = () => { recording = null; b.classList.remove('rec'); };
+}
+$('teachBtn').onclick = () => { $('teach').hidden = false; dots(); };
+$('tDone').onclick = () => { $('teach').hidden = true; recording = null; };
+$('tReset').onclick = () => { KNN.happy = []; KNN.not = []; dots(); };
+window.SMILE = {dispense, get count() { return count; }, get K() { return K; }};
+await open($('pick').value);
+</script>
+</body>
+</html>
