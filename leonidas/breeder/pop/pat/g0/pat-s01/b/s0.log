@@ -1,0 +1,18 @@
+[S1] 2 jobs on 1 processes ...
+  job done: None None None seed None ok=True wall 22.49 s
+  job done: S1 closed P1 seed 0 ok=True wall 39.47 s
+[S1] wall 62.01 s; stage passed: False
+stage reached: S1   gates passed (PASS+PROVISIONAL): 5/10   contract met: False
+  G1   FAIL         3 unrecovered jam(s) in 3 dispense commands
+  G2   FAIL         0/3 exactly one; zeros 0, doubles 0, jams 3
+  G3   PROVISIONAL  fill test held 320; emptying is measured at S2/S3
+  G4   PROVISIONAL  peak 1.67, p99 1.67, RMS(motor on) 1.65 N cm; 24.8885 s at the torque limit. Motor 21980: stall 12.39 N cm from motor_21980.json (ASSUMED proxy model, not measured)
+  G5   FAIL         worst axle ring: radial peak (5 ms mean) 116.0488 N, raw substep peak 124.9233 N, p99.9 66.9203 N, p99 14.7614 N; tooth force peak 6.263 N. Limit source: forage/loads.md 'Flat radial cap (if the referee cannot compute overhang) <= 14 N' (DERIVED from a SNIPPET ABS strength; 1-stud overhang ASSUMED); FITNESS default was 20 N ASSUMED
+  G6   PROVISIONAL  max ball-part penetration 0.265 mm (sampled every 10 ms control tick)
+  G7   PASS         legality 0.9906; unknown LDraw IDs []; LDraw bbox mismatches 0; custom parts 0 (0 = full marks); undeclared custom []; self-contained: self-contained: 0 custom, 1 component, motor + hub + sensor connected, sensor at the outlet
+  G8   PASS         all gated scenarios answered correctly (informative: transient pass)
+  G9   NOT_RUN      open-loop S2 not run (S2 not run)
+  G10  NOT_RUN      0/7 classes pass; not run: ['P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7']
+  rank items: {"1_gates_passed": 5, "1_stage_reached": "S1", "1_G9_passed": false, "1_payload_classes_passed": 0, "2_jam_ub": 1.0, "3_wilson_lb": 0.0, "4_torque_margin": 0.8652, "5_throughput_per_min": 0.0, "6_part_count": 779}
+  rank key:   [-5, -1, 0, 0, 1.0, -0.0, -0.8652, -0.0, 779]
+report: /home/user/in-other-worlds/leonidas/breeder/pop/pat/g0/pat-s01/b/s0/report.json

@@ -1,0 +1,1596 @@
+{
+ "candidate": "/home/user/in-other-worlds/leonidas/breeder/pop/pat/g0/pat-s01/a/candidate.py",
+ "arena_version": "leonidas-arena-0.2 (FITNESS.md)",
+ "contract_sha256_16": "ab5935cfae5b0b57",
+ "started": "2026-12-21T01:37:10",
+ "nonstandard_overrides": {
+  "seeds": 1,
+  "s1_balls": 40,
+  "s1_commands": 20,
+  "clutch_Ncm": 1.67
+ },
+ "stages": {
+  "S1": {
+   "runs": [
+    {
+     "kind": "screen",
+     "ctrl": "closed",
+     "payload": "P1",
+     "seed": 0,
+     "balls_poured": 40,
+     "balls_loaded": 40,
+     "leaked_before_start": 0,
+     "spilled_at_fill": 0,
+     "commands_issued": 3,
+     "commands_counted": 3,
+     "extrapolated_zero_commands": 0,
+     "terminal_empty_excluded": 0,
+     "end_reason": "dead (consecutive unrecovered jams)",
+     "n_one": 0,
+     "n_zero": 0,
+     "n_double": 0,
+     "n_unrecovered_jam": 3,
+     "recovered_stalls": 0,
+     "commands_with_recovered_stall": 0,
+     "balls_dispensed": 0,
+     "balls_lost": 0,
+     "balls_remaining": 40,
+     "stranded": null,
+     "command_seconds": 27.45,
+     "max_penetration_mm": 0.1582,
+     "max_penetration_pair": [
+      "ball4",
+      "ringtop1_6636",
+      0.08
+     ],
+     "max_ball_ball_penetration_mm": 0.0374,
+     "penetration_events": [],
+     "torque": {
+      "stall_Ncm": 12.386,
+      "peak_Ncm": 1.67,
+      "p99_Ncm": 1.67,
+      "rms_motor_on_Ncm": 1.657,
+      "rms_all_command_time_Ncm": 1.601,
+      "seconds_at_limit": 25.079,
+      "seconds_motor_on": 25.63,
+      "samples": 54900,
+      "sample_dt_s": 0.0005,
+      "signal": "MjData.actuator_force[motor] (= qfrc_actuator on the drive dof), every physics substep"
+     },
+     "axles": [
+      {
+       "joint": "drive",
+       "body": "drive_train",
+       "ratio_to_drive": 1.0,
+       "radial_peak_raw_N": 0.0,
+       "radial_peak_raw_t_s": 1.96,
+       "radial_peak_N": 0.0,
+       "radial_peak_filter": "max of the 5.0 ms moving mean (single-substep solver spikes removed)",
+       "radial_p999_N": 0.0,
+       "radial_p99_N": 0.0,
+       "radial_rms_N": 0.0,
+       "axial_peak_N": 0.012,
+       "bending_peak_Nmm": 0.0,
+       "bending_p99_Nmm": 0.0
+      },
+      {
+       "joint": "ring",
+       "body": "pocket_ring",
+       "ratio_to_drive": 0.133333333,
+       "radial_peak_raw_N": 130.241,
+       "radial_peak_raw_t_s": 4.2,
+       "radial_peak_N": 119.2882,
+       "radial_peak_filter": "max of the 5.0 ms moving mean (single-substep solver spikes removed)",
+       "radial_p999_N": 75.653,
+       "radial_p99_N": 19.8144,
+       "radial_rms_N": 6.1914,
+       "axial_peak_N": 30.5801,
+       "bending_peak_Nmm": 15794.851,
+       "bending_p99_Nmm": 2344.169
+      },
+      {
+       "joint": "shaft2",
+       "body": "shaft2_train",
+       "ratio_to_drive": -0.333333333,
+       "radial_peak_raw_N": 0.0,
+       "radial_peak_raw_t_s": 5.73,
+       "radial_peak_N": 0.0,
+       "radial_peak_filter": "max of the 5.0 ms moving mean (single-substep solver spikes removed)",
+       "radial_p999_N": 0.0,
+       "radial_p99_N": 0.0,
+       "radial_rms_N": 0.0,
+       "axial_peak_N": 0.0678,
+       "bending_peak_Nmm": 0.0,
+       "bending_p99_Nmm": 0.0
+      }
+     ],
+     "tooth_torque_Nm": {
+      "peak": 0.0167,
+      "p99": 0.0167
+     },
+     "friction": 0.4564,
+     "ball_d_mm_range": [
+      15.503,
+      16.484
+     ],
+     "throat_mm": [
+      2.0,
+      -38.0,
+      124.0
+     ],
+     "throat_source": "marker_throat",
+     "run_speed_dps": 180.0,
+     "motor_id": "21980",
+     "controller": "dc duty/timeout (no rotation sensor)",
+     "duty": 0.5,
+     "open_loop_s": null,
+     "attempt_s": 1.9,
+     "force_limit_Ncm": 1.67,
+     "replies": {
+      "OK": 0,
+      "EMPTY": 0,
+      "JAM": 3
+     },
+     "jam_replies_with_free_drive": 0,
+     "retried_commands": 3,
+     "clutch_override_Ncm_nonstandard": 1.67,
+     "sim_seconds": 28.96,
+     "wall_seconds": 42.36,
+     "n_unrecovered_jam_by_timeout": 3,
+     "per_command": [
+      {
+       "cmd": 0,
+       "outcome": "jam",
+       "reply": "JAM",
+       "balls": 0,
+       "duration": 9.13,
+       "stalls": 4,
+       "lost": 0,
+       "t_first": null,
+       "jam_by_timeout": true,
+       "attempts": 4,
+       "motor_deg": 587.3
+      },
+      {
+       "cmd": 1,
+       "outcome": "jam",
+       "reply": "JAM",
+       "balls": 0,
+       "duration": 9.14,
+       "stalls": 4,
+       "lost": 0,
+       "t_first": null,
+       "jam_by_timeout": true,
+       "attempts": 4,
+       "motor_deg": 0.1
+      },
+      {
+       "cmd": 2,
+       "outcome": "jam",
+       "reply": "JAM",
+       "balls": 0,
+       "duration": 9.18,
+       "stalls": 4,
+       "lost": 0,
+       "t_first": null,
+       "jam_by_timeout": true,
+       "attempts": 4,
+       "motor_deg": 0.2
+      }
+     ],
+     "traces_file": "traces/S1_closed_P1_seed0.json",
+     "n_failure_traces": 5,
+     "failure_kinds": {
+      "load_peak": 1,
+      "torque_peak": 1,
+      "unrecovered_jam": 3
+     },
+     "stage": "S1",
+     "ok": true,
+     "job_wall_seconds": 42.46
+    }
+   ],
+   "spec": {
+    "balls": 80,
+    "commands": 60,
+    "seeds": 2,
+    "kind": "screen"
+   },
+   "wall_seconds": 60.18,
+   "jobs": 2,
+   "jobs_main": 2
+  }
+ },
+ "wall_seconds": {
+  "load": 6.01,
+  "static_G7_G8": 5.05,
+  "S1": 60.18,
+  "total": 71.47
+ },
+ "config": {
+  "contract": "breeder/FITNESS.md",
+  "timestep": 0.0005,
+  "solref": [
+   0.001,
+   1.0
+  ],
+  "solver": "solver=\"CG\"",
+  "fill_solver": "solver=\"CG\"",
+  "control_dt": 0.01,
+  "ball_d_mm": [
+   15.5,
+   16.5
+  ],
+  "size_jitter": 0.0,
+  "ball_density": 1200.0,
+  "friction_range": [
+   0.3,
+   0.6
+  ],
+  "part_jitter_mm": 0.2,
+  "cmd_timeout": 6.0,
+  "jam_s": 0.5,
+  "reverse_s": 0.3,
+  "max_retries": 3,
+  "stall_speed_frac": 0.2,
+  "settle_after": 0.6,
+  "initial_settle": 1.5,
+  "fill_settle": 2.5,
+  "pen_fail_mm": 0.5,
+  "speed_kp": 0.5,
+  "speed_ki": 5.0,
+  "record_fps": 30,
+  "park_delay": 0.3,
+  "fill_max_balls": 320,
+  "stranded_zero_streak": 3,
+  "s1_abort_zero_streak": 5,
+  "dead_jam_streak": 3,
+  "trace_max_per_run": 40,
+  "clip_seconds": 2.0,
+  "motor": {
+   "id": "21980",
+   "kind": "dc",
+   "tau_stall": 0.12386,
+   "omega0": 26.7035,
+   "friction": 0.0,
+   "damping": 0.0,
+   "armature": 0.000237,
+   "source": "motor_21980.json: ASSUMED (proxy). No measurement of the 21980 itself was found. The numbers below are the Pybricks model of a SIBLING motor, the BOOST Interactive Motor ('interactive'), used as a stand-in.",
+   "clutch_Ncm": 1.67,
+   "force_limit": 0.0167
+  },
+  "solimp": [
+   0.99,
+   0.999,
+   0.001,
+   0.5,
+   2
+  ],
+  "n_balls": 60,
+  "commands": 20,
+  "abort_after_stuck": 3,
+  "_motor_applied": true
+ },
+ "META": {
+  "name": "pat_s01a_PA1_pocket_ring_21980",
+  "motor": "21980",
+  "motor_part": "LEGO Powered Up / WeDo 2.0 Medium Motor (LDraw 21980)",
+  "hub_part": "Control+ Hub (LDraw 22127)",
+  "sensor_part": "Powered Up Colour Sensor (LDraw 37308)",
+  "payload_class": "P1",
+  "ball_diameter_mm": [
+   15.5,
+   16.5
+  ],
+  "hopper_cm3": 1228,
+  "hopper_capacity_claim": 250,
+  "gear_ratio": 7.5,
+  "pockets_per_rev": 3,
+  "index_method": "one_way_home",
+  "index": "endstop_cycle",
+  "drive_direction": 1,
+  "open_loop_duty": 50,
+  "run_duty": 50,
+  "open_loop_s": 1.8,
+  "open_loop_return_s": 1.29,
+  "attempt_s": 1.9,
+  "t_rev_s": 0.48,
+  "clutch_Ncm": 1.67,
+  "clutch": {
+   "part": "76019",
+   "joint": "shaft2"
+  },
+  "pockets_by_class": {
+   "P1": 3,
+   "P2": 6,
+   "P3": 2,
+   "P4": 3,
+   "P5": 3,
+   "P6": 3,
+   "P7": 3
+  },
+  "open_loop_s_by_class": {
+   "P1": 1.8,
+   "P2": 0.9,
+   "P3": 2.7,
+   "P4": 1.8,
+   "P5": 1.8,
+   "P6": 1.8,
+   "P7": 1.8
+  },
+  "open_loop_return_s_by_class": {
+   "P1": 1.29,
+   "P2": 0.64,
+   "P3": 1.93,
+   "P4": 1.29,
+   "P5": 1.29,
+   "P6": 1.29,
+   "P7": 1.29
+  },
+  "index_stop": {
+   "joint": "ring",
+   "pitch_deg": 120.0,
+   "blocks": "reverse",
+   "lug_deg_at_home": [
+    4.4,
+    122.5,
+    237.5
+   ],
+   "pocket_deg_at_home": [
+    273.0,
+    31.0,
+    143.7
+   ]
+  },
+  "gears": [
+   {
+    "joint": "drive",
+    "teeth": 8
+   },
+   {
+    "joint": "shaft2",
+    "teeth": 24
+   },
+   {
+    "joint": "shaft2",
+    "teeth": 16
+   },
+   {
+    "joint": "ring",
+    "teeth": 40
+   }
+  ],
+  "torque": {
+   "ring_max_Ncm": 12.5,
+   "vs_yardstick_11_34": 1.1,
+   "stall_at_ring_Ncm_ASSUMED": 93,
+   "tooth_force_final_mesh_N": 6.25,
+   "tooth_force_8T_N": 4.2
+  },
+  "parts": [
+   {
+    "ldraw_id": "15573",
+    "count": 11
+   },
+   {
+    "ldraw_id": "21980",
+    "count": 1
+   },
+   {
+    "ldraw_id": "22127",
+    "count": 1
+   },
+   {
+    "ldraw_id": "2431",
+    "count": 8
+   },
+   {
+    "ldraw_id": "2465",
+    "count": 64
+   },
+   {
+    "ldraw_id": "26603",
+    "count": 2
+   },
+   {
+    "ldraw_id": "2780",
+    "count": 9
+   },
+   {
+    "ldraw_id": "3001",
+    "count": 2
+   },
+   {
+    "ldraw_id": "3003",
+    "count": 7
+   },
+   {
+    "ldraw_id": "3004",
+    "count": 69
+   },
+   {
+    "ldraw_id": "3005",
+    "count": 70
+   },
+   {
+    "ldraw_id": "3008",
+    "count": 8
+   },
+   {
+    "ldraw_id": "3009",
+    "count": 9
+   },
+   {
+    "ldraw_id": "3010",
+    "count": 72
+   },
+   {
+    "ldraw_id": "3020",
+    "count": 15
+   },
+   {
+    "ldraw_id": "3021",
+    "count": 17
+   },
+   {
+    "ldraw_id": "3022",
+    "count": 9
+   },
+   {
+    "ldraw_id": "3023",
+    "count": 52
+   },
+   {
+    "ldraw_id": "3024",
+    "count": 32
+   },
+   {
+    "ldraw_id": "3028",
+    "count": 1
+   },
+   {
+    "ldraw_id": "3029",
+    "count": 4
+   },
+   {
+    "ldraw_id": "3031",
+    "count": 3
+   },
+   {
+    "ldraw_id": "3032",
+    "count": 3
+   },
+   {
+    "ldraw_id": "3033",
+    "count": 1
+   },
+   {
+    "ldraw_id": "3034",
+    "count": 4
+   },
+   {
+    "ldraw_id": "3040b",
+    "count": 12
+   },
+   {
+    "ldraw_id": "3062b",
+    "count": 3
+   },
+   {
+    "ldraw_id": "3068b",
+    "count": 5
+   },
+   {
+    "ldraw_id": "3069b",
+    "count": 7
+   },
+   {
+    "ldraw_id": "3070b",
+    "count": 22
+   },
+   {
+    "ldraw_id": "32062",
+    "count": 3
+   },
+   {
+    "ldraw_id": "32316",
+    "count": 2
+   },
+   {
+    "ldraw_id": "32524",
+    "count": 2
+   },
+   {
+    "ldraw_id": "3460",
+    "count": 60
+   },
+   {
+    "ldraw_id": "3622",
+    "count": 8
+   },
+   {
+    "ldraw_id": "3623",
+    "count": 17
+   },
+   {
+    "ldraw_id": "3647",
+    "count": 1
+   },
+   {
+    "ldraw_id": "3649",
+    "count": 1
+   },
+   {
+    "ldraw_id": "3666",
+    "count": 23
+   },
+   {
+    "ldraw_id": "3700",
+    "count": 10
+   },
+   {
+    "ldraw_id": "3705",
+    "count": 1
+   },
+   {
+    "ldraw_id": "3707",
+    "count": 3
+   },
+   {
+    "ldraw_id": "3710",
+    "count": 38
+   },
+   {
+    "ldraw_id": "3713",
+    "count": 1
+   },
+   {
+    "ldraw_id": "37308",
+    "count": 1
+   },
+   {
+    "ldraw_id": "3795",
+    "count": 13
+   },
+   {
+    "ldraw_id": "3832",
+    "count": 10
+   },
+   {
+    "ldraw_id": "4019",
+    "count": 1
+   },
+   {
+    "ldraw_id": "4032a",
+    "count": 1
+   },
+   {
+    "ldraw_id": "40490",
+    "count": 2
+   },
+   {
+    "ldraw_id": "4162",
+    "count": 3
+   },
+   {
+    "ldraw_id": "4519",
+    "count": 2
+   },
+   {
+    "ldraw_id": "60483",
+    "count": 3
+   },
+   {
+    "ldraw_id": "63864",
+    "count": 12
+   },
+   {
+    "ldraw_id": "6632",
+    "count": 5
+   },
+   {
+    "ldraw_id": "6636",
+    "count": 5
+   },
+   {
+    "ldraw_id": "76019",
+    "count": 1
+   },
+   {
+    "ldraw_id": "87079",
+    "count": 8
+   },
+   {
+    "ldraw_id": "91405",
+    "count": 2
+   },
+   {
+    "ldraw_id": "92438",
+    "count": 1
+   }
+  ],
+  "custom_parts": [],
+  "control": "control.py",
+  "change_parts": {
+   "P1": null,
+   "P2": [
+    "pocketring_P2 (drop-in sub-assembly: 6 wells 1.5 studs)"
+   ],
+   "P3": [
+    "pocketring_P3 (drop-in sub-assembly: 2 wells 3.5 studs)"
+   ],
+   "P4": [
+    "pocketring_P4 (drop-in sub-assembly: lentil 2 x 1 stud edge slots, ASSUMED)"
+   ],
+   "P5": [
+    "pocketring_P5 (drop-in sub-assembly: 1.25 x 3 stud radial slots, ASSUMED)"
+   ],
+   "P6": [
+    "pocketring_P6 (drop-in sub-assembly: 2 x 2 stud wells)"
+   ],
+   "P7": [
+    "pocketring_P7 (drop-in sub-assembly: 2.5 stud wells)"
+   ]
+  },
+  "why_one": "One unit per command comes from LEGO parts, not from timing. (1) The well: each of the 3 pockets of the drop-in ring is a 2.5 x 2.5 stud (20 mm) open-bottom well of plates with half-stud jumpers 15573, 16 mm deep, so one 15.5-16.5 mm ball seats flush and a second cannot fit on any chord ((20 - 15.5) x 1.41 = 6.4 mm < 15.5 mm). (2) The strike-off: three counterweighted 6632 flaps on a fixed 3707 cross axle hang 2.8 mm over the ring just upstream of the one floor aperture, and a 3032 roof plate covers the aperture sector, so only a seated ball reaches the aperture. (3) The HOME index: each pocket brings its own 3062b lug under the ring rim (all three at r = 52 mm); a gravity 6632 pawl on a 4519 in a 3700 lets a lug pass forward and stops it backward. One command = dc(50) 1.80 s (aims at 1.4 pitch) then dc(-50) 1.29 s: any forward travel between 1.05 and 1.75 pitch ends with the next lug back on the pawl while the 76019 clutch slips (<= 5 N cm), so the ring stops exactly one pitch on without an encoder; the 37308 sensor in the chute only confirms the arrival.",
+  "evidence": {
+   "pocket ring, 1 aperture, open-bottom wells": "US 5,191,998 FIG.1,4; US 6,536,623 FIG.1-4",
+   "3 pockets, 120 deg per vend": "US 6,536,623 (text); lattice 118.0/112.7/129.3 deg (computed)",
+   "well 2.5 studs, chord < 2d": "US 6,536,623 claims 6,10 (peanut slot carries two); paper check in the docstring",
+   "pocket depth = d, ring 0.8 mm above floor": "US 5,191,998; US 4,427,136 FIG.2",
+   "drop-in pocket ring = change part": "US 4,534,492 FIG.7; US 6,536,623",
+   "strike-off flaps yield only forward/up": "US 2,664,227 Fig.3-6; US 5,191,998 FIG.2-7; US 964,782 FIG.1",
+   "agitator stalks": "US 2,990,975 FIG.2-6 (rigid here)",
+   "roof over the aperture sector": "US 5,749,797 FIG.1-4 (bracket 52, arm 60)",
+   "one-way home pawl on per-pocket lugs": "US 6,008,597; US 4,600,119 FIG.1; US 9,980,463",
+   "slip clutch 76019 limits torque": "US 5,603,429 FIG.3,6; US 5,172,605; lego-movers.md card L9 (2.5-5 N cm SNIPPET)",
+   "LDraw geometry": "forge/facts/tools/ldraw_bbox.py on the local library (bounding boxes in BB)",
+   "w_nom 700 deg/s at dc(50)": "ASSUMED (unit P, from arena/motor_21980.json, itself an ASSUMED proxy)",
+   "hopper_capacity_claim": "computed volume x 0.45 packing/occupancy (ASSUMED)",
+   "self-contained build": "arena/to_ldraw.py + arena/connect.py (geometric check, not a physical build)"
+  },
+  "arena_gap": "Lug-on-pawl contact, flap-on-ball yielding against a stop, the slip clutch and the gear meshes are part-on-part effects the arena does not simulate (ATLAS-patents.md section 8): the pawl and flaps are passive revolute joints with their range as the stop, the clutch is clutch_Ncm / clutch 76019. A referee run without index_stop support sees a linear follower that nets about 0.4 pitch per command and fails G9 by drift; that measures the arena, not this count. Closed-loop runs (G1, G2) and the G8 mock are unaffected. The G8 mock uses META index 'endstop_cycle' (one unit per completed forward + return cycle), which is what the one-way home does; its default stop-to-stop time 0.75 x 1.80 s is longer than the 1.29 s return, so each command after the first needs one retry in the mock.",
+  "notes": "Variant a (counter-clockwise ring, 4 hopper courses above the strike-off axles). Every body is a real LDraw part; checked with arena/to_ldraw.py + connect.py. Deviations from the unit text are listed in deviations below.",
+  "deviations": [
+   "pocket angles 273.0 / 31.0 / 143.7 deg (pitches 118.0 / 112.7 / 129.3), not exactly 120: every part is axis-aligned on the stud lattice (to_ldraw.py), so each well is the same construct shifted by whole studs",
+   "each index lug sits a fixed 91.4 deg (+-3.2) ahead of its own pocket, not on its radial line: with one pawl and lattice positions this is the pairing that brings every pocket over the same aperture (worst 3.2 mm, computed)",
+   "carrier = 4032a + bridging plates of the ring's second layer, not four 32063 spokes: a spoke pinwheel would cross the wells; the ring hangs on the 4032a through stud connections",
+   "3 stalks (60483 on 2780 in 3700 posts) at 90 / 236 / 304 deg and r <= 2.5 studs (12 mm below the pocket line) so nothing on the ring top passes under the flaps (r >= 3.04) or the roof (r >= 3.5)",
+   "no 3040b ramps on the ring top: they would pass the flaps backward on the return pulse; 3040b ramps sit on the collar instead (shedding into the ring)",
+   "flap rest gap 2.8 mm (P 3.2 mm): the 6632 hangs by its round middle hole and the lattice puts the pivot at F+11.75 plates; an Axle 2 32062 in the lower end hole is the counterweight that makes it hang",
+   "home pawl stands up from a pivot below the lug path (counterweighted 6632 on its own Axle 3 in a 3700), not hanging: there is no room for a hanging 6632 between the ring bottom and the lug tips",
+   "floor aperture 3 x 3 studs (pocket well 2.5 x 2.5 sits inside it at HOME)",
+   "roof gap 2.4 mm above the ring top (P: one plate = 3.2 mm; the lattice offers 2.4 or 5.6 mm)",
+   "motor stood on end with the hub UP (front face up), held by two 2780 pins from the lower-deck beam: to_ldraw.py exports a vertical 21980 only in that orientation",
+   "change parts are drop-in ring sub-assemblies (many LDraw parts each), not single parts; only P1 is built",
+   "META index 'endstop_cycle' added for the G8 mock (not in the unit's key list)"
+  ]
+ },
+ "static": {
+  "legality": {
+   "legality": 0.9904,
+   "parts": 763,
+   "dims_on_lattice": 1.0,
+   "xy_on_lattice": 0.998,
+   "z_on_lattice": 0.9731,
+   "ldraw_id_fraction": 1.0,
+   "ldraw_dims_match_fraction_of_ided": 1.0,
+   "ldraw_mismatches": [],
+   "unknown_ids": [],
+   "joints": [
+    {
+     "joint": "drive",
+     "origin_mm": [
+      44.0,
+      0.0,
+      57.6
+     ],
+     "xy_on_4mm": true,
+     "z_on_0.8mm": true
+    },
+    {
+     "joint": "flap1",
+     "origin_mm": [
+      -20.0,
+      -20.0,
+      136.8
+     ],
+     "xy_on_4mm": true,
+     "z_on_0.8mm": true
+    },
+    {
+     "joint": "flap2",
+     "origin_mm": [
+      -20.0,
+      -36.0,
+      136.8
+     ],
+     "xy_on_4mm": true,
+     "z_on_0.8mm": true
+    },
+    {
+     "joint": "flap3",
+     "origin_mm": [
+      -20.0,
+      -52.0,
+      136.8
+     ],
+     "xy_on_4mm": true,
+     "z_on_0.8mm": true
+    },
+    {
+     "joint": "pawl",
+     "origin_mm": [
+      62.0,
+      -4.0,
+      82.4
+     ],
+     "xy_on_4mm": false,
+     "z_on_0.8mm": true
+    },
+    {
+     "joint": "ring",
+     "origin_mm": [
+      0.0,
+      0.0,
+      0.8
+     ],
+     "xy_on_4mm": true,
+     "z_on_0.8mm": true
+    },
+    {
+     "joint": "shaft2",
+     "origin_mm": [
+      28.0,
+      0.0,
+      57.6
+     ],
+     "xy_on_4mm": true,
+     "z_on_0.8mm": true
+    }
+   ],
+   "worst_parts": [
+    {
+     "part": "sensor_37308",
+     "score": 0.5,
+     "dims": 1.0,
+     "xy": 0.5,
+     "z": 0.0,
+     "extent_mm": [
+      24.0,
+      23.6,
+      23.2
+     ],
+     "centre_mm": [
+      0.0,
+      -11.8,
+      20.0
+     ]
+    },
+    {
+     "part": "pawl_6632",
+     "score": 0.5,
+     "dims": 1.0,
+     "xy": 0.5,
+     "z": 0.0,
+     "extent_mm": [
+      4.0,
+      7.2,
+      23.2
+     ],
+     "centre_mm": [
+      -10.0,
+      0.0,
+      8.0
+     ]
+    },
+    {
+     "part": "pawlweight_6632",
+     "score": 0.5,
+     "dims": 1.0,
+     "xy": 0.5,
+     "z": 0.0,
+     "extent_mm": [
+      4.0,
+      23.2,
+      7.2
+     ],
+     "centre_mm": [
+      10.0,
+      -8.0,
+      0.0
+     ]
+    },
+    {
+     "part": "hubpin1_2780",
+     "score": 0.667,
+     "dims": 1.0,
+     "xy": 1.0,
+     "z": 0.0,
+     "extent_mm": [
+      16.0,
+      6.4,
+      6.241
+     ],
+     "centre_mm": [
+      -4.0,
+      64.0,
+      34.4
+     ]
+    },
+    {
+     "part": "hubpin_2780",
+     "score": 0.667,
+     "dims": 1.0,
+     "xy": 1.0,
+     "z": 0.0,
+     "extent_mm": [
+      16.0,
+      6.4,
+      6.241
+     ],
+     "centre_mm": [
+      -4.0,
+      16.0,
+      34.4
+     ]
+    },
+    {
+     "part": "sensorpin1_2780",
+     "score": 0.667,
+     "dims": 1.0,
+     "xy": 1.0,
+     "z": 0.0,
+     "extent_mm": [
+      16.0,
+      6.4,
+      6.241
+     ],
+     "centre_mm": [
+      -12.0,
+      -4.0,
+      28.0
+     ]
+    },
+    {
+     "part": "sensorpin_2780",
+     "score": 0.667,
+     "dims": 1.0,
+     "xy": 1.0,
+     "z": 0.0,
+     "extent_mm": [
+      16.0,
+      6.4,
+      6.241
+     ],
+     "centre_mm": [
+      -12.0,
+      -4.0,
+      12.0
+     ]
+    },
+    {
+     "part": "flap_6632",
+     "score": 0.667,
+     "dims": 1.0,
+     "xy": 1.0,
+     "z": 0.0,
+     "extent_mm": [
+      7.2,
+      4.0,
+      23.2
+     ],
+     "centre_mm": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "part": "flap1_6632",
+     "score": 0.667,
+     "dims": 1.0,
+     "xy": 1.0,
+     "z": 0.0,
+     "extent_mm": [
+      7.2,
+      4.0,
+      23.2
+     ],
+     "centre_mm": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "part": "flap2_6632",
+     "score": 0.667,
+     "dims": 1.0,
+     "xy": 1.0,
+     "z": 0.0,
+     "extent_mm": [
+      7.2,
+      4.0,
+      23.2
+     ],
+     "centre_mm": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    }
+   ]
+  },
+  "parts": 763,
+  "custom_parts": [],
+  "custom_undeclared": [],
+  "g8": {
+   "control": "/home/user/in-other-worlds/leonidas/breeder/pop/pat/g0/pat-s01/a/control.py",
+   "deg_per_ball": 900.0,
+   "scenarios": [
+    {
+     "name": "normal",
+     "gated": true,
+     "pass": true,
+     "replies": [
+      "OK happy 1",
+      "OK sad 2",
+      "OK angry 3"
+     ],
+     "expected": [
+      "OK happy 1",
+      "OK sad 2",
+      "OK angry 3"
+     ],
+     "balls_out": 3,
+     "virtual_s": 30.596,
+     "reversed_deg": 438.1,
+     "reverse_cmd_s": 7.414,
+     "end": "SystemExit: stdin exhausted",
+     "why": "",
+     "all_lines": [
+      [
+       0.0,
+       "READY"
+      ],
+      [
+       4.21,
+       "OK happy 1"
+      ],
+      [
+       12.39,
+       "OK sad 2"
+      ],
+      [
+       20.575,
+       "OK angry 3"
+      ]
+     ],
+     "wall_s": 0.08,
+     "stderr_tail": ""
+    },
+    {
+     "name": "empty",
+     "gated": true,
+     "pass": true,
+     "replies": [
+      "OK calm 1",
+      "JAM"
+     ],
+     "expected": [
+      "OK calm 1",
+      "EMPTY"
+     ],
+     "also_accepted": [
+      [
+       "OK calm 1",
+       "JAM"
+      ]
+     ],
+     "balls_out": 1,
+     "virtual_s": 30.757,
+     "reversed_deg": 442.1,
+     "reverse_cmd_s": 7.894,
+     "end": "SystemExit: stdin exhausted",
+     "why": "",
+     "all_lines": [
+      [
+       0.0,
+       "READY"
+      ],
+      [
+       4.208,
+       "OK calm 1"
+      ],
+      [
+       20.736,
+       "JAM"
+      ]
+     ],
+     "wall_s": 0.08,
+     "stderr_tail": ""
+    },
+    {
+     "name": "jam",
+     "gated": true,
+     "pass": true,
+     "replies": [
+      "JAM"
+     ],
+     "expected": [
+      "JAM"
+     ],
+     "balls_out": 0,
+     "virtual_s": 26.745,
+     "reversed_deg": 0.0,
+     "reverse_cmd_s": 6.604,
+     "end": "SystemExit: stdin exhausted",
+     "why": "",
+     "all_lines": [
+      [
+       0.0,
+       "READY"
+      ],
+      [
+       16.724,
+       "JAM"
+      ]
+     ],
+     "wall_s": 0.11,
+     "stderr_tail": ""
+    },
+    {
+     "name": "transient",
+     "gated": false,
+     "pass": true,
+     "replies": [
+      "OK joy 1"
+     ],
+     "expected": [
+      "OK joy 1"
+     ],
+     "balls_out": 1,
+     "virtual_s": 18.4,
+     "reversed_deg": 86.0,
+     "reverse_cmd_s": 3.061,
+     "end": "SystemExit: stdin exhausted",
+     "why": "",
+     "all_lines": [
+      [
+       0.0,
+       "READY"
+      ],
+      [
+       8.379,
+       "OK joy 1"
+      ]
+     ],
+     "wall_s": 0.05,
+     "stderr_tail": ""
+    }
+   ],
+   "motor_kind": "dc",
+   "pulse_s": 1.8,
+   "ref_duty": 50.0,
+   "index": "endstop_cycle",
+   "stroke": {
+    "fwd_s": 1.8,
+    "duty_fwd": 50.0,
+    "from": "open_loop_s (no META['stroke'])"
+   },
+   "pass": true,
+   "wall_seconds": 0.32
+  },
+  "self_contained": {
+   "rule": "0 custom parts; connect.py self_contained (1 component; motor 21980 + Pybricks hub + sensor connected); a real sensor (26912/37308/37316) within 16 mm of the outlet box (ASSUMED)",
+   "rung": "geometric check on real LDraw geometry (connect.py), not a physical build",
+   "pass": true,
+   "custom_parts": 0,
+   "custom": [],
+   "real_parts": 763,
+   "ldraw_unmatched": [],
+   "max_fit_err_ldu": 0.0,
+   "self_contained": true,
+   "components": 1,
+   "largest_component": 763,
+   "connected_fraction": 1.0,
+   "links": {
+    "stud": 1076,
+    "technic": 44
+   },
+   "electronics_connected": {
+    "motor_21980": true,
+    "hub": true,
+    "sensor": true
+   },
+   "floating": [],
+   "sensors": [
+    {
+     "part": "sensor_37308",
+     "id": "37308",
+     "gap_to_outlet_mm": 5.2
+    }
+   ],
+   "sensor_on_ball_path": true,
+   "files": {
+    "mpd": "model.mpd",
+    "ldraw_report": "ldraw_report.json",
+    "connect": "connect.json"
+   },
+   "why": "self-contained: 0 custom, 1 component, motor + hub + sensor connected, sensor at the outlet",
+   "wall_seconds": 4.71
+  },
+  "clutch_part": {
+   "declared": "76019",
+   "joint": "shaft2",
+   "present": [
+    "76019"
+   ],
+   "ok": true
+  }
+ },
+ "errors": [],
+ "fill_estimate": {
+  "hopper_box_cm3": 693.6,
+  "packing_fraction_assumed": 0.58,
+  "estimate": 187
+ },
+ "fill": {
+  "poured": 244,
+  "held_level_full": 244,
+  "heaped_above_rim": 0,
+  "fell_out": 0,
+  "reached_outlet": 0,
+  "max_ball_speed_end": 0.0152,
+  "sim_seconds": 2.5,
+  "wall_seconds": 17.54,
+  "max_penetration_mm": 0.219,
+  "ok": true,
+  "job_wall_seconds": 17.66
+ },
+ "verdict": {
+  "contract_sha256_16": "ab5935cfae5b0b57",
+  "report_contract_sha256_16": "ab5935cfae5b0b57",
+  "per_stage": {
+   "S1": {
+    "G1": {
+     "status": "FAIL",
+     "value": {
+      "unrecovered_jams": 3,
+      "n": 3,
+      "ub": 1.0
+     },
+     "limit": "0 jams, >= 1500 dispenses",
+     "why": "3 unrecovered jam(s) in 3 dispense commands"
+    },
+    "G2": {
+     "status": "FAIL",
+     "value": {
+      "wilson_lb": 0.0,
+      "rate": 0.0,
+      "n": 3,
+      "zeros": 0,
+      "doubles": 0,
+      "jams": 3
+     },
+     "limit": "Wilson lb >= 0.99",
+     "why": "0/3 exactly one; zeros 0, doubles 0, jams 3"
+    },
+    "G3": {
+     "status": "PROVISIONAL",
+     "value": {
+      "fill_held": 244
+     },
+     "limit": "fill >= 150",
+     "why": "fill test held 244; emptying is measured at S2/S3"
+    },
+    "G4": {
+     "status": "PROVISIONAL",
+     "value": {
+      "peak_Ncm": 1.67,
+      "p99_Ncm": 1.67,
+      "rms_motor_on_Ncm": 1.657,
+      "seconds_at_limit": 25.079,
+      "motor": "21980",
+      "stall_Ncm": 12.386
+     },
+     "limit": "peak <= 6.193 N cm, RMS <= 3.096 N cm",
+     "why": "peak 1.67, p99 1.67, RMS(motor on) 1.66 N cm; 25.079 s at the torque limit. Motor 21980: stall 12.39 N cm from motor_21980.json (ASSUMED proxy model, not measured)"
+    },
+    "G5": {
+     "status": "FAIL",
+     "value": {
+      "radial_peak_N": 119.2882,
+      "radial_peak_raw_N": 130.241,
+      "radial_p99_N": 19.8144,
+      "radial_plus_tooth_peak_N": 125.551,
+      "axle": "ring",
+      "tooth_force_peak_N": 6.263,
+      "bending_peak_Nmm_advisory": 15794.851
+     },
+     "limit": "radial (+ tooth) <= 14.0 N; tooth <= 10.0 N",
+     "why": "worst axle ring: radial peak (5 ms mean) 119.2882 N, raw substep peak 130.241 N, p99.9 75.653 N, p99 19.8144 N; tooth force peak 6.263 N. Limit source: forage/loads.md 'Flat radial cap (if the referee cannot compute overhang) <= 14 N' (DERIVED from a SNIPPET ABS strength; 1-stud overhang ASSUMED); FITNESS default was 20 N ASSUMED"
+    },
+    "G6": {
+     "status": "PROVISIONAL",
+     "value": {
+      "max_penetration_mm": 0.219
+     },
+     "limit": "<= 0.5 mm",
+     "why": "max ball-part penetration 0.219 mm (sampled every 10 ms control tick)"
+    },
+    "G7": {
+     "status": "PASS",
+     "value": {
+      "legality": 0.9904,
+      "unknown_ids": [],
+      "mismatches": 0,
+      "custom_count": 0,
+      "undeclared": [],
+      "self_contained": {
+       "pass": true,
+       "custom_parts": 0,
+       "self_contained": true,
+       "components": 1,
+       "largest_component": 763,
+       "electronics_connected": {
+        "motor_21980": true,
+        "hub": true,
+        "sensor": true
+       },
+       "sensor_on_ball_path": true,
+       "sensors": [
+        {
+         "part": "sensor_37308",
+         "id": "37308",
+         "gap_to_outlet_mm": 5.2
+        }
+       ],
+       "floating": []
+      },
+      "change_parts": {},
+      "full_marks": true
+     },
+     "limit": "real LDraw IDs; legality >= 0.95; SELF-CONTAINED (0 custom, 1 connected component with motor, hub and sensor; sensor at the outlet); change-part builds legal and self-contained",
+     "why": "legality 0.9904; unknown LDraw IDs []; LDraw bbox mismatches 0; custom parts 0 (0 = full marks); undeclared custom []; self-contained: self-contained: 0 custom, 1 component, motor + hub + sensor connected, sensor at the outlet"
+    },
+    "G8": {
+     "status": "PASS",
+     "value": {
+      "control": "/home/user/in-other-worlds/leonidas/breeder/pop/pat/g0/pat-s01/a/control.py"
+     },
+     "limit": "OK <emotion> n / EMPTY / JAM",
+     "why": "all gated scenarios answered correctly (informative: transient pass)"
+    },
+    "G9": {
+     "status": "NOT_RUN",
+     "value": null,
+     "limit": "open loop at S2",
+     "why": "open-loop S2 not run (S2 not run)"
+    },
+    "G10": {
+     "status": "NOT_RUN",
+     "value": {
+      "classes_passed": 0,
+      "classes_run": 0,
+      "classes": {
+       "P1": {
+        "status": "NOT_RUN"
+       },
+       "P2": {
+        "status": "NOT_RUN"
+       },
+       "P3": {
+        "status": "NOT_RUN"
+       },
+       "P4": {
+        "status": "NOT_RUN"
+       },
+       "P5": {
+        "status": "NOT_RUN"
+       },
+       "P6": {
+        "status": "NOT_RUN"
+       },
+       "P7": {
+        "status": "NOT_RUN"
+       }
+      }
+     },
+     "limit": "all 7 payload classes pass G1-G6 at S2",
+     "why": "0/7 classes pass; not run: ['P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7']"
+    }
+   }
+  },
+  "pooled": {
+   "S1": {
+    "seeds": [
+     0
+    ],
+    "dispense_attempts": 3,
+    "exactly_one": 0,
+    "zeros": 0,
+    "doubles": 0,
+    "unrecovered_jams": 3,
+    "recovered_stalls": 0,
+    "commands_with_recovered_stall": 0,
+    "balls_lost": 0,
+    "leaked_before_start": 0,
+    "exactly_one_rate": 0.0,
+    "wilson_lb": 0.0,
+    "jam_ub": 1.0,
+    "jam_ub_method": "Clopper-Pearson one-sided 95 %",
+    "throughput_per_min": 0.0,
+    "torque": {
+     "stall_Ncm": 12.386,
+     "peak_Ncm": 1.67,
+     "p99_Ncm": 1.67,
+     "rms_motor_on_Ncm": 1.657,
+     "rms_all_Ncm": 1.601,
+     "seconds_at_limit": 25.079,
+     "margin": 0.8652
+    },
+    "axles": [
+     {
+      "joint": "drive",
+      "ratio_to_drive": 1.0,
+      "radial_peak_N": 0.0,
+      "radial_peak_raw_N": 0.0,
+      "radial_p999_N": 0.0,
+      "radial_p99_N": 0.0,
+      "axial_peak_N": 0.012,
+      "bending_peak_Nmm": 0.0,
+      "bending_p99_Nmm": 0.0,
+      "radial_plus_tooth_peak_N": 4.175
+     },
+     {
+      "joint": "ring",
+      "ratio_to_drive": 0.133333333,
+      "radial_peak_N": 119.2882,
+      "radial_peak_raw_N": 130.241,
+      "radial_p999_N": 75.653,
+      "radial_p99_N": 19.8144,
+      "axial_peak_N": 30.5801,
+      "bending_peak_Nmm": 15794.851,
+      "bending_p99_Nmm": 2344.169,
+      "radial_plus_tooth_peak_N": 125.551
+     },
+     {
+      "joint": "shaft2",
+      "ratio_to_drive": -0.333333333,
+      "radial_peak_N": 0.0,
+      "radial_peak_raw_N": 0.0,
+      "radial_p999_N": 0.0,
+      "radial_p99_N": 0.0,
+      "axial_peak_N": 0.0678,
+      "bending_peak_Nmm": 0.0,
+      "bending_p99_Nmm": 0.0,
+      "radial_plus_tooth_peak_N": 6.263
+     }
+    ],
+    "gears": [
+     {
+      "joint": "drive",
+      "teeth": 8.0,
+      "pitch_radius_mm": 4.0,
+      "tooth_force_peak_N": 4.175,
+      "tooth_force_p99_N": 4.175
+     },
+     {
+      "joint": "shaft2",
+      "teeth": 24.0,
+      "pitch_radius_mm": 12.0,
+      "tooth_force_peak_N": 4.175,
+      "tooth_force_p99_N": 4.175
+     },
+     {
+      "joint": "shaft2",
+      "teeth": 16.0,
+      "pitch_radius_mm": 8.0,
+      "tooth_force_peak_N": 6.263,
+      "tooth_force_p99_N": 6.263
+     },
+     {
+      "joint": "ring",
+      "teeth": 40.0,
+      "pitch_radius_mm": 20.0,
+      "tooth_force_peak_N": 6.263,
+      "tooth_force_p99_N": 6.263
+     }
+    ],
+    "max_penetration_mm": 0.219,
+    "stranded_max": null,
+    "stranded_per_seed": [],
+    "end_reasons": [
+     "dead (consecutive unrecovered jams)"
+    ],
+    "balls_loaded": [
+     40
+    ],
+    "sim_seconds": 28.96,
+    "wall_seconds_sum": 42.36
+   }
+  },
+  "stage_reached": "S1",
+  "gates": {
+   "G1": {
+    "status": "FAIL",
+    "value": {
+     "unrecovered_jams": 3,
+     "n": 3,
+     "ub": 1.0
+    },
+    "limit": "0 jams, >= 1500 dispenses",
+    "why": "3 unrecovered jam(s) in 3 dispense commands"
+   },
+   "G2": {
+    "status": "FAIL",
+    "value": {
+     "wilson_lb": 0.0,
+     "rate": 0.0,
+     "n": 3,
+     "zeros": 0,
+     "doubles": 0,
+     "jams": 3
+    },
+    "limit": "Wilson lb >= 0.99",
+    "why": "0/3 exactly one; zeros 0, doubles 0, jams 3"
+   },
+   "G3": {
+    "status": "PROVISIONAL",
+    "value": {
+     "fill_held": 244
+    },
+    "limit": "fill >= 150",
+    "why": "fill test held 244; emptying is measured at S2/S3"
+   },
+   "G4": {
+    "status": "PROVISIONAL",
+    "value": {
+     "peak_Ncm": 1.67,
+     "p99_Ncm": 1.67,
+     "rms_motor_on_Ncm": 1.657,
+     "seconds_at_limit": 25.079,
+     "motor": "21980",
+     "stall_Ncm": 12.386
+    },
+    "limit": "peak <= 6.193 N cm, RMS <= 3.096 N cm",
+    "why": "peak 1.67, p99 1.67, RMS(motor on) 1.66 N cm; 25.079 s at the torque limit. Motor 21980: stall 12.39 N cm from motor_21980.json (ASSUMED proxy model, not measured)"
+   },
+   "G5": {
+    "status": "FAIL",
+    "value": {
+     "radial_peak_N": 119.2882,
+     "radial_peak_raw_N": 130.241,
+     "radial_p99_N": 19.8144,
+     "radial_plus_tooth_peak_N": 125.551,
+     "axle": "ring",
+     "tooth_force_peak_N": 6.263,
+     "bending_peak_Nmm_advisory": 15794.851
+    },
+    "limit": "radial (+ tooth) <= 14.0 N; tooth <= 10.0 N",
+    "why": "worst axle ring: radial peak (5 ms mean) 119.2882 N, raw substep peak 130.241 N, p99.9 75.653 N, p99 19.8144 N; tooth force peak 6.263 N. Limit source: forage/loads.md 'Flat radial cap (if the referee cannot compute overhang) <= 14 N' (DERIVED from a SNIPPET ABS strength; 1-stud overhang ASSUMED); FITNESS default was 20 N ASSUMED"
+   },
+   "G6": {
+    "status": "PROVISIONAL",
+    "value": {
+     "max_penetration_mm": 0.219
+    },
+    "limit": "<= 0.5 mm",
+    "why": "max ball-part penetration 0.219 mm (sampled every 10 ms control tick)"
+   },
+   "G7": {
+    "status": "PASS",
+    "value": {
+     "legality": 0.9904,
+     "unknown_ids": [],
+     "mismatches": 0,
+     "custom_count": 0,
+     "undeclared": [],
+     "self_contained": {
+      "pass": true,
+      "custom_parts": 0,
+      "self_contained": true,
+      "components": 1,
+      "largest_component": 763,
+      "electronics_connected": {
+       "motor_21980": true,
+       "hub": true,
+       "sensor": true
+      },
+      "sensor_on_ball_path": true,
+      "sensors": [
+       {
+        "part": "sensor_37308",
+        "id": "37308",
+        "gap_to_outlet_mm": 5.2
+       }
+      ],
+      "floating": []
+     },
+     "change_parts": {},
+     "full_marks": true
+    },
+    "limit": "real LDraw IDs; legality >= 0.95; SELF-CONTAINED (0 custom, 1 connected component with motor, hub and sensor; sensor at the outlet); change-part builds legal and self-contained",
+    "why": "legality 0.9904; unknown LDraw IDs []; LDraw bbox mismatches 0; custom parts 0 (0 = full marks); undeclared custom []; self-contained: self-contained: 0 custom, 1 component, motor + hub + sensor connected, sensor at the outlet"
+   },
+   "G8": {
+    "status": "PASS",
+    "value": {
+     "control": "/home/user/in-other-worlds/leonidas/breeder/pop/pat/g0/pat-s01/a/control.py"
+    },
+    "limit": "OK <emotion> n / EMPTY / JAM",
+    "why": "all gated scenarios answered correctly (informative: transient pass)"
+   },
+   "G9": {
+    "status": "NOT_RUN",
+    "value": null,
+    "limit": "open loop at S2",
+    "why": "open-loop S2 not run (S2 not run)"
+   },
+   "G10": {
+    "status": "NOT_RUN",
+    "value": {
+     "classes_passed": 0,
+     "classes_run": 0,
+     "classes": {
+      "P1": {
+       "status": "NOT_RUN"
+      },
+      "P2": {
+       "status": "NOT_RUN"
+      },
+      "P3": {
+       "status": "NOT_RUN"
+      },
+      "P4": {
+       "status": "NOT_RUN"
+      },
+      "P5": {
+       "status": "NOT_RUN"
+      },
+      "P6": {
+       "status": "NOT_RUN"
+      },
+      "P7": {
+       "status": "NOT_RUN"
+      }
+     }
+    },
+    "limit": "all 7 payload classes pass G1-G6 at S2",
+    "why": "0/7 classes pass; not run: ['P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7']"
+   }
+  },
+  "gates_passed": 5,
+  "contract_met": false,
+  "stage_passed": {
+   "S1": false
+  },
+  "rank_items": {
+   "1_gates_passed": 5,
+   "1_stage_reached": "S1",
+   "1_G9_passed": false,
+   "1_payload_classes_passed": 0,
+   "2_jam_ub": 1.0,
+   "3_wilson_lb": 0.0,
+   "4_torque_margin": 0.8652,
+   "5_throughput_per_min": 0.0,
+   "6_part_count": 763
+  },
+  "rank_key": [
+   -5,
+   -1,
+   0,
+   0,
+   1.0,
+   -0.0,
+   -0.8652,
+   -0.0,
+   763
+  ]
+ },
+ "g9": {
+  "note": "S2 not run"
+ }
+}
