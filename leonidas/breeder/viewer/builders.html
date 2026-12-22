@@ -2,89 +2,62 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>The Builders: call a part, bring a part</title>
-<meta name="claude:search" content="The Builders: the real LEGO gumball machine gets built in 3D, part by part, as Wittgenstein's builders' game (Philosophical Investigations §2, §6, §8). A builder points at a stone and names it, then only calls the word (Brick! Plate!), then points: this, there. A helper brings each stone to the place pointed at. It plays by itself; tap a stone to become the helper.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>The Builders: you are the brick</title>
+<meta name="claude:search" content="The Builders: a 3D game played from the point of view of the LEGO being built. A giant hand calls your word and points: THIS. You fall out of the sky, steer past a cat, and click into your place: THERE. Then you say HERE, and watch the next brick come down on top of you, until the real gumball machine wakes up and you ride a gumball through it. Plays itself; touch to take over.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;900&family=Red+Hat+Text:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:ital,wght@0,900;1,900&family=Red+Hat+Text:ital,wght@0,700;1,500&display=swap" rel="stylesheet">
 <style>
 [hidden]{display:none!important}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#e9edf4;color:#141a26;font:16px/1.3 "Red Hat Text",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
-button,a.pill{font:700 16px "Red Hat Text",system-ui,sans-serif;border:0;cursor:pointer;color:inherit;text-decoration:none;touch-action:manipulation}
-button:focus-visible,a:focus-visible{outline:3px solid #0a5cd6;outline-offset:2px}
-#stage{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 42%,#ffffff,#dfe5ee)}
-#stage canvas{display:block;width:100%;height:100%;touch-action:none}
-/* top: tiny, never a menu */
-#hud{position:fixed;left:0;right:0;top:0;display:flex;align-items:center;gap:8px;padding:max(8px,env(safe-area-inset-top)) 10px 0;pointer-events:none}
-#hud>*{pointer-events:auto}
-.rb{width:42px;height:42px;border-radius:50%;background:#fffc;display:grid;place-items:center;font-size:18px;padding:0;box-shadow:0 1px 4px #0002}
-#count{font:900 15px "Red Hat Display",sans-serif;background:#fffc;border-radius:999px;padding:6px 12px;box-shadow:0 1px 4px #0002;white-space:nowrap}
-#hud .sp{flex:1}
-.cartoon{width:42px;height:42px;border-radius:50%;background:#c9e8a0;display:grid;place-items:center;transition:background .4s,transform .25s;box-shadow:0 1px 4px #0002}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#0a0b16;color:#fff;font:16px/1.3 "Red Hat Text",system-ui,sans-serif;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+#stage{position:fixed;inset:0;touch-action:none;cursor:grab}
+#stage canvas{display:block;width:100%;height:100%}
+.ui{position:fixed;pointer-events:none;z-index:5}
+.big{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:900;text-shadow:0 .05em 0 #0b1020,0 0 .28em #0b1020aa;-webkit-text-stroke:.03em #0b1020;paint-order:stroke fill}
+#hud{left:0;right:0;top:0;padding:max(10px,env(safe-area-inset-top)) 12px 0;display:flex;align-items:flex-start;gap:8px}
+.rb{pointer-events:auto;width:42px;height:42px;border:0;border-radius:50%;background:#0b102066;color:#fff;display:grid;place-items:center;font:700 18px system-ui;text-decoration:none;cursor:pointer;touch-action:manipulation}
+.rb:focus-visible,.pill:focus-visible{outline:3px solid #ffcf00;outline-offset:2px}
+#sc{flex:1;text-align:center;line-height:1}
+#score{font-size:30px;font-variant-numeric:tabular-nums}
+#bar{height:6px;width:min(46vw,240px);margin:7px auto 0;border-radius:9px;background:#0b102077;overflow:hidden}
+#bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#ffcf00,#ff6a00)}
+#streak{font-size:17px;color:#ffcf00;margin-top:5px;height:20px}
+.cartoon{width:42px;height:42px;border-radius:50%;background:#c9e8a0;display:grid;place-items:center;transition:transform .2s}
 .cartoon svg{width:86%;height:86%}.cartoon.pop{transform:scale(1.3)}
-/* the call */
-#say{position:fixed;left:10px;top:max(60px,calc(env(safe-area-inset-top) + 58px));display:flex;flex-direction:column;align-items:flex-start;gap:9px;pointer-events:none;width:max-content;max-width:calc(100vw - 20px)}
-#who{display:flex;align-items:center;gap:8px}
-#builder{width:58px;height:58px;flex:none;filter:drop-shadow(0 2px 3px #0003)}
-#builder.talk{animation:nod .3s}
-#bubble{background:#fff;border-radius:22px;padding:8px 18px;display:flex;align-items:center;gap:10px;font:900 clamp(30px,9vw,56px)/1 "Red Hat Display",sans-serif;box-shadow:0 4px 0 #0002,0 8px 24px #0002;position:relative}
-#bubble::after{content:"";position:absolute;left:20px;bottom:-11px;border:11px solid transparent;border-top-color:#fff;border-bottom:0}
-#bubble.pop{animation:pop .3s cubic-bezier(.3,1.6,.5,1)}
-#bubble.long{font-size:clamp(21px,6.3vw,44px)}
-#bubble .sw{display:inline-block;width:.8em;height:.8em;border-radius:8px;border:3px solid #0002;vertical-align:-.08em;margin-right:.2em}
-#bubble img{display:inline-block;width:1.3em;height:1.3em;object-fit:contain;vertical-align:middle;margin-left:.15em}
-#word{white-space:nowrap}
-#cap{font:700 13px "Red Hat Text",sans-serif;color:#5a6478;background:#fffb;border-radius:14px;padding:3px 12px;max-width:calc(100vw - 100px)}
-#cap:empty{display:none}
-/* the yard */
-#yard{position:fixed;left:0;right:0;bottom:0;padding:6px 10px max(10px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px;align-items:center}
-#hint{font:700 14px "Red Hat Text",sans-serif;color:#3a4356;background:#fffc;border-radius:999px;padding:4px 14px;min-height:28px;text-align:center}
-#hint.no{color:#c4000a}#hint.ok{color:#0c7a43}
-#tray{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;width:100%;max-width:760px}
-#tray button{aspect-ratio:1;max-height:22vh;border-radius:20px;background:#fff;box-shadow:0 5px 0 #0002;padding:4px;display:grid;place-items:center;transition:transform .1s,opacity .2s;min-width:0}
-#tray button img{width:100%;height:100%;object-fit:contain;pointer-events:none}
-#tray button:active{transform:translateY(3px)}
-#tray button.press{transform:translateY(4px) scale(.94);outline:5px solid #ffcf00}
-#tray button.glow{outline:5px solid #ffcf00;animation:throb .6s infinite alternate}
-#tray button.bad{opacity:.3;animation:shake .35s}
-#tray a.pill,#tray button.pill{aspect-ratio:auto;min-height:56px;border-radius:999px;background:#fff;box-shadow:0 5px 0 #0002;display:flex;align-items:center;justify-content:center;padding:0 10px;font-size:clamp(14px,4vw,17px);text-align:center;white-space:nowrap}
-#tray .pill.primary{background:#ffcf00}
-/* the pointing arm, and the places it can point at */
-#arm{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
-#places{position:fixed;inset:0;pointer-events:none;z-index:5}
-.place{position:absolute;left:0;top:0;width:48px;height:48px;border-radius:50%;padding:0;background:#fff5;border:3px dashed #141a26aa;box-shadow:0 0 0 3px #fff8;pointer-events:auto;opacity:.55}
-.place.on{opacity:1;background:#fff9;animation:ring 1s infinite}
-.place.bad{animation:shake .35s;opacity:.25}
-.fly{position:fixed;z-index:7;pointer-events:none;transition:transform .4s cubic-bezier(.3,.1,.3,1);transform-origin:50% 50%}
-@keyframes ring{50%{box-shadow:0 0 0 7px #ffcf0099}}
-@keyframes nod{50%{transform:translateY(-4px) rotate(-6deg)}}
-@keyframes pop{0%{transform:scale(.4);opacity:0}100%{transform:none}}
-@keyframes throb{to{outline-color:#ff9d00;filter:brightness(1.08)}}
-@keyframes shake{25%,75%{transform:translateX(-7px)}50%{transform:translateX(7px)}}
-#confetti{position:fixed;inset:0;pointer-events:none}
-#fine{font-size:9.5px;color:#8a93a6;text-align:center;line-height:1.2}
-@media (max-height:520px){#cap{display:none}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#call{left:0;right:0;top:15%;text-align:center;font-size:clamp(44px,14.5vw,104px);line-height:.95;letter-spacing:-.02em;padding:0 10px}
+#call.go{animation:slam .38s cubic-bezier(.2,1.5,.4,1)}
+#call .sw{display:inline-block;width:.62em;height:.62em;border-radius:.14em;border:.05em solid #0b1020;margin-right:.18em;vertical-align:-.02em}
+#call.mid{font-size:clamp(34px,10.5vw,80px)}
+.tag{position:fixed;left:0;top:0;z-index:4;pointer-events:none;font-size:clamp(22px,6.4vw,40px);opacity:0;will-change:transform;white-space:nowrap}
+#tHere{color:#ffcf00;font-size:clamp(40px,13vw,92px)}
+#tPts{color:#9dffb0;font-size:clamp(20px,5.6vw,34px)}
+#think{left:50%;bottom:max(76px,calc(env(safe-area-inset-bottom) + 70px));transform:translateX(-50%);width:max-content;max-width:88vw;text-align:center;font:italic 500 clamp(17px,4.7vw,23px)/1.28 "Red Hat Text",sans-serif;background:#0b1020b8;border-radius:20px;padding:9px 18px;transition:opacity .3s;text-wrap:balance}
+#hint{left:0;right:0;bottom:max(34px,calc(env(safe-area-inset-bottom) + 28px));text-align:center;font:700 14px "Red Hat Text",sans-serif;text-shadow:0 1px 4px #000a,0 0 2px #000}
+#fine{left:0;right:0;bottom:4px;text-align:center;font-size:9px;opacity:.62;text-shadow:0 1px 2px #000}
+#end{left:0;right:0;bottom:max(64px,calc(env(safe-area-inset-bottom) + 58px));display:flex;justify-content:center;gap:7px;padding:0 6px}
+.pill{pointer-events:auto;min-height:50px;padding:0 clamp(10px,3vw,18px);border-radius:99px;background:#fff;color:#0b1020;font:700 clamp(14px,4vw,17px) "Red Hat Text",sans-serif;text-decoration:none;display:flex;align-items:center;white-space:nowrap;box-shadow:0 4px 0 #0004}
+.pill.hot{background:#ffcf00}
+.lid{position:fixed;left:-10%;right:-10%;height:56%;background:#05060d;z-index:3;pointer-events:none}
+#lidT{top:0;border-radius:0 0 50% 50%/0 0 22% 22%}#lidB{bottom:0;border-radius:50% 50% 0 0/22% 22% 0 0}
+#rush{inset:0;z-index:2;opacity:0;background:repeating-conic-gradient(from 0deg at 50% 46%,#fff0 0 3deg,#ffffff66 3.4deg 3.9deg,#fff0 4.4deg 9deg);-webkit-mask:radial-gradient(circle at 50% 46%,#0000 34%,#000 88%);mask:radial-gradient(circle at 50% 46%,#0000 34%,#000 88%)}
+#hit{inset:0;z-index:2;opacity:0;box-shadow:inset 0 0 120px 30px #ff2d2d}
+@keyframes slam{0%{transform:scale(2.6);opacity:0}100%{transform:none}}
 </style>
 </head>
 <body>
-<div id="stage" aria-label="The machine being built, in 3D"></div>
-<div id="hud">
-  <a class="rb" href="index.html" aria-label="All machines">←</a>
-  <span id="count" aria-live="off"></span>
-  <span class="sp"></span>
-  <span class="cartoon" id="face" title="Our smile grows as the machine gets built" aria-hidden="true"></span>
-  <button class="rb" id="pause" aria-label="Pause the robot helper">⏸</button>
-  <button class="rb" id="mute" aria-label="Sound on or off">🔊</button>
-</div>
-<div id="say"><div id="bubble" aria-live="assertive"><span id="word">The Builders</span></div>
-  <div id="who"><svg id="builder" viewBox="0 0 48 48" role="img" aria-label="The builder"><circle cx="24" cy="28" r="16" fill="#ffd84d" stroke="#141a26" stroke-width="2.5"/><path d="M8 23a16 16 0 0 1 32 0z" fill="#ff7a00" stroke="#141a26" stroke-width="2.5"/><rect x="4" y="21" width="40" height="5.5" rx="2.7" fill="#ff7a00" stroke="#141a26" stroke-width="2.5"/><circle cx="18" cy="32" r="2.3" fill="#141a26"/><circle cx="30" cy="32" r="2.3" fill="#141a26"/><path d="M18 38q6 4.5 12 0" fill="none" stroke="#141a26" stroke-width="2.5" stroke-linecap="round"/></svg><div id="cap">The builder calls. The helper brings.</div></div></div>
-<div id="places"></div>
-<svg id="arm" aria-hidden="true" style="display:none"><path id="armA" fill="none" stroke="#141a26" stroke-width="17" stroke-linecap="round"/><path id="armB" fill="none" stroke="#ff7a00" stroke-width="12" stroke-linecap="round"/>
-  <g id="hand" fill="#ffd84d" stroke="#141a26" stroke-width="2.5" stroke-linejoin="round"><rect x="-47" y="-19" width="17" height="11" rx="5.5" transform="rotate(-18 -38 -13)"/><rect x="-34" y="-6.5" width="34" height="13" rx="6.5"/><circle cx="-36" cy="3" r="14"/><path d="M-30 6h9M-31 11h8" fill="none" stroke-linecap="round" stroke-width="2"/></g></svg>
-<div id="yard"><div id="hint" aria-live="polite">Getting the bricks out…</div><div id="tray"></div><div id="fine">LDraw parts (CC BY 2.0) · three.js (MIT) · LEGO is a trademark of the LEGO Group, which has no part in this page</div></div>
-<canvas id="confetti" hidden></canvas>
+<div id="stage" role="application" aria-label="You are a LEGO brick falling into place. Drag to steer, tap to slam."></div>
+<div class="ui" id="rush"></div><div class="ui" id="hit"></div>
+<div id="lids"><div class="lid" id="lidT"></div><div class="lid" id="lidB"></div></div>
+<div class="ui" id="hud"><a class="rb" href="index.html" aria-label="All machines">←</a>
+  <div id="sc"><div id="score" class="big">0</div><div id="bar"><i></i></div><div id="streak" class="big"></div></div>
+  <span class="cartoon" id="face" aria-hidden="true"></span><button class="rb" id="mute" aria-label="Sound on or off">🔊</button></div>
+<div class="ui big" id="call" aria-live="polite"></div>
+<div class="tag big" id="tThis">THIS</div><div class="tag big" id="tThere">THERE</div><div class="tag big" id="tHere">HERE!</div><div class="tag big" id="tPts"></div>
+<div class="ui" id="think" style="opacity:0"></div>
+<div class="ui" id="hint"></div>
+<div class="ui" id="end" hidden></div>
+<div class="ui" id="fine">LDraw parts (CC BY 2.0) · three.js (MIT) · LEGO is a trademark of the LEGO Group, which has no part in this page</div>
 <script type="importmap">{"imports":{"three":"./lib/three/three.module.min.js","three/addons/":"./lib/three/addons/"}}</script>
 <script type="module" src="builders.js"></script>
 </body>

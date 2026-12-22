@@ -20,6 +20,13 @@ async function getText(url, onBytes) {
   return new TextDecoder().decode(await new Blob(parts).arrayBuffer());
 }
 
+// the embossed brand logo some LDraw parts carry is left off; the part itself is unchanged
+function noLogo(mpd) {
+  const names = []; let file = null; const L = mpd.split('\n');
+  for (const l of L) { const m = /^0 FILE (.+?)\s*$/i.exec(l); if (m) file = m[1].toLowerCase(); else if (file && /^0 ~Logo "LEGO"/.test(l)) names.push(file.split(/[\\/]/).pop()); }
+  return names.length ? L.filter(l => !(l[0] === '1' && names.some(n => l.trimEnd().toLowerCase().split(/[\s\\/]/).pop() === n))).join('\n') : mpd;
+}
+
 // ---------------------------------------------------------------- load
 const cache = {};
 export async function loadKit(id, {progress = () => {}, motion = true} = {}) {
@@ -31,7 +38,7 @@ export async function loadKit(id, {progress = () => {}, motion = true} = {}) {
     progress('Reading the instructions');
     const info = JSON.parse(await getText(`data/${id}.json`));
     const steps = JSON.parse(await getText(`data/${id}.steps.json`));
-    const mpd = await getText(`data/${id}.mpd`, n => progress(`Loading LEGO parts ${(n / 1048576).toFixed(1)} MB`));
+    const mpd = noLogo(await getText(`data/${id}.mpd`, n => progress(`Loading LEGO parts ${(n / 1048576).toFixed(1)} MB`)));
     progress('Sorting the bricks');
     const g = await new Promise((ok, bad) => { try { loader.parse(mpd, ok); } catch (e) { bad(e); } });
     // three (Y up) <- sim (Z up): (x, z, -y)
