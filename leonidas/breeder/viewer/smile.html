@@ -109,14 +109,14 @@ footer p{flex-basis:100%;margin:0;font-size:11.5px;color:var(--mute);text-align:
     </div>
   </div>
   <footer>
-    <button id="tap">😀 Tap to smile</button><button id="teachBtn">Teach it your smile</button><button id="howBtn">How it works</button><a class="btn primary" id="buildBtn" href="together.html">🧱 Build it together</a>
+    <button id="tap">Tap to smile</button><button id="teachBtn">Teach it your smile</button><button id="howBtn">How it works</button><a class="btn primary" id="buildBtn" href="together.html">Build it together</a>
     <p>Face reading: face-api (MIT) runs on this device. The machine is a replay of its physics simulation, not a built machine. LDraw parts (CC BY 2.0), three.js (MIT). LEGO is a trademark of the LEGO Group, which has no part in this page.</p>
   </footer>
 </div>
 <div id="teach" hidden><div class="box">
   <h2>Teach it your smile</h2>
   <p style="margin:0;color:var(--mute)">Hold a button and make that face. 20 dots each is plenty.</p>
-  <div class="cls"><button id="tHappy"><span>😀</span>Happy<small>hold</small></button><button id="tNot"><span>😐</span>Not happy<small>hold</small></button></div>
+  <div class="cls"><button id="tHappy"><span><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9.5v.1M15 9.5v.1"/><path d="M8 14.5c1 1.7 2.4 2.5 4 2.5s3-.8 4-2.5"/></svg></span>Happy<small>hold</small></button><button id="tNot"><span><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9.5v.1M15 9.5v.1"/><path d="M8.5 15.5h7"/></svg></span>Not happy<small>hold</small></button></div>
   <div class="dots" id="dHappy"></div><div class="dots" id="dNot"></div>
   <p id="tNote" style="margin:0;font-size:14px;color:var(--mute)"></p>
   <div style="display:flex;gap:8px;justify-content:center"><button id="tReset">Start over</button><button class="primary" id="tDone">Done</button></div>
@@ -315,7 +315,7 @@ const slideTo = () => {
   const v = $('smileSlide').value / 100; setMouth($('bigface'), v, true);
   $('bigface').querySelectorAll('.pup').forEach(p => p.style.transform = `translate(${(v - .5) * 8}px,${-v * 3}px)`);
   $('k2').style.background = `hsl(${105 - (1 - v) * 40} ${55 + v * 25}% ${62 + v * 6}%)`;
-  if (v > .85 && !smiled) { smiled = true; $('k2h').textContent = 'That’s a smile! 🎉'; confetti(); $('tourNext').classList.add('pulse'); }
+  if (v > .85 && !smiled) { smiled = true; $('k2h').textContent = 'That’s a smile!'; confetti(); $('tourNext').classList.add('pulse'); }
 };
 $('smileSlide').oninput = slideTo; slideTo();
 let x0 = null;

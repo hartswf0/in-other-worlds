@@ -276,7 +276,7 @@ function renderParty() {
     if (r) seenSeats.add(s); else seenSeats.delete(s);
     const a = ava(s, r ? r.name : '?'); if (r && r.me && !amHost) a.classList.add('bounce'); d.append(a);
     const nm = el('div', r ? r.name : 'Free', 'nm');
-    if (r && (r.me || LOCAL)) { nm.title = 'Tap to change your name'; nm.style.cursor = 'pointer'; nm.textContent += ' ✏️'; nm.onclick = () => rename(s, nm); }
+    if (r && (r.me || LOCAL)) { nm.title = 'Tap to change your name'; nm.style.cursor = 'pointer'; nm.textContent += ' (change)'; nm.onclick = () => rename(s, nm); }
     d.append(nm, el('div', G.mode === 'game' ? (s === 0 ? 'builder' : 'fetcher') : (s === 0 ? 'host' : r && r.me ? 'you' : ''), 'role'));
     seats.append(d);
   }
@@ -594,7 +594,7 @@ function finish() {
     else b.append(el('p', `${K.steps.parts_total + (K.info.custom || []).length} pieces in ${G.ord.length} bags.`, 'note'));
     const team = G.crew.map(s => nameOf(s)).join(', ');
     const run = BUILDS.find(d => d.id === K.id)?.run, canSmile = !K.info.static && run && run.kind !== 'rig';
-    const go = el('a', canSmile ? '😀 Smile at it for a gumball' : K.info.static ? 'See it in 3D' : 'Watch it run (simulation)', 'btn primary');
+    const go = el('a', canSmile ? 'Smile at it for a gumball' : K.info.static ? 'See it in 3D' : 'Watch it run (simulation)', 'btn primary');
     go.href = canSmile ? `smile.html?id=${encodeURIComponent(K.id)}&team=${encodeURIComponent(team)}` : K.info.static ? `index.html#build/${K.id}` : `index.html#test/${K.id}`;
     const close = btn('Look at it', '', () => { closed.fin = true; card(null); });
     b.append(go, close);

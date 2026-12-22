@@ -55,6 +55,7 @@ body.party #call{top:max(21%,130px)}
 #qr{left:50%;top:50%;transform:translate(-50%,-50%);z-index:7;pointer-events:auto;background:#fff;color:#0b1020;border-radius:22px;padding:14px 14px 12px;width:min(66vw,270px);text-align:center;font:700 17px/1.2 "Red Hat Text",sans-serif;box-shadow:0 14px 50px #000a}
 #qr svg{display:block;width:100%}#qr button{border:0;border-radius:99px;background:#ffcf00;color:#0b1020;font:700 15px "Red Hat Text",sans-serif;min-height:44px;padding:0 18px;margin-top:9px;cursor:pointer}
 #qr #qrX{position:absolute;right:-12px;top:-12px;margin:0;width:44px;padding:0;background:#0b1020;color:#fff}
+@media(max-width:480px){#steps{margin:0 -4px 7px}#steps li{padding:3px 8px 3px 4px;gap:4px}}
 @media(min-width:800px){#qr{left:auto;right:20px;top:96px;transform:none;width:240px}#camPic{width:220px}}
 #camBox{left:8px;bottom:max(142px,calc(env(safe-area-inset-bottom) + 136px));text-align:center;font:700 12px "Red Hat Text",sans-serif;text-shadow:0 1px 3px #000}
 #camPic{display:block;width:112px;aspect-ratio:4/3;border-radius:14px;background:#0b102066}
@@ -73,19 +74,34 @@ body.ended .side{display:none}
 .need::after{content:"";position:absolute;left:50%;top:100%;border:6px solid #0000;border-top-color:inherit;margin-left:-6px}
 #hint{font-size:clamp(15px,4.1vw,18px);bottom:max(26px,calc(env(safe-area-inset-bottom) + 20px));padding:0 84px;text-wrap:balance}
 #hint b{display:inline-block;background:#0b1020d9;color:#fff;border-radius:14px;padding:7px 14px;font-weight:700;text-shadow:none}#hint b[hidden]{display:none}
-#bHand{width:74px}
+#bHand,#bFriends{width:74px}
+.rb svg,.side svg,#qrX svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.side svg{width:28px;height:28px}
+#qrX{display:grid;place-items:center}#mute .no,#mute.off .on{display:none}#mute.off .no{display:block}.side.on i{color:#0b1020}
+/* the drawn hand that shows the next move, with its fingertip on the target */
+#ghost{left:0;top:0;z-index:6;opacity:0;transition:opacity .25s;will-change:transform}
+#ghost svg{position:absolute;left:-32px;top:-9px;width:72px;height:72px;fill:#fff;stroke:#0b1020;stroke-width:1.5;stroke-linejoin:round;filter:drop-shadow(0 4px 6px #0007);transform-origin:46% 14%;transition:transform .14s}
+#ghost.dn svg{transform:scale(.86)}
+#ghost b{position:absolute;left:-24px;top:-24px;width:48px;height:48px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 2px #0b1020,inset 0 0 0 2px #0b1020;opacity:0;transform:scale(.3)}
+#ghost.tap b{opacity:1;transform:scale(1.15);transition:transform .35s ease-out,opacity .1s}#ghost.dn b{opacity:1;transform:scale(.8);background:#fff6}
+#gPath{inset:0;width:100%;height:100%;opacity:0;transition:opacity .2s}#gPath path{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-dasharray:1 13;filter:drop-shadow(0 0 2px #0b1020)}
+#steps{margin:0 -70px 7px;padding:0;list-style:none;display:none;justify-content:center;gap:5px}#steps.see{display:flex}
+#steps li{display:flex;align-items:center;gap:5px;background:#0b1020b8;border-radius:99px;padding:4px 10px 4px 5px;font:700 13px "Red Hat Text",sans-serif;color:#fffc}
+#steps i{width:20px;height:20px;border-radius:50%;border:2.5px solid #fff9;position:relative}#steps .now{background:#fff;color:#0b1020}#steps .now i{border-color:#0b1020}
+#steps .ok i{background:#25c768;border-color:#25c768}#steps .ok i::after{content:"";position:absolute;left:4.5px;top:1px;width:4px;height:8px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(42deg)}
 </style>
 </head>
 <body>
 <div id="stage" role="application" aria-label="A LEGO yard. Point at things for the other players, grab your own brick, and put it where they point."></div>
-<div class="ui" id="hud"><a class="rb" href="index.html" aria-label="All machines">←</a><div id="sc"><div id="bar" style="margin-top:14px"><i></i></div></div><button class="rb" id="mute" aria-label="Sound on or off">🔊</button></div>
+<div class="ui" id="hud"><a class="rb" href="index.html" aria-label="All machines"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><div id="sc"><div id="bar" style="margin-top:14px"><i></i></div></div><button class="rb" id="mute" aria-label="Sound on or off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4.2 4.2 0 010 6M18 6.5a8 8 0 010 11"/><path class="no" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></div>
 <div class="ui" id="chips"></div>
 <div class="ui big" id="phrase" style="opacity:0" aria-hidden="true"><span id="w1">PUT</span><span id="w2">THAT</span><span id="w3">THERE</span></div>
 <div class="ui big" id="call" aria-live="polite"></div><div class="ui big" id="plus"></div>
-<button class="ui side" id="bFriends"><i>👋</i><span>friends</span></button><button class="ui side" id="bHand" aria-pressed="false"><i>☝️</i><span>use my real hand</span></button>
-<div class="ui" id="qr" hidden><div id="qrImg"></div><div id="qrTxt"></div><button id="qrShare">send the link</button><button id="qrX" aria-label="Close">✕</button></div>
-<div class="ui" id="camBox" hidden><canvas id="camPic" width="160" height="120" aria-hidden="true"></canvas><span id="camTxt"></span><br><small>the picture stays on this device</small></div>
-<div class="ui" id="hint" aria-live="polite"><b></b></div>
+<button class="ui side" id="bFriends"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9.5" cy="8" r="3.6"/><path d="M3 19.5c.4-4 3-6 6.5-6s6.1 2 6.5 6M18.5 7v6M15.5 10h6"/></svg></i><span>Invite a friend</span></button><button class="ui side" id="bHand" aria-pressed="false"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="12.5" height="10.5" rx="2.5"/><path d="M15.5 11l5.5-3v8.500l-5.5-3z"/></svg></i><span>Use the camera</span></button>
+<div class="ui" id="qr" hidden><div id="qrImg"></div><div id="qrTxt"></div><button id="qrShare">Send the link</button><button id="qrX" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="ui" id="camBox" hidden><canvas id="camPic" width="160" height="120" aria-hidden="true"></canvas><span id="camTxt"></span><br><small>The picture stays on this device.</small></div>
+<svg class="ui" id="gPath" aria-hidden="true"><path/></svg>
+<div class="ui" id="ghost" aria-hidden="true"><b></b><svg viewBox="0 0 24 24"><path d="M9.5 12.500V4.200a1.7 1.7 0 013.4 0V10.500l4.9 1c1.3.3 2.2 1.4 2.1 2.800l-.5 4.200c-.2 1.8-1.7 3-3.5 3h-3.400c-1.2 0-2.3-.6-3-1.600L5.6 14.900c-.6-.9-.4-2 .5-2.5.7-.5 1.7-.3 2.3.3z"/></svg></div>
+<div class="ui" id="hint"><ol id="steps" aria-label="The three moves"><li id="st-point"><i></i>Point</li><li id="st-hold"><i></i>Hold</li><li id="st-put"><i></i>Put</li></ol><b id="hintT" aria-live="polite"></b></div>
 <div class="ui" id="fine">LDraw parts (CC BY 2.0) · three.js (MIT) · LEGO is a trademark of the LEGO Group, which has no part in this page</div>
 <script type="importmap">{"imports":{"three":"./lib/three/three.module.min.js","three/addons/":"./lib/three/addons/"}}</script>
 <script type="module" src="that.js"></script>

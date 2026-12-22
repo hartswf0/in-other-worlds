@@ -186,7 +186,8 @@ const steer = (dx, dy) => { const d = cam.position.distanceTo(stoneAt()), k = 2 
 const doSlam = () => { if (state === 'dive' && !slam) { slam = true; kick = 1.3; band.whoosh(.35, false); } };
 addEventListener('pointerup', () => { if (party.iAmHand) { if (dragging) party.point(px === party.P.x ? px : party.P.x, party.P.y, false, party.P.src); dragging = false; return; } if (dragging && moved < 12 && performance.now() - downT < 260 && sT > .25) doSlam(); dragging = false; });
 const keys = {}; addEventListener('keydown', e => { keys[e.key] = 1; if (/Arrow| |[wasd]/.test(e.key)) { touch(); if (e.key === ' ') { if (state === 'look') answer(null); else doSlam(); e.preventDefault(); } } }); addEventListener('keyup', e => { keys[e.key] = 0; });
-$('mute').textContent = band.muted ? '🔇' : '🔊'; $('mute').onclick = () => { band.wake(); band.mute(!band.muted); $('mute').textContent = band.muted ? '🔇' : '🔊'; };
+const SON = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 010 6M18 6.5a8 8 0 010 11"/></svg>', SOFF = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>';
+$('mute').innerHTML = band.muted ? SOFF : SON; $('mute').onclick = () => { band.wake(); band.mute(!band.muted); $('mute').innerHTML = band.muted ? SOFF : SON; };
 addEventListener('pointerdown', () => { voice = true; band.wake(); }, {capture: true});
 document.addEventListener('visibilitychange', () => { band.on = !document.hidden; last = performance.now(); });
 
@@ -321,7 +322,7 @@ function youEnd() { rideBall = sweet ? rideBall : null; go('you'); cat.up = 9; h
 function endUI() {
   const keep = party.net ? `&host=${party.pin}${party.wantHand ? '&hand=1' : ''}${party.extra()}` : party.wantHand ? '&hand=1' : '', guest = party.net && !party.host; if (guest) { document.body.classList.add('ended'); hint('stay: the next machine is coming'); return; }
   const next = order[(order.indexOf(ID) + 1) % order.length], a = (t, h, c = '') => { const n = document.createElement('a'); n.className = 'pill ' + c; n.textContent = t; n.href = h; return n; }, key = 'brick-best-' + ID; let hi = 0; try { hi = +localStorage.getItem(key) || 0; localStorage.setItem(key, Math.max(hi, score)); } catch {}
-  $('end').replaceChildren(a('↻ Again', `builders.html?id=${ID}${keep}`), ...(noRide ? [] : [a('😀 Smile at it', `smile.html?id=${ID}`)]), a('Next machine ›', `builders.html?id=${next}${keep}`, 'hot')); $('end').hidden = false; document.body.classList.add('ended'); $('think').style.bottom = '140px';
+  $('end').replaceChildren(a('↻ Again', `builders.html?id=${ID}${keep}`), ...(noRide ? [] : [a('Smile at it', `smile.html?id=${ID}`)]), a('Next machine ›', `builders.html?id=${next}${keep}`, 'hot')); $('end').hidden = false; document.body.classList.add('ended'); $('think').style.bottom = '140px';
   hint(party.wantHand ? `you pointed ${party.count.told} times · caught ${party.count.caught} · shooed the cat ${party.count.shoo}` : `${perfects} perfect · best streak ${best} · ${sweets} gumballs${score > hi && hi ? ' · new best!' : ''}`);
   if (!MANUAL) { const t = setTimeout(() => location.assign(`builders.html?id=${next}${keep}`), 30000); addEventListener('pointerdown', () => clearTimeout(t), {once: true}); }
 }

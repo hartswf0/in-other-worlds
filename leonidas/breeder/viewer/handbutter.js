@@ -31,11 +31,11 @@ export class HandButter {
   async start(stream = null) {
     this.stop(); const id = ++this.id; const fail = t => { if (id === this.id) { this.stop(); this.onstate('off', t); } return false; };
     if (!stream && !navigator.mediaDevices?.getUserMedia) return fail('No camera here. Use your finger or mouse.');
-    this.onstate('asking', 'Can I see your hand?');
+    this.onstate('asking', 'Allow the camera');
     try { stream ||= await navigator.mediaDevices.getUserMedia({audio: false, video: {facingMode: 'user', width: {ideal: 640}, height: {ideal: 480}, frameRate: {ideal: 30}}}); } catch (e) { return fail(e?.name === 'NotAllowedError' ? 'No camera, no problem. Use your finger or mouse.' : 'No camera found. Use your finger or mouse.'); }
     if (id !== this.id) { stream.getTracks().forEach(t => t.stop()); return false; }
     this.stream = stream; this.video.srcObject = stream; try { await this.video.play(); } catch {}
-    this.onstate('loading', 'Growing your hand…');
+    this.onstate('loading', 'Loading the hand tracker…');
     try { this.worker = new Worker(new URL('./handworker.js', import.meta.url)); } catch { return fail('Hand tracking can’t start here. Use your finger or mouse.'); }
     this.worker.onerror = () => fail('Hand tracking can’t start here. Use your finger or mouse.');
     this.worker.onmessage = ({data}) => { if (id === this.id) this.recv(data, fail); };
@@ -47,7 +47,7 @@ export class HandButter {
   reset() { this.f = Array.from({length: 2}, () => new Euro(2.4, 9)); this.wf = null; this.open = 0; this.armed = false; this.pinch = false; this.seen = 0; this.wrist = null; this.side = 0; this.lead = null; }
   recv(m, fail) {
     if (m.error) return fail('Hand tracking can’t start here. Use your finger or mouse.');
-    if (m.ready) { this.ready = true; this.at = performance.now(); this.onstate('on', 'Hold up your hand'); this.iv = setInterval(() => this.tick(), 8); return; }
+    if (m.ready) { this.ready = true; this.at = performance.now(); this.onstate('on', 'Show your hand to the camera'); this.iv = setInterval(() => this.tick(), 8); return; }
     if (m.seq !== this.busy) return; this.busy = 0; const now = performance.now(), age = now - m.time; this.stats.ms += (age - this.stats.ms) * .1; this.at = now;
     if (age > AGE * (this.slowOK || 1)) { this.stats.late++; return; }
     const good = m.hands.filter(h => h.p?.length === 21 && h.w?.length === 21 && h.p.every(q => Number.isFinite(q.x + q.y + q.z) && Math.abs(q.x) < 2 && Math.abs(q.y) < 2)); if (!good.length) { this.stats.bad++; return; }

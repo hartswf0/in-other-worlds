@@ -232,8 +232,8 @@ footer{max-width:1000px;margin:0 auto;padding:0 clamp(16px,4vw,40px) 30px;font-s
   <div class="bar"><button class="round" data-back aria-label="Back">←</button><h2>What shall we build?</h2></div>
   <div class="carousel" id="carousel" role="listbox" aria-label="Machines"></div>
   <div class="modes" role="group" aria-label="How to play">
-    <button data-m="together" aria-pressed="true"><span class="ic" aria-hidden="true">🧱</span><b>Build together</b><small>Everyone builds a part</small></button>
-    <a class="btn" href="that.html" style="flex-direction:column;gap:0;min-height:clamp(70px,11vh,96px);border-radius:18px;padding:6px"><span class="ic" aria-hidden="true">☝️</span><b style="font:900 16px 'Red Hat Display',sans-serif">Put That There</b><small style="font:500 12px 'Red Hat Text',sans-serif;color:var(--mute)">You point. They put it there</small></a>
+    <button data-m="together" aria-pressed="true"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16v10H4zM7 9V6h3v3M14 9V6h3v3"/></svg></span><b>Build together</b><small>Everyone builds a part</small></button>
+    <a class="btn" href="that.html" style="flex-direction:column;gap:0;min-height:clamp(70px,11vh,96px);border-radius:18px;padding:6px"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 12.5V4.2a1.7 1.7 0 013.4 0v6.3l4.9 1c1.3.3 2.2 1.4 2.1 2.8l-.5 4.2c-.2 1.8-1.7 3-3.5 3h-3.4c-1.2 0-2.3-.6-3-1.6L5.6 14.9c-.6-.9-.4-2 .5-2.5.7-.5 1.7-.3 2.3.3z"/></svg></span><b style="font:900 16px 'Red Hat Display',sans-serif">Put That There</b><small style="font:500 12px 'Red Hat Text',sans-serif;color:var(--mute)">You point. A friend puts it there.</small></a>
   </div>
   <div class="count" id="countRow" hidden><span>Builders</span><button data-n="2">2</button><button data-n="3" aria-pressed="true">3</button><button data-n="4">4</button></div>
   <button class="mega blue" id="makeParty"><b>Make the party</b></button>
@@ -245,7 +245,7 @@ footer{max-width:1000px;margin:0 auto;padding:0 clamp(16px,4vw,40px) 30px;font-s
   <p class="lead" id="joinLead">Type the party code</p>
   <div class="digits" id="digits" aria-live="polite"><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <p class="err" id="joinErr"></p>
-  <div class="keys" id="keys"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button><button>6</button><button>7</button><button>8</button><button>9</button><button data-k="paste" aria-label="Paste">📋</button><button>0</button><button data-k="del" aria-label="Delete">⌫</button></div>
+  <div class="keys" id="keys"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button><button>6</button><button>7</button><button>8</button><button>9</button><button data-k="paste" aria-label="Paste">Paste</button><button>0</button><button data-k="del" aria-label="Delete">⌫</button></div>
   <p class="fine">Or point your phone camera at the party’s QR code.</p>
 </div>
 

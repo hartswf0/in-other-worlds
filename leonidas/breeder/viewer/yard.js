@@ -29,11 +29,12 @@ export function bake(node) {
 }
 
 // ---------------------------------------------------------------- the ground: baseplates, studs, trees
-const GRASS = [0x58ab41, 0x4b9f4a, 0x6ab544, 0x3f9142], PAD = [0xa3a2a4, 0xb4b3b0], patchAt = (x, z, R) => { const px = Math.floor((x + 400) / 8), pz = Math.floor((z + 400) / 8), h = (px * 7919 + pz * 104729 + px * pz * 31) % 97; return Math.max(Math.abs(Math.floor(x / 8) * 8 + 4), Math.abs(Math.floor(z / 8) * 8 + 4)) < R ? PAD[(px + pz) % 2] : GRASS[h % 4]; };
-export async function makeYard(S, {lite = false} = {}) {
+const GRASS = [0x58ab41, 0x4b9f4a, 0x6ab544, 0x3f9142], PAD = [0xa3a2a4, 0xb4b3b0], AUTUMN = {g: [0x8a8f3c, 0xa8853f, 0x6f8a3a, 0xb58a4a], p: [0xb89464, 0xa9835a]}; let ground = GRASS, pad = PAD; const patchAt = (x, z, R) => { const px = Math.floor((x + 400) / 8), pz = Math.floor((z + 400) / 8), h = (px * 7919 + pz * 104729 + px * pz * 31) % 97; return Math.max(Math.abs(Math.floor(x / 8) * 8 + 4), Math.abs(Math.floor(z / 8) * 8 + 4)) < R ? pad[(px + pz) % 2] : ground[h % 4]; };
+export async function makeYard(S, {lite = false, up = false} = {}) {   // up: the autumn yard of Up Back, with a shed and dirt jumps
+  if (up) { ground = AUTUMN.g; pad = AUTUMN.p; }
   const G = new THREE.Group(), PADR = 16, R = lite ? 30 : 42; S.add(G);
   const c = document.createElement('canvas'); c.width = c.height = 1024; const x = c.getContext('2d'), hex = h => '#' + h.toString(16).padStart(6, '0');   // 64 x 64 studs to one picture, 16 px a stud
-  for (let i = 0; i < 8; i++) for (let k = 0; k < 8; k++) { x.fillStyle = hex(GRASS[(i * 5 + k * 3 + i * k) % 4]); x.fillRect(i * 128, k * 128, 128, 128); x.strokeStyle = '#0003'; x.strokeRect(i * 128 + .5, k * 128 + .5, 127, 127); }
+  for (let i = 0; i < 8; i++) for (let k = 0; k < 8; k++) { x.fillStyle = hex(ground[(i * 5 + k * 3 + i * k) % 4]); x.fillRect(i * 128, k * 128, 128, 128); x.strokeStyle = '#0003'; x.strokeRect(i * 128 + .5, k * 128 + .5, 127, 127); }
   for (let i = 0; i < 64; i++) for (let k = 0; k < 64; k++) { const X = i * 16 + 8, Y = k * 16 + 8; x.fillStyle = '#0002'; x.beginPath(); x.arc(X + 1, Y + 1.4, 5.4, 0, 7); x.fill(); x.fillStyle = '#fff3'; x.beginPath(); x.arc(X, Y, 4.8, 0, 7); x.fill(); }
   const far = new THREE.CanvasTexture(c); far.wrapS = far.wrapT = THREE.RepeatWrapping; far.repeat.set(420 / 64, 420 / 64); far.colorSpace = THREE.SRGBColorSpace; far.anisotropy = 4;
   const plain = new THREE.Mesh(new THREE.PlaneGeometry(420, 420).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({map: far, roughness: .6})); plain.position.y = -.05; plain.receiveShadow = true; G.add(plain);
@@ -42,15 +43,23 @@ export async function makeYard(S, {lite = false} = {}) {
   for (let i = -48; i < 48; i += 8) for (let k = -48; k < 48; k += 8) if (Math.hypot(i + 4, k + 4) < R + 3) { d.position.set(i + 4, -.2, k + 4); d.updateMatrix(); tiles.setMatrixAt(n, d.matrix); tiles.setColorAt(n++, col.set(patchAt(i + 4, k + 4, PADR))); } tiles.count = n; tiles.receiveShadow = true; G.add(tiles);
   const sg = new THREE.CylinderGeometry(.3, .3, .2, lite ? 7 : 9, 1, false); { const ix = [...sg.index.array], keep = sg.groups.filter(q => q.materialIndex < 2).flatMap(q => ix.slice(q.start, q.start + q.count)); sg.setIndex(keep); sg.clearGroups(); }
   const st = new THREE.InstancedMesh(sg, std(0xffffff, .42), studs.length); studs.forEach(([a, b], i) => { d.position.set(a, .1, b); d.updateMatrix(); st.setMatrixAt(i, d.matrix); st.setColorAt(i, col.set(patchAt(a, b, PADR))); }); st.receiveShadow = !lite; G.add(st);
-  const P = await loadKit('props', {motion: false}); G.add(P.root); P.root.visible = false; const things = {}; const W = new THREE.Group(); W.scale.setScalar(SCALE); W.add(P.root); P.root.visible = true; S.add(W); W.updateMatrixWorld(true);
-  ['pine', 'tree', 'small', 'flowers', 'fence', 'brick'].forEach((k, i) => { const b = bake(P.linkNodes[i]); const o = new THREE.Group(), q = new THREE.Group(); q.matrixAutoUpdate = false; q.matrix.copy(P.linkNodes[i].matrixWorld); q.add(b); o.add(q); things[k] = o; }); S.remove(W);
+  const things = {}, take = async (id, names) => { const P = await loadKit(id, {motion: false}), W = new THREE.Group(); W.scale.setScalar(SCALE); W.add(P.root); S.add(W); W.updateMatrixWorld(true); names.forEach((k, i) => { const b = bake(P.linkNodes[i]), o = new THREE.Group(), q = new THREE.Group(); q.matrixAutoUpdate = false; q.matrix.copy(P.linkNodes[i].matrixWorld); q.add(b); o.add(q); things[k] = o; }); S.remove(W); };
+  await Promise.all([take('props', ['pine', 'tree', 'small', 'flowers', 'fence', 'brick']), up && take('upback', ['jet', 'plow', 'wing', 'lamp', 'jump', 'shed', 'orange', 'red', 'yellow', 'barrel'])]);
   const r = rng(77), trees = [];
   const plant = (k, X, Z, ry = r() * 6.28) => { const o = things[k].clone(true); o.position.set(X, 0, Z); o.rotation.y = ry; o.userData = {kind: k, r: k === 'flowers' ? 1 : 2.2, up: true}; G.add(o); trees.push(o); };
-  for (let i = 0; i < (lite ? 16 : 26); i++) { const a = i * 2.39996 + r() * .5, q = 34 + (i % 3) * 8 + r() * 6; plant(['pine', 'tree', 'small', 'pine'][i % 4], Math.sin(a) * q, Math.cos(a) * q); }
+  for (let i = 0; i < (lite ? 16 : 26); i++) { const a = i * 2.39996 + r() * .5, q = 34 + (i % 3) * 8 + r() * 6; plant((up ? ['orange', 'red', 'pine', 'yellow'] : ['pine', 'tree', 'small', 'pine'])[i % 4], Math.sin(a) * q, Math.cos(a) * q); }
   for (let i = 0; i < 12; i++) { const a = r() * 6.28, q = 27 + r() * 9; plant('flowers', Math.round(Math.sin(a) * q), Math.round(Math.cos(a) * q)); }
   for (const s of [0, 1, 2, 3]) for (let i = -1; i <= 1; i++) { const a = s * Math.PI / 2 + .78; plant('fence', Math.sin(a) * 33 + Math.cos(a) * i * 4, Math.cos(a) * 33 - Math.sin(a) * i * 4, a); }
+  const jumps = []; if (up) {
+    const put = (k, X, Z, ry) => { const o = things[k].clone(true); o.position.set(X, 0, Z); o.rotation.y = ry; G.add(o); return o; };
+    for (const a of [.55, 2.65, 4.75]) { const X = Math.sin(a) * 24, Z = Math.cos(a) * 24; put('jump', X, Z, a); jumps.push({x: X, z: Z, yaw: a}); }
+    put('shed', -7, -43, Math.PI - .12); for (let i = 0; i < 9; i++) { const a = i * .698 + .15, X = Math.sin(a) * 30, Z = Math.cos(a) * 30; plant('barrel', X, Z); trees[trees.length - 1].userData.r = 1; }
+    const clear = (t, d) => jumps.every(j => Math.hypot(j.x - t.position.x, j.z - t.position.z) > d); for (let i = trees.length - 1; i >= 0; i--) if (!clear(trees[i], 10) || Math.hypot(trees[i].position.x + 7, trees[i].position.z + 43) < 11) { G.remove(trees[i]); trees.splice(i, 1); }
+  }
+  // how high the ground is: 0, or somewhere on a jump (16 long, 8 wide, 3.6 high)
+  const height = (X, Z) => { let h = 0; for (const j of jumps) { const dx = X - j.x, dz = Z - j.z, c = Math.cos(j.yaw), n = Math.sin(j.yaw), f = Math.abs(dx * c - dz * n), s = Math.abs(dx * n + dz * c); if (s < 5 && f < 8) h = Math.max(h, 3.6 * Math.min(1, (8 - f) / 6)); } return h; };
   let brick = null; things.brick.traverse(o => { if (o.isMesh && !brick) { o.updateWorldMatrix(true, false); brick = o.geometry.clone().applyMatrix4(o.matrixWorld); } }); brick.computeBoundingBox();
-  return {G, trees, brick, things};
+  return {G, trees, brick, things, jumps, height};
 }
 
 // ---------------------------------------------------------------- a hand built from bricks, in its player's colour

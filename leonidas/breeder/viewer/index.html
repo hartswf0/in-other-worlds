@@ -107,6 +107,7 @@ summary{cursor:pointer;font:700 15px "Red Hat Display",sans-serif;min-height:36p
   .show-s{display:inline!important}
 }
 .show-s{display:none}
+#play{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin:0 0 14px}#play .btn{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding:14px 16px;min-height:88px;text-align:left;white-space:normal}#play b{font-size:20px}#play span{font-weight:400;font-size:14px;line-height:1.3}
 footer{max-width:1400px;margin:0 auto;padding:14px clamp(16px,4vw,48px) 30px;font-size:13px;color:var(--mute)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -115,8 +116,13 @@ footer{max-width:1400px;margin:0 auto;padding:14px clamp(16px,4vw,48px) 30px;fon
 <div id="home">
 <header>
   <h1>Build the dispensers</h1>
-  <p style="margin:0 0 10px"><a class="btn primary" href="that.html" style="font-size:18px;padding:12px 20px">☝️ Play Put That There</a> <span style="opacity:.8">Everyone can see where your brick goes except you, so somebody has to point.</span></p>
-  <p id="lede">Every motorised gumball dispenser design bred so far, as building instructions made of real LEGO parts (from the LDraw library). Build one step by step, print its book, or <a href="together.html" style="font-weight:700">🧱 build a smile together</a> with friends: everyone builds a part, then you smile at the machine you made and a gumball drops (<a href="smile.html">Smile machine</a>). Or <a href="builders.html" style="font-weight:700">🧱 be the brick</a>: a giant hand points at you, you fall out of the sky, dodge the cat and click into the machine. Alone it plays itself until you touch it. With friends, <a href="builders.html?hand=1" style="font-weight:700">☝️ one of you is the hand</a> (your real hand, through the camera) and everybody else falls. Each design was tested only in a physics simulation; none has been built yet.</p>
+  <div id="play">
+    <a class="btn primary" href="that.html?yard=up-back"><b>Up Back</b><span>Build a vehicle. Add jets, a plow and a wing. Drive it.</span></a>
+    <a class="btn primary" href="that.html"><b>Put That There</b><span>Build a truck and a gumball machine by pointing.</span></a>
+    <a class="btn" href="together.html"><b>Build a smile</b><span>Each friend builds one part. Then smile at the machine for a gumball.</span></a>
+    <a class="btn" href="builders.html"><b>Be the brick</b><span>Fall into the machine. Land where the hand points.</span></a>
+  </div>
+  <p id="lede">To build a dispenser from real LEGO parts, press Build on a card. Each card shows how many turns gave one gumball in the simulation. Nobody has built these machines by hand yet.</p>
 </header>
 <section id="gallery" aria-label="All builds"><p class="note">Loading the builds…</p></section>
 <footer>Instructions are made by a program from each design's parts list (bottom layer first, then parts that click onto what is already there). They have not been checked by building them, so a step can be awkward or impossible by hand. Results are from the referee's simulation (MuJoCo, box shapes for parts), not from a built machine. Part shapes come from the LDraw parts library (CC BY 2.0); 3D by three.js (MIT). LEGO is a trademark of the LEGO Group, which has no part in this page.</footer>
@@ -187,7 +193,7 @@ function gallery(){
     return `<article class="box"><a class="art" href="#build/${esc(d.id)}" aria-label="Build ${esc(d.title)}"><img src="${d.thumb||''}" alt="" loading="lazy"><span class="pcs">${esc(d.pieces)}<small>pieces</small></span></a>
     <div class="body"><h3>${esc(d.title)}</h3><p>${esc(d.steps??'?')} steps${d.subassemblies?.length?` · ${d.subassemblies.length} sub-assembl${d.subassemblies.length>1?'ies':'y'}`:''}</p>
     <div class="res"><i style="background:${col}"></i>${esc(txt)}</div>
-    <div class="acts"><a class="btn primary" href="#build/${esc(d.id)}">Build</a>${(d.pieces||0)>20?`<a class="btn" href="builders.html?id=${esc(d.id)}">🧱 Be the brick</a><a class="btn" href="that.html?id=${esc(d.id)}">☝️ Put that there</a>`:''}${d.book?`<a class="btn" href="books/${esc(d.id)}.pdf" target="_blank" rel="noopener">Book</a>`:''}<a class="btn" href="together.html#${esc(d.id)}">Together</a></div></div></article>`}).join('')+'</div>').join('');
+    <div class="acts"><a class="btn primary" href="#build/${esc(d.id)}">Build</a>${(d.pieces||0)>20?`<a class="btn" href="builders.html?id=${esc(d.id)}">Be the brick</a><a class="btn" href="that.html?id=${esc(d.id)}">Put that there</a>`:''}${d.book?`<a class="btn" href="books/${esc(d.id)}.pdf" target="_blank" rel="noopener">Book</a>`:''}<a class="btn" href="together.html#${esc(d.id)}">Together</a></div></div></article>`}).join('')+'</div>').join('');
 }
 function routeLite(){const h=location.hash.slice(1);const inApp=/^(build|test)\//.test(h)||(window.BUILDS||[]).some(d=>d.id===h);$('home').hidden=inApp;$('app').hidden=!inApp;if(inApp&&!window.viewerReady)$('load').textContent='Loading the 3D viewer…'}
 window.buildsReady=fetch('data/builds.json').then(r=>{if(!r.ok)throw new Error('builds.json '+r.status);return r.json()}).then(b=>{window.BUILDS=b;gallery();routeLite();return b})
