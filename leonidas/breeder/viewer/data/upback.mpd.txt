@@ -12,6 +12,7 @@
 1 16 0 0 0 1 0 0 0 1 0 0 0 1 link_7.ldr
 1 16 0 0 0 1 0 0 0 1 0 0 0 1 link_8.ldr
 1 16 0 0 0 1 0 0 0 1 0 0 0 1 link_9.ldr
+1 16 0 0 0 1 0 0 0 1 0 0 0 1 link_10.ldr
 0 NOFILE
 0 FILE link_0.ldr
 0 link jet
@@ -187,23 +188,31 @@
 1 4 120 -240 0 1 0 0 0 1 0 0 0 1 3041.dat
 0 NOFILE
 0 FILE link_6.ldr
-0 link tree 25
+0 link stand
 0 Name: link_6.ldr
-1 25 0 -8 0 1 0 0 0 1 0 0 0 1 3470.dat
+1 19 -70 -24 0 0 0 1 0 1 0 -1 0 0 3001.dat
+1 19 -70 -48 0 0 0 1 0 1 0 -1 0 0 3001.dat
+1 19 70 -24 0 0 0 1 0 1 0 -1 0 0 3001.dat
+1 19 70 -48 0 0 0 1 0 1 0 -1 0 0 3001.dat
 0 NOFILE
 0 FILE link_7.ldr
-0 link tree 4
+0 link tree 25
 0 Name: link_7.ldr
-1 4 0 -8 0 1 0 0 0 1 0 0 0 1 3470.dat
+1 25 0 -8 0 1 0 0 0 1 0 0 0 1 3470.dat
 0 NOFILE
 0 FILE link_8.ldr
-0 link tree 14
+0 link tree 4
 0 Name: link_8.ldr
-1 14 0 -8 0 1 0 0 0 1 0 0 0 1 3470.dat
+1 4 0 -8 0 1 0 0 0 1 0 0 0 1 3470.dat
 0 NOFILE
 0 FILE link_9.ldr
-0 link barrel
+0 link tree 14
 0 Name: link_9.ldr
+1 14 0 -8 0 1 0 0 0 1 0 0 0 1 3470.dat
+0 NOFILE
+0 FILE link_10.ldr
+0 link barrel
+0 Name: link_10.ldr
 1 25 0 -40 0 1 0 0 0 1 0 0 0 1 2489.dat
 0 NOFILE
 0 FILE 2489.dat
@@ -3447,6 +3456,152 @@
 1 16 0 -4 0 2 0 0 0 1 0 0 0 2 4-4ring3.dat
 0
 0 NOFILE
+0 FILE 3001.dat
+0 Brick  2 x  4
+0 Name: 3001.dat
+0 Author: James Jessiman
+0 !LDRAW_ORG Part UPDATE 2004-03
+0 !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+
+0 BFC CERTIFY CCW
+
+0 !HISTORY 2002-05-07 [unknown] BFC Certification
+0 !HISTORY 2002-06-11 [PTadmin] Official Update 2002-03
+0 !HISTORY 2004-02-08 [Steffen] used s\3001s01.dat
+0 !HISTORY 2004-09-15 [PTadmin] Official Update 2004-03
+0 !HISTORY 2007-05-07 [PTadmin] Header formatted for Contributor Agreement
+0 !HISTORY 2008-07-01 [PTadmin] Official Update 2008-01
+
+1 16 0 0 0 1 0 0 0 1 0 0 0 1 s\3001s01.dat
+4 16 -40 0 -20 -40 24 -20 40 24 -20 40 0 -20
+4 16 40 0 20 40 24 20 -40 24 20 -40 0 20
+0
+0 NOFILE
+0 FILE parts/s/3001s01.dat
+0 ~Brick  2 x  4 without Front and Back Faces
+0 Name: s\3001s01.dat
+0 Author: James Jessiman
+0 !LDRAW_ORG Subpart UPDATE 2004-03
+0 !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+
+0 BFC CERTIFY CCW
+
+0 !HISTORY 2002-05-07 [unknown] BFC certification 
+0 !HISTORY 2002-05-07 [westrate] Unknown change
+0 !HISTORY 2004-09-15 [PTadmin] Official Update 2004-03
+0 !HISTORY 2007-08-29 [PTadmin] Header formatted for Contributor Agreement
+0 !HISTORY 2008-07-01 [PTadmin] Official Update 2008-01
+
+0 // Uncomment for front and back faces:
+0 // 4 16 40 0 -20 -40 0 -20 -40 24 -20 40 24 -20 
+0 // 4 16 40 0 20 -40 0 20 -40 24 20 40 24 
+
+1 16 20 4 0 1 0 0 0 -5 0 0 0 1 stud4.dat
+1 16 0 4 0 1 0 0 0 -5 0 0 0 1 stud4.dat
+1 16 -20 4 0 1 0 0 0 -5 0 0 0 1 stud4.dat
+0 BFC INVERTNEXT
+1 16 0 24 0 36 0 0 0 -20 0 0 0 16 box5.dat
+4 16 40 24 20 36 24 16 -36 24 16 -40 24 20
+4 16 -40 24 20 -36 24 16 -36 24 -16 -40 24 -20
+4 16 -40 24 -20 -36 24 -16 36 24 -16 40 24 -20
+4 16 40 24 -20 36 24 -16 36 24 16 40 24 20
+1 16 0 24 0 0 0 40 0 -24 0 -20 0 0 box3u2p.dat
+2 24 -40 24 -20 40 24 -20 
+2 24 -40 24 20 40 24 20 
+1 16 30 0 10 1 0 0 0 1 0 0 0 1 stud.dat
+1 16 10 0 10 1 0 0 0 1 0 0 0 1 stud.dat
+1 16 -10 0 10 1 0 0 0 1 0 0 0 1 stud.dat
+1 16 -30 0 10 1 0 0 0 1 0 0 0 1 stud.dat
+1 16 30 0 -10 1 0 0 0 1 0 0 0 1 stud.dat
+1 16 10 0 -10 1 0 0 0 1 0 0 0 1 stud.dat
+1 16 -10 0 -10 1 0 0 0 1 0 0 0 1 stud.dat
+1 16 -30 0 -10 1 0 0 0 1 0 0 0 1 stud.dat
+0
+0 NOFILE
+0 FILE stud.dat
+0 Stud
+0 Name: stud.dat
+0 Author: James Jessiman
+0 !LDRAW_ORG Primitive UPDATE 2012-01
+0 !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+
+0 BFC CERTIFY CCW
+
+0 !HISTORY 2002-04-04 [sbliss] Modified for BFC compliance
+0 !HISTORY 2002-04-25 [PTadmin] Official Update 2002-02
+0 !HISTORY 2007-06-24 [PTadmin] Header formatted for Contributor Agreement
+0 !HISTORY 2008-07-01 [PTadmin] Official Update 2008-01
+0 !HISTORY 2012-02-16 [Philo] Changed to CCW
+0 !HISTORY 2012-03-30 [PTadmin] Official Update 2012-01
+
+1 16 0 0 0 6 0 0 0 1 0 0 0 6 4-4edge.dat
+1 16 0 -4 0 6 0 0 0 1 0 0 0 6 4-4edge.dat
+1 16 0 0 0 6 0 0 0 -4 0 0 0 6 4-4cyli.dat
+1 16 0 -4 0 6 0 0 0 1 0 0 0 6 4-4disc.dat
+0 NOFILE
+0 FILE box3u2p.dat
+0 Box with 3 Faces without 2 Parallel Edges
+0 Name: box3u2p.dat
+0 Author: Niels Karsdorp [nielsk]
+0 !LDRAW_ORG Primitive UPDATE 2012-01
+0 !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+
+0 BFC CERTIFY CCW
+
+0 !HISTORY 2003-03-12 [PTadmin] Official Update 2003-01
+0 !HISTORY 2007-06-24 [PTadmin] Header formatted for Contributor Agreement
+0 !HISTORY 2008-07-01 [PTadmin] Official Update 2008-01
+0 !HISTORY 2012-02-16 [Philo] Changed to CCW
+0 !HISTORY 2012-03-30 [PTadmin] Official Update 2012-01
+
+2 24 1 1 1 -1 1 1
+2 24 -1 1 -1 1 1 -1
+2 24 1 0 1 -1 0 1
+2 24 -1 0 -1 1 0 -1
+2 24 1 1 1 1 1 -1
+2 24 -1 1 1 -1 1 -1
+2 24 1 1 1 1 0 1
+2 24 1 1 -1 1 0 -1
+2 24 -1 1 1 -1 0 1
+2 24 -1 1 -1 -1 0 -1
+4 16 -1 1 -1 -1 1 1 1 1 1 1 1 -1
+4 16 -1 1 1 -1 0 1 1 0 1 1 1 1
+4 16 1 1 -1 1 0 -1 -1 0 -1 -1 1 -1
+0 NOFILE
+0 FILE box5.dat
+0 Box with 5 Faces and All Edges
+0 Name: box5.dat
+0 Author: James Jessiman
+0 !LDRAW_ORG Primitive UPDATE 2012-01
+0 !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+
+0 BFC CERTIFY CCW
+
+0 !HISTORY 2002-04-03 [sbliss] Modified for BFC compliance
+0 !HISTORY 2002-04-25 [PTadmin] Official Update 2002-02
+0 !HISTORY 2007-06-24 [PTadmin] Header formatted for Contributor Agreement
+0 !HISTORY 2008-07-01 [PTadmin] Official Update 2008-01
+0 !HISTORY 2012-02-16 [Philo] Changed to CCW
+0 !HISTORY 2012-03-30 [PTadmin] Official Update 2012-01
+
+2 24 1 1 1 -1 1 1
+2 24 -1 1 1 -1 1 -1
+2 24 -1 1 -1 1 1 -1
+2 24 1 1 -1 1 1 1
+2 24 1 0 1 -1 0 1
+2 24 -1 0 1 -1 0 -1
+2 24 -1 0 -1 1 0 -1
+2 24 1 0 -1 1 0 1
+2 24 1 0 1 1 1 1
+2 24 -1 0 1 -1 1 1
+2 24 1 0 -1 1 1 -1
+2 24 -1 0 -1 -1 1 -1
+4 16 -1 1 1 1 1 1 1 1 -1 -1 1 -1
+4 16 -1 1 1 -1 0 1 1 0 1 1 1 1
+4 16 -1 1 -1 -1 0 -1 -1 0 1 -1 1 1
+4 16 1 1 -1 1 0 -1 -1 0 -1 -1 1 -1
+4 16 1 1 1 1 0 1 1 0 -1 1 1 -1
+0 NOFILE
 0 FILE 3041.dat
 0 Slope Brick 45  2 x  4 Double
 0 Name: 3041.dat
@@ -3803,27 +3958,6 @@
  1 16 30 0 0 1 0 0 0 1 0 0 0 1 stud.dat
 0
 0 NOFILE
-0 FILE stud.dat
-0 Stud
-0 Name: stud.dat
-0 Author: James Jessiman
-0 !LDRAW_ORG Primitive UPDATE 2012-01
-0 !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
-
-0 BFC CERTIFY CCW
-
-0 !HISTORY 2002-04-04 [sbliss] Modified for BFC compliance
-0 !HISTORY 2002-04-25 [PTadmin] Official Update 2002-02
-0 !HISTORY 2007-06-24 [PTadmin] Header formatted for Contributor Agreement
-0 !HISTORY 2008-07-01 [PTadmin] Official Update 2008-01
-0 !HISTORY 2012-02-16 [Philo] Changed to CCW
-0 !HISTORY 2012-03-30 [PTadmin] Official Update 2012-01
-
-1 16 0 0 0 6 0 0 0 1 0 0 0 6 4-4edge.dat
-1 16 0 -4 0 6 0 0 0 1 0 0 0 6 4-4edge.dat
-1 16 0 0 0 6 0 0 0 -4 0 0 0 6 4-4cyli.dat
-1 16 0 -4 0 6 0 0 0 1 0 0 0 6 4-4disc.dat
-0 NOFILE
 0 FILE 2-4cyli.dat
 0 Cylinder 0.5
 0 Name: 2-4cyli.dat
@@ -4162,40 +4296,6 @@
 0 4 16 -1 1 -1 -1 0 -1  1 0 -1  1 1 -1
 4 16  1 1 -1  1 1  1  1 0  1  1 0 -1
 0
-0 NOFILE
-0 FILE box5.dat
-0 Box with 5 Faces and All Edges
-0 Name: box5.dat
-0 Author: James Jessiman
-0 !LDRAW_ORG Primitive UPDATE 2012-01
-0 !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
-
-0 BFC CERTIFY CCW
-
-0 !HISTORY 2002-04-03 [sbliss] Modified for BFC compliance
-0 !HISTORY 2002-04-25 [PTadmin] Official Update 2002-02
-0 !HISTORY 2007-06-24 [PTadmin] Header formatted for Contributor Agreement
-0 !HISTORY 2008-07-01 [PTadmin] Official Update 2008-01
-0 !HISTORY 2012-02-16 [Philo] Changed to CCW
-0 !HISTORY 2012-03-30 [PTadmin] Official Update 2012-01
-
-2 24 1 1 1 -1 1 1
-2 24 -1 1 1 -1 1 -1
-2 24 -1 1 -1 1 1 -1
-2 24 1 1 -1 1 1 1
-2 24 1 0 1 -1 0 1
-2 24 -1 0 1 -1 0 -1
-2 24 -1 0 -1 1 0 -1
-2 24 1 0 -1 1 0 1
-2 24 1 0 1 1 1 1
-2 24 -1 0 1 -1 1 1
-2 24 1 0 -1 1 1 -1
-2 24 -1 0 -1 -1 1 -1
-4 16 -1 1 1 1 1 1 1 1 -1 -1 1 -1
-4 16 -1 1 1 -1 0 1 1 0 1 1 1 1
-4 16 -1 1 -1 -1 0 -1 -1 0 1 -1 1 1
-4 16 1 1 -1 1 0 -1 -1 0 -1 -1 1 -1
-4 16 1 1 1 1 0 1 1 0 -1 1 1 -1
 0 NOFILE
 0 FILE stud3.dat
 0 Stud Tube Solid
@@ -4797,97 +4897,6 @@
 1 16 0 0 0 1 0 0 0 1 0 0 0 1 stud.dat
 1 16 -20 0 0 1 0 0 0 1 0 0 0 1 stud.dat
 0
-0 NOFILE
-0 FILE 3001.dat
-0 Brick  2 x  4
-0 Name: 3001.dat
-0 Author: James Jessiman
-0 !LDRAW_ORG Part UPDATE 2004-03
-0 !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
-
-0 BFC CERTIFY CCW
-
-0 !HISTORY 2002-05-07 [unknown] BFC Certification
-0 !HISTORY 2002-06-11 [PTadmin] Official Update 2002-03
-0 !HISTORY 2004-02-08 [Steffen] used s\3001s01.dat
-0 !HISTORY 2004-09-15 [PTadmin] Official Update 2004-03
-0 !HISTORY 2007-05-07 [PTadmin] Header formatted for Contributor Agreement
-0 !HISTORY 2008-07-01 [PTadmin] Official Update 2008-01
-
-1 16 0 0 0 1 0 0 0 1 0 0 0 1 s\3001s01.dat
-4 16 -40 0 -20 -40 24 -20 40 24 -20 40 0 -20
-4 16 40 0 20 40 24 20 -40 24 20 -40 0 20
-0
-0 NOFILE
-0 FILE parts/s/3001s01.dat
-0 ~Brick  2 x  4 without Front and Back Faces
-0 Name: s\3001s01.dat
-0 Author: James Jessiman
-0 !LDRAW_ORG Subpart UPDATE 2004-03
-0 !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
-
-0 BFC CERTIFY CCW
-
-0 !HISTORY 2002-05-07 [unknown] BFC certification 
-0 !HISTORY 2002-05-07 [westrate] Unknown change
-0 !HISTORY 2004-09-15 [PTadmin] Official Update 2004-03
-0 !HISTORY 2007-08-29 [PTadmin] Header formatted for Contributor Agreement
-0 !HISTORY 2008-07-01 [PTadmin] Official Update 2008-01
-
-0 // Uncomment for front and back faces:
-0 // 4 16 40 0 -20 -40 0 -20 -40 24 -20 40 24 -20 
-0 // 4 16 40 0 20 -40 0 20 -40 24 20 40 24 
-
-1 16 20 4 0 1 0 0 0 -5 0 0 0 1 stud4.dat
-1 16 0 4 0 1 0 0 0 -5 0 0 0 1 stud4.dat
-1 16 -20 4 0 1 0 0 0 -5 0 0 0 1 stud4.dat
-0 BFC INVERTNEXT
-1 16 0 24 0 36 0 0 0 -20 0 0 0 16 box5.dat
-4 16 40 24 20 36 24 16 -36 24 16 -40 24 20
-4 16 -40 24 20 -36 24 16 -36 24 -16 -40 24 -20
-4 16 -40 24 -20 -36 24 -16 36 24 -16 40 24 -20
-4 16 40 24 -20 36 24 -16 36 24 16 40 24 20
-1 16 0 24 0 0 0 40 0 -24 0 -20 0 0 box3u2p.dat
-2 24 -40 24 -20 40 24 -20 
-2 24 -40 24 20 40 24 20 
-1 16 30 0 10 1 0 0 0 1 0 0 0 1 stud.dat
-1 16 10 0 10 1 0 0 0 1 0 0 0 1 stud.dat
-1 16 -10 0 10 1 0 0 0 1 0 0 0 1 stud.dat
-1 16 -30 0 10 1 0 0 0 1 0 0 0 1 stud.dat
-1 16 30 0 -10 1 0 0 0 1 0 0 0 1 stud.dat
-1 16 10 0 -10 1 0 0 0 1 0 0 0 1 stud.dat
-1 16 -10 0 -10 1 0 0 0 1 0 0 0 1 stud.dat
-1 16 -30 0 -10 1 0 0 0 1 0 0 0 1 stud.dat
-0
-0 NOFILE
-0 FILE box3u2p.dat
-0 Box with 3 Faces without 2 Parallel Edges
-0 Name: box3u2p.dat
-0 Author: Niels Karsdorp [nielsk]
-0 !LDRAW_ORG Primitive UPDATE 2012-01
-0 !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
-
-0 BFC CERTIFY CCW
-
-0 !HISTORY 2003-03-12 [PTadmin] Official Update 2003-01
-0 !HISTORY 2007-06-24 [PTadmin] Header formatted for Contributor Agreement
-0 !HISTORY 2008-07-01 [PTadmin] Official Update 2008-01
-0 !HISTORY 2012-02-16 [Philo] Changed to CCW
-0 !HISTORY 2012-03-30 [PTadmin] Official Update 2012-01
-
-2 24 1 1 1 -1 1 1
-2 24 -1 1 -1 1 1 -1
-2 24 1 0 1 -1 0 1
-2 24 -1 0 -1 1 0 -1
-2 24 1 1 1 1 1 -1
-2 24 -1 1 1 -1 1 -1
-2 24 1 1 1 1 0 1
-2 24 1 1 -1 1 0 -1
-2 24 -1 1 1 -1 0 1
-2 24 -1 1 -1 -1 0 -1
-4 16 -1 1 -1 -1 1 1 1 1 1 1 1 -1
-4 16 -1 1 1 -1 0 1 1 0 1 1 1 1
-4 16 1 1 -1 1 0 -1 -1 0 -1 -1 1 -1
 0 NOFILE
 0 FILE 2431.dat
 0 Tile  1 x  4 with Groove

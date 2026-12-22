@@ -2,11 +2,56 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Up Back: Put That There</title>
-<meta name="description" content="Build a vehicle from real LDraw parts with your friends. One player holds a part. The other players point at the place for it. The place changes how the vehicle drives.">
-<script>const q = new URLSearchParams(location.search); q.set('yard', 'up-back'); location.replace('that.html?' + q + location.hash);</script>
-<noscript><meta http-equiv="refresh" content="0;url=that.html?yard=up-back"></noscript>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#10191d">
+<title>Up Back</title>
+<meta name="description" content="Pull LEGO parts onto a truck. Pull the truck. Use your mouse, your finger, or your own hand through the camera.">
+<style>
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#10191d;color:#e9f3f1;font:500 16px/1.35 "Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+#stage{position:fixed;inset:0;touch-action:none;background:radial-gradient(120% 90% at 50% 40%,#1c3a42 0%,#122329 58%,#0c161a 100%)}
+#stage canvas{display:block;width:100%;height:100%}
+#stage.live{cursor:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-user-select:none;user-select:none}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#hand{position:fixed;top:max(14px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:9px;height:48px;padding:0 22px 0 18px;border-radius:24px;background:#c4f46a;color:#10191d;font-weight:700;white-space:nowrap;box-shadow:0 6px 22px #0007}
+#hand.on{background:#25424a;color:#c4f46a}
+#hand svg,.ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ic{position:fixed;top:max(14px,env(safe-area-inset-top));width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#a9c4c6}
+.ic:hover{color:#fff}
+#back{left:10px}#friend{right:10px}
+#hint{position:fixed;left:50%;bottom:max(26px,calc(env(safe-area-inset-bottom) + 18px));transform:translateX(-50%);width:max-content;max-width:min(88vw,620px);text-align:center;font-size:clamp(19px,2.5vmin,25px);font-weight:600;text-wrap:balance;padding:9px 20px 10px;border-radius:22px;background:#10191dd9;pointer-events:none;transition:opacity .25s}
+#hint.off{opacity:0}
+#pip{position:fixed;left:14px;bottom:14px;width:132px;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#0c161a;opacity:.86;pointer-events:none}
+#pip video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:block}
+#pip canvas{position:absolute;inset:0;width:100%;height:100%}
+#panel{position:fixed;inset:0;display:grid;place-items:center;background:#0c161acc;padding:20px;text-align:center}
+#panel>div{background:#f4f8f6;color:#10191d;border-radius:20px;padding:22px;width:min(330px,100%)}
+#qr svg{width:100%;height:auto;display:block}
+#panel p{margin:12px 0 16px;font-weight:600}
+#panel .row{display:flex;gap:10px}
+#panel button{flex:1;height:48px;border-radius:12px;background:#dfe9e6;font-weight:700}
+#panel .go{background:#c4f46a}
+#about{font-size:12px;line-height:1.4;color:#51666b;margin:14px 0 0;font-weight:400}
+@media (max-width:600px){#pip{width:96px;bottom:auto;top:74px;left:10px}}
+</style>
 </head>
-<body style="background:#0a0b16;color:#fff;font:18px system-ui;padding:24px"><a style="color:#ffcf00" href="that.html?yard=up-back">Open Up Back</a></body>
+<body>
+<div id="stage"></div>
+<button class="ic" id="back" aria-label="Back to all games" title="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button id="hand"><svg viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 013 0V11m0-1V4.5a1.5 1.5 0 013 0V11m0-4a1.5 1.5 0 013 0v7a7 7 0 01-7 7c-3 0-4.6-1.4-6-4l-2-3.8a1.6 1.6 0 012.7-1.6L9 14"/></svg><span id="handT">Use your hand</span></button>
+<button class="ic" id="friend" aria-label="Build with a friend" title="Build with a friend"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.6"/><path d="M2.5 20c.4-4 3-6 6.500-6s6 2 6.500 6M18.500 8v6M15.500 11h6"/></svg></button>
+<div id="pip" hidden><canvas id="dots" width="192" height="144"></canvas></div>
+<div id="hint" role="status" aria-live="polite">Loading the truck…</div>
+<div id="panel" hidden><div><div id="qr"></div><p id="qrT">Scan this code with a phone.</p><div class="row"><button class="go" id="copy">Copy the link</button><button id="close">Close</button></div><p id="about">The hand controls come from Hand Butter and Head Butter. LDraw parts, CC BY 2.0. three.js, MIT. MediaPipe, Apache 2.0. These vehicles are not built by hand. LEGO is a trademark of the LEGO Group, which has no part in this page.</p></div></div>
+<script type="importmap">{"imports":{"three":"./lib/three/three.module.min.js","three/addons/":"./lib/three/addons/"}}</script>
+<script>
+// ask for every file at once
+{ const add = (rel, href, as) => { const l = document.createElement('link'); l.rel = rel; l.href = href; if (as) { l.as = as; l.crossOrigin = 'anonymous'; } document.head.append(l); };
+  for (const f of ['lib/three/three.module.min.js', 'lib/three/addons/controls/OrbitControls.js', 'lib/three/addons/loaders/LDrawLoader.js', 'kit.js', 'net.js', 'track.js', 'lib/qrcode/qrcode.mjs', 'butter.js']) add('modulepreload', f);
+  for (const f of ['data/LDConfig.ldr', 'data/runner.json', 'data/runner.steps.json', 'data/runner.mpd.txt', 'data/upback.json', 'data/upback.steps.json', 'data/upback.mpd.txt']) add('preload', f, 'fetch'); }
+</script>
+<script type="module" src="butter.js"></script>
+</body>
 </html>

@@ -258,5 +258,5 @@ if __name__ == "__main__":
     for k, title, f in (("runner", "Number 47", runner), ("wrecker", "Red wrecker", wrecker), ("digger", "Yellow digger", digger)):
         write(k, title, f(), note, slots=SLOTS[k])
         subprocess.run([sys.executable, os.path.join(HERE, "steps.py"), k], check=True)
-    write("upback", "Up Back yard: parts to bolt on, a jump, the shed, autumn trees", extras() + [("jump", jump()), ("shed", shed())]
+    write("upback", "Up Back yard: parts to bolt on, a jump, the shed, autumn trees", extras() + [("jump", jump()), ("shed", shed()), ("stand", [P("3001", TAN, x, y, 0, Y90) for x in (-70, 70) for y in (-24, -48)])]
           + [(f"tree {c}", [P("3470", c, 0, -8, 0)]) for c in (25, 4, 14)] + [("barrel", [P("2489", ORG, 0, -40, 0)])], note)
