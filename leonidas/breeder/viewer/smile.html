@@ -38,6 +38,7 @@ header{display:flex;align-items:center;gap:10px}
 #count small{display:block;font:500 13px "Red Hat Text",sans-serif;color:var(--mute)}
 #say{position:absolute;left:0;right:0;bottom:14px;text-align:center;font:900 clamp(20px,5vw,28px)/1.1 "Red Hat Display",sans-serif;pointer-events:none;padding:0 10px}
 #pick{position:absolute;right:10px;top:10px;font:500 14px "Red Hat Text",sans-serif;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:38px;max-width:52%}
+#teamLine{position:absolute;left:14px;top:clamp(64px,13vw,86px);font:700 14px "Red Hat Text",sans-serif;color:var(--mute);max-width:46%}
 #load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);background:var(--bg);text-align:center;padding:16px}
 footer{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}
 footer p{flex-basis:100%;margin:0;font-size:11.5px;color:var(--mute);text-align:center}
@@ -101,14 +102,14 @@ footer p{flex-basis:100%;margin:0;font-size:11.5px;color:var(--mute);text-align:
       <div id="meter" hidden><span class="cartoon" id="face" aria-hidden="true"></span><div id="bar" aria-label="How much you are smiling"><i></i><b></b></div></div>
     </div>
     <div class="panel" id="machine">
-      <div id="count">0<small>gumballs</small></div>
+      <div id="count">0<small>gumballs</small></div><div id="teamLine" hidden></div>
       <select id="pick" aria-label="Machine"></select>
       <div id="say" aria-live="polite"></div>
       <div id="load">Loading the machine…</div>
     </div>
   </div>
   <footer>
-    <button id="tap">😀 Tap to smile</button><button id="teachBtn">Teach it your smile</button><button id="howBtn">How it works</button>
+    <button id="tap">😀 Tap to smile</button><button id="teachBtn">Teach it your smile</button><button id="howBtn">How it works</button><a class="btn primary" id="buildBtn" href="together.html">🧱 Build it together</a>
     <p>Face reading: face-api (MIT) runs on this device. The machine is a replay of its physics simulation, not a built machine. LDraw parts (CC BY 2.0), three.js (MIT). LEGO is a trademark of the LEGO Group, which has no part in this page.</p>
   </footer>
 </div>
@@ -122,13 +123,9 @@ footer p{flex-basis:100%;margin:0;font-size:11.5px;color:var(--mute);text-align:
 </div></div>
 <div id="tour" hidden>
   <section class="card c1" id="k1">
-    <h2>A machine that runs on smiles</h2>
-    <svg class="crate" viewBox="0 0 300 220" aria-hidden="true">
-      <g id="balls"></g>
-      <g><path d="M70 110 L230 110 L220 210 L80 210 Z" fill="#c98f5c"/><path d="M70 110 L230 110 L226 128 L74 128 Z" fill="#dba574"/>
-      <g stroke="#a86f3f" stroke-width="5" stroke-linecap="round"><path d="M110 138 L112 200"/><path d="M150 138 L150 200"/><path d="M190 138 L188 200"/></g></g>
-    </svg>
-    <p>Every smile turns the wheel once and a gumball rolls out.</p>
+    <h2>First, build the smile together</h2>
+    <svg class="bsmile crate" id="tourBricks" viewBox="0 -10 240 190" aria-hidden="true"></svg>
+    <p>Each friend builds a part of the gumball machine. Then it runs on smiles.</p>
   </section>
   <section class="card c2 r" id="k2">
     <h2 id="k2h">Slide to make it smile</h2>
@@ -151,6 +148,8 @@ footer p{flex-basis:100%;margin:0;font-size:11.5px;color:var(--mute);text-align:
 <script type="importmap">{"imports":{"three":"./lib/three/three.module.min.js","three/addons/":"./lib/three/addons/"}}</script>
 <script type="module">
 import {THREE, loadKit, Stage, showWhole, pose, modelBox} from './kit.js';
+import {faceMarkup, setMouth, brickSmile, BRICK_CSS} from './face.js';
+{ const st = document.createElement('style'); st.textContent = BRICK_CSS; document.head.append(st); }
 const $ = i => document.getElementById(i);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const stage = new Stage($('machine'));
@@ -162,7 +161,10 @@ const ok = B.filter(b => !b.static && b.run && b.run.kind !== 'rig');
 $('pick').innerHTML = ok.map(b => `<option value="${b.id}">${b.title.replace(/[<&]/g, '')}</option>`).join('');
 const want = new URLSearchParams(location.search).get('id');
 $('pick').value = ok.some(b => b.id === want) ? want : (ok.find(b => b.run.one === b.run.n) || ok[0])?.id;
-$('pick').onchange = () => open($('pick').value);
+$('pick').onchange = () => { open($('pick').value); $('buildBtn').href = 'together.html#' + $('pick').value; };
+$('buildBtn').href = 'together.html#' + $('pick').value;
+const TEAM = (new URLSearchParams(location.search).get('team') || '').slice(0, 120);
+if (TEAM) { $('teamLine').hidden = false; $('teamLine').textContent = 'Built by ' + TEAM; $('buildBtn').hidden = true; }
 const xr = new Map();
 function xray() {   // see through the housing so the wheel shows
   (K.linkParts[0] || []).forEach(o => o.traverse(m => {
@@ -179,7 +181,7 @@ async function open(id) {
   K.root.userData.kitRoot = true; stage.S.add(K.root); showWhole(K); xray();
   next = 0; t = K.mot.commands_log[0]?.t0 ?? K.t0; until = null; pose(K, t);
   stage.fit(modelBox(K), {dir: new THREE.Vector3(.85, .75, 1.1).normalize(), animate: false});
-  $('load').hidden = true; say('Smile!');
+  $('load').hidden = true; say(TEAM ? 'You built it! Now smile!' : 'Smile!');
 }
 let last = performance.now();
 stage.ticks.push(now => {
@@ -290,18 +292,6 @@ for (const [id, k] of [['tHappy', 'happy'], ['tNot', 'not']]) {
 $('teachBtn').onclick = () => { $('teach').hidden = false; dots(); };
 $('tDone').onclick = () => { $('teach').hidden = true; recording = null; };
 $('tReset').onclick = () => { KNN.happy = []; KNN.not = []; dots(); };
-// ---------- the cartoon face (eyes and one curved line) used by the tour and the meter
-function faceMarkup(big) {
-  const [w, h] = big ? [200, 150] : [100, 100];
-  const ex = big ? [62, 138] : [32, 68], ey = big ? 34 : 34, er = big ? 15 : 11, pr = big ? 7 : 5;
-  return ex.map(x => `<g class="eye"><ellipse cx="${x}" cy="${ey}" rx="${er}" ry="${er * .82}" fill="#fff"/><circle class="pup" cx="${x - 2}" cy="${ey + 1}" r="${pr}" fill="#111"/><circle cx="${x - 4}" cy="${ey - 2}" r="${pr * .3}" fill="#fff"/></g>`).join('') +
-    `<path class="mouth" fill="none" stroke="#111" stroke-width="${big ? 4 : 6}" stroke-linecap="round"/>`;
-}
-function setMouth(svg, v, big) {   // v 0 (sad) .. 1 (big smile)
-  const m = svg.querySelector('.mouth'); if (!m) return;
-  const [x0, x1, y] = big ? [52, 148, 104] : [26, 74, 70], depth = (big ? 46 : 34) * (v * 2 - .7), lift = (big ? 10 : 6) * v;
-  m.setAttribute('d', `M${x0} ${y - lift} Q${(x0 + x1) / 2} ${y + depth} ${x1} ${y - lift}`);
-}
 $('face').innerHTML = `<svg viewBox="0 0 100 100">${faceMarkup(false)}</svg>`; setMouth($('face').firstChild, .3, false);
 
 // ---------- the tour: three flat colour cards
@@ -312,13 +302,8 @@ function go(i) {
   cards.forEach((id, k) => { $(id).classList.toggle('r', k > at); $(id).classList.toggle('l', k < at); });
   document.querySelectorAll('#tourNav .pips i').forEach((p, k) => p.classList.toggle('on', k === at));
   $('tourNext').hidden = at === 2; $('tourNext').classList.toggle('pulse', at === 0 || (at === 1 && smiled));
-  if (at === 0) fillCrate();
+  if (at === 0) brickSmile($('tourBricks'), {loop: false});
   if (at === 2) scanDots();
-}
-function fillCrate() {
-  const pal = ['#ff3b5c', '#ffc21a', '#3ba7ff', '#2ed47a', '#ff7a1a', '#b05cff', '#ff5fb0', '#3ba7ff', '#ffc21a', '#2ed47a', '#ff3b5c'];
-  const pos = [[95, 100], [125, 98], [155, 97], [185, 99], [210, 102], [110, 76], [140, 74], [170, 75], [198, 79], [128, 52], [160, 53]];
-  $('balls').innerHTML = pos.map(([x, y], i) => `<g class="gb" style="animation-delay:${200 + i * 110}ms"><circle cx="${x}" cy="${y}" r="15" fill="${pal[i]}"/><circle cx="${x - 5}" cy="${y - 5}" r="4.5" fill="#fff" opacity=".6"/></g>`).join('');
 }
 function scanDots() {   // dots land on a face in the order a tracker might find them
   const P = [[78, 92], [86, 88], [94, 92], [106, 92], [114, 88], [122, 92], [100, 104], [100, 118], [92, 126], [108, 126], [84, 148], [92, 152], [100, 153], [108, 152], [116, 148], [100, 164], [62, 110], [138, 110], [66, 140], [134, 140], [80, 176], [120, 176], [100, 186], [72, 76], [128, 76]];
@@ -347,7 +332,7 @@ $('tourTap').onclick = () => tour(false);
 $('tourCam').onclick = () => { tour(false); $('camOn').click(); };
 $('howBtn').onclick = () => tour(true);
 addEventListener('keydown', e => { if ($('tour').hidden) return; if (e.key === 'ArrowRight') go(at + 1); if (e.key === 'ArrowLeft') go(at - 1); if (e.key === 'Escape') tour(false); });
-{ let seen = null; try { seen = localStorage.getItem('smile-tour'); } catch {} if (!seen || /[?&]tour/.test(location.search)) tour(true); }
+{ let seen = null; try { seen = localStorage.getItem('smile-tour'); } catch {} if ((!seen && !TEAM) || /[?&]tour/.test(location.search)) tour(true); }
 
 window.SMILE = {dispense, get count() { return count; }, get K() { return K; }};
 await open($('pick').value);

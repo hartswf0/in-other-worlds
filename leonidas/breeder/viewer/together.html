@@ -130,6 +130,16 @@ footer{max-width:1000px;margin:0 auto;padding:0 clamp(16px,4vw,40px) 30px;font-s
 .bar h2{font:900 clamp(22px,6vw,30px)/1.1 "Red Hat Display",sans-serif;margin:0;text-align:left;flex:1}
 .round{width:48px;height:48px;border-radius:50%;padding:0;flex:none}
 /* brick hero */
+#intro{background:#ddd5b4}
+#intro .big{color:#3d3522}#intro .lead{color:#6b6247}#intro .fine{color:#8a8064}#intro .link{color:#0a4fb8}
+.hero2{width:min(62vw,30vh,260px);height:auto;flex:none}
+@media (max-height:640px){.hero2{width:min(44vw,22vh,170px)}}
+#teamFace{display:flex;align-items:center;gap:6px;flex:none;font:700 13px "Red Hat Text",sans-serif;color:var(--mute)}
+#teamFace .cartoon{width:40px;height:40px;border-radius:50%;background:#c9e8a0;display:grid;place-items:center;transition:background .4s,transform .3s}
+#teamFace .cartoon svg{width:86%;height:86%}
+#teamFace .cartoon.pop{transform:scale(1.35)}
+@media (max-width:520px){#teamFace small{display:none}}
+.finface{width:min(60vw,220px);height:auto;margin:0 auto;display:block}
 .hero{position:relative;width:160px;height:clamp(90px,17vh,150px);flex:none}
 .hero i{position:absolute;left:50%;width:84px;height:30px;margin-left:-42px;border-radius:5px;background:var(--c);box-shadow:inset 0 -5px 0 #0002;animation:drop 6s cubic-bezier(.3,1.6,.6,1) infinite both}
 .hero i::before,.hero i::after{content:"";position:absolute;top:-8px;width:20px;height:9px;border-radius:4px 4px 0 0;background:var(--c);box-shadow:inset 0 -2px 0 #0001}
@@ -206,9 +216,9 @@ footer{max-width:1000px;margin:0 auto;padding:0 clamp(16px,4vw,40px) 30px;font-s
 <body>
 <div id="intro" class="scr">
   <a class="back" href="index.html" aria-label="All builds">←</a>
-  <div class="hero" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i></div>
-  <h1 class="big">Let’s build<br>together!</h1>
-  <p class="lead">Up to 4 friends, one machine. Everyone builds a part, then you snap them together.</p>
+  <svg class="bsmile hero2" id="heroSmile" viewBox="0 -10 240 190" aria-hidden="true"></svg>
+  <h1 class="big">Let’s build a smile together!</h1>
+  <p class="lead">Each friend builds a part of the gumball machine. Put it all together, smile at it, and out comes a gumball.</p>
   <button class="mega green" id="goBack" hidden><b>Back to your party</b><small></small></button>
   <div class="two">
     <button class="mega blue" id="goStart"><b>Start a party</b><small>Get a code for your friends</small></button>
@@ -256,6 +266,7 @@ footer{max-width:1000px;margin:0 auto;padding:0 clamp(16px,4vw,40px) 30px;font-s
   <div id="top">
     <a class="btn" href="together.html" id="quit" aria-label="Leave">←</a>
     <div class="ttl"><b id="ttl"></b><small id="sub"></small></div>
+    <div id="teamFace" title="Our smile: it grows as we build"><span class="cartoon" aria-hidden="true"></span><small id="teamPct"></small></div>
     <div id="crew" aria-label="Builders"></div>
   </div>
   <div id="prog" aria-label="Shared progress" role="img"></div>

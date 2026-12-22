@@ -1,4 +1,5 @@
 import qrcode from './lib/qrcode/qrcode.mjs';
+import {faceMarkup, setMouth, smallFace, brickSmile, BRICK_CSS} from './face.js';
 // together.js: Build Together (shared build, split into bags and sub-assemblies) and the builders' game
 // (Wittgenstein, Philosophical Investigations §2), for 1 to 4 builders.
 // Transport, in order: the Claude artifact "room" (everyone who has the page open in the Claude app),
@@ -513,21 +514,34 @@ function crew() {
   const c = $('crew'); c.innerHTML = '';
   for (const s of (G.crew.length ? G.crew : Object.keys(G.roster).map(Number))) { const a = ava(s, nameOf(s), 'sm' + (G.roster[s] ? ' on' : '')); a.title = nameOf(s) + (G.roster[s] ? '' : ' (not here)'); c.append(a); }
 }
+// the team's smile: it grows as everyone's bags get built
+let teamSvg = null, lastFrac = -1;
+function teamSmile(frac) {
+  const c = $('teamFace').querySelector('.cartoon');
+  if (!teamSvg) teamSvg = smallFace(c, .1);
+  setMouth(teamSvg, .08 + .92 * frac, false);
+  c.style.background = `hsl(${60 + frac * 45} ${50 + frac * 30}% ${72 - frac * 8}%)`;
+  $('teamPct').textContent = frac >= 1 ? 'Our smile is built!' : `Our smile ${Math.round(frac * 100)}%`;
+  if (lastFrac >= 0 && Math.floor(frac * 20) > Math.floor(lastFrac * 20) && !reduce) { c.classList.add('pop'); setTimeout(() => c.classList.remove('pop'), 300); }
+  lastFrac = frac;
+}
 function progress() {
   const pr = $('prog'); pr.innerHTML = '';
   if (G.mode === 'game') {
     const steps = P.filter(p => p.kind !== 'done').length, at = G.game?.done ? steps : (G.game?.gi ?? 0);
     const i = el('i'); i.style.flex = '1'; const b = el('b'); b.style.width = `${at / steps * 100}%`; b.style.background = SEATS[0].c; i.append(b); pr.append(i);
-    pr.setAttribute('aria-label', `Step ${at} of ${steps}`); return;
+    pr.setAttribute('aria-label', `Step ${at} of ${steps}`); teamSmile(steps ? at / steps : 0); return;
   }
-  let doneN = 0;
+  let doneN = 0, got = 0, all = 0;
   for (const n of G.ord) {
     const s = G.plan[n], i = el('i'); i.style.flex = String(Math.max(1, bagParts(bagOf(n)))); i.title = `${bagLabel(n)} · ${nameOf(s)}`;
     const bg = el('s'); bg.style.background = SEATS[s].c; i.append(bg);
     const b = el('b'); b.style.background = SEATS[s].c;
     const at = G.roster[s]?.p.at; const f = G.done[n] ? 1 : at && at.bag === n ? (at.k + 1) / (at.of + 1) : 0;
     b.style.width = `${f * 100}%`; i.append(b); pr.append(i); if (G.done[n]) doneN++;
+    const w = Math.max(1, bagParts(bagOf(n))); all += w; got += w * f;
   }
+  teamSmile(all ? got / all : 0);
   pr.setAttribute('aria-label', `${doneN} of ${G.ord.length} bags done`);
 }
 
@@ -661,15 +675,21 @@ function finish() {
   if (!celebrated) { celebrated = true; confetti(); }
   if (closed.fin) return card(null);
   card(b => {
-    b.append(el('h2', 'Built together!'));
+    const fs = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); fs.setAttribute('viewBox', '0 -10 240 190'); fs.setAttribute('class', 'bsmile finface'); fs.setAttribute('aria-hidden', 'true');
+    b.append(fs); brickSmile(fs, {loop: false});
+    b.append(el('h2', 'You built a smile together!'));
     const row = el('div'); row.style.cssText = 'display:flex;gap:8px;justify-content:center';
     for (const s of G.crew) row.append(ava(s, nameOf(s), 'sm'));
     b.append(row);
     if (G.mode === 'game') b.append(el('p', `${G.game.calls} calls, ${G.game.wrong} wrong fetches.`, 'note'));
     else b.append(el('p', `${K.steps.parts_total + (K.info.custom || []).length} pieces in ${G.ord.length} bags.`, 'note'));
-    const a = el('a', K.info.static ? 'See it in 3D' : 'Watch it run (simulation)', 'btn primary'); a.href = K.info.static ? `index.html#build/${K.id}` : `index.html#test/${K.id}`;
+    const team = G.crew.map(s => nameOf(s)).join(', ');
+    const run = BUILDS.find(d => d.id === K.id)?.run, canSmile = !K.info.static && run && run.kind !== 'rig';
+    const go = el('a', canSmile ? '😀 Smile at it for a gumball' : K.info.static ? 'See it in 3D' : 'Watch it run (simulation)', 'btn primary');
+    go.href = canSmile ? `smile.html?id=${encodeURIComponent(K.id)}&team=${encodeURIComponent(team)}` : K.info.static ? `index.html#build/${K.id}` : `index.html#test/${K.id}`;
     const close = btn('Look at it', '', () => { closed.fin = true; card(null); });
-    b.append(a, close);
+    b.append(go, close);
+    if (canSmile) b.append(el('p', 'The machine runs as its physics simulation did; it has not been built for real.', 'note'));
   });
 }
 function watch() {   // joined after the start: follow along
@@ -812,6 +832,7 @@ function gameAssistant(g, me) {
 }
 
 // ---------------------------------------------------------------- confetti
+{ const st = document.createElement('style'); st.textContent = BRICK_CSS; document.head.append(st); brickSmile($('heroSmile')); }
 function confetti() {
   if (reduce) return;
   const c = $('confetti'); c.hidden = false; const x = c.getContext('2d');
