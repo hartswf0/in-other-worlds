@@ -1,4 +1,4 @@
-// net.js: how the phones of one party reach each other. Shared by together.js and builders.js.
+// net.js: how the phones of one party reach each other. Shared by together.js and party.js.
 // In order: the Claude artifact "room", else PeerJS (the free PeerJS server introduces the phones, then
 // WebRTC phone to phone, the host relaying), else BroadcastChannel (tabs of this browser only).
 // Each transport only carries one small "presence" object per player; nothing is stored anywhere.
@@ -90,8 +90,10 @@ export class PeerNet {
   on(cb) { this.cb = cb; }
   set(obj) { this.mine = obj; if (this.host) this.push(); else { this.send(); this.emit(); } }
   send() { if (this.c && this.c.open) this.c.send({id: myId, p: this.mine}); }
-  push() { const list = [{id: myId, p: this.mine}, ...[...this.peers].map(([id, v]) => ({id, p: v.p}))]; for (const c of this.conns) if (c.open) c.send({list}); this.list = list; this.emit(); }
+  // many small updates a second (a falling brick, a moving hand) go out together, at most ~16 times a second
+  push() { const now = Date.now(); clearTimeout(this.pt); if (now - (this.pushed || 0) < 60) { this.pt = setTimeout(() => this.push(), 62 - (now - this.pushed)); return; } this.pushed = now; this.flush(); }
+  flush() { const list = [{id: myId, p: this.mine}, ...[...this.peers].map(([id, v]) => ({id, p: v.p}))]; for (const c of this.conns) if (c.open) c.send({list}); this.list = list; this.emit(); }
   emit() { if (!this.cb) return; this.cb([{id: myId, me: true, presence: this.mine}, ...this.list.filter(x => x && x.id !== myId).map(x => ({id: String(x.id), me: false, presence: x.p}))]); }
-  leave() { this.gone = true; clearInterval(this.iv); try { this.pe.destroy(); } catch {} }
+  leave() { this.gone = true; clearInterval(this.iv); clearTimeout(this.pt); try { this.pe.destroy(); } catch {} }
 }
 

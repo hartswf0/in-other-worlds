@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>The Builders: you are the brick</title>
-<meta name="claude:search" content="The Builders: a 3D game played from the point of view of the LEGO being built. A giant hand calls your word and points: THIS. You fall out of the sky, steer past a cat, and click into your place: THERE. Then you say HERE, and watch the next brick come down on top of you, until the real gumball machine wakes up and you ride a gumball through it. Plays itself; touch to take over.">
+<meta name="claude:search" content="The Builders: a 3D game played from the point of view of the LEGO being built. A giant hand calls your word and points: THIS. You fall out of the sky, steer past a cat, and click into your place: THERE. Then you say HERE, and watch the next brick come down on top of you, until the real gumball machine wakes up and you ride a gumball through it. Plays itself; touch to take over. With friends, one of you is the giant hand (your real hand, through the camera) and the rest fall together.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:ital,wght@0,900;1,900&family=Red+Hat+Text:ital,wght@0,700;1,500&display=swap" rel="stylesheet">
 <style>
@@ -32,7 +32,7 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;backgrou
 .tag{position:fixed;left:0;top:0;z-index:4;pointer-events:none;font-size:clamp(22px,6.4vw,40px);opacity:0;will-change:transform;white-space:nowrap}
 #tHere{color:#ffcf00;font-size:clamp(40px,13vw,92px)}
 #tPts{color:#9dffb0;font-size:clamp(20px,5.6vw,34px)}
-#think{left:50%;bottom:max(76px,calc(env(safe-area-inset-bottom) + 70px));transform:translateX(-50%);width:max-content;max-width:88vw;text-align:center;font:italic 500 clamp(17px,4.7vw,23px)/1.28 "Red Hat Text",sans-serif;background:#0b1020b8;border-radius:20px;padding:9px 18px;transition:opacity .3s;text-wrap:balance}
+#think{left:50%;bottom:max(76px,calc(env(safe-area-inset-bottom) + 70px));transform:translateX(-50%);width:max-content;max-width:calc(100vw - 148px);text-align:center;font:italic 500 clamp(17px,4.7vw,23px)/1.28 "Red Hat Text",sans-serif;background:#0b1020b8;border-radius:20px;padding:9px 18px;transition:opacity .3s;text-wrap:balance}
 #hint{left:0;right:0;bottom:max(34px,calc(env(safe-area-inset-bottom) + 28px));text-align:center;font:700 14px "Red Hat Text",sans-serif;text-shadow:0 1px 4px #000a,0 0 2px #000}
 #fine{left:0;right:0;bottom:4px;text-align:center;font-size:9px;opacity:.62;text-shadow:0 1px 2px #000}
 #end{left:0;right:0;bottom:max(64px,calc(env(safe-area-inset-bottom) + 58px));display:flex;justify-content:center;gap:7px;padding:0 6px}
@@ -42,6 +42,23 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;backgrou
 #lidT{top:0;border-radius:0 0 50% 50%/0 0 22% 22%}#lidB{bottom:0;border-radius:50% 50% 0 0/22% 22% 0 0}
 #rush{inset:0;z-index:2;opacity:0;background:repeating-conic-gradient(from 0deg at 50% 46%,#fff0 0 3deg,#ffffff66 3.4deg 3.9deg,#fff0 4.4deg 9deg);-webkit-mask:radial-gradient(circle at 50% 46%,#0000 34%,#000 88%);mask:radial-gradient(circle at 50% 46%,#0000 34%,#000 88%)}
 #hit{inset:0;z-index:2;opacity:0;box-shadow:inset 0 0 120px 30px #ff2d2d}
+#chips{left:0;right:0;top:max(84px,calc(env(safe-area-inset-top) + 76px));display:flex;flex-wrap:wrap;justify-content:center;gap:5px;padding:0 10px}
+.chip{border-radius:99px;padding:2px 9px;font:700 13px/1.45 "Red Hat Text",sans-serif;color:#0b1020;font-variant-numeric:tabular-nums}.chip.me{outline:2px solid #fff}
+body.party #call{top:max(21%,130px)}
+.tag.who{font-size:clamp(15px,4.2vw,24px)}
+.pop{position:fixed;z-index:4;pointer-events:none;font-size:clamp(20px,6vw,44px);transform:translate(-50%,-50%);animation:pop 1s ease-out forwards;white-space:nowrap}
+.side{pointer-events:auto;bottom:max(62px,calc(env(safe-area-inset-bottom) + 56px));width:62px;border:0;background:none;color:#fff;font:700 11.5px/1.15 "Red Hat Text",sans-serif;text-shadow:0 1px 3px #000c;padding:0;cursor:pointer;touch-action:manipulation;text-align:center}
+.side i{display:grid;place-items:center;width:52px;height:52px;margin:0 auto 4px;border-radius:50%;background:#0b102080;font:normal 26px system-ui;transition:transform .15s}.side:active i{transform:scale(.9)}.side.on i{background:#ffcf00}
+.side:focus-visible{outline:3px solid #ffcf00;outline-offset:3px;border-radius:12px}
+#bFriends{left:8px}#bHand{right:8px}
+#qr{left:50%;top:50%;transform:translate(-50%,-50%);z-index:7;pointer-events:auto;background:#fff;color:#0b1020;border-radius:22px;padding:14px 14px 12px;width:min(66vw,270px);text-align:center;font:700 17px/1.2 "Red Hat Text",sans-serif;box-shadow:0 14px 50px #000a}
+#qr svg{display:block;width:100%}#qr button{border:0;border-radius:99px;background:#ffcf00;color:#0b1020;font:700 15px "Red Hat Text",sans-serif;min-height:44px;padding:0 18px;margin-top:9px;cursor:pointer}
+#qr #qrX{position:absolute;right:-12px;top:-12px;margin:0;width:44px;padding:0;background:#0b1020;color:#fff}
+@media(min-width:800px){#qr{left:auto;right:20px;top:96px;transform:none;width:240px}#camPic{width:220px}}
+#camBox{left:8px;bottom:max(142px,calc(env(safe-area-inset-bottom) + 136px));text-align:center;font:700 12px "Red Hat Text",sans-serif;text-shadow:0 1px 3px #000}
+#camPic{display:block;width:112px;aspect-ratio:4/3;border-radius:14px;background:#0b102066}
+body.ended .side{display:none}
+@keyframes pop{0%{transform:translate(-50%,-50%) scale(1.9);opacity:0}16%{transform:translate(-50%,-50%);opacity:1}70%{opacity:1}100%{transform:translate(-50%,-130%);opacity:0}}
 @keyframes slam{0%{transform:scale(2.6);opacity:0}100%{transform:none}}
 </style>
 </head>
@@ -54,6 +71,10 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;backgrou
   <span class="cartoon" id="face" aria-hidden="true"></span><button class="rb" id="mute" aria-label="Sound on or off">🔊</button></div>
 <div class="ui big" id="call" aria-live="polite"></div>
 <div class="tag big" id="tThis">THIS</div><div class="tag big" id="tThere">THERE</div><div class="tag big" id="tHere">HERE!</div><div class="tag big" id="tPts"></div>
+<div class="ui" id="chips"></div>
+<button class="ui side" id="bFriends"><i>👋</i><span>friends</span></button><button class="ui side" id="bHand" aria-pressed="false"><i>☝️</i><span>be the hand</span></button>
+<div class="ui" id="qr" hidden><div id="qrImg"></div><div id="qrTxt">Scan it. You’re a brick.</div><button id="qrShare">send the link</button><button id="qrX" aria-label="Close">✕</button></div>
+<div class="ui" id="camBox" hidden><canvas id="camPic" width="320" height="240" aria-hidden="true"></canvas><span id="camTxt"></span><br><small>the picture stays on this device</small></div>
 <div class="ui" id="think" style="opacity:0"></div>
 <div class="ui" id="hint"></div>
 <div class="ui" id="end" hidden></div>

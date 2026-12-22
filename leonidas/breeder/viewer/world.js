@@ -119,6 +119,7 @@ export class Eyes {
     this.max = max; this.list = [];
     this.w = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 18, 14), std(0xffffff, .25), max * 2); this.p = new THREE.InstancedMesh(new THREE.SphereGeometry(.56, 14, 10), std(0x10131c, .2), max * 2);
     for (const m of [this.w, this.p]) { m.frustumCulled = false; m.count = 0; S.add(m); }
+    this.wh = new THREE.Color(0xffffff); for (let i = 0; i < max * 2; i++) this.w.setColorAt(i, this.wh);
     this.d = new THREE.Object3D(); this.v = V3(); this.u = V3();
   }
   add(box, tag, fwd) {   // two eyes on top of a part, side by side
@@ -134,11 +135,11 @@ export class Eyes {
       if (e === hide || (this.only && e.tag !== this.only)) continue; e.pop = Math.min(1, e.pop + dt * 5); const tg = e.look || target; const shut = ((now + e.blink) % 4.3) < .12, r = e.r * (e.pop < 1 ? 1.25 * Math.sin(e.pop * 1.9) : 1);
       for (const q of [e.a, e.b]) {
         v.copy(q).add(e.off); u.copy(tg).sub(v).normalize(); if (u.y < .15) { u.y = .15; u.normalize(); }
-        d.position.copy(v); d.rotation.set(0, 0, 0); d.scale.set(r, shut ? r * .15 : r * .92, r); d.updateMatrix(); this.w.setMatrixAt(n, d.matrix);
+        d.position.copy(v); d.rotation.set(0, 0, 0); d.scale.set(r, shut ? r * .15 : r * .92, r); d.updateMatrix(); this.w.setMatrixAt(n, d.matrix); this.w.setColorAt(n, e.col || this.wh);
         d.position.addScaledVector(u, r * .58); d.scale.set(r, shut ? 0.001 : r, r); d.updateMatrix(); this.p.setMatrixAt(n, d.matrix); n++;
       }
     }
-    this.w.count = this.p.count = n; this.w.instanceMatrix.needsUpdate = this.p.instanceMatrix.needsUpdate = true;
+    this.w.count = this.p.count = n; this.w.instanceColor.needsUpdate = this.w.instanceMatrix.needsUpdate = this.p.instanceMatrix.needsUpdate = true;
   }
 }
 
@@ -193,4 +194,28 @@ export class Band {
   whoosh(d = .6, up = true) { if (this.has()) this.hiss(this.at(), d, .5, up ? 300 : 1500, .9, this.out, up ? 1800 : 260); }
   bonk() { if (this.has()) { const t = this.at(); this.osc('square', 180, t, .16, .22, this.out, 70); this.osc('square', 120, t + .1, .2, .2, this.out, 50); } }
   meow(cross) { if (this.has()) { const t = this.at(); this.osc('sawtooth', cross ? 300 : 520, t, .5, .16, this.lp, cross ? 170 : 760); this.osc('triangle', cross ? 310 : 540, t + .02, .55, .2, this.lp, cross ? 160 : 520); } }
+}
+
+// ---------------------------------------------------------------- the giant hand with real fingers in it: 21 joints, any pose
+// Same frame as makeHand: what it points at (or holds) is at the origin, fingers along +Z, back of the hand up.
+const PTS = a => a.flat();
+export const POSE = {
+  point: PTS([[-1.3, -.3, -14.4], [.6, -.9, -12.6], [1.9, -1.5, -10.6], [1.7, -2.5, -8.2], [0, -3, -6.3], [0, 0, -7.4], [0, .1, -4.6], [0, .05, -2.6], [0, 0, -.9], [-1.9, .15, -7.9], [-1.9, -.1, -4.9], [-1.9, -2.2, -5], [-1.9, -2.7, -7.1], [-3.7, 0, -8.5], [-3.7, -.3, -5.7], [-3.7, -2.3, -5.8], [-3.6, -2.7, -7.8], [-5.3, -.3, -9.3], [-5.3, -.6, -7], [-5.2, -2.3, -7], [-5.1, -2.7, -8.6]]),
+  pinch: PTS([[-1.9, 1.6, -13.4], [.2, .6, -11.8], [1.7, -.4, -9.4], [1.8, -1.4, -5.2], [.75, -.9, -1.1], [-.4, 2.2, -6.6], [-.2, 2.9, -3.7], [-.1, 1.9, -1.5], [-.5, .5, -.1], [-2.4, 2.4, -7], [-2.5, 2.8, -3.8], [-2.6, 1.6, -1.8], [-2.6, .2, -.9], [-4.2, 2.1, -7.6], [-4.4, 2.5, -4.6], [-4.5, 1.4, -2.7], [-4.6, .1, -1.8], [-5.8, 1.6, -8.5], [-6.1, 1.8, -6.3], [-6.2, 1, -4.8], [-6.3, .1, -3.9]])};
+const FINGER = [[0, 5, 1.5], [5, 9, 1.35], [9, 13, 1.35], [13, 17, 1.25], [0, 17, 1.4], [0, 9, 1.6], [0, 13, 1.5], [0, 1, 1.35], [1, 2, 1.25], [2, 3, 1.08], [3, 4, 1], [5, 6, 1.08], [6, 7, 1], [7, 8, .95], [9, 10, 1.1], [10, 11, 1.02], [11, 12, .96], [13, 14, 1.06], [14, 15, .98], [15, 16, .92], [17, 18, .96], [18, 19, .88], [19, 20, .82]];
+export function makePuppet(S, skinColor = 0xffcf3a, cuffColor = 0xff6a00) {
+  const G = new THREE.Group(), skin = std(skinColor, .45), white = std(0xffffff, .6), cuff = std(cuffColor, .7), tube = new THREE.CylinderGeometry(1, 1, 1, 18, 1, true), ball = new THREE.SphereGeometry(1, 20, 14); G.visible = false; S.add(G);
+  const tubes = FINGER.map(() => { const m = mesh(tube, skin); G.add(m); return m; }), balls = Array.from({length: 21}, () => { const m = mesh(ball, skin); G.add(m); return m; }), nail = mesh(new THREE.SphereGeometry(.72, 16, 12), white); nail.scale.set(.8, .4, 1); G.add(nail);
+  const rad = Array(21).fill(1.1); FINGER.forEach(([a, b, r]) => { rad[b] = r; rad[a] = Math.max(a === 0 ? 1.6 : 0, a % 4 === 1 && a > 1 ? 1.35 : r); });
+  const wrist = mesh(new THREE.CylinderGeometry(2.3, 2.4, 1, 24), skin), band = mesh(new THREE.CylinderGeometry(3.4, 3.4, 3, 28), cuff), arm = mesh(new THREE.CylinderGeometry(3.2, 6.5, 90, 28), cuff); G.add(wrist, band, arm);
+  const P = Array.from({length: 21}, (_, i) => V3(...POSE.point.slice(i * 3, i * 3 + 3))), Q = P.map(p => p.clone()), pos = V3(0, 90, -40), dir = V3(0, -1, -.2), T = {pos: pos.clone(), dir: dir.clone(), roll: 0, k: 14}; let roll = 0; const a = V3(), b = V3(), up = V3(0, 1, 0);
+  const span = (m, p, q, r) => { a.copy(q).sub(p); const l = a.length() || .001; m.position.copy(p).addScaledVector(a, .5); m.quaternion.setFromUnitVectors(up, a.divideScalar(l)); m.scale.set(r, l, r); };
+  G.traverse(o => { if (o.isMesh) o.castShadow = true; });
+  return {G, pos, dir, P, own(on) { arm.visible = !on; band.scale.set(on ? .8 : 1, on ? .6 : 1, on ? .8 : 1); }, set(pts) { for (let i = 0; i < 21; i++) Q[i].set(pts[i * 3], pts[i * 3 + 1], pts[i * 3 + 2]); }, blend(u) { for (let i = 0; i < 21; i++) Q[i].set(...[0, 1, 2].map(k => POSE.point[i * 3 + k] * (1 - u) + POSE.pinch[i * 3 + k] * u)); },
+    to(p, d, r = 0, k = 14) { T.pos.copy(p); T.dir.copy(d).normalize(); T.roll = r; T.k = k; }, snap() { pos.copy(T.pos); dir.copy(T.dir); },
+    pack: () => Q.flatMap(p => [p.x, p.y, p.z].map(x => Math.round(x * 10))),
+    step(dt) { const e = 1 - Math.exp(-T.k * dt), f = 1 - Math.exp(-18 * dt); pos.lerp(T.pos, e); dir.lerp(T.dir, e).normalize(); roll += (T.roll - roll) * e; P.forEach((p, i) => p.lerp(Q[i], f)); if (!G.visible) return;
+      G.position.copy(pos); G.lookAt(a.copy(pos).add(dir)); G.rotateZ(roll); FINGER.forEach(([i, j, r], k) => span(tubes[k], P[i], P[j], r)); balls.forEach((m, i) => { m.position.copy(P[i]); m.scale.setScalar(rad[i]); });
+      a.copy(P[8]).sub(P[7]).normalize(); nail.position.copy(P[8]).addScaledVector(a, .2); nail.position.y += .62; nail.quaternion.setFromUnitVectors(b.set(0, 0, 1), a);
+      a.copy(P[0]).sub(P[9]).normalize(); const w0 = b.copy(P[0]).addScaledVector(a, 3.2); span(wrist, P[0], w0.clone(), 1); const q = wrist.quaternion; wrist.quaternion.copy(q); band.quaternion.copy(q); arm.quaternion.setFromUnitVectors(up, a.clone().negate()); a.copy(P[0]).sub(P[9]).normalize(); band.position.copy(P[0]).addScaledVector(a, 4.4); arm.position.copy(P[0]).addScaledVector(a, 49.5); }};
 }
