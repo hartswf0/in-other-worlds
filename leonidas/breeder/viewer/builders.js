@@ -17,7 +17,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const el = (tag, txt, cls) => { const e = document.createElement(tag); if (txt != null) e.textContent = txt; if (cls) e.className = cls; return e; };
 const qs = new URLSearchParams(location.search);
 const FAST = qs.has('fast');                       // tests: no waiting
-const BEAT = FAST ? 40 : 850, BEAT2 = FAST ? 30 : 750, TEACH = FAST ? 30 : 1500, IDLE = FAST ? 400 : 6500;
+const BEAT = FAST ? 40 : 750, BEAT2 = FAST ? 30 : 650, TEACH = FAST ? 30 : 1500, IDLE = FAST ? 400 : 6500;
 const CAP = ['§2 · the builder calls, the helper brings', '§8 · now with number words', '§8 · a colour sample, and “there” with a pointing hand', '§8 · “this — there”: no names, only pointing'];
 const CAP_TEACH = '§6 · teaching: point at it and say its word';
 const NUMW = ['', 'one', 'two', 'three', 'four', 'five'];
