@@ -216,7 +216,7 @@ def shed():
         c = (BROWN, 484, 6)[r % 3]
         a += tile({q: c for q in ring - door}, y, BRICK, r % 2 == 1)
         if r == 4:
-            a += [P("3005pt" + ch if ch != " " else "3005", WHITE, 20 * i - 70, y, 70, Y180) for i, ch in enumerate("up back")]
+            a += [P("3005pt" + ch if ch != " " else "3005", WHITE, 50 - 20 * i, y, 70, Y180) for i, ch in enumerate("up back")]
     y = -24 * 7
     for i, x in enumerate((-120, -40, 40, 120)):
         c = lambda j: (4, 4, 320)[(i + j) % 3]
