@@ -1,9 +1,14 @@
-// builders.js: The Builders. The real machine is built in 3D, part by part: the builder calls a word
-// ("BRICK!"), the helper brings that part from the yard, and it drops into place. After Wittgenstein,
-// Philosophical Investigations §2, growing as the build goes on the way §8 grows the language:
-// single words, then number words, then a colour sample, then "this!" with the builder pointing.
-// No menus: the page opens playing. A robot helper fetches; tap any part and YOU are the helper;
-// stop tapping and the robot carries on. One device owns everything; nothing is stored or sent.
+// builders.js: The Builders. The real machine is built in 3D, part by part, as the language-game of
+// Wittgenstein's Philosophical Investigations: a builder A and a helper B.
+//   §6-7  teaching: the builder POINTS at a stone and says its word.
+//   §2    use: the builder only calls the word ("SLAB!"); the helper brings that stone.
+//   §8    the language grows: number words, a colour sample, and two words that only work with a
+//         pointing gesture. At "THERE" the builder points to a place on the site; at "THIS" the builder
+//         points at a stone. "THIS - THERE" has no names in it at all, only pointing (§9: here the
+//         pointing is part of the use of the words, not just of learning them).
+// So the builder has an arm, and you watch it point. No menus: the page opens playing. A robot helper
+// fetches; tap a stone (and then the place) and YOU are the helper; stop and the robot carries on.
+// One device owns everything; nothing is stored or sent.
 import {THREE, loadKit, pages, stateAt, arrange, asmOf, asmBox, modelBox, Stage, animateIn, partThumb, callWord, inventory, showWhole, pose} from './kit.js';
 import {smallFace, setMouth} from './face.js';
 
@@ -12,8 +17,9 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const el = (tag, txt, cls) => { const e = document.createElement(tag); if (txt != null) e.textContent = txt; if (cls) e.className = cls; return e; };
 const qs = new URLSearchParams(location.search);
 const FAST = qs.has('fast');                       // tests: no waiting
-const BEAT = FAST ? 60 : 800, IDLE = FAST ? 400 : 6500;
-const CAP = ['§2 · a language of single words', '§8 · now with number words', '§8 · now with a colour sample', '§8 · “This!”: the builder points'];
+const BEAT = FAST ? 40 : 850, BEAT2 = FAST ? 30 : 750, TEACH = FAST ? 30 : 1500, IDLE = FAST ? 400 : 6500;
+const CAP = ['§2 · the builder calls, the helper brings', '§8 · now with number words', '§8 · a colour sample, and “there” with a pointing hand', '§8 · “this — there”: no names, only pointing'];
+const CAP_TEACH = '§6 · teaching: point at it and say its word';
 const NUMW = ['', 'one', 'two', 'three', 'four', 'five'];
 
 // ---------------------------------------------------------------- sound
@@ -56,7 +62,7 @@ function cssOf(o) {   // the part's own colour, for the colour sample
   cssCache.set(k, c || '#888'); return c || '#888';
 }
 const N = P.reduce((n, p) => n + (p.kind === 'step' ? p.s.count : 0), 0);
-const stageOf = f => f < .2 ? 0 : f < .5 ? 1 : f < .8 ? 2 : 3;
+const stageOf = f => f < .15 ? 0 : f < .32 ? 1 : f < .62 ? 2 : 3;
 const CALLS = [];
 { let done = 0;
   P.forEach((p, pi) => {
@@ -78,6 +84,7 @@ function options(c, ci) {   // the right part among others the call can tell it 
   let pool = INV.filter(q => `${String(q.id).toLowerCase()}|${q.color}` !== c.key);
   if (c.st <= 1) pool = pool.filter(q => callWord(q.desc) !== c.word);                       // words only: the word must settle it
   else if (c.st === 2) pool = pool.filter(q => !(callWord(q.desc) === c.word && sameCol(q)));   // word + colour sample must settle it
+  // 'this': anything goes, even the same word in the same colour; only the pointing settles it
   const score = q => (callWord(q.desc) === c.word ? 2 : 0) + (sameCol(q) ? 1 : 0) + r();       // near misses first
   pool = pool.map(q => [score(q), q]).sort((a, b) => b[0] - a[0]).slice(0, nOpt - 1).map(x => x[1]);
   const out = [...pool, DESC.get(c.key)].filter(Boolean);
@@ -106,12 +113,54 @@ function drop(o, k) {
   stage.tween(430, u => { if (!o.visible) { o.visible = true; glow(o, true); click(k); } const e = 1 - Math.pow(1 - u, 3); o.position.copy(home).addScaledVector(off, 1 - e); if (u >= 1) setTimeout(() => glow(o, false), 380); }, k * 120);
 }
 
+// ---------------------------------------------------------------- pointing: the builder's arm, and places on the site
+const canvasRect = () => $('stage').getBoundingClientRect();
+function locOf(c) {   // the middle of where this call's parts go, in their sub-assembly's own frame
+  if (c.loc) return c;
+  const par = c.objs[0].parent, b = new THREE.Box3(); par.updateMatrixWorld(true);
+  c.objs.forEach(o => { const p = o.position.clone(); if (o.userData.home) o.position.copy(o.userData.home); o.updateMatrixWorld(true); b.expandByObject(o); o.position.copy(p); o.updateMatrixWorld(true); });
+  c.par = par; c.loc = par.worldToLocal(b.getCenter(new THREE.Vector3())); return c;
+}
+const V = new THREE.Vector3();
+function scr(c) { locOf(c); c.par.updateWorldMatrix(true, false); V.copy(c.loc).applyMatrix4(c.par.matrixWorld).project(stage.cam); const r = canvasRect(); return {x: r.left + (V.x + 1) / 2 * r.width, y: r.top + (1 - V.y) / 2 * r.height}; }
+const stonePt = k => () => { const b = btns[k]; if (!b || !b.isConnected) return null; const r = b.getBoundingClientRect(); return {x: r.left + r.width / 2, y: r.top + r.height * .3}; };
+const placePt = c => () => scr(c);
+const arm = {tip: null, get: null};
+const point = get => { arm.get = get; };
+stage.ticks.push(() => {
+  const br = $('builder').getBoundingClientRect(), o = {x: br.left + br.width * .5, y: br.top + br.height * .92};
+  const t = arm.get ? arm.get() : null, g = t || o; arm.tip ||= {x: o.x, y: o.y};
+  const k = reduce || FAST ? 1 : .17; arm.tip.x += (g.x - arm.tip.x) * k; arm.tip.y += (g.y - arm.tip.y) * k;
+  const dx = arm.tip.x - o.x, dy = arm.tip.y - o.y, d = Math.hypot(dx, dy);
+  if (!t && d < 46) { $('arm').style.display = 'none'; return; }
+  $('arm').style.display = '';
+  const a = Math.atan2(dy, dx), wx = arm.tip.x - Math.cos(a) * 46, wy = arm.tip.y - Math.sin(a) * 46;
+  const path = `M${o.x.toFixed(1)} ${o.y.toFixed(1)}Q${((o.x + wx) / 2 - Math.sin(a) * d * .1).toFixed(1)} ${((o.y + wy) / 2 + Math.cos(a) * d * .1).toFixed(1)} ${wx.toFixed(1)} ${wy.toFixed(1)}`;
+  $('armA').setAttribute('d', path); $('armB').setAttribute('d', path);
+  $('hand').setAttribute('transform', `translate(${arm.tip.x.toFixed(1)} ${arm.tip.y.toFixed(1)}) rotate(${(a * 180 / Math.PI).toFixed(1)})`);
+  for (const m of marks) { const p = scr(m.c); m.el.style.transform = `translate(${(p.x - 24).toFixed(1)}px,${(p.y - 24).toFixed(1)}px)`; }
+  if (stage.oc) stage.oc.autoRotate = !reduce && !FAST && !human && !paused && phase !== 'there';
+});
+let marks = [];
+function clearPlaces() { marks.forEach(m => m.el.remove()); marks = []; }
+function showPlaces(c) {   // the place the builder means, among other real places that parts will go later
+  clearPlaces(); locOf(c); const cand = [{c, t: true, p: scr(c)}];
+  for (let j = ci + 1; j < CALLS.length && cand.length < 3; j++) {
+    const d = CALLS[j]; if (d.kind !== 'part' || d.objs[0].parent !== c.par) continue;
+    const p = scr(d); if (cand.every(q => Math.hypot(q.p.x - p.x, q.p.y - p.y) >= 62)) cand.push({c: d, t: false, p});
+  }
+  marks = cand.map(m => { const b = el('button', null, 'place'); b.setAttribute('aria-label', m.t ? 'The place the builder points at' : 'Another place on the site'); b.onclick = () => putAt(m); $('places').append(b); m.el = b; return m; });
+}
+
 // ---------------------------------------------------------------- the game
-let ci = -1, phase = 'load', t0 = 0, tries = 0, human = false, lastTouch = 0, paused = false, curPage = -1, pageAdded = [], lastFocus = null;
-let placed = 0; const score = {you: 0, robot: 0};
+let ci = -1, phase = 'load', t0 = 0, tries = 0, human = false, mine = false, lastTouch = 0, paused = false, curPage = -1, pageAdded = [], lastFocus = null, picked = -1;
+let placed = 0; const score = {you: 0, robot: 0}, taught = new Set();
 let opts = [], btns = [];
 const hint = (t, cls = '') => { $('hint').textContent = t; $('hint').className = cls; };
-function say(html, cap) { const b = $('bubble'); $('word').replaceChildren(...html); $('cap').textContent = cap || ''; b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }
+function say(html, cap) {
+  const b = $('bubble'); $('word').replaceChildren(...html); $('cap').textContent = cap || ''; b.classList.toggle('long', $('word').textContent.length > 11);
+  b.classList.remove('pop'); $('builder').classList.remove('talk'); void b.offsetWidth; b.classList.add('pop'); $('builder').classList.add('talk');
+}
 function hud() {
   $('count').textContent = `🧱 ${placed} / ${N}`;
   const f = N ? placed / N : 0; setMouth(face, .08 + .92 * f, false); $('face').style.background = `hsl(${60 + f * 45} ${50 + f * 30}% ${72 - f * 8}%)`;
@@ -120,68 +169,104 @@ function focusOn(p) {
   const f = p.kind === 'merge' || p.kind === 'done' ? 'a0' : p.asm; if (f === lastFocus) return;
   stage.fit(p.kind === 'done' ? modelBox(K) : asmBox(K, f), {dir: lastFocus ? null : viewDir, animate: !!lastFocus && !FAST, pad: 1.12}); lastFocus = f;
 }
+const enter = ph => { phase = ph; t0 = performance.now(); };
 function begin(i) {
-  ci = i; if (i >= CALLS.length) return built();
+  ci = i; point(null); clearPlaces(); picked = -1; mine = false; if (i >= CALLS.length) return built();
   const c = CALLS[i], p = P[c.pi];
-  if (c.pi !== curPage) {   // a new step: show the model as it stands, keep this step's parts back until they are fetched
+  if (c.pi !== curPage) {   // a new step: show the model as it stands, keep this step's parts back until they are brought
     curPage = c.pi; stage.clearTweens(); pageAdded = arrange(K, p, stateAt(K, P, c.pi));
     if (p.kind === 'step') pageAdded.forEach(o => o.visible = false);
     focusOn(p);
   }
-  tries = 0; t0 = performance.now(); phase = 'call';
+  tries = 0;
   if (c.kind !== 'part') {
-    const a = asmOf(K, p.asm);
-    say([c.kind === 'merge' ? 'JOIN!' : 'SPECIAL PART!'], c.kind === 'merge' ? `The ${a.name.toLowerCase()} joins the main build` : 'A part made for this machine');
-    $('tray').replaceChildren(); opts = []; btns = [];
+    const a = asmOf(K, p.asm), box = asmBox(K, 'a0').getCenter(new THREE.Vector3());
+    say([c.kind === 'merge' ? 'JOIN — THERE!' : 'SPECIAL PART!'], c.kind === 'merge' ? `The ${a.name.toLowerCase()} joins the main build` : 'A part made for this machine');
+    $('tray').replaceChildren(); opts = []; btns = []; hint('');
+    if (c.kind === 'merge') point(() => { V.copy(box).project(stage.cam); const r = canvasRect(); return {x: r.left + (V.x + 1) / 2 * r.width, y: r.top + (1 - V.y) / 2 * r.height}; });
     animateIn(stage, K, FAST ? [] : pageAdded, {merge: c.kind === 'merge'}); sndOk();
-    phase = 'placing'; return setTimeout(() => begin(i + 1), FAST ? 10 : c.kind === 'merge' ? 1500 : 900);
+    enter('placing'); return setTimeout(() => begin(i + 1), FAST ? 10 : c.kind === 'merge' ? 1700 : 900);
   }
-  drawCall(c);
-  speak((c.n > 1 ? NUMW[c.n] + ' ' : '') + (c.st === 3 ? 'this' : c.word));
-}
-function drawCall(c, pointing) {
-  const parts = [];
-  if (c.st >= 2) { const sw = el('span', null, 'sw'); sw.style.background = c.css; sw.title = 'The colour sample'; parts.push(sw); }
-  parts.push((c.n > 1 ? c.n + ' · ' : '') + (c.st === 3 ? 'THIS!' : c.word + '!'));
-  if (c.st === 3 || pointing) { const q = DESC.get(c.key), src = q && partThumb(K, q.id, q.color); if (src) { const im = el('img'); im.src = src; im.alt = 'the part the builder points at'; parts.push(im); } }
-  say(parts, CAP[c.st]);
-  if (pointing) return;
   opts = options(c, ci); btns = opts.map((q, k) => {
     const b = el('button'); const src = partThumb(K, q.id, q.color); if (src) { const im = el('img'); im.src = src; im.alt = ''; b.append(im); }
-    b.setAttribute('aria-label', `Part ${k + 1} of ${opts.length}`); b.onclick = () => tap(k); return b;
+    b.setAttribute('aria-label', `Stone ${k + 1} of ${opts.length}`); b.onclick = () => tap(k); return b;
   });
   $('tray').replaceChildren(...btns);
-  hint(human ? 'Your turn: bring it!' : '🤖 Robot is fetching · tap a part to play');
+  if (c.st < 3 && !taught.has(c.word)) {   // §6: the first time a word comes up, the builder points at the stone and names it
+    taught.add(c.word); enter('teach'); say([c.word], CAP_TEACH); point(stonePt(rightIdx(c)));
+    hint('👉 This one is called “' + c.word.toLowerCase() + '”'); speak(c.word);
+  } else call(c);
+}
+function callParts(c, there) {
+  const parts = [];
+  if (c.st === 2) { const sw = el('span', null, 'sw'); sw.style.background = c.css; sw.title = 'The colour sample'; parts.push(sw); }
+  const num = c.n > 1 ? c.n + ' · ' : '';
+  parts.push(c.st === 3 ? num + (there ? 'THIS — THERE!' : 'THIS —') : c.st === 2 ? `${num}${c.word} — THERE!` : `${num}${c.word}!`);
+  return parts;
+}
+function call(c) {
+  enter('call'); say(callParts(c, false), CAP[c.st]);
+  point(c.st === 3 ? stonePt(rightIdx(c)) : c.st === 2 ? placePt(c) : null);   // "this": at a stone. "there": at a place. A bare word: no pointing at all.
+  if (c.st >= 2) showPlaces(c);
+  hint(human ? (c.st === 3 ? 'Bring the one the builder points at' : 'Your turn: bring it!') : '🤖 Robot is fetching · tap a stone to play');
+  speak((c.n > 1 ? NUMW[c.n] + ' ' : '') + (c.st === 3 ? 'this' : c.word));
 }
 const rightIdx = c => opts.findIndex(q => `${String(q.id).toLowerCase()}|${q.color}` === c.key);
-function tap(k) {
-  if (phase !== 'call') return; const c = CALLS[ci]; human = true; lastTouch = performance.now();
-  if (k === rightIdx(c)) { score.you += c.n; hint(c.n > 1 ? `Right! ${c.n} of them.` : 'Right!', 'ok'); return place(c, k); }
+function tap(k) {   // you bring a stone
+  if (phase !== 'call' && phase !== 'teach') return; const c = CALLS[ci]; human = true; lastTouch = performance.now();
+  if (k === rightIdx(c)) { mine = true; return pick(c, k); }
   tries++; sndNo(); btns[k].classList.add('bad'); btns[k].disabled = true;
-  hint(tries === 1 ? 'Not that one. Look: the builder points!' : 'Not that one. It is the glowing one.', 'no');
-  drawCall(c, true);                                    // §8: "this", with the pointing gesture
+  hint('Not that one. Look where the builder points!', 'no');
+  point(stonePt(rightIdx(c)));                         // the call did not work, so the builder teaches again: by pointing
   if (tries >= 2) btns[rightIdx(c)]?.classList.add('glow');
 }
-function place(c, k) {
-  phase = 'placing'; btns[k]?.classList.add('press'); btns.forEach((b, j) => { if (j !== k) b.style.opacity = .35; });
-  c.objs.forEach((o, j) => drop(o, j)); placed += c.n; hud(); sndOk();
-  if (!reduce) { $('face').classList.add('pop'); setTimeout(() => $('face').classList.remove('pop'), 250); }
-  setTimeout(() => begin(ci + 1), FAST ? 5 : 380 + c.n * 120);
+function pick(c, k) {   // the right stone is in hand
+  picked = k; btns[k]?.classList.add('press'); btns.forEach((b, j) => { if (j !== k) b.style.opacity = .35; });
+  if (c.st < 2) return place(c);
+  if (!marks.length) showPlaces(c);                    // (taken during the naming, before the call put the places up)
+  if (c.st === 2) say(callParts(c, true), CAP[2]);
+  enter('there'); marks.forEach(m => m.el.classList.add('on'));
+  if (c.st === 3) { say(callParts(c, true), CAP[3]); speak('there'); }
+  point(placePt(c)); sndOk();
+  hint(human ? 'Now put it where the builder points' : '🤖 Robot carries it there');
 }
-stage.ticks.push(now => {   // the robot helper: fetches when nobody is playing
-  if (phase !== 'call' || paused) return; const c = CALLS[ci]; if (!c || c.kind !== 'part') return;
-  const wait = human ? IDLE : BEAT; if (now - Math.max(t0, human ? lastTouch : 0) < wait) return;
-  if (human) { human = false; }
-  score.robot += c.n; place(c, rightIdx(c));
+function putAt(m) {   // you carry it to a place
+  if (phase === 'call' || phase === 'teach') return hint('First the stone, then the place.');
+  if (phase !== 'there') return; human = true; lastTouch = performance.now();
+  if (m.t) { mine = true; return place(CALLS[ci]); }
+  sndNo(); m.el.classList.remove('on'); m.el.classList.add('bad'); m.el.disabled = true; hint('Not there. Look where the builder points!', 'no');
+}
+function place(c) {
+  enter('placing'); score[mine ? 'you' : 'robot'] += c.n;
+  const land = () => {
+    clearPlaces(); c.objs.forEach((o, j) => drop(o, j)); placed += c.n; hud(); sndOk();
+    hint(mine ? (c.n > 1 ? `Right! ${c.n} of them.` : 'Right!') : $('hint').textContent, mine ? 'ok' : '');
+    if (!reduce) { $('face').classList.add('pop'); setTimeout(() => $('face').classList.remove('pop'), 250); }
+    setTimeout(() => begin(ci + 1), FAST ? 5 : 420 + c.n * 120);
+  };
+  const b = btns[picked], im = b && b.querySelector('img');
+  if (FAST || reduce || !im) return land();
+  const r = im.getBoundingClientRect(), to = scr(c), f = im.cloneNode(); f.className = 'fly';   // the helper carries the stone across to its place
+  Object.assign(f.style, {left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px'}); document.body.append(f); im.style.visibility = 'hidden';
+  requestAnimationFrame(() => requestAnimationFrame(() => { f.style.transform = `translate(${to.x - r.left - r.width / 2}px,${to.y - r.top - r.height / 2}px) scale(.45)`; }));
+  setTimeout(() => { f.remove(); land(); }, 400);
+}
+stage.ticks.push(now => {   // the robot helper: fetches and carries when nobody is playing
+  if (paused && phase !== 'teach') return; const c = CALLS[ci]; if (!c || c.kind !== 'part') return;
+  if (phase === 'teach') { if (now - t0 > TEACH) call(c); return; }
+  if (phase !== 'call' && phase !== 'there') return;
+  const wait = human ? IDLE : phase === 'call' ? BEAT : BEAT2; if (now - Math.max(t0, human ? lastTouch : 0) < wait) return;
+  human = false; mine = false;
+  if (phase === 'call') pick(c, rightIdx(c)); else place(c);
 });
-$('pause').onclick = () => { paused = !paused; $('pause').textContent = paused ? '▶' : '⏸'; $('pause').setAttribute('aria-label', paused ? 'Let the robot helper carry on' : 'Pause the robot helper'); if (paused && phase === 'call') hint('The robot waits. You bring the parts!'); t0 = performance.now(); };
+$('pause').onclick = () => { paused = !paused; $('pause').textContent = paused ? '▶' : '⏸'; $('pause').setAttribute('aria-label', paused ? 'Let the robot helper carry on' : 'Pause the robot helper'); if (paused && (phase === 'call' || phase === 'there')) hint('The robot waits. You bring the stones!'); t0 = performance.now(); };
 
 // ---------------------------------------------------------------- built: watch it work, then on to the next machine
 async function built() {
-  phase = 'done'; stage.clearTweens(); arrange(K, P[P.length - 1], stateAt(K, P, P.length - 1)); showWhole(K); lastFocus = null; focusOn({kind: 'done'});
+  phase = 'done'; point(null); clearPlaces(); stage.clearTweens(); arrange(K, P[P.length - 1], stateAt(K, P, P.length - 1)); showWhole(K); lastFocus = null; focusOn({kind: 'done'});
   placed = N; hud(); confetti();
-  say(['BUILT! 🎉'], `${N} parts, every one called and brought${score.you ? ` · you brought ${score.you}` : ''}`);
-  const next = order[(order.indexOf(ID) + 1) % order.length], nb = BUILDS.find(b => b.id === next);
+  say(['BUILT! 🎉'], `${N} parts, every one called or pointed at, and brought${score.you ? ` · you brought ${score.you}` : ''}`);
+  const next = order[(order.indexOf(ID) + 1) % order.length];
   const pill = (txt, href, cls = '') => { const a = el('a', txt, 'pill ' + cls); a.href = href; return a; };
   const canRun = !K.info.static && INFO.run && INFO.run.kind !== 'rig';
   $('tray').replaceChildren(pill('↻ Again', `builders.html?id=${ID}`), ...(canRun ? [pill('😀 Smile at it', `smile.html?id=${ID}`, 'primary')] : []), pill('Next machine ›', `builders.html?id=${next}`));
@@ -205,7 +290,10 @@ function confetti() {
 
 // ---------------------------------------------------------------- go: no menu, straight into the build
 hud();
-window.BUILDERS = {CALLS, get ci() { return ci; }, get phase() { return phase; }, get placed() { return placed; }, N, score, rightIdx: () => rightIdx(CALLS[ci]), tap};
+window.BUILDERS = {CALLS, get ci() { return ci; }, get phase() { return phase; }, get placed() { return placed; }, N, score, rightIdx: () => rightIdx(CALLS[ci]), tap,
+  get marks() { return marks.map(m => m.t); }, get pointing() { return !!arm.get && arm.get(); }};
 arrange(K, P[0], stateAt(K, P, 0)); if (P[0].kind === 'step') K.linkParts.forEach(kids => kids.forEach(o => o.visible = false));
 focusOn(P[0]);
-setTimeout(() => begin(0), FAST ? 0 : 900);
+let start = 0; { const at = +qs.get('at') || 0;   // ?at=0.6 starts part-way in (at the top of a step), for looking at the later language
+  if (at > 0) { let i = Math.floor(at * CALLS.length); while (i < CALLS.length && (CALLS[i].kind !== 'part' || CALLS[i].pi === CALLS[i - 1]?.pi)) i++; if (i < CALLS.length) { start = i; placed = CALLS.slice(0, i).reduce((n, c) => n + (c.n || 0), 0); hud(); } } }
+setTimeout(() => begin(start), FAST ? 0 : 900);
