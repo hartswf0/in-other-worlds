@@ -5,7 +5,7 @@
 // flight and none queued; a frame older than AGE says nothing; a pinch only counts after the hand has been
 // seen open twice; a lost hand lets go; close and open have different thresholds.
 // The pictures go to a worker in this page and nowhere else. What comes out is 21 points.
-const AGE = 260, GAP = 380, STALL = 6000, SIZE = 384;
+const AGE = 260, GAP = 380, STALL = 6000, SIZE = 320;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 class Euro {   // the One Euro filter: steady when you hold still, quick when you move
   constructor(cut = 1.7, beta = .62) { this.cut = cut; this.beta = beta; }
@@ -44,10 +44,10 @@ export class HandButter {
     return true;
   }
   stop() { this.id++; clearTimeout(this.wd); clearInterval(this.iv); this.stream?.getTracks().forEach(t => t.stop()); this.worker?.terminate(); this.stream = this.worker = null; this.video.srcObject = null; this.ready = false; this.busy = 0; this.reset(); }
-  reset() { this.f = Array.from({length: 2}, () => new Euro(2.2, .9)); this.wf = null; this.open = 0; this.armed = false; this.pinch = false; this.seen = 0; this.wrist = null; this.side = 0; }
+  reset() { this.f = Array.from({length: 2}, () => new Euro(2.4, 9)); this.wf = null; this.open = 0; this.armed = false; this.pinch = false; this.seen = 0; this.wrist = null; this.side = 0; this.lead = null; }
   recv(m, fail) {
     if (m.error) return fail('Hand tracking can’t start here. Use your finger or mouse.');
-    if (m.ready) { this.ready = true; this.at = performance.now(); this.onstate('on', 'Hold up your hand'); this.iv = setInterval(() => this.tick(), 16); return; }
+    if (m.ready) { this.ready = true; this.at = performance.now(); this.onstate('on', 'Hold up your hand'); this.iv = setInterval(() => this.tick(), 8); return; }
     if (m.seq !== this.busy) return; this.busy = 0; const now = performance.now(), age = now - m.time; this.stats.ms += (age - this.stats.ms) * .1; this.at = now;
     if (age > AGE * (this.slowOK || 1)) { this.stats.late++; return; }
     const good = m.hands.filter(h => h.p?.length === 21 && h.w?.length === 21 && h.p.every(q => Number.isFinite(q.x + q.y + q.z) && Math.abs(q.x) < 2 && Math.abs(q.y) < 2)); if (!good.length) { this.stats.bad++; return; }
@@ -59,8 +59,11 @@ export class HandButter {
     const tip = this.pinch ? {x: (h.p[4].x + h.p[8].x) / 2, y: (h.p[4].y + h.p[8].y) / 2} : h.p[8], reach = v => clamp(.08 + .84 * v, .004, .996);   // you never have to reach the very edge of the picture
     const u = this.f[0].step(reach((.85 - tip.x) / .7), t), v = this.f[1].step(reach((tip.y - .12) / .66), t);
     this.wf ||= h.w.map(() => [new Euro(3, 9), new Euro(3, 9), new Euro(2, 6)]); const w = h.w.map((q, i) => ({x: this.wf[i][0].step(q.x, t), y: this.wf[i][1].step(q.y, t), z: this.wf[i][2].step(q.z, t)}));
-    const c = canon(w, h.side, this.pinch, this.side || (h.side === 'Left' ? 1 : -1)); this.side = c.side; this.onhand({u, v, pinch: this.pinch, armed: this.armed, pts: c.pts, roll: c.roll, raw: h.p});
+    const c = canon(w, h.side, this.pinch, this.side || (h.side === 'Left' ? 1 : -1)); this.side = c.side; const L = this.lead; if (L && t > L.t) { const k = clamp((t - L.t) / .05); L.du += k * ((u - L.u) / (t - L.t) - L.du); L.dv += k * ((v - L.v) / (t - L.t) - L.dv); L.u = u; L.v = v; L.t = t; } else this.lead = {u, v, du: 0, dv: 0, t};
+    this.onhand({u, v, pinch: this.pinch, armed: this.armed, pts: c.pts, roll: c.roll, raw: h.p});
   }
+  // where your hand is NOW: the last picture is already some milliseconds old, so carry on along its path that far
+  now(ahead = 1) { const L = this.lead; if (!L) return null; const d = clamp(performance.now() / 1000 - L.t, 0, .11) * ahead, sp = Math.hypot(L.du, L.dv), k = clamp((sp - .12) / .3); return {u: clamp(L.u + L.du * d * k), v: clamp(L.v + L.dv * d * k), pinch: this.pinch, armed: this.armed}; }
   tick() {
     const v = this.video, now = performance.now(); if (this.seen && now - this.seen > GAP * (this.slowOK || 1)) { this.reset(); this.onlost(); }
     if (this.busy) { if (now - this.at > STALL * (this.slowOK || 1)) { this.stop(); this.onstate('off', 'The camera stopped. Use your finger or mouse.'); } return; }

@@ -1,0 +1,153 @@
+#!/usr/bin/env python3
+"""The other things on the table in that.html, all from real LDraw parts:
+
+  data/truck.*     a small red tow truck, in the same format as the machines (mpd + json + steps.json)
+  data/cat.*       a cat; every moving piece of it (head, legs, tail) is its own link, so the page can animate it
+  data/raccoon.*   the same animal in other colours (after the raccoon in the Mega F.A.R.E. Lab's Mountain Build)
+  data/props.mpd   trees, flowers, a fence and one 2 x 4 brick
+
+Every part and every colour is a real LDraw one, placed on the stud grid. The animals' joints are drawn by the page,
+not engineered: the head and legs of a real build would need hinges. Nothing here has been built by hand.
+Run: python3 toys.py    (needs the LDraw library, like build_data.py)
+"""
+import json
+import os
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from build_data import Library, DEFAULT_LIB, pack, refs  # noqa: E402
+
+I = (1, 0, 0, 0, 1, 0, 0, 0, 1)
+Y90 = (0, 0, 1, 0, 1, 0, -1, 0, 0)         # part's x runs along z
+Y180 = (-1, 0, 0, 0, 1, 0, 0, 0, -1)
+Y270 = (0, 0, -1, 0, 1, 0, 1, 0, 0)        # part's -z (front) looks along +x
+FRONT = (0, -1, 0, 0, 0, 1, -1, 0, 0)      # a plate or tile on its side: its top looks along +x, its print upright
+RED, BLACK, WHITE, GREY, DGREY, CLEAR, YEL, ORANGE = 4, 0, 15, 71, 72, 47, 14, 25
+
+
+def P(part, col, x, y, z, m=I):
+    return f"1 {col} {x:g} {y:g} {z:g} " + " ".join(f"{v:g}" for v in m) + f" {part}.dat"
+
+
+BRICK = {(2, 4): "3001", (2, 3): "3002", (2, 2): "3003", (1, 6): "3009", (1, 4): "3010", (1, 3): "3622", (1, 2): "3004", (1, 1): "3005"}
+PLATE = {(4, 6): "3032", (4, 4): "3031", (2, 6): "3795", (2, 4): "3020", (2, 3): "3021", (2, 2): "3022", (1, 4): "3710", (1, 3): "3623", (1, 2): "3023", (1, 1): "3024"}
+
+
+def tile(cells, y, table, flip=False):
+    """Cover one layer. cells = {(i, k): colour}, i along x, k along z, cell centre at (20i+10, 20k+10). Greedy, big parts first."""
+    left, out = dict(cells), []
+    sizes = sorted(table, key=lambda s: -s[0] * s[1])
+    keys = sorted(cells, key=(lambda c: (-c[0], -c[1])) if flip else (lambda c: (c[0], c[1])))
+    s = -1 if flip else 1
+    for c in keys:
+        if c not in left:
+            continue
+        for a, b in sizes:
+            done = False
+            for along_x in ((False, True) if flip else (True, False)):
+                nx, nz = (b, a) if along_x else (a, b)
+                sp = [(c[0] + s * i, c[1] + s * k) for i in range(nx) for k in range(nz)]
+                if all(left.get(q) == left[c] for q in sp):
+                    x = sum(20 * q[0] + 10 for q in sp) / len(sp)
+                    z = sum(20 * q[1] + 10 for q in sp) / len(sp)
+                    out.append(P(table[(a, b)], left[c], x, y, z, I if along_x else Y90))
+                    for q in sp:
+                        del left[q]
+                    done = True
+                    break
+            if done:
+                break
+    return out
+
+
+def box(x0, x1, z0, z1, col):
+    f = col if callable(col) else (lambda i, k: col)
+    return {(i, k): f(i, k) for i in range(x0, x1) for k in range(z0, z1) if f(i, k) is not None}
+
+
+def truck():
+    """12 studs long, faces +x. y = 0 is the top of the Technic chassis beams; the axle holes are at y = 10."""
+    a = [P("3895", BLACK, 0, 0, 30), P("3895", BLACK, 0, 0, -30)]
+    a += [P("3032", DGREY, 60, -8, 0), P("3032", DGREY, -60, -8, 0)]                                  # floor
+    # nose
+    a += [P("87087", RED, 110, -32, 30, Y270), P("87087", RED, 110, -32, -30, Y270), P("3004", RED, 110, -32, 0, Y90)]
+    a += [P("98138", 46, 128, -22, 30, FRONT), P("98138", 46, 128, -22, -30, FRONT)]                    # headlamps
+    a += [P("3010", RED, 90, -32, 0, Y90)]
+    a += [P("3020", GREY, 100, -40, 0, Y90), P("15068", RED, 100, -40, 20, Y270), P("15068", RED, 100, -40, -20, Y270)]
+    # cab
+    a += [P("3829c01", BLACK, 50, -16, 0, Y270)]
+    a += [P("3004", RED, 30, -32, 30), P("3004", RED, 30, -32, -30), P("3010", RED, 10, -32, 0, Y90)]
+    a += [P("3005", RED, 70, -32, 30), P("3005", RED, 70, -32, -30)]
+    a += [P("3023", WHITE, 30, -40, 30), P("3023", WHITE, 30, -40, -30), P("3710", WHITE, 10, -40, 0, Y90), P("3024", WHITE, 70, -40, 30), P("3024", WHITE, 70, -40, -30)]
+    a += [P("3823", CLEAR, 60, -88, 0, Y270)]
+    a += [P("3010", RED, 10, -64, 0, Y90), P("3010", RED, 10, -88, 0, Y90)]
+    a += [P("3031", RED, 40, -96, 0)]
+    a += [P("3069b", BLACK, 20, -104, 0, Y90), P("98138", 57, 20, -104, 30), P("98138", 57, 20, -104, -30)]   # light bar
+    # bed and crane
+    a += [P("3710", WHITE, -40, -16, 30), P("3710", WHITE, -40, -16, -30), P("3710", WHITE, -110, -16, 0, Y90)]
+    a += [P("3003", BLACK, -40, -32, 0), P("3003", YEL, -40, -56, 0), P("3003", YEL, -40, -80, 0)]
+    a += [P("3034", YEL, -100, -88, 0), P("3022", BLACK, -40, -96, 0)]
+    a += [P("3062b", BLACK, -170, -80, 10), P("3062b", BLACK, -170, -56, 10), P("6141", RED, -170, -32, 10)]     # the tow cable
+    wheels = []
+    for x in (80, -80):
+        w = [P("3707", BLACK, x, 10, 0, Y90)]
+        for s in (1, -1):
+            r = I if s > 0 else Y180
+            w += [P("55982", WHITE, x, 10, 62 * s, r), P("58090", BLACK, x, 10, 62 * s, r)]
+        wheels.append(w)
+    return [("truck", a), ("front axle", wheels[0]), ("back axle", wheels[1])]
+
+
+def animal(fur, dark, light, nose, tail, eye="14769p0p", mask=None):
+    """Feet on y = 0, faces +x. Links: body, head, tail 1-4, legs front right / front left / back right / back left."""
+    belly = lambda i, k: light if k in (-1, 0) else fur
+    stripe = lambda i, k: dark if i in (-4, -2, 0, 2) else fur
+    body = tile(box(-5, 4, -2, 2, fur), -80, PLATE) + tile(box(-5, 4, -2, 2, belly), -104, BRICK) + tile(box(-5, 4, -2, 2, fur), -128, BRICK, True)
+    body += tile(box(-5, 4, -2, 2, stripe), -152, BRICK) + tile(box(-4, 4, -1, 1, stripe), -160, PLATE)
+    eyes = {(7, k) for k in (-3, -2, 1, 2)}
+    face = lambda i, k: None if (i, k) in eyes else (mask or fur) if i == 7 else fur
+    top = lambda i, k: dark if k in (-1, 0) and i < 7 else fur
+    muzz = lambda i, k: None if i == 7 and k in (-1, 0) else light if i == 7 else fur
+    head = tile(box(4, 8, -3, 3, lambda i, k: light if i == 7 else fur), -128, BRICK) + tile(box(4, 8, -3, 3, muzz), -152, BRICK, True)
+    head += [P("87087", light, 150, -152, 10, Y270), P("87087", light, 150, -152, -10, Y270)]
+    head += tile(box(4, 8, -3, 3, face), -176, BRICK) + [P("87087", mask or fur, 150, -176, z, Y270) for z in (30, 50, -30, -50)]
+    head += tile(box(4, 8, -3, 3, top), -200, BRICK, True)
+    head += [P("3020", light, 168, -132, 0, (0, -1, 0, 0, 0, 1, -1, 0, 0)), P("3069b", nose, 176, -142, 0, FRONT), P("6141", light, 176, -122, 10, FRONT), P("6141", light, 176, -122, -10, FRONT)]
+    head += [P(eye, WHITE, 168, -176, 40, FRONT), P(eye, WHITE, 168, -176, -40, FRONT)]
+    for s in (1, -1):
+        head += [P("3004", fur, 110, -224, 40 * s, Y90), P("3044b", dark, 110, -248, 40 * s)]
+    tails = [[P("3941", tail[2 * i], -90, -152 - 48 * i - 24, 0), P("3941", tail[2 * i + 1], -90, -152 - 48 * i - 48, 0)] for i in range(4)]
+    tails[3].append(P("553", tail[7], -90, -152 - 48 * 4 - 24, 0))
+    legs = []
+    for x, z in ((50, 30), (50, -30), (-70, 30), (-70, -30)):
+        legs.append([P("3021", light, x + 10, -8, z), P("3003", light, x, -32, z), P("3003", fur, x, -56, z), P("3003", fur, x, -80, z)])
+    return [("body", body), ("head", head)] + [(f"tail {i + 1}", t) for i, t in enumerate(tails)] + [(n, l) for n, l in zip(("leg fr", "leg fl", "leg br", "leg bl"), legs)]
+
+
+def write(name, title, links, note):
+    lib = Library(DEFAULT_LIB)
+    body = [f"0 FILE {name}.mpd", f"0 {title}", f"0 Name: {name}.mpd", "0 Author: LEONIDAS viewer/toys.py (placed by code on the stud grid; not a verified build)"]
+    body += [f"1 16 0 0 0 1 0 0 0 1 0 0 0 1 link_{i}.ldr" for i in range(len(links))] + ["0 NOFILE"]
+    for i, (n, ls) in enumerate(links):
+        body += [f"0 FILE link_{i}.ldr", f"0 link {n}", f"0 Name: link_{i}.ldr"] + ls + ["0 NOFILE"]
+    for key, text in pack(lib, refs("\n".join(l for _, ls in links for l in ls))):
+        key = "parts/" + key if key.startswith("s/") else "p/" + key if key.startswith("48/") else key     # where three.js looks for them
+        body += [f"0 FILE {key}", text, "0 NOFILE"]
+    open(os.path.join(HERE, "data", name + ".mpd"), "w").write("\n".join(body) + "\n")
+    eye4 = [[1.0 if a == b else 0.0 for b in range(4)] for a in range(4)]
+    json.dump({"id": name, "title": title, "note": note, "links": [n for n, _ in links], "link_rest_T": {n: eye4 for n, _ in links}, "custom": [], "static": True,
+               "pieces": sum(len(l) for _, l in links)}, open(os.path.join(HERE, "data", name + ".json"), "w"), indent=1)
+    json.dump({"id": name, "title": title, "assemblies": []}, open(os.path.join(HERE, "data", name + ".steps.json"), "w"))
+    print(name, sum(len(l) for _, l in links), "parts")
+
+
+if __name__ == "__main__":
+    note = "Real LDraw parts on the stud grid. Not built by hand."
+    write("truck", "Little red tow truck", truck(), note)
+    subprocess.run([sys.executable, os.path.join(HERE, "steps.py"), "truck"], check=True)
+    write("cat", "Brick cat", animal(ORANGE, 484, WHITE, 13, [25, 484, 25, 484, 25, 484, 15, 15]), note)
+    write("raccoon", "Brick raccoon", animal(GREY, DGREY, WHITE, 0, [71, 0, 71, 0, 71, 0, 71, 0], mask=BLACK), note)
+    write("props", "Trees, flowers, a fence, a brick", [("pine", [P("3471", 2, 0, -8, 0)]), ("tree", [P("3470", 10, 0, -8, 0)]), ("small pine", [P("2435", 288, 0, -8, 0)]),
+          ("flowers", [P("4728", 14, 0, -24, 0)]), ("fence", [P("30055", 15, 0, -48, 0)]), ("brick", [P("3001", 16, 0, 0, 0)])], note)

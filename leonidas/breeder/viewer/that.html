@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Put That There</title>
+<meta name="claude:search" content="Put That There: a multiplayer LEGO building game played by pointing. Everybody can see where your brick goes except you, so somebody has to point: THAT, THERE. Real LDraw parts, a brick cat that chases fingers, a tow truck everybody steers by pointing, and then you smash it. Works alone with robots, on a phone, with a mouse, or with your real hand through the camera.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:ital,wght@0,900;1,900&family=Red+Hat+Text:ital,wght@0,700;1,500&display=swap" rel="stylesheet">
+<style>
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#0a0b16;color:#fff;font:16px/1.3 "Red Hat Text",system-ui,sans-serif;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+#stage{position:fixed;inset:0;touch-action:none;cursor:grab}
+#stage canvas{display:block;width:100%;height:100%}
+.ui{position:fixed;pointer-events:none;z-index:5}
+.big{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:900;text-shadow:0 .05em 0 #0b1020,0 0 .28em #0b1020aa;-webkit-text-stroke:.03em #0b1020;paint-order:stroke fill}
+#hud{left:0;right:0;top:0;padding:max(10px,env(safe-area-inset-top)) 12px 0;display:flex;align-items:flex-start;gap:8px}
+.rb{pointer-events:auto;width:42px;height:42px;border:0;border-radius:50%;background:#0b102066;color:#fff;display:grid;place-items:center;font:700 18px system-ui;text-decoration:none;cursor:pointer;touch-action:manipulation}
+body{cursor:none}.rb,button,a{cursor:pointer}
+.rb:focus-visible,.pill:focus-visible{outline:3px solid #ffcf00;outline-offset:2px}
+#sc{flex:1;text-align:center;line-height:1}
+#score{font-size:30px;font-variant-numeric:tabular-nums}
+#bar{height:6px;width:min(46vw,240px);margin:7px auto 0;border-radius:9px;background:#0b102077;overflow:hidden}
+#bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#ffcf00,#ff6a00)}
+#streak{font-size:17px;color:#ffcf00;margin-top:5px;height:20px}
+.cartoon{width:42px;height:42px;border-radius:50%;background:#c9e8a0;display:grid;place-items:center;transition:transform .2s}
+.cartoon svg{width:86%;height:86%}.cartoon.pop{transform:scale(1.3)}
+#call{left:0;right:0;top:15%;text-align:center;font-size:clamp(44px,14.5vw,104px);line-height:.95;letter-spacing:-.02em;padding:0 10px}
+#call.go{animation:slam .38s cubic-bezier(.2,1.5,.4,1)}
+#call .sw{display:inline-block;width:.62em;height:.62em;border-radius:.14em;border:.05em solid #0b1020;margin-right:.18em;vertical-align:-.02em}
+#call.mid{font-size:clamp(34px,10.5vw,80px)}
+.tag{position:fixed;left:0;top:0;z-index:4;pointer-events:none;font-size:clamp(22px,6.4vw,40px);opacity:0;will-change:transform;white-space:nowrap}
+#tHere{color:#ffcf00;font-size:clamp(40px,13vw,92px)}
+#tPts{color:#9dffb0;font-size:clamp(20px,5.6vw,34px)}
+#think{left:50%;bottom:max(76px,calc(env(safe-area-inset-bottom) + 70px));transform:translateX(-50%);width:max-content;max-width:calc(100vw - 148px);text-align:center;font:italic 500 clamp(17px,4.7vw,23px)/1.28 "Red Hat Text",sans-serif;background:#0b1020b8;border-radius:20px;padding:9px 18px;transition:opacity .3s;text-wrap:balance}
+#hint{left:0;right:0;bottom:max(34px,calc(env(safe-area-inset-bottom) + 28px));text-align:center;font:700 14px "Red Hat Text",sans-serif;text-shadow:0 1px 4px #000a,0 0 2px #000}
+#fine{left:0;right:0;bottom:4px;text-align:center;font-size:9px;opacity:.62;text-shadow:0 1px 2px #000}
+#end{left:0;right:0;bottom:max(64px,calc(env(safe-area-inset-bottom) + 58px));display:flex;justify-content:center;gap:7px;padding:0 6px}
+.pill{pointer-events:auto;min-height:50px;padding:0 clamp(10px,3vw,18px);border-radius:99px;background:#fff;color:#0b1020;font:700 clamp(14px,4vw,17px) "Red Hat Text",sans-serif;text-decoration:none;display:flex;align-items:center;white-space:nowrap;box-shadow:0 4px 0 #0004}
+.pill.hot{background:#ffcf00}
+.lid{position:fixed;left:-10%;right:-10%;height:56%;background:#05060d;z-index:3;pointer-events:none}
+#lidT{top:0;border-radius:0 0 50% 50%/0 0 22% 22%}#lidB{bottom:0;border-radius:50% 50% 0 0/22% 22% 0 0}
+#rush{inset:0;z-index:2;opacity:0;background:repeating-conic-gradient(from 0deg at 50% 46%,#fff0 0 3deg,#ffffff66 3.4deg 3.9deg,#fff0 4.4deg 9deg);-webkit-mask:radial-gradient(circle at 50% 46%,#0000 34%,#000 88%);mask:radial-gradient(circle at 50% 46%,#0000 34%,#000 88%)}
+#hit{inset:0;z-index:2;opacity:0;box-shadow:inset 0 0 120px 30px #ff2d2d}
+#chips{left:0;right:0;top:max(84px,calc(env(safe-area-inset-top) + 76px));display:flex;flex-wrap:wrap;justify-content:center;gap:5px;padding:0 10px}
+.chip{border-radius:99px;padding:2px 9px;font:700 13px/1.45 "Red Hat Text",sans-serif;color:#0b1020;font-variant-numeric:tabular-nums}.chip.me{outline:2px solid #fff}
+body.party #call{top:max(21%,130px)}
+.tag.who{font-size:clamp(15px,4.2vw,24px)}
+.pop{position:fixed;z-index:4;pointer-events:none;font-size:clamp(20px,6vw,44px);transform:translate(-50%,-50%);animation:pop 1s ease-out forwards;white-space:nowrap}
+.side{pointer-events:auto;bottom:max(62px,calc(env(safe-area-inset-bottom) + 56px));width:62px;border:0;background:none;color:#fff;font:700 11.5px/1.15 "Red Hat Text",sans-serif;text-shadow:0 1px 3px #000c;padding:0;cursor:pointer;touch-action:manipulation;text-align:center}
+.side i{display:grid;place-items:center;width:52px;height:52px;margin:0 auto 4px;border-radius:50%;background:#0b102080;font:normal 26px system-ui;transition:transform .15s}.side:active i{transform:scale(.9)}.side.on i{background:#ffcf00}
+.side:focus-visible{outline:3px solid #ffcf00;outline-offset:3px;border-radius:12px}
+#bFriends{left:8px}#bHand{right:8px}
+#qr{left:50%;top:50%;transform:translate(-50%,-50%);z-index:7;pointer-events:auto;background:#fff;color:#0b1020;border-radius:22px;padding:14px 14px 12px;width:min(66vw,270px);text-align:center;font:700 17px/1.2 "Red Hat Text",sans-serif;box-shadow:0 14px 50px #000a}
+#qr svg{display:block;width:100%}#qr button{border:0;border-radius:99px;background:#ffcf00;color:#0b1020;font:700 15px "Red Hat Text",sans-serif;min-height:44px;padding:0 18px;margin-top:9px;cursor:pointer}
+#qr #qrX{position:absolute;right:-12px;top:-12px;margin:0;width:44px;padding:0;background:#0b1020;color:#fff}
+@media(min-width:800px){#qr{left:auto;right:20px;top:96px;transform:none;width:240px}#camPic{width:220px}}
+#camBox{left:8px;bottom:max(142px,calc(env(safe-area-inset-bottom) + 136px));text-align:center;font:700 12px "Red Hat Text",sans-serif;text-shadow:0 1px 3px #000}
+#camPic{display:block;width:112px;aspect-ratio:4/3;border-radius:14px;background:#0b102066}
+body.ended .side{display:none}
+@keyframes pop{0%{transform:translate(-50%,-50%) scale(1.9);opacity:0}16%{transform:translate(-50%,-50%);opacity:1}70%{opacity:1}100%{transform:translate(-50%,-130%);opacity:0}}
+@keyframes slam{0%{transform:scale(2.6);opacity:0}100%{transform:none}}
+
+#phrase{left:0;right:0;top:max(92px,calc(env(safe-area-inset-top) + 84px));text-align:center;font-size:clamp(25px,7.4vw,46px);letter-spacing:-.01em;transition:opacity .25s;line-height:1}
+#phrase span{display:inline-block;margin:0 .14em;color:#fff;opacity:.28;transition:transform .16s,opacity .16s}#phrase span.on{opacity:1;transform:scale(1.12)}
+#chips{top:max(56px,calc(env(safe-area-inset-top) + 48px))}
+#call{top:24%}
+#plus{left:0;right:0;top:max(142px,20%);text-align:center;font-size:30px;color:#ffe14a;opacity:0}#plus.go{animation:plus 1.2s ease-out}
+@keyframes plus{0%{opacity:0;transform:scale(1.8)}15%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0;transform:translateY(-22px)}}
+.pop.xl{font-size:clamp(30px,9vw,66px)}.pop.sm{font-size:19px}
+.need{position:fixed;left:0;top:0;z-index:4;pointer-events:none;border-radius:99px;padding:4px 11px;color:#0b1020;font:700 14px/1.2 "Red Hat Text",sans-serif;white-space:nowrap;box-shadow:0 2px 0 #0005}
+.need::after{content:"";position:absolute;left:50%;top:100%;border:6px solid #0000;border-top-color:inherit;margin-left:-6px}
+#hint{font-size:clamp(15px,4.1vw,18px);bottom:max(26px,calc(env(safe-area-inset-bottom) + 20px));padding:0 84px;text-wrap:balance}
+#hint b{display:inline-block;background:#0b1020d9;color:#fff;border-radius:14px;padding:7px 14px;font-weight:700;text-shadow:none}#hint b[hidden]{display:none}
+#bHand{width:74px}
+</style>
+</head>
+<body>
+<div id="stage" role="application" aria-label="A LEGO yard. Point at things for the other players, grab your own brick, and put it where they point."></div>
+<div class="ui" id="hud"><a class="rb" href="index.html" aria-label="All machines">←</a><div id="sc"><div id="bar" style="margin-top:14px"><i></i></div></div><button class="rb" id="mute" aria-label="Sound on or off">🔊</button></div>
+<div class="ui" id="chips"></div>
+<div class="ui big" id="phrase" style="opacity:0" aria-hidden="true"><span id="w1">PUT</span><span id="w2">THAT</span><span id="w3">THERE</span></div>
+<div class="ui big" id="call" aria-live="polite"></div><div class="ui big" id="plus"></div>
+<button class="ui side" id="bFriends"><i>👋</i><span>friends</span></button><button class="ui side" id="bHand" aria-pressed="false"><i>☝️</i><span>use my real hand</span></button>
+<div class="ui" id="qr" hidden><div id="qrImg"></div><div id="qrTxt"></div><button id="qrShare">send the link</button><button id="qrX" aria-label="Close">✕</button></div>
+<div class="ui" id="camBox" hidden><canvas id="camPic" width="160" height="120" aria-hidden="true"></canvas><span id="camTxt"></span><br><small>the picture stays on this device</small></div>
+<div class="ui" id="hint" aria-live="polite"><b></b></div>
+<div class="ui" id="fine">LDraw parts (CC BY 2.0) · three.js (MIT) · LEGO is a trademark of the LEGO Group, which has no part in this page</div>
+<script type="importmap">{"imports":{"three":"./lib/three/three.module.min.js","three/addons/":"./lib/three/addons/"}}</script>
+<script type="module" src="that.js"></script>
+</body>
+</html>
