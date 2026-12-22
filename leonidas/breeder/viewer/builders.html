@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Builders: a language game</title>
+<meta name="claude:search" content="The Builders: a two to four player language game after Wittgenstein's Philosophical Investigations §2. One player is the builder and may only call out words (block, pillar, slab, beam); the others fetch the stones. Later rounds add number words, colour samples, 'this' and 'there', and reports. Together you build a smiling face. Play on one phone or join by QR code.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;900&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+[hidden]{display:none!important}
+:root{color-scheme:light;--bg:#fff;--soft:#f2f4f8;--ink:#141a26;--mute:#5a6478;--line:#e3e7ef;--blue:#0a5cd6;--yellow:#ffcf00;--red:#e3000b;--green:#13a05a;--sand:#ddd5b4;--sandInk:#3d3522}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.4 "Red Hat Text",system-ui,sans-serif;overflow:hidden;overscroll-behavior:none}
+button,a.btn{font:700 16px "Red Hat Text",system-ui,sans-serif;min-height:44px;border-radius:14px;border:0;cursor:pointer;color:inherit;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 16px;background:var(--soft);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button:disabled{opacity:.38;cursor:default}
+button:not(:disabled):active{transform:translateY(2px) scale(.98)}
+.primary,a.btn.primary{background:var(--yellow);color:#141a26}.blue{background:var(--blue);color:#fff}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;margin:0}
+.note{font-size:14px;color:var(--mute);margin:0}.note:empty{display:none}
+.ava{width:44px;height:44px;border-radius:50%;border:5px solid currentColor;background:#fff;display:grid;place-items:center;flex:none;font:900 15px "Red Hat Display",sans-serif}
+.ava span{color:#141a26}.ava.sm{width:30px;height:30px;border-width:4px;font-size:10px}
+.ava.on{box-shadow:0 0 0 3px var(--yellow)}
+/* ---------- full-screen screens */
+.scr{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;gap:clamp(10px,2.2vh,20px);padding:max(14px,env(safe-area-inset-top)) clamp(16px,5vw,40px) max(14px,env(safe-area-inset-bottom));text-align:center;overflow:hidden}
+#intro{background:var(--sand);justify-content:center}
+.back{position:absolute;left:14px;top:max(14px,env(safe-area-inset-top));width:44px;height:44px;border-radius:50%;padding:0;background:#fff8}
+.big{font:900 clamp(34px,9.5vw,60px)/1 "Red Hat Display",sans-serif;color:var(--sandInk)}
+.lead{font-size:clamp(16px,4.3vw,20px);margin:0;max-width:32ch;color:#6b6247}
+.fine{font-size:11.5px;color:#8a8064;margin:0;max-width:62ch}
+.heroWrap{position:relative;width:min(70vw,34vh,300px);flex:none}
+.heroWrap svg{display:block;width:100%;height:auto}
+.bubble{position:absolute;left:50%;top:-6px;transform:translate(-50%,-100%);background:#fff;border-radius:14px;padding:4px 14px;font:900 clamp(18px,5vw,26px) "Red Hat Display",sans-serif;box-shadow:0 3px 0 #0002;white-space:nowrap}
+.bubble::after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-8px;border:8px solid transparent;border-top-color:#fff;border-bottom:0}
+.bubble.pop{animation:pop .3s}
+.two{display:flex;flex-direction:column;gap:12px;width:100%;max-width:440px}
+@media (min-width:700px){.two{flex-direction:row;max-width:680px}}
+.mega{flex:none;width:100%;max-width:440px;min-height:clamp(60px,9.5vh,92px);border-radius:22px;flex-direction:column;gap:2px;box-shadow:0 5px 0 #0002}
+.mega b{font:900 clamp(21px,5.8vw,27px)/1.1 "Red Hat Display",sans-serif}.mega small{font:500 14px "Red Hat Text",sans-serif;opacity:.85}
+.link{background:none;color:#0a4fb8;font-size:17px}
+.bar{display:flex;align-items:center;gap:12px;width:100%}
+.bar h2{font:900 clamp(22px,6vw,30px)/1.1 "Red Hat Display",sans-serif;text-align:left;flex:1}
+.round{width:48px;height:48px;border-radius:50%;padding:0;flex:none}
+.digits{display:flex;gap:8px}
+.digits i{width:clamp(40px,12vw,58px);height:clamp(54px,15vw,72px);border-radius:14px;background:var(--soft);display:grid;place-items:center;font:900 clamp(28px,8vw,40px) "Red Hat Display",sans-serif;font-style:normal;border:3px solid transparent}
+.digits i.on{border-color:var(--blue);animation:pop .25s}.digits.bad{animation:shake .4s}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;max-width:340px;flex:1;min-height:0;max-height:360px}
+.keys button{font:900 clamp(22px,6vw,30px) "Red Hat Display",sans-serif;border-radius:18px;min-height:0;height:100%;box-shadow:0 4px 0 #0002}
+.share{display:flex;flex-direction:column;gap:8px;align-items:center}
+.qr{background:#fff;border-radius:16px;padding:8px;width:clamp(120px,24vh,190px);aspect-ratio:1;flex:none;box-shadow:0 3px 12px #0002}
+.qr svg{display:block;width:100%;height:100%}.qr:empty{display:none}
+.pin6{display:flex;gap:4px}
+.pin6 i{font:900 clamp(26px,7.5vw,38px)/1 "Red Hat Display",sans-serif;font-style:normal;background:var(--blue);color:#fff;border-radius:10px;padding:8px 0;width:clamp(30px,8.5vw,44px);text-align:center}
+.pin6 i:nth-child(3){margin-right:8px}
+.crewbig{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;max-width:520px}
+.crewbig .seat{display:flex;flex-direction:column;align-items:center;gap:4px}
+.crewbig .ava{width:clamp(52px,15vw,76px);height:clamp(52px,15vw,76px);border-width:clamp(6px,1.7vw,8px);font-size:clamp(18px,5vw,26px)}
+.crewbig .empty .ava{border-style:dashed;opacity:.35}.crewbig .new .ava{animation:pop .5s cubic-bezier(.3,1.8,.5,1)}
+.crewbig .nm{font:700 13px/1.15 "Red Hat Display",sans-serif}.crewbig .role{font-size:12px;color:var(--mute)}
+.seg{display:flex;background:var(--soft);border-radius:999px;padding:4px;gap:4px}
+.seg button{border-radius:999px;background:none;min-height:40px;font-size:15px}.seg button[aria-pressed=true]{background:#fff;box-shadow:0 1px 4px #0003}
+.count{display:flex;align-items:center;gap:10px;font:700 17px "Red Hat Display",sans-serif}
+.count button{width:52px;height:52px;border-radius:50%;font:900 21px "Red Hat Display",sans-serif;padding:0}
+.count button[aria-pressed=true]{background:var(--blue);color:#fff}
+.spacer{flex:1}
+/* ---------- the game */
+#play{position:fixed;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) minmax(0,1.05fr);background:var(--bg);padding-top:env(safe-area-inset-top)}
+@media (min-width:860px) and (min-aspect-ratio:5/4){#play{grid-template-rows:auto minmax(0,1fr);grid-template-columns:1.1fr 1fr}#top{grid-column:1/-1}}
+#top{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line)}
+#top .ttl{flex:1;line-height:1.15;overflow:hidden}#top .ttl b{font:900 clamp(14px,4vw,17px) "Red Hat Display",sans-serif;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#top .ttl small{color:var(--mute);font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#stars{font:900 15px "Red Hat Display",sans-serif;white-space:nowrap;color:#b07a00}
+.cartoon{width:38px;height:38px;border-radius:50%;background:#c9e8a0;display:grid;place-items:center;flex:none;transition:background .4s,transform .3s}
+.cartoon svg{width:86%;height:86%}.cartoon.pop{transform:scale(1.35)}
+#crew{display:flex;gap:4px}
+#siteBox{position:relative;background:#6da878;display:grid;place-items:center;min-height:0;overflow:hidden}
+#site{width:100%;height:100%;display:block}
+#needCard{position:absolute;left:8px;top:8px;background:#fff;border-radius:14px;padding:6px 10px;display:flex;align-items:center;gap:6px;font:700 13px "Red Hat Text",sans-serif;box-shadow:0 2px 0 #0002;max-width:60%}
+#needCard svg{width:84px;height:40px;flex:none}
+#needCard b{font:900 20px "Red Hat Display",sans-serif}
+#panel{display:flex;flex-direction:column;gap:8px;padding:10px 12px max(10px,env(safe-area-inset-bottom));min-height:0;overflow:hidden;border-top:1px solid var(--line)}
+#who{display:flex;align-items:center;gap:8px;font:700 14px "Red Hat Text",sans-serif;color:var(--mute)}
+#heard{font:900 clamp(30px,9vw,52px)/1 "Red Hat Display",sans-serif;display:flex;align-items:center;justify-content:center;gap:12px;min-height:1.15em;text-align:center}
+#heard.pop{animation:pop .35s}
+#heard .sw{width:1em;height:1em;border-radius:8px;border:3px solid #0002;flex:none}
+#msg{text-align:center;font:700 16px "Red Hat Text",sans-serif;min-height:1.4em}
+#msg.ok{color:var(--green)}#msg.no{color:var(--red)}
+.grid{display:grid;gap:8px;flex:1;min-height:0}
+.grid.g4{grid-template-columns:repeat(4,1fr)}.grid.g2{grid-template-columns:repeat(2,1fr)}.grid.g3{grid-template-columns:repeat(3,1fr)}.grid.g6{grid-template-columns:repeat(6,1fr)}
+.grid button{min-height:0;height:100%;padding:4px;border-radius:16px;flex-direction:column;gap:0;box-shadow:0 4px 0 #0002;background:var(--soft);font:900 clamp(13px,3.6vw,18px) "Red Hat Display",sans-serif;position:relative}
+.grid button svg{flex:1;min-height:0;width:100%;max-height:96px}
+.grid button.glow{outline:5px solid var(--yellow);animation:throb .7s infinite alternate}
+.grid button.sel{outline:5px solid var(--blue)}
+.grid button .cnt{position:absolute;right:6px;top:4px;background:var(--blue);color:#fff;border-radius:999px;min-width:26px;height:26px;display:grid;place-items:center;font-size:15px}
+.rowb{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
+.chip{min-width:48px;min-height:48px;border-radius:50%;padding:0;font:900 20px "Red Hat Display",sans-serif;border:4px solid transparent}
+.chip[aria-pressed=true]{border-color:var(--ink)}
+.wide{width:100%;min-height:54px;font-size:18px;border-radius:16px}
+/* stones */
+.ghost{fill:#fff3;stroke:#fff;stroke-width:1.8;stroke-dasharray:4 3;animation:blink 1s steps(2) infinite}
+.slot{fill:#fff6;stroke:#fff;stroke-width:1.4;stroke-dasharray:3 3;cursor:pointer}
+.slot.aim{fill:var(--yellow);animation:throb .5s infinite alternate}
+.st.in{animation:sdrop .45s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes sdrop{0%{transform:translateY(-90px);opacity:0}40%{opacity:1}100%{transform:none}}
+@keyframes blink{50%{opacity:.25}}
+@keyframes throb{to{outline-color:#ff9d00;filter:brightness(1.12)}}
+@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.12);opacity:1}100%{transform:none}}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+.shake{animation:shake .4s}
+/* cards over the game */
+#over{position:fixed;inset:0;background:#141a26b0;display:grid;place-items:center;z-index:5;padding:16px}
+#overBox{background:#fff;border-radius:26px;padding:20px;max-width:440px;width:100%;display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center;animation:pop .3s;max-height:100%;overflow:auto}
+#overBox h2{font:900 clamp(24px,6.5vw,32px)/1.1 "Red Hat Display",sans-serif}
+#overBox .sec{font:700 13px "Red Hat Text",sans-serif;color:var(--blue);letter-spacing:.06em;text-transform:uppercase}
+#overBox p{margin:0;font-size:17px;max-width:30ch}
+#overBox .thought{font-style:italic;color:var(--mute);font-size:15px}
+#overBox .starsBig{font-size:44px;letter-spacing:6px;line-height:1}
+#overBox .lesson{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;width:100%}
+#overBox .lesson button{flex-direction:column;min-height:96px;border-radius:18px;font:900 18px "Red Hat Display",sans-serif;gap:0}
+#overBox .lesson button svg{width:64px;height:54px}
+#overBox .lesson button.done{background:#dff5e6}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:6}
+#mute{width:40px;height:40px;border-radius:50%;padding:0;flex:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div id="intro" class="scr">
+  <a class="btn back" href="index.html" aria-label="All builds">←</a>
+  <div class="heroWrap" aria-hidden="true"><div class="bubble" id="heroSay">SLAB!</div><svg id="heroSite" viewBox="0 55 200 125"></svg></div>
+  <h1 class="big">The Builders</h1>
+  <p class="lead">One of you is the builder and may only <b>call out words</b>. The others fetch the stones. Together you build a smile.</p>
+  <div class="two">
+    <button class="mega blue" id="goStart"><b>Start a game</b><small>Get a code for your friends</small></button>
+    <button class="mega primary" id="goJoin"><b>Join a game</b><small>Scan or type the code</small></button>
+  </div>
+  <button class="link" id="goLocal">One phone? Pass it round →</button>
+  <p class="fine">After the builders’ language-game in Wittgenstein’s <i>Philosophical Investigations</i>, §2 and what follows. LEGO is a trademark of the LEGO Group, which has no part in this page.</p>
+</div>
+
+<div id="join" class="scr" hidden>
+  <div class="bar"><button class="round" data-back aria-label="Back">←</button><h2>Join a game</h2></div>
+  <p class="note">Type the game code</p>
+  <div class="digits" id="digits" aria-live="polite"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <p class="note" id="joinErr" role="alert"></p>
+  <div class="keys" id="keys"></div>
+  <p class="note">Or point your phone camera at the game’s QR code.</p>
+</div>
+
+<div id="party" class="scr" hidden>
+  <div class="bar"><button class="round" id="leaveBtn" aria-label="Leave">←</button><h2 id="partyT">The Builders</h2></div>
+  <div class="share" id="shareBox"><div class="qr" id="qr"></div><div class="pin6" id="pinShow" aria-label="Game code"></div><button class="primary" id="shareBtn" style="border-radius:999px">Send the link</button></div>
+  <div class="count" id="countRow" hidden><span>Players</span><button data-n="2" aria-pressed="true">2</button><button data-n="3">3</button><button data-n="4">4</button></div>
+  <div class="crewbig" id="seats"></div>
+  <div class="seg" id="wordsSeg" role="group" aria-label="Which words"><button data-w="classic" aria-pressed="true">Block · Pillar · Slab · Beam</button><button data-w="tribe" aria-pressed="false">Secret words</button></div>
+  <p class="note" id="partyMsg" aria-live="polite"></p>
+  <p class="note" id="netNote"></p>
+  <div class="spacer"></div>
+  <button class="mega primary" id="goBtn"><b>Let’s build!</b></button>
+</div>
+
+<div id="play" hidden>
+  <div id="top">
+    <a class="btn round" href="builders.html" id="quit" aria-label="Leave" style="width:40px;height:40px">←</a>
+    <div class="ttl"><b id="ttl">The Builders</b><small id="sub"></small></div>
+    <span id="stars" aria-label="Stars"></span>
+    <span class="cartoon" id="teamFace" title="Our smile grows as we build" aria-hidden="true"></span>
+    <div id="crew"></div>
+    <button id="mute" aria-label="Sound on or off">🔊</button>
+  </div>
+  <div id="siteBox"><svg id="site" viewBox="-4 -6 208 226" role="img" aria-label="The building site"></svg><div id="needCard" hidden></div></div>
+  <div id="panel">
+    <div id="who"></div>
+    <div id="heard" aria-live="assertive"></div>
+    <div id="msg" aria-live="polite"></div>
+    <div class="rowb" id="mods"></div>
+    <div class="grid" id="grid"></div>
+    <div class="rowb" id="acts"></div>
+  </div>
+</div>
+<div id="over" hidden><div id="overBox"></div></div>
+<canvas id="confetti" hidden></canvas>
+<script type="module" src="builders.js"></script>
+</body>
+</html>

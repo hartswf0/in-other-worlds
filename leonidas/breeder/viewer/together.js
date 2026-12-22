@@ -1,5 +1,6 @@
 import qrcode from './lib/qrcode/qrcode.mjs';
 import {faceMarkup, setMouth, smallFace, brickSmile, BRICK_CSS} from './face.js';
+import {myId, timeout, roomP, RoomNet, BCNet, PeerNet} from './net.js';
 // together.js: Build Together (shared build, split into bags and sub-assemblies) and the builders' game
 // (Wittgenstein, Philosophical Investigations §2), for 1 to 4 builders.
 // Transport, in order: the Claude artifact "room" (everyone who has the page open in the Claude app),
@@ -11,7 +12,6 @@ import {THREE, loadKit, pages, stateAt, arrange, asmBox, modelBox, Stage, animat
 const $ = id => document.getElementById(id);
 const SEATS = [{c: '#e3000b', n: 'Red'}, {c: '#0a5cd6', n: 'Blue'}, {c: '#ffcf00', n: 'Yellow'}, {c: '#13a05a', n: 'Green'}];
 const WORDS = ['BRICK', 'PLATE', 'TILE', 'SLOPE', 'AXLE', 'GEAR', 'BEAM', 'PIN', 'WHEEL', 'MOTOR', 'HUB', 'PART'];
-const myId = Math.random().toString(36).slice(2, 10);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const str = (s, n) => typeof s === 'string' ? s.replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff]/g, '').trim().slice(0, n) : '';
 const int = (v, lo, hi) => Number.isInteger(v) && v >= lo && v <= hi ? v : null;
@@ -33,100 +33,9 @@ const buildsReady = fetch('data/builds.json').then(r => r.json()).then(b => {
   return b;
 }).catch(() => []);
 
-// ---------------------------------------------------------------- transports
-// The room capability may resolve late or to null: never block on it.
+// ---------------------------------------------------------------- transports (see net.js)
 let roomNS = null;
-const roomP = (async () => { try { return window.claude?.use ? await window.claude.use('room') : null; } catch { return null; } })();
 roomP.then(r => { roomNS = r; if (r && !$('join').hidden) listParties(); });
-const timeout = (p, ms) => Promise.race([p, new Promise(ok => setTimeout(() => ok(null), ms))]);
-
-class RoomNet {
-  constructor(nr, onPeers) {
-    this.kind = 'room'; this.nr = nr;
-    this.off = nr.onPeers(ch => onPeers(ch.peers.filter(p => p.kind !== 'agent').map(p => ({id: p.peer, me: p.isMe && p.sameTab, presence: p.presence}))), () => {});
-  }
-  set(obj) { this.nr.presence(obj).catch(() => {}); }
-  leave() { try { this.off(); this.nr.leave(); } catch {} }
-}
-class BCNet {
-  constructor(pin, onPeers) {
-    this.kind = 'bc'; this.cb = onPeers; this.peers = new Map(); this.mine = {};
-    this.ch = new BroadcastChannel('bt-' + pin);
-    this.ch.onmessage = e => {
-      const m = e.data; if (!m || typeof m.id !== 'string' || m.id === myId) return;
-      const known = this.peers.has(m.id);
-      if (m.bye) this.peers.delete(m.id); else this.peers.set(m.id, {p: m.p, t: Date.now()});
-      if (!known && !m.bye) this.post();   // a newcomer: tell them who we are now
-      this.emit();
-    };
-    this.iv = setInterval(() => {
-      this.post(); let gone = false;
-      for (const [id, v] of this.peers) if (Date.now() - v.t > 6000) { this.peers.delete(id); gone = true; }
-      if (gone) this.emit();
-    }, 2000);
-    this.bye = () => this.ch.postMessage({id: myId, bye: 1});
-    addEventListener('pagehide', this.bye);
-  }
-  set(obj) { this.mine = obj; this.post(); this.emit(); }
-  post() { this.ch.postMessage({id: myId, p: this.mine}); }
-  emit() { this.cb([{id: myId, me: true, presence: this.mine}, ...[...this.peers].map(([id, v]) => ({id, me: false, presence: v.p}))]); }
-  leave() { this.bye(); clearInterval(this.iv); removeEventListener('pagehide', this.bye); this.ch.close(); }
-}
-
-
-// PeerJS: phones find each other through the free PeerJS server, then talk directly (WebRTC). The host's
-// browser is the hub: it relays everyone's presence. ?peer=host:port points at another PeerJS server (tests).
-let peerLib = null;
-function loadPeer() {
-  if (window.Peer) return Promise.resolve(true);
-  return peerLib ||= new Promise(ok => { const s = document.createElement('script'); s.src = 'lib/peerjs/peerjs.min.js'; s.onload = () => ok(!!window.Peer); s.onerror = () => ok(false); document.head.append(s); });
-}
-function peerOpts() { const q = new URLSearchParams(location.search).get('peer'); if (q) { const [h, p] = q.split(':'); return {host: h, port: +p || 9000, path: '/', secure: false, debug: 0}; } return {debug: 0}; }
-const HUB = pin => 'gumball-bt-' + pin;
-class PeerNet {
-  static async open(pin, host) {
-    if (!await loadPeer()) return null;
-    return new Promise(ok => {
-      let done = false; const fin = v => { if (!done) { done = true; ok(v); } };
-      let pe; try { pe = host ? new Peer(HUB(pin), peerOpts()) : new Peer(peerOpts()); } catch { return fin(null); }
-      const t = setTimeout(() => { try { pe.destroy(); } catch {} fin(null); }, 8000);
-      pe.on('open', () => { clearTimeout(t); fin(new PeerNet(pe, pin, host)); });
-      pe.on('error', e => { if (!done) { clearTimeout(t); try { pe.destroy(); } catch {} fin(e && e.type === 'unavailable-id' ? 'taken' : null); } });
-    });
-  }
-  constructor(pe, pin, host) {
-    this.kind = 'peer'; this.pe = pe; this.host = host; this.mine = {}; this.peers = new Map(); this.conns = new Set(); this.cb = null; this.list = [];
-    if (host) {
-      pe.on('connection', c => {
-        c.on('open', () => { this.conns.add(c); this.push(); });
-        c.on('data', m => { if (m && typeof m.id === 'string' && m.id.length < 40 && m.p && typeof m.p === 'object') { this.peers.set(m.id, {p: m.p, c}); this.push(); } });
-        c.on('close', () => { this.conns.delete(c); for (const [id, v] of this.peers) if (v.c === c) this.peers.delete(id); this.push(); });
-      });
-      this.iv = setInterval(() => this.push(), 2500);
-    } else {
-      this.pin = pin; this.dial();
-      pe.on('error', e => { if (e && e.type === 'peer-unavailable') { this.nohost = !this.everHost; this.emit(); } });
-      // keep trying: the host may be reloading, or a phone may have slept
-      this.iv = setInterval(() => { if (this.c && this.c.open) this.send(); else if (Date.now() - this.dialed > 4000) this.dial(); }, 3000);
-    }
-    pe.on('disconnected', () => { if (!this.gone) try { pe.reconnect(); } catch {} });
-  }
-  dial() {
-    if (this.pe.disconnected) { try { this.pe.reconnect(); } catch {} }
-    this.dialed = Date.now();
-    try { if (this.c) this.c.close(); } catch {}
-    const c = this.c = this.pe.connect(HUB(this.pin), {reliable: true});
-    c.on('open', () => { this.everHost = true; this.nohost = false; this.send(); });
-    c.on('data', m => { if (c === this.c && m && Array.isArray(m.list)) { this.list = m.list.slice(0, 8); this.emit(); } });
-    c.on('close', () => { if (c === this.c) { this.list = []; this.emit(); } });
-  }
-  on(cb) { this.cb = cb; }
-  set(obj) { this.mine = obj; if (this.host) this.push(); else { this.send(); this.emit(); } }
-  send() { if (this.c && this.c.open) this.c.send({id: myId, p: this.mine}); }
-  push() { const list = [{id: myId, p: this.mine}, ...[...this.peers].map(([id, v]) => ({id, p: v.p}))]; for (const c of this.conns) if (c.open) c.send({list}); this.list = list; this.emit(); }
-  emit() { if (!this.cb) return; this.cb([{id: myId, me: true, presence: this.mine}, ...this.list.filter(x => x && x.id !== myId).map(x => ({id: String(x.id), me: false, presence: x.p}))]); }
-  leave() { this.gone = true; clearInterval(this.iv); try { this.pe.destroy(); } catch {} }
-}
 
 // ---------------------------------------------------------------- shared state
 let mine = {};                            // my presence (network play)
