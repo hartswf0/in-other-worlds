@@ -319,7 +319,8 @@ def main(ids):
         text = "\n".join(head) + ("\n" if head else "")
         for nm, body in secs:
             text += f"0 FILE {nm}\n" + "\n".join(new_secs.get(nm, body)) + "\n"
-        open(mpd, "w").write(text)
+        for f in (mpd, mpd + ".txt"):   # the same file twice: GitHub Pages compresses .txt but not .mpd
+            open(f, "w").write(text)
         print(json.dumps({"id": bid, "assemblies": [(a["name"], a["parts"], len(a["steps"]), a.get("merge", {}).get("before_step"))
                                                     for a in asm], "bags": len(bags), "steps": out["steps_total"]}))
 

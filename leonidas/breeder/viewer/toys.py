@@ -238,7 +238,8 @@ def write(name, title, links, note, **more):
     for key, text in pack(lib, refs("\n".join(l for _, ls in links for l in ls))):
         key = "parts/" + key if key.startswith("s/") else "p/" + key if key.startswith("48/") else key     # where three.js looks for them
         body += [f"0 FILE {key}", text, "0 NOFILE"]
-    open(os.path.join(HERE, "data", name + ".mpd"), "w").write("\n".join(body) + "\n")
+    for ext in (".mpd", ".mpd.txt"):   # the same file twice: GitHub Pages compresses .txt but not .mpd
+        open(os.path.join(HERE, "data", name + ext), "w").write("\n".join(body) + "\n")
     eye4 = [[1.0 if a == b else 0.0 for b in range(4)] for a in range(4)]
     json.dump({"id": name, "title": title, "note": note, "links": [n for n, _ in links], "link_rest_T": {n: eye4 for n, _ in links}, "custom": [], "static": True,
                "pieces": sum(len(l) for _, l in links), **more}, open(os.path.join(HERE, "data", name + ".json"), "w"), indent=1)

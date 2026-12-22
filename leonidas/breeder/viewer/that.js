@@ -27,7 +27,8 @@ const S = new THREE.Scene(), R = new THREE.WebGLRenderer({antialias: true, prese
 const cam = new THREE.PerspectiveCamera(46, 1, .5, 900); let aspect = 1; const size = () => { R.setSize(innerWidth, innerHeight, false); aspect = cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); }; size(); addEventListener('resize', size);
 hintEl.textContent = 'Loading the bricks…'; if (UPB) document.title = 'Up Back: Put That There';
 const sky = makeSky(S, true), YARD = await makeYard(S, {lite: small, up: UPB}), eyes = new Eyes(S, 60), sparks = new Sparks(S, 220), bits = new Bits(S), band = new Band(); let cat = await BrickCat.make(S, 'cat');
-const BUILDS = await fetch('data/builds.json').then(r => r.json()).catch(() => []), has = id => VEH.includes(id) || BUILDS.some(b => b.id === id), ORDER = (UPB ? ['runner', 'digger', 'wrecker'] : ['truck', 'refwheel', 'truck', 'gearwheel', 'truck', 'shuttle', 'truck', 'refwheel-45603']).filter(has);
+const MACH = ['refwheel', 'refwheel-45603', 'pat-s01a', 'pat-s01b', 'pat-s03a', 'shuttle', 'shuttle-p2', 'jamwheel', 'gearwheel', 'endstop', 'first-fight'],   // the ids in data/builds.json; that file is 350 KB of pictures, so the game does not wait for it
+  has = id => VEH.includes(id) || MACH.includes(id), ORDER = (UPB ? ['runner', 'digger', 'wrecker'] : ['truck', 'refwheel', 'truck', 'gearwheel', 'truck', 'shuttle', 'truck', 'refwheel-45603']).filter(has);
 
 const lit = (c, o) => new THREE.MeshBasicMaterial({color: c, transparent: true, opacity: o, depthTest: false, depthWrite: false, fog: false, side: THREE.DoubleSide});
 const ringG = new THREE.RingGeometry(.86, 1, 48).rotateX(-Math.PI / 2), beamG = new THREE.CylinderGeometry(1, 1, 1, 10, 1, true).translate(0, .5, 0).rotateX(Math.PI / 2), discG = new THREE.CircleGeometry(1, 32).rotateX(-Math.PI / 2);

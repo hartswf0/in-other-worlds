@@ -104,6 +104,12 @@ body.ended .side{display:none}
 <div class="ui" id="hint"><ol id="steps" aria-label="The three moves"><li id="st-point"><i></i>Point</li><li id="st-hold"><i></i>Hold</li><li id="st-put"><i></i>Put</li></ol><b id="hintT" aria-live="polite"></b></div>
 <div class="ui" id="fine">LDraw parts (CC BY 2.0) · three.js (MIT) · LEGO is a trademark of the LEGO Group, which has no part in this page</div>
 <script type="importmap">{"imports":{"three":"./lib/three/three.module.min.js","three/addons/":"./lib/three/addons/"}}</script>
+<script>
+// ask for every file at once; the game then reads them in order without waiting for the network each time
+{ const q = new URLSearchParams(location.search), up = q.get('yard') === 'up-back', first = /^[\w-]+$/.test(q.get('id') || '') ? q.get('id') : up ? 'runner' : 'truck', add = (rel, href, as) => { const l = document.createElement('link'); l.rel = rel; l.href = href; if (as) { l.as = as; l.crossOrigin = 'anonymous'; } document.head.append(l); };
+  for (const f of ['lib/three/three.module.min.js', 'lib/three/addons/controls/OrbitControls.js', 'lib/three/addons/loaders/LDrawLoader.js', 'kit.js', 'yard.js', 'world.js', 'handbutter.js', 'net.js', 'lib/qrcode/qrcode.mjs', 'that.js']) add('modulepreload', f);
+  for (const f of ['data/LDConfig.ldr', ...['cat', up ? 'upback' : 'props', first].flatMap(k => [`data/${k}.json`, `data/${k}.steps.json`, `data/${k}.mpd.txt`])]) add('preload', f, 'fetch'); }
+</script>
 <script type="module" src="that.js"></script>
 </body>
 </html>

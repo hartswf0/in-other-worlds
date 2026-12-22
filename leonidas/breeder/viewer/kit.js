@@ -36,9 +36,9 @@ export async function loadKit(id, {progress = () => {}, motion = true} = {}) {
   let K = cache[id];
   if (!K) {
     progress('Reading the instructions');
-    const info = JSON.parse(await getText(`data/${id}.json`));
-    const steps = JSON.parse(await getText(`data/${id}.steps.json`));
-    const mpd = noLogo(await getText(`data/${id}.mpd`, n => progress(`Loading LEGO parts ${(n / 1048576).toFixed(1)} MB`)));
+    // all three at once. The .mpd.txt is the same file as the .mpd: GitHub Pages compresses .txt (about 6 times smaller) but not .mpd
+    const mb = n => progress(`Loading LEGO parts ${(n / 1048576).toFixed(1)} MB`);
+    const [info, steps, mpd] = await Promise.all([getText(`data/${id}.json`).then(JSON.parse), getText(`data/${id}.steps.json`).then(JSON.parse), getText(`data/${id}.mpd.txt`, mb).catch(() => getText(`data/${id}.mpd`, mb)).then(noLogo)]);
     progress('Sorting the bricks');
     const g = await new Promise((ok, bad) => { try { loader.parse(mpd, ok); } catch (e) { bad(e); } });
     // three (Y up) <- sim (Z up): (x, z, -y)
