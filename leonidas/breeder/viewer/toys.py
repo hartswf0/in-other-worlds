@@ -5,6 +5,7 @@
   data/cat.*       a cat; every moving piece of it (head, legs, tail) is its own link, so the page can animate it
   data/raccoon.*   the same animal in other colours (after the raccoon in the Mega F.A.R.E. Lab's Mountain Build)
   data/{runner,wrecker,digger}.*  the vehicles of Up Back; data/upback.* what you bolt on to them, and the yard
+  data/cerebro.*   a gumball machine with a face, in the pieces you build it from; data/loose.* single parts to build on
   data/props.mpd   trees, flowers, a fence and one 2 x 4 brick
 
 Every part and every colour is a real LDraw one, placed on the stud grid. The animals' joints are drawn by the page,
@@ -24,6 +25,7 @@ I = (1, 0, 0, 0, 1, 0, 0, 0, 1)
 Y90 = (0, 0, 1, 0, 1, 0, -1, 0, 0)         # part's x runs along z
 Y180 = (-1, 0, 0, 0, 1, 0, 0, 0, -1)
 Y270 = (0, 0, -1, 0, 1, 0, 1, 0, 0)        # part's -z (front) looks along +x
+EYE = (1, 0, 0, 0, 0, -1, 0, 1, 0)          # a plate or tile on the front of a brick: its top looks along -z
 FRONT = (0, -1, 0, 0, 0, 1, -1, 0, 0)      # a plate or tile on its side: its top looks along +x, its print upright
 RED, BLACK, WHITE, GREY, DGREY, CLEAR, YEL, ORANGE = 4, 0, 15, 71, 72, 47, 14, 25
 
@@ -229,6 +231,56 @@ SLOTS = {"runner": {"front": [140, -16, 0], "back": [-140, -16, 0], "left": [0, 
          "digger": {"front": [100, -32, 0], "back": [-100, -32, 0], "left": [0, -32, 60], "right": [0, -32, -60], "roof": [-40, -96, 0]}}
 
 
+# ---------------------------------------------------------------- Cerebro: a head with gumballs for a brain
+SIZE = {(8, 16): "92438", (4, 8): "3035", (2, 8): "3034", (1, 8): "3460", (1, 6): "3666", (2, 3): "3021", (1, 1): "3024", (2, 4): "3020"}
+BRK = {(2, 8): "3007", (1, 8): "3008", (2, 4): "3001", (1, 6): "3009", (1, 4): "3010", (1, 2): "3004", (1, 1): "3005", (2, 2): "3003"}
+TIL = {(2, 4): "87079", (1, 8): "4162", (2, 2): "3068b"}
+
+
+def cerebro():
+    """A gumball machine you work by its tongue. Studs: x across, z towards you, y up. The head is 8 wide. Gumballs (12.7 mm, 1.6 studs)
+    wait in a slab 2 deep behind clear bricks. Two 45 degree slopes lead them to a 2 x 2 hole over the
+    tongue. The left slope starts two bricks higher, over a straight wall: with level slopes two gumballs lean on each other over the
+    hole and stay there. The tongue is a drawer with a
+    2 x 2 pocket that has no floor. Pull it 3.4 studs: the pocket passes the end of the bed and its one gumball drops in the tray, while the back
+    of the tongue closes the hole. The order of the list is the order you build in."""
+    YELLOW, BLUE, MOUTH, TONGUE, CLR = 14, 1, 320, 4, 43
+
+    def b(table, col, x0, x1, z0, z1, top):
+        w, d = x1 - x0, z1 - z0
+        return P(table[(min(w, d), max(w, d))], col, 10 * (x0 + x1), -20 * top, -10 * (z0 + z1), I if w >= d else Y90)
+
+    def slope(col, side, x, top):                       # x = middle of its stud row; the slope falls to the middle of the head
+        return P("3039", col, 20 * side * x, -20 * top, -40, Y90 if side > 0 else Y270)
+    body = [b(SIZE, 72, -4, 4, -7, 9, .4)] + [b(BRK, BLUE, x, x + 2, -4, 4, 1.6) for x in (-4, 2)] + [b(BRK, BLUE, -2, 2, z, z + 2, 1.6) for z in (-4, 2)] \
+        + [b(BRK, BLUE, -4, 4, z, z + 2, 2.8) for z in (-4, -2, 0, 2)]
+    jaw = [b(TIL, WHITE, x, x + 2, z, z + 4, 3.2) for x in (-2, 0) for z in (-4, 0)] + [b(BRK, YELLOW, x, x + 2, -4, 4, 4) for x in (-4, 2)] \
+        + [b(SIZE, YELLOW, x, x + 2, -4, 4, t) for t in (4.4, 4.8) for x in (-4, 2)]
+    tongue = [b(BRK, TONGUE, -2, 2, z, z + 2, 4.4) for z in (-3, -1, 3)] + [b(BRK, TONGUE, x, x + 1, 1, 3, 4.4) for x in (-2, 1)] \
+        + [b(TIL, TONGUE, x, x + 1, -3, 5, 4.8) for x in (-2, 1)] + [b(TIL, TONGUE, -1, 1, 3, 5, 4.8), b(TIL, TONGUE, -1, 1, -3, 1, 4.8)]
+    lip = [b(SIZE, YELLOW, -4, 4, -4, 0, 5.2), b(SIZE, YELLOW, -4, 4, 0, 1, 5.2)] + [b(SIZE, YELLOW, x, x + 3, 1, 3, 5.2) for x in (-4, 1)] \
+        + [b(SIZE, YELLOW, x, x + 1, 3, 4, 5.2) for x in (-4, 3)] + [b(SIZE, MOUTH, -3, 3, 3, 4, 5.2)]
+    face = [b(BRK, YELLOW, x, x + 1, 3, 4, 6.4) for x in (-4, 3)] + [b(BRK, MOUTH, x, x + 1, 3, 4, 6.4) for x in (-3, 2)] + [b(BRK, YELLOW, -2, 2, 3, 4, 6.4)] \
+        + [b(BRK, YELLOW, x, x + 1, 3, 4, 7.6) for x in (-4, 3)] + [b(BRK, YELLOW, -1, 1, 3, 4, 7.6)] + [P("11211", YELLOW, x, -152, -70) for x in (-40, 40)] + [b(BRK, YELLOW, -3, 3, 3, 4, 8.8)] \
+        + [b(BRK, YELLOW, x, x + 1, 3, 4, 8.8) for x in (-4, 3)] + [b(BRK, YELLOW, -4, 4, 3, 4, 10)] \
+        + [P("4032a", WHITE, x, -152, -88, EYE) for x in (-40, 40)] + [P("98138", BLACK, x, -142, -96, EYE) for x in (-30, 30)]
+    funnel = [b(BRK, YELLOW, -4, 4, 0, 1, t) for t in (6.4, 7.6, 10)] + [b(BRK, YELLOW, -3, 3, 0, 1, 8.8)] + [b(BRK, YELLOW, x, x + 1, 0, 1, 8.8) for x in (-4, 3)] \
+        + [b(BRK, YELLOW, 3, 4, 1, 3, t) for t in (6.4, 8.8, 10)] + [slope(ORANGE, 1, 2.5, 6.4), slope(ORANGE, 1, 3.5, 7.6)] \
+        + [b(BRK, YELLOW, -4, -3, 1, 3, t) for t in (6.4, 7.6, 8.8)] + [b(BRK, ORANGE, -3, -1, 1, 3, t) for t in (6.4, 7.6)] + [slope(ORANGE, -1, 2.5, 8.8), slope(ORANGE, -1, 3.5, 10)]
+    brain = []
+    for n, t in enumerate((11.2, 12.4, 13.6, 14.8)):
+        if n % 2:
+            brain += [b(BRK, CLR, -3, 3, z, z + 1, t) for z in (0, 3)] + [b(BRK, CLR, x, x + 1, 0, 4, t) for x in (-4, 3)]
+        else:
+            brain += [b(BRK, CLR, -4, 4, z, z + 1, t) for z in (0, 3)] + [b(BRK, CLR, x, x + 1, 1, 3, t) for x in (-4, 3)]
+    tray = [b(TIL, WHITE, x, x + 2, 4, 8, .8) for x in (-2, 0)] + [b(BRK, TONGUE, x, x + 1, 4, 8, 1.6) for x in (-3, 2)] + [b(BRK, TONGUE, -3, 3, 8, 9, 1.6)]
+    return [("body", body), ("jaw", jaw), ("tongue", tongue), ("lip", lip), ("funnel", funnel), ("face", face), ("brain", brain), ("tray", tray)]
+
+
+# loose parts for the page where you make your own
+LOOSE = [("3001", 4), ("3003", 1), ("3010", 43), ("3004", 14), ("3020", 10), ("3039", 25), ("3009", 43), ("3005", 14), ("3023", 15), ("3941", 5), ("3008", 43), ("3022", 0)]
+
+
 def write(name, title, links, note, **more):
     lib = Library(DEFAULT_LIB)
     body = [f"0 FILE {name}.mpd", f"0 {title}", f"0 Name: {name}.mpd", "0 Author: LEONIDAS viewer/toys.py (placed by code on the stud grid; not a verified build)"]
@@ -260,3 +312,5 @@ if __name__ == "__main__":
         subprocess.run([sys.executable, os.path.join(HERE, "steps.py"), k], check=True)
     write("upback", "Up Back yard: parts to bolt on, a jump, the shed, autumn trees", extras() + [("jump", jump()), ("shed", shed()), ("stand", [P("3001", TAN, x, y, 0, Y90) for x in (-70, 70) for y in (-24, -48)])]
           + [(f"tree {c}", [P("3470", c, 0, -8, 0)]) for c in (25, 4, 14)] + [("barrel", [P("2489", ORG, 0, -40, 0)])], note)
+    write("cerebro", "Cerebro, a gumball machine with a tongue", cerebro(), "Real LDraw parts on the stud grid. Tried only in the page's own ball physics. Not built by hand.")
+    write("loose", "Loose parts", [(p, [P(p, c, 0, 0, 0)]) for p, c in LOOSE], note)
