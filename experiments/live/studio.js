@@ -124,7 +124,7 @@ async function analyze(from,auto=false){
 }
 function load(i,auto=false,demo=null){
  index=i;world=worlds[i];compared=demo;
- $('world').value=i;$('original').href=world.slug+'.html';$('file').href=world.slug+'.html';
+ $('world').value=i;if($('original'))$('original').href=world.slug+'.html';else $('film').href='play.html#'+String(i+1).padStart(2,'0');$('file').href=world.slug+'.html';
  $('title').textContent=world.title;$('question').textContent=world.question;
  $('hint').textContent=world.how;$('reading').textContent=world.readout;
  $('models').textContent='Six ticks numbered 0–5. A 1 activates the input for that tick. Green marks a positive reading. The table below contains every observation.';

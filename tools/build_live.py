@@ -3,7 +3,7 @@ from pathlib import Path
 import re
 root=Path(__file__).resolve().parents[1]
 paths=re.findall('href="(experiments/[^"]+html)"',(root/'index.html').read_text())
-paths=[p for p in paths if p!='experiments/live.html']
+paths=[p for p in paths if p not in ('experiments/live.html','experiments/play.html')]
 ex=['rules,tests,trace','init,step,canCross','run,SOURCE','reduce','relate,START','visible','cloud0,blocks0,stepCloud,stepBlocks','trial','init,perform','init,step,FORCES','init,check,apply,reach,PROPOSALS','init,perform,SENTENCES,answer','SOURCE,QUESTIONS,divide,compose,remove,adequate']
 assert len(paths)==len(ex)==13
 bodies=[]

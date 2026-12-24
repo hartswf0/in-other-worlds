@@ -9,6 +9,7 @@ const {book,steps}=Agent.course();
 let total=0,carried=0;
 for(const [i,w] of worlds.entries()){
  const original=read('experiments/'+w.slug+'.html');
+ assert(original.includes('play.html#'+String(i+1).padStart(2,'0')));
  assert(original.includes('live.html#'+String(i+1).padStart(2,'0')));
  assert(read('experiments/live/models.js').includes(original.split('/* BEGIN MODEL */')[1].split('/* END MODEL */')[0].trim()));
  const d=steps[i], b=Agent.base(i);
