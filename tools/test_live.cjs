@@ -1,0 +1,43 @@
+// Run with node tools/test_live.cjs. All models and the search run without a browser.
+const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm'), assert = require('node:assert/strict');
+const read = p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8');
+const context=vm.createContext({});
+for(const n of ['models','worlds','agent'])vm.runInContext(read('experiments/live/'+n+'.js'),context);
+const {Agent,worlds} = vm.runInContext('({Agent,worlds})',context);
+assert.equal(worlds.length,13);
+const {book,steps}=Agent.course();
+let total=0,carried=0;
+for(const [i,w] of worlds.entries()){
+ const original=read('experiments/'+w.slug+'.html');
+ assert(original.includes('live.html#'+String(i+1).padStart(2,'0')));
+ assert(read('experiments/live/models.js').includes(original.split('/* BEGIN MODEL */')[1].split('/* END MODEL */')[0].trim()));
+ const d=steps[i], b=Agent.base(i);
+ assert(Agent.verify(book[i]));
+ assert.equal(d.warm.take,book[i].mask);
+ assert(d.warm.edits<=d.cold.edits);
+ assert.equal(Agent.different(d.warm.mask,d.warm.take),d.warm.edits);
+ assert.equal(Agent.different(b,d.cold.take),d.cold.edits);
+ assert(Agent.catalog(i).good.every(t=>Agent.different(t,b)>=d.cold.edits));
+ assert(Agent.alternative(i,book[i].mask).every(m=>m!==book[i].mask&&Agent.verify({world:i,mask:m})));
+ if(d.warm.lesson)assert(d.warm.lesson.world<i);
+ const take=Agent.trace(i,b);
+ assert.equal(take.length,w.labels.length);
+ assert(take.every(t=>t.length===6));
+ const solo=Agent.design(i,b,[]);
+ assert.equal(solo.cold.take,solo.warm.take);
+ assert.deepEqual(Agent.trace(i,b),take);
+ total+=d.cold.edits;carried+=d.warm.edits;
+ console.log(w.short,d.cold.edits,d.warm.edits,Agent.bits(d.warm.take));
+}
+assert.equal(Agent.catalog(0).good.length,3472);
+assert.equal(steps[0].cold.ties,17);
+assert.equal(Agent.bits(book[0].mask),'000000001110');
+assert.equal(Agent.bits(book[1].mask),'111000001111');
+assert.equal(Agent.trace(1,book[1].mask)[1].join(','),'—,—,Wait,Wait,Wait,Pass');
+assert(Agent.sensitivity(0,book[0].mask).length>0);
+assert(!Agent.verify({world:8,mask:steps[8].warm.mask}));
+assert.equal(steps[8].warm.edits,2);
+assert.equal(Agent.trace(9,book[9].mask)[3][3],'Recall');
+assert.throws(()=>Agent.learn([],0,Agent.base(0)));
+assert.equal(total,30);assert.equal(carried,4);
+console.log('PASS',worlds.length*4096,'candidates.',total,'solo edits,',carried,'with saved examples.');

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f6ed">
+<title>The next world · In Other Worlds</title>
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="live/studio.css">
+<script defer src="live/models.js"></script>
+<script defer src="live/worlds.js"></script>
+<script defer src="live/agent.js"></script>
+<script defer src="live/studio.js"></script>
+</head>
+<body>
+<header><a class="brand" href="../index.html">IN OTHER WORLDS</a><button id="book" aria-haspopup="dialog">Memory · 0</button></header>
+<main>
+<nav><span class="kicker">13 LIVE EXPERIMENTS</span><select id="world" aria-label="Choose a world"></select><a id="original" href="operative-equivalence.html">Original ↗</a></nav>
+<div class="columns">
+<section>
+<h1 id="title"></h1>
+<p id="question"></p>
+<div class="compact" id="origin"></div>
+<div class="grid ticks" id="ticks"></div>
+<div id="switches"></div>
+<p class="small" id="hint"></p>
+<div id="outputs" aria-label="Live six-tick predictions"></div>
+<div class="line status"><b id="score" aria-live="polite"></b><button class="link" id="reset">Reset inputs</button></div>
+<div class="actions"><button class="primary" id="solve">Design test</button><button id="carry" class="carry">Carry test →</button></div>
+<p class="small" id="note" aria-live="polite"></p>
+<details id="rules"><summary>How to read this world</summary><p id="reading"></p><p id="models"></p><div id="table"></div><a id="file">Inspect the original rules ↗</a></details>
+</section>
+<aside>
+<div class="eyebrow" id="tag">THE AGENT</div>
+<h2 id="headline"></h2>
+<p id="diagnosis"></p>
+<div id="compare"></div>
+<div id="insight"></div>
+<div class="whole"><span class="eyebrow">ACROSS THE WORKSHOP</span>
+<p>What changes when a test can travel?</p>
+<button class="run" id="tour">Run all 13 with and without memory ↗</button>
+</div>
+</aside>
+</div>
+<footer><span>LEGOS / The next world</span><button class="link" id="method">How the agent learns</button></footer>
+</main>
+<dialog id="sheet" aria-labelledby="sheetTitle"><div class="bar"><h2 id="sheetTitle"></h2><button id="close" aria-label="Close">Close ×</button></div><div id="content"></div></dialog>
+<noscript>The models run locally. Enable JavaScript to change the inputs.</noscript>
+</body></html>
