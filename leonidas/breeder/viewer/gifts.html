@@ -72,7 +72,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 // ask for every file at once
 { const add = (rel, href, as) => { const l = document.createElement('link'); l.rel = rel; l.href = href; if (as) { l.as = as; l.crossOrigin = 'anonymous'; } document.head.append(l); };
   for (const f of ['lib/three/three.module.min.js', 'lib/three/addons/controls/OrbitControls.js', 'lib/three/addons/loaders/LDrawLoader.js', 'kit.js', 'net.js', 'track.js', 'lib/qrcode/qrcode.mjs', 'room.js', 'gum.js', 'toy.js', 'giant.js', 'cerebro.js']) add('modulepreload', f);
-  for (const f of ['data/giant-chip.json', 'data/giant-chip.bin.gz']) if (!/id=/.test(location.search)) add('preload', f, 'fetch'); }
+  for (const f of ['data/giant-chip.json', 'data/giant-chip.bin']) if (!/id=/.test(location.search)) add('preload', f, 'fetch'); }
 </script>
 <script type="module" src="cerebro.js"></script>
 </body>

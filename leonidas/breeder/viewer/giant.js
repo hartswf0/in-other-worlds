@@ -10,7 +10,7 @@ const sky = new THREE.Scene();
 const gen = new THREE.PMREMGenerator(R), env = gen.fromScene(sky, .02).texture;
 const gloss = new THREE.MeshStandardMaterial({vertexColors: true, roughness: .3, envMap: env, envMapIntensity: .75});
 export async function loadGiant(id) {
-  const at = f => new URL(`data/${id}.${f}`, import.meta.url), [info, buf] = await Promise.all([fetch(at('json')).then(r => r.json()), fetch(at('bin.gz')).then(async r => { if (!r.ok) throw Error(r.status); const b = new Uint8Array(await r.arrayBuffer()); return b[0] === 31 && b[1] === 139 ? new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer() : b.buffer; })]);
+  const at = f => new URL(`data/${id}.${f}`, import.meta.url), [info, buf] = await Promise.all([fetch(at('json')).then(r => r.json()), fetch(at('bin')).then(async r => { if (!r.ok) throw Error(r.status); const b = new Uint8Array(await r.arrayBuffer()); return b[0] === 31 && b[1] === 139 ? new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer() : b.buffer; })]);
   let o = 0; const out = new Map(), box = new THREE.Box3(), Q = 20;   // for each corner: place 3 x 16 bit, 2 empty, normal 3 x 8 bit, 1 empty, colour 3 x 16 bit, 2 empty
   for (const s of info.steps) {
     const i16 = new Int16Array(buf, o, s.v * Q / 2), i8 = new Int8Array(buf, o, s.v * Q), p = new Float32Array(s.v * 3); for (let i = 0; i < s.v; i++) for (let k = 0; k < 3; k++) p[i * 3 + k] = i16[i * Q / 2 + k] / 32767 * s.h[k];

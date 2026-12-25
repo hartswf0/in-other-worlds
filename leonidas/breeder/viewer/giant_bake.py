@@ -1,4 +1,4 @@
-"""giant_bake.py giant_chip giant-chip  (module, id) : a sculpture -> data/<id>.bin.gz (one mesh for each step, soft shadow in the colour) + <id>.json"""
+"""giant_bake.py giant_chip giant-chip  (module, id) : a sculpture -> data/<id>.bin (one mesh for each step, soft shadow in the colour) + <id>.json"""
 import sys,json,gzip,time,importlib,os
 from multiprocessing import Pool
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))   # needs numpy, embreex, fast-simplification
@@ -77,7 +77,7 @@ def main(mod,id):
         u,ix=np.unique(rec,return_inverse=True);o2=np.argsort(np.unique(ix,return_index=True)[1]);rank=np.empty_like(o2);rank[o2]=np.arange(len(o2));u=u[o2];ix=rank[ix.ravel()].astype('<u4')
         steps.append({'key':key,'say':say,'need':[x for x in M.NEED.get(key,'').split(',') if x],'parts':len(ps),'c':[round(float(x),4) for x in c],'h':[round(float(x),4) for x in h],'v':len(u),'i':len(ix)})
         blob+=[u.tobytes(),ix.tobytes()]
-    raw=b''.join(blob);out=os.path.join(os.path.dirname(os.path.abspath(__file__)),'data',id);z=gzip.compress(raw,9,mtime=0);open(out+'.bin.gz','wb').write(z)
+    raw=b''.join(blob);out=os.path.join(os.path.dirname(os.path.abspath(__file__)),'data',id);z=gzip.compress(raw,9,mtime=0);open(out+'.bin','wb').write(z)
     json.dump({'id':id,'parts':len(parts),'kinds':len({p[0] for p in parts}),'steps':steps},open(out+'.json','w'),separators=(',',':'))
     print('tris',vis.sum(),'raw',len(raw)//1024,'KB gz',len(z)//1024,'KB',round(time.time()-t,1),'s');print({s['key']:s['i']//3 for s in steps})
 if __name__=='__main__': main(sys.argv[1],sys.argv[2])
