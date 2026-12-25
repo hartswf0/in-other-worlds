@@ -1,10 +1,10 @@
 // toy.js: the gifts of gifts.html. What each toy is called, and how it moves on the screen when it is finished.
 // A move is drawn, not engineered: the real bricks stand still until your hand moves them.
 import {V3, PI, THREE, bound, mix} from './room.js';
+import {DISHES} from './dishes.js';
 const toy = (noun, done, touch, cut = 0) => ({toy: true, noun, done, touch, cut, parts: [], say: {}});
 export const TOYS = {
-  'giant-chip': {...toy('Uncle Chip', 'Uncle Chip.', 'Touch Uncle Chip.'), giant: true, tell: {roots: 'The beard is the roots.', 'smoke 2': 'The smoke is the leaves.'}},
-  'giant-garden': {...toy('garden', 'The garden is awake.', 'Touch the garden.'), giant: 'morning', tell: {'hair 2': 'The hair is the garden.', stream: 'Water goes from the hand.'}},
+  ...Object.fromEntries(DISHES.map(d => [d.id, {...toy(d.noun, d.done, `Touch ${d.noun === 'Uncle Chip' ? '' : 'the '}${d.noun}. It opens.`), giant: d.sky || true, now: d.now, could: d.could, book: d.book}])),
   'gift-chip': toy('Uncle Chip', 'Uncle Chip.', 'Touch Uncle Chip.'),
   'gift-hound': toy('dog', 'The tree dog.', 'Touch the dog.'),
   'gift-ship': toy('ship', 'The leaf ship.', 'Touch the ship.'),
@@ -12,7 +12,8 @@ export const TOYS = {
   'gift-man': toy('man', 'A little man for Dad.', 'Touch the man.'),
   'gift-raft': toy('raft', 'A frog raft for Bro.', 'Touch the raft.'),
   'gift-all': {...toy('floor', 'Three gifts. One box.', 'Touch a gift.'), whole: true}};
-export const TOYNEXT = {'gift-dog': 'gift-man', 'gift-man': 'gift-raft', 'gift-raft': 'gift-all', 'gift-all': 'giant-chip', 'gift-chip': 'gift-hound', 'gift-hound': 'gift-ship', 'gift-ship': 'gift-dog', 'giant-chip': 'giant-garden', 'giant-garden': 'gift-chip'};
+const LINE = [...DISHES.map(d => d.id), 'gift-chip', 'gift-hound', 'gift-ship', 'gift-dog', 'gift-man', 'gift-raft', 'gift-all'];
+export const TOYNEXT = {...Object.fromEntries(LINE.map((id, i) => [id, LINE[(i + 1) % LINE.length]])), [DISHES[DISHES.length - 1].id]: LINE[0]}, FIRST = LINE[0];
 export const END = 3.6;
 // the pieces of a toy are its steps: the first step stands there, the others wait until what holds them is on
 export function fill(D, K) { if (D.parts.length) return; const l = K.steps.assemblies[0].steps, ix = s => Array.from({length: s.count}, (_, i) => s.start + i); D.base = ix(l[0]); D.say.base = l[0].say; for (const s of l.slice(1)) { D.parts.push({id: s.key, p: ix(s), need: D.whole ? [] : s.need.filter(n => n !== l[0].key)}); D.say[s.key] = s.say; } }
@@ -61,4 +62,4 @@ export function pose(id, get, t, gaze, base, put) {
     put(p, M);
   }
 }
-export const gazeAt = (id, sx, sy, x, y, W) => HEAD[id] || /^giant/.test(id) ? bound((x - sx) / W * 1.5, -.5, .5) : 0;
+export const gazeAt = (id, sx, sy, x, y, W) => HEAD[id] || TOYS[id]?.giant ? bound((x - sx) / W * 1.5, -.5, .5) : 0;

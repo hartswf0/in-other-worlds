@@ -22,7 +22,7 @@ let seed = 20261222; const rnd = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0
 const SCALE = 125;   // 1 stud = 1 unit
 
 // ---------------------------------------------------------------- the machine
-const BUILDS = await fetch('data/builds.json').then(r => r.json()).catch(() => []);
+const BUILDS = await fetch('data/builds.json').then(r => r.json()).then(b => b.filter(d => !d.dish)).catch(() => []);
 const order = [...BUILDS].sort((a, b) => (a.pieces || 0) - (b.pieces || 0)).filter(b => (b.pieces || 0) > 20).map(b => b.id);
 const ID = BUILDS.some(b => b.id === qs.get('id')) ? qs.get('id') : BUILDS.some(b => b.id === 'refwheel') ? 'refwheel' : order[0], INFO = BUILDS.find(b => b.id === ID) || {};
 $('hint').textContent = 'waking up…';

@@ -1,0 +1,203 @@
+#!/usr/bin/env python3
+"""bonsai.py: the showpieces from one LEGO Bonsai Tree box, 10281. One source for the book, the step viewer, the game and the LDraw file.
+
+  python3 -B bonsai.py freeze <key> <file.py> <function>   keep a design as it is now: bonsai/<key>.json (title, stages, part lines)
+  python3 -B bonsai.py make [key ...]                      check it, cut the stages into small steps, and write
+        data/box-<key>.json .mpd .mpd.txt .steps.json      for index.html and book.html (small steps)
+        ldraw/<key>.mpd, ldraw/<key>-parts.csv             the model to edit: one named submodel for each stage; then read again and checked
+        dishes.js                                          for the game, gifts.html (one piece for each stage)
+  python3 -B giant_bake.py bonsai.py <key> play-<key>      the shapes for the game
+  node make_books.cjs all box-<key>                        the book and the picture
+  python3 -B bonsai.py index                               the cards of index.html
+"""
+import collections
+import csv
+import json
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import numpy as np  # noqa: E402
+import steps as st  # noqa: E402
+from build_data import Library, DEFAULT_LIB  # noqa: E402
+from onebox import BOX, check, tips  # noqa: E402
+
+# key: noun, what the page says when it is finished, what it looks like after a stage, what else it could be, new names for stages, what the critics said
+D = {
+    "loco": dict(noun="engine", done="A steam engine. It is afraid of a frog.", now={"bed": "A raft.", "rims": "A cart.", "ribs 2": "A cannon.", "eye": "Somebody looks at you.", "funnel": "An engine.", "frog": "Now you see why."},
+                 could=["Take the funnel off. It is a submarine.", "Turn the frog around. Now the frog is afraid.", "Put flowers on the tender."], names={"ribs 2": "more ribs"}, said=["steam locomotive", 4, 6]),
+    "dancer": dict(noun="dancer", done="The flower dancer.", now={"lid": "A box.", "golden ring": "A cake.", "crank": "A coffee mill.", "standing leg": "A lamp.", "bodice": "A chess piece.", "white lace": "A snow tree."},
+                   could=["Take the dancer off. It is a cake.", "Give her a leaf for a hat.", "Turn her on the axle."], names={"skirt frame 2": "small plates", "white lace 2": "more lace", "hair 2": "more hair"}, said=["ballerina", 4, 5]),
+    "scorpion": dict(noun="scorpion", done="The scorpion.", now={"feet": "A table with eight legs.", "claw 1": "A crab.", "tail": "A teapot, or a crane.", "sting": "Do not touch."},
+                     could=["Take the tail off. It is a crab.", "Turn the arms in. It hugs the frog."], names={"arm -1": "left arm", "claw -1": "left claw", "arm 1": "right arm", "claw 1": "right claw"}, said=["scorpion", 4, 6]),
+    "teapot": dict(noun="teapot", done="The teapot boils. The frogs lift the lid.", now={"bottom": "A plate.", "wall": "A round tower.", "handle": "A mug.", "bath": "Who is in there?", "lid": "A pagoda."},
+                   could=["Take the spout off. It is a mug.", "Put flowers in it. It is a vase."], names={}, said=["teapot", 4, 6]),
+    "ostrich": dict(noun="ostrich", done="The ostrich walks. Three frogs ride.", now={"feet": "Shoes.", "hip": "A stool.", "back": "A table.", "neck": "A long neck.", "wing 1": "It wants to fly."},
+                    could=["Take the wings off. It is a dinosaur.", "Turn the neck. It looks back."], names={"wing -1": "left wing", "wing 1": "right wing"}, said=["ostrich", 4, 5]),
+    "cat": dict(noun="cat", done="The cat looks at the frog. The frog sits on her tail.", now={"tail": "A pipe.", "hips": "A steam iron.", "front legs": "A chair.", "ears": "Two ears. They were claws first.", "face": "It sees you."},
+                could=["Turn the head. It looks at you.", "Turn the tail. The frog hides."], names={}, said=["sitting cat", 4, 5]),
+    "flamingo": dict(noun="flamingo", done="The flamingo stands on one leg.", now={"leg": "A signpost.", "belly": "A bird house.", "neck": "A crane.", "bent leg": "One leg is enough.", "feathers": "One hundred feathers. Each one is a frog."},
+                     could=["Put both legs down. It is an ostrich.", "Take the neck off. It is a bird house."], names={}, said=["flamingo", 3, 5]),
+    "umbrella": dict(noun="umbrella", done="The frogs come in out of the rain.", now={"hook": "A hook.", "stick": "A signpost.", "edge": "A picture frame.", "wall": "A table.", "pillow": "A pagoda."},
+                     could=["Turn it over. It is a boat.", "Take the stick off. It is a pagoda."], names={}, said=["umbrella", 2, 4]),
+}
+KEYS = [k for k in D if os.path.exists(f"{HERE}/bonsai/{k}.json")]
+SMALL = {"98138", "33320", "32606", "2423", "32607", "24866", "6141", "2417", "15068", "11477"}
+
+
+def load(key):
+    o = json.load(open(f"{HERE}/bonsai/{key}.json"))
+    names = D[key]["names"]
+    return o["title"], [(names.get(k, k), say, ls) for k, say, ls in o["stages"]]
+
+
+for _k in KEYS:          # giant_bake.py asks for bonsai.<key>()
+    globals()[_k] = lambda k=_k: load(k)
+
+
+def small_steps(stages):
+    """Each stage in steps of a few parts. In each step every part goes on something that is there already, the lowest first."""
+    ps, bad, _, _ = check(stages)
+    if bad:
+        raise SystemExit("\n".join(bad))
+    out, k, on = [], 0, set()
+    for key, say, ls in stages:
+        todo, line, loose = set(range(k, k + len(ls))), [], False
+        while todo:
+            can = [i for i in todo if ps[i]["on"] & on]
+            loose |= not can and bool(line)                     # parts that lie side by side on the table until the next stage
+            can = can or [max(todo, key=lambda i: ps[i]["hi"][1])]
+            last = ps[line[-1]] if line else None
+            low = max(ps[i]["hi"][1] for i in can)
+            i = min((i for i in can if ps[i]["hi"][1] > low - 9), key=lambda i: (last is not None and (ps[i]["id"], ps[i]["col"]) != (last["id"], last["col"]), last is not None and ps[i]["id"] != last["id"], -ps[i]["hi"][1], ps[i]["T"][0], ps[i]["T"][2]))
+            line.append(i); todo.discard(i); on.add(i)
+        cuts, now = [], []
+        for i in line:
+            kinds = {(ps[j]["id"], ps[j]["col"]) for j in now + [i]}
+            if now and not loose and (len(kinds) > 5 or len(now) >= (24 if all(ps[j]["id"] in SMALL for j in now + [i]) and len(kinds) < 4 else 10)):
+                cuts.append(now); now = []
+            now.append(i)
+        cuts.append(now)
+        if len(cuts) > 1 and len(cuts[-1]) < 3:
+            rest = cuts.pop(); cuts[-1] += rest
+        for n, c in enumerate(cuts, 1):
+            out.append((key if n == 1 else f"{key} ({n})", say if n == 1 else f"More for the {re.sub(r'^more ', '', key)}. Part {n} of {len(cuts)}.", [ls[i - k] for i in c]))
+        k += len(ls)
+    bad = check(out)[1]
+    if bad:
+        raise SystemExit("small steps\n" + "\n".join(bad))
+    return out
+
+
+def ldraw(key, title, stages):
+    """The model to edit, and the list of parts. The file is read again by a second, small reader, and that is what gets checked."""
+    slug = lambda s: re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+    names = [f"{i:02d}-{slug(k)}.ldr" for i, (k, _, _) in enumerate(stages, 1)]
+    fine = small_steps(stages)
+    L = [f"0 FILE {key}.mpd", f"0 {title}", f"0 Name: {key}.mpd", "0 // All parts come from one LEGO Bonsai Tree box, 10281. LEGO is a trademark of the LEGO Group, which has no part in this."]
+    for n, (_, say, _) in zip(names, stages):
+        L += [f"0 // {say}", f"1 16 0 0 0 1 0 0 0 1 0 0 0 1 {n}", "0 STEP"]
+    L.append("0 NOFILE")
+    for n, (k, say, _) in zip(names, stages):
+        L += [f"0 FILE {n}", f"0 {say}", f"0 Name: {n}"]
+        for q, _, ls in fine:
+            if q == k or q.startswith(k + " ("):
+                L += [*ls, "0 STEP"]
+        L.append("0 NOFILE")
+    path = f"{HERE}/ldraw/{key}.mpd"
+    open(path, "w", newline="").write("\r\n".join(L) + "\r\n")
+    files, cur = {}, None
+    for l in open(path, newline="").read().splitlines():
+        if l.startswith("0 FILE "): cur = l[7:].strip().lower(); files[cur] = []
+        elif l.startswith("0 NOFILE"): cur = None
+        elif cur: files[cur].append(l)
+    lib, got, bad = Library(DEFAULT_LIB), [], []
+
+    def walk(n, R, T, col, inside):
+        if n in inside:
+            bad.append("a model that holds itself: " + n); return
+        for l in files[n]:
+            t = l.split()
+            if not t or t[0] != "1": continue
+            c, v, q = int(t[1]), np.array(t[2:14], float), " ".join(t[14:]).lower()
+            c, r = col if c == 16 else c, v[3:].reshape(3, 3)
+            if abs(r @ r.T - np.eye(3)).max() > 2e-3 or np.linalg.det(r) < 0: bad.append("stretched or mirrored: " + l)
+            if q in files: walk(q, R @ r, R @ v[:3] + T, c, inside + (n,))
+            else:
+                if not lib.find(q): bad.append("no such part: " + q)
+                got.append((q[:-4], c, R @ v[:3] + T, R @ r))
+    walk(next(iter(files)), np.eye(3), np.zeros(3), 16, ())
+    again, i = [], 0
+    for k, _, ls in stages:
+        again.append((k, "", ["1 %d %s %s %s.dat" % (c, " ".join("%.5f" % x for x in T), " ".join("%.6f" % x for x in R.ravel()), a) for a, c, T, R in got[i:i + len(ls)]])); i += len(ls)
+    ps, b2, _, links = check(again)
+    twice = collections.Counter((a, *np.round(T, 1), *np.round(R.ravel(), 2)) for a, _, T, R in got)
+    bad += b2 + ["twice at one place: " + k[0] for k, n in twice.items() if n > 1]
+    use = collections.Counter((a, c) for a, c, _, _ in got)
+    with open(f"{HERE}/ldraw/{key}-parts.csv", "w", newline="") as h:
+        w = csv.writer(h); w.writerow(["part", "colour", "in the box", "used", "left"])
+        for (a, c), n in sorted(BOX.items()): w.writerow([a, c, n, use.get((a, c), 0), n - use.get((a, c), 0)])
+    return len(got), links, bad, tips(ps), fine
+
+
+def main(todo):
+    from gifts import dump
+    lib = Library(DEFAULT_LIB); cols = st.colours(lib); wrong = 0
+    for key in todo:
+        title, stages = load(key)
+        n, links, bad, t, fine = ldraw(key, title, stages)
+        wrong += len(bad)
+        need = check(fine)[2]
+        prep = st.prepare(lib, [st.parse_line(l, i) for i, l in enumerate(l for _, _, ls in fine for l in ls)], {})
+        dump(f"box-{key}", title, "box", fine, prep, need, cols)
+        # does a part go on from above (1) or from below (-1), seen from its own studs? The arrow in the book shows it
+        ps, way, on = check(fine)[0], [], set()
+        for i, p in enumerate(ps):
+            side = [float((ps[j]["T"] - p["T"]) @ p["R"][:, 1]) for j in p["on"] if j in on]
+            way.append(-1 if side and max(side) < -1 else 1); on.add(i)
+        f = f"{HERE}/data/box-{key}.steps.json"; o = json.load(open(f))
+        for q in o["assemblies"][0]["steps"]:
+            q["way"] = way[q["start"]:q["start"] + q["count"]]
+        json.dump(o, open(f, "w"), indent=1)
+        f = f"{HERE}/data/box-{key}.json"; o = json.load(open(f)); s = D[key]["said"]
+        o.update(dish=key, species="From one Bonsai Tree box", said=s, lineage="one box", group="From one Bonsai Tree box", order=0, real_parts=n)
+        json.dump(o, open(f, "w"), indent=1)
+        print(f"{key}: {n} parts, {len(stages)} stages, {len(fine)} small steps, {links} stud links, {len(bad)} problems in the file, balance room {t.get('room')}"); print("\n".join(bad[:10]))
+    rows = [{"id": f"play-{k}", "noun": D[k]["noun"], "done": D[k]["done"], "now": {D[k]["names"].get(a, a): b for a, b in D[k]["now"].items()}, "could": D[k]["could"], "book": f"box-{k}"} for k in KEYS]
+    open(f"{HERE}/dishes.js", "w").write("// written by bonsai.py: the builds from one Bonsai Tree box, for the game\nexport const DISHES = " + json.dumps(rows, indent=1) + ";\n")
+    return 1 if wrong else 0
+
+
+def index():
+    """The rows for index.html. Run it after the books and the pictures are there."""
+    import base64
+    f = f"{HERE}/data/builds.json"
+    rows = [r for r in json.load(open(f)) if not r["id"].startswith("box-")]
+    for k in KEYS:
+        i, s = json.load(open(f"{HERE}/data/box-{k}.json")), json.load(open(f"{HERE}/data/box-{k}.steps.json"))
+        t = f"{HERE}/data/thumbs/box-{k}.webp"
+        rows.append({"id": i["id"], "title": i["title"], "species": i["species"], "lineage": i["lineage"], "group": i["group"], "order": 0, "note": i["note"], "static": True, "real_parts": i["pieces"], "custom": 0,
+                     "components": 1, "self_contained": True, "gates_passed": None, "motor": None, "run": None, "pieces": i["pieces"], "steps": s["assemblies"][0]["steps"][-1]["n"], "bags": 0, "subassemblies": [],
+                     "book": os.path.exists(f"{HERE}/books/box-{k}.pdf"), "dish": k, "said": i["said"], "thumb": "data:image/webp;base64," + base64.b64encode(open(t, "rb").read()).decode()})
+    json.dump(rows, open(f, "w"), indent=1)
+    print(len(rows), "builds in the list")
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    if a[0] == "index":
+        sys.exit(index())
+    if a[0] == "freeze":
+        import importlib.util
+        key, path, fn = a[1:4]
+        try: import clay  # noqa: F401  (the kitchen has a file of this name in each folder: take the shared one first)
+        except ImportError: pass
+        sys.path.insert(0, os.path.dirname(os.path.abspath(path)))
+        sp = importlib.util.spec_from_file_location("dish", path); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
+        title, stages = getattr(m, fn)()
+        json.dump({"title": title, "stages": [s for s in stages if s[2]]}, open(f"{HERE}/bonsai/{key}.json", "w"), indent=0)
+        print(key, title, sum(len(s[2]) for s in stages), "parts")
+    else:
+        sys.exit(main(a[1:] or KEYS))

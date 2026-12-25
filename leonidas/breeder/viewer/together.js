@@ -26,7 +26,7 @@ let NET = null, PIN = '', LOCAL = null;   // LOCAL: {n, P:[presence per seat]}
 // ---------------------------------------------------------------- the list of builds
 let BUILDS = [];
 const buildsReady = fetch('data/builds.json').then(r => r.json()).then(b => {
-  BUILDS = b;
+  BUILDS = b = b.filter(d => !d.dish);
   const want = location.hash.slice(1);
   PICK.build = BUILDS.some(d => d.id === want) ? want : (b[0] && b[0].id);
   drawCarousel();

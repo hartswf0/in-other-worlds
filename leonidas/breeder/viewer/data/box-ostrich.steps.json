@@ -1,0 +1,707 @@
+{
+ "id": "box-ostrich",
+ "title": "Ostrich",
+ "assemblies": [
+  {
+   "id": "a0",
+   "link": 0,
+   "section": "link_0.ldr",
+   "name": "Main build",
+   "kind": "main",
+   "steps": [
+    {
+     "n": 1,
+     "start": 0,
+     "count": 8,
+     "key": "feet",
+     "say": "Each foot has two long toes and a heel.",
+     "need": [],
+     "parts": [
+      {
+       "id": "60477.dat",
+       "color": 308,
+       "color_name": "Dark Brown",
+       "desc": "Slope Brick 18  4 x  1",
+       "qty": 4
+      },
+      {
+       "id": "4032a.dat",
+       "color": 308,
+       "color_name": "Dark Brown",
+       "desc": "Plate  2 x  2 Round with Axlehole",
+       "qty": 2
+      },
+      {
+       "id": "3004.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Brick  1 x  2",
+       "qty": 2
+      }
+     ],
+     "sub": [],
+     "way": [
+      1,
+      1,
+      -1,
+      -1,
+      1,
+      1,
+      -1,
+      -1
+     ]
+    },
+    {
+     "n": 2,
+     "start": 8,
+     "count": 10,
+     "key": "legs",
+     "say": "Bricks go up in two lines. They come together at the hip.",
+     "need": [
+      "feet"
+     ],
+     "parts": [
+      {
+       "id": "3700.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Technic Brick  1 x  2 with Hole",
+       "qty": 10
+      }
+     ],
+     "sub": [],
+     "way": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "n": 3,
+     "start": 18,
+     "count": 10,
+     "key": "hip",
+     "say": "Three plates join the legs.",
+     "need": [
+      "legs"
+     ],
+     "parts": [
+      {
+       "id": "30503.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Plate  4 x  4 without Corner",
+       "qty": 3
+      },
+      {
+       "id": "3832.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Plate  2 x 10",
+       "qty": 3
+      },
+      {
+       "id": "3660a.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Slope Brick 45  2 x  2 Inverted without Inner Stopper Ring",
+       "qty": 4
+      }
+     ],
+     "sub": [],
+     "way": [
+      1,
+      1,
+      1,
+      1,
+      -1,
+      -1,
+      1,
+      -1,
+      -1,
+      1
+     ]
+    },
+    {
+     "n": 4,
+     "start": 28,
+     "count": 8,
+     "key": "ribs",
+     "say": "Bricks with side studs are the ribs.",
+     "need": [
+      "hip"
+     ],
+     "parts": [
+      {
+       "id": "30414.dat",
+       "color": 71,
+       "color_name": "Light Bluish Grey",
+       "desc": "Brick  1 x  4 with Studs on Side",
+       "qty": 4
+      },
+      {
+       "id": "30137.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Brick  1 x  4 Log",
+       "qty": 2
+      },
+      {
+       "id": "2456.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Brick  2 x  6",
+       "qty": 2
+      }
+     ],
+     "sub": [],
+     "way": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "n": 5,
+     "start": 36,
+     "count": 3,
+     "key": "back",
+     "say": "Three long plates close the ribs.",
+     "need": [
+      "ribs"
+     ],
+     "parts": [
+      {
+       "id": "3832.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Plate  2 x 10",
+       "qty": 3
+      }
+     ],
+     "sub": [],
+     "way": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "n": 6,
+     "start": 39,
+     "count": 6,
+     "key": "beam",
+     "say": "A long black plate carries the wings.",
+     "need": [
+      "back"
+     ],
+     "parts": [
+      {
+       "id": "2445.dat",
+       "color": 0,
+       "color_name": "Black",
+       "desc": "Plate  2 x 12",
+       "qty": 1
+      },
+      {
+       "id": "30414.dat",
+       "color": 71,
+       "color_name": "Light Bluish Grey",
+       "desc": "Brick  1 x  4 with Studs on Side",
+       "qty": 4
+      },
+      {
+       "id": "3460.dat",
+       "color": 308,
+       "color_name": "Dark Brown",
+       "desc": "Plate  1 x  8",
+       "qty": 1
+      }
+     ],
+     "sub": [],
+     "way": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "n": 7,
+     "start": 45,
+     "count": 10,
+     "key": "coat",
+     "say": "Black curves are the back.",
+     "need": [
+      "back"
+     ],
+     "parts": [
+      {
+       "id": "15068.dat",
+       "color": 0,
+       "color_name": "Black",
+       "desc": "Slope Brick Curved  2 x  2 x  0.667",
+       "qty": 8
+      },
+      {
+       "id": "3021.dat",
+       "color": 0,
+       "color_name": "Black",
+       "desc": "Plate  2 x  3",
+       "qty": 2
+      }
+     ],
+     "sub": [],
+     "way": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "n": 8,
+     "start": 55,
+     "count": 2,
+     "key": "tail root",
+     "say": "A brick looks to the side. It holds the tail.",
+     "need": [
+      "coat"
+     ],
+     "parts": [
+      {
+       "id": "3666.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Plate  1 x  6",
+       "qty": 1
+      },
+      {
+       "id": "30414.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Brick  1 x  4 with Studs on Side",
+       "qty": 1
+      }
+     ],
+     "sub": [],
+     "way": [
+      1,
+      1
+     ]
+    },
+    {
+     "n": 9,
+     "start": 57,
+     "count": 10,
+     "key": "neck",
+     "say": "Four round elbows make the neck.",
+     "need": [
+      "back"
+     ],
+     "parts": [
+      {
+       "id": "4032a.dat",
+       "color": 308,
+       "color_name": "Dark Brown",
+       "desc": "Plate  2 x  2 Round with Axlehole",
+       "qty": 6
+      },
+      {
+       "id": "65473.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Brick Round  2 x  2 Curved 45 Degrees",
+       "qty": 2
+      },
+      {
+       "id": "32062.dat",
+       "color": 4,
+       "color_name": "Red",
+       "desc": "Technic Axle  2 Notched",
+       "qty": 2
+      }
+     ],
+     "sub": [],
+     "way": [
+      1,
+      1,
+      -1,
+      1,
+      1,
+      -1,
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "n": 10,
+     "start": 67,
+     "count": 7,
+     "key": "neck (2)",
+     "say": "More for the neck. Part 2 of 2.",
+     "need": [
+      "neck"
+     ],
+     "parts": [
+      {
+       "id": "65473.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Brick Round  2 x  2 Curved 45 Degrees",
+       "qty": 2
+      },
+      {
+       "id": "32062.dat",
+       "color": 4,
+       "color_name": "Red",
+       "desc": "Technic Axle  2 Notched",
+       "qty": 2
+      },
+      {
+       "id": "4032a.dat",
+       "color": 308,
+       "color_name": "Dark Brown",
+       "desc": "Plate  2 x  2 Round with Axlehole",
+       "qty": 3
+      }
+     ],
+     "sub": [],
+     "way": [
+      1,
+      -1,
+      1,
+      1,
+      -1,
+      1,
+      1
+     ]
+    },
+    {
+     "n": 11,
+     "start": 74,
+     "count": 7,
+     "key": "head",
+     "say": "Two brackets are the head. The beak looks out.",
+     "need": [
+      "neck (2)"
+     ],
+     "parts": [
+      {
+       "id": "44728.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Bracket  1 x  2 -  2 x  2 Down",
+       "qty": 2
+      },
+      {
+       "id": "3023.dat",
+       "color": 308,
+       "color_name": "Dark Brown",
+       "desc": "Plate  1 x  2",
+       "qty": 2
+      },
+      {
+       "id": "3700.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Technic Brick  1 x  2 with Hole",
+       "qty": 1
+      },
+      {
+       "id": "3023.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Plate  1 x  2",
+       "qty": 1
+      },
+      {
+       "id": "3023.dat",
+       "color": 15,
+       "color_name": "White",
+       "desc": "Plate  1 x  2",
+       "qty": 1
+      }
+     ],
+     "sub": [],
+     "way": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "n": 12,
+     "start": 81,
+     "count": 4,
+     "key": "head (2)",
+     "say": "More for the head. Part 2 of 2.",
+     "need": [
+      "head"
+     ],
+     "parts": [
+      {
+       "id": "6141.dat",
+       "color": 15,
+       "color_name": "White",
+       "desc": "Plate  1 x  1 Round",
+       "qty": 2
+      },
+      {
+       "id": "98138.dat",
+       "color": 330,
+       "color_name": "Olive Green",
+       "desc": "Tile  1 x  1 Round with Groove",
+       "qty": 2
+      }
+     ],
+     "sub": [],
+     "way": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "n": 13,
+     "start": 85,
+     "count": 13,
+     "key": "left wing",
+     "say": "White leaves hang one on the other. The wing goes up and out.",
+     "need": [
+      "beam"
+     ],
+     "parts": [
+      {
+       "id": "2423.dat",
+       "color": 15,
+       "color_name": "White",
+       "desc": "Plant Leaves  4 x  3",
+       "qty": 13
+      }
+     ],
+     "sub": [],
+     "way": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "n": 14,
+     "start": 98,
+     "count": 13,
+     "key": "right wing",
+     "say": "White leaves hang one on the other. The wing goes up and out.",
+     "need": [
+      "beam"
+     ],
+     "parts": [
+      {
+       "id": "2423.dat",
+       "color": 15,
+       "color_name": "White",
+       "desc": "Plant Leaves  4 x  3",
+       "qty": 13
+      }
+     ],
+     "sub": [],
+     "way": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "n": 15,
+     "start": 111,
+     "count": 6,
+     "key": "tail",
+     "say": "More leaves are the tail.",
+     "need": [
+      "tail root"
+     ],
+     "parts": [
+      {
+       "id": "2423.dat",
+       "color": 15,
+       "color_name": "White",
+       "desc": "Plant Leaves  4 x  3",
+       "qty": 6
+      }
+     ],
+     "sub": [],
+     "way": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "n": 16,
+     "start": 117,
+     "count": 8,
+     "key": "skirt",
+     "say": "Leaves hang down on both sides.",
+     "need": [
+      "ribs"
+     ],
+     "parts": [
+      {
+       "id": "2423.dat",
+       "color": 15,
+       "color_name": "White",
+       "desc": "Plant Leaves  4 x  3",
+       "qty": 8
+      }
+     ],
+     "sub": [],
+     "way": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "n": 17,
+     "start": 125,
+     "count": 24,
+     "key": "down",
+     "say": "Round tiles close the open studs. Three frogs ride.",
+     "need": [
+      "ribs",
+      "beam"
+     ],
+     "parts": [
+      {
+       "id": "98138.dat",
+       "color": 78,
+       "color_name": "Light Nougat",
+       "desc": "Tile  1 x  1 Round with Groove",
+       "qty": 21
+      },
+      {
+       "id": "33320.dat",
+       "color": 29,
+       "color_name": "Bright Pink",
+       "desc": "Animal Frog",
+       "qty": 3
+      }
+     ],
+     "sub": [],
+     "way": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "n": 18,
+     "start": 149,
+     "count": 3,
+     "key": "down (2)",
+     "say": "More for the down. Part 2 of 2.",
+     "need": [
+      "beam"
+     ],
+     "parts": [
+      {
+       "id": "98138.dat",
+       "color": 78,
+       "color_name": "Light Nougat",
+       "desc": "Tile  1 x  1 Round with Groove",
+       "qty": 3
+      }
+     ],
+     "sub": [],
+     "way": [
+      1,
+      1,
+      1
+     ]
+    }
+   ],
+   "parts": 152,
+   "floating": 0
+  }
+ ],
+ "bags": [],
+ "parts_total": 152,
+ "kinds": 27
+}

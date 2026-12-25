@@ -178,7 +178,7 @@ def chip():
             b.on("front", "24866", LEAF, 50 * s, 270, 40 + 8 * i)
         hang(b, 50 * s, 270, 64)
         b.on("front", "24866", LEAF, 50 * s, 210, 72)
-        b.on("front", "32607", LEAF, 70 * s, 270, 40, 90 - 90 * s)
+        b.on("front", "32607", LEAF, 70 * s, 270, 40, 225)
     b.step("beard", "White leaves. They go down to a point.")
     for i, d in enumerate((72, 80, 72, 80)):
         b.on("front", "2423", WHITE, 0, 270 - 60 * i, d)
@@ -195,12 +195,12 @@ def chip():
             x, y = x + 60 * np.sin(np.radians(a)) * s, y - 60 * np.cos(np.radians(a))
     b.step("moustache", "Moustache. Two white leaves to each side.")
     for s in (-1, 1):
-        b.on("front", "32607", LEAF, 30 * s, 350, 40)
+        b.on("front", "6141", WHITE, 30 * s, 350, 40)
         b.on("front", "2423", WHITE, 30 * s, 350, 48, -74 * s)
         for d in (40, 48, 56):
-            b.on("front", "32607", LEAF, 30 * s, 310, d, 90 - 90 * s)
-        for d in (64, 72):
-            b.on("front", "6141", WHITE, 30 * s, 310, d)
+            b.on("front", "32607", LEAF, 30 * s, 310, d, 90 - 90 * s + (270 if s < 0 and d == 40 else 0))
+        b.on("front", "6141", WHITE, 30 * s, 310, 64)
+        b.on("front", "32607", LEAF, 30 * s, 310, 72, 225)
         b.on("front", "2423", WHITE, 30 * s, 310, 80, -50 * s)
     b.step("arm", "The long arm. Two elbows, like a branch.")
     for z in (-10, 10):
@@ -271,14 +271,14 @@ def chip():
         for x, z in ((90, -50), (90, -30), (90, -10), (110, -30), (110, -10), (90, 50), (90, 30), (90, 10), (110, 30), (110, 10)):
             b.at("98138", TAN, x * s, z, 56)
     b.step("moss", "Moss on the shoulders. Turn each leaf.")
-    for x, n in ((-70, 43), (-150, 32), (70, 44), (150, 33)):
-        b.at("32607", LEAF, x, -10, n)
+    for x, n, t in ((-70, 43, 90), (-150, 32, 90), (70, 44, 0)):
+        b.at("32607", LEAF, x, -10, n, t)
     b.step("stones", "Stones. Put them where you like.")
     for i, (x, z) in enumerate([(x, z) for z in (-70, -50, -30, -10, 10, 30, 50, 70) for x in range(-110, 111, 20)]):
         if (x * 7 + z * 3 + i) % 5 < 2 and not (-20 < x < 100 and -80 < z < 0) and not (-100 < x < 20 and 0 < z < 80) and (x, z) not in ((110, -30), (-110, 30)):
             b.at("98138", (CHEEK, OLIVE, SKIN, TAN)[(i * 5 + z) // 10 % 3], x, z, 2)
     b.step("stowaway", "The one brown frog hides on the hat.")
-    b.at("33320", BROWN, 30, -30, 63, 20)
+    b.at("33320", BROWN, 30, -30, 63)
     return "gift-chip", "Uncle Chip", "two builders", b.steps
 
 
@@ -353,7 +353,7 @@ def hound():
     b.at("15573", BROWN, 0, -10, 1)
     for i in range(4):
         b.at("2417", GREEN, 0, -10, 2 + 2 * i, 20 + 80 * i)
-        b.at("32607", LEAF, 0, -10, 3 + 2 * i, 45 * i)
+        b.at("24866", LEAF, 0, -10, 3 + 2 * i)
     b.step("friend", "A pink frog rides on top.")
     b.at("33320", PINK, 0, -10, 10, 160)
     b.frame(np.eye(3), np.zeros(3))
@@ -537,7 +537,7 @@ def ship():
     grow(b, "back", "The back sail. The leaves point up.", X, 142, 10)
     b.step("crew", "The crew. Pink frogs go where a stud is free.")
     for x, z, n, t in ((-90, 10, 6, 90), (-70, 10, 6, 180), (10, 10, 6, 90), (30, -10, 6, 90), (50, 10, 6, 0), (-410, 0, 12, 90), (-50, -10, 30, 70), (-110, 10, 28, 90), (30, 10, 28, -90),
-                       (50, 30, 13, 60), (-230, 50, 10, 90), (-230, -50, 10, 90)):
+                       (50, 30, 13, 60), (-230, 50, 10, 90), (-190, -50, 10, 90)):
         b.at("33320", PINK, x, z, n, t)
     b.step("captain", "The one brown frog is the captain.")
     b.at("33320", BROWN, 50, -10, 13, 90)

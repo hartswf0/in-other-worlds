@@ -156,7 +156,7 @@ const stage = new Stage($('machine'));
 let K = null, t = 0, until = null, next = 0, count = 0, busy = false;
 
 // ---------- the machine: one recorded dispense turn per smile
-const B = await fetch('data/builds.json').then(r => r.json()).catch(() => []);
+const B = await fetch('data/builds.json').then(r => r.json()).then(b => b.filter(d => !d.dish)).catch(() => []);
 const ok = B.filter(b => !b.static && b.run && b.run.kind !== 'rig');
 $('pick').innerHTML = ok.map(b => `<option value="${b.id}">${b.title.replace(/[<&]/g, '')}</option>`).join('');
 const want = new URLSearchParams(location.search).get('id');

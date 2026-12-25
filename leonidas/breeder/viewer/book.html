@@ -28,7 +28,7 @@ h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;margin:0}
 .tag{display:inline-block;background:var(--yellow);font:900 12px "Red Hat Display",system-ui,sans-serif;border-radius:6px;padding:2px 8px;margin-bottom:4mm}
 /* inventory */
 .inv h2{font-size:22px;font-weight:900;margin-bottom:4mm}
-.invgrid{display:grid;grid-template-columns:repeat(8,1fr);gap:2.5mm}
+.invgrid{display:grid;grid-template-columns:repeat(8,1fr);gap:2.5mm}.invgrid.ten{grid-template-columns:repeat(10,1fr);gap:2mm}
 .ip{border:1px solid var(--line);border-radius:3mm;padding:1.5mm;display:flex;flex-direction:column;align-items:center;text-align:center;font-size:9px;line-height:1.15;color:var(--mute);height:36mm}
 .ip b{align-self:flex-start;font:900 14px "Red Hat Display",system-ui,sans-serif;color:var(--ink)}
 .ip img,.ip .ph{width:19mm;height:17mm;object-fit:contain}
@@ -58,6 +58,7 @@ h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;margin:0}
 .join{background:var(--callout);border-radius:3mm;padding:2mm 3mm;font:700 13px "Red Hat Display",system-ui,sans-serif}
 .cnote{font-size:10px;color:var(--mute);max-width:70mm}
 .rules{margin:0 0 5mm;padding-left:6mm;font-size:15px;line-height:1.5;font-weight:600}
+.turn{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:#fff;background:#0a63d6;border-radius:12px;padding:3px 10px 3px 7px}.turn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .cnote.say{font-size:13px;color:inherit}
 /* last page */
 .end{display:grid;grid-template-columns:1.3fr 1fr;gap:8mm;height:100%;align-items:center}
@@ -105,11 +106,20 @@ async function main(){
     R.setClearColor(0xffffff,transparent?0:1);R.render(st.S,st.cam);return R.domElement.toDataURL(type,quality)};
   const frame=(box,pad=1.05,w=1100,h=733)=>{R.setPixelRatio(1);R.setSize(w,h,false);st.cam.aspect=w/h;st.cam.updateProjectionMatrix();st.fit(box,{dir:viewDir,animate:false,pad})};
   st.size=()=>{};
+  // a dish: the camera comes as near as the visible parts allow, from the side `dir`
+  const FACE=new THREE.Vector3(-.55,.42,.85).normalize(),v8=new THREE.Vector3();
+  const tight=(dir,w,h,objs,fill=.92,top=.92)=>{R.setPixelRatio(1);R.setSize(w,h,false);const c=st.cam;c.aspect=w/h;c.updateProjectionMatrix();const pts=[],all=new THREE.Box3();
+    objs.forEach(o=>{const q=new THREE.Box3().setFromObject(o);if(q.isEmpty())return;all.union(q);for(let i=0;i<8;i++)pts.push(new THREE.Vector3(i&1?q.max.x:q.min.x,i&2?q.max.y:q.min.y,i&4?q.max.z:q.min.z))});
+    const at=all.getCenter(new THREE.Vector3());let d=all.getSize(new THREE.Vector3()).length()*2;
+    for(let k=0;k<7;k++){c.position.copy(at).addScaledVector(dir,d);c.lookAt(at);c.updateMatrixWorld(true);let x0=9,x1=-9,y0=9,y1=-9;for(const p of pts){v8.copy(p).project(c);x0=Math.min(x0,v8.x);x1=Math.max(x1,v8.x);y0=Math.min(y0,v8.y);y1=Math.max(y1,v8.y)}
+      const t=Math.tan(c.fov*Math.PI/360)*d,e=c.matrixWorld.elements,cx=(x0+x1)/2*t*c.aspect,cy=((y0+y1)/2-(top-.92)/2)*t;at.x+=e[0]*cx+e[4]*cy;at.y+=e[1]*cx+e[5]*cy;at.z+=e[2]*cx+e[6]*cy;d*=Math.max((x1-x0)/2/fill,(y1-y0)/2/top)}
+    c.position.copy(at).addScaledVector(dir,d);c.lookAt(at);c.near=d/60;c.far=d*20;c.updateProjectionMatrix();c.updateMatrixWorld(true)};
+  const shown=()=>K.linkParts.flat().filter(o=>{for(let q=o;q;q=q.parent)if(!q.visible)return false;return true});
   // finished model (box art)
   const last=P.length-1;
   arrange(K,P[last],stateAt(K,P,last));K.root.updateMatrixWorld(true);
-  if(art){frame(modelBox(K),1.0,800,600);window.artData=shot(800,600,{transparent:true,type:'image/webp',quality:.85});window.bookReady=true;status('art ready');return}
-  frame(modelBox(K),K.info.gift?.84:1.0,1400,1100);
+  if(art){if(K.info.dish)tight(FACE,800,600,shown(),.9,.9);else frame(modelBox(K),1.0,800,600);window.artData=shot(800,600,{transparent:true,type:'image/webp',quality:.85});window.bookReady=true;status('art ready');return}
+  if(K.info.dish)tight(FACE,1400,1100,shown());else frame(modelBox(K),K.info.gift?.84:1.0,1400,1100);
   const coverImg=shot(1400,1100);
   const pcs=K.steps.parts_total+(K.info.custom||[]).length;
   const meta=await fetch('data/builds.json').then(r=>r.json()).then(b=>b.find(x=>x.id===id)).catch(()=>null);
@@ -117,8 +127,14 @@ async function main(){
   const sheet=(inner,cls='')=>{folio++;html.push(`<section class="sheet ${cls}">${inner}<div class="runner">${esc(K.info.title||id)} · building instructions</div><div class="folio">${folio}</div></section>`)};
   const result=meta&&meta.run?(meta.run.kind==='rig'?`Test rig: ${meta.run.home} of ${meta.run.n} pulses reached the stop`:meta.run.jam?`Jammed in simulation: ${meta.run.jam} of ${meta.run.n} turns`:`${meta.run.one} of ${meta.run.n} turns gave exactly one ball`):'Not simulated';
   // a gift: a small build for two people. One points, one builds, and they change after every step
-  const G=K.info.gift,you=/builders/.test(G)?'Your friend':G,turn=n=>n%2?`You point. ${you} builds.`:`${you} points. You build.`;
-  if(G)sheet(`<div class="cover"><div><span class="tag">${esc(K.info.species)}</span><h1>${esc(K.info.title)}</h1>
+  const G=K.info.gift,DISH=K.info.dish,crit=K.info.said,you=/builders/.test(G)?'Your friend':G,turn=n=>n%2?`You point. ${you} builds.`:`${you} points. You build.`;
+  if(DISH)sheet(`<div class="cover"><div><span class="tag">${esc(K.info.species)}</span><h1>${esc(K.info.title)}</h1>
+    <div class="big"><div>${pcs}<small>pieces</small></div><div>${P.length-1}<small>steps</small></div><div>1<small>box</small></div></div>
+    <ol class="rules"><li>Find the parts in the blue box.</li><li>Put them where the red arrows point.</li><li>The new parts are yellow.</li><li>Turn the model when you see the round arrow.</li></ol>
+    <p class="sp">Two builders: one points at the part and the place. The other one builds.</p>
+    <div class="warn"><b>A computer checked this build. Nobody built it by hand yet.</b> All parts come from one LEGO Bonsai Tree set, 10281. This build needs the box for itself. Take the other builds apart first.</div></div>
+    <img src="${coverImg}" alt=""></div>`);
+  else if(G)sheet(`<div class="cover"><div><span class="tag">${esc(K.info.species)}</span><h1>${esc(K.info.title)}</h1>
     <div class="big"><div>${pcs}<small>pieces</small></div><div>${P.length-1}<small>steps</small></div><div>2<small>builders</small></div></div>
     <ol class="rules"><li>One person holds this book. That person points.</li><li>The other person holds the bricks. That person does not look at the book.</li><li>Point at the part. Say "that".</li><li>Point at the place. Say "there".</li><li>The builder puts the part there.</li><li>Change after every step.</li></ol>
     <div class="warn"><b>A computer checked this build. Nobody built it by hand yet.</b> All parts come from one LEGO Bonsai Tree set, 10281. ${/chip|ship|hound/.test(id)?'This build needs the box for itself. Take the other builds apart first.':'You can build the dog, the man and the raft at the same time.'}</div></div>
@@ -130,11 +146,11 @@ async function main(){
     <img src="${coverImg}" alt=""></div>`);
   // parts inventory
   status('Drawing the parts');
-  const inv=inventory(K);const per=32;
+  const inv=inventory(K);const per=DISH&&inv.length<=40?40:32;
   const customs=(K.info.custom||[]).map(c=>c.name);
   const cells=inv.map(p=>{const src=partThumb(K,p.id,p.color,140);return `<div class="ip"><b>${p.qty}x</b>${src?`<img src="${src}" alt="">`:'<div class="ph"></div>'}<span>${esc(partName(p.desc,p.id))}</span><span>${esc(p.color_name||'')}</span></div>`})
     .concat(customs.map(n=>`<div class="ip"><b>1x</b><div class="ph"></div><span>${esc(n)}</span><span>custom, not LEGO</span></div>`));
-  for(let i=0;i<cells.length;i+=per)sheet(`<div class="inv"><h2>Parts${cells.length>per?` (${i/per+1} of ${Math.ceil(cells.length/per)})`:''}</h2><div class="invgrid">${cells.slice(i,i+per).join('')}</div></div>`);
+  for(let i=0;i<cells.length;i+=per)sheet(`<div class="inv"><h2>Parts${cells.length>per?` (${i/per+1} of ${Math.ceil(cells.length/per)})`:''}</h2><div class="invgrid${per>32?" ten":""}">${cells.slice(i,i+per).join('')}</div></div>`);
   // steps: plan the sheets first (4 small steps, 2 normal, or 1 with a big callout), then draw each
   // picture in the shape of the cell it goes in
   const items=[];let lastBag=null;
@@ -152,14 +168,19 @@ async function main(){
     const g=items.slice(k,k+n);k+=g.length;g.forEach(x=>x.n=n);groups.push(g);
   }
   const SZ={1:[1300,860],2:[860,960],4:[1000,640]};
-  let lastFocus=null,box=null;
+  let lastFocus=null,box=null,side=0;
+  // a dish has four sides. The picture turns when the new parts are hidden, and the page says so
+  const DIR=[0,1,2,3].map(n=>viewDir.clone().applyAxisAngle(new THREE.Vector3(0,1,0),n*Math.PI/2)),mark=new THREE.MeshBasicMaterial({color:0xff00ff}),dark=new THREE.MeshBasicMaterial({color:0});
+  const seen=(added,n)=>{const W=220,H=220;R.setPixelRatio(1);R.setSize(W,H,false);st.cam.aspect=1;st.cam.updateProjectionMatrix();st.fit(box,{dir:DIR[n],animate:false,pad:.9});const was=[];const fresh=new Set();added.forEach(o=>o.traverse(m=>fresh.add(m)));
+    K.root.traverse(m=>{if(m.isMesh){was.push([m,m.material]);m.material=Array.isArray(m.material)?m.material.map(()=>fresh.has(m)?mark:dark):fresh.has(m)?mark:dark}});R.setClearColor(0xffffff,1);R.render(st.S,st.cam);const g=R.getContext(),b=new Uint8Array(W*H*4);g.readPixels(0,0,W,H,g.RGBA,g.UNSIGNED_BYTE,b);was.forEach(([m,x])=>m.material=x);let c=0;for(let i=0;i<b.length;i+=4)if(b[i]>150&&b[i+1]<110&&b[i+2]>150)c++;return c};
   for(const it of items){
     const p=it.p,i=it.i;status(`Step ${i+1} of ${last}`);
     const added=arrange(K,p,stateAt(K,P,i));K.root.updateMatrixWorld(true);
     const focus=p.kind==='merge'?'a0':p.asm;
     if(focus!==lastFocus){box=asmBox(K,focus);lastFocus=focus}
     if(K.info.gift){/* a gift grows in the picture: the camera looks at the parts that are there */if(!i)box=new THREE.Box3();added.forEach(o=>box.expandByObject(o))}
-    const big_=last>60,[w,h]=SZ[it.n].map(v=>Math.round(v*(big_?.8:1)));frame(box,K.info.gift?.86:it.n===2?.94:.86,w,h);
+    const big_=last>60,[w,h]=SZ[it.n].map(v=>Math.round(v*(big_?.8:1)));if(DISH&&i){const n=[0,1,2,3].map(k=>seen(added,k)),best=n.indexOf(Math.max(...n));if(n[side]<n[best]*.55){it.turn=best;side=best}}
+    frame(box,K.info.gift?.86:it.n===2?.94:.86,w,h);if(DISH)tight(DIR[side],w,h,shown(),.92,.78);
     added.forEach(o=>tint(o,true));
     const arrows=[];
     const ab=new THREE.Box3();added.forEach(o=>ab.expandByObject(o));
@@ -168,7 +189,7 @@ async function main(){
       const merge=p.kind==='merge';const dir=merge?new THREE.Vector3(1,.6,.4).normalize():new THREE.Vector3(0,1,0);
       const tops=merge?[ab.getCenter(new THREE.Vector3())]:added.slice(0,4).map(o=>{const b=new THREE.Box3().expandByObject(o);const c=b.getCenter(new THREE.Vector3());c.y=b.max.y;return c});
       const L=Math.max(.012,big*.14);
-      tops.forEach((t,n)=>{let d=dir;if(K.info.gift&&!merge){/* the arrow shows how the part goes on: from its top side */const o=added[n],u=new THREE.Vector3(0,-1,0).transformDirection(o.matrixWorld),up=/ear$|^ears$|^arm$|^fingers$|^(back|front) legs$|low arm|bow and stern/.test(p.s.key);if(up){if(n)return;d=new THREE.Vector3(0,-1,0);t.y=ab.min.y}else if(u.y<.5){d=u;new THREE.Box3().setFromObject(o).getCenter(t)}}const a=arrow(st.S,t.clone().addScaledVector(d,L*1.35),t.clone().addScaledVector(d,L*.15),Math.max(.006,big*.05));if(a)arrows.push(a)});
+      tops.forEach((t,n)=>{let d=dir;if(K.info.gift&&!merge){/* the arrow shows how the part goes on: from its top side */const o=added[n],u=new THREE.Vector3(0,-1,0).transformDirection(o.matrixWorld),up=/ear$|^ears$|^arm$|^fingers$|^(back|front) legs$|low arm|bow and stern/.test(p.s.key);if(DISH){const w=p.s.way?.[n]??1;d=u.multiplyScalar(w);const q=new THREE.Box3().setFromObject(o);if(Math.abs(d.y)>.5)t.y=d.y>0?q.max.y:q.min.y;else q.getCenter(t)}else if(up){if(n)return;d=new THREE.Vector3(0,-1,0);t.y=ab.min.y}else if(u.y<.5){d=u;new THREE.Box3().setFromObject(o).getCenter(t)}}const a=arrow(st.S,t.clone().addScaledVector(d,L*1.35),t.clone().addScaledVector(d,L*.15),Math.max(.006,big*.05));if(a)arrows.push(a)});
     }
     it.img=shot(w,h,{quality:big_?.72:.82});
     arrows.forEach(a=>st.S.remove(a));added.forEach(o=>tint(o,false));
@@ -178,13 +199,13 @@ async function main(){
     let co='';
     if(p.kind==='merge')co=`<div class="join">Join the ${esc(it.a.name.toLowerCase())} to the main build</div>`;
     else if(p.kind==='custom')co=`<div class="co">${p.s.custom.map(c=>`<div class="p"><b>1x</b><div class="ph"></div>${esc(c)}</div>`).join('')}</div><div class="cnote">Magenta: a custom part, not a LEGO part. No real part was chosen for it.</div>`;
-    else co=`<div class="co">${p.s.parts.map(q=>{const src=partThumb(K,q.id,q.color,140);return `<div class="p"><b>${q.qty}x</b>${src?`<img src="${src}" alt="">`:'<div class="ph"></div>'}${esc(partName(q.desc,q.id))}</div>`}).join('')}</div>${G?`<div class="cnote say"><b>${esc(turn(p.n))}</b> ${esc(p.s.say)}</div>`:''}`+(p.s.sub?.length?'<div class="cnote">Place the finished sub-model.</div>':'');
-    return `<div class="cell${sub&&p.kind!=='merge'?' sub':''}">${sub&&p.kind!=='merge'?`<span class="subl">${esc(it.a.name)}</span>`:''}<div class="head"><div class="num">${p.n}</div>${it.bag?`<span class="bag">Bag ${it.bag.n}</span>`:''}${co}</div><img class="render" src="${it.img}" alt="Step ${p.n}"></div>`};
+    else co=`<div class="co">${p.s.parts.map(q=>{const src=partThumb(K,q.id,q.color,140);return `<div class="p"><b>${q.qty}x</b>${src?`<img src="${src}" alt="">`:'<div class="ph"></div>'}${esc(partName(q.desc,q.id))}</div>`}).join('')}</div>${G?`<div class="cnote say">${DISH?'':`<b>${esc(turn(p.n))}</b> `}${esc(p.s.say)}</div>`:''}`+(p.s.sub?.length?'<div class="cnote">Place the finished sub-model.</div>':'');
+    return `<div class="cell${sub&&p.kind!=='merge'?' sub':''}">${sub&&p.kind!=='merge'?`<span class="subl">${esc(it.a.name)}</span>`:''}<div class="head"><div class="num">${p.n}</div>${it.turn!=null?'<span class="turn"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.900M20 3v5h-5"/></svg>Turn it</span>':''}${it.bag?`<span class="bag">Bag ${it.bag.n}</span>`:''}${co}</div><img class="render" src="${it.img}" alt="Step ${p.n}"></div>`};
   for(const g of groups)sheet(`<div class="steps n${g[0].n}">${g.map(cellHTML).join('')}</div>`);
   // finished
-  arrange(K,P[last],stateAt(K,P,last));K.root.updateMatrixWorld(true);frame(modelBox(K),K.info.gift?.84:1.0,1300,1000);
+  arrange(K,P[last],stateAt(K,P,last));K.root.updateMatrixWorld(true);if(DISH)tight(FACE.clone().multiply(new THREE.Vector3(1,1,-1)),1300,1000,shown());else frame(modelBox(K),K.info.gift?.84:1.0,1300,1000);
   const endImg=shot(1300,1000);
-  if(G)sheet(`<div class="end"><img src="${endImg}" alt=""><div><h2>Finished</h2><p><b>${pcs} pieces, ${P.length-1} steps.</b> ${esc({Mom:'Wag the tail with your finger.',Dad:'Change the face tiles until he looks like Dad.',Bro:'Turn the leaves. Add more frogs. The set has 100.'}[G]||{'gift-chip':'Turn each round part of the arm. The arm gets a new shape. Find the brown frog on the hat.','gift-hound':'Turn the tail. Turn the eyes. Put more frogs on the back.','gift-ship':'Turn the sails. Add more frogs. The set has 100. The brown frog is the captain.'}[id]||'')}</p>
+  if(G)sheet(`<div class="end"><img src="${endImg}" alt=""><div><h2>Finished</h2><p><b>${pcs} pieces, ${P.length-1} steps.</b> ${DISH?esc(`This is the back. A critic saw this one in four pictures without its name. The critic was a computer program. It said "${crit[0]}" for ${crit[1]} of the 4.`):''}${esc(DISH?'':{Mom:'Wag the tail with your finger.',Dad:'Change the face tiles until he looks like Dad.',Bro:'Turn the leaves. Add more frogs. The set has 100.'}[G]||{'gift-chip':'Turn each round part of the arm. The arm gets a new shape. Find the brown frog on the hat.','gift-hound':'Turn the tail. Turn the eyes. Put more frogs on the back.','gift-ship':'Turn the sails. Add more frogs. The set has 100. The brown frog is the captain.'}[id]||'')}</p>
     <p>A program made this book from the list of parts. It checked three things: every part is in the set, a stud holds every part, and no two parts share a place. The counts come from public lists of set 10281. Count your own bags first.</p>
     <p>Part shapes: LDraw parts library (CC BY 2.0). 3D rendering: three.js (MIT). LEGO is a trademark of the LEGO Group, which has no part in this book.</p></div></div>`);
   else sheet(`<div class="end"><img src="${endImg}" alt=""><div><h2>Finished</h2>

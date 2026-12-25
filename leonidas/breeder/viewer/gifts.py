@@ -85,7 +85,7 @@ def raft():
         ("seat", "Seat for the captain.", [P("4032a", DARK, -40, -40, 20), P("4032a", GREEN, -40, -48, 20), P("15573", BROWN, -40, -56, 10)]),
         ("captain", "The captain sits on the seat.", [P("33320", PINK, -40, -56, 10, spin(-65))]),
         ("lookout", "A frog at the top. It looks for land.", [P("33320", PINK, X, -144, Z - 10, spin(70))]),
-        ("swimmer", "A frog on a log.", [P("33320", PINK, -30, -24, -70, spin(-75))]),
+        ("swimmer", "A frog on a log.", [P("33320", PINK, -30, -24, -70, spin(-90))]),
         ("sailor", "One more frog on the deck.", [P("33320", PINK, 30, -32, -50, spin(60))]),
     ]
 

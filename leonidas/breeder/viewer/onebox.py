@@ -53,6 +53,10 @@ def own(part):       # the part in its own frame: size, studs, and what the box 
 # ---- shapes that a plain box does not describe. All in the part's own frame, y down, in LDU
 R45 = np.array([[.70711, .70711, 0], [.70711, -.70711, 0], [0, 0, 1]])     # from the file of 65473: its second end
 E2 = np.array([21.0883, -50.9117, 0])
+def _ROUND(y):       # a round 1 x 1 part, as four thin boxes. The seventh number is a turn about the middle
+    return [(-9.3, y, -3.9, 9.3, 8, 3.9, a) for a in (0, 45, 90, 135)]
+
+
 SOLID = {
     "98397": [(-10, -19, -4, 10, -8, 4), (-30, -20, -4, -10, -11, 24), (10, -20, -4, 30, -11, 24)],
     "30099": [(-10, 0, -10, 10, 48, 10), (10, 24, -10, 20, 72, 10), (20, 42, -10, 30, 72, 10), (30, 57, -10, 50, 96, 10), (50, 72, -10, 70, 96, 10), (70, 88, -10, 90, 96, 10)],
@@ -60,26 +64,27 @@ SOLID = {
     "87609": [(-60, 0, -10, 60, 8, 10), (-60, 8, -10, 60, 16, 30)], "99206": [(-20, 0, -10, 20, 8, 10), (-20, 8, -10, 20, 16, 30)],
     "44728": [(-20, 0, -14, 20, 8, 10), (-20, 8, -14, 20, 40, -10)], "99207": [(-20, 0, -14, 20, 8, 10), (-20, -32, -14, 20, 0, -10)],
     "2423": [(-5, 3, -66, 5, 8, 8), (-25, 3, -46, 25, 8, -14)], "2417": [(-46, 3, -28, 46, 8, 46), (-26, 3, -66, 26, 8, -28)],
-    "32607": [(-9, 3, -9, 9, 8, 9)], "24866": [(-9, 0, -9, 9, 8, 9)], "26047": [(-10, 0, -10, 10, 8, 10), (-8, 0, -26, 8, 8, -10)],
+    "32607": _ROUND(3) + [(9, -3, -4, 26, 3, 4), (9, -3, -4, 26, 3, 4, 45), (9, -3, -4, 26, 3, 4, 90)], "24866": _ROUND(0), "98138": _ROUND(0), "6141": _ROUND(0), "26047": [(-10, 0, -10, 10, 8, 10), (-8, 0, -26, 8, 8, -10)],
     "60477": [(-10, 0, -10, 10, 24, 10), (-10, 7, -30, 10, 24, -10), (-10, 13, -50, 10, 24, -30), (-10, 20, -70, 10, 24, -50)],
     "93606": [(-20, 2, 10, 20, 24, 40), (-20, 7, -15, 20, 24, 10), (-20, 18, -40, 20, 24, -15)],
     "3660a": [(-20, 0, -30, 20, 8, 10), (-20, 8, -10, 20, 24, 10), (-20, 8, -20, 20, 14, -10)],
-    "88292": [(-10, 0, -10, 10, 48, 10), (-10, 0, 10, 10, 8, 50)], "33320": [(-7, -17, -9, 7, 0, 7)],
+    "88292": [(-10, 0, -10, 10, 48, 10), (-10, 0, 10, 10, 8, 50)], "33320": [(-9.7, -14, -9.7, 9.7, 0, 9.7), (-6, -21, -17, 6, -12, -4)], "32606": [(-11, -16, -11, 11, -8, 11)],
     "2450": [(-30, 0, -30, -10, 8, 30), (-10, 0, -10, 10, 8, 30), (10, 0, 10, 30, 8, 30)],
     "88072": [(-20, 0, -10, 20, 8, 10), (-4, -16, -24, 4, 8, -10)], "11476": [(-20, 0, -10, 20, 8, 10), (-6, -5, -24, 6, 9, -10)],
     "63868": [(-20, 0, -10, 20, 8, 10), (20, -5, -6, 34, 9, 6)], "60478": [(-20, 0, -10, 20, 8, 10), (20, 0, -10, 36, 8, 10)],
     "65473": [(-19, -24, -19, 19, 0, 19)], "43892": [(-6, -6, 0, 6, 60, 8)], "27263": [(-10, 0, -4, 30, 8, 10), (-4, 0, -10, 30, 8, 10), (-10, 0, 10, 10, 8, 30)], "11213": [(-60, 0, -20, 60, 8, 20), (-40, 0, -40, 40, 8, 40), (-20, 0, -60, 20, 8, 60)], "32062": [], "98397": [], "13564": [], "30413": [(-40, 0, 6, 40, 24, 10), (-40, 20, -10, 40, 24, 10)],
 }
-POINTS = {"30099": [(40, 0), (60, 0), (80, 0)], "27263": [(0, 0), (20, 0), (0, 20)], "11213": [(x, z) for x in range(-50, 51, 20) for z in range(-50, 51, 20) if abs(x) + abs(z) < 90], "2423": [(0, 0), (0, -60)], "2417": [(0, 0), (40, 0), (-40, 0), (40, 40), (-40, 40), (0, -60)], "33320": [(0, 0)]}      # where a leaf or a frog can take a stud
+POINTS = {"30099": [(40, 0), (60, 0), (80, 0)], "27263": [(0, 0), (20, 0), (0, 20)], "11213": [(x, z) for x in range(-50, 51, 20) for z in range(-50, 51, 20) if abs(x) + abs(z) < 90], "2423": [(0, 0), (0, -60)], "2417": [(0, 0), (40, 0), (-40, 0), (40, 40), (-40, 40), (0, -60)], "33320": [(0, 0)], "32606": [(0, 0)]}      # where a leaf or a frog can take a stud
 FLAT = {"44728": (8, -20, 20, -10, 10), "99207": (8, -20, 20, -10, 10), "3660a": (24, -20, 20, -10, 10), "88072": (8, -20, 20, -10, 10), "11476": (8, -20, 20, -10, 10),
         "63868": (8, -20, 20, -10, 10), "60478": (8, -20, 20, -10, 10), "87609": (16, -60, 60, -10, 30), "99206": (16, -20, 20, -10, 30), "26047": (8, -10, 10, -10, 10),
         "30414": (24, -40, 40, -10, 10), "87087": (24, -10, 10, -10, 10), "24866": (8, -10, 10, -10, 10), "32607": (8, -10, 10, -10, 10)}
 # a clip takes a bar: where the clip is, along what the bar lies, and to which side the clip is open
 CLIP = {"11476": ((0, 2, -20), (1, 0, 0), (0, 0, -1)), "63868": ((30, 2, 0), (0, 0, 1), (1, 0, 0))}
 BAR = {"98397": ((0, 0, 0), (1, 0, 0), (0, -1, 0))}      # the middle of the forked twig. Its neck must come out of the open side
-AS_STUDS = {"30357", "30503", "2450", "35044", "41769", "41770"}      # these take a stud only under their own studs
+AS_STUDS = {"30357", "30503", "2450", "2420", "35044", "41769", "41770"}      # these take a stud only under their own studs
 HOLE = {"4032a": [((0, 4, 0), (0, 1, 0), 4)], "11213": [((0, 4, 0), (0, 1, 0), 4)], "65473": [((0, -12, 0), (0, 1, 0), 12), (tuple(E2 + R45 @ np.array([0, -12, 0])), tuple(R45 @ np.array([0, 1., 0])), 12)]}
 NONE = {"43892", "13564", "98397", "32062", "98313", "27965"}
+OPEN = {"2423", "2417", "24866", "32607", "35480", "32828"}      # an open stud. The pin of a flower (32606) goes in
 CENTRE = {"15573", "4032a"}       # these also take one stud in the middle
 
 
@@ -88,7 +93,7 @@ def sockets(part):
     if part in NONE:
         return None
     if part in POINTS:
-        return (0.0 if part == "33320" else 96.0 if part == "30099" else 8.0), "pts", POINTS[part]
+        return (0.0 if part in ("33320", "32606") else 96.0 if part == "30099" else 8.0), "pts", POINTS[part]
     if part in AS_STUDS:
         return 8.0, "pts", [(p[0], p[2]) for p, _ in o["studs"]]
     if part in FLAT:
@@ -120,7 +125,7 @@ def boxes(q):     # the solid of one placed part, as boxes at any angle: centre,
     if part in AS_STUDS:
         bs = [((p[0] - 10, 0, p[2] - 10, p[0] + 10, 8, p[2] + 10), np.eye(3), np.zeros(3)) for p, _ in own(part)["studs"]]
     elif part in SOLID:
-        bs = [(b, np.eye(3), np.zeros(3)) for b in SOLID[part]]
+        bs = [(b[:6], spin(b[6]) if len(b) > 6 else np.eye(3), np.zeros(3)) for b in SOLID[part]]
         if part == "65473":
             bs.append(((-19, -24, -19, 19, 0, 19), R45, E2))
     else:
@@ -179,12 +184,12 @@ def check(build, box=True):
     links = 0
     for i in range(n):
         for j in range(n):
-            if i == j or not near(ps[i], ps[j], 24 if "65473" in (ps[i]["id"], ps[j]["id"]) else 8):
+            if i == j or not near(ps[i], ps[j], 24 if "65473" in (ps[i]["id"], ps[j]["id"]) else 12):
                 continue
             A, B = ps[i], ps[j]
             for s, d in A["studs"]:
                 p, u = B["R"].T @ (s - B["T"]), B["R"].T @ d
-                ok = u[1] < -.99 and takes(B["id"], p)
+                ok = u[1] < -.99 and takes(B["id"], p) and (B["id"] != "32606" or A["id"] in OPEN)
                 if B["id"] == "65473" and not ok:                    # the elbow takes four studs at each end
                     for R, T in ((np.eye(3), np.zeros(3)), (R45, E2)):
                         q, v = R.T @ (p - T), R.T @ u
@@ -217,6 +222,8 @@ def check(build, box=True):
                 deep = max((apart(a, b, .8) for a in A["solid"] for b in B["solid"]), default=0)
                 if deep:
                     bad.append(f"same place: {who(i)} {who(j)} {deep:.1f}")
+    for i, p in enumerate(ps):
+        p["on"] = adj[i]                                                    # the parts that hold it, or that it holds
     k = 0
     for s, (_, _, ls) in enumerate(build):
         todo, on = set(range(k, k + len(ls))), set(range(k)) or {k}
@@ -266,7 +273,7 @@ def spin(deg):
 
 
 def tall(part):      # from the part's origin down to its underside
-    return 24 if part in BRICKS else 48 if part == "88292" else 96 if part == "30099" else 16 if part in ("87609", "99206") else 0 if part in ("15068", "11477", "66956", "33320", "65473") else 8
+    return 24 if part in BRICKS else 48 if part == "88292" else 96 if part == "30099" else 16 if part in ("87609", "99206") else 0 if part in ("15068", "11477", "66956", "33320", "32606", "65473") else 8
 
 
 FACE = {"front": np.array([[1, 0, 0], [0, 0, -1], [0, 1, 0]], float)}       # a part's top looks at -z, its -z hangs down

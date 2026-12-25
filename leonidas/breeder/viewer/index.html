@@ -115,16 +115,16 @@ footer{max-width:1400px;margin:0 auto;padding:14px clamp(16px,4vw,48px) 30px;fon
 <body>
 <div id="home">
 <header>
-  <h1>Build the dispensers</h1>
+  <h1>Pick something to build</h1>
   <div id="play">
-    <a class="btn primary" href="gifts.html"><b>Uncle Chip and the garden</b><span>One player points at a brick. The others build. Each player uses a phone.</span></a>
+    <a class="btn primary" href="gifts.html"><b>One box, eight builds</b><span>An engine, a dancer, a scorpion and more. Watch the parts go on, or build with a friend.</span></a>
     <a class="btn primary" href="cerebro.html"><b>Cerebro</b><span>Build a gumball machine. Look inside it. Make your own. Bring a friend.</span></a>
     <a class="btn primary" href="up-back.html"><b>Up Back</b><span>Pull the parts onto a truck. Pull the truck. Use your hand.</span></a>
     <a class="btn primary" href="that.html"><b>Put That There</b><span>Build a truck and a gumball machine by pointing.</span></a>
     <a class="btn" href="together.html"><b>Build a smile</b><span>Each friend builds one part. Then smile at the machine for a gumball.</span></a>
     <a class="btn" href="builders.html"><b>Be the brick</b><span>Fall into the machine. Land where the hand points.</span></a>
   </div>
-  <p id="lede">To build a dispenser from real LEGO parts, press Build on a card. Each card shows how many turns gave one gumball in the simulation. Nobody has built these machines by hand yet.</p>
+  <p id="lede">Press Build on a card for the steps in 3D. Press Book for the printed steps. A computer checked the builds. Nobody has built them by hand yet.</p>
 </header>
 <section id="gallery" aria-label="All builds"><p class="note">Loading the builds…</p></section>
 <footer>Instructions are made by a program from each design's parts list (bottom layer first, then parts that click onto what is already there). They have not been checked by building them, so a step can be awkward or impossible by hand. Results are from the referee's simulation (MuJoCo, box shapes for parts), not from a built machine. Part shapes come from the LDraw parts library (CC BY 2.0); 3D by three.js (MIT). LEGO is a trademark of the LEGO Group, which has no part in this page.</footer>
@@ -136,7 +136,7 @@ footer{max-width:1400px;margin:0 auto;padding:14px clamp(16px,4vw,48px) 30px;fon
     <div class="ttl" id="ttl"></div>
     <div class="seg" role="group" aria-label="Mode"><button id="mBuild" aria-pressed="true">Build</button><button id="mTest" aria-pressed="false">Test</button></div>
     <a class="btn hide-s" id="bookA" target="_blank" rel="noopener">Book</a>
-    <a class="btn blue" id="togA" aria-label="Build together"><span class="hide-s">Build together</span><span class="show-s" aria-hidden="true">2+</span></a>
+    <a class="btn blue" id="togA" aria-label="Build together"><span class="hide-s">Build together</span><span class="show-s" id="togS" aria-hidden="true">2+</span></a>
   </div>
   <div id="prog" aria-hidden="true"><i></i></div>
   <div id="work">
@@ -181,6 +181,7 @@ footer{max-width:1400px;margin:0 auto;padding:14px clamp(16px,4vw,48px) 30px;fon
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function result(r){
+  if(r.dish)return [`A computer critic saw it without its name: "${r.said[0]}", ${r.said[1]} of 4 pictures`,r.said[1]===4?'#13a05a':'#b07800'];
   if(r.static||!r.run)return ['Not tested','#5a6478'];
   const o=r.run;
   if(o.kind==='rig')return [`Test rig: ${o.home} of ${o.n} pulses reached the stop`,o.home===o.n&&o.n?'#13a05a':'#e3000b'];
@@ -190,12 +191,12 @@ function result(r){
   return [`${o.one} of ${o.n} turns gave one ball`,'#b07800'];
 }
 function gallery(){
-  const B=window.BUILDS;const groups=[...new Set(B.map(d=>d.group))];
+  const B=window.BUILDS;const groups=[...new Set([...B].sort((a,b)=>!!b.dish-!!a.dish).map(d=>d.group))];
   $('gallery').innerHTML=groups.map(g=>`<h2>${esc(g)}</h2><div class="grid">`+B.filter(d=>d.group===g).map(d=>{const [txt,col]=result(d);
     return `<article class="box"><a class="art" href="#build/${esc(d.id)}" aria-label="Build ${esc(d.title)}"><img src="${d.thumb||''}" alt="" loading="lazy"><span class="pcs">${esc(d.pieces)}<small>pieces</small></span></a>
-    <div class="body"><h3>${esc(d.title)}</h3><p>${esc(d.steps??'?')} steps${d.subassemblies?.length?` · ${d.subassemblies.length} sub-assembl${d.subassemblies.length>1?'ies':'y'}`:''}</p>
+    <div class="body"><h3>${esc(d.title)}</h3><p>${d.dish?`${esc(d.pieces)} parts, `:''}${esc(d.steps??'?')} steps${d.subassemblies?.length?` · ${d.subassemblies.length} sub-assembl${d.subassemblies.length>1?'ies':'y'}`:''}</p>
     <div class="res"><i style="background:${col}"></i>${esc(txt)}</div>
-    <div class="acts"><a class="btn primary" href="#build/${esc(d.id)}">Build</a>${(d.pieces||0)>20?`<a class="btn" href="builders.html?id=${esc(d.id)}">Be the brick</a><a class="btn" href="that.html?id=${esc(d.id)}">Put that there</a>`:''}${d.book?`<a class="btn" href="books/${esc(d.id)}.pdf" target="_blank" rel="noopener">Book</a>`:''}<a class="btn" href="together.html#${esc(d.id)}">Together</a></div></div></article>`}).join('')+'</div>').join('');
+    <div class="acts"><a class="btn primary" href="#build/${esc(d.id)}">Build</a>${d.dish?`<a class="btn" href="gifts.html?id=play-${esc(d.dish)}">Play</a><a class="btn" href="books/${esc(d.id)}.pdf" target="_blank" rel="noopener">Book</a><a class="btn" href="ldraw/${esc(d.dish)}.mpd" download>LDraw file</a></div></div></article>`:`${(d.pieces||0)>20?`<a class="btn" href="builders.html?id=${esc(d.id)}">Be the brick</a><a class="btn" href="that.html?id=${esc(d.id)}">Put that there</a>`:''}${d.book?`<a class="btn" href="books/${esc(d.id)}.pdf" target="_blank" rel="noopener">Book</a>`:''}<a class="btn" href="together.html#${esc(d.id)}">Together</a></div></div></article>`}`}).join('')+'</div>').join('');
 }
 function routeLite(){const h=location.hash.slice(1);const inApp=/^(build|test)\//.test(h)||(window.BUILDS||[]).some(d=>d.id===h);$('home').hidden=inApp;$('app').hidden=!inApp;if(inApp&&!window.viewerReady)$('load').textContent='Loading the 3D viewer…'}
 window.buildsReady=fetch('data/builds.json').then(r=>{if(!r.ok)throw new Error('builds.json '+r.status);return r.json()}).then(b=>{window.BUILDS=b;gallery();routeLite();return b})
@@ -209,7 +210,7 @@ setTimeout(()=>{if(!window.viewerReady)$('load').textContent='The 3D viewer coul
 import {THREE,loadKit,pages,stateAt,arrange,asmBox,modelBox,Stage,animateIn,partThumb,partName,callWord,pose,runSummary,showWhole,asmOf,esc} from './kit.js';
 const $=i=>document.getElementById(i);
 const stage=new Stage($('stage'));
-let K=null,P=[],page=0,mode='build',lastAsm=null,t=0,playing=false,last=performance.now(),held=null;
+let dish=null,K=null,P=[],page=0,mode='build',lastAsm=null,t=0,playing=false,last=performance.now(),held=null;
 const GC={PASS:'#13a05a',FAIL:'#e3000b',PROVISIONAL:'#b07800',NOT_RUN:'#8a93a6'};
 const COL={one:'#13a05a',zero:'#b07800',double:'#b07800',jam:'#e3000b',home:'#13a05a',miss:'#e3000b'};
 const viewDir=new THREE.Vector3(.85,.75,1.1).normalize();
@@ -221,10 +222,10 @@ async function open(id,m,n){
     stage.S.children.filter(o=>o.userData.kitRoot).forEach(o=>stage.S.remove(o));
     K.root.userData.kitRoot=true;stage.S.add(K.root);
     P=pages(K);lastAsm=null;
-    const meta=(window.BUILDS||[]).find(d=>d.id===id);
+    const meta=(window.BUILDS||[]).find(d=>d.id===id);dish=meta?.dish||null;
     $('ttl').textContent=K.info.title||id;
     for(const a of [$('bookA'),$('bookB')]){a.hidden=!meta?.book;a.href=`books/${id}.pdf`}
-    $('togA').href=`together.html#${id}`;
+    $('togA').href=dish?`gifts.html?id=play-${dish}`:`together.html#${id}`;$('togA').firstElementChild.textContent=dish?'Play':'Build together';$('togS').textContent=dish?'Play':'2+';$('togA').setAttribute('aria-label',dish?'Play':'Build together');$('mTest').parentElement.hidden=!!dish;
     $('mTest').disabled=!!K.info.static;
     $('talkD').open=false;$('tlog').textContent='';
     let lastBag=null;
@@ -236,6 +237,15 @@ async function open(id,m,n){
 }
 
 // ---------- build mode
+// a build from one box grows in the picture. The camera stays near it, and goes round when the new parts are at the back
+let near=0;
+function follow(added,animate){
+  const box=new THREE.Box3(),b=new THREE.Box3(),seen=o=>{for(;o;o=o.parent)if(!o.visible)return false;return true};
+  K.root.updateMatrixWorld(true);K.linkParts.flat().forEach(o=>{if(seen(o))box.expandByObject(o)});added.forEach(o=>b.expandByObject(o));if(box.isEmpty())return;
+  const first=!lastAsm,r=box.getSize(new THREE.Vector3()).length(),d=first?new THREE.Vector3(-.6,.5,.9).normalize():stage.cam.position.clone().sub(stage.oc.target).normalize();let go=first||r>near*1.12||r<near*.8||!added.length;
+  if(!b.isEmpty()){const v=b.getCenter(new THREE.Vector3()).sub(box.getCenter(new THREE.Vector3()));if(Math.hypot(v.x,v.z)>r*.12){const w=Math.atan2(v.x,v.z)-Math.atan2(d.x,d.z),a=Math.atan2(Math.sin(w),Math.cos(w)),m=1.25;if(Math.abs(a)>m+.15){d.applyAxisAngle(new THREE.Vector3(0,1,0),a-Math.sign(a)*m);go=true}}}
+  lastAsm='dish';if(go){near=r;stage.fit(box,{dir:d,animate:animate&&!first,pad:!added.length&&innerWidth<innerHeight?1.3:.92})}
+}
 function bagOf(p){if(!p||!p.asm)return null;return K.steps.bags.find(b=>b.assembly===p.asm&&p.step>=b.from_step&&p.step<=b.to_step)||null}
 async function build(i,{animate=true}={}){
   mode='build';setMode();
@@ -244,13 +254,14 @@ async function build(i,{animate=true}={}){
   const added=arrange(K,p,st);
   // camera: hold still within an assembly; frame the next one when it changes
   const focus=p.kind==='done'?'all':p.kind==='merge'?'a0':p.asm;
-  if(focus!==lastAsm){stage.fit(focus==='all'?modelBox(K):asmBox(K,focus),{dir:lastAsm?null:viewDir,animate:!!lastAsm});lastAsm=focus}
+  if(dish)follow(p.kind==='done'?[]:added,animate);
+  else if(focus!==lastAsm){stage.fit(focus==='all'?modelBox(K):asmBox(K,focus),{dir:lastAsm?null:viewDir,animate:!!lastAsm});lastAsm=focus}
   const a=p.asm?asmOf(K,p.asm):null;
   const isolate=a&&a.kind==='sub'&&p.kind!=='merge';
   $('frame').hidden=!isolate;$('frameL').textContent=isolate?`${a.name}: build it on its own`:'';
   $('stepno').innerHTML=p.kind==='done'?'':`${p.n}<small>of ${P.length-1}${p.kind==='merge'?' · join':''}</small>`;
   $('done').hidden=p.kind!=='done';
-  if(p.kind==='done'){const pcs=K.steps.parts_total+(K.info.custom||[]).length;$('doneP').textContent=`${pcs} pieces in ${P.length-1} steps.`+(K.info.static?' This design was not simulated.':'');$('runIt').hidden=!!K.info.static}
+  if(p.kind==='done'){const pcs=K.steps.parts_total+(K.info.custom||[]).length;$('doneP').textContent=`${pcs} pieces in ${P.length-1} steps.`+(dish?' A computer checked it. Nobody built it by hand yet.':K.info.static?' This design was not simulated.':'');$('runIt').hidden=!!K.info.static}
   $('prev').disabled=i===0;$('next').disabled=i===P.length-1;
   $('prog').firstChild.style.width=`${i/(P.length-1)*100}%`;
   const bag=bagOf(p);$('bag').hidden=!bag;$('bag').textContent=bag?(a.kind==='sub'?`Bag ${bag.n} · ${a.name}`:`Bag ${bag.n}`):'';
@@ -264,6 +275,7 @@ function callout(p,a){
   if(p.kind==='done'){c.innerHTML='';return}
   if(p.kind==='custom'){c.innerHTML=p.s.custom.map(n=>`<div class="p"><b>1x</b><div class="ph"></div>${esc(n)}</div>`).join('');$('snote').textContent='Magenta: a custom part, not a LEGO part. The design needs it, but no real part was chosen for it.';return}
   c.innerHTML=p.s.parts.map(q=>{const src=partThumb(K,q.id,q.color);return `<div class="p"><b>${q.qty}x</b>${src?`<img src="${src}" alt="">`:'<div class="ph"></div>'}${esc(partName(q.desc,q.id))}${q.color_name?`<br>${esc(q.color_name)}`:''}</div>`}).join('');
+  if(p.s.say)$('snote').textContent=p.s.say;
   if(p.s.sub?.length)$('snote').textContent='Place the finished sub-model.';
 }
 $('next').onclick=()=>{if(mode==='build'&&page<P.length-1)build(page+1)};
