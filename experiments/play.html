@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Which door remembers? · In Other Worlds</title>
+<meta name="theme-color" content="#faf6e9">
+<meta name="description" content="A visitor in a yellow hat carries one experiment across thirteen animated worlds. Change a beat. Follow the consequences.">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="film/stage.css">
+<script defer src="live/models.js"></script><script defer src="live/worlds.js"></script><script defer src="live/agent.js"></script>
+<script defer src="film/paint.js"></script><script defer src="film/play.js"></script>
+</head>
+<body>
+<main>
+<header>
+<a href="../index.html" aria-label="Home" title="In Other Worlds">IOW</a>
+<select id="pick" aria-label="Choose a world"></select>
+<button id="agent" aria-haspopup="dialog">Agent</button>
+</header>
+<section id="stage">
+<canvas id="film" width="720" height="676" aria-label="Animated experiment. Tap to pause or play."></canvas>
+</section>
+<footer>
+<div class="status"><button id="lesson" aria-haspopup="dialog"></button><button id="auto" aria-pressed="true">Auto on</button></div>
+<div id="tape" aria-label="Tap any of the twelve switches to edit the animation"></div>
+<div class="bar"><button id="pause" aria-label="Pause">Ⅱ</button><input type="range" min="0" max="600" value="0" id="time" aria-label="Scrub through six beats"><button id="restart" aria-label="Replay">↻</button></div>
+<div class="act"><button id="try"></button><button id="next">Carry →</button></div>
+</footer>
+</main>
+<dialog id="sheet" aria-labelledby="heading"><div class="dialogHead"><h2 id="heading">Agent</h2><button id="close">Close ×</button></div><div id="detail"></div></dialog>
+<noscript>JavaScript runs the visitor and the experiments on your device.</noscript>
+</body></html>
