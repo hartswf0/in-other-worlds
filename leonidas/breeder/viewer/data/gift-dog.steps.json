@@ -1,0 +1,389 @@
+{
+ "id": "gift-dog",
+ "title": "The long dog",
+ "assemblies": [
+  {
+   "id": "a0",
+   "link": 0,
+   "section": "link_0.ldr",
+   "name": "Main build",
+   "kind": "main",
+   "steps": [
+    {
+     "n": 1,
+     "start": 0,
+     "count": 5,
+     "key": "legs",
+     "say": "Legs. Four grey bricks under a long plate.",
+     "need": [],
+     "parts": [
+      {
+       "id": "3005.dat",
+       "color": 71,
+       "color_name": "Light Bluish Grey",
+       "desc": "Brick  1 x  1",
+       "qty": 4
+      },
+      {
+       "id": "3832.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Plate  2 x 10",
+       "qty": 1
+      }
+     ],
+     "sub": []
+    },
+    {
+     "n": 2,
+     "start": 5,
+     "count": 3,
+     "key": "body",
+     "say": "Body. Three long plates.",
+     "need": [
+      "legs"
+     ],
+     "parts": [
+      {
+       "id": "3832.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Plate  2 x 10",
+       "qty": 3
+      }
+     ],
+     "sub": []
+    },
+    {
+     "n": 3,
+     "start": 8,
+     "count": 1,
+     "key": "back",
+     "say": "Back. One more long plate.",
+     "need": [
+      "body"
+     ],
+     "parts": [
+      {
+       "id": "3832.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Plate  2 x 10",
+       "qty": 1
+      }
+     ],
+     "sub": []
+    },
+    {
+     "n": 4,
+     "start": 9,
+     "count": 2,
+     "key": "coat",
+     "say": "Coat. Black and smooth.",
+     "need": [
+      "back"
+     ],
+     "parts": [
+      {
+       "id": "87079.dat",
+       "color": 0,
+       "color_name": "Black",
+       "desc": "Tile  2 x  4 with Groove",
+       "qty": 1
+      },
+      {
+       "id": "15068.dat",
+       "color": 0,
+       "color_name": "Black",
+       "desc": "Slope Brick Curved  2 x  2 x  0.667",
+       "qty": 1
+      }
+     ],
+     "sub": []
+    },
+    {
+     "n": 5,
+     "start": 11,
+     "count": 6,
+     "key": "tail",
+     "say": "Tail. Each plate moves half a stud.",
+     "need": [
+      "back"
+     ],
+     "parts": [
+      {
+       "id": "15573.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Plate  1 x  2 with Groove with 1 Centre Stud, without Understud",
+       "qty": 4
+      },
+      {
+       "id": "6141.dat",
+       "color": 15,
+       "color_name": "White",
+       "desc": "Plate  1 x  1 Round",
+       "qty": 2
+      }
+     ],
+     "sub": []
+    },
+    {
+     "n": 6,
+     "start": 17,
+     "count": 2,
+     "key": "collar",
+     "say": "Collar. It holds the head.",
+     "need": [
+      "back"
+     ],
+     "parts": [
+      {
+       "id": "4032a.dat",
+       "color": 308,
+       "color_name": "Dark Brown",
+       "desc": "Plate  2 x  2 Round with Axlehole",
+       "qty": 1
+      },
+      {
+       "id": "4032a.dat",
+       "color": 10,
+       "color_name": "Bright Green",
+       "desc": "Plate  2 x  2 Round with Axlehole",
+       "qty": 1
+      }
+     ],
+     "sub": []
+    },
+    {
+     "n": 7,
+     "start": 19,
+     "count": 4,
+     "key": "head",
+     "say": "Head. The studs point to you.",
+     "need": [
+      "collar"
+     ],
+     "parts": [
+      {
+       "id": "30414.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Brick  1 x  4 with Studs on Side",
+       "qty": 2
+      },
+      {
+       "id": "30137.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Brick  1 x  4 Log",
+       "qty": 2
+      }
+     ],
+     "sub": []
+    },
+    {
+     "n": 8,
+     "start": 23,
+     "count": 2,
+     "key": "snout",
+     "say": "Snout. It goes on the low studs.",
+     "need": [
+      "head"
+     ],
+     "parts": [
+      {
+       "id": "4032a.dat",
+       "color": 308,
+       "color_name": "Dark Brown",
+       "desc": "Plate  2 x  2 Round with Axlehole",
+       "qty": 2
+      }
+     ],
+     "sub": []
+    },
+    {
+     "n": 9,
+     "start": 25,
+     "count": 4,
+     "key": "nose",
+     "say": "Nose. One small plate, then three round tiles.",
+     "need": [
+      "snout"
+     ],
+     "parts": [
+      {
+       "id": "15573.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Plate  1 x  2 with Groove with 1 Centre Stud, without Understud",
+       "qty": 1
+      },
+      {
+       "id": "98138.dat",
+       "color": 78,
+       "color_name": "Light Nougat",
+       "desc": "Tile  1 x  1 Round with Groove",
+       "qty": 1
+      },
+      {
+       "id": "98138.dat",
+       "color": 84,
+       "color_name": "Medium Nougat",
+       "desc": "Tile  1 x  1 Round with Groove",
+       "qty": 2
+      }
+     ],
+     "sub": []
+    },
+    {
+     "n": 10,
+     "start": 29,
+     "count": 2,
+     "key": "eyes",
+     "say": "Eyes. They go on the high studs.",
+     "need": [
+      "head"
+     ],
+     "parts": [
+      {
+       "id": "6141.dat",
+       "color": 15,
+       "color_name": "White",
+       "desc": "Plate  1 x  1 Round",
+       "qty": 2
+      }
+     ],
+     "sub": []
+    },
+    {
+     "n": 11,
+     "start": 31,
+     "count": 2,
+     "key": "cap",
+     "say": "Two long plates on the head. The ears hang from them.",
+     "need": [
+      "head"
+     ],
+     "parts": [
+      {
+       "id": "3460.dat",
+       "color": 308,
+       "color_name": "Dark Brown",
+       "desc": "Plate  1 x  8",
+       "qty": 2
+      }
+     ],
+     "sub": []
+    },
+    {
+     "n": 12,
+     "start": 33,
+     "count": 5,
+     "key": "left ear",
+     "say": "Ear. Push it up under the end of the plates.",
+     "need": [
+      "cap"
+     ],
+     "parts": [
+      {
+       "id": "3004.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Brick  1 x  2",
+       "qty": 1
+      },
+      {
+       "id": "3023.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Plate  1 x  2",
+       "qty": 1
+      },
+      {
+       "id": "3023.dat",
+       "color": 308,
+       "color_name": "Dark Brown",
+       "desc": "Plate  1 x  2",
+       "qty": 3
+      }
+     ],
+     "sub": []
+    },
+    {
+     "n": 13,
+     "start": 38,
+     "count": 5,
+     "key": "right ear",
+     "say": "Ear. Push it up under the other end.",
+     "need": [
+      "cap"
+     ],
+     "parts": [
+      {
+       "id": "3004.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Brick  1 x  2",
+       "qty": 1
+      },
+      {
+       "id": "3023.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Plate  1 x  2",
+       "qty": 1
+      },
+      {
+       "id": "3023.dat",
+       "color": 308,
+       "color_name": "Dark Brown",
+       "desc": "Plate  1 x  2",
+       "qty": 3
+      }
+     ],
+     "sub": []
+    },
+    {
+     "n": 14,
+     "start": 43,
+     "count": 10,
+     "key": "crown",
+     "say": "Top of the head. Round and smooth.",
+     "need": [
+      "cap"
+     ],
+     "parts": [
+      {
+       "id": "11477.dat",
+       "color": 308,
+       "color_name": "Dark Brown",
+       "desc": "Slope Brick Curved  2 x  1",
+       "qty": 4
+      },
+      {
+       "id": "3023.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Plate  1 x  2",
+       "qty": 4
+      },
+      {
+       "id": "15068.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Slope Brick Curved  2 x  2 x  0.667",
+       "qty": 2
+      }
+     ],
+     "sub": []
+    }
+   ],
+   "parts": 53,
+   "floating": 0
+  }
+ ],
+ "bags": [],
+ "parts_total": 53,
+ "kinds": 18
+}

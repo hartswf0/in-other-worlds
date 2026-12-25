@@ -1,0 +1,280 @@
+{
+ "id": "gift-raft",
+ "title": "The frog raft",
+ "assemblies": [
+  {
+   "id": "a0",
+   "link": 0,
+   "section": "link_0.ldr",
+   "name": "Main build",
+   "kind": "main",
+   "steps": [
+    {
+     "n": 1,
+     "start": 0,
+     "count": 5,
+     "key": "logs",
+     "say": "Logs. Four long bricks and a deck.",
+     "need": [],
+     "parts": [
+      {
+       "id": "3008.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Brick  1 x  8",
+       "qty": 4
+      },
+      {
+       "id": "3036.dat",
+       "color": 28,
+       "color_name": "Dark Tan",
+       "desc": "Plate  6 x  8",
+       "qty": 1
+      }
+     ],
+     "sub": []
+    },
+    {
+     "n": 2,
+     "start": 5,
+     "count": 4,
+     "key": "trunk",
+     "say": "Trunk. Four round plates.",
+     "need": [
+      "logs"
+     ],
+     "parts": [
+      {
+       "id": "4032a.dat",
+       "color": 308,
+       "color_name": "Dark Brown",
+       "desc": "Plate  2 x  2 Round with Axlehole",
+       "qty": 4
+      }
+     ],
+     "sub": []
+    },
+    {
+     "n": 3,
+     "start": 9,
+     "count": 5,
+     "key": "trunk 2",
+     "say": "Trunk. Four more round plates.",
+     "need": [
+      "trunk"
+     ],
+     "parts": [
+      {
+       "id": "4032a.dat",
+       "color": 308,
+       "color_name": "Dark Brown",
+       "desc": "Plate  2 x  2 Round with Axlehole",
+       "qty": 4
+      },
+      {
+       "id": "15573.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Plate  1 x  2 with Groove with 1 Centre Stud, without Understud",
+       "qty": 1
+      }
+     ],
+     "sub": []
+    },
+    {
+     "n": 4,
+     "start": 14,
+     "count": 2,
+     "key": "leaf 1",
+     "say": "Leaf. It turns on one stud.",
+     "need": [
+      "trunk 2"
+     ],
+     "parts": [
+      {
+       "id": "2417.dat",
+       "color": 10,
+       "color_name": "Bright Green",
+       "desc": "Plant Leaves  6 x  5",
+       "qty": 1
+      },
+      {
+       "id": "6141.dat",
+       "color": 15,
+       "color_name": "White",
+       "desc": "Plate  1 x  1 Round",
+       "qty": 1
+      }
+     ],
+     "sub": []
+    },
+    {
+     "n": 5,
+     "start": 16,
+     "count": 2,
+     "key": "leaf 2",
+     "say": "Leaf. Turn it a third of the way.",
+     "need": [
+      "leaf 1"
+     ],
+     "parts": [
+      {
+       "id": "2417.dat",
+       "color": 10,
+       "color_name": "Bright Green",
+       "desc": "Plant Leaves  6 x  5",
+       "qty": 1
+      },
+      {
+       "id": "6141.dat",
+       "color": 15,
+       "color_name": "White",
+       "desc": "Plate  1 x  1 Round",
+       "qty": 1
+      }
+     ],
+     "sub": []
+    },
+    {
+     "n": 6,
+     "start": 18,
+     "count": 1,
+     "key": "leaf 3",
+     "say": "Leaf. Turn it a third of the way.",
+     "need": [
+      "leaf 2"
+     ],
+     "parts": [
+      {
+       "id": "2417.dat",
+       "color": 10,
+       "color_name": "Bright Green",
+       "desc": "Plant Leaves  6 x  5",
+       "qty": 1
+      }
+     ],
+     "sub": []
+    },
+    {
+     "n": 7,
+     "start": 19,
+     "count": 3,
+     "key": "seat",
+     "say": "Seat for the captain.",
+     "need": [
+      "logs"
+     ],
+     "parts": [
+      {
+       "id": "4032a.dat",
+       "color": 308,
+       "color_name": "Dark Brown",
+       "desc": "Plate  2 x  2 Round with Axlehole",
+       "qty": 1
+      },
+      {
+       "id": "4032a.dat",
+       "color": 10,
+       "color_name": "Bright Green",
+       "desc": "Plate  2 x  2 Round with Axlehole",
+       "qty": 1
+      },
+      {
+       "id": "15573.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Plate  1 x  2 with Groove with 1 Centre Stud, without Understud",
+       "qty": 1
+      }
+     ],
+     "sub": []
+    },
+    {
+     "n": 8,
+     "start": 22,
+     "count": 1,
+     "key": "captain",
+     "say": "The captain sits on the seat.",
+     "need": [
+      "seat"
+     ],
+     "parts": [
+      {
+       "id": "33320.dat",
+       "color": 29,
+       "color_name": "Bright Pink",
+       "desc": "Animal Frog",
+       "qty": 1
+      }
+     ],
+     "sub": []
+    },
+    {
+     "n": 9,
+     "start": 23,
+     "count": 1,
+     "key": "lookout",
+     "say": "A frog at the top. It looks for land.",
+     "need": [
+      "leaf 3"
+     ],
+     "parts": [
+      {
+       "id": "33320.dat",
+       "color": 29,
+       "color_name": "Bright Pink",
+       "desc": "Animal Frog",
+       "qty": 1
+      }
+     ],
+     "sub": []
+    },
+    {
+     "n": 10,
+     "start": 24,
+     "count": 1,
+     "key": "swimmer",
+     "say": "A frog on a log.",
+     "need": [
+      "logs"
+     ],
+     "parts": [
+      {
+       "id": "33320.dat",
+       "color": 29,
+       "color_name": "Bright Pink",
+       "desc": "Animal Frog",
+       "qty": 1
+      }
+     ],
+     "sub": []
+    },
+    {
+     "n": 11,
+     "start": 25,
+     "count": 1,
+     "key": "sailor",
+     "say": "One more frog on the deck.",
+     "need": [
+      "logs"
+     ],
+     "parts": [
+      {
+       "id": "33320.dat",
+       "color": 29,
+       "color_name": "Bright Pink",
+       "desc": "Animal Frog",
+       "qty": 1
+      }
+     ],
+     "sub": []
+    }
+   ],
+   "parts": 26,
+   "floating": 0
+  }
+ ],
+ "bags": [],
+ "parts_total": 26,
+ "kinds": 8
+}
