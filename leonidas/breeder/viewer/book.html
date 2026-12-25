@@ -168,7 +168,7 @@ async function main(){
       const merge=p.kind==='merge';const dir=merge?new THREE.Vector3(1,.6,.4).normalize():new THREE.Vector3(0,1,0);
       const tops=merge?[ab.getCenter(new THREE.Vector3())]:added.slice(0,4).map(o=>{const b=new THREE.Box3().expandByObject(o);const c=b.getCenter(new THREE.Vector3());c.y=b.max.y;return c});
       const L=Math.max(.012,big*.14);
-      tops.forEach((t,n)=>{let d=dir;if(K.info.gift&&!merge){/* the arrow shows how the part goes on: from its top side */const o=added[n],u=new THREE.Vector3(0,-1,0).transformDirection(o.matrixWorld),up=/ear$|^ears$|^arm$|^(back|front) legs$|low arm|bow and stern/.test(p.s.key);if(up){if(n)return;d=new THREE.Vector3(0,-1,0);t.y=ab.min.y}else if(u.y<.5){d=u;new THREE.Box3().setFromObject(o).getCenter(t)}}const a=arrow(st.S,t.clone().addScaledVector(d,L*1.35),t.clone().addScaledVector(d,L*.15),Math.max(.006,big*.05));if(a)arrows.push(a)});
+      tops.forEach((t,n)=>{let d=dir;if(K.info.gift&&!merge){/* the arrow shows how the part goes on: from its top side */const o=added[n],u=new THREE.Vector3(0,-1,0).transformDirection(o.matrixWorld),up=/ear$|^ears$|^arm$|^fingers$|^(back|front) legs$|low arm|bow and stern/.test(p.s.key);if(up){if(n)return;d=new THREE.Vector3(0,-1,0);t.y=ab.min.y}else if(u.y<.5){d=u;new THREE.Box3().setFromObject(o).getCenter(t)}}const a=arrow(st.S,t.clone().addScaledVector(d,L*1.35),t.clone().addScaledVector(d,L*.15),Math.max(.006,big*.05));if(a)arrows.push(a)});
     }
     it.img=shot(w,h,{quality:big_?.72:.82});
     arrows.forEach(a=>st.S.remove(a));added.forEach(o=>tint(o,false));

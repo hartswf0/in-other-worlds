@@ -64,6 +64,20 @@ def hang(b, x, y, d, col=GREEN):       # a big leaf that hangs from its tip. The
     b.on("front", "2417", col, x, y - 60, d, 180)
 
 
+def twig(b, x, z, n, turn=0, flip=False, up=True, tip=0, part="11476", col=BROWN):
+    """A plate with a clip, and a forked twig in the clip. up: the two ends point to the stud side of the plate."""
+    b.at(part, col, x, z, n, turn, flip)
+    R = spin(turn) @ np.diag([1., -1, -1]) if flip else spin(turn)
+    T = np.array([x, -8 * n - (0 if flip else 8), z], float)
+    s = -1. if up else 1.
+    F, c = np.array([[-s, 0, 0], [0, 0, 1], [0, s, 0]], float), np.array([0, 2, -20.])
+    if part == "63868":
+        Q = np.array([[0, 0, -1.], [0, 1, 0], [1, 0, 0]])
+        F, c = Q @ F, np.array([30., 2, 0])
+    a = np.radians(tip)
+    b.raw("98397", BROWN, R @ c + T, R @ F @ np.array([[1, 0, 0], [0, np.cos(a), -np.sin(a)], [0, np.sin(a), np.cos(a)]]))
+
+
 def chip():
     b = Build()
     b.step("ground", "The ground. Four black plates on four dark strips.")
@@ -71,12 +85,13 @@ def chip():
         b.at("3460", DARK, x, 0, 0, 90)
     for z in (-60, -20, 20, 60):
         b.at("2445", BLACK, 0, z, 1)
-    b.step("feet", "Feet. One in front and one at the back. The studs point out.")
+    b.step("feet", "Feet. Three long roots go out from each foot.")
     for s, t in ((1, 0), (-1, 180)):
         b.at("30414", GREY, 40 * s, -10 * s, 2, t)
         b.at("99206", GREY, 40 * s, -10 * s, 5, t)
-        for x in (10, 70, 90):
-            b.at("11477", DARK, x * s, -60 * s, 2, t)
+        b.at("60477", DARK, -10 * s, -30 * s, 2, t)
+        b.at("60477", DARK, 90 * s, -30 * s, 2, t - 90)
+        b.at("11477", DARK, 70 * s, -60 * s, 2, t)
     leg(b, "front leg", "The front leg. A trunk made of planks.", "front", 40)
     leg(b, "back leg", "The back leg. The same again.", "back", -40)
     for name, words, n in (("hips", "Hips. They join the two legs.", 17), ("waist", "The waist. The same again.", 22)):
@@ -99,11 +114,11 @@ def chip():
     for x in (-40, 40):
         b.at("35044", BROWN, x, 0, 29, 0 if x < 0 else 90)
     b.at("3832", BROWN, -60, 0, 30)
-    b.at("4032a", DARK, 60, 0, 30)
+    b.at("4032a", DARK, 80, 0, 30)
     for z in (-30, 30):
         b.at("3460", DARK, 0, z, 30)
         b.at("3460", DARK, 0, z, 31)
-    b.at("3832", BROWN, 60, 0, 31)
+    b.at("3832", BROWN, 100, 0, 31)
     b.at("4032a", DARK, -60, 0, 31)
     b.step("chest", "Chest. The studs point out.")
     for x in (-40, 40):
@@ -113,6 +128,12 @@ def chip():
     for z in (-30, 30):
         b.at("3460", DARK, 0, z, 35)
     b.at("30503", BROWN, 0, 0, 36)
+    b.step("slope", "The trunk gets wide at the shoulders. Two arches. The low end is on the outside.")
+    b.at("30099", BROWN, 70, -10, 32)
+    b.at("30099", BROWN, -70, -10, 31, 180)
+    for s in (-1, 1):
+        b.at("11477", DARK, 60 * s, 30, 36, -90 * s)
+        b.at("11477", DARK, 60 * s, -30, 36, -90 * s)
     b.step("chin", "The head starts here. Logs at the back.")
     for i, n in enumerate((37, 42, 47, 52)):
         b.at("30414", BROWN, 0, -30, n)
@@ -132,7 +153,7 @@ def chip():
                     b.at("3023", BROWN, x, z, n + 4)
     b.step("ears", "Bark on the sides of the head. The ends are not level.")
     for f in ("left", "right"):
-        for z, y in ((-30, 376), (-10, 356), (10, 376), (30, 356)):
+        for z, y in ((-30, 376), (-10, 356), (10, 356), (30, 376)):
             b.on(f, "6636", BROWN, z, y, 44, 90)
     b.step("face", "The face. Three plates. Their studs look at you.")
     for x in (-30, 30):
@@ -147,52 +168,60 @@ def chip():
         b.on("front", "6141", WHITE, X + 20 * s, 390, 48)
     b.step("nose", "A long nose. The thick end is down.")
     b.on("front", "93606", DARK, 0, 340, 40, 0)
-    for s in (-1, 1):
-        b.on("front", "98138", CHEEK, 30 * s, 350, 40)
     b.step("beard root", "The beard starts here. Two big green leaves hang from their tips.")
     b.on("front", "15573", BROWN, 0, 270, 40)
     b.on("front", "15573", BROWN, 0, 270, 48)
     for d in (56, 64):
         b.on("front", "24866", LEAF, 0, 270, d)
     for s in (-1, 1):
-        for i in range(2):
+        for i in range(3):
             b.on("front", "24866", LEAF, 50 * s, 270, 40 + 8 * i)
-        hang(b, 50 * s, 270, 56)
-        b.on("front", "24866", LEAF, 50 * s, 210, 64)
-    b.step("beard", "White leaves go on top of the green leaves.")
-    b.on("front", "2423", WHITE, 0, 270, 72)
+        hang(b, 50 * s, 270, 64)
+        b.on("front", "24866", LEAF, 50 * s, 210, 72)
+        b.on("front", "32607", LEAF, 70 * s, 270, 40, 90 - 90 * s)
+    b.step("beard", "White leaves. They go down to a point.")
+    for i, d in enumerate((72, 80, 72, 80)):
+        b.on("front", "2423", WHITE, 0, 270 - 60 * i, d)
     for s in (-1, 1):
-        b.on("front", "2423", WHITE, 50 * s, 210, 72)
-        b.on("front", "2423", WHITE, 50 * s, 150, 80, 15 * s)
-        b.on("front", "2423", WHITE, 90 * s, 170, 64, -20 * s)
-    b.on("front", "2423", WHITE, 0, 210, 80)
-    b.on("front", "2423", WHITE, 0, 150, 72)
-    b.step("moustache", "Moustache. One white leaf to each side.")
+        x, y = 50 * s, 210
+        for a, d in ((0, 80), (-14, 88)):
+            b.on("front", "2423", WHITE, x, y, d, -a * s)
+            x, y = x + 60 * np.sin(np.radians(a)) * s, y - 60 * np.cos(np.radians(a))
+    b.step("side beard", "The sides of the beard.")
     for s in (-1, 1):
-        b.on("front", "24866", LEAF, 30 * s, 310, 40)
-        for d in (48, 56):
+        x, y = 70 * s, 270
+        for a, d in ((40, 48), (0, 40), (-20, 48)):
+            b.on("front", "2423", WHITE, x, y, d, -a * s)
+            x, y = x + 60 * np.sin(np.radians(a)) * s, y - 60 * np.cos(np.radians(a))
+    b.step("moustache", "Moustache. Two white leaves to each side.")
+    for s in (-1, 1):
+        b.on("front", "32607", LEAF, 30 * s, 350, 40)
+        b.on("front", "2423", WHITE, 30 * s, 350, 48, -74 * s)
+        for d in (40, 48, 56):
+            b.on("front", "32607", LEAF, 30 * s, 310, d, 90 - 90 * s)
+        for d in (64, 72):
             b.on("front", "6141", WHITE, 30 * s, 310, d)
-        b.on("front", "2423", WHITE, 30 * s, 310, 64, -62 * s)
-    b.step("arm", "The long arm. It hangs down.")
+        b.on("front", "2423", WHITE, 30 * s, 310, 80, -50 * s)
+    b.step("arm", "The long arm. Two elbows, like a branch.")
     for z in (-10, 10):
         b.at("3700", BROWN, -140, z, 27)
-    for x in (-150, -130):
-        b.at("3700", BROWN, x, 0, 24, 90)
-    for z in (-10, 10):
-        b.at("3004", BROWN, -140, z, 21)
-    for x in (-150, -130):
-        b.at("3700", BROWN, x, 0, 18, 90)
-    for n in (17, 16):
-        b.at("4032a", DARK, -140, 0, n)
-    b.raw("32062", RED, (-140, -16 * 8, 0), STAND)
-    elbow(b, -140, 16 * 8, 0, 90, down=True)
+    b.at("4032a", DARK, -140, 0, 26)
+    b.raw("32062", RED, (-140, -26 * 8, 0), STAND)
+    elbow(b, -140, 26 * 8, 0, 180, down=True)
     for i in range(2):
         b.at("4032a", DARK, 0, 0, i, 0, True)
-    for x, z, t in ((-10, -10, 0), (10, -10, -90), (10, 10, 180), (-10, 10, 90)):
-        b.at("32607", LEAF, x, z, 2, t, True)
+    b.raw("32062", RED, (0, -16, 0), STAND)
+    elbow(b, 0, 16, 0, 180)
+    b.at("4032a", DARK, 0, 0, 0, 0, True)
+    for x in (-10, 10):
+        b.at("3700", BROWN, x, 0, 1, 90, True)
+    b.at("4032a", DARK, 0, 0, 4, 0, True)
+    b.step("fingers", "Fingers. Push two forked twigs into the clips.")
+    twig(b, 0, -10, 5, 180, True, False)
+    twig(b, 0, 10, 5, 0, True, False)
     b.frame(np.eye(3), np.zeros(3))
     b.step("high arm", "The other arm. Two elbows. An axle goes through each joint.")
-    elbow(b, 140, 32 * 8, 0, 0)
+    elbow(b, 180, 32 * 8, 0, 0)
     b.raw("32062", RED, (0, 0, 0), STAND)
     for i in range(3):
         b.at("4032a", DARK, 0, 0, i)
@@ -241,13 +270,12 @@ def chip():
     for s in (-1, 1):
         for x, z in ((90, -50), (90, -30), (90, -10), (110, -30), (110, -10), (90, 50), (90, 30), (90, 10), (110, 30), (110, 10)):
             b.at("98138", TAN, x * s, z, 56)
-    b.step("shoulder caps", "Round shoulders.")
-    b.at("15068", BROWN, 100, 0, 32, 90)
-    b.at("15068", BROWN, -100, 0, 31, -90)
-    b.at("15068", BROWN, -140, 0, 31, 90)
+    b.step("moss", "Moss on the shoulders. Turn each leaf.")
+    for x, n in ((-70, 43), (-150, 32), (70, 44), (150, 33)):
+        b.at("32607", LEAF, x, -10, n)
     b.step("stones", "Stones. Put them where you like.")
     for i, (x, z) in enumerate([(x, z) for z in (-70, -50, -30, -10, 10, 30, 50, 70) for x in range(-110, 111, 20)]):
-        if (x * 7 + z * 3 + i) % 5 < 2 and not (-20 < x < 100 and -80 < z < 0) and not (-100 < x < 20 and 0 < z < 80):
+        if (x * 7 + z * 3 + i) % 5 < 2 and not (-20 < x < 100 and -80 < z < 0) and not (-100 < x < 20 and 0 < z < 80) and (x, z) not in ((110, -30), (-110, 30)):
             b.at("98138", (CHEEK, OLIVE, SKIN, TAN)[(i * 5 + z) // 10 % 3], x, z, 2)
     b.step("stowaway", "The one brown frog hides on the hat.")
     b.at("33320", BROWN, 30, -30, 63, 20)
@@ -339,7 +367,7 @@ def main():
         build = [s for s in build if s[2]]
         ps, bad, need, links = check(build)
         keys = [k for k, _, _ in build]
-        for k, after in (("stones", "straw edge"), ("stowaway", "straw edge"), ("captain", "crew")):      # the last things come last on the screen
+        for k, after in (("moss", "straw edge"), ("stones", "straw edge"), ("stowaway", "straw edge"), ("captain", "crew")):      # the last things come last on the screen
             if k in keys:
                 need[keys.index(k)].append(keys.index(after))
         dump(name, title, who, build, ps, need)

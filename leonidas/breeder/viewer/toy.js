@@ -39,9 +39,9 @@ export function pose(id, get, t, gaze, base, put) {
     } else if (id === 'gift-chip') {
       const hat = /^(brim|crown|straw|straw edge|stowaway)$/.test(k), h = H('chin');
       if (hat) lift(M, hop(bound((t - .4) / 1.1, 0, 1)) * 2.4 + hop(bound((t - 1.9) / 1.1, 0, 1)) * 2.4);
-      if (/^beard/.test(k) && go) about(M, V3(0, H('beard root').y + S('beard root').y, H('beard root').z), X, (.5 + .5 * Math.sin(t * 6.5 - (k === 'beard' ? .5 : 0))) * -.12 * e);
+      if (/beard/.test(k) && go) about(M, V3(0, H('beard root').y + S('beard root').y, H('beard root').z), X, (.5 + .5 * Math.sin(t * 6.5 - (k === 'beard' ? .5 : 0))) * -.12 * e);
       if (/^(high arm|smoke|more smoke)$/.test(k)) { const a = H('high arm'), w = S('high arm'); about(M, V3(a.x - w.x / 2 + 1, a.y, a.z), Z, Math.sin(t * 5) * .1 * e); if (k !== 'high arm' && go) about(M, V3(H('smoke').x, H('smoke').y, H('smoke').z), Z, Math.sin(t * 5 - .9) * .12 * e); }
-      if (k === 'arm') about(M, V3(H(k).x, H(k).y + S(k).y, H(k).z), X, Math.sin(t * 5) * .2 * e);
+      if (k === 'arm' || k === 'fingers') about(M, V3(H('arm').x, H('arm').y + S('arm').y, H('arm').z), X, Math.sin(t * 5) * .2 * e);
       if (HEAD[id].includes(k)) M.premultiply(about(one.clone(), V3(h.x, h.y, 0), Y, gaze * .3));
       if (go && !/^(feet|stones|front leg|back leg|bark)$/.test(k) && p !== base) M.premultiply(about(one.clone(), V3(0, 7, 0), Z, Math.sin(t * 2.5) * .035 * e));
     } else if (id === 'gift-hound') {
