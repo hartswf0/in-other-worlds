@@ -117,11 +117,11 @@ async function main(){
   const sheet=(inner,cls='')=>{folio++;html.push(`<section class="sheet ${cls}">${inner}<div class="runner">${esc(K.info.title||id)} · building instructions</div><div class="folio">${folio}</div></section>`)};
   const result=meta&&meta.run?(meta.run.kind==='rig'?`Test rig: ${meta.run.home} of ${meta.run.n} pulses reached the stop`:meta.run.jam?`Jammed in simulation: ${meta.run.jam} of ${meta.run.n} turns`:`${meta.run.one} of ${meta.run.n} turns gave exactly one ball`):'Not simulated';
   // a gift: a small build for two people. One points, one builds, and they change after every step
-  const G=K.info.gift,turn=n=>n%2?`You point. ${G} builds.`:`${G} points. You build.`;
+  const G=K.info.gift,you=/builders/.test(G)?'Your friend':G,turn=n=>n%2?`You point. ${you} builds.`:`${you} points. You build.`;
   if(G)sheet(`<div class="cover"><div><span class="tag">${esc(K.info.species)}</span><h1>${esc(K.info.title)}</h1>
     <div class="big"><div>${pcs}<small>pieces</small></div><div>${P.length-1}<small>steps</small></div><div>2<small>builders</small></div></div>
     <ol class="rules"><li>One person holds this book. That person points.</li><li>The other person holds the bricks. That person does not look at the book.</li><li>Point at the part. Say "that".</li><li>Point at the place. Say "there".</li><li>The builder puts the part there.</li><li>Change after every step.</li></ol>
-    <div class="warn"><b>A computer checked this build. Nobody built it by hand yet.</b> All parts come from one LEGO Bonsai Tree set, 10281. You can build the dog, the man and the raft at the same time.</div></div>
+    <div class="warn"><b>A computer checked this build. Nobody built it by hand yet.</b> All parts come from one LEGO Bonsai Tree set, 10281. ${/chip|ship/.test(id)?'This build needs the box for itself. Take the other builds apart first.':'You can build the dog, the man and the raft at the same time.'}</div></div>
     <img src="${coverImg}" alt=""></div>`);
   else sheet(`<div class="cover"><div><span class="tag">BREEDER KIT</span><h1>${esc(K.info.title||id)}</h1><p class="sp">${esc(K.info.species||'')}</p>
     <div class="big"><div>${pcs}<small>pieces</small></div><div>${P.length-1}<small>steps</small></div><div>${K.steps.bags.length}<small>bags</small></div></div>
@@ -167,7 +167,7 @@ async function main(){
       const merge=p.kind==='merge';const dir=merge?new THREE.Vector3(1,.6,.4).normalize():new THREE.Vector3(0,1,0);
       const tops=merge?[ab.getCenter(new THREE.Vector3())]:added.slice(0,4).map(o=>{const b=new THREE.Box3().expandByObject(o);const c=b.getCenter(new THREE.Vector3());c.y=b.max.y;return c});
       const L=Math.max(.012,big*.14);
-      tops.forEach((t,n)=>{let d=dir;if(K.info.gift&&!merge){/* the arrow shows how the part goes on: from its top side */const o=added[n],u=new THREE.Vector3(0,-1,0).transformDirection(o.matrixWorld),up=/ear$|low arm/.test(p.s.key);if(up){if(n)return;d=new THREE.Vector3(0,-1,0);t.y=ab.min.y}else if(u.y<.5){d=u;new THREE.Box3().setFromObject(o).getCenter(t)}}const a=arrow(st.S,t.clone().addScaledVector(d,L*1.35),t.clone().addScaledVector(d,L*.15),Math.max(.006,big*.05));if(a)arrows.push(a)});
+      tops.forEach((t,n)=>{let d=dir;if(K.info.gift&&!merge){/* the arrow shows how the part goes on: from its top side */const o=added[n],u=new THREE.Vector3(0,-1,0).transformDirection(o.matrixWorld),up=/ear$|low arm|bow and stern/.test(p.s.key);if(up){if(n)return;d=new THREE.Vector3(0,-1,0);t.y=ab.min.y}else if(u.y<.5){d=u;new THREE.Box3().setFromObject(o).getCenter(t)}}const a=arrow(st.S,t.clone().addScaledVector(d,L*1.35),t.clone().addScaledVector(d,L*.15),Math.max(.006,big*.05));if(a)arrows.push(a)});
     }
     it.img=shot(w,h,{quality:big_?.72:.82});
     arrows.forEach(a=>st.S.remove(a));added.forEach(o=>tint(o,false));
@@ -183,7 +183,7 @@ async function main(){
   // finished
   arrange(K,P[last],stateAt(K,P,last));K.root.updateMatrixWorld(true);frame(modelBox(K),1.0,1300,1000);
   const endImg=shot(1300,1000);
-  if(G)sheet(`<div class="end"><img src="${endImg}" alt=""><div><h2>Finished</h2><p><b>${pcs} pieces, ${P.length-1} steps.</b> ${esc({Mom:'Wag the tail with your finger.',Dad:'Change the face tiles until he looks like Dad.',Bro:'Turn the leaves. Add more frogs. The set has 100.'}[G]||'')}</p>
+  if(G)sheet(`<div class="end"><img src="${endImg}" alt=""><div><h2>Finished</h2><p><b>${pcs} pieces, ${P.length-1} steps.</b> ${esc({Mom:'Wag the tail with your finger.',Dad:'Change the face tiles until he looks like Dad.',Bro:'Turn the leaves. Add more frogs. The set has 100.'}[G]||{'gift-chip':'Turn each round part of the arm. The arm gets a new shape. Find the brown frog on the hat.','gift-ship':'Turn the sails. Add more frogs. The set has 100. The brown frog is the captain.'}[id]||'')}</p>
     <p>A program made this book from the list of parts. It checked three things: every part is in the set, a stud holds every part, and no two parts share a place. The counts come from public lists of set 10281. Count your own bags first.</p>
     <p>Part shapes: LDraw parts library (CC BY 2.0). 3D rendering: three.js (MIT). LEGO is a trademark of the LEGO Group, which has no part in this book.</p></div></div>`);
   else sheet(`<div class="end"><img src="${endImg}" alt=""><div><h2>Finished</h2>

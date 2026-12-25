@@ -1,0 +1,879 @@
+{
+ "id": "gift-ship",
+ "title": "The leaf ship",
+ "assemblies": [
+  {
+   "id": "a0",
+   "link": 0,
+   "section": "link_0.ldr",
+   "name": "Main build",
+   "kind": "main",
+   "steps": [
+    {
+     "n": 1,
+     "start": 0,
+     "count": 6,
+     "key": "stand",
+     "say": "The stand and the floor. Four logs and two big plates.",
+     "need": [],
+     "parts": [
+      {
+       "id": "30137.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Brick  1 x  4 Log",
+       "qty": 4
+      },
+      {
+       "id": "3036.dat",
+       "color": 28,
+       "color_name": "Dark Tan",
+       "desc": "Plate  6 x  8",
+       "qty": 2
+      }
+     ],
+     "sub": []
+    },
+    {
+     "n": 2,
+     "start": 6,
+     "count": 6,
+     "key": "ribs",
+     "say": "Ribs. The side studs point out.",
+     "need": [
+      "stand"
+     ],
+     "parts": [
+      {
+       "id": "87609.dat",
+       "color": 72,
+       "color_name": "Dark Bluish Grey",
+       "desc": "Plate  2 x  6 x  0.667 with Four Studs On Side and Four Raised",
+       "qty": 6
+      }
+     ],
+     "sub": []
+    },
+    {
+     "n": 3,
+     "start": 12,
+     "count": 6,
+     "key": "keel",
+     "say": "Long plates tie the ribs together.",
+     "need": [
+      "stand",
+      "ribs"
+     ],
+     "parts": [
+      {
+       "id": "3832.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Plate  2 x 10",
+       "qty": 2
+      },
+      {
+       "id": "2445.dat",
+       "color": 0,
+       "color_name": "Black",
+       "desc": "Plate  2 x 12",
+       "qty": 4
+      }
+     ],
+     "sub": []
+    },
+    {
+     "n": 4,
+     "start": 18,
+     "count": 4,
+     "key": "bow and stern",
+     "say": "Push four slopes up under the ends.",
+     "need": [
+      "keel"
+     ],
+     "parts": [
+      {
+       "id": "3660a.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Slope Brick 45  2 x  2 Inverted without Inner Stopper Ring",
+       "qty": 4
+      }
+     ],
+     "sub": []
+    },
+    {
+     "n": 5,
+     "start": 22,
+     "count": 10,
+     "key": "hull",
+     "say": "Black planks on both sides.",
+     "need": [
+      "ribs"
+     ],
+     "parts": [
+      {
+       "id": "87079.dat",
+       "color": 0,
+       "color_name": "Black",
+       "desc": "Tile  2 x  4 with Groove",
+       "qty": 10
+      }
+     ],
+     "sub": []
+    },
+    {
+     "n": 6,
+     "start": 32,
+     "count": 8,
+     "key": "deck",
+     "say": "The deck. Lay the planks from front to back.",
+     "need": [
+      "ribs",
+      "keel"
+     ],
+     "parts": [
+      {
+       "id": "63864.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Tile  1 x  3",
+       "qty": 4
+      },
+      {
+       "id": "6636.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Tile  1 x  6",
+       "qty": 4
+      }
+     ],
+     "sub": []
+    },
+    {
+     "n": 7,
+     "start": 40,
+     "count": 4,
+     "key": "prow",
+     "say": "The prow. It ends in a point.",
+     "need": [
+      "keel"
+     ],
+     "parts": [
+      {
+       "id": "3832.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Plate  2 x 10",
+       "qty": 1
+      },
+      {
+       "id": "66956.dat",
+       "color": 308,
+       "color_name": "Dark Brown",
+       "desc": "Slope Brick Curved  2 x  2 with Double Cutout",
+       "qty": 1
+      },
+      {
+       "id": "3008.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Brick  1 x  8",
+       "qty": 2
+      }
+     ],
+     "sub": []
+    },
+    {
+     "n": 8,
+     "start": 44,
+     "count": 4,
+     "key": "front deck",
+     "say": "The front deck. Round at the bow.",
+     "need": [
+      "prow"
+     ],
+     "parts": [
+      {
+       "id": "30357.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Plate  3 x  3 with  2 x  2 Corner Round",
+       "qty": 2
+      },
+      {
+       "id": "3795.dat",
+       "color": 308,
+       "color_name": "Dark Brown",
+       "desc": "Plate  2 x  6",
+       "qty": 2
+      }
+     ],
+     "sub": []
+    },
+    {
+     "n": 9,
+     "start": 48,
+     "count": 3,
+     "key": "bowsprit",
+     "say": "A long pole at the front.",
+     "need": [
+      "front deck"
+     ],
+     "parts": [
+      {
+       "id": "15573.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Plate  1 x  2 with Groove with 1 Centre Stud, without Understud",
+       "qty": 2
+      },
+      {
+       "id": "4477.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Plate  1 x 10",
+       "qty": 1
+      }
+     ],
+     "sub": []
+    },
+    {
+     "n": 10,
+     "start": 51,
+     "count": 5,
+     "key": "cabin",
+     "say": "The cabin. Long bricks for the walls.",
+     "need": [
+      "ribs",
+      "keel"
+     ],
+     "parts": [
+      {
+       "id": "3008.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Brick  1 x  8",
+       "qty": 2
+      },
+      {
+       "id": "30414.dat",
+       "color": 71,
+       "color_name": "Light Bluish Grey",
+       "desc": "Brick  1 x  4 with Studs on Side",
+       "qty": 1
+      },
+      {
+       "id": "3700.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Technic Brick  1 x  2 with Hole",
+       "qty": 2
+      }
+     ],
+     "sub": []
+    },
+    {
+     "n": 11,
+     "start": 56,
+     "count": 23,
+     "key": "portholes",
+     "say": "Portholes. Pale tiles, as if a lamp is on.",
+     "need": [
+      "cabin"
+     ],
+     "parts": [
+      {
+       "id": "30414.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Brick  1 x  4 with Studs on Side",
+       "qty": 4
+      },
+      {
+       "id": "98138.dat",
+       "color": 78,
+       "color_name": "Light Nougat",
+       "desc": "Tile  1 x  1 Round with Groove",
+       "qty": 8
+      },
+      {
+       "id": "98138.dat",
+       "color": 84,
+       "color_name": "Medium Nougat",
+       "desc": "Tile  1 x  1 Round with Groove",
+       "qty": 8
+      },
+      {
+       "id": "30414.dat",
+       "color": 71,
+       "color_name": "Light Bluish Grey",
+       "desc": "Brick  1 x  4 with Studs on Side",
+       "qty": 1
+      },
+      {
+       "id": "3700.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Technic Brick  1 x  2 with Hole",
+       "qty": 2
+      }
+     ],
+     "sub": []
+    },
+    {
+     "n": 12,
+     "start": 79,
+     "count": 9,
+     "key": "back deck",
+     "say": "The back deck. It looks out over the ship.",
+     "need": [
+      "portholes"
+     ],
+     "parts": [
+      {
+       "id": "3832.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Plate  2 x 10",
+       "qty": 3
+      },
+      {
+       "id": "6636.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Tile  1 x  6",
+       "qty": 2
+      },
+      {
+       "id": "99563.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "=Tile  1 x  2 Chamfered with 2 Top Indentations",
+       "qty": 4
+      }
+     ],
+     "sub": []
+    },
+    {
+     "n": 13,
+     "start": 88,
+     "count": 4,
+     "key": "back rail",
+     "say": "Rails for the back deck.",
+     "need": [
+      "back deck"
+     ],
+     "parts": [
+      {
+       "id": "30413.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Panel  1 x  4 x  1 with Rounded Corners, Thick Wall",
+       "qty": 4
+      }
+     ],
+     "sub": []
+    },
+    {
+     "n": 14,
+     "start": 92,
+     "count": 3,
+     "key": "stern windows",
+     "say": "The stern. One black tile and two white windows.",
+     "need": [
+      "cabin",
+      "portholes"
+     ],
+     "parts": [
+      {
+       "id": "87079.dat",
+       "color": 0,
+       "color_name": "Black",
+       "desc": "Tile  2 x  4 with Groove",
+       "qty": 1
+      },
+      {
+       "id": "27263.dat",
+       "color": 15,
+       "color_name": "White",
+       "desc": "Tile  2 x  2 Corner without Corner",
+       "qty": 2
+      }
+     ],
+     "sub": []
+    },
+    {
+     "n": 15,
+     "start": 95,
+     "count": 6,
+     "key": "main mast",
+     "say": "The main mast. Turn the bricks in each layer.",
+     "need": [
+      "keel"
+     ],
+     "parts": [
+      {
+       "id": "3700.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Technic Brick  1 x  2 with Hole",
+       "qty": 6
+      }
+     ],
+     "sub": []
+    },
+    {
+     "n": 16,
+     "start": 101,
+     "count": 12,
+     "key": "main mast 2",
+     "say": "Twelve round plates.",
+     "need": [
+      "main mast"
+     ],
+     "parts": [
+      {
+       "id": "4032a.dat",
+       "color": 308,
+       "color_name": "Dark Brown",
+       "desc": "Plate  2 x  2 Round with Axlehole",
+       "qty": 12
+      }
+     ],
+     "sub": []
+    },
+    {
+     "n": 17,
+     "start": 113,
+     "count": 4,
+     "key": "main yard",
+     "say": "The main yard. The brackets go under it.",
+     "need": [
+      "main mast 2"
+     ],
+     "parts": [
+      {
+       "id": "44728.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Bracket  1 x  2 -  2 x  2 Down",
+       "qty": 2
+      },
+      {
+       "id": "3460.dat",
+       "color": 308,
+       "color_name": "Dark Brown",
+       "desc": "Plate  1 x  8",
+       "qty": 2
+      }
+     ],
+     "sub": []
+    },
+    {
+     "n": 18,
+     "start": 117,
+     "count": 10,
+     "key": "main sail",
+     "say": "The main sail. The leaves hang from the yard.",
+     "need": [
+      "main yard"
+     ],
+     "parts": [
+      {
+       "id": "2423.dat",
+       "color": 15,
+       "color_name": "White",
+       "desc": "Plant Leaves  4 x  3",
+       "qty": 5
+      },
+      {
+       "id": "6141.dat",
+       "color": 15,
+       "color_name": "White",
+       "desc": "Plate  1 x  1 Round",
+       "qty": 4
+      },
+      {
+       "id": "15573.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Plate  1 x  2 with Groove with 1 Centre Stud, without Understud",
+       "qty": 1
+      }
+     ],
+     "sub": []
+    },
+    {
+     "n": 19,
+     "start": 127,
+     "count": 4,
+     "key": "main sail 2",
+     "say": "More sail. A leaf goes on the end of each leaf.",
+     "need": [
+      "main sail"
+     ],
+     "parts": [
+      {
+       "id": "2423.dat",
+       "color": 15,
+       "color_name": "White",
+       "desc": "Plant Leaves  4 x  3",
+       "qty": 4
+      }
+     ],
+     "sub": []
+    },
+    {
+     "n": 20,
+     "start": 131,
+     "count": 2,
+     "key": "top sail",
+     "say": "The top sail. The leaves point up.",
+     "need": [
+      "main yard"
+     ],
+     "parts": [
+      {
+       "id": "2423.dat",
+       "color": 15,
+       "color_name": "White",
+       "desc": "Plant Leaves  4 x  3",
+       "qty": 2
+      }
+     ],
+     "sub": []
+    },
+    {
+     "n": 21,
+     "start": 133,
+     "count": 2,
+     "key": "crow's nest",
+     "say": "The high end of the mast.",
+     "need": [
+      "main yard"
+     ],
+     "parts": [
+      {
+       "id": "4032a.dat",
+       "color": 308,
+       "color_name": "Dark Brown",
+       "desc": "Plate  2 x  2 Round with Axlehole",
+       "qty": 1
+      },
+      {
+       "id": "4032a.dat",
+       "color": 10,
+       "color_name": "Bright Green",
+       "desc": "Plate  2 x  2 Round with Axlehole",
+       "qty": 1
+      }
+     ],
+     "sub": []
+    },
+    {
+     "n": 22,
+     "start": 135,
+     "count": 4,
+     "key": "front mast",
+     "say": "The front mast.",
+     "need": [
+      "front deck"
+     ],
+     "parts": [
+      {
+       "id": "3004.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Brick  1 x  2",
+       "qty": 2
+      },
+      {
+       "id": "32064a.dat",
+       "color": 308,
+       "color_name": "Dark Brown",
+       "desc": "Technic Brick  1 x  2 with Axlehole with Open Sides and Stud Blocker",
+       "qty": 2
+      }
+     ],
+     "sub": []
+    },
+    {
+     "n": 23,
+     "start": 139,
+     "count": 9,
+     "key": "front boom",
+     "say": "The front boom.",
+     "need": [
+      "front mast"
+     ],
+     "parts": [
+      {
+       "id": "44728.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Bracket  1 x  2 -  2 x  2 Down",
+       "qty": 2
+      },
+      {
+       "id": "3460.dat",
+       "color": 308,
+       "color_name": "Dark Brown",
+       "desc": "Plate  1 x  8",
+       "qty": 2
+      },
+      {
+       "id": "3700.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Technic Brick  1 x  2 with Hole",
+       "qty": 2
+      },
+      {
+       "id": "4032a.dat",
+       "color": 308,
+       "color_name": "Dark Brown",
+       "desc": "Plate  2 x  2 Round with Axlehole",
+       "qty": 2
+      },
+      {
+       "id": "4032a.dat",
+       "color": 10,
+       "color_name": "Bright Green",
+       "desc": "Plate  2 x  2 Round with Axlehole",
+       "qty": 1
+      }
+     ],
+     "sub": []
+    },
+    {
+     "n": 24,
+     "start": 148,
+     "count": 10,
+     "key": "front sail",
+     "say": "The front sail. The leaves point up.",
+     "need": [
+      "front boom"
+     ],
+     "parts": [
+      {
+       "id": "2423.dat",
+       "color": 15,
+       "color_name": "White",
+       "desc": "Plant Leaves  4 x  3",
+       "qty": 5
+      },
+      {
+       "id": "32607.dat",
+       "color": 2,
+       "color_name": "Green",
+       "desc": "Plate  1 x  1 Round with  3 Leaves",
+       "qty": 4
+      },
+      {
+       "id": "15573.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Plate  1 x  2 with Groove with 1 Centre Stud, without Understud",
+       "qty": 1
+      }
+     ],
+     "sub": []
+    },
+    {
+     "n": 25,
+     "start": 158,
+     "count": 4,
+     "key": "front sail 2",
+     "say": "The sail grows. A leaf goes on the end of each leaf.",
+     "need": [
+      "front sail"
+     ],
+     "parts": [
+      {
+       "id": "2423.dat",
+       "color": 15,
+       "color_name": "White",
+       "desc": "Plant Leaves  4 x  3",
+       "qty": 4
+      }
+     ],
+     "sub": []
+    },
+    {
+     "n": 26,
+     "start": 162,
+     "count": 12,
+     "key": "back mast",
+     "say": "The back mast. Two small plates in each layer. Turn each layer.",
+     "need": [
+      "back deck"
+     ],
+     "parts": [
+      {
+       "id": "3023.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Plate  1 x  2",
+       "qty": 12
+      }
+     ],
+     "sub": []
+    },
+    {
+     "n": 27,
+     "start": 174,
+     "count": 15,
+     "key": "back boom",
+     "say": "The back boom.",
+     "need": [
+      "back mast"
+     ],
+     "parts": [
+      {
+       "id": "44728.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Bracket  1 x  2 -  2 x  2 Down",
+       "qty": 2
+      },
+      {
+       "id": "3460.dat",
+       "color": 308,
+       "color_name": "Dark Brown",
+       "desc": "Plate  1 x  8",
+       "qty": 2
+      },
+      {
+       "id": "3023.dat",
+       "color": 308,
+       "color_name": "Dark Brown",
+       "desc": "Plate  1 x  2",
+       "qty": 6
+      },
+      {
+       "id": "3023.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Plate  1 x  2",
+       "qty": 4
+      },
+      {
+       "id": "4032a.dat",
+       "color": 10,
+       "color_name": "Bright Green",
+       "desc": "Plate  2 x  2 Round with Axlehole",
+       "qty": 1
+      }
+     ],
+     "sub": []
+    },
+    {
+     "n": 28,
+     "start": 189,
+     "count": 10,
+     "key": "back sail",
+     "say": "The back sail. The leaves point up.",
+     "need": [
+      "back boom"
+     ],
+     "parts": [
+      {
+       "id": "2423.dat",
+       "color": 15,
+       "color_name": "White",
+       "desc": "Plant Leaves  4 x  3",
+       "qty": 5
+      },
+      {
+       "id": "32607.dat",
+       "color": 2,
+       "color_name": "Green",
+       "desc": "Plate  1 x  1 Round with  3 Leaves",
+       "qty": 4
+      },
+      {
+       "id": "15573.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Plate  1 x  2 with Groove with 1 Centre Stud, without Understud",
+       "qty": 1
+      }
+     ],
+     "sub": []
+    },
+    {
+     "n": 29,
+     "start": 199,
+     "count": 4,
+     "key": "back sail 2",
+     "say": "The sail grows. A leaf goes on the end of each leaf.",
+     "need": [
+      "back sail"
+     ],
+     "parts": [
+      {
+       "id": "2423.dat",
+       "color": 15,
+       "color_name": "White",
+       "desc": "Plant Leaves  4 x  3",
+       "qty": 4
+      }
+     ],
+     "sub": []
+    },
+    {
+     "n": 30,
+     "start": 203,
+     "count": 12,
+     "key": "crew",
+     "say": "The crew. Pink frogs go where a stud is free.",
+     "need": [
+      "keel",
+      "front deck",
+      "bowsprit",
+      "back deck",
+      "main yard",
+      "crow's nest"
+     ],
+     "parts": [
+      {
+       "id": "33320.dat",
+       "color": 29,
+       "color_name": "Bright Pink",
+       "desc": "Animal Frog",
+       "qty": 12
+      }
+     ],
+     "sub": []
+    },
+    {
+     "n": 31,
+     "start": 215,
+     "count": 1,
+     "key": "captain",
+     "say": "The one brown frog is the captain.",
+     "need": [
+      "back deck",
+      "crew"
+     ],
+     "parts": [
+      {
+       "id": "33320.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Animal Frog",
+       "qty": 1
+      }
+     ],
+     "sub": []
+    }
+   ],
+   "parts": 216,
+   "floating": 0
+  }
+ ],
+ "bags": [],
+ "parts_total": 216,
+ "kinds": 36
+}
