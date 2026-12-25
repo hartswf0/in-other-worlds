@@ -41,11 +41,11 @@ export const faces = new THREE.Group(); room.add(faces);
 
 // ---------------------------------------------------------------- the view: a window that stays still while the eye moves (Head Butter)
 // ---------------------------------------------------------------- the view: a window that stays still while the eye moves (Head Butter)
-export const eye = {x: 0, y: 0, z: 2.4}, goal = {x: 0, y: 0, z: 2.4}, view = {span: 24, x: 0, z: 0, y: 2, ready: false}, fil = {x: new OneEuro(), y: new OneEuro(), z: new OneEuro(1.02, .27)};
-const _i = new THREE.Matrix4(), caster = new THREE.Raycaster(), _v2 = new THREE.Vector2(), _v = V3(), X1 = V3(1, 0, 0); export const ray = new THREE.Ray();
+export const eye = {x: 0, y: 0, z: 2.4}, goal = {x: 0, y: 0, z: 2.4}, view = {span: 24, x: 0, z: 0, y: 2, ready: false, tilt: 0, yaw: 0}, fil = {x: new OneEuro(), y: new OneEuro(), z: new OneEuro(1.02, .27)};
+const _i = new THREE.Matrix4(), caster = new THREE.Raycaster(), _v2 = new THREE.Vector2(), _v = V3(), X1 = V3(1, 0, 0), Y1 = V3(0, 1, 0); export const ray = new THREE.Ray();
 export function look() {
   const {w} = V, d = .1 / eye.z; cam.position.set(eye.x, eye.y, eye.z); cam.quaternion.identity(); cam.updateMatrixWorld(true); cam.projectionMatrix.makePerspective((-w - eye.x) * d, (w - eye.x) * d, (1 - eye.y) * d, (-1 - eye.y) * d, .1, 60); cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
-  const s = Math.min(2 * w * .92, 2.35) * 1.3 / view.span, th = w < .94 ? .5 : .44, dz = -.6; room.scale.setScalar(s); room.rotation.x = th; _v.set(view.x, view.y, view.z).multiplyScalar(s).applyAxisAngle(X1, th); room.position.set(-_v.x, -.02 - _v.y, dz - _v.z); room.updateMatrixWorld(true);
+  const s = Math.min(2 * w * .92, 2.35) * 1.3 / view.span, th = view.tilt || (w < .94 ? .5 : .44), dz = -.6; room.scale.setScalar(s); room.rotation.set(th, view.yaw, 0); _v.set(view.x, view.y, view.z).multiplyScalar(s).applyAxisAngle(Y1, view.yaw).applyAxisAngle(X1, th); room.position.set(-_v.x, -.02 - _v.y, dz - _v.z); room.updateMatrixWorld(true);
 }
 export function size() { V.W = innerWidth; V.H = innerHeight; V.w = V.W / V.H; tune(); R.setSize(V.W, V.H, false); glass.right = V.W; glass.bottom = -V.H; glass.updateProjectionMatrix(); V.dirty = V.shadow = true; }
 export function tune() { const k = MANUAL ? 1 : Math.min(devicePixelRatio || 1, 1.75, Math.sqrt((V.busy ? 1250000 : 2000000) / (V.W * V.H))) * V.slowK; if (k !== V.dpr) { V.dpr = k; R.setPixelRatio(k); V.dirty = V.shadow = true; } }

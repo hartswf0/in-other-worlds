@@ -4,13 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#10191d">
-<title>Gifts from one Bonsai Tree box</title>
-<meta name="description" content="Build Uncle Chip, a tree dog, a leaf ship, a dog for Mom, a little man for Dad and a frog raft for Bro. Each one uses only the parts of one LEGO Bonsai Tree set. One player points. The others build. Each player uses a phone.">
+<title>Uncle Chip and the garden</title>
+<meta name="description" content="Build Uncle Chip as a bonsai. The beard is the roots. The smoke is the leaves. Then build the garden with hair of flowers, a tree dog, a leaf ship and three gifts. One player points. The others build. Each player uses a phone.">
 <style>
 [hidden]{display:none!important}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#10191d;color:#e9f3f1;font:500 16px/1.35 "Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 #stage{position:fixed;inset:0;touch-action:none;background:radial-gradient(120% 90% at 50% 40%,#1c3a42 0%,#122329 58%,#0c161a 100%)}
+body.evening #stage{--x:50%;background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 300' preserveAspectRatio='none'%3E%3Cfilter id='b' x='-5%25' y='-30%25' width='110%25' height='160%25'%3E%3CfeGaussianBlur stdDeviation='9'/%3E%3C/filter%3E%3Cg filter='url(%23b)'%3E%3Cpath d='M-40 120Q180 60 330 92T640 84T960 104T1290 66T1640 110V340H-40Z' fill='%23a8694a'/%3E%3Cpath d='M-40 170Q220 120 420 150T840 146T1230 160T1640 138V340H-40Z' fill='%237d4a34'/%3E%3Cpath d='M-40 226Q240 196 560 214T1120 208T1640 220V340H-40Z' fill='%2356331f'/%3E%3C/g%3E%3C/svg%3E") var(--x) 70%/150% 24% no-repeat,
+  linear-gradient(180deg,#0000 0 68%,#4a2b1b 68.500% 100%),
+  radial-gradient(62% 36% at 84% 56%,#ffe9b8 0%,#ffcf8899 36%,#ffb86000 78%),
+  linear-gradient(180deg,#8d8395 0%,#bb9790 20%,#e2a878 38%,#f6bd74 52%,#f3b06a 60%,#56331f 71%,#3c2417 100%)}
+body.morning .ic{color:#1c3a2c}body.evening #book,body.morning #book{visibility:hidden}
+body.morning #stage{--x:50%;background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -70 1600 370' preserveAspectRatio='none'%3E%3Cfilter id='b' x='-5%25' y='-30%25' width='110%25' height='160%25'%3E%3CfeGaussianBlur stdDeviation='10'/%3E%3C/filter%3E%3Cg filter='url(%23b)'%3E%3Cpath d='M-40 90Q60 20 170 70T390 50T600 80T820 40T1040 82T1260 36T1480 76T1660 50V340H-40Z' fill='%238fb8a2'/%3E%3Cpath d='M-40 150Q90 90 230 130T520 112T800 146T1100 104T1400 140T1660 116V340H-40Z' fill='%23628f74'/%3E%3Cpath d='M-40 214Q240 180 560 204T1120 194T1640 210V340H-40Z' fill='%23335d47'/%3E%3C/g%3E%3C/svg%3E") var(--x) 68%/150% 31% no-repeat,
+  linear-gradient(180deg,#0000 0 68%,#2c5340 68.500% 100%),
+  radial-gradient(60% 40% at 24% 26%,#fff8df 0%,#fff1c899 36%,#ffeebb00 78%),
+  linear-gradient(180deg,#8fc0d6 0%,#b5d8dc 30%,#dcebd9 56%,#cfe3c8 64%,#335d47 71%,#1c3a2c 100%)}
 #stage canvas{display:block;width:100%;height:100%}
 #stage.live{cursor:none}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-user-select:none;user-select:none}
@@ -55,13 +66,13 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 <a class="ic" id="book" href="books/gifts.pdf" target="_blank" rel="noopener" aria-label="Open the book with every step" title="Open the book"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.600-5-2-9-2v14c4 0 7 .4 9 2 2-1.600 5-2 9-2V4c-4 0-7 .4-9 2zm0 0v14"/></svg></a>
 <div id="pip" hidden><canvas id="dots" width="192" height="144"></canvas></div>
 <div id="hint" role="status" aria-live="polite">Loading the bricks…</div>
-<div id="panel" hidden><div><div id="qr"></div><p id="qrT">Scan this with each phone.</p><ol id="how"><li>One player points at a brick.</li><li class="b">The other player takes it.</li><li>The first player points at the place.</li><li class="b">The other player puts it there.</li><li>Change after each brick.</li></ol><div class="row"><button class="go" id="copy">Copy the link</button><button id="close">Close</button></div><p id="about">All parts come from one Bonsai Tree set, 10281. Uncle Chip, the tree dog and the ship each need the full set. The three gifts fit in one set at the same time. A computer checked them. Nobody built them by hand yet. The hand controls come from Hand Butter and Head Butter Cerebro. LDraw parts, CC BY 2.0. three.js, MIT. MediaPipe, Apache 2.0. LEGO is a trademark of the LEGO Group, which has no part in this page.</p></div></div>
+<div id="panel" hidden><div><div id="qr"></div><p id="qrT">Scan this with each phone.</p><ol id="how"><li>One player points at a brick.</li><li class="b">The other player takes it.</li><li>The first player points at the place.</li><li class="b">The other player puts it there.</li><li>Change after each brick.</li></ol><div class="row"><button class="go" id="copy">Copy the link</button><button id="close">Close</button></div><p id="about">The big Uncle Chip has 2,939 parts. The garden has 8,216 parts. They are designs on a computer. Nobody checked that they hold. The small Uncle Chip, the tree dog and the ship each need one full Bonsai Tree set, 10281. The three gifts fit in one set at the same time. A computer checked the small builds. Nobody built these models by hand yet. The hand controls come from Hand Butter and Head Butter Cerebro. LDraw parts, CC BY 2.0. three.js, MIT. MediaPipe, Apache 2.0. LEGO is a trademark of the LEGO Group, which has no part in this page.</p></div></div>
 <script type="importmap">{"imports":{"three":"./lib/three/three.module.min.js","three/addons/":"./lib/three/addons/"}}</script>
 <script>
 // ask for every file at once
 { const add = (rel, href, as) => { const l = document.createElement('link'); l.rel = rel; l.href = href; if (as) { l.as = as; l.crossOrigin = 'anonymous'; } document.head.append(l); };
-  for (const f of ['lib/three/three.module.min.js', 'lib/three/addons/controls/OrbitControls.js', 'lib/three/addons/loaders/LDrawLoader.js', 'kit.js', 'net.js', 'track.js', 'lib/qrcode/qrcode.mjs', 'room.js', 'gum.js', 'toy.js', 'cerebro.js']) add('modulepreload', f);
-  for (const f of ['data/LDConfig.ldr', 'data/gift-chip.json', 'data/gift-chip.steps.json', 'data/gift-chip.mpd.txt']) add('preload', f, 'fetch'); }
+  for (const f of ['lib/three/three.module.min.js', 'lib/three/addons/controls/OrbitControls.js', 'lib/three/addons/loaders/LDrawLoader.js', 'kit.js', 'net.js', 'track.js', 'lib/qrcode/qrcode.mjs', 'room.js', 'gum.js', 'toy.js', 'giant.js', 'cerebro.js']) add('modulepreload', f);
+  for (const f of ['data/giant-chip.json', 'data/giant-chip.bin.gz']) if (!/id=/.test(location.search)) add('preload', f, 'fetch'); }
 </script>
 <script type="module" src="cerebro.js"></script>
 </body>

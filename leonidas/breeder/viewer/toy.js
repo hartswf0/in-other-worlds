@@ -3,6 +3,8 @@
 import {V3, PI, THREE, bound, mix} from './room.js';
 const toy = (noun, done, touch, cut = 0) => ({toy: true, noun, done, touch, cut, parts: [], say: {}});
 export const TOYS = {
+  'giant-chip': {...toy('Uncle Chip', 'Uncle Chip.', 'Touch Uncle Chip.'), giant: true, tell: {roots: 'The beard is the roots.', 'smoke 2': 'The smoke is the leaves.'}},
+  'giant-garden': {...toy('garden', 'The garden is awake.', 'Touch the garden.'), giant: 'morning', tell: {'hair 2': 'The hair is the garden.', stream: 'Water goes from the hand.'}},
   'gift-chip': toy('Uncle Chip', 'Uncle Chip.', 'Touch Uncle Chip.'),
   'gift-hound': toy('dog', 'The tree dog.', 'Touch the dog.'),
   'gift-ship': toy('ship', 'The leaf ship.', 'Touch the ship.'),
@@ -10,7 +12,7 @@ export const TOYS = {
   'gift-man': toy('man', 'A little man for Dad.', 'Touch the man.'),
   'gift-raft': toy('raft', 'A frog raft for Bro.', 'Touch the raft.'),
   'gift-all': {...toy('floor', 'Three gifts. One box.', 'Touch a gift.'), whole: true}};
-export const TOYNEXT = {'gift-dog': 'gift-man', 'gift-man': 'gift-raft', 'gift-raft': 'gift-all', 'gift-all': 'gift-chip', 'gift-chip': 'gift-hound', 'gift-hound': 'gift-ship', 'gift-ship': 'gift-dog'};
+export const TOYNEXT = {'gift-dog': 'gift-man', 'gift-man': 'gift-raft', 'gift-raft': 'gift-all', 'gift-all': 'giant-chip', 'gift-chip': 'gift-hound', 'gift-hound': 'gift-ship', 'gift-ship': 'gift-dog', 'giant-chip': 'giant-garden', 'giant-garden': 'gift-chip'};
 export const END = 3.6;
 // the pieces of a toy are its steps: the first step stands there, the others wait until what holds them is on
 export function fill(D, K) { if (D.parts.length) return; const l = K.steps.assemblies[0].steps, ix = s => Array.from({length: s.count}, (_, i) => s.start + i); D.base = ix(l[0]); D.say.base = l[0].say; for (const s of l.slice(1)) { D.parts.push({id: s.key, p: ix(s), need: D.whole ? [] : s.need.filter(n => n !== l[0].key)}); D.say[s.key] = s.say; } }
@@ -59,4 +61,4 @@ export function pose(id, get, t, gaze, base, put) {
     put(p, M);
   }
 }
-export const gazeAt = (id, sx, sy, x, y, W) => HEAD[id] ? bound((x - sx) / W * 1.5, -.5, .5) : 0;
+export const gazeAt = (id, sx, sy, x, y, W) => HEAD[id] || /^giant/.test(id) ? bound((x - sx) / W * 1.5, -.5, .5) : 0;
