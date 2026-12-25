@@ -2,25 +2,31 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>In Other Worlds · Thirteen little sets</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{background:#f6f1e5;color:#1c2733;font:600 16px/1.3 system-ui,sans-serif;--fill:#f6f1e5}
-body{margin:0;overscroll-behavior:none;user-select:none}
-main{height:100vh;height:100dvh;display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:hidden;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);background:radial-gradient(ellipse 70% 65%,#fffdf5,var(--fill))}
+:root{background:#f6f1e5;color:#1c2733;font:600 16px/1.3 Arial, sans-serif;--fill:#f6f1e5}
+html{transition:background-color .58s ease}body{margin:0;overscroll-behavior:none;user-select:none}
+main{height:100vh;height:100dvh;display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:hidden;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);background:radial-gradient(ellipse 60% 55%,#ffffff82,transparent)}
 button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;touch-action:manipulation;min-height:46px;padding:4px 12px}
 button:focus-visible{outline:3px solid #c6381c}button:hover,button:active{color:#ad3617}
 header{text-align:center;width:100%;padding:10px 6px 0}small{display:block;font:750 12px/1.6 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.13em;color:#885136}
-h1{font:800 clamp(22px,min(4vw,4vh),48px)/1.09 system-ui;letter-spacing:-.055em;margin:7px 0 0}
-canvas{display:block;width:100%;height:min(78vw,65dvh);min-height:0;flex-shrink:1;cursor:grab;touch-action:none;outline:none}
+h1{font:800 clamp(24px,min(6vw,4vh),48px)/1.09 Arial, sans-serif;letter-spacing:-.055em;margin:7px 0 0}
+canvas{display:block;width:100%;height:min(82vw,67dvh);min-height:0;flex-shrink:1;cursor:grab;touch-action:none;outline:none}
 canvas:active{cursor:grabbing}
 footer{text-align:center;width:min(100%,620px);padding:0 7px 9px}
-p{height:2.6em;margin:0;font:550 clamp(15px,2.1vh,21px)/1.26 system-ui;letter-spacing:-.02em;text-wrap:balance}
+p{height:2.6em;margin:0;font:500 clamp(16px,2.1vh,21px)/1.26 Arial, sans-serif;letter-spacing:-.02em;text-wrap:balance}
 #moves,nav{display:flex;align-items:center;justify-content:center;gap:clamp(0px,1vw,17px)}
 #moves button{font-weight:750;font-size:clamp(14px,2.2vh,18px);padding:5px clamp(5px,2vw,17px);white-space:nowrap}
-#moves button:before{display:inline-block;content:"";width:.66em;height:.66em;background:var(--dot);border-radius:50%;margin-right:.45em;box-shadow:inset 0 -2px 1px #0003}
+#moves button:before{display:none!important;display:inline-block;content:"";width:.66em;height:.66em;background:var(--dot);border-radius:50%;margin-right:.45em;box-shadow:inset 0 -2px 1px #0003}
 #moves button:active{transform:translateY(3px)}
-nav{margin:10px auto 0;max-width:340px;justify-content:space-around}nav button{width:55px;font:700 24px/1 Arial}
-#movie{min-width:114px;font:700 14px/1 system-ui;color:#314c4a}#movie i{font-style:normal;margin-right:6px}
-@media(max-width:550px) and (orientation:portrait){canvas{height:min(103vw,60dvh)}header{margin-bottom:2vh}p{margin-bottom:6px}footer{margin-top:1vh}}
+nav{margin:9px auto 0;max-width:340px;justify-content:space-around}nav button{width:55px;font:700 24px/1 Arial}
+#movie{min-width:114px;font:700 14px/1 Arial, sans-serif;color:#314c4a}#movie i{font-style:normal;margin-right:6px}
+@media(max-width:550px) and (orientation:portrait){canvas{height:min(88vw,54dvh)}header{margin-bottom:1vh}p{margin-bottom:6px}footer{margin-top:1vh}}
 @media(orientation:landscape) and (max-height:575px){header{padding-top:3px}small{font-size:10px}h1{margin:1px 0;font-size:19px}footer{width:100%;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-evenly;max-width:820px;padding:0}nav{margin:0}p{width:100%;height:auto;font-size:14px}#moves button{padding:2px 6px}nav button{width:38px;padding:0}#movie{min-width:85px}}
+#moves button{position:relative;letter-spacing:-.02em;font-size:clamp(15px,2.3vh,19px)}
+#moves button:after{content:"";position:absolute;bottom:1px;left:12%;width:76%;height:4px;border-radius:2px;background:var(--dot);transform:scaleX(0);transition:transform .16s}
+#moves button.lit:after{transform:scaleX(1)}
+#movie{letter-spacing:.025em}nav{opacity:.85}
+@media(max-width:356px){#moves button{font-size:15px}p{font-size:15px}}
+@media(prefers-reduced-motion:reduce){html,#moves button:after{transition:none}}
 </style></head><body>
 <main><header><small id="number"></small><h1 id="title"></h1></header>
 <canvas id="stage" aria-label="Touch a piece to act, or drag the set to turn it."></canvas>
@@ -636,28 +642,92 @@ function axes(a,t){
 function mpd(id,title){
  const lines=['0 FILE '+id+'.ldr','0 '+title,'0 Name: '+id+'.ldr','0 Author: In Other Worlds','0 !LDRAW_ORG Unofficial_Model','0 // A frozen animation frame. Free placement and airborne parts are intentional.'];
  for(const p of parts){
-  if(!p.id)continue;
+  if(!p.id){
+   const [u,v,w]=axes(p.angle,p.tilt);
+   const m=[0,1,2].flatMap(i=>[u[i]*p.w,-v[i]*p.h,w[i]*p.d].map(n=>n*(i===1?-1:1)));
+   const nums=[p.x*20,-p.y*20,p.z*20,...m];
+   lines.push('1 0x2'+swatches[p.col]+' '+nums.map(n=>+n.toFixed(5)).join(' ')+(p.round?' iow-disc.dat':' iow-block.dat'));
+   continue
+  }
   const [u,v,w]=axes(p.angle,p.tilt),[x,z]=p.w<p.d?[w,u.map(k=>-k)]:[u,w];
   const y=v.map(k=>-k),pos=[p.x,p.y,p.z].map((k,i)=>(k+v[i]*p.h/2)*20*(i===1?-1:1));
   const nums=pos.concat([0,1,2].flatMap(i=>[x[i],y[i],z[i]].map(n=>n*(i===1?-1:1))));
-  lines.push('1 '+p.col+' '+nums.map(v=>+v.toFixed(4)).join(' ')+' '+p.id+'.dat')
+  lines.push('1 0x2'+swatches[p.col]+' '+nums.map(v=>+v.toFixed(4)).join(' ')+' '+p.id+'.dat')
  }
  return lines.join('\r\n')+'\r\n0 NOFILE\r\n'
 }
 
+// Additional ABS finishes and translucent-colour substitutes.
+const [moss,fern,olive,peach,coral,butter,brickRed,wood,copper,lagoon,foam,sky,stone,clay,ash,plum,lavender]=[84,10,330,78,353,191,320,382,2880,321,118,212,71,92,72,26,30];
+Object.assign(swatches,{0:'161e29',1:'1469a6',2:'16915d',3:'068383',4:'d52c22',6:'9b4c2a',7:'a6b4bc',8:'394c61',10:'74b837',14:'ffc11a',15:'fcf5e9',19:'e7c88e',25:'ff660a',26:'754166',27:'bed345',28:'ae8554',30:'9c83bd',70:'6c3927',71:'a4a69f',72:'525c63',78:'ffad62',84:'cf8350',92:'bd6848',118:'bfeadf',151:'83b2aa',191:'f7a30a',212:'83c6e5',226:'ffe489',272:'1e3753',288:'06573f',320:'8f2523',321:'07687c',322:'008abb',323:'39c2cd',330:'779339',353:'ff6154',382:'d6984a',2880:'be6236'});
+for(const [k,v] of Object.entries(swatches))colorOf[k]=rgb(v);
+const clamp01=v=>Math.max(0,Math.min(1,v)),smooth=(x,a=0,b=1)=>ease((x-a)/(b-a)),TAU=PI*2;
+function panel(x,y,z,w,h,d,k,a=0,t=0){decor(x,y,z,w,h,d,k,a,false,t)}
+function round(x,y,z,w,h,k,a=0,t=0){decor(x,y,z,w,h,w,k,a,true,t)}
+function disk(x,y,z,w,k){round(x,y,z,w,.155,k,0,PI/2)}
+function slab(x,y,z,w,d,k){tile(x,y,z,w,d,k)}
 function renderer(canvas){
  const gl=canvas.getContext('webgl2',{alpha:true,antialias:true,preserveDrawingBuffer:false});
  if(!gl)return flatRenderer(canvas);
  const vert='#version 300 es\n'+
  'layout(location=0)in vec3 p;layout(location=1)in vec3 n;layout(location=2)in vec3 center;layout(location=3)in vec3 a;layout(location=4)in vec3 b;layout(location=5)in vec3 d;layout(location=6)in vec3 color;uniform mat3 view,light;uniform vec3 focus;out vec3 norm,tint,q,world;'+
  'void main(){world=center+mat3(a,b,d)*p;norm=normalize(mat3(normalize(a),normalize(b),normalize(d))*n);tint=color;q=light*(world-focus);gl_Position=vec4(view*(world-focus),1.);}';
- const frag='#version 300 es\n'+
- 'precision highp float;in vec3 norm,tint,q,world;uniform highp sampler2DShadow shadow;uniform vec3 eye;out vec4 pixel;'+
- 'void main(){vec3 N=normalize(norm),L=normalize(vec3(-.62,1.,.47));float k=max(0.,dot(N,L));float lit=0.;vec3 sp=.5+.5*q;sp.z-=.00048+.00072*(1.-k);'+
- 'for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++)lit+=texture(shadow,sp+vec3(float(i),float(j),0.)*.0012)/9.;'+
- 'if(tint.r<0.){float alpha=(1.-lit)*.17*(1.-smoothstep(.4,.49,max(abs(q.x),abs(q.y))*.5));pixel=vec4(vec3(.12,.08,.05)*alpha,alpha);return;}'+
- 'float edge=pow(1.-clamp(dot(eye,N),0.,1.),4.);float h=max(0.,dot(normalize(L+eye),N));vec3 base=tint*(.65+.14*N.y+.08*N.z+.34*lit*k);'+
- 'base+=vec3(.04,.043,.048)*(.63+N.y*.35)+lit*(.20*pow(h,30.)+.27*pow(h,104.))+.065*edge;pixel=vec4(base,1.);}';
+ const frag=`#version 300 es
+precision highp float;
+in vec3 norm,tint,q,world;
+uniform highp sampler2DShadow shadow;
+uniform highp sampler2D gbuf;
+uniform vec3 eye;
+uniform mat3 view;
+uniform vec2 frame;
+out vec4 pixel;
+const vec3 L=vec3(-.5081,.8108,.2900);
+void main(){
+ vec3 N=normalize(norm);
+ float k=max(0.,dot(N,L)),lit=0.;
+ vec3 sp=.5+.5*q;
+ sp.z-=.00033+.00061*(1.-k);
+ bool floorPass=tint.r<0.;
+ if(floorPass){
+  vec2 off=abs(world.xz)-vec2(10.,6.);
+  float dist=length(max(off,vec2(0.)))+min(max(off.x,off.y),0.);
+  float occ=.28*exp(-max(0.,dist)*2.6)+.11*exp(-max(0.,dist)*.82);
+  float m=length(max(abs(world.xz-vec2(.81,-.51))-vec2(9.65,5.64),vec2(0.)));
+  float alpha=occ+.13*exp(-m*m*.24);
+  pixel=vec4(vec3(.15,.09,.07)*alpha,alpha);return;
+ }
+ float ao=0.;
+ vec2 r=vec2(.966,.259);
+ vec2 uv=gl_FragCoord.xy/frame;
+ float z=gl_FragCoord.z;
+ vec3 I=normalize(vec3(view[0][0],view[1][0],view[2][0]));
+ vec3 J=cross(eye,I);
+ vec3 SV=vec3(dot(N,I),dot(N,J),dot(N,eye));
+ vec2 invscale=.5*vec2(length(vec3(view[0][0],view[1][0],view[2][0])),length(vec3(view[0][1],view[1][1],view[2][1])));
+ for(int i=0;i<16;i++){
+  r=mat2(-.73737,.67549,-.67549,-.73737)*r;
+  float fi=(float(i)+.5)/16.;
+  lit+=texture(shadow,sp+vec3(r*(.0004+.00335*fi),0.))*.0625;
+  vec2 delta=r*(.10+1.28*fi*fi);
+  float h=(z-texture(gbuf,uv+delta*invscale).r)*100.;
+  vec3 v=vec3(delta,h);
+  float d2=dot(v,v);
+  ao+=max(dot(SV,v)-.053,0.)*inversesqrt(d2)/(1.+d2*.88);
+ }
+ ao=max(.38,1.-ao*.101);
+ float nv=max(.001,dot(N,eye));
+ float edge=pow(1.-min(nv,1.),4.);
+ vec3 R=reflect(-eye,N);
+ float gloss=pow(max(dot(normalize(eye+L),N),0.),64.);
+ float rim=pow(max(dot(normalize(eye+normalize(vec3(.44,.61,-.74))),N),0.),36.);
+ float strip=smoothstep(.76,.98,R.y)*.035+smoothstep(.72,.92,R.y)*smoothstep(-.02,.31,-R.x)*.048;
+ vec3 sun=vec3(1.,.966,.88)*k*lit;
+ vec3 ambient=mix(vec3(.36,.27,.25),vec3(.58,.635,.71),N.y*.5+.5)+vec3(.07,.078,.086)*N.z;
+ vec3 diffuse=tint*sqrt(ao*(ambient+sun*.74));
+ vec3 c=diffuse+ao*(.02+strip+.14*rim+edge*.074+.27*gloss*lit);
+ c=mix(c,1.-.13*exp(-max(c-.87,vec3(0.))*7.69),step(vec3(.87),c));
+ pixel=vec4(c,1.);
+}`;
  function program(f){
   const p=gl.createProgram();
   for(const [kind,src] of [[gl.VERTEX_SHADER,vert],[gl.FRAGMENT_SHADER,f]]){
@@ -669,12 +739,20 @@ function renderer(canvas){
   return p
  }
  const main=program(frag),depth=program('#version 300 es\n precision highp float;void main(){}');
- const size=canvas.clientWidth<640?768:1024,fb=gl.createFramebuffer(),tex=gl.createTexture();
+ const size=canvas.clientWidth<640?1024:1536,fb=gl.createFramebuffer(),tex=gl.createTexture();
  gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.bindTexture(gl.TEXTURE_2D,tex);
  gl.texStorage2D(gl.TEXTURE_2D,1,gl.DEPTH_COMPONENT24,size,size);
  for(const [key,v] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_COMPARE_MODE,gl.COMPARE_REF_TO_TEXTURE],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,key,v);
  gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,tex,0);
  gl.drawBuffers([gl.NONE]);gl.readBuffer(gl.NONE);gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+ const g=gl.createFramebuffer(),gmap=gl.createTexture();
+ let gw=0,gh=0;
+ gl.bindFramebuffer(gl.FRAMEBUFFER,g);
+ gl.bindTexture(gl.TEXTURE_2D,gmap);
+ for(const [k,v] of [[gl.TEXTURE_MAG_FILTER,gl.NEAREST],[gl.TEXTURE_MIN_FILTER,gl.NEAREST],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);
+ gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,gmap,0);
+ gl.drawBuffers([gl.NONE]);gl.readBuffer(gl.NONE);
+ gl.bindFramebuffer(gl.FRAMEBUFFER,null);
  gl.enable(gl.DEPTH_TEST);
  function mesh(round,stud=false){
   const v=[],pt=(p,n)=>v.push(...p,...n);
@@ -683,15 +761,15 @@ function renderer(canvas){
   if(round)for(let i=0;i<(stud?10:16);i++){const a=i*PI/(stud?5:8);rim.push([C(a)*.5,S(a)*.5,C(a),S(a)])}
   else for(let i=0;i<4;i++)for(let j=0;j<=2;j++){
    const a=i*PI/2+j*PI/4,mid=i*PI/2+PI/4;
-   rim.push([Math.sign(C(mid))*.481+.019*C(a),Math.sign(S(mid))*.481+.019*S(a),C(a),S(a)])
+   rim.push([Math.sign(C(mid))*.488+.012*C(a),Math.sign(S(mid))*.488+.012*S(a),C(a),S(a)])
   }
   for(let i=0;i<rim.length;i++){
    const r=rim[i],s=rim[(i+1)%rim.length];
    function ring(r,y,k=1,t=0){pt([k*r[0],y,k*r[1]],[(1-Math.abs(t))*r[2],t,(1-Math.abs(t))*r[3]])}
    for(const m of (stud?[1]:[-1,1])){
-    pt([0,.5*m,0],[0,m,0]);ring(r,.5*m,.969,m);ring(s,.5*m,.969,m);
-    ring(r,.5*m,.969,.8*m);ring(s,.5*m,.969,.8*m);ring(s,.462*m,1,.24*m);
-    ring(r,.5*m,.969,.8*m);ring(r,.462*m,1,.24*m);ring(s,.462*m,1,.24*m)
+    pt([0,.5*m,0],[0,m,0]);ring(r,.5*m,round?.954:.986,m);ring(s,.5*m,round?.954:.986,m);
+    ring(r,.5*m,round?.954:.986,.8*m);ring(s,.5*m,round?.954:.986,.8*m);ring(s,.462*m,1,.24*m);
+    ring(r,.5*m,round?.954:.986,.8*m);ring(r,.462*m,1,.24*m);ring(s,.462*m,1,.24*m)
    }
    ring(r,-.462);ring(r,.462);ring(s,.462);ring(r,-.462);ring(s,-.462);ring(s,.462)
   }
@@ -713,26 +791,34 @@ function renderer(canvas){
   square.len=cylinder.len=stud.len=0;
   for(const p of parts){
    const [u,v,t]=axes(p.angle,p.tilt),col=colorOf[p.col]||p.col;
-   instance(p.round?cylinder:square,p.x,p.y,p.z,p.w*.989,p.h*.994,p.d*.989,col,u,v,t);
+   instance(p.round?cylinder:square,p.x,p.y,p.z,Math.max(.012,p.w-.014),Math.max(.012,p.h-.01),Math.max(.012,p.d-.014),col,u,v,t);
    if(!p.stud||p.y<-.5)continue;
    for(let i=.5-p.w/2;i<p.w/2;i++)for(let j=.5-p.d/2;j<p.d/2;j++){
     const b=p.h*.5+.082;
     instance(stud,p.x+u[0]*i+v[0]*b+t[0]*j,p.y+v[1]*b+t[1]*j,p.z+u[2]*i+v[2]*b+t[2]*j,.603,.18,.603,col,u,v,t)
    }
   }
-  instance(square,0,-1.3,0,56,.03,56,[-1,-1,-1],...axes(0,0));
-  const sun=basis(-.922,.909,31,31);
+  instance(square,0,-1.25,0,68,.03,68,[-1,-1,-1],...axes(0,0));
+  const sun=basis(-1.052,.944,33,33);
   for(const m of [square,cylinder,stud]){
    gl.bindBuffer(gl.ARRAY_BUFFER,m.data);gl.bufferData(gl.ARRAY_BUFFER,m.buf.subarray(0,m.len*15),gl.DYNAMIC_DRAW)
   }
-  for(const p of [depth,main]){
-   const d=p===depth;gl.bindFramebuffer(gl.FRAMEBUFFER,d?fb:null);gl.viewport(0,0,d?size:canvas.width,d?size:canvas.height);
+  const width=canvas.width,height=canvas.height;
+  gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,gmap);
+  if(width!==gw||height!==gh){
+   gw=width;gh=height;
+   gl.texImage2D(gl.TEXTURE_2D,0,gl.DEPTH_COMPONENT24,width,height,0,gl.DEPTH_COMPONENT,gl.UNSIGNED_INT,null)
+  }
+  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex);
+  for(const pass of [0,1,2]){
+   const p=pass===2?main:depth;
+   const d=pass===0;gl.bindFramebuffer(gl.FRAMEBUFFER,d?fb:pass===1?g:null);gl.viewport(0,0,d?size:canvas.width,d?size:canvas.height);
    gl.clear(gl.DEPTH_BUFFER_BIT|(d?0:gl.COLOR_BUFFER_BIT));gl.useProgram(p);
    const loc=s=>gl.getUniformLocation(p,s);
    gl.uniform3fv(loc('focus'),cam.focus);gl.uniformMatrix3fv(loc('view'),false,d?sun.mat:cam.mat);
-   if(!d){gl.uniformMatrix3fv(loc('light'),false,sun.mat);gl.uniform3fv(loc('eye'),cam.eye)}
+   if(pass===2){gl.uniform1i(loc('gbuf'),1);gl.uniform2f(loc('frame'),width,height);gl.uniformMatrix3fv(loc('light'),false,sun.mat);gl.uniform3fv(loc('eye'),cam.eye)}
    for(const m of [square,cylinder,stud]){
-    gl.bindVertexArray(m.vao);gl.drawArraysInstanced(gl.TRIANGLES,0,m.n,m.len-(d&&m===square?1:0))
+    gl.bindVertexArray(m.vao);gl.drawArraysInstanced(gl.TRIANGLES,0,m.n,m.len-(pass!==2&&m===square?1:0))
    }
   }
  }
@@ -788,229 +874,497 @@ function at(x,y,z,a,fn){
   const p=parts[k],[X,Z]=[p.x,p.z];p.x=x+X*C(a)+Z*S(a);p.y+=y;p.z=z-X*S(a)+Z*C(a);p.angle+=a
  }
 }
-function visitor(x,y,z,a=0,walk=0,reach=0,coat=orange,hat=yellow){
- const black=navy,sw=.44*walk;
- at(x,y+Math.abs(walk)*.12,z,a,()=>{
+let now=0;
+// The supporting shoe stays planted while the opposite shoe changes studs.
+function stride(progress,distance){
+ const length=Math.abs(distance),N=Math.max(2,Math.round(length/1.42)+1),phase=clamp01(progress)*N;
+ const beat=Math.min(N-1,Math.floor(phase)),k=phase-beat;
+ const offset=m=>{
+  const lift=(beat%2===0)===(m===1);
+  const src=beat?beat-.5:0,dst=beat===N-1?N:beat+1.5;
+  const planted=beat+ .5;
+  return [(lift?lerp(src,dst,ease(k)):planted)-phase,lift?.315*S(PI*k):0]
+ };
+ const feet=[offset(-1),offset(1)];
+ // The first and last planted shoe begin and end at the centre.
+ if(beat===0)feet[0][0]=-phase;
+ if(beat===1)feet[0][0]=lerp(0,beat===N-1?N:beat+1.5,ease(k))-phase;
+ if(beat===N-1)feet[beat%2][0]=N-phase;
+ if(beat===N-2)feet[(beat+1)%2][0]=lerp(beat?beat-.5:0,N,ease(k))-phase;
+ for(const v of feet)v[0]*=distance/N;
+ return {feet,arm:(feet[1][0]-feet[0][0])*.66,up:.098*S(PI*k)}
+}
+function visitor(x,y,z,a=0,walk=0,reach=0,coat=orange,hat=yellow,look=0,jump=0,lean=0){
+ const motion=typeof walk==="object"?walk:null;if(motion)walk=motion.arm;
+ const edge=coat===orange?red:coat===teal?leaf:navy,hood=hat===yellow?butter:grey;
+ const active=Math.min(1,Math.abs(walk)*1.3),breath=.025*S(4*now);
+ at(x,y,z,a,()=>{
   for(const m of [-1,1]){
-   const step=m*sw;
-   part(m*.5,0,step*1.85+.07,1,1,ink,'p',0,-step*.4);
-   part(m*.5,.4,step,1,1,black,'b',0,-step);
-   const hand=m===1?reach:0;
-   part(1.5*m,1.63+hand*.5,-step*.8+hand*.48,1,1,coat,'o',0,step-hand*1.34);
-   pip(1.5*m,1.23+hand*1.04,-step*1.82+hand*1.19,yellow);
+   const s=m*walk,[dx,up]=motion?motion.feet[m>0?1:0]:[0,Math.max(0,m*S(now*PI*8))*.14*active+Math.abs(s)*.08],foot=motion?dx*S(a):.66*s;
+   const l=m*.5+dx*C(a);
+   plate(l,up,.12+foot,1,1,ink);
+   panel(l,.21+up,.63+foot,.98,.39,.28,ink);
+   part((m*.5+l)/2,.4+up*.57,.55*foot,1,1,navy,'b',0,-foot*.64)
   }
-  brick(0,1.6,0,2,1,coat);plate(0,2.8,0,2,1,coat===orange?red:ink);
-  brick(0,3.2,0,2,1,yellow);
-  for(const k of [-.46,.46])decor(k,3.87,.534,.235,.105,.32,ink,0,true,PI/2);
-  decor(0,3.54,.512,.41,.07,.04,brown);
-  plate(0,4.4,0,3,1,hat);plate(0,4.8,0,2,1,hat);
-  
-  decor(.01,2.38,.507,.15,.77,.05,cream)
+  const bob=(motion?motion.up:.085*active)+breath;const first=parts.length;
+  at(0,1.6+bob,0,0,()=>{
+   brick(0,0,0,2,1,coat);
+   panel(0,.15,0,2.06,.28,1.12,coat);
+   panel(0,.7,.52,.09,1.1,.06,cream);
+   for(let k of [-1,1])panel(.53*k,.38,.519,.58,.105,.06,edge);
+   plate(0,1.2,0,2,1,edge);
+   panel(-.64,1.1,.64,.4,.94,.17,edge,.05,-.17);
+   brick(0,.12,-.96,2,1,cocoa);tile(0,1.32,-1,2,1,brown);
+   for(let m of [-1,1]){
+    const ang=.50*walk*m-Math.abs(reach)*(Math.sign(reach)===m?1.68:.34)-jump*2.06;
+    const Y=1.04+.22*Math.abs(reach),Z=.12*Math.abs(reach);
+    part(1.46*m,Y-.59*C(ang)-.6,Z-.59*S(ang),1,1,coat,'o',0,ang);
+    round(1.46*m,Y-1.07*C(ang),Z-1.07*S(ang),1.005,.19,edge,0,ang);
+    round(1.46*m,Y-1.43*C(ang),Z-1.43*S(ang),.83,.55,yellow,0,ang)
+   }
+   at(0,1.61,0,look+.046*S(now*2),()=>{
+    brick(0,0,0,2,1,yellow);
+    const blink=1-smooth(Math.abs((now+.33)%3.7-1.85),.015,.09);
+    for(let k of [-1,1]){
+     const u=k*.454;
+     panel(u,.678,.519,.192,.258-.2*blink,.034,ink);
+     if(blink<.5)panel(u-.038,.744,.544,.065,.074,.023,white);
+     panel(.69*k,.421,.512,.205,.094,.027,peach);
+     panel(.141*k,.332,.514,.095,.083,.026,ink)
+    }
+    panel(0,.292,.515,.24,.068,.028,ink);
+    plate(0,1.2,0,3,1,hat);
+    panel(0,1.325,.48,2.95,.24,.645,hat);
+    tile(0,1.6,0,2,1,hood);
+    panel(0,1.687,0,2.19,.23,1.14,hat);
+    round(0,2.045,0,.5,.18,hood)
+   })
+  })
+  if(lean)for(let n=first;n<parts.length;n++){
+   const p=parts[n],Y=p.y-1.6,Z=p.z;p.z=Y*S(lean)+Z*C(lean);p.y=1.6+Y*C(lean)-Z*S(lean);p.tilt+=lean
+  }
  })
 }
-function base(col,trim=tan){
+// A 20 by 12 stud plinth. The front two rows are the travelling score.
+function base(col,trim=wood){
  for(let x=-8;x<10;x+=4)for(const z of [-3,3]){
-  plate(x,-1.2,z,4,6,navy);plate(x,-.8,z,4,6,trim);plate(x,-.4,z,4,6,col)
+  plate(x,-1.2,z,4,6,ink);plate(x,-.8,z,4,6,navy);plate(x,-.4,z,4,6,col)
  }
- for(const x of [-7.5,-2.5,2.5,7.5]){tile(x-.5,0,5,4,2,navy);tile(x+2,0,5,1,2,navy)}
+ for(let m of [-1,1]){
+  panel(m*9.985,-.76,0,.08,.137,12,trim);
+  for(let z of [-5.4,5.4])panel(m*9.998,-.72,z,.09,.72,.58,navy)
+ }
+ panel(0,-.44,6.01,20,.86,.115,navy);panel(0,-.774,6.075,20,.08,.06,trim);
+ for(const x of [-8,-4,0,4,8])tile(x,0,5,4,2,navy);
+ for(let m of [-1,1]){
+  tile(m*8,.4,5,4,2,ink);
+  for(let k=0;k<3;k++)panel(m*(7.18+k*.82),.805,5,.34,.045,.98,k===0?trim:dk);
+  for(let x of [7,9.4])disk(m*x,-.369,6.064,.33,trim)
+ }
 }
-function tree(x,y,z,h=1,col=leaf){
- post(x,y,z,cocoa);
- for(let i=0;i<h;i++)post(x,y+1.2*(i+1),z,brown);
- const Y=y+1.2*(h+1);
- plate(x,Y,z,4,2,col);plate(x,Y+.4,z,2,4,col);
- brick(x,Y+.8,z,2,2,col);pip(x,Y+2,z,green,2);pip(x,Y+2.4,z,green)
+function track(a,b,j,f,fly){
+ for(let n=0;n<6;n++)for(let r=0;r<2;r++){
+  const on=(r?b:a)[n],pop=n===j?.33*S(PI*f):0;
+  const x=(n-2.5)*2,z=4.5+r;
+  round(x,.435,z,1,.09,ink);
+  if(j===n)round(x,.5+pop*.28,z,1,.15,white)
+ }
+ for(let n=0;n<6;n++)for(let r=0;r<2;r++){
+  const on=(r?b:a)[n],pop=n===j?.24*S(PI*f)+.1:0;
+  dot((n-2.5)*2,.48+pop+fly*(2.3+.18*n),4.5+r,on?(r?yellow:sea):dk)
+ }
 }
 function flowers(x,y,z,k=red){
- pip(x,y,z,green);pip(x,y+.4,z,k);dot(x+.85,y,z+.1,yellow)
+ const s=.22;
+ pip(x,y,z,green);
+ for(let n=0;n<5;n++)round(x+.293*C(n*TAU/5),y+.56,z+.293*S(n*TAU/5),.51,.26,k);
+ round(x,y+.71,z,.416,.23,k===yellow?brown:yellow)
 }
-function cloud(x,y,z,w=1){
- plate(x,y,z,6,2,white);
- brick(x-.5,y+.4,z,3,2,white);plate(x+1.5,y+.4,z,1,2,grey);
- plate(x-.5,y+1.6,z,1,2,white)
+function grass(x,y,z,k=fern){
+ for(const d of [-1,0,1])panel(x+d*.22,y+.36+(d===0?.14:0),z,.23,d?.77:1,.16,d===1?olive:k,d, d===0?.1:.5)
 }
-function sun(x,y,z){part(x,y,z,2,2,yellow,'s',0,PI/2)}
-function path(x,z,w,col=tan,y=0){if(w>4){tile(x-2,y,z,w-4,2,col);tile(x+(w-4)/2,y,z,4,2,col)}else tile(x,y,z,w,2,col)}
-function door(x,y,z,open,col=teal,light=0){
- for(const m of [-1,1]){
-  for(let i=0;i<5;i++)brick(x+2*m,y+1.2*i,z,1,2,col);
-  plate(x+2*m,y+6,z,1,2,white)
- }
- plate(x,y+6.4,z,6,2,col);plate(x,y+6.8,z,6,2,white);
- dot(x,y+7.2,z,light|| (open>.5?lime:orange));
- const a=open*1.42;
- at(x-1.5+1.5*C(a),y,z+.4-1.5*S(a),a,()=>{
-  for(let k=0;k<5;k++)brick(0,k*1.2,0,3,1,k===0||k===4?cocoa:brown);
-  for(let k=0;k<2;k++)decor(0,k*2.1+2,.5,2.32,1.48,.15,cocoa);
-  part(.93,2.67,.72,1,1,yellow,'s',0,PI/2)
+function pine(x,y,z,h=1,shade=leaf){
+ for(let i=0;i<h+1;i++)post(x,y+i*1.2,z,cocoa);
+ const b=y+h*1.2-.12;
+ for(let k=0;k<4;k++)at(x,b+k*1.12,z,.37*k+x*.31,()=>{
+  const c=k%2?green:shade;
+  if(k<2){plate(0,0,0,4,2,c);plate(0,.4,0,2,4,c)}
+  else{pip(0,0,0,c,2);pip(0,.4,0,c,2)}
+  for(let l=0;l<5;l++){
+   const ang=l*TAU/5,dd=k<2?1.72:k===2?1.03:.72;
+   part(S(ang)*dd,.14,C(ang)*dd,1,2,c,'t',ang,.58)
+  }
+  pip(0,.8,0,c,2)
  });
+ pip(x,b+4.55,z,shade);dot(x,b+4.95,z,green)
 }
-function house(x,y,z,k=red){
- for(let n=0;n<3;n++){
-  brick(x,y+1.2*n,z,4,2,white);
-  for(const m of [-1,1])brick(x+1.5*m,y+n*1.2,z+1.5,1,1,n===1?azure:white);
-  brick(x,y+n*1.2,z+1.5,2,1,n===2?white:navy)
- }
- for(let n=0;n<4;n++){
-  const w=[6,4,3,2][n];for(const m of [-1,1])plate(x,y+3.6+n*.4,z+.5+m,w,2,k)
- }
- brick(x+1.4,y+4,z-.5,1,1,brown)
-}
-function rain(x,y,z,time,w=5){
- for(let k=0;k<14;k++){
-  const v=(time*1.7+k*.729)%1;
-  part(x+((k*.381)%1-.5)*w-v*.5,y+4.9*(1-v),z+(k%3)-1,1,1,azure,'s',0,0)
+function oak(x,y,z,h=2,palette=[leaf,green,fern]){
+ for(let k=0;k<h+1;k++)post(x,y+k*1.2,z,cocoa);
+ const H=y+h*1.2;
+ for(let s of [-1,1])part(x+.66*s,H-.42,z,1,1,brown,'o',PI/2,-s*.83);
+ for(let [i,j,k,c] of [[-1.45,.2,0,0],[1.28,.55,.12,0],[0,.14,1,0],[.15,.75,-1,0],[-1,1.12,.42,1],[1.16,1.48,.37,1],[.15,1.83,-.38,2],[-.24,2.55,.1,2]]){
+  const a=x+i,b=H+j,d=z+k;
+  pip(a,b,d,palette[c],2);pip(a,b+.4,d,palette[c],2);
+  if(c!==2)pip(a,b+.8,d,palette[c+1])
  }
 }
-function ripples(x,y,z,f){
- for(let i=0;i<8;i++){
-  const a=i*PI/4,r=1+2*ease(f);
-  dot(x+C(a)*r,y+.03,z+S(a)*r*.62,white)
+function boulder(x,y,z,k=grey,r=1){at(x,y,z,.55*S(x+z),()=>{
+ if(r===2){post(0,0,0,k,2);dot(0,1.2,0,k,2)}
+ else {pip(0,0,0,k);dot(0,.4,0,k)}
+})}
+function shore(x,y,z,side){
+ for(let n=0;n<9;n++){
+  const off=n%3===0?.5:0;
+  pip(x+off*side,y,z+n,n%2?ash:stone);
+  if(n%3===1)dot(x+off*side,y+.4,z+n,grey)
  }
 }
-function vector(a,b,j){return a[j]+2*b[j]}
-function build(i,mask,time,fly=0){
- parts=[];targets=[];say='';
- const t=Math.min(time,5.999),j=Math.floor(t),f=t-j,u=ease(f/.68);
- const [a,b]=Agent.split(mask).map(s=>Array.from(s,Number)),rows=Agent.trace(i,mask);
- const A=a[j],B=b[j],walk=S(PI*f)*S(PI*6*f);
- function blend(r,v){return lerp(+(rows[r][j-1]===v),+(rows[r][j]===v),ease((f-.11)/.65))}
- scenes[i]({j,f,t,u,a,b,A,B,walk,rows,blend});
- // The paired studs along the near edge are the two six-beat tracks.
- for(let n=0;n<6;n++){
-  const x=(n-2.5)*2;
-  for(let r=0;r<2;r++){
-   const active=(r?b:a)[n],pop=n===j?.28*S(PI*f):0;
-   const height=.4+pop+fly*(2+.22*n);
-   pip(x,height,4.5+r,active?(r?yellow:sea):dk)
+function cloud(x,y,z,k=white){
+ const g=k===white?grey:dk;
+ plate(x,y,z,6,2,g);plate(x,y+.4,z,6,2,k);
+ for(let n of [-2.5,-.5,1.5]){
+  const h=n===-.5?1.5:n<0?.47:.78;
+  panel(x+n,y+.72+h/2,z,2,h,1.96,k);
+  pip(x+n,y+.72+h,z,k,n===-.5?2:1)
+ }
+}
+function sun(x,y,z){disk(x,y,z,2.7,butter);disk(x,y,z+.15,2.23,yellow)}
+function rain(x,y,z,t,w=6){
+ for(let k=0;k<23;k++){
+  const v=(t*2.45+k*.731)%1,xx=x+((k*.381)%1-.5)*w-v*.6,zz=z+(k*13%7)*.41-1.1;
+  const h=.69*Math.min(1,(1-v)*7,v*6);
+  if(h>.02)round(xx,lerp(y,1,v),zz,.195,h,k%3?sea:azure,PI/2,.118)
+ }
+}
+// Stepped, overlapping strips let the water pass underneath the causeway.
+function water(x,z,w,d,y,t,depth=.4){
+ for(let k=0;k<d;k++){
+  const left=x-w/2,Z=z+k+.5,frac=(k*7%11)/11;
+  if(y>.38){
+   const H=y-.36;
+   if(k===d-1){
+    const nrows=Math.ceil(H/.455);
+    for(let l=0;l<nrows;l++){
+     let n=0;
+     while(n<w){
+      const span=Math.min(w-n,1+((n*3+l*5+3)%4)),height=Math.min(.455,H-l*.455);
+      if(height>.018)panel(left+n+span*.5,l*.455+height*.5,Z,span,height,1,[lagoon,blue,azure,blue][(n+l)%4]);
+      n+=span
+     }
+    }
+   }else panel(x,H*.5,Z,w,H,1,k%2?blue:lagoon)
+  }
+  let n=0;
+  while(n<w){
+   let width=Math.min(1+(k*7+n*3)%4,w-n);
+   const col=[blue,azure,lagoon,azure,sea,blue,azure][(k*13+n*5)%7];
+   const glide=.04*S(t*4+frac*6+n*.48);
+   tile(left+n+width/2,y-.4+glide,Z,width,1,col);
+   if(width>1)panel(left+n+.78+.2*S(t*4+frac*7),y+.034+glide,Z,.99,.045,.125,k%4===0?foam:sea);
+   n+=width
   }
  }
- for(const m of [-1,1])for(let n=0;n<3;n++)dot(m*(7.5+n),.4,5,n===0?white:dk);
+}
+function ripple(x,y,z,u){
+ for(let n=0;n<14;n++){
+  const a=n*TAU/14,r=.61+2.87*u;
+  round(x+r*C(a),y+.16,z+.73*r*S(a),.57-.35*u,.18,foam);
+  if(u<.66)round(x+1.1*r*C(a),y+.12+S(u/.66*PI)*(1.57+.57*C(4*a)),z+.92*r*S(a),.38,.52,n%2?white:sea)
+ }
+}
+function door(x,y,z,open,col=teal,kind=0){
+ for(let m of [-1,1]){
+  const X=x+2*m;
+  for(let n=0;n<5;n++)brick(X,y+n*1.2,z,1,2,n?col:ink);
+  for(let n of [1.22,5.61])tile(X,y+n,z+.24,1,2,n===1.22?wood:col);
+  panel(X,y+3.46,z+1,.44,4.03,.12,col)
+ }
+ plate(x,y+6,z,6,2,col);brick(x,y+6.4,z,6,1,col);tile(x-1,y+7.6,z,4,2,ink);tile(x+2,y+7.6,z,2,2,ink);
+ disk(x,y+7.04,z+.58,1.68,ink);disk(x,y+7.04,z+.69,1.4,cream);
+ const X=x,Y=y+7.05,Z=z+.813;
+ if(kind===0){
+  panel(X,Y+.16,Z,.12,.42,.06,ink);
+  panel(X+.17,Y,Z,.39,.125,.06,ink)
+ }else if(kind===1){disk(X,Y,Z,.79,red);disk(X,Y,Z+.093,.43,coral)}
+ else{disk(X,Y,Z,.91,teal);disk(X,Y,Z+.12,.48,ink);disk(X+.11,Y+.11,Z+.18,.17,white)}
+ for(let m of [-1,1])disk(x+1.65*m,Y,z+.559,.365,open>.54?lime:wood);
+ const a=open*1.46;
+ at(x-1.5+1.5*C(a),y,z+.39-1.5*S(a),a,()=>{
+  for(let k=0;k<5;k++)brick(0,k*1.2,0,3,1,k===0||k===4?cocoa:brown);
+  for(let i=0;i<2;i++){
+   panel(0,1.64+2.67*i,.551,2.47,2.25,.148,cocoa);
+   panel(0,1.64+2.67*i,.646,2.16,1.99,.136,brown)
+  }
+  disk(1,2.88,.735,.59,ink);disk(1,2.88,.89,.41,yellow)
+ })
+}
+function house(x,y,z,k=red){
+ const e=k===red?brickRed:lagoon;
+ for(let r=0;r<3;r++)brick(x,y+1.2*r,z,4,2,r?white:tan);
+ for(let side of [-1,1]){
+  brick(x+1.5*side,y,z+1.5,1,1,tan);brick(x+1.5*side,y+1.2,z+1.5,1,1,navy);
+  panel(x+1.5*side,y+1.85,z+2,.66,.81,.08,sky);
+  panel(x+1.5*side,y+1.82,z+2.06,.1,.92,.09,white);
+  panel(x+1.5*side,y+1.82,z+2.06,.81,.09,.09,white);
+  brick(x+1.5*side,y+2.4,z+1.5,1,1,white)
+ }
+ brick(x,y,z+1.5,2,1,cocoa);brick(x,y+1.2,z+1.5,2,1,cocoa);brick(x,y+2.4,z+1.5,2,1,white);disk(x+.35,y+1.05,z+2.1,.31,wood);
+ for(let m of [-1,1])plate(x,y+3.6,z+.5+m,6,2,e);
+ for(let n=0;n<2;n++){
+  brick(x,y+4+n*1.2,z+.5,2,2,n?e:k)
+ }
+ for(let m of [-1,1])for(let n=-2;n<=2;n++){
+  const a=PI/2*m;
+  part(x+m*1.46,y+4.84,z+.5+n,1,4,k,'t',a,.708)
+ }
+ for(let m of [-1,1])part(x,y+6.28,z+m+.5,1,2,e,'t');
+ panel(x,y+3.86,z+2.488,4.71,.26,.225,cocoa);
+ disk(x,y+4.62,z+1.64,.98,cream);disk(x,y+4.62,z+1.75,.69,navy);
+ panel(x,y+4.63,z+1.87,.06,.68,.04,cream);
+ panel(x,y+4.62,z+1.885,.68,.07,.05,cream);
+ brick(x+1.38,y+5.03,z-.65,1,1,cocoa);plate(x+1.38,y+6.23,z-.65,1,1,brown)
+}
+function build(i,mask,time,fly=0){
+ parts=[];targets=[];say='';
+ const t=now=Math.min(time,5.999),j=Math.floor(t),f=t-j,u=ease(f/.68);
+ const [a,b]=Agent.split(mask).map(s=>Array.from(s,Number)),rows=Agent.trace(i,mask);
+ const A=a[j],B=b[j],walk=S(PI*f)*S(PI*6*f);
+ function blend(r,v){return lerp(+(rows[r][j-1]===v),+(rows[r][j]===v),smooth(f,.14,.72))}
+ scenes[i]({j,f,t,u,a,b,A,B,walk,rows,blend});
+ track(a,b,j,f,fly);
  return {parts,targets,say}
 }
+function tree(...args){pine(...args)}
+function path(x,z,w,k=tan,y=0){for(let n=0;n<w;n+=2)tile(x-w/2+n+1,y,z,2,2,k)}
+function ripples(x,y,z,f){ripple(x,y,z,f)}
+function gait(d){return S(PI*d/1.4)*Math.min(1,Math.abs(d)*3)}
+function banks(h){
+ for(let m of [-1,1])for(let i=0;i<5;i++){
+  const z=-5+2*i;
+  for(let k=0;k<h;k++)brick(7*m,1.2*k,z,6,2,k===h-1?olive:brown);
+  if(i===3)path(7*m,z,6,tan,1.2*h);else{
+   plate(7*m,1.2*h,z,6,2,i===0?leaf:green);
+   if(i===4)grass(8.6*m,h*1.2+.4,z)
+  }
+ }
+}
+function lantern(x,y,z){
+ post(x,y,z,ink);post(x,y+1.2,z,navy);post(x,y+2.4,z,ink);
+ pip(x,y+3.6,z,wood);post(x,y+4,z,cream);pip(x,y+5.2,z,ink);dot(x,y+5.6,z,wood)
+}
+function fence(x,y,z,w,col=cocoa){
+ for(let m of [-1,1]){
+  post(x+(w/2-.5)*m,y,z,col);
+  pip(x+(w/2-.5)*m,y+1.2,z,col);
+  dot(x+(w/2-.5)*m,y+1.6,z,wood)
+ }
+ panel(x,y+.82,z+.38,w,.43,.28,brown)
+}
+function scroll(x,y,z,k,angle=0,tilt=0){
+ at(x,y,z,angle,()=>{
+  part(0,0,0,2,1,k,'t',0,tilt);
+  round(.69,.434,.07,.42,.094,red);
+  for(let n=0;n<2;n++)panel(-.23,.415*C(tilt)+.2+n*.17*S(tilt),.415*S(tilt)-n*.17*C(tilt),1.26,.045,.064,ink,0,tilt)
+ })
+}
+function pedestal(x,y,z,k){
+ for(let n=0;n<3;n++)brick(x,y+n*1.2,z,2,2,k);
+ plate(x,y+3.6,z,2,2,wood)
+}
 const scenes=[
-function doors({a,b,j,A,B,u,f,t,walk,rows,blend}){
+function doors({a,b,j,A,B,f,t,rows,blend}){
  base(ice);
  for(let i=0;i<3;i++){
   const x=(i-1)*6.5;
-  path(x,-.4,4);path(x,1.6,4);
-  door(x,.4,-2.4,blend(i,'Open'),[navy,red,teal][i]);
-  target(x,3.2,-2,2,3)
+  for(let n=0;n<3;n++)path(x,n*2-1.68,4,n===0?sand:tan);
+  const o=n=>+(rows[i][n]==='Open');
+  const v=i===0?smooth(f,.18,.55):i===1?smooth(f,.61,.96):smooth(f,.42,.86);
+  door(x,.4,-2.5,lerp(o(j-1),o(j),v),[navy,red,teal][i],i);
+  target(x,3.4,-2,2,3)
  }
- const close=lerp(b[j-1]||0,B,u);
- const X=n=>a[n]?1.1:b[n]?-1:-4.7;
- const press=A?ease((f-.37)/.24)*(1-ease((f-.78)/.22)):0;
- visitor(lerp(X(j-1),X(j),ease(f/.48)),.4,2.27-1.04*close,.71,walk,press);
- post(3,0,1.5,dk);post(3,1.2,1.5,grey);
- pip(3,2.4,1.5,white,2);dot(3,2.8-press*.18,1.5,red,2);
- flowers(7.5,0,2.5);flowers(-9,0,2.9,pink);
- target(3,2.9,1.5,1,2.2);target(-3,2,2,0);
- say=rows[1][j]==='Open'?'The red door remembers your press.':B?'The green door sees you.':j>=2?'The blue door opened on its own.':'Three doors. Three different rules.'
+ for(const k of [-1,1]){
+  for(const z of [-.5,1.5]){pip(9*k,0,z,leaf);grass(9*k,.4,z)}
+  flowers(k*9.3,.02,2.76,k>0?red:white);
+  flowers(8.5*k,.03,3.35,yellow);flowers(3.72*k,0,-.75,pink)
+ }
+ function dest(n){return a[n]?1.39:b[n]?-.98:-4.3}
+ const g=smooth(f,0,A?.47:.69),X=lerp(dest(j-1),dest(j),g),dx=X-dest(j-1);
+ const press=A?smooth(f,.35,.56)*(1-smooth(f,.72,.98)):0;
+ const moving=Math.abs(dest(j)-dest(j-1))>.3;
+ visitor(X,.42,1.68,lerp(.56,(dx>0?1.36:-1.24),moving?S(PI*g):0),moving?stride(g,dest(j)-dest(j-1)):0,press,orange,yellow,.24);
+ post(3.65,0,2.33,navy);post(3.65,1.2,2.33,grey);
+ const push=A?smooth(f,.52,.66)*(1-smooth(f,.75,.91)):0;
+ pip(3.65,2.4,2.33,ink,2);round(3.65,2.88,2.33,1.47,.32,wood);dot(3.65,3.04-push*.34,2.33,red,2);
+ target(3.65,2.9,2.33,1,2.15);target(-3,2,2,0,2.55);
+ say=A&&f<.63?'Watch the button.':A?'The red door opens.':rows[1][j]==='Open'&&!B?'You left. The red door remembers.':B?'The green door sees you.':j>=2?'Only the clock door stays open.':'Try the red button.'
 },
-function weather({a,j,B,f,u,t,walk}){
- base(blue,teal);
- let s=models[1].init(),past;
- for(let n=0;n<=j;n++){past=s;s=models[1].step(s,{rain:!!a[n],send:false})}
+function weather({a,b,j,A,B,f,u,t}){
+ base(lagoon,ice);banks(1);
+ let s=models[1].init(),past,sideOfRoad=1;
+ for(let n=0;n<=j;n++){past=s;if(n>0&&b[n-1]&&models[1].canCross(s))sideOfRoad*=-1;s=models[1].step(s,{rain:!!a[n],send:false})}
  const flood=lerp(past.flood,s.flood,u),go=B&&models[1].canCross(s);
- for(const m of [-1,1]){
-  for(let z=-4;z<4;z+=4){brick(m*7,0,z-1,6,2,green);brick(m*7,0,z+1,6,2,green)}
-  path(m*7,1,6,tan,1.2);
+ const y=.59+flood*3.2;
+ water(0,-6,8,10,y,t);
+ for(let k=0;k<8;k++){
+  const x=k-3.5;
+  if(flood>.32)panel(x,y+.076,1,.85,.05,1.55,k%2?azure:sky);
+  brick(x,0,1,1,2,ash);
+  tile(x,1.2,1,1,2,k%2?tan:cream)
  }
- for(let z=-5.5;z<=3.5;z++){
-  const h=z>-.6&&z<2?1.2:0;
-  if(h)for(const x of [-2,2])brick(x,0,z,4,1,dk);
-  const top=Math.max(h,.03+flood*3.9);
-  for(let k=h;k<top-.39;k+=.4)plate(0,k,z,8,1,blue);
-  tile(0,top,z,8,1,h&&flood<=.30?tan:z%2===-.5?sea:azure)
+ for(let side of [-1,1]){
+  for(let z of [-4,-2,3]){
+   boulder(3.81*side,1.19,z,z===-2?grey:ash);
+   grass(5*side,1.6,z)
+  }
+  for(let k=0;k<3;k++)flowers(side*(5.5+k),1.6,3.46,[yellow,white,coral][k])
  }
- tree(8,1.2,-3,1);flowers(-9,1.2,-1);
- const x=lerp(-6.4,6.4,go?ease(f):0);
- visitor(x,1.6,1,.94,go?walk*1.6:0,B&&!go?.9:0);
- if(!s.raining)sun(-4.7,8,-4.5);
- cloud(-1.4+S(t),8,-2);if(s.raining)rain(-1,2.7,-1,t,6);
- target(0,8,-2,1,4);target(0,1,1,2,3);target(-6,3,1,2);
- say=go?'The road is clear. Cross now.':s.raining?'The road fills with water.':s.flood>.3?'The rain stopped. The road is still flooded.':'The water has drained away.'
+ pine(8,1.6,-3.84,2);pine(5.6,1.6,-3.18,1);oak(-8.08,1.6,-3.82,1);
+ const wet=lerp(a[j-1]||0,A,smooth(f,.03,.45));
+ if(wet<1)sun(3.47,7.16+(1-wet)*1.94,-4.88);
+ cloud(-1.34+.54*S(.9*t),8.74+.15*S(t*3),-2,wet>.36?grey:white);
+ if(wet>.05)rain(-.64,8.5,-1.65,t,5.6*wet);
+ const p=go?smooth(f,.13,.99):0;
+ const X=sideOfRoad*lerp(-6.33,6.33,p);
+ visitor(X,1.63,1,sideOfRoad*(.71+.67*Math.min(1,8*p,8-8*p)),go?stride(p,12.66*sideOfRoad):0,B&&!go?.88*S(f*PI):0);
+ target(-.6,8,-2,1,4.4);target(0,1,1,2,3);target(X,3,1,2,2.8);
+ say=go?'The road is clear. Cross now.':s.raining?'Rain is filling the channel.':s.flood>.3?'The rain stopped. The road is still flooded.':'The road has drained.'
 },
 function pool({A,B,u,f,walk,t}){
- base(azure,blue);
- for(let z=-5;z<4;z+=2)for(let k=0;k<3;k++)brick(-6,k*1.2,z,8,2,k===2?tan:brown);
- for(let n=0;n<4;n++)path(-6,-4+2*n,8,tan,3.6);
- tree(-8,3.6,-4);sun(6,7,-5);
- const arc=ease((f-.12)/.39)-ease((f-.61)/.36);
- visitor(-3.7+(!A?7*arc:0),4+(!A?-3.5*arc+2*S(PI*arc):0),.3,.96,walk,B&&A?.9:0);
- if(A&&B&&f<.6){const v=ease(f/.57);pip(-1.8+v*5.1,6.1*(1-v)+2*S(PI*v),.4,dk)}
- if((!A||B)&&f>.46)ripples(3.3,.1,.4,(f-.46)*2);
- for(let k=0;k<4;k++)tile(4.5+S(t+k)*1.3,.03,-4.5+k*.65,2,1,k%2?sea:white);
- target(4,0,.5,0,4);target(-4,5.5,.3,3,3);
- say=!A?'A wave brings you back.':B?'Same ripples. You stayed on the ledge.':'You are standing above the pool.'
+ base(blue,teal);
+ water(4,-6,12,10,.54,t);
+ for(let z=-5;z<4;z+=2){
+  for(let k=0;k<3;k++)brick(-6,k*1.2,z,8,2,k===2?clay:k===1?brown:cocoa);
+  path(-6,z,8,z<1?olive:tan,3.6)
+ }
+ for(let i=0;i<5;i++)for(let k=0;k<2;k++){
+  const x=-9+i*1.68+k*.23;
+  brick(x,1.2*k,3.9,1,1,[sand,cocoa,brown][(i+k)%3]);
+ }
+ for(let n=0;n<4;n++)boulder(-1.62,.25,-3.8+2*n,n%2?grey:ash);
+ oak(-8,4,-3.8,1);flowers(-7,4,2.8,red);grass(-9,4,2.9);
+ oak(7.75,1.3,-4.19,1);brick(7.5,0,-4,4,2,green);
+ for(let [x,z] of [[6,-3],[8,-2.5],[9,-3.7],[8,2.9],[7,3.2]]){
+  boulder(x,.52,z,x>7?stone:ash)
+ }
+ flowers(7,.55,1.7,pink);sun(3,8,-5);
+ const enter=smooth(f,.08,.55),back=smooth(f,.62,.998),arc=enter-back;
+ const sink=1.38*S(PI*clamp01((f-.41)/.31));
+ const jumpland=4-3.45*arc+1.36*S(PI*arc)-sink;
+ visitor(-3.83+(!A?6.82*arc:0),!A?jumpland:4,.45,.86-1.62*S(PI*back),0,B&&A?.99*S(PI*f):0,orange,yellow,.13,!A?S(PI*arc):0,!A?.39*S(PI*arc):0);
+ if(A&&B&&f<.52){
+  const v=smooth(f,.14,.51);pip(-1.84+v*4.91,6.22*(1-v)+.55*v+2*S(PI*v),1,ash)
+ }
+ const impact=A?.495:.421;if((!A||B)&&f>impact&&f<.96)ripple(3,.61,.6,(f-impact)/(.96-impact));
+ target(4,.6,.5,0,4);target(-4,5.5,.3,3,3);
+ say=!A?(f<.47?'Jump in.':'The wave carries you back.'):B?(f<.47?'Drop a stone.':'Same ripples. You stay on the ledge.'):'The pool is still.'
 },
-function arches({a,b,j,u,walk,f,rows}){
+function arches({a,b,j,u,f,rows,t}){
  base(tan,sand);
- // Lay out the actual nested expression, compressing very large spans into the stage.
- let arches=[[]];
- for(let n=0;n<=j;n++){if(a[n])arches=[arches];if(b[n])arches.push([])}
- function width(nodes){return nodes.reduce((w,n)=>w+(n.length?2+width(n):4),0)}
- function height(nodes){return nodes.length?1+Math.max(...nodes.map(height)):0}
- const size=width(arches),scale=Math.min(1,18/size);
- function place(nodes,x,depth){
-  for(const children of nodes){
-   const h=height(children)+2,w=children.length?width(children)+2:4;
-   const z=-1.1-depth*.58,color=[navy,teal,orange,red,yellow,blue,leaf][h-2]||green;
-   const fall=depth===0?(1-u)*1.1:0,mid=(x+w/2)*scale;
-   for(const sign of [-1,1]){
-    const X=mid+sign*(w-1)*scale/2;
-    for(let k=0;k<h;k++)brick(X,fall+k*1.2,z,1,1,color)
+ // Subexpressions keep their identity as a surrounding arch is built.
+ const list=n=>{
+  let roots=[{id:0,kids:[]}];
+  for(let k=0;k<=n;k++){
+   if(a[k])roots=[{id:1+2*k,kids:roots}];
+   if(b[k])roots.push({id:2+2*k,kids:[]})
+  }
+  const width=nodes=>nodes.reduce((w,n)=>w+(n.kids.length?2.36+width(n.kids):4.5),0);
+  const height=nodes=>nodes.length?1+Math.max(...nodes.map(n=>height(n.kids))):0;
+  const sz=width(roots),scale=Math.min(1,18.5/sz);
+  let map={};
+  function place(nodes,x,dep){
+   for(const item of nodes){
+    const children=item.kids,h=height(children)+2,w=children.length?width(children)+2.36:4.5;
+    map[item.id]={x:(x+w/2)*scale,w:w*scale,h,z:-1.1-dep*.63};
+    place(children,x+1.18,dep+1);x+=w
    }
-   const len=Math.round(w*scale);
-   let left=len;
-   while(left){
-    const chunk=[8,6,4,3,2,1].find(n=>n<=left);
-    plate(mid+len/2-left+chunk/2,fall+h*1.2,z,chunk,1,color);left-=chunk
+  }
+  place(roots,-sz/2,0);return map
+ };
+ const next=list(j),prev=list(j-1);
+ for(const [id,node] of Object.entries(next)){
+  const was=prev[id]||node,slide=smooth(f,.04,.59),x=lerp(was.x,node.x,slide),z=lerp(was.z,node.z,slide);
+  const w=lerp(was.w,node.w,slide),h=node.h;
+  const k=([navy,teal,red,orange,blue,green,brickRed])[h-2],v=prev[id]?1:smooth(f,.23,.8);
+  const Y=h*1.2;
+  for(const m of [-1,1]){
+   const X=x+m*(w/2-.52);
+   for(let l=0;l<h;l++){
+    const s=clamp01(v*h-l);
+    if(s>0)panel(X,.61*s+l*1.2,z,Math.min(1,w*.39),1.2*s,1,l===0?brown:k)
    }
-   place(children,x+1,depth+1);x+=w
+   if(v>.93)panel(X,Y-.26,z,1.15,.29,1.12,wood)
+  }
+  const top=Y+1.83*(1-v);
+  panel(x,top+.24,z,w,.5,1.16,k);
+  for(let i=-Math.floor(w/2-1);i<=Math.floor(w/2-1);i++)round(x+i,top+.555,z,.61,.19,k);
+  disk(x,top+.24,z+.58,.4,yellow)
+ }
+ const ok=rows[1][j]==='Mark';
+ for(let i=-1;i<=1;i++)path(i*4,2.64,4,sand);
+ visitor(-5.3,.4,2.4,.74,0,.57*S(PI*f));
+ for(let m of [-1,1]){grass(m*8.5,0,2.8);flowers(m*9.2,0,1.64,coral)}
+ // The little gold-scale model shows the reduced form.
+ plate(3.5,.4,2.62,4,2,navy);
+ const on=lerp(j===0||rows[1][j-1]==='Mark'?1:0,ok?1:0,smooth(f,.5,.87));
+ for(let m of [-1,1])if(on>.01)panel(3.5+m,.8+on,2.5,.8,on*2,.8,yellow);
+ tile(3.5,.8+on*2,2.5,3,1,ok?yellow:brickRed);
+ target(-4,3,-2,1,5);target(5,2,-1,2,4);
+ say=ok?'Reduce the pattern. One arch remains.':'Reduce the pattern. The arches cancel.'
+},
+function histories({j,f,t,rows}){
+ base(navy,wood);
+ const v=rows[2][j];
+ for(const m of [-1,1]){
+  const x=m*5,col=m<0?teal:brickRed;
+  plate(x,0,-.75,8,6,m===-1?ice:tan);
+  // Two halves of a soundstage.
+  for(let n=0;n<6;n++)for(let i of [-1,1])brick(x+2*i,n*1.2,-4.5,4,1,n===0?cocoa:col);
+  for(let k=0;k<2;k++)tile(x+(k-.5)*4,7.2,-4.5,4,1,wood);
+  for(let i of [-1,1]){
+   for(let k=0;k<5;k++)brick(x+3.55*i,k*1.2,-3.5,1,1,k%2?col:col===teal?lagoon:red);
+   dot(x+3.55*i,6,-3.5,wood)
+  }
+  for(let i=-3;i<=3;i++)disk(x+i,6.45,-3.89,.46,i%2?cream:yellow);
+  visitor(x+1.64,.4,.85,-.21,0,.54*smooth(f,.2,.61),m<0?teal:orange,m<0?white:yellow,.22*S(3*t));
+  if(m<0||v==='Match'){
+   const X=x-1.73;
+   for(let n=0;n<3;n++)panel(X+1.04*S(n*TAU/3),1.7,.24+1.04*C(n*TAU/3),.25,3.21,.33,ink,n*TAU/3,-.47);
+   brick(X,2.89,.25,3,2,ink);
+   for(const i of [-1,1]){disk(X+i*.82,4.85,.93,1.57,ash);disk(X+i*.82,4.85,1.05,1.35,ink);disk(X+i*.82,4.85,1.16,.34,stone)}
+   disk(X,3.45,1.33,1.3,ash);disk(X,3.45,1.47,.92,ink);disk(X,3.45,1.59,.61,azure);
+   disk(X+.19,3.59,1.71,.18,white);disk(X-1.03,3.76,1.34,.31,red)
+  }else{
+   const X=x-1.58;
+   if(v==='Clash'){
+    for(let i=-2;i<=2;i++)for(let k of [-1,1])if(i||k===1)plate(X+i*.62,3.15+i*.66*k,.03,1,1,red);
+    for(let i=-2;i<=2;i++)for(let k of [-1,1])if(i||k===1)disk(X+i*.62,3.35+i*.66*k,.6,.95,white)
+   }else for(const [px,py] of [[0,0],[0,1.54],[.88,2.14],[1,3.1],[.3,3.74],[-.56,3.63],[-1,2.96]])disk(X+px,1.4+py+.13*S(t*3),0,.98,cream)
   }
  }
- place(arches,-size/2,0);
- const pass=rows[1][j]==='Mark';
- visitor(-5.6+5.3*ease(f),0,2.7,.88,walk);
- for(let k=0;k<3;k++)pip(6,1.2*k/3,2.5,pass?green:red,2);
- target(-5,3,-2,1,4);target(5,2,-1,2,4);
- say=pass?'One arch survives the rule.':'The arches cancel each other.'
-},
-function histories({j,f,t,walk,rows}){
- base(ice);
- const v=rows[2][j];
- for(let m of [-1,1]){
-  const x=m*5;
-  plate(x,0,-.5,8,6,m===-1?sea:cream);
-  visitor(x+1.5,.4+Math.abs(.12*S(t*4)),.5,-.28,walk,.4,m<0?teal:orange);
-  if(m<0||v==='Match'){
-   for(let k=0;k<2;k++)post(x-2,.4+k*1.2,-1,dk);
-   brick(x-2,2.8,-1,2,1,ink);
-   for(let k of [-1,1])part(x-2+.67*k,4.35,-1,1,1,dk,'s',0,PI/2);
-   part(x-2,3.15,-.23,1,1,azure,'s',0,PI/2);
-   dot(x-2,4+.16*S(t*8),-.45,red)
-  }else if(v==='Clash'){
-   for(let n=-2;n<=2;n++)for(let k of [-1,1])if(n||k===1)part(x-2+n*.67,2+n*.69*k,-.3,1,1,red,'b')
-  }else for(const [px,py] of [[0,0],[0,1.6],[1,2.4],[1,3.4],[0,4.2],[-1,3.6]])part(x-2+px,1+py+.3*S(t*3),-1,1,1,navy,'s',0,PI/2)
- }
+ for(let k=0;k<18;k++)tile(k-8.5,0,3.21,1,1,k%2?ink:white);
  target(-6,3,-1,0,3);target(3,3,-1,1);target(7,3,0,2);
- say=v==='Match'?'Both remember the camera.':v==='Open'?'One witness never mentioned a camera.':'One saw a camera. One denies it.'
+ say=v==='Match'?'Both witnesses saw the camera.':v==='Open'?'One witness says nothing about the camera.':'One saw a camera. One denies it.'
 },
-function viewpoint({j,f,t,a,b,u,A,B}){
+function viewpoint({j,t,a,b,u,A,B}){
  base(ice);
- door(3,0,-3,1,red);tree(-7,0,-4);
- const gap=.16*(a.slice(0,j).reduce((x,y)=>x+y,0)+A*u);
- const eye=lerp(b[j-1]||0,B,u);
- for(let k=0;k<6;k++)for(const m of [-1,1]){
+ door(3,0,-4,1,red,2);oak(-7.6,0,-3.7,2);flowers(-8.85,0,2);grass(-8,0,.4);
+ const gap=.16*(a.slice(0,j).reduce((x,y)=>x+y,0)+A*u),eye=lerp(b[j-1]||0,B,u);
+ for(const m of [-1,1]){
   const x=3+m*(2+gap*3);
-  brick(x,k*1.2,0,4,1,k===4?white:teal)
+  for(let k=0;k<6;k++)brick(x,k*1.2,0,4,1,k===4?white:teal);
+  tile(x,7.2,0,4,1,navy);
+  panel(x-1.77*m,3.54,.51,.31,7.1,.1,wood)
  }
- for(let k=0;k<3;k++)plate(-3.6,k*.4+eye*2*(k+1)/3,2.35,4,2,navy);
- visitor(-3.6,1.2+eye*2,2.35,1.17,0,.8);
+ path(3,1.71,8,navy);
+ // Piston and brass guide rails under the viewer.
+ const h=2.22*eye;
+ plate(-4.2,0,2.22,4,2,navy);
+ for(let m of [-1,1])round(-4.2+1.23*m,.75+h*.5,2.21,.83,.72+h,wood);
+ plate(-4.2,1.1+h,2.22,4,2,navy);
+ visitor(-4.2,1.5+h,2.22,.97,0,.71);
  const seen=models[5].visible(gap,eye);
- for(let k=0;k<6;k++)dot(k+.5,.2,3,k<Math.round(seen*6)?lime:grey);
- target(3,4,0,1,4);target(-4,4,2.2,2,3);
+ for(let k=0;k<6;k++)dot(k+.5,.4,1.71,k<Math.round(seen*6)?lime:dk);
+ target(3,4,0,1,4);target(-4,4,2.2,B?0:2,3);
  say=Math.round(100*seen)+'% of the doorway is visible from here.'
 },
 function coupling({j,t,a,b,A,B,f,u}){
@@ -1021,131 +1375,193 @@ function coupling({j,t,a,b,A,B,f,u}){
   c=m.stepCloud(pc,pd,cfg);d=m.stepBlocks(pd,pc,cfg)
  }
  for(let k=0;k<12;k++){
-  const x=-8.25+k*1.5,h=lerp(pc[k],c[k],u);
-  for(let n=0;n<Math.max(1,Math.round(h*4));n++)brick(x,5.2+n*1.16+.13*S(t*4+k),-2,1,2,n===0?sea:white);
+  const x=-8.25+k*1.5,h=lerp(pc[k],c[k],u),baseY=5.59+.11*S(t*3+k*.71);
+  round(x,baseY,-2,1.41,.6,sea);
+  round(x,baseY+.44+h*1.57,-2,1.4,.51+h*3.15,white);
+  round(x,baseY+.81+h*3.15,-2,.93,.28,white);
   const v=lerp(pd[k],d[k],u);
-  brick(x,.02,-2,1,2,dk);brick(x,1.2+v,-2,1,2,d[k]?yellow:grey);
-  if(A&&pc[k]>.5)pip(x,5-2.5*f,-1.4,azure);
-  if(B&&pd[k])pip(x,2.45+f*2.5,-1.4,orange)
+  round(x,1.4,-2,1.4,2.8,dk);
+  round(x,2.5+v*.52,-2,1.3,.71+v,wood);
+  round(x,3.02+v,-2,1.26,.55,d[k]?yellow:grey);
+  disk(x,1.4,-1.29,.76,d[k]?yellow:ink);
+  panel(x,.12,.45,.26,.2,3.75,d[k]?butter:ash);
+  if(A&&pc[k]>.5)round(x,5.51-2.5*f,-.97,.43,.46,azure);
+  if(B&&pd[k])round(x,3.15+f*2.5,-1.2,.49,.5,orange)
  }
- visitor(-5+.6*S(t),0,2,.72,S(t*3),.86);
- for(let k=0;k<6;k++)tile(k+1,0,2,1,2,k%2?azure:orange);
+ visitor(-5,.16,2,.66,0,.55+.28*S(t*4));
+ for(let k=0;k<6;k++){tile(k+1,.15,2,1,2,ash);pip(k+1,.55,2,k%2?azure:orange)}
  target(0,6,-2,1,6);target(0,1,-1,2,5);
- say=A&&B?'Cloud and blocks change each other.':A?'Thick cloud flips a block.':B?'Lit blocks feed the cloud.':'The two systems drift apart.'
+ say=A&&B?'Cloud and blocks change each other.':A?'Thick cloud flips a block.':B?'Lit blocks feed the cloud.':'The two systems run independently.'
 },
-function inheritance({A,B,t,f,walk}){
- base(green,leaf);
+function inheritance({a,b,j,A,B,t,f,u}){
+ base(olive,leaf);
  for(let m of [-1,1]){
   const x=m*5.5;
   house(x,0,-2.5,m<0?red:teal);
-  if(A){cloud(x,8,-2);rain(x,2,-1,t)}
-  if(m<0&&A)for(let k=0;k<3;k++)tile(x,.35+.14*S(4*t+k),k+1,6,1,k===1?sea:azure);
-  if(m>0)for(let k=0;k<5;k++)tile(x,.04,k-1,1,1,k%2&&A?azure:dk);
-  if(B){
-   for(let k=0;k<3;k++)part(x+1.5*k-1.5,.5+.56*S(PI*f),2,1,1,m<0?red:lime,'s')
+  const wet=lerp(a[j-1]||0,A,u),lift=lerp(b[j-1]||0,B,u);
+  cloud(x+.33*S(t*1.67),8.65,-2.2,wet>.1?grey:white);
+  if(wet>.08)rain(x,8,-1.18,t,4.5*wet);
+  if(m<0){
+   for(let k=0;k<3;k++)tile(x,.035,k+.51,6,1,tan);
+   if(wet>.05)water(x,.1,6,3,.18+wet*1.26,t)
+  }else{
+   for(let n of [-1,1])path(x+n*1.5,1.5,2,tan);
+   for(let k=0;k<4;k++)tile(x,.02,k-.5,1,1,wet>.2?azure:navy);
+   for(let k=0;k<7;k++)panel(x,.512+lift*1.11,k*.48-.55,1.21,.19,.19,ash);
+   const y=lift*1.11;
+   for(let s of [-1,1])panel(x+s*.66,.55+y,.86,.14,.24,3.31,ink);
+   if(wet>.35)for(let n=0;n<2;n++)dot(x,.415,((n+2*f)%2)*1.61-.62,sea)
   }
+  for(let k=0;k<3;k++)grass(m*9.38,0,k-1.72);
+  flowers(m*9.23,0,2.34,m===1?white:yellow)
  }
- visitor(0,0,2,1.12*S(2*t),walk,.65);
+ visitor(0,.05,1.69,.85*S(t*1.64),0,.65);
  target(-5,3,-2,1,4);target(5,1,0,2,4);
- say=B?'Only the new plan includes a drain.':A?'The patch stayed at the first house.':'Both houses look dry in the sun.'
+ say=B?'The new plan passes on its drain.':A?'A patch saves only the house you fixed.':'Both houses look dry in the sun.'
 },
 function foundry({j,rows,t,f,u}){
- base(dk,orange);
+ base(ash,wood);
+ for(const x of [-7,7]){
+  for(let n=0;n<3;n++)tile(x,0,-5+n*2,4,2,dk)
+ }
+ for(let i=-2;i<=2;i++)tile(2*i,.01,-5,2,2,dk);
+ for(let j=0;j<9;j++)tile(j*1.02-4,0,.35,1,1,j%2?ink:yellow);
+ for(let n=0;n<6;n++)panel(-7.45,.49,-5+n*.42,2.83,.19,.26,ink);
+ post(-8.27,.4,-1.83,cocoa,2);pip(-8.27,1.6,-1.83,ink,2);
+ dot(-8.27,2,-1.83,orange,2);pip(-8.27,2.4,-1.83,yellow);
+ for(let i=0;i<6;i++){
+  const c=(i*.27+t*1.3)%1;
+  round(-8.27+.43*C(i*1.11+t),2.91+c*2,-1.82+.24*S(i*5),.18*(1-c)+.06,.21,i%2?yellow:orange)
+ }
  const act=rows[2][j],paid=act==='Paid',fail=act==='Denied';
- for(const x of [-3,3])for(let k=0;k<5;k++)brick(x,k*1.2,-2,2,2,k===4?yellow:navy);
+ for(const x of [-3,3]){
+  for(let k=0;k<5;k++)brick(x,k*1.2,-2,2,2,k===4?yellow:navy);
+  for(let k=0;k<3;k++){disk(x,1.11+k*1.49,-.957,.55,ink);disk(x,1.11+k*1.49,-.86,.29,grey)}
+ }
  for(const z of [-2.5,-1.5])brick(0,6,z,8,1,orange);
- for(const x of [-2,0,2])plate(x,7.2,-2,2,2,dk);
- const strike=(fail||paid?0:2.3)*S(PI*ease(f));
- for(let n=0;n<3;n++)pip(0,4.8-strike+.4*n,-2,grey);
+ for(const x of [-2,0,2])tile(x,7.2,-2,2,2,ink);
+ for(let i=0;i<7;i++)panel(i-3,6.54,-.966,.39,.9,.16,ink);
+ const strike=(fail||paid||act==='Idea'?0:2.17)*S(PI*ease(f));
+ round(0,5.4-.5*strike,-2,1.15,1.2+strike,grey);
  brick(0,3.6-strike,-2,4,2,red);
- plate(0,0,-2,4,2,grey);plate(0,.4,-2,2,2,orange);
- visitor(-5,.03,1.6,.78,0,S(PI*f));
+ plate(0,0,-2,4,2,ink);plate(0,.4,-2,2,2,grey);
+ if(['Idea','Act','Bind'].includes(act))scroll(0,.8,-2,white,0,.26);
+ else if(act==='Mould')pip(0,.8,-2,cocoa,2);
+ else if(!fail&&!paid)dot(0,.8+(act==='Cast'?u*1.62:0),-2,orange,2);
+ visitor(-5.11,.05,1.65,.88,0,S(PI*f));
  for(let k=0;k<3;k++){
   const x=k*3-.2,total=rows[k].slice(0,j+1).filter(s=>s==='Paid').length;
   brick(x,0,2,2,2,rows[k][j]==='Denied'?red:teal);
-  for(let n=0;n<total;n++)pip(x,1.2+.4*n+(n===total-1&&rows[k][j]==='Paid'?3*(1-u):0),2,yellow,2)
+  tile(x,1.2,2,2,2,ink);
+  // Signature, casting, completed deed.
+  disk(x,.6,3.13,.75,cream);disk(x,.6,3.24,.46,[brickRed,brown,green][k]);
+  for(let n=0;n<total;n++)dot(x,1.6+.4*n+(n===total-1&&rows[k][j]==='Paid'?3*(1-u):0),2,yellow,2)
  }
- for(let k=0;k<4;k++)post(7.5,k*1.2,-2,brown,2);
- for(let k=0;k<3;k++)pip(7.5+.32*S(t*5+k),5.15+k*.85+f*.33,-2,grey);
+ for(let k=0;k<5;k++)post(7.5,.4+k*1.2,-2,k%2?cocoa:brown,2);
+ pip(7.5,6.4,-2,dk,2);
+ for(let k=0;k<3;k++){
+  const d=((t*1.23+k)%3);
+  round(7.5+.27*S(t*5+k),7+d,-2,1.38-.38*d,.48,grey)
+ }
  target(-2,5,-2,1,3);target(4,1,2,2,3);target(2,4,-2,0);
- say=paid?'A finished deed pays a coin.':fail?'No completed deed left to claim.':({Idea:'Imagine a promise.',Bind:'Sign the promise.',Act:'Keep the promise.',Mould:'Make a mould.',Fill:'Fill the mould.',Cast:'Release the casting.'})[act]
+ say=paid?'A completed deed earns a coin.':fail?'No completed deed left to claim.':({Idea:'Imagine a promise.',Bind:'Put the promise in writing.',Act:'Keep the promise.',Mould:'Make a mould.',Fill:'Fill the mould.',Cast:'Release the casting.'})[act]
 },
 function forces({j,t,u,walk,a,b}){
- base(tan,sand);
+ base(olive,sand);
  const m=models[9];let s=m.init(),last;
  for(let n=0;n<=j;n++){last=s;s=m.step('knowledge',s,a[n]-b[n],{catch:true,persist:true,deviate:true})}
- for(let k=0;k<11;k++)tile(k*1.65-8.25,.04,1.5,1,2,k%2?white:cream);
- for(let x of [-8,-4,1,7])tree(x,0,-3,1+(x===-4?2:0),x===1?green:leaf);
+ for(let i=0;i<10;i++)tile(-9+i*2,0,1.43,2,2,i%3?tan:sand);
+ for(let k=0;k<11;k++)dot(k*1.65-8.25,.04,3.15,k===s.a?yellow:cocoa);
+ pine(-8.48,0,-2.93,1);oak(-6.66,0,-4.64,3,[brickRed,orange,butter]);pine(-.21,0,-4.02,3);pine(8,0,-3.42,2);
+ fence(6.51,0,-2.33,4);
+ for(let k=0;k<6;k++){grass(-8+k*3,0,-.66);flowers(-7.1+k*3,0,-.61,k%2?white:yellow)}
  const x=lerp(last.a,s.a,u)*1.65-8.25,bx=s.b*1.65-8.25;
- visitor(x,.43,1.55,s.a<last.a?-.9:.9,walk);
+ visitor(x,.43,1.55,.25+.51*Math.sign(s.a-last.a)*S(u*PI),last.a===s.a?0:stride(u,(s.a-last.a)*1.65),0,orange,yellow,.27);
+ const H=3.47+.18*S(t*4);
  if(s.vis){
-  for(let k=0;k<2;k++)post(bx,.65+k*1.2+.35*S(6*t),.8,blue,2);
-  dot(bx,3.05+.35*S(t*6),.8,azure,2)
- }else if(s.knows)for(let k=0;k<6;k++)pip(bx+1.3*C(k*PI/3),1.98+1.3*S(k*PI/3)+.17*S(4*t),.8,azure);
+  post(bx,H-.76,1.3,blue,2);
+  dot(bx,H+.44,1.3,azure,2);disk(bx-.38,H+.1,2.25,.33,white)
+ }else if(s.knows)for(let k=0;k<9;k++)disk(bx+1.01*C(k*TAU/9),H+1.01*S(k*TAU/9),1.4,.45,azure);
  target(-5,2,1,2,5);target(5,2,1,1,5);
  say=s.vis?'A blue marker beside the trail.':s.knows?'Out of sight. Still in memory.':'Walk closer to see what is hidden.'
 },
 function river({j,t,f,rows,walk,u}){
- base(azure,blue);
- for(let k=0;k<10;k++)tile(S(t*3+k)*2,.04,k-5.5,2,1,k%3===0?white:sea);
- for(let m of [-1,1])for(let k=0;k<5;k++){
-  const z=k*2-5;
-  brick(7*m,0,z,6,2,brown);brick(7*m,1.2,z,6,2,green)
+ base(lagoon,wood);banks(2);water(0,-6,8,10,.66,t);
+ house(7,2.8,-3.52);pine(-8.1,2.8,-3.81,1);oak(-5.49,2.8,-3.44,1);
+ for(let m of [-1,1]){
+  for(let x=5;x<=8;x++)flowers(m*x,2.8,3.48,x%2?yellow:white);
+  for(const z of [-5,-3,-1,3])boulder(m*(3.61-.18*C(z)),.57,z,z===-1||z===3?ash:grey,z===-1?1:2);
+  for(let k=0;k<3;k++)grass(m*(4.16+.33*k),1.67,3.39-k*.23)
  }
- house(7,2.4,-3);tree(-8,2.4,-3,2);
  const deck=rows[0][j]==='Pass',connected=rows[1][j]==='Pass';
- for(const m of [-1,1])path(7*m,1,6,tan,2.4);
- if(deck)for(let k=0;k<8;k++){
-  const x=-3.5+k,y=2+(rows[0][j-1]==='Pass'?0:4*(1-ease(f*1.7-k*.07)));
-  plate(x,y,1,1,4,cocoa);
-  if(connected)tile(x,y+.4,1,1,2,tan);
-  for(const z of [-.5,2.5]){
-   if(k%3===0)post(x,y+.4,z,brown);
-   tile(x,y+1.6,z,1,1,orange)
+ const old=rows[0][j-1]==='Pass',previous=rows[1][j-1]==='Pass';
+ for(let k=0;k<8;k++){
+  const x=-3.5+k,v=smooth(f,k*.047,.58+k*.047),amount=lerp(+old,+deck,v);
+  if(amount>.02){
+   const y=2+3.4*(1-amount);
+   plate(x,y,1,1,4,cocoa);
+   if(connected||previous){
+    const laid=lerp(+previous,+connected,smooth(f,k*.047,k*.047+.31));
+    if(laid>.02)tile(x,y+.4+(1-laid)*1.74,1,1,2,tan)
+   }
+   for(const z of [-.5,2.5]){
+    const height=z>1?.74:1.21;
+    if(k%3===0||k===7)round(x,y+.4+height*.5,z,.83,height,brown);
+    tile(x,y+.4+height,z,1,1,wood)
+   }
   }
  }
- const go=connected?rows[1][j-1]==='Pass'?1:ease(f):0;
- visitor(-6+12*go,2.82,1,1.2,connected?walk:0);
+ const go=lerp(+previous,+connected,smooth(f,connected?.21:0,.99));
+ visitor(-6+12*go,2.83,1,.73+.71*Math.min(1,go*8,8-8*go),previous===connected?0:stride(connected?go:1-go,connected?12:-12),0,orange,yellow,-.11);
  target(0,1,1,deck?2:1,4);target(-6,3,1,2);
- say=connected?'The path reaches the other bank.':deck?'The deck is up. Lay the path.':'The river cuts the road in two.'
+ say=connected?'The path reaches the other bank.':deck?'A deck is only half a crossing.':'The river cuts the road in two.'
 },
 function speech({a,b,A,B,j,t,f,u,blend,rows}){
- base(tan,brown);door(1,0,-3,blend(1,'Open'),teal);
- tree(-7,0,-4);flowers(7,0,-3,red);
+ base(tan,wood);door(0,0,-3.34,lerp(+(rows[1][j-1]==='Open'),+(rows[1][j]==='Open'),smooth(f,.62,.98)),teal,1);
+ oak(-8.03,0,-4.33,3,[brickRed,orange,butter]);lantern(7,0,-3.68);fence(6.4,0,-2.16,4);flowers(8.5,0,-1.1,red);
+ for(let k=0;k<4;k++){grass(-9+k*.72,0,-1.55);flowers(-9.05+k*.79,0,3.1,k%2?red:yellow)}
  let cnt=0,accept=false;
  for(let k=0;k<=j;k++){accept=b[k]&&!a[k]&&cnt>0;if(accept)cnt--;if(a[k]&&!b[k])cnt++}
- visitor(-5,0,1.3,.76,0,A?.9:0);visitor(5,0,1.3,-.76,0,B?.9:0,blue,white);
+ const pass=smooth(f,.08,.59),lift=smooth(f,.02,.26)*(1-smooth(f,.68,.93));
+ visitor(-4.72,.03,1.3,.86,0,A?lift:0);visitor(4.72,.03,1.3,-.86,0,accept?-lift:0,blue,white);
  for(let m of [-1,1])for(let n=0;n<2;n++)brick(m*1.5,n*1.2,1.5,1,2,brown);
  plate(0,2.4,1.5,6,2,cocoa);
- for(let k=0;k<cnt;k++)tile(0,2.8+.4*k,1.5,2,1,white);
- if(A||accept)tile((A?-3:0)+3*u,3+cnt*.4+1.3*S(PI*f),1.5,2,1,A&&B?sea:cream);
- target(-5,3,1,1,3);target(5,3,1,2,3);target(1,4,-3,3,2);
- say=accept?'The keeper accepts. The door opens.':A&&B?'Imagine the door open.':cnt?cnt+' request'+(cnt===1?'':'s')+' waiting for the keeper.':rows[1][j]==='Open'?'Permission lasts.':'The door is waiting for a request.'
+ for(let k=0;k<cnt-(A&&!B?1:0);k++)tile(0,2.8+.4*k,1.5,2,1,white);
+ if(A||accept){
+  const Y=2.8+(A&&!B?cnt-1:cnt)*.4;
+  scroll(A?-2.61+2.61*pass:2.61*pass,Y+(A&&B?1.72*pass:0)+.19*S(PI*pass),1.5,A&&B?sea:cream)
+ }
+ target(-5,3,1,1,3);target(5,3,1,2,3);target(0,4,-3,3,2);
+ say=accept?(f<.65?'The keeper accepts.':'The door opens.'):A&&B?'Imagining it leaves the real door alone.':cnt?cnt+' request'+(cnt===1?'':'s')+' waiting for the keeper.':rows[1][j]==='Open'?'Permission lasts.':'The door is waiting for a request.'
 },
 function versions({j,t,A,B,f,rows}){
- base(cream,teal);
+ base(ice,wood);
  const m=models[12],versions=[m.divide(),m.compose(),m.remove(3)],colors={blue:blue,yellow:yellow,pink:rose};
- const layout=[[-1.5,7.2],[.7,7.2],[0,5.8],[1.8,5.6],[0,4],[1.65,4],[-.4,2.45],[-2,1],[1.4,.85]];
+ const layout=[[-1.44,6.78],[1.13,6.78],[-.28,5.62],[1.74,5.29],[-.33,4.16],[1.4,3.79],[-.66,2.6],[-1.84,1.29],[1.22,1.18]];
  for(let k=0;k<3;k++){
   const x=6.5*(k-1),v=versions[k],good=rows[k][j]==='Match';
-  plate(x,0,-1,6,4,ice);
+  plate(x,0,-1.65,6,4,navy);
+  for(let h=0;h<7;h++)brick(x,.4+h*1.2,-3.65,6,1,h===2&&k!==1?wood:navy);
+  for(let n of [-1,1])tile(x+n*1.5,8.8,-3.65,3,1,wood);
+  const nodes=layout.map(([X,Y],id)=>[X,Y+(A&&k===0&&id<5?.48*S(PI*f):0)]);
   for(const [a,b] of v.links){
-   const [X,Y]=layout[a-1],[U,V]=layout[b-1];
-   for(let h=1;h<=3;h++)pip(x+lerp(X,U,h/4),lerp(Y,V,h/4),-1.5,brown)
+   const [X,Y]=nodes[a-1],[U,V]=nodes[b-1];
+   for(let h=0;h<=5;h++)disk(x+lerp(X,U,h/5),lerp(Y,V,h/5),-2.63,.32,tan)
   }
   for(const thing of v.things){
-   const [X,Y]=layout[thing.id-1],cols=thing.colours;
-   const y=Y+(A&&k===0&&thing.layer==='crown'?.49*ease(f):0);
-   if(!cols.length)brick(x+X,y,-1,1,1,cocoa);
-   else for(let h=0;h<cols.length;h++)pip(x+X,y+.4*h+.23*S(3*t+thing.id),-1,colors[cols[h]],h===0?2:1)
+   const [X,Y]=nodes[thing.id-1],cols=thing.colours;
+   const y=Y+.11*S(t*3+thing.id),z=-2.22+.26*S(f*PI);
+   disk(x+X,y,z,1.58,cream);
+   if(!cols.length)disk(x+X,y,z+.19,.99,cocoa);
+   else for(let h=0;h<cols.length;h++)disk(x+X,y,z+.16+h*.15,1.44-.42*h,colors[cols[h]])
   }
-  for(let n=0;n<2;n++)pip(x,.4*n,2,good?green:red,2)
+  plate(x,0,1.86,4,2,navy);
+  dot(x,.4+.2*S(PI*f),1.86,good?green:red,2)
  }
  target(-6,4,0,1,3);target(0,4,0,2,3);target(6,4,0,3,3);
- say=['Each tree has lost a connection.','Only the left tree keeps its layers.','Two trees keep the colour pairs.','The left tree has all nine pieces.'][A+2*B]
+ say=['Each tree has lost a connection.','Only the left tree keeps its layers.','Two trees keep the colour pairs.','The left tree keeps all nine objects.'][A+2*B]
 }
 ];
-
 const copy=[
  ['Which door remembers?','Press',1,'Walk up',2,'Leave',0],
  ['Can you cross yet?','Rain',1,'Cross',2,'Wait',0],
@@ -1175,7 +1591,20 @@ const shared=[
  'Building becomes asking. Laying the path becomes agreeing.',
  'A request now checks the layers.'
 ];
-const byId=id=>document.getElementById(id),canvas=byId('stage'),paint=renderer(canvas);
+// The opening take isolates a press before the clock starts. The next scene
+// uses the learned row only when it lowers the search cost.
+const opening=0b010000001110;
+const hues=['#f4efe2','#e3efeb','#f4edd9','#f8e9d6','#ede9e2','#e4efeb','#ecebe5','#e5eff3','#f2e9db','#f4ecd9','#e4efec','#fbefdb','#eeeade'];
+function setCamera(i,aspect){
+ const scale=[17.3,19.2,19.8,19.1,17.3,17.8,18.7,19.2,17.4,19.6,19.7,17.9,18.6][i];
+ const y=[3.02,4.29,4.54,3.97,3.24,3.33,4.1,4.31,3.32,4.12,4.33,3.66,3.86][i];
+ const arc=yaw+.04*S(idle*.48);
+ const span=Math.max(24.98,aspect*(scale+5*Math.max(0,pitch-.46)+2.8*Math.max(0,Math.abs(S(arc))-.37)));
+ return basis(arc,pitch,span,span/aspect,[0,y,-.32])
+}
+const byId=id=>document.getElementById(id),canvas=byId('stage');let paint=renderer(canvas);
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();paused=true;controls()});
+canvas.addEventListener('webglcontextrestored',()=>{paint=renderer(canvas);resize();dirty=true});
 const movie=byId('movie'),line=byId('line'),moves=byId('moves');
 const num=k=>String(k+1).padStart(2,'0');
 let index=0,mask=0,plan,book=[],yaw=.29,pitch=.455,cam,t=0,idle=0,manual=false,paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1193,7 +1622,9 @@ function announce(v){if(line.textContent!==v)line.textContent=v}
 function loadSet(n,carry=false){
  index=(n+13)%13;
  plan=Agent.design(index,Agent.base(index),book);mask=plan.warm.take;
+ if(index===0&&!book.length&&Agent.verify({world:0,mask:opening}))mask=opening;
  const l=plan.warm.lesson;
+ document.documentElement.style.setProperty('--fill',hues[index]);
  incoming=carry&&l?1.9:0;
  if(incoming){
   const source=worlds[l.world],dest=worlds[index],cost=plan.warm.edits;
@@ -1207,7 +1638,7 @@ function loadSet(n,carry=false){
  moves.replaceChildren();
  for(let h=1;h<row.length;h+=2){
   const b=document.createElement('button');b.textContent=row[h];b.dataset.code=row[h+1];
-  b.style.setProperty('--dot',['#b84326','#1796be','#f4b20c','#008464'][row[h+1]]);
+  b.style.setProperty('--dot',['#d44822','#108f9d','#c98a13','#146a55'][row[h+1]]);
   b.onclick=()=>act(row[h+1]);moves.append(b)
  }
  controls();
@@ -1226,9 +1657,9 @@ function advance(){
  if(edits&&incoming)handoff='The agent fixed '+edits+' switch'+(edits===1?'':'es')+' before carrying the test.'
 }
 function act(code){
- if(!manual){t=Math.min(5,Math.floor(t));manual=true}
+ if(!manual){t=Math.min(5,Math.floor(t));manual=true;end=0}
  else t=end>=6?0:end;
- if(t===0)mask=plan.warm.take;
+ if(t===0&&end===6)mask=0;
  const n=5-t;
  mask=(mask&~(65<<n))|((code&1?64:0)+(code&2?1:0))<<n;
  end=t+1;incoming=0;paused=false;dirty=true;controls();draw()
@@ -1243,22 +1674,26 @@ function draw(){
  const fly=incoming?ease(incoming/1.9):!manual?ease((t-6.04)/.85):0;
  const scene=build(index,mask,t,fly);
  // During the landing, show the inherited pattern before the repairs click in.
- if(incoming&&plan.warm.edits){
-  const slots=parts.slice(-18,-6),old=Agent.split(plan.warm.mask);
+ if(incoming&&plan.warm.lesson){
+  const slots=parts.slice(-12),old=Agent.split(plan.warm.lesson.mask);
   slots.forEach((p,k)=>{
    const pos=Math.floor(k/2),r=k%2,from=old[r][pos]==='1'?(r?yellow:sea):dk;
-   if(from!==p.col){if(incoming>1.1)p.col=from;else if(incoming>.55)p.col=orange;p.y+=.86*S(PI*incoming/1.9)}
+   if(from!==p.col){if(incoming>1.19)p.col=from;else if(incoming>.55)p.col=orange;p.y+=.86*S(PI*incoming/1.9)}
   })
  }
+ const beat=Math.min(5,Math.floor(t)),code=(mask>>(11-beat)&1)+2*(mask>>(5-beat)&1);
+ for(const b of moves.children){
+  const active=+b.dataset.code===code&&!incoming&&t<6.03;
+  if(b.classList.contains('lit')!==active)b.classList.toggle('lit',active)
+ }
  const aspect=canvas.width/canvas.height;
- const arc=yaw+.045*S(idle*.57),W=Math.max(24.3,aspect*(16.5+5*Math.max(0,pitch-.5)+3*Math.abs(S(arc))));
- cam=basis(arc,pitch,W,W/aspect,[0,2.95,-.28]);
+ cam=setCamera(index,aspect);
  paint(cam);
  announce(incoming?handoff:scene.say);
  dirty=false
 }
 function frame(now){
- const dt=prior?Math.min(.22,(now-prior)/1000):0;prior=now;
+ const dt=prior?Math.max(0,Math.min(.22,(now-prior)/1000)):0;prior=now;
  if(!document.hidden&&!paused&&!pointer){
   if(incoming){incoming=Math.max(0,incoming-dt);dirty=true}
   else if(manual){if(t<end-.004){t=Math.min(end-.004,t+dt/.93);dirty=true}}
@@ -1309,7 +1744,17 @@ function start(){
 }
 window.addEventListener('hashchange',start);start();requestAnimationFrame(frame);
 let preload=1;
-function warm(){if(preload<13){Agent.catalog(preload++);setTimeout(warm,260)}}
-setTimeout(warm,650)
+function warm(){
+ if(preload<13){Agent.catalog(preload++);setTimeout(warm,260)}
+}
+// Build the intervention catalog off the render thread when possible.
+try{
+ const data=document.currentScript.textContent.split('// Coordinates are studs')[0];
+ const url=URL.createObjectURL(new Blob([data,';onmessage=e=>postMessage([e.data,Agent.catalog(e.data)])'],{type:'text/javascript'}));
+ const worker=new Worker(url);
+ worker.onmessage=e=>{Agent.install(...e.data);if(e.data[0]===12){worker.terminate();URL.revokeObjectURL(url)}};
+ worker.onerror=()=>{worker.terminate();URL.revokeObjectURL(url);setTimeout(warm,650)};
+ for(let i=1;i<13;i++)worker.postMessage(i)
+}catch{setTimeout(warm,650)}
 
 </script></body></html>
