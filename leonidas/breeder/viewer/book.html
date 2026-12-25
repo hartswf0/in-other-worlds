@@ -109,7 +109,7 @@ async function main(){
   const last=P.length-1;
   arrange(K,P[last],stateAt(K,P,last));K.root.updateMatrixWorld(true);
   if(art){frame(modelBox(K),1.0,800,600);window.artData=shot(800,600,{transparent:true,type:'image/webp',quality:.85});window.bookReady=true;status('art ready');return}
-  frame(modelBox(K),1.0,1400,1100);
+  frame(modelBox(K),K.info.gift?.84:1.0,1400,1100);
   const coverImg=shot(1400,1100);
   const pcs=K.steps.parts_total+(K.info.custom||[]).length;
   const meta=await fetch('data/builds.json').then(r=>r.json()).then(b=>b.find(x=>x.id===id)).catch(()=>null);
@@ -121,7 +121,7 @@ async function main(){
   if(G)sheet(`<div class="cover"><div><span class="tag">${esc(K.info.species)}</span><h1>${esc(K.info.title)}</h1>
     <div class="big"><div>${pcs}<small>pieces</small></div><div>${P.length-1}<small>steps</small></div><div>2<small>builders</small></div></div>
     <ol class="rules"><li>One person holds this book. That person points.</li><li>The other person holds the bricks. That person does not look at the book.</li><li>Point at the part. Say "that".</li><li>Point at the place. Say "there".</li><li>The builder puts the part there.</li><li>Change after every step.</li></ol>
-    <div class="warn"><b>A computer checked this build. Nobody built it by hand yet.</b> All parts come from one LEGO Bonsai Tree set, 10281. ${/chip|ship/.test(id)?'This build needs the box for itself. Take the other builds apart first.':'You can build the dog, the man and the raft at the same time.'}</div></div>
+    <div class="warn"><b>A computer checked this build. Nobody built it by hand yet.</b> All parts come from one LEGO Bonsai Tree set, 10281. ${/chip|ship|hound/.test(id)?'This build needs the box for itself. Take the other builds apart first.':'You can build the dog, the man and the raft at the same time.'}</div></div>
     <img src="${coverImg}" alt=""></div>`);
   else sheet(`<div class="cover"><div><span class="tag">BREEDER KIT</span><h1>${esc(K.info.title||id)}</h1><p class="sp">${esc(K.info.species||'')}</p>
     <div class="big"><div>${pcs}<small>pieces</small></div><div>${P.length-1}<small>steps</small></div><div>${K.steps.bags.length}<small>bags</small></div></div>
@@ -141,7 +141,7 @@ async function main(){
   for(let i=0;i<last;i++){
     const p=P[i];const a=asmOf(K,p.asm);const bag=K.steps.bags.find(b=>b.assembly===p.asm&&p.step>=b.from_step&&p.step<=b.to_step);
     const bagNew=bag&&bag!==lastBag;if(bag)lastBag=bag;
-    items.push({i,p,a,bag:bagNew?bag:null,kinds:p.s?p.s.parts.length:1,big:!!(p.s&&p.s.parts.length>6)});
+    items.push({i,p,a,bag:bagNew?bag:null,kinds:p.s?p.s.parts.length:1,big:!K.info.gift&&!!(p.s&&p.s.parts.length>6)});
   }
   const groups=[];let k=0;
   while(k<items.length){
@@ -158,7 +158,8 @@ async function main(){
     const added=arrange(K,p,stateAt(K,P,i));K.root.updateMatrixWorld(true);
     const focus=p.kind==='merge'?'a0':p.asm;
     if(focus!==lastFocus){box=asmBox(K,focus);lastFocus=focus}
-    const big_=last>60,[w,h]=SZ[it.n].map(v=>Math.round(v*(big_?.8:1)));frame(box,it.n===2?.94:.86,w,h);
+    if(K.info.gift){/* a gift grows in the picture: the camera looks at the parts that are there */if(!i)box=new THREE.Box3();added.forEach(o=>box.expandByObject(o))}
+    const big_=last>60,[w,h]=SZ[it.n].map(v=>Math.round(v*(big_?.8:1)));frame(box,K.info.gift?.86:it.n===2?.94:.86,w,h);
     added.forEach(o=>tint(o,true));
     const arrows=[];
     const ab=new THREE.Box3();added.forEach(o=>ab.expandByObject(o));
@@ -167,7 +168,7 @@ async function main(){
       const merge=p.kind==='merge';const dir=merge?new THREE.Vector3(1,.6,.4).normalize():new THREE.Vector3(0,1,0);
       const tops=merge?[ab.getCenter(new THREE.Vector3())]:added.slice(0,4).map(o=>{const b=new THREE.Box3().expandByObject(o);const c=b.getCenter(new THREE.Vector3());c.y=b.max.y;return c});
       const L=Math.max(.012,big*.14);
-      tops.forEach((t,n)=>{let d=dir;if(K.info.gift&&!merge){/* the arrow shows how the part goes on: from its top side */const o=added[n],u=new THREE.Vector3(0,-1,0).transformDirection(o.matrixWorld),up=/ear$|low arm|bow and stern/.test(p.s.key);if(up){if(n)return;d=new THREE.Vector3(0,-1,0);t.y=ab.min.y}else if(u.y<.5){d=u;new THREE.Box3().setFromObject(o).getCenter(t)}}const a=arrow(st.S,t.clone().addScaledVector(d,L*1.35),t.clone().addScaledVector(d,L*.15),Math.max(.006,big*.05));if(a)arrows.push(a)});
+      tops.forEach((t,n)=>{let d=dir;if(K.info.gift&&!merge){/* the arrow shows how the part goes on: from its top side */const o=added[n],u=new THREE.Vector3(0,-1,0).transformDirection(o.matrixWorld),up=/ear$|^ears$|^arm$|^(back|front) legs$|low arm|bow and stern/.test(p.s.key);if(up){if(n)return;d=new THREE.Vector3(0,-1,0);t.y=ab.min.y}else if(u.y<.5){d=u;new THREE.Box3().setFromObject(o).getCenter(t)}}const a=arrow(st.S,t.clone().addScaledVector(d,L*1.35),t.clone().addScaledVector(d,L*.15),Math.max(.006,big*.05));if(a)arrows.push(a)});
     }
     it.img=shot(w,h,{quality:big_?.72:.82});
     arrows.forEach(a=>st.S.remove(a));added.forEach(o=>tint(o,false));
@@ -181,9 +182,9 @@ async function main(){
     return `<div class="cell${sub&&p.kind!=='merge'?' sub':''}">${sub&&p.kind!=='merge'?`<span class="subl">${esc(it.a.name)}</span>`:''}<div class="head"><div class="num">${p.n}</div>${it.bag?`<span class="bag">Bag ${it.bag.n}</span>`:''}${co}</div><img class="render" src="${it.img}" alt="Step ${p.n}"></div>`};
   for(const g of groups)sheet(`<div class="steps n${g[0].n}">${g.map(cellHTML).join('')}</div>`);
   // finished
-  arrange(K,P[last],stateAt(K,P,last));K.root.updateMatrixWorld(true);frame(modelBox(K),1.0,1300,1000);
+  arrange(K,P[last],stateAt(K,P,last));K.root.updateMatrixWorld(true);frame(modelBox(K),K.info.gift?.84:1.0,1300,1000);
   const endImg=shot(1300,1000);
-  if(G)sheet(`<div class="end"><img src="${endImg}" alt=""><div><h2>Finished</h2><p><b>${pcs} pieces, ${P.length-1} steps.</b> ${esc({Mom:'Wag the tail with your finger.',Dad:'Change the face tiles until he looks like Dad.',Bro:'Turn the leaves. Add more frogs. The set has 100.'}[G]||{'gift-chip':'Turn each round part of the arm. The arm gets a new shape. Find the brown frog on the hat.','gift-ship':'Turn the sails. Add more frogs. The set has 100. The brown frog is the captain.'}[id]||'')}</p>
+  if(G)sheet(`<div class="end"><img src="${endImg}" alt=""><div><h2>Finished</h2><p><b>${pcs} pieces, ${P.length-1} steps.</b> ${esc({Mom:'Wag the tail with your finger.',Dad:'Change the face tiles until he looks like Dad.',Bro:'Turn the leaves. Add more frogs. The set has 100.'}[G]||{'gift-chip':'Turn each round part of the arm. The arm gets a new shape. Find the brown frog on the hat.','gift-hound':'Turn the tail. Turn the eyes. Put more frogs on the back.','gift-ship':'Turn the sails. Add more frogs. The set has 100. The brown frog is the captain.'}[id]||'')}</p>
     <p>A program made this book from the list of parts. It checked three things: every part is in the set, a stud holds every part, and no two parts share a place. The counts come from public lists of set 10281. Count your own bags first.</p>
     <p>Part shapes: LDraw parts library (CC BY 2.0). 3D rendering: three.js (MIT). LEGO is a trademark of the LEGO Group, which has no part in this book.</p></div></div>`);
   else sheet(`<div class="end"><img src="${endImg}" alt=""><div><h2>Finished</h2>

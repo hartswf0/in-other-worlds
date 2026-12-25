@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Two big builds for gifts.html, each from ONE LEGO Bonsai Tree box (10281). One at a time.
+"""Three big builds for gifts.html, each from ONE LEGO Bonsai Tree box (10281). One at a time.
 
-  data/gift-chip.*  Uncle Chip: a frontier man who is half a tree. Black hat, black coat, bark, a beard of white leaves
+  data/gift-chip.*  Uncle Chip: a tall man who is half a tree. Straw hat, round white glasses, a beard of leaves, smoke of white leaves
+  data/gift-hound.* The tree dog: the tail is a small tree
   data/gift-ship.*  The leaf ship: black hull, sails of white leaves, a crew of pink frogs
-Run: python3 -B big.py [chip|ship]   (needs the LDraw library)
+Run: python3 -B big.py [chip|hound|ship]   (needs the LDraw library)
 """
 import os
 import sys
@@ -13,7 +14,7 @@ sys.path.insert(0, HERE)
 import numpy as np  # noqa: E402
 from onebox import Build, R45, E2, spin, check, tips  # noqa: E402
 
-BROWN, DARK, BLACK, GREY, WHITE, GREEN, LEAF, TAN, SKIN, CHEEK, OLIVE, PINK, ROSE, RED = 70, 308, 0, 71, 15, 10, 2, 28, 78, 84, 330, 29, 5, 4
+BROWN, DARK, BLACK, GREY, WHITE, GREEN, LEAF, TAN, SKIN, CHEEK, OLIVE, PINK, ROSE, RED, STONE = 70, 308, 0, 71, 15, 10, 2, 28, 78, 84, 330, 29, 5, 4, 72
 
 
 TURN = R45 @ np.diag([1., -1, 1])       # the frame at the far end of an elbow: up is out of the elbow
@@ -27,170 +28,171 @@ def elbow(b, x, y, z, turn, down=False):
     b.frame(b.M @ R @ TURN, b.M @ (R @ E2 + np.array([x, -y, z])) + b.O)
 
 
+def puff(b, x, y, d, way):
+    """A chain of white leaves. Each leaf holds the tip of the leaf before it. way = the angles, 0 is up."""
+    out = []
+    for i, a in enumerate(way):
+        b.on("front", "2423", WHITE, x, y, d + 8 * (i % 2), 180 + a)
+        t = np.radians(a)
+        out.append((x, y, t, d + 8 * (i % 2)))
+        x, y = x + 60 * np.sin(t), y + 60 * np.cos(t)
+    return out
+
+
+def branch(b, leaf, side, a):       # one more leaf on a side stud of that leaf
+    x, y, t, d = leaf
+    b.on("front", "2423", WHITE, x + 20 * side * np.cos(t) + 40 * np.sin(t), y - 20 * side * np.sin(t) + 40 * np.cos(t), d + 8, 180 + a)
+
+
+def leg(b, name, words, face, x):
+    """A leg is a trunk cut into planks: a long plate, two narrow ones, a long plate, and bark. It stands on its end."""
+    b.step(name, words)
+    b.on(face, "3832", BROWN, x, 120, 20, 90)
+    for u in (-10, 10):
+        b.on(face, "4477", BROWN, x + u, 120, 28, 90)
+    b.on(face, "3832", BROWN, x, 120, 36, 90)
+
+
+def bark(b, face, x, s):
+    b.on(face, "6636", BROWN, x - 10 * s, 80, 44, 90)
+    b.on(face, "63864", BROWN, x - 10 * s, 170, 44, 90)
+    b.on(face, "63864", BROWN, x + 10 * s, 50, 44, 90)
+    b.on(face, "6636", BROWN, x + 10 * s, 140, 44, 90)
+
+
+def hang(b, x, y, d, col=GREEN):       # a big leaf that hangs from its tip. The tip is at x, y
+    b.on("front", "2417", col, x, y - 60, d, 180)
+
+
 def chip():
     b = Build()
-    b.step("ground", "The mesa. Two big plates.")
-    for s in (-1, 1):
-        b.at("3036", TAN, 60 * s, 0, 0, 90)
-    b.at("4477", BROWN, 0, 70, 1)
-    b.step("feet", "Feet. They hold the two plates together.")
-    for s in (-1, 1):
-        b.at("30503", BROWN, 60 * s, -40, 1, 180 if s < 0 else 90)
-        for z in (10, 30):
-            b.at("3023", DARK, 60 * s, z, 1)
-    b.step("toes", "Toes. Four small round slopes.")
-    for x in (-90, -70, 70, 90):
-        b.at("11477", DARK, x, -60, 2, 0)
-    b.step("low legs", "Legs. Logs on the outside.")
-    for s in (-1, 1):
-        b.at("30137", BROWN, 70 * s, 0, 2, 90)
-        for z in (-20, 20):
-            b.at("3700", BROWN, 50 * s, z, 2, 90)
-        for z in (-30, -10, 10, 30):
-            b.at("3023", BROWN, 60 * s, z, 5)
-    b.step("high legs", "Legs. The same again.")
-    for s in (-1, 1):
-        b.at("30137", BROWN, 70 * s, 0, 6, 90)
-        for z in (-20, 20):
-            b.at("3700", BROWN, 50 * s, z, 6, 90)
-    b.step("hips", "Hips. Four long plates join the legs.")
-    for z in (-30, -10, 10, 30):
-        b.at("3460", DARK, 0, z, 9)
-    b.step("belly", "Belly. The studs point out.")
-    b.at("35044", BROWN, -40, 0, 10, -90)
-    b.at("35044", BROWN, 40, 0, 10, 180)
-    for x in (-40, 40):
-        b.at("30414", GREY, x, -30, 11)
-        b.at("30414", GREY, x, 30, 11, 180)
+    b.step("ground", "The ground. Four black plates on four dark strips.")
+    for x in (-90, -30, 30, 90):
+        b.at("3460", DARK, x, 0, 0, 90)
+    for z in (-60, -20, 20, 60):
+        b.at("2445", BLACK, 0, z, 1)
+    b.step("feet", "Feet. One in front and one at the back. The studs point out.")
+    for s, t in ((1, 0), (-1, 180)):
+        b.at("30414", GREY, 40 * s, -10 * s, 2, t)
+        b.at("99206", GREY, 40 * s, -10 * s, 5, t)
+        for x in (10, 70, 90):
+            b.at("11477", DARK, x * s, -60 * s, 2, t)
+    leg(b, "front leg", "The front leg. A trunk made of planks.", "front", 40)
+    leg(b, "back leg", "The back leg. The same again.", "back", -40)
+    for name, words, n in (("hips", "Hips. They join the two legs.", 17), ("waist", "The waist. The same again.", 22)):
+        b.step(name, words)
+        b.at("30414", GREY, 20, -10, n)
+        b.at("30414", GREY, -20, 10, n, 180)
+        b.at("3700", BROWN, -40, -10, n)
+        b.at("3700", BROWN, 40, 10, n)
+        if n == 17:
+            for m in (20, 21):
+                b.at("3795", DARK, 0, 0, m)
+    b.step("bark", "Bark on both legs. The ends are not level.")
+    bark(b, "front", 40, 1)
+    bark(b, "back", -40, -1)
+    b.step("ribs", "Ribs. Two long plates and two long bricks.")
     for z in (-10, 10):
-        b.at("3008", BROWN, 0, z, 11)
-    b.step("ribs", "Ribs. The brackets on the sides hold the bark.")
-    for z in (-20, 20):
-        b.at("44728", BROWN, 70, z, 14, -90)
-        b.at("44728", BROWN, -70, z, 14, 90)
-        for x in (-30, -10, 10, 30):
-            b.at("3023", BROWN, x, z, 14, 90)
-    for z in (-30, -10, 10, 30):
-        b.at("3460", DARK, 0, z, 15)
+        b.at("3460", DARK, 0, z, 25)
+        b.at("3008", BROWN, 0, z, 26)
+    b.step("shoulders", "Shoulders. One long plate to each side.")
+    for x in (-40, 40):
+        b.at("35044", BROWN, x, 0, 29, 0 if x < 0 else 90)
+    b.at("3832", BROWN, -60, 0, 30)
+    b.at("4032a", DARK, 60, 0, 30)
+    for z in (-30, 30):
+        b.at("3460", DARK, 0, z, 30)
+        b.at("3460", DARK, 0, z, 31)
+    b.at("3832", BROWN, 60, 0, 31)
+    b.at("4032a", DARK, -60, 0, 31)
     b.step("chest", "Chest. The studs point out.")
     for x in (-40, 40):
-        b.at("30414", GREY, x, -30, 16)
-        b.at("30414", GREY, x, 30, 16, 180)
-    for z in (-10, 10):
-        b.at("3008", BROWN, 0, z, 16)
-    b.step("shoulders", "Shoulders. One long plate to each side.")
-    b.at("3832", BROWN, -60, 0, 19)
-    b.at("4032a", DARK, 60, 0, 19)
+        b.at("30414", GREY, x, -30, 32)
+    for z in (10, 30):
+        b.at("3008", BROWN, 0, z, 32)
     for z in (-30, 30):
-        b.at("3460", DARK, 0, z, 19)
-        b.at("3460", DARK, 0, z, 20)
-    b.at("3832", BROWN, 60, 0, 20)
-    b.at("4032a", DARK, -60, 0, 20)
-    b.step("neck", "The low half of the head.")
-    b.at("30414", BROWN, 0, -30, 21)
-    b.at("30414", BROWN, 0, 30, 21, 180)
-    b.at("2456", BROWN, 0, 0, 21)
-    b.at("30503", BROWN, 0, 0, 24, 0)
-    b.at("30503", BROWN, 0, 0, 25, 180)
-    b.step("head", "The high half of the head.")
-    b.at("30414", BROWN, 0, -30, 26)
-    b.at("30414", BROWN, 0, 30, 26, 180)
-    b.at("2456", BROWN, 0, 0, 26)
-    b.step("brow", "Brow. It keeps the sun off the eyes.")
-    for z in (-40, 40):
-        b.at("3795", DARK, 0, z, 29)
-    for x in (-50, -10, 10, 50):
-        b.at("15573", BROWN, x, 0, 29, 90)
-    b.step("shirt", "Bark on the front. Four short planks.")
-    for x in (-30, -10, 10, 30):
-        b.on("front", "63864", BROWN, x, 82, 40, 90)
-    b.step("side bark", "Bark on the sides. The ends are not level.")
+        b.at("3460", DARK, 0, z, 35)
+    b.at("30503", BROWN, 0, 0, 36)
+    b.step("chin", "The head starts here. Logs at the back.")
+    for i, n in enumerate((37, 42, 47, 52)):
+        b.at("30414", BROWN, 0, -30, n)
+        b.at("30137", BROWN, 0, 30, n)
+        if n < 52:
+            b.at("30503", BROWN, 0, 0, n + 3, 90 * i)
+        if n == 42:
+            b.step("head", "The high half of the head.")
+            for x in (-30, 30):
+                for z in (-20, 20):
+                    b.at("44728", BROWN, x, z, 46, 90 if x < 0 else -90)
+            for z in (-30, 30):
+                b.at("3023", BROWN, 0, z, 46)
+        elif n < 52:
+            for x in (-20, 20):
+                for z in (-30, 30):
+                    b.at("3023", BROWN, x, z, n + 4)
+    b.step("ears", "Bark on the sides of the head. The ends are not level.")
     for f in ("left", "right"):
-        for z, y in ((-30, 100), (-10, 80), (10, 80), (30, 100)):
-            b.on(f, "6636", BROWN, z, y, 84, 90)
-    b.step("coat", "Coat. Black and smooth. Leave the front open.")
-    for y in (72, 152):
-        for x in (-60, 60):
-            b.on("front", "87079", BLACK, x, y, 40, 90)
-    b.step("coat back", "The back of the coat.")
-    for y in (72, 152):
-        for x in (-60, -20, 20, 60):
-            b.on("back", "87079", BLACK, x, y, 40, 90)
-    b.step("eyes", "Eyes. A leaf ring and a pale tile.")
+        for z, y in ((-30, 376), (-10, 356), (10, 376), (30, 356)):
+            b.on(f, "6636", BROWN, z, y, 44, 90)
+    b.step("face", "The face. Three plates. Their studs look at you.")
     for x in (-30, 30):
-        b.on("front", "24866", LEAF, x, 222, 40)
-        b.on("front", "98138", SKIN, x, 222, 48)
-    b.step("nose", "Nose. The thick end is down.")
-    b.on("front", "93606", DARK, 0, 192, 40, 0)
-    b.step("beard root", "The beard starts here. Three white leaves.")
-    b.on("front", "15573", BROWN, 0, 142, 40)
-    for d in (48, 56):
-        b.on("front", "6141", WHITE, 0, 142, d)
-    for x in (-30, 30):
-        b.on("front", "6141", WHITE, x, 142, 40)
-        b.on("front", "2423", WHITE, x, 142, 48)
-    b.on("front", "2423", WHITE, 0, 142, 64)
-    b.step("beard", "The beard grows. Three more leaves on the ends.")
-    for x in (-30, 30):
-        b.on("front", "2423", WHITE, x, 82, 56)
-    b.on("front", "2423", WHITE, 0, 82, 72)
-    b.step("moustache", "Moustache. One leaf to each side.")
+        b.on("front", "3021", BLACK, x, 400, 40)
+    b.on("front", "3666", BROWN, 0, 430, 40)
+    b.step("glasses", "Round white glasses. Two corners and two round plates for each eye.")
     for s in (-1, 1):
-        for d in (40, 48):
-            b.on("front", "6141", WHITE, 30 * s, 182, d)
-        b.on("front", "2423", WHITE, 30 * s, 182, 56, -56 * s)
-    b.step("hair", "Long hair at the back.")
+        X = 30 * s
+        b.on("front", "27263", WHITE, X + 20 * s, 430, 48, 90 if s < 0 else 180)
+        b.on("front", "27263", WHITE, X - 20 * s, 390, 48, 270 if s < 0 else 0)
+        b.on("front", "6141", WHITE, X - 20 * s, 430, 48)
+        b.on("front", "6141", WHITE, X + 20 * s, 390, 48)
+    b.step("nose", "A long nose. The thick end is down.")
+    b.on("front", "93606", DARK, 0, 340, 40, 0)
     for s in (-1, 1):
-        b.on("back", "35480", LEAF, 20 * s, 222, 40)
-        b.on("back", "2423", WHITE, 30 * s, 222, 48, 12 * s)
-    b.step("brim", "Brim of the hat. Four long plates.")
-    for z in (-20, 20):
-        b.at("2445", BLACK, 0, z, 30)
-    for z in (-60, 60):
-        b.at("3832", BROWN, 0, z, 30)
-    b.step("brim edge", "The edge of the hat. It slopes down on every side.")
-    for x in (-80, -40, 0, 40, 80):
-        b.at("15068", BLACK, x, -60, 31, 0)
-        b.at("15068", BLACK, x, 60, 31, 180)
-    for z in (-20, 20):
-        b.at("15068", BLACK, 100, z, 31, -90)
-        b.at("15068", BLACK, -100, z, 31, 90)
-    b.step("crown", "The high part of the hat.")
-    for x in (-70, 70):
-        for z in (-20, 20):
-            b.at("99563" if x < 0 or z > 0 else "15573", BROWN, x, z, 31, 90)
-    for z in (-30, 30):
-        b.at("3666" if z < 0 else "3023", BROWN if z < 0 else DARK, 0, z, 31)
-        if z > 0:
-            for x in (-40, 40):
-                b.at("3023", DARK, x, z, 31)
-        for x in (-40, 0, 40):
-            b.at("3004" if x == 0 else "3700", BROWN, x, z, 32)
-    for x in (-50, 50):
-        for n in (31, 32, 33, 34):
-            b.at("15573", BROWN, x, 0, n, 90)
-    b.step("top", "Top of the hat.")
-    for x in (-40, 0, 40):
-        b.at("15068", BLACK, x, -20, 35, 0)
-        b.at("15068", BLACK, x, 20, 35, 180)
-    b.step("stowaway", "The one brown frog hides on the hat.")
-    b.at("33320", BROWN, 70, -20, 32, 20)
-    b.step("shoulder caps", "Round shoulders.")
-    b.at("15068", BROWN, 100, 0, 21, -90)
-    b.at("15068", BROWN, -100, 0, 20, 90)
-    b.at("15068", BROWN, -140, 0, 20, 90)
-    b.step("low arm", "Arm. Round plates, an axle and an elbow.")
-    for i in range(4):
-        b.at("4032a", DARK, -140, 0, 18 - i)
-    b.raw("32062", RED, (-140, -15 * 8, 0), STAND)
-    elbow(b, -140, 15 * 8, 0, -90, down=True)
+        b.on("front", "98138", CHEEK, 30 * s, 350, 40)
+    b.step("beard root", "The beard starts here. Two big green leaves hang from their tips.")
+    b.on("front", "15573", BROWN, 0, 270, 40)
+    b.on("front", "15573", BROWN, 0, 270, 48)
+    for d in (56, 64):
+        b.on("front", "24866", LEAF, 0, 270, d)
+    for s in (-1, 1):
+        for i in range(2):
+            b.on("front", "24866", LEAF, 50 * s, 270, 40 + 8 * i)
+        hang(b, 50 * s, 270, 56)
+        b.on("front", "24866", LEAF, 50 * s, 210, 64)
+    b.step("beard", "White leaves go on top of the green leaves.")
+    b.on("front", "2423", WHITE, 0, 270, 72)
+    for s in (-1, 1):
+        b.on("front", "2423", WHITE, 50 * s, 210, 72)
+        b.on("front", "2423", WHITE, 50 * s, 150, 80, 15 * s)
+        b.on("front", "2423", WHITE, 90 * s, 170, 64, -20 * s)
+    b.on("front", "2423", WHITE, 0, 210, 80)
+    b.on("front", "2423", WHITE, 0, 150, 72)
+    b.step("moustache", "Moustache. One white leaf to each side.")
+    for s in (-1, 1):
+        b.on("front", "24866", LEAF, 30 * s, 310, 40)
+        for d in (48, 56):
+            b.on("front", "6141", WHITE, 30 * s, 310, d)
+        b.on("front", "2423", WHITE, 30 * s, 310, 64, -62 * s)
+    b.step("arm", "The long arm. It hangs down.")
+    for z in (-10, 10):
+        b.at("3700", BROWN, -140, z, 27)
+    for x in (-150, -130):
+        b.at("3700", BROWN, x, 0, 24, 90)
+    for z in (-10, 10):
+        b.at("3004", BROWN, -140, z, 21)
+    for x in (-150, -130):
+        b.at("3700", BROWN, x, 0, 18, 90)
+    for n in (17, 16):
+        b.at("4032a", DARK, -140, 0, n)
+    b.raw("32062", RED, (-140, -16 * 8, 0), STAND)
+    elbow(b, -140, 16 * 8, 0, 90, down=True)
     for i in range(2):
         b.at("4032a", DARK, 0, 0, i, 0, True)
     for x, z, t in ((-10, -10, 0), (10, -10, -90), (10, 10, 180), (-10, 10, 90)):
         b.at("32607", LEAF, x, z, 2, t, True)
     b.frame(np.eye(3), np.zeros(3))
-    b.step("high arm", "Arm. Two elbows. An axle goes through each joint.")
-    elbow(b, 140, 21 * 8, 0, 0)
+    b.step("high arm", "The other arm. Two elbows. An axle goes through each joint.")
+    elbow(b, 140, 32 * 8, 0, 0)
     b.raw("32062", RED, (0, 0, 0), STAND)
     for i in range(3):
         b.at("4032a", DARK, 0, 0, i)
@@ -199,45 +201,151 @@ def chip():
     for i in range(2):
         b.at("4032a", DARK, 0, 0, i)
     b.at("4032a", GREEN, 0, 0, 2)
-    b.at("15573", BROWN, 0, -10, 3)
-    b.step("leaves", "The hand is a small tree. Turn each leaf a third of the way.")
-    for i in range(3):
-        b.at("2417", GREEN, 0, -10, 4 + 2 * i, 20 + 120 * i)
-        if i < 2:
-            b.at("24866", LEAF, 0, -10, 5 + 2 * i)
-    b.step("blossom", "Pink frogs are the blossom.")
-    b.at("33320", PINK, 0, -10, 9, 30)
-    for i, (u, v) in enumerate(((40, 40), (-40, 40), (0, -60))):
-        p = spin(20 + 240) @ np.array([u, 0, v])
-        b.at("33320", PINK, p[0], -10 + p[2], 9, 70 + 110 * i)
+    b.frame(np.eye(3), b.O)
+    b.at("99207", BLACK, 0, -10, 3)
+    b.step("smoke", "Smoke. White leaves go up from the hand.")
+    one = puff(b, -10, 54, 24, (-20, 20, 60, 70))
+    two = puff(b, 10, 34, 24, (55, 20, 5))
+    b.step("more smoke", "The smoke grows to a cloud. Put leaves on the sides.")
+    for leaf, side, a in ((one[0], -1, -48), (one[1], -1, -40), (one[1], 1, 75), (one[2], -1, 5), (one[3], -1, 45), (two[0], 1, 100), (two[1], 1, 65), (two[2], 1, 60)):
+        branch(b, leaf, side, a)
     b.frame(np.eye(3), np.zeros(3))
-    b.step("cactus", "A cactus.")
-    for i in range(5):
-        b.at("24866", LEAF, 110, 50, 1 + i, 36 * i)
-    b.step("stones", "Stones. Put each colour in its own row.")
-    for x in (-110, 110):
-        for z, c in ((-70, OLIVE), (-50, OLIVE), (-30, CHEEK), (-10, CHEEK), (10, SKIN), (30, SKIN), (50, TAN)):
-            if (x, z) != (110, 50):
-                b.at("98138", c, x, z, 1)
-    for x in (-10, 10):
-        for z, c in ((-30, CHEEK), (-10, CHEEK), (10, SKIN), (30, SKIN)):
-            b.at("98138", c, x, z, 1)
+    b.step("brim", "The brim of the straw hat. The ends are round.")
+    b.at("3036", TAN, 0, 0, 55, 90)
+    for x, z, t in ((70, 10, 0), (70, -10, 90), (-70, -10, 180), (-70, 10, -90)):
+        b.at("30357", BROWN, x, z, 55, t)
+    b.at("3036", TAN, 0, 0, 56)
+    b.at("11213", TAN, 0, 0, 57)
+    b.step("crown", "The high part of the hat. The studs point out.")
+    b.at("41769", BROWN, 20, 0, 58)
+    b.at("41770", BROWN, -20, 0, 58)
+    b.at("30414", GREY, 0, -30, 59)
+    b.at("30414", GREY, 0, 30, 59, 180)
+    for x in (-30, 30):
+        b.at("3700", BROWN, x, 0, 59, 90)
+        b.at("44728", BROWN, x, 0, 62, 90 if x < 0 else -90)
+    for s in (-1, 1):
+        b.at("3623", GREY, 10 * s, 10 * s, 62, 90)
+        b.at("3023", DARK, 20 * s, -30 * s, 62)
+    b.step("straw", "Straw. Round tiles go on every stud.")
+    for x in (-30, -10, 10, 30):
+        for z in (-30, -10, 10, 30):
+            if (x, z) != (30, -30):
+                b.at("98138", TAN, x, z, 62 if x == z and abs(x) == 30 else 63)
+        b.on("front", "98138", TAN, x, 486, 40)
+        b.on("back", "98138", TAN, x, 486, 40)
+    for f in ("left", "right"):
+        for z in (-10, 10):
+            b.on(f, "98138", TAN, z, 494, 44)
+    b.step("straw edge", "More straw. It goes on the ends of the brim.")
+    for s in (-1, 1):
+        for x, z in ((90, -50), (90, -30), (90, -10), (110, -30), (110, -10), (90, 50), (90, 30), (90, 10), (110, 30), (110, 10)):
+            b.at("98138", TAN, x * s, z, 56)
+    b.step("shoulder caps", "Round shoulders.")
+    b.at("15068", BROWN, 100, 0, 32, 90)
+    b.at("15068", BROWN, -100, 0, 31, -90)
+    b.at("15068", BROWN, -140, 0, 31, 90)
+    b.step("stones", "Stones. Put them where you like.")
+    for i, (x, z) in enumerate([(x, z) for z in (-70, -50, -30, -10, 10, 30, 50, 70) for x in range(-110, 111, 20)]):
+        if (x * 7 + z * 3 + i) % 5 < 2 and not (-20 < x < 100 and -80 < z < 0) and not (-100 < x < 20 and 0 < z < 80):
+            b.at("98138", (CHEEK, OLIVE, SKIN, TAN)[(i * 5 + z) // 10 % 3], x, z, 2)
+    b.step("stowaway", "The one brown frog hides on the hat.")
+    b.at("33320", BROWN, 30, -30, 63, 20)
     return "gift-chip", "Uncle Chip", "two builders", b.steps
+
+
+def hound():
+    b, H = Build(), -80
+    b.step("belly", "Belly. Four long plates and four long bricks.")
+    for z in (-30, -10, 10, 30):
+        b.at("3460", DARK, 0, z, 6)
+        b.at("3008", BROWN, 0, z, 7)
+    b.step("back legs", "Two back legs. Turn the bricks. Put three round plates below them.")
+    for i, x in enumerate((60, -60)):
+        if i:
+            b.step("front legs", "Two front legs. The same again.")
+        for z in (-20, 20):
+            for u in (-10, 10):
+                b.at("3700", BROWN, x, z + u, 3)
+            for n in range(3):
+                b.at("4032a", DARK, x, z, 2 - n)
+    b.step("back", "Back. Two square plates, four logs and one wide brick.")
+    b.at("2456", BROWN, 20, 0, 11)
+    for x in (-40, 40):
+        b.at("35044", BROWN, x, 0, 10, 0 if x < 0 else 90)
+        for z in (-30, 30):
+            b.at("30137", BROWN, x, z, 11)
+    for z in (-30, -10, 10, 30):
+        b.at("3460", DARK, 0, z, 14)
+    b.step("neck", "Neck. A square plate with cut corners.")
+    b.at("30503", BROWN, H, 0, 15)
+    b.step("chin", "The low half of the head. The studs look at you.")
+    b.at("30414", BROWN, H, -30, 16)
+    b.at("30414", BROWN, H, 30, 16, 180)
+    b.at("30503", BROWN, H, 0, 19, 90)
+    b.at("30503", BROWN, H, 0, 20, 180)
+    b.step("head", "The high half of the head.")
+    b.at("30414", BROWN, H, -30, 21)
+    b.at("30414", BROWN, H, 30, 21, 180)
+    for z in (-20, 20):
+        b.at("3795", DARK, H, z, 24)
+    b.step("ears", "Ears. They hang from the dark plates.")
+    for x in (H - 50, H + 50):
+        b.at("32064a", DARK, x, 0, 21, 90)
+        for n in (20, 19):
+            b.at("3023", DARK, x, 0, n, 90)
+    b.step("forehead", "Top of the head. Six round slopes.")
+    for x in (-40, 0, 40):
+        b.at("15068", BROWN, H + x, -20, 25, 0)
+        b.at("15068", BROWN, H + x, 20, 25, 180)
+    b.step("snout", "Snout. Two round plates, then the nose.")
+    for d in (40, 48):
+        b.on("front", "4032a", DARK, H, 152, d)
+    b.on("front", "37352", STONE, H, 162, 56)
+    for s in (-1, 1):
+        b.on("front", "98138", SKIN, H + 10 * s, 142, 56)
+    b.step("eyes", "Eyes. The bar of each eye points up.")
+    for s in (-1, 1):
+        b.on("front", "32828", BLACK, H + 30 * s, 182, 40, 270 + 20 * s)
+    b.step("coat", "Coat. Black and round on both sides.")
+    for x in (-20, 20):
+        b.at("15068", BLACK, x, -20, 15, 0)
+        b.at("15068", BLACK, x, 20, 15, 180)
+    for z in (-30, 30):
+        b.at("99563", BROWN, 60, z, 15)
+    b.step("tail", "Tail. Two elbows. An axle goes through the joint.")
+    elbow(b, 60, 120, 0, 0)
+    b.raw("32062", RED, (0, 0, 0), STAND)
+    for i in range(2):
+        b.at("4032a", GREEN, 0, 0, i)
+    elbow(b, 0, 16, 0, 180)
+    b.step("tail leaves", "The tail is a small tree. Turn each leaf.")
+    b.raw("32062", RED, (0, 4, 0), STAND)
+    b.at("4032a", GREEN, 0, 0, 0)
+    b.at("15573", BROWN, 0, -10, 1)
+    for i in range(4):
+        b.at("2417", GREEN, 0, -10, 2 + 2 * i, 20 + 80 * i)
+        b.at("32607", LEAF, 0, -10, 3 + 2 * i, 45 * i)
+    b.step("friend", "A pink frog rides on top.")
+    b.at("33320", PINK, 0, -10, 10, 160)
+    b.frame(np.eye(3), np.zeros(3))
+    return "gift-hound", "The tree dog", "two builders", b.steps
 
 
 def main():
     from gifts import dump
-    for f in [f for f in (chip, ship) if len(sys.argv) < 2 or f.__name__ in sys.argv[1:]]:
+    for f in [f for f in (chip, hound, ship) if len(sys.argv) < 2 or f.__name__ in sys.argv[1:]]:
         name, title, who, build = f()
         build = [s for s in build if s[2]]
         ps, bad, need, links = check(build)
         keys = [k for k, _, _ in build]
-        for k, after in (("cactus", "blossom"), ("stones", "cactus"), ("captain", "crew")):      # the last things come last on the screen
+        for k, after in (("stones", "straw edge"), ("stowaway", "straw edge"), ("captain", "crew")):      # the last things come last on the screen
             if k in keys:
                 need[keys.index(k)].append(keys.index(after))
         dump(name, title, who, build, ps, need)
         print(name, len(ps), "parts", len({(p["id"], p["col"]) for p in ps}), "kinds", len(build), "steps", links, "stud links", tips(ps))
         print("\n".join(bad[:40]) or "check: every part is in the box, every part is held, no two parts share a place", len(bad))
+
 
 
 def boom(b, x, n, name, say):
