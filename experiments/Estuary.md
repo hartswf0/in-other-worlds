@@ -2,6 +2,14 @@
 
 [Play the fourteen worlds](https://hartswf0.github.io/in-other-worlds/experiments/studs.html) · [Whole table](https://hartswf0.github.io/in-other-worlds/experiments/studs.html#all) · [Previous thirteen](https://hartswf0.github.io/in-other-worlds/experiments/studs-table.html)
 
+## People
+
+[Meet the keeper](https://hartswf0.github.io/in-other-worlds/experiments/studs.html#12) · [Cross River](https://hartswf0.github.io/in-other-worlds/experiments/studs.html#11) · [Try the doors](https://hartswf0.github.io/in-other-worlds/experiments/studs.html#1) · [Previous table](studs-blocks.html)
+
+Tap a figure to act. Carry a visitor to another figure, the red plunger, a door or a memory strip. Try bringing a visitor to the keeper before and after offering a letter. Tap the keeper alone. Walk across the dry bridge, then try the same move in Rain. The figure travels with its last action. The strip travels with its sequence. The twelve visitors can travel between their home sites and Estuary. The two residents stay with their own scenes. Versions is a bank of switches.
+
+The first touch starts local Web Audio. Filtered impacts, resonances, scrapes and water noise follow the same actions as the moving pieces. Step sounds track the eased stride. There are no external samples, music or audio permissions.
+
 ## Building by hand
 
 The empty banks between River and Rain are the fourteenth world. Pull a door by its frame, carry the crossing by its rails, or lift the storm by its cloud. Drag the wood to pan. Pinch or wheel to zoom. Tap bare wood for the wide view.
@@ -16,7 +24,7 @@ Hold the smooth navy tile at the front left of Estuary for about a second and re
 * [Floodgate.mpd](Floodgate.mpd) is the same inventory after the red door, memory, storm, timber span and a visitor have moved. Inspect the holes in the donors.
 * [Estuary.mpd](Estuary.mpd) is a standalone build exported during touch testing. It adds River's tree and a flower. The door is hinged open.
 
-[Fourteen-Parts.csv](Fourteen-Parts.csv) counts the whole table, with 2,343 pieces in 321 part and color combinations. Do not buy the example builds separately.
+[Fourteen-Parts.csv](Fourteen-Parts.csv) counts the whole table, with 2,259 component instances in 344 part and color combinations. The fourteen people use ten DAT references apiece, including each arm, hand and leg. A purchased torso or leg assembly may include several of these. This is an open inventory. The two white striped torsos have no separate element sample in the CSV. The LDraw files 973p1d and 973p1e specify white and identify sets 4558 and 6689. Use a current LDraw library. The three builds share parts.
 
 ## Under the table
 
@@ -28,4 +36,6 @@ A new action passes through the installed modules. Changing a part changes which
 
 ## Checks
 
-Both full MPDs were reopened and expanded to the same inventory. The example crossing was checked with the visitor on both banks and with both decks. Checks included mating points, rigid transforms, non-mating mesh intersections, vertical removal samples and a door sweep. The 15 optional left-bank assemblies were checked separately with the timber crossing in place. Browser tests covered picking, drag and drop, replacement, undo, local restoration, strip playback and MPD export. Free builds use stud and clearance constraints. Arbitrary combinations have no guarantee against overhangs, interference or weak clutch. No physical build was tested.
+Both full MPDs and the browser's whole-table export expand to the same inventory. The standalone touch export contains 184 components. The rest poses use the 73200b-f1 offsets, 76382p00 arm and hand placements and the 3818 shoulder axis. Printed heads and shirts use their DAT surface colors. A print has no separate inventory entry. Inspect a visitor submodel in the MPD to see the joint centers.
+
+The browser was exercised with touch emulation and mouse input. Checks covered picking, moving and returning pieces, crossing, refusal, letter delivery, strip playback, undo, reloading, and MPD export. The figure geometry was sampled against scenery during the red button action, letter exchange, and two-way timber crossings in River and Estuary. The test excludes internal figure connections and the nominal four-LDU foot engagement with support studs. Sampling can miss brief contacts. Other poses, combinations of borrowed scenery and arbitrary loose builds can still clip. The animated walk and gestures are puppetry. Neither physical assembly nor real-device speakers were tested.
