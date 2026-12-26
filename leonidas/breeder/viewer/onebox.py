@@ -181,7 +181,7 @@ def check(build, box=True):
         c = [c for c, _, _ in p["solid"]] or [p["T"]]
         p["lo"], p["hi"] = np.min([a - b for a, b in zip(c, r)], 0), np.max([a + b for a, b in zip(c, r)], 0)
     near = lambda a, b, s: np.all(a["lo"] - s <= b["hi"]) and np.all(b["lo"] - s <= a["hi"])
-    links = 0
+    links, clicks, clash = 0, set(), []
     for i in range(n):
         for j in range(n):
             if i == j or not near(ps[i], ps[j], 24 if "65473" in (ps[i]["id"], ps[j]["id"]) else 12):
@@ -218,10 +218,15 @@ def check(build, box=True):
                     if abs(abs(float((B["R"] @ np.array(hd, float)) @ ax)) - 1) < .01 and np.linalg.norm(e - al * ax) < 1 and abs(al) < 20 + hh - 3:
                         adj[i].add(j)
                         adj[j].add(i)
+            if A["id"] == "11213" and B["id"] == "61485" and A["R"][:, 1] @ B["R"][:, 1] > .999 and np.linalg.norm(A["T"] + A["R"] @ np.array([0, 8., 0]) - B["T"]) < .6:
+                adj[i].add(j)                                               # the box's turntable: the round plate clicks into the base and turns
+                adj[j].add(i)
+                clicks.add((min(i, j), max(i, j)))
             if i < j:
                 deep = max((apart(a, b, .8) for a in A["solid"] for b in B["solid"]), default=0)
                 if deep:
-                    bad.append(f"same place: {who(i)} {who(j)} {deep:.1f}")
+                    clash.append((i, j, deep))
+    bad += [f"same place: {who(i)} {who(j)} {deep:.1f}" for i, j, deep in clash if (i, j) not in clicks]   # the collar sits in the hollow base
     for i, p in enumerate(ps):
         p["on"] = adj[i]                                                    # the parts that hold it, or that it holds
     k = 0

@@ -102,7 +102,7 @@ export const DISHES = [
   "could": [
    "Take the dancer off. It is a cake.",
    "Give her a leaf for a hat.",
-   "Turn her on the axle."
+   "Turn the stage. She turns with it."
   ],
   "book": "box-dancer"
  },
