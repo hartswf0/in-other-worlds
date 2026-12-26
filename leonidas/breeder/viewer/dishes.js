@@ -1,6 +1,28 @@
 // written by bonsai.py: the builds from one Bonsai Tree box, for the game
 export const DISHES = [
  {
+  "id": "play-hut",
+  "noun": "hut",
+  "done": "The hut walks away. Its chimney still smokes.",
+  "now": {
+   "front foot": "One bird foot.",
+   "back foot": "Two bird feet, one step apart.",
+   "back lower leg": "Two legs. Nobody is on them.",
+   "belly": "A bird with no head.",
+   "floor": "A table that walks.",
+   "walls": "A box that walks.",
+   "left roof": "A bird house on legs.",
+   "door": "The hut has a mouth.",
+   "right eye": "The hut looks at you."
+  },
+  "could": [
+   "Stop after the belly. Add a neck and a head. It is a big bird.",
+   "Stop after the floor. It is a table that walks.",
+   "Turn the black bar in each eye. The hut looks sad."
+  ],
+  "book": "box-hut"
+ },
+ {
   "id": "play-loco",
   "noun": "engine",
   "done": "A steam engine. It is afraid of a snake.",
