@@ -382,7 +382,7 @@ export const DISHES = [
  {
   "id": "play-flamingo",
   "noun": "flamingo",
-  "done": "The flamingo stands on one leg. The frog looks up.",
+  "done": "The flamingo stands on one leg. Two frogs look up.",
   "now": {
    "bent leg": "The number four.",
    "belly": "A table on one leg.",
@@ -392,10 +392,10 @@ export const DISHES = [
    "beak": "A bird with a black hook.",
    "face": "It sees you.",
    "feathers": "One row of frogs.",
-   "feathers 4": "One hundred feathers. Each one is a frog."
+   "feathers 4": "Ninety-eight feathers. Each one is a frog."
   },
   "could": [
-   "Stop after the belly. It is a table for a frog.",
+   "Stop after the hip. It is a table for a frog.",
    "Take the head off. Put a lamp there.",
    "Take the frogs off. It is a brown stork."
   ],
