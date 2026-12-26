@@ -12,79 +12,83 @@
     {
      "n": 1,
      "start": 0,
-     "count": 4,
+     "count": 10,
      "key": "foot",
-     "say": "Lay out two grey plates with side studs. Join them with two thick bricks.",
+     "say": "Lay six long bricks on the table. Join them with four long plates.",
      "need": [],
      "parts": [
       {
-       "id": "87609.dat",
-       "color": 72,
-       "color_name": "Dark Bluish Grey",
-       "desc": "Plate  2 x  6 x  0.667 with Four Studs On Side and Four Raised",
-       "qty": 2
+       "id": "3008.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Brick  1 x  8",
+       "qty": 6
       },
+      {
+       "id": "3832.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Plate  2 x 10",
+       "qty": 4
+      }
+     ],
+     "sub": [],
+     "way": [
+      1,
+      1,
+      -1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      -1
+     ]
+    },
+    {
+     "n": 2,
+     "start": 10,
+     "count": 8,
+     "key": "chest",
+     "say": "Put two thick bricks on the left and right. Close the top with long plates.",
+     "need": [
+      "foot"
+     ],
+     "parts": [
       {
        "id": "2456.dat",
        "color": 70,
        "color_name": "Reddish Brown",
        "desc": "Brick  2 x  6",
        "qty": 2
-      }
-     ],
-     "sub": [],
-     "way": [
-      1,
-      1,
-      1,
-      1
-     ]
-    },
-    {
-     "n": 2,
-     "start": 4,
-     "count": 10,
-     "key": "sides of the coat",
-     "say": "Add two grey plates and leaning slopes on the left and right. Lock them with long black plates. Cover the sides with brown tiles.",
-     "need": [
-      "foot"
-     ],
-     "parts": [
+      },
       {
-       "id": "6636.dat",
-       "color": 70,
-       "color_name": "Reddish Brown",
-       "desc": "Tile  1 x  6",
+       "id": "3460.dat",
+       "color": 308,
+       "color_name": "Dark Brown",
+       "desc": "Plate  1 x  8",
        "qty": 2
       },
       {
-       "id": "3008.dat",
+       "id": "4477.dat",
        "color": 70,
        "color_name": "Reddish Brown",
-       "desc": "Brick  1 x  8",
+       "desc": "Plate  1 x 10",
        "qty": 2
       },
       {
-       "id": "60478.dat",
-       "color": 0,
-       "color_name": "Black",
-       "desc": "Plate  1 x  2 with Handle on End",
-       "qty": 4
-      },
-      {
-       "id": "35480.dat",
-       "color": 2,
-       "color_name": "Green",
-       "desc": "Plate  1 x  2 with Round Ends and 2 Open Studs",
+       "id": "4477.dat",
+       "color": 72,
+       "color_name": "Dark Bluish Grey",
+       "desc": "Plate  1 x 10",
        "qty": 2
       }
      ],
      "sub": [],
      "way": [
-      1,
-      1,
-      1,
-      1,
+      -1,
+      -1,
       1,
       1,
       1,
@@ -95,49 +99,34 @@
     },
     {
      "n": 3,
-     "start": 14,
-     "count": 10,
-     "key": "sides of the coat (2)",
-     "say": "More for the sides of the coat. Part 2 of 3.",
+     "start": 18,
+     "count": 12,
+     "key": "shoulders",
+     "say": "Put slopes on the left and right. Let them go down. These are the shoulders.",
      "need": [
-      "foot",
-      "sides of the coat"
+      "chest"
      ],
      "parts": [
       {
-       "id": "3023.dat",
+       "id": "15068.dat",
        "color": 70,
        "color_name": "Reddish Brown",
-       "desc": "Plate  1 x  2",
-       "qty": 2
+       "desc": "Slope Brick Curved  2 x  2 x  0.667",
+       "qty": 6
       },
       {
-       "id": "2445.dat",
-       "color": 0,
-       "color_name": "Black",
-       "desc": "Plate  2 x 12",
-       "qty": 2
+       "id": "11477.dat",
+       "color": 308,
+       "color_name": "Dark Brown",
+       "desc": "Slope Brick Curved  2 x  1",
+       "qty": 4
       },
       {
-       "id": "3660a.dat",
+       "id": "35044.dat",
        "color": 70,
        "color_name": "Reddish Brown",
-       "desc": "Slope Brick 45  2 x  2 Inverted without Inner Stopper Ring",
-       "qty": 3
-      },
-      {
-       "id": "87609.dat",
-       "color": 72,
-       "color_name": "Dark Bluish Grey",
-       "desc": "Plate  2 x  6 x  0.667 with Four Studs On Side and Four Raised",
+       "desc": "Plate  4 x  4 with  3 x  3 Quarter Circle Cutout",
        "qty": 2
-      },
-      {
-       "id": "6636.dat",
-       "color": 70,
-       "color_name": "Reddish Brown",
-       "desc": "Tile  1 x  6",
-       "qty": 1
       }
      ],
      "sub": [],
@@ -146,49 +135,57 @@
       1,
       1,
       1,
-      -1,
-      -1,
       1,
       1,
-      -1,
-      -1
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
      ]
     },
     {
      "n": 4,
-     "start": 24,
-     "count": 4,
-     "key": "sides of the coat (3)",
-     "say": "More for the sides of the coat. Part 3 of 3.",
+     "start": 30,
+     "count": 10,
+     "key": "coat",
+     "say": "Put long brown tiles on the shoulders. Put two long slopes on each side. Put two brown panels at the neck. This is the collar.",
      "need": [
-      "sides of the coat",
-      "sides of the coat (2)"
+      "foot",
+      "chest"
      ],
      "parts": [
+      {
+       "id": "98138.dat",
+       "color": 84,
+       "color_name": "Medium Nougat",
+       "desc": "Tile  1 x  1 Round with Groove",
+       "qty": 2
+      },
       {
        "id": "6636.dat",
        "color": 70,
        "color_name": "Reddish Brown",
        "desc": "Tile  1 x  6",
-       "qty": 1
+       "qty": 2
       },
       {
-       "id": "3660a.dat",
+       "id": "99563.dat",
        "color": 70,
        "color_name": "Reddish Brown",
-       "desc": "Slope Brick 45  2 x  2 Inverted without Inner Stopper Ring",
-       "qty": 1
-      },
-      {
-       "id": "2445.dat",
-       "color": 0,
-       "color_name": "Black",
-       "desc": "Plate  2 x 12",
-       "qty": 2
+       "desc": "=Tile  1 x  2 Chamfered with 2 Top Indentations",
+       "qty": 6
       }
      ],
      "sub": [],
      "way": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
       1,
       1,
       1,
@@ -197,35 +194,39 @@
     },
     {
      "n": 5,
-     "start": 28,
-     "count": 10,
-     "key": "chest",
-     "say": "Build the chest from long bricks and long plates.",
+     "start": 40,
+     "count": 7,
+     "key": "coat (2)",
+     "say": "More for the coat. Part 2 of 2.",
      "need": [
-      "sides of the coat (2)",
-      "sides of the coat (3)"
+      "chest",
+      "shoulders"
      ],
      "parts": [
       {
-       "id": "35480.dat",
-       "color": 2,
-       "color_name": "Green",
-       "desc": "Plate  1 x  2 with Round Ends and 2 Open Studs",
-       "qty": 8
-      },
-      {
-       "id": "4477.dat",
+       "id": "99563.dat",
        "color": 70,
        "color_name": "Reddish Brown",
-       "desc": "Plate  1 x 10",
+       "desc": "=Tile  1 x  2 Chamfered with 2 Top Indentations",
+       "qty": 1
+      },
+      {
+       "id": "30413.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Panel  1 x  4 x  1 with Rounded Corners, Thick Wall",
        "qty": 2
+      },
+      {
+       "id": "60477.dat",
+       "color": 308,
+       "color_name": "Dark Brown",
+       "desc": "Slope Brick 18  4 x  1",
+       "qty": 4
       }
      ],
      "sub": [],
      "way": [
-      1,
-      1,
-      1,
       1,
       1,
       1,
@@ -237,48 +238,46 @@
     },
     {
      "n": 6,
-     "start": 38,
-     "count": 11,
-     "key": "chest (2)",
-     "say": "More for the chest. Part 2 of 2.",
+     "start": 47,
+     "count": 10,
+     "key": "neck",
+     "say": "Put two grey plates on the chest. Put bricks on them. Turn the next row. Close the top with four small plates.",
      "need": [
-      "sides of the coat (2)",
-      "sides of the coat (3)",
-      "chest"
+      "shoulders",
+      "coat (2)"
      ],
      "parts": [
       {
-       "id": "4477.dat",
-       "color": 70,
-       "color_name": "Reddish Brown",
-       "desc": "Plate  1 x 10",
-       "qty": 1
-      },
-      {
-       "id": "3008.dat",
-       "color": 70,
-       "color_name": "Reddish Brown",
-       "desc": "Brick  1 x  8",
-       "qty": 4
-      },
-      {
-       "id": "3023.dat",
-       "color": 70,
-       "color_name": "Reddish Brown",
-       "desc": "Plate  1 x  2",
+       "id": "87609.dat",
+       "color": 72,
+       "color_name": "Dark Bluish Grey",
+       "desc": "Plate  2 x  6 x  0.667 with Four Studs On Side and Four Raised",
        "qty": 2
       },
       {
-       "id": "3460.dat",
+       "id": "3700.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Technic Brick  1 x  2 with Hole",
+       "qty": 4
+      },
+      {
+       "id": "11477.dat",
        "color": 308,
        "color_name": "Dark Brown",
-       "desc": "Plate  1 x  8",
-       "qty": 4
+       "desc": "Slope Brick Curved  2 x  1",
+       "qty": 3
+      },
+      {
+       "id": "30137.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Brick  1 x  4 Log",
+       "qty": 1
       }
      ],
      "sub": [],
      "way": [
-      1,
       1,
       1,
       1,
@@ -293,27 +292,31 @@
     },
     {
      "n": 7,
-     "start": 49,
-     "count": 8,
-     "key": "shoulders",
-     "say": "Put round slopes on both sides. Let each one overlap the one below. These are the shoulders.",
+     "start": 57,
+     "count": 7,
+     "key": "neck (2)",
+     "say": "More for the neck. Part 2 of 2.",
      "need": [
-      "sides of the coat (2)",
-      "sides of the coat (3)",
-      "chest"
+      "neck"
      ],
      "parts": [
       {
-       "id": "15068.dat",
-       "color": 0,
-       "color_name": "Black",
-       "desc": "Slope Brick Curved  2 x  2 x  0.667",
-       "qty": 8
+       "id": "30137.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Brick  1 x  4 Log",
+       "qty": 3
+      },
+      {
+       "id": "63868.dat",
+       "color": 308,
+       "color_name": "Dark Brown",
+       "desc": "Plate  1 x  2 with Clip Horizontal on End (Thick C-Clip)",
+       "qty": 4
       }
      ],
      "sub": [],
      "way": [
-      1,
       1,
       1,
       1,
@@ -325,212 +328,7 @@
     },
     {
      "n": 8,
-     "start": 57,
-     "count": 12,
-     "key": "breast and back",
-     "say": "Put brown slopes on the front. Put black slopes on the back.",
-     "need": [
-      "sides of the coat (2)",
-      "sides of the coat (3)",
-      "chest (2)"
-     ],
-     "parts": [
-      {
-       "id": "15068.dat",
-       "color": 70,
-       "color_name": "Reddish Brown",
-       "desc": "Slope Brick Curved  2 x  2 x  0.667",
-       "qty": 6
-      },
-      {
-       "id": "15068.dat",
-       "color": 0,
-       "color_name": "Black",
-       "desc": "Slope Brick Curved  2 x  2 x  0.667",
-       "qty": 6
-      }
-     ],
-     "sub": [],
-     "way": [
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1
-     ]
-    },
-    {
-     "n": 9,
-     "start": 69,
-     "count": 10,
-     "key": "neck",
-     "say": "Put a round plate on the chest. Push an axle up through it. Build small bricks around it. Put two log bricks on top. Put two more across them.",
-     "need": [
-      "chest (2)"
-     ],
-     "parts": [
-      {
-       "id": "11213.dat",
-       "color": 28,
-       "color_name": "Dark Tan",
-       "desc": "Plate  6 x  6 Round with Hole and Snapstud",
-       "qty": 1
-      },
-      {
-       "id": "3700.dat",
-       "color": 70,
-       "color_name": "Reddish Brown",
-       "desc": "Technic Brick  1 x  2 with Hole",
-       "qty": 4
-      },
-      {
-       "id": "32064a.dat",
-       "color": 308,
-       "color_name": "Dark Brown",
-       "desc": "Technic Brick  1 x  2 with Axlehole with Open Sides and Stud Blocker",
-       "qty": 2
-      },
-      {
-       "id": "4032a.dat",
-       "color": 10,
-       "color_name": "Bright Green",
-       "desc": "Plate  2 x  2 Round with Axlehole",
-       "qty": 3
-      }
-     ],
-     "sub": [],
-     "way": [
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1
-     ]
-    },
-    {
-     "n": 10,
-     "start": 79,
-     "count": 9,
-     "key": "neck (2)",
-     "say": "More for the neck. Part 2 of 2.",
-     "need": [
-      "neck"
-     ],
-     "parts": [
-      {
-       "id": "32062.dat",
-       "color": 4,
-       "color_name": "Red",
-       "desc": "Technic Axle  2 Notched",
-       "qty": 1
-      },
-      {
-       "id": "15573.dat",
-       "color": 70,
-       "color_name": "Reddish Brown",
-       "desc": "Plate  1 x  2 with Groove with 1 Centre Stud, without Understud",
-       "qty": 4
-      },
-      {
-       "id": "30137.dat",
-       "color": 70,
-       "color_name": "Reddish Brown",
-       "desc": "Brick  1 x  4 Log",
-       "qty": 4
-      }
-     ],
-     "sub": [],
-     "way": [
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1
-     ]
-    },
-    {
-     "n": 11,
-     "start": 88,
-     "count": 9,
-     "key": "moss",
-     "say": "Put green leaves on the coat and around the neck.",
-     "need": [
-      "sides of the coat (2)",
-      "chest (2)",
-      "neck"
-     ],
-     "parts": [
-      {
-       "id": "32607.dat",
-       "color": 2,
-       "color_name": "Green",
-       "desc": "Plate  1 x  1 Round with  3 Leaves",
-       "qty": 9
-      }
-     ],
-     "sub": [],
-     "way": [
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1
-     ]
-    },
-    {
-     "n": 12,
-     "start": 97,
-     "count": 8,
-     "key": "frogs",
-     "say": "Put pink frogs on both shoulders. Turn their faces up.",
-     "need": [
-      "sides of the coat (3)",
-      "chest (2)"
-     ],
-     "parts": [
-      {
-       "id": "33320.dat",
-       "color": 29,
-       "color_name": "Bright Pink",
-       "desc": "Animal Frog",
-       "qty": 8
-      }
-     ],
-     "sub": [],
-     "way": [
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1
-     ]
-    },
-    {
-     "n": 13,
-     "start": 105,
+     "start": 64,
      "count": 10,
      "key": "brackets",
      "say": "Put two brackets in front and two behind. Put the left ones one plate higher. The head leans on them.",
@@ -547,24 +345,17 @@
       },
       {
        "id": "3023.dat",
-       "color": 308,
-       "color_name": "Dark Brown",
-       "desc": "Plate  1 x  2",
-       "qty": 2
-      },
-      {
-       "id": "3023.dat",
        "color": 70,
        "color_name": "Reddish Brown",
        "desc": "Plate  1 x  2",
-       "qty": 3
+       "qty": 4
       },
       {
-       "id": "24866.dat",
+       "id": "26047.dat",
        "color": 2,
        "color_name": "Green",
-       "desc": "Plate  1 x  1 with  5 Petals",
-       "qty": 2
+       "desc": "Plate  1 x  1 Round with Horizontal Handle on Side",
+       "qty": 3
       }
      ],
      "sub": [],
@@ -582,15 +373,22 @@
      ]
     },
     {
-     "n": 14,
-     "start": 115,
+     "n": 9,
+     "start": 74,
      "count": 4,
      "key": "brackets (2)",
      "say": "More for the brackets. Part 2 of 2.",
      "need": [
-      "brackets"
+      "neck (2)"
      ],
      "parts": [
+      {
+       "id": "3023.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Plate  1 x  2",
+       "qty": 2
+      },
       {
        "id": "44728.dat",
        "color": 70,
@@ -599,18 +397,11 @@
        "qty": 1
       },
       {
-       "id": "3023.dat",
-       "color": 70,
-       "color_name": "Reddish Brown",
-       "desc": "Plate  1 x  2",
-       "qty": 1
-      },
-      {
-       "id": "24866.dat",
+       "id": "26047.dat",
        "color": 2,
        "color_name": "Green",
-       "desc": "Plate  1 x  1 with  5 Petals",
-       "qty": 2
+       "desc": "Plate  1 x  1 Round with Horizontal Handle on Side",
+       "qty": 1
       }
      ],
      "sub": [],
@@ -622,22 +413,22 @@
      ]
     },
     {
-     "n": 15,
-     "start": 119,
-     "count": 5,
-     "key": "jaw",
-     "say": "Hang the big tan plate on the front. This is the face. Hang two dark plates behind it. Join them with two bricks with side studs.",
+     "n": 10,
+     "start": 78,
+     "count": 9,
+     "key": "face",
+     "say": "Hang the big tan plate on the front. This is the face. Hang long dark plates behind it. Join them with bricks with side studs.",
      "need": [
       "brackets",
       "brackets (2)"
      ],
      "parts": [
       {
-       "id": "3036.dat",
-       "color": 28,
-       "color_name": "Dark Tan",
-       "desc": "Plate  6 x  8",
-       "qty": 1
+       "id": "3021.dat",
+       "color": 0,
+       "color_name": "Black",
+       "desc": "Plate  2 x  3",
+       "qty": 2
       },
       {
        "id": "3795.dat",
@@ -647,15 +438,281 @@
        "qty": 2
       },
       {
-       "id": "30414.dat",
+       "id": "3623.dat",
        "color": 71,
        "color_name": "Light Bluish Grey",
-       "desc": "Brick  1 x  4 with Studs on Side",
+       "desc": "Plate  1 x  3",
+       "qty": 2
+      },
+      {
+       "id": "3036.dat",
+       "color": 28,
+       "color_name": "Dark Tan",
+       "desc": "Plate  6 x  8",
+       "qty": 1
+      },
+      {
+       "id": "15573.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Plate  1 x  2 with Groove with 1 Centre Stud, without Understud",
        "qty": 2
       }
      ],
      "sub": [],
      "way": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      -1,
+      1,
+      1
+     ]
+    },
+    {
+     "n": 11,
+     "start": 87,
+     "count": 4,
+     "key": "face (2)",
+     "say": "More for the face. Part 2 of 2.",
+     "need": [
+      "face"
+     ],
+     "parts": [
+      {
+       "id": "30414.dat",
+       "color": 71,
+       "color_name": "Light Bluish Grey",
+       "desc": "Brick  1 x  4 with Studs on Side",
+       "qty": 2
+      },
+      {
+       "id": "3460.dat",
+       "color": 308,
+       "color_name": "Dark Brown",
+       "desc": "Plate  1 x  8",
+       "qty": 2
+      }
+     ],
+     "sub": [],
+     "way": [
+      -1,
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "n": 12,
+     "start": 91,
+     "count": 10,
+     "key": "skull",
+     "say": "Put bricks with side studs all round. Build two rows. Put plates between them.",
+     "need": [
+      "face",
+      "face (2)"
+     ],
+     "parts": [
+      {
+       "id": "87609.dat",
+       "color": 72,
+       "color_name": "Dark Bluish Grey",
+       "desc": "Plate  2 x  6 x  0.667 with Four Studs On Side and Four Raised",
+       "qty": 1
+      },
+      {
+       "id": "30414.dat",
+       "color": 71,
+       "color_name": "Light Bluish Grey",
+       "desc": "Brick  1 x  4 with Studs on Side",
+       "qty": 3
+      },
+      {
+       "id": "30357.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Plate  3 x  3 with  2 x  2 Corner Round",
+       "qty": 3
+      },
+      {
+       "id": "3005.dat",
+       "color": 71,
+       "color_name": "Light Bluish Grey",
+       "desc": "Brick  1 x  1",
+       "qty": 3
+      }
+     ],
+     "sub": [],
+     "way": [
+      1,
+      -1,
+      -1,
+      1,
+      -1,
+      1,
+      1,
+      -1,
+      1,
+      1
+     ]
+    },
+    {
+     "n": 13,
+     "start": 101,
+     "count": 5,
+     "key": "skull (2)",
+     "say": "More for the skull. Part 2 of 2.",
+     "need": [
+      "face",
+      "face (2)",
+      "skull"
+     ],
+     "parts": [
+      {
+       "id": "30414.dat",
+       "color": 71,
+       "color_name": "Light Bluish Grey",
+       "desc": "Brick  1 x  4 with Studs on Side",
+       "qty": 3
+      },
+      {
+       "id": "30357.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Plate  3 x  3 with  2 x  2 Corner Round",
+       "qty": 1
+      },
+      {
+       "id": "3005.dat",
+       "color": 71,
+       "color_name": "Light Bluish Grey",
+       "desc": "Brick  1 x  1",
+       "qty": 1
+      }
+     ],
+     "sub": [],
+     "way": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "n": 14,
+     "start": 106,
+     "count": 10,
+     "key": "top of the head",
+     "say": "Build one more row in front. Put a round plate and a bracket on each back corner.",
+     "need": [
+      "skull",
+      "skull (2)"
+     ],
+     "parts": [
+      {
+       "id": "2450.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Plate  3 x  3 without Corner",
+       "qty": 2
+      },
+      {
+       "id": "3666.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Plate  1 x  6",
+       "qty": 1
+      },
+      {
+       "id": "3023.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Plate  1 x  2",
+       "qty": 3
+      },
+      {
+       "id": "2420.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Plate  2 x  2 Corner",
+       "qty": 2
+      },
+      {
+       "id": "11476.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Plate  1 x  2 with Clip Horizontal on Side (Thick C-Clip)",
+       "qty": 2
+      }
+     ],
+     "sub": [],
+     "way": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "n": 15,
+     "start": 116,
+     "count": 6,
+     "key": "top of the head (2)",
+     "say": "More for the top of the head. Part 2 of 4.",
+     "need": [
+      "face",
+      "top of the head"
+     ],
+     "parts": [
+      {
+       "id": "3700.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Technic Brick  1 x  2 with Hole",
+       "qty": 1
+      },
+      {
+       "id": "30414.dat",
+       "color": 71,
+       "color_name": "Light Bluish Grey",
+       "desc": "Brick  1 x  4 with Studs on Side",
+       "qty": 1
+      },
+      {
+       "id": "24866.dat",
+       "color": 2,
+       "color_name": "Green",
+       "desc": "Plate  1 x  1 with  5 Petals",
+       "qty": 2
+      },
+      {
+       "id": "3023.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Plate  1 x  2",
+       "qty": 1
+      },
+      {
+       "id": "4032a.dat",
+       "color": 10,
+       "color_name": "Bright Green",
+       "desc": "Plate  2 x  2 Round with Axlehole",
+       "qty": 1
+      }
+     ],
+     "sub": [],
+     "way": [
+      1,
       1,
       1,
       1,
@@ -665,133 +722,166 @@
     },
     {
      "n": 16,
-     "start": 124,
-     "count": 10,
-     "key": "skull",
-     "say": "Put bricks on the corners. Change the direction in each layer. Close the top with four plates and a ring of bricks.",
+     "start": 122,
+     "count": 7,
+     "key": "top of the head (3)",
+     "say": "More for the top of the head. Part 3 of 4.",
      "need": [
-      "jaw"
+      "top of the head (2)"
      ],
      "parts": [
       {
-       "id": "30414.dat",
-       "color": 71,
-       "color_name": "Light Bluish Grey",
-       "desc": "Brick  1 x  4 with Studs on Side",
-       "qty": 2
-      },
-      {
-       "id": "2450.dat",
+       "id": "44728.dat",
        "color": 70,
        "color_name": "Reddish Brown",
-       "desc": "Plate  3 x  3 without Corner",
-       "qty": 1
+       "desc": "Bracket  1 x  2 -  2 x  2 Down",
+       "qty": 2
       },
       {
        "id": "3700.dat",
        "color": 70,
        "color_name": "Reddish Brown",
        "desc": "Technic Brick  1 x  2 with Hole",
-       "qty": 5
+       "qty": 1
+      },
+      {
+       "id": "4032a.dat",
+       "color": 10,
+       "color_name": "Bright Green",
+       "desc": "Plate  2 x  2 Round with Axlehole",
+       "qty": 1
       },
       {
        "id": "3023.dat",
        "color": 70,
        "color_name": "Reddish Brown",
        "desc": "Plate  1 x  2",
-       "qty": 2
-      }
-     ],
-     "sub": [],
-     "way": [
-      1,
-      -1,
-      -1,
-      -1,
-      -1,
-      1,
-      1,
-      1,
-      -1,
-      -1
-     ]
-    },
-    {
-     "n": 17,
-     "start": 134,
-     "count": 10,
-     "key": "skull (2)",
-     "say": "More for the skull. Part 2 of 3.",
-     "need": [
-      "skull"
-     ],
-     "parts": [
-      {
-       "id": "3700.dat",
-       "color": 70,
-       "color_name": "Reddish Brown",
-       "desc": "Technic Brick  1 x  2 with Hole",
-       "qty": 3
-      },
-      {
-       "id": "30414.dat",
-       "color": 71,
-       "color_name": "Light Bluish Grey",
-       "desc": "Brick  1 x  4 with Studs on Side",
-       "qty": 3
-      },
-      {
-       "id": "3005.dat",
-       "color": 71,
-       "color_name": "Light Bluish Grey",
-       "desc": "Brick  1 x  1",
-       "qty": 2
+       "qty": 1
       },
       {
        "id": "3023.dat",
        "color": 308,
        "color_name": "Dark Brown",
        "desc": "Plate  1 x  2",
-       "qty": 1
+       "qty": 2
+      }
+     ],
+     "sub": [],
+     "way": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "n": 17,
+     "start": 129,
+     "count": 5,
+     "key": "top of the head (4)",
+     "say": "More for the top of the head. Part 4 of 4.",
+     "need": [
+      "top of the head (3)"
+     ],
+     "parts": [
+      {
+       "id": "98138.dat",
+       "color": 84,
+       "color_name": "Medium Nougat",
+       "desc": "Tile  1 x  1 Round with Groove",
+       "qty": 4
       },
       {
-       "id": "2450.dat",
+       "id": "3023.dat",
        "color": 70,
        "color_name": "Reddish Brown",
-       "desc": "Plate  3 x  3 without Corner",
+       "desc": "Plate  1 x  2",
        "qty": 1
       }
      ],
      "sub": [],
      "way": [
-      -1,
-      -1,
       1,
       1,
       1,
-      1,
-      1,
-      -1,
       1,
       1
      ]
     },
     {
      "n": 18,
-     "start": 144,
-     "count": 4,
-     "key": "skull (3)",
-     "say": "More for the skull. Part 3 of 3.",
+     "start": 134,
+     "count": 10,
+     "key": "sides of the head",
+     "say": "Push long plates on the side studs. Do the left side, the right side and the two back corners.",
      "need": [
       "skull",
-      "skull (2)"
+      "skull (2)",
+      "top of the head (3)"
      ],
      "parts": [
       {
-       "id": "30414.dat",
+       "id": "3460.dat",
+       "color": 308,
+       "color_name": "Dark Brown",
+       "desc": "Plate  1 x  8",
+       "qty": 7
+      },
+      {
+       "id": "3623.dat",
        "color": 71,
        "color_name": "Light Bluish Grey",
-       "desc": "Brick  1 x  4 with Studs on Side",
+       "desc": "Plate  1 x  3",
+       "qty": 2
+      },
+      {
+       "id": "3023.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Plate  1 x  2",
+       "qty": 1
+      }
+     ],
+     "sub": [],
+     "way": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "n": 19,
+     "start": 144,
+     "count": 6,
+     "key": "sides of the head (2)",
+     "say": "More for the sides of the head. Part 2 of 2.",
+     "need": [
+      "top of the head (3)",
+      "sides of the head"
+     ],
+     "parts": [
+      {
+       "id": "3023.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Plate  1 x  2",
+       "qty": 3
+      },
+      {
+       "id": "3460.dat",
+       "color": 308,
+       "color_name": "Dark Brown",
+       "desc": "Plate  1 x  8",
        "qty": 1
       },
       {
@@ -799,32 +889,27 @@
        "color": 308,
        "color_name": "Dark Brown",
        "desc": "Plate  1 x  2",
-       "qty": 1
-      },
-      {
-       "id": "3005.dat",
-       "color": 71,
-       "color_name": "Light Bluish Grey",
-       "desc": "Brick  1 x  1",
        "qty": 2
       }
      ],
      "sub": [],
      "way": [
       1,
-      -1,
+      1,
+      1,
+      1,
       1,
       1
      ]
     },
     {
-     "n": 19,
-     "start": 148,
+     "n": 20,
+     "start": 150,
      "count": 10,
      "key": "glasses",
      "say": "Make a ring from two white corner tiles and two small round plates. Put a big dark eye with a white light in it. Build two of these.",
      "need": [
-      "jaw"
+      "face"
      ],
      "parts": [
       {
@@ -864,13 +949,13 @@
      ]
     },
     {
-     "n": 20,
-     "start": 158,
+     "n": 21,
+     "start": 160,
      "count": 4,
      "key": "glasses (2)",
      "say": "More for the glasses. Part 2 of 2.",
      "need": [
-      "jaw",
+      "face",
       "glasses"
      ],
      "parts": [
@@ -891,13 +976,13 @@
      ]
     },
     {
-     "n": 21,
-     "start": 162,
+     "n": 22,
+     "start": 164,
      "count": 7,
      "key": "nose",
      "say": "Put the round bent brick on the face. Push a short axle and a round plate on its end. Put four orange tiles on it.",
      "need": [
-      "jaw"
+      "face"
      ],
      "parts": [
       {
@@ -941,145 +1026,104 @@
      ]
     },
     {
-     "n": 22,
-     "start": 169,
-     "count": 4,
-     "key": "cheeks",
-     "say": "Put four pale round tiles under the eyes.",
+     "n": 23,
+     "start": 171,
+     "count": 7,
+     "key": "pipe",
+     "say": "Put two orange tiles under the nose. Put the small shelf beside them. Hang the bent brick on the shelf. Build the bowl from round plates.",
      "need": [
-      "jaw"
+      "face"
      ],
      "parts": [
       {
+       "id": "3023.dat",
+       "color": 15,
+       "color_name": "White",
+       "desc": "Plate  1 x  2",
+       "qty": 1
+      },
+      {
+       "id": "3023.dat",
+       "color": 308,
+       "color_name": "Dark Brown",
+       "desc": "Plate  1 x  2",
+       "qty": 2
+      },
+      {
+       "id": "99206.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Plate  2 x  2 x  0.667 with Two Studs On Side and Two Raised",
+       "qty": 1
+      },
+      {
        "id": "98138.dat",
-       "color": 78,
-       "color_name": "Light Nougat",
+       "color": 84,
+       "color_name": "Medium Nougat",
+       "desc": "Tile  1 x  1 Round with Groove",
+       "qty": 2
+      },
+      {
+       "id": "30099.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Arch  1 x  5 x  4 Inverted",
+       "qty": 1
+      }
+     ],
+     "sub": [],
+     "way": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      -1
+     ]
+    },
+    {
+     "n": 24,
+     "start": 178,
+     "count": 10,
+     "key": "pipe (2)",
+     "say": "More for the pipe. Part 2 of 2.",
+     "need": [
+      "pipe"
+     ],
+     "parts": [
+      {
+       "id": "4032a.dat",
+       "color": 308,
+       "color_name": "Dark Brown",
+       "desc": "Plate  2 x  2 Round with Axlehole",
+       "qty": 4
+      },
+      {
+       "id": "44728.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Bracket  1 x  2 -  2 x  2 Down",
+       "qty": 1
+      },
+      {
+       "id": "3023.dat",
+       "color": 308,
+       "color_name": "Dark Brown",
+       "desc": "Plate  1 x  2",
+       "qty": 1
+      },
+      {
+       "id": "98138.dat",
+       "color": 84,
+       "color_name": "Medium Nougat",
        "desc": "Tile  1 x  1 Round with Groove",
        "qty": 4
       }
      ],
      "sub": [],
      "way": [
-      1,
-      1,
-      1,
-      1
-     ]
-    },
-    {
-     "n": 23,
-     "start": 173,
-     "count": 10,
-     "key": "ears",
-     "say": "Build a round ear on each side from round plates and four orange tiles. Put two pale tiles in front of each ear.",
-     "need": [
-      "skull",
-      "skull (2)"
-     ],
-     "parts": [
-      {
-       "id": "3623.dat",
-       "color": 71,
-       "color_name": "Light Bluish Grey",
-       "desc": "Plate  1 x  3",
-       "qty": 2
-      },
-      {
-       "id": "3023.dat",
-       "color": 70,
-       "color_name": "Reddish Brown",
-       "desc": "Plate  1 x  2",
-       "qty": 1
-      },
-      {
-       "id": "98138.dat",
-       "color": 78,
-       "color_name": "Light Nougat",
-       "desc": "Tile  1 x  1 Round with Groove",
-       "qty": 2
-      },
-      {
-       "id": "4032a.dat",
-       "color": 308,
-       "color_name": "Dark Brown",
-       "desc": "Plate  2 x  2 Round with Axlehole",
-       "qty": 2
-      },
-      {
-       "id": "98138.dat",
-       "color": 84,
-       "color_name": "Medium Nougat",
-       "desc": "Tile  1 x  1 Round with Groove",
-       "qty": 3
-      }
-     ],
-     "sub": [],
-     "way": [
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1
-     ]
-    },
-    {
-     "n": 24,
-     "start": 183,
-     "count": 12,
-     "key": "ears (2)",
-     "say": "More for the ears. Part 2 of 2.",
-     "need": [
-      "skull (2)",
-      "skull (3)",
-      "ears"
-     ],
-     "parts": [
-      {
-       "id": "98138.dat",
-       "color": 84,
-       "color_name": "Medium Nougat",
-       "desc": "Tile  1 x  1 Round with Groove",
-       "qty": 5
-      },
-      {
-       "id": "4032a.dat",
-       "color": 308,
-       "color_name": "Dark Brown",
-       "desc": "Plate  2 x  2 Round with Axlehole",
-       "qty": 2
-      },
-      {
-       "id": "3023.dat",
-       "color": 70,
-       "color_name": "Reddish Brown",
-       "desc": "Plate  1 x  2",
-       "qty": 1
-      },
-      {
-       "id": "98138.dat",
-       "color": 78,
-       "color_name": "Light Nougat",
-       "desc": "Tile  1 x  1 Round with Groove",
-       "qty": 2
-      },
-      {
-       "id": "3623.dat",
-       "color": 71,
-       "color_name": "Light Bluish Grey",
-       "desc": "Plate  1 x  3",
-       "qty": 2
-      }
-     ],
-     "sub": [],
-     "way": [
-      1,
-      1,
-      1,
+      -1,
       1,
       1,
       1,
@@ -1093,45 +1137,45 @@
     },
     {
      "n": 25,
-     "start": 195,
-     "count": 5,
-     "key": "mouth",
-     "say": "Put two orange tiles under the nose. Put the small shelf and the black end of the pipe beside them.",
+     "start": 188,
+     "count": 25,
+     "key": "skin",
+     "say": "Cover the face with pale round tiles.",
      "need": [
-      "jaw"
+      "face",
+      "pipe"
      ],
      "parts": [
       {
-       "id": "4032a.dat",
-       "color": 308,
-       "color_name": "Dark Brown",
-       "desc": "Plate  2 x  2 Round with Axlehole",
-       "qty": 1
-      },
-      {
-       "id": "99206.dat",
-       "color": 71,
-       "color_name": "Light Bluish Grey",
-       "desc": "Plate  2 x  2 x  0.667 with Two Studs On Side and Two Raised",
-       "qty": 1
-      },
-      {
        "id": "98138.dat",
-       "color": 84,
-       "color_name": "Medium Nougat",
+       "color": 78,
+       "color_name": "Light Nougat",
        "desc": "Tile  1 x  1 Round with Groove",
-       "qty": 2
-      },
-      {
-       "id": "3021.dat",
-       "color": 0,
-       "color_name": "Black",
-       "desc": "Plate  2 x  3",
-       "qty": 1
+       "qty": 25
       }
      ],
      "sub": [],
      "way": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
       1,
       1,
       1,
@@ -1141,47 +1185,27 @@
     },
     {
      "n": 26,
-     "start": 200,
+     "start": 213,
      "count": 10,
-     "key": "pipe",
-     "say": "Hang the bent brick on the black plate. Build the bowl from round plates, two brackets and orange tiles.",
+     "key": "ears",
+     "say": "Cover the cheeks with pale round tiles. Put two small bricks on each side. Put a round plate and four pale tiles on each one. These are the ears.",
      "need": [
-      "mouth"
+      "skull",
+      "sides of the head"
      ],
      "parts": [
       {
-       "id": "30099.dat",
-       "color": 70,
-       "color_name": "Reddish Brown",
-       "desc": "Arch  1 x  5 x  4 Inverted",
-       "qty": 1
-      },
-      {
-       "id": "4032a.dat",
-       "color": 308,
-       "color_name": "Dark Brown",
-       "desc": "Plate  2 x  2 Round with Axlehole",
-       "qty": 4
-      },
-      {
-       "id": "44728.dat",
-       "color": 70,
-       "color_name": "Reddish Brown",
-       "desc": "Bracket  1 x  2 -  2 x  2 Down",
-       "qty": 2
-      },
-      {
        "id": "98138.dat",
-       "color": 84,
-       "color_name": "Medium Nougat",
+       "color": 78,
+       "color_name": "Light Nougat",
        "desc": "Tile  1 x  1 Round with Groove",
-       "qty": 3
+       "qty": 10
       }
      ],
      "sub": [],
      "way": [
-      -1,
-      -1,
+      1,
+      1,
       1,
       1,
       1,
@@ -1194,26 +1218,40 @@
     },
     {
      "n": 27,
-     "start": 210,
+     "start": 223,
      "count": 10,
-     "key": "pipe (2)",
-     "say": "More for the pipe. Part 2 of 2.",
+     "key": "ears (2)",
+     "say": "More for the ears. Part 2 of 3.",
      "need": [
-      "pipe"
+      "sides of the head"
      ],
      "parts": [
       {
-       "id": "98138.dat",
-       "color": 84,
-       "color_name": "Medium Nougat",
-       "desc": "Tile  1 x  1 Round with Groove",
-       "qty": 9
+       "id": "32064a.dat",
+       "color": 308,
+       "color_name": "Dark Brown",
+       "desc": "Technic Brick  1 x  2 with Axlehole with Open Sides and Stud Blocker",
+       "qty": 2
       },
       {
-       "id": "99206.dat",
+       "id": "4032a.dat",
+       "color": 308,
+       "color_name": "Dark Brown",
+       "desc": "Plate  2 x  2 Round with Axlehole",
+       "qty": 1
+      },
+      {
+       "id": "98138.dat",
+       "color": 78,
+       "color_name": "Light Nougat",
+       "desc": "Tile  1 x  1 Round with Groove",
+       "qty": 6
+      },
+      {
+       "id": "3004.dat",
        "color": 70,
        "color_name": "Reddish Brown",
-       "desc": "Plate  2 x  2 x  0.667 with Two Studs On Side and Two Raised",
+       "desc": "Brick  1 x  2",
        "qty": 1
       }
      ],
@@ -1233,31 +1271,46 @@
     },
     {
      "n": 28,
-     "start": 220,
-     "count": 4,
-     "key": "moustache",
-     "say": "Put white leaves on the left and right under the nose.",
+     "start": 233,
+     "count": 11,
+     "key": "ears (3)",
+     "say": "More for the ears. Part 3 of 3.",
      "need": [
-      "jaw"
+      "sides of the head",
+      "ears (2)"
      ],
      "parts": [
       {
-       "id": "24866.dat",
-       "color": 2,
-       "color_name": "Green",
-       "desc": "Plate  1 x  1 with  5 Petals",
-       "qty": 2
+       "id": "3004.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Brick  1 x  2",
+       "qty": 1
       },
       {
-       "id": "2423.dat",
-       "color": 15,
-       "color_name": "White",
-       "desc": "Plant Leaves  4 x  3",
-       "qty": 2
+       "id": "4032a.dat",
+       "color": 308,
+       "color_name": "Dark Brown",
+       "desc": "Plate  2 x  2 Round with Axlehole",
+       "qty": 1
+      },
+      {
+       "id": "98138.dat",
+       "color": 78,
+       "color_name": "Light Nougat",
+       "desc": "Tile  1 x  1 Round with Groove",
+       "qty": 9
       }
      ],
      "sub": [],
      "way": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
       1,
       1,
       1,
@@ -1266,31 +1319,41 @@
     },
     {
      "n": 29,
-     "start": 224,
-     "count": 3,
-     "key": "chin",
-     "say": "Put three small plates on the chin. They hold the beard.",
+     "start": 244,
+     "count": 10,
+     "key": "back hair",
+     "say": "Put black round slopes on the back of the head. Build four rows. Put a round plate under each slope of the last row.",
      "need": [
-      "jaw"
+      "face",
+      "face (2)",
+      "sides of the head",
+      "sides of the head (2)"
      ],
      "parts": [
       {
-       "id": "35480.dat",
-       "color": 2,
-       "color_name": "Green",
-       "desc": "Plate  1 x  2 with Round Ends and 2 Open Studs",
-       "qty": 2
+       "id": "4032a.dat",
+       "color": 308,
+       "color_name": "Dark Brown",
+       "desc": "Plate  2 x  2 Round with Axlehole",
+       "qty": 4
       },
       {
-       "id": "24866.dat",
-       "color": 2,
-       "color_name": "Green",
-       "desc": "Plate  1 x  1 with  5 Petals",
-       "qty": 1
+       "id": "15068.dat",
+       "color": 0,
+       "color_name": "Black",
+       "desc": "Slope Brick Curved  2 x  2 x  0.667",
+       "qty": 6
       }
      ],
      "sub": [],
      "way": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
       1,
       1,
       1
@@ -1298,27 +1361,27 @@
     },
     {
      "n": 30,
-     "start": 227,
-     "count": 13,
-     "key": "beard",
-     "say": "Hang the white leaves under the chin. Join each leaf to the leaf before. End in one point on the chest.",
+     "start": 254,
+     "count": 10,
+     "key": "back hair (2)",
+     "say": "More for the back hair. Part 2 of 2.",
      "need": [
-      "jaw"
+      "face",
+      "face (2)",
+      "sides of the head",
+      "sides of the head (2)"
      ],
      "parts": [
       {
-       "id": "2423.dat",
-       "color": 15,
-       "color_name": "White",
-       "desc": "Plant Leaves  4 x  3",
-       "qty": 13
+       "id": "15068.dat",
+       "color": 0,
+       "color_name": "Black",
+       "desc": "Slope Brick Curved  2 x  2 x  0.667",
+       "qty": 10
       }
      ],
      "sub": [],
      "way": [
-      1,
-      1,
-      1,
       1,
       1,
       1,
@@ -1333,48 +1396,47 @@
     },
     {
      "n": 31,
-     "start": 240,
-     "count": 10,
+     "start": 264,
+     "count": 12,
      "key": "side hair",
-     "say": "Cover the head above the ears with brown tiles. Hang white leaves around the ears.",
+     "say": "Put black slopes behind the ears. Put one dark slope over each ear.",
      "need": [
-      "skull (2)",
-      "skull (3)",
-      "ears",
-      "ears (2)"
+      "sides of the head"
      ],
      "parts": [
       {
-       "id": "2423.dat",
-       "color": 15,
-       "color_name": "White",
-       "desc": "Plant Leaves  4 x  3",
-       "qty": 5
-      },
-      {
-       "id": "63864.dat",
-       "color": 70,
-       "color_name": "Reddish Brown",
-       "desc": "Tile  1 x  3",
-       "qty": 2
-      },
-      {
-       "id": "99563.dat",
-       "color": 70,
-       "color_name": "Reddish Brown",
-       "desc": "=Tile  1 x  2 Chamfered with 2 Top Indentations",
-       "qty": 2
-      },
-      {
-       "id": "24866.dat",
-       "color": 2,
-       "color_name": "Green",
-       "desc": "Plate  1 x  1 with  5 Petals",
+       "id": "4032a.dat",
+       "color": 10,
+       "color_name": "Bright Green",
+       "desc": "Plate  2 x  2 Round with Axlehole",
        "qty": 1
+      },
+      {
+       "id": "15068.dat",
+       "color": 0,
+       "color_name": "Black",
+       "desc": "Slope Brick Curved  2 x  2 x  0.667",
+       "qty": 8
+      },
+      {
+       "id": "4032a.dat",
+       "color": 308,
+       "color_name": "Dark Brown",
+       "desc": "Plate  2 x  2 Round with Axlehole",
+       "qty": 1
+      },
+      {
+       "id": "66956.dat",
+       "color": 308,
+       "color_name": "Dark Brown",
+       "desc": "Slope Brick Curved  2 x  2 with Double Cutout",
+       "qty": 2
       }
      ],
      "sub": [],
      "way": [
+      1,
+      1,
       1,
       1,
       1,
@@ -1389,14 +1451,13 @@
     },
     {
      "n": 32,
-     "start": 250,
-     "count": 6,
-     "key": "side hair (2)",
-     "say": "More for the side hair. Part 2 of 2.",
+     "start": 276,
+     "count": 10,
+     "key": "moustache",
+     "say": "Put one white leaf on the left and one on the right under the nose. Hang more leaves under the ears.",
      "need": [
-      "skull (2)",
-      "skull (3)",
-      "ears (2)"
+      "face",
+      "sides of the head"
      ],
      "parts": [
       {
@@ -1404,25 +1465,22 @@
        "color": 70,
        "color_name": "Reddish Brown",
        "desc": "Plate  1 x  2 with Groove with 1 Centre Stud, without Understud",
-       "qty": 2
+       "qty": 4
       },
       {
        "id": "2423.dat",
        "color": 15,
        "color_name": "White",
        "desc": "Plant Leaves  4 x  3",
-       "qty": 3
-      },
-      {
-       "id": "24866.dat",
-       "color": 2,
-       "color_name": "Green",
-       "desc": "Plate  1 x  1 with  5 Petals",
-       "qty": 1
+       "qty": 6
       }
      ],
      "sub": [],
      "way": [
+      1,
+      1,
+      1,
+      1,
       1,
       1,
       1,
@@ -1433,39 +1491,32 @@
     },
     {
      "n": 33,
-     "start": 256,
-     "count": 17,
-     "key": "back hair",
-     "say": "Cover the back of the head with pale tiles. Hang white leaves on them.",
+     "start": 286,
+     "count": 7,
+     "key": "moustache (2)",
+     "say": "More for the moustache. Part 2 of 2.",
      "need": [
-      "brackets",
-      "brackets (2)",
-      "jaw",
-      "skull",
-      "skull (2)",
-      "ears"
+      "sides of the head",
+      "moustache"
      ],
      "parts": [
       {
-       "id": "98138.dat",
-       "color": 78,
-       "color_name": "Light Nougat",
-       "desc": "Tile  1 x  1 Round with Groove",
-       "qty": 17
+       "id": "2423.dat",
+       "color": 15,
+       "color_name": "White",
+       "desc": "Plant Leaves  4 x  3",
+       "qty": 5
+      },
+      {
+       "id": "15573.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Plate  1 x  2 with Groove with 1 Centre Stud, without Understud",
+       "qty": 2
       }
      ],
      "sub": [],
      "way": [
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
       1,
       1,
       1,
@@ -1477,40 +1528,33 @@
     },
     {
      "n": 34,
-     "start": 273,
-     "count": 10,
-     "key": "back hair (2)",
-     "say": "More for the back hair. Part 2 of 4.",
+     "start": 293,
+     "count": 11,
+     "key": "beard",
+     "say": "Hang white leaves on the chin. Hang more leaves on them. Turn the ends down.",
      "need": [
-      "jaw",
-      "ears",
-      "ears (2)"
+      "face",
+      "pipe"
      ],
      "parts": [
-      {
-       "id": "15573.dat",
-       "color": 70,
-       "color_name": "Reddish Brown",
-       "desc": "Plate  1 x  2 with Groove with 1 Centre Stud, without Understud",
-       "qty": 2
-      },
       {
        "id": "2423.dat",
        "color": 15,
        "color_name": "White",
        "desc": "Plant Leaves  4 x  3",
-       "qty": 4
+       "qty": 10
       },
       {
-       "id": "98138.dat",
-       "color": 78,
-       "color_name": "Light Nougat",
-       "desc": "Tile  1 x  1 Round with Groove",
-       "qty": 4
+       "id": "15573.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Plate  1 x  2 with Groove with 1 Centre Stud, without Understud",
+       "qty": 1
       }
      ],
      "sub": [],
      "way": [
+      1,
       1,
       1,
       1,
@@ -1525,92 +1569,29 @@
     },
     {
      "n": 35,
-     "start": 283,
+     "start": 304,
      "count": 10,
-     "key": "back hair (3)",
-     "say": "More for the back hair. Part 3 of 4.",
-     "need": [
-      "jaw",
-      "skull (2)",
-      "ears (2)"
-     ],
-     "parts": [
-      {
-       "id": "98138.dat",
-       "color": 78,
-       "color_name": "Light Nougat",
-       "desc": "Tile  1 x  1 Round with Groove",
-       "qty": 9
-      },
-      {
-       "id": "15573.dat",
-       "color": 70,
-       "color_name": "Reddish Brown",
-       "desc": "Plate  1 x  2 with Groove with 1 Centre Stud, without Understud",
-       "qty": 1
-      }
-     ],
-     "sub": [],
-     "way": [
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1
-     ]
-    },
-    {
-     "n": 36,
-     "start": 293,
-     "count": 4,
-     "key": "back hair (4)",
-     "say": "More for the back hair. Part 4 of 4.",
-     "need": [
-      "skull (2)",
-      "back hair (2)",
-      "back hair (3)"
-     ],
-     "parts": [
-      {
-       "id": "15573.dat",
-       "color": 70,
-       "color_name": "Reddish Brown",
-       "desc": "Plate  1 x  2 with Groove with 1 Centre Stud, without Understud",
-       "qty": 3
-      },
-      {
-       "id": "2423.dat",
-       "color": 15,
-       "color_name": "White",
-       "desc": "Plant Leaves  4 x  3",
-       "qty": 1
-      }
-     ],
-     "sub": [],
-     "way": [
-      1,
-      1,
-      1,
-      1
-     ]
-    },
-    {
-     "n": 37,
-     "start": 297,
-     "count": 5,
      "key": "brim",
-     "say": "Put one big plate on the head. Put four corner plates and long plates around it. Lock them with more long plates.",
+     "say": "Lay long plates side by side on the head. Lock them with more plates across.",
      "need": [
-      "skull",
-      "skull (2)",
-      "skull (3)"
+      "top of the head (3)",
+      "top of the head (4)"
      ],
      "parts": [
+      {
+       "id": "2445.dat",
+       "color": 0,
+       "color_name": "Black",
+       "desc": "Plate  2 x 12",
+       "qty": 4
+      },
+      {
+       "id": "30503.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Plate  4 x  4 without Corner",
+       "qty": 2
+      },
       {
        "id": "3036.dat",
        "color": 28,
@@ -1619,31 +1600,17 @@
        "qty": 1
       },
       {
+       "id": "35480.dat",
+       "color": 2,
+       "color_name": "Green",
+       "desc": "Plate  1 x  2 with Round Ends and 2 Open Studs",
+       "qty": 2
+      },
+      {
        "id": "4477.dat",
-       "color": 72,
-       "color_name": "Dark Bluish Grey",
+       "color": 70,
+       "color_name": "Reddish Brown",
        "desc": "Plate  1 x 10",
-       "qty": 1
-      },
-      {
-       "id": "3023.dat",
-       "color": 308,
-       "color_name": "Dark Brown",
-       "desc": "Plate  1 x  2",
-       "qty": 1
-      },
-      {
-       "id": "3832.dat",
-       "color": 70,
-       "color_name": "Reddish Brown",
-       "desc": "Plate  2 x 10",
-       "qty": 1
-      },
-      {
-       "id": "30503.dat",
-       "color": 70,
-       "color_name": "Reddish Brown",
-       "desc": "Plate  4 x  4 without Corner",
        "qty": 1
       }
      ],
@@ -1653,12 +1620,17 @@
       1,
       -1,
       1,
-      -1
+      -1,
+      -1,
+      1,
+      1,
+      -1,
+      1
      ]
     },
     {
-     "n": 38,
-     "start": 302,
+     "n": 36,
+     "start": 314,
      "count": 10,
      "key": "brim (2)",
      "say": "More for the brim. Part 2 of 3.",
@@ -1671,48 +1643,41 @@
        "color": 308,
        "color_name": "Dark Brown",
        "desc": "Plate  1 x  8",
-       "qty": 4
-      },
-      {
-       "id": "3832.dat",
-       "color": 70,
-       "color_name": "Reddish Brown",
-       "desc": "Plate  2 x 10",
        "qty": 2
       },
       {
-       "id": "30503.dat",
-       "color": 70,
-       "color_name": "Reddish Brown",
-       "desc": "Plate  4 x  4 without Corner",
-       "qty": 1
+       "id": "35480.dat",
+       "color": 2,
+       "color_name": "Green",
+       "desc": "Plate  1 x  2 with Round Ends and 2 Open Studs",
+       "qty": 7
       },
       {
        "id": "4477.dat",
        "color": 72,
        "color_name": "Dark Bluish Grey",
        "desc": "Plate  1 x 10",
-       "qty": 3
+       "qty": 1
       }
      ],
      "sub": [],
      "way": [
       -1,
       1,
+      -1,
       1,
       -1,
-      -1,
-      -1,
-      -1,
+      1,
+      1,
       1,
       1,
       1
      ]
     },
     {
-     "n": 39,
-     "start": 312,
-     "count": 6,
+     "n": 37,
+     "start": 324,
+     "count": 5,
      "key": "brim (3)",
      "say": "More for the brim. Part 3 of 3.",
      "need": [
@@ -1721,18 +1686,11 @@
      ],
      "parts": [
       {
-       "id": "3832.dat",
-       "color": 70,
-       "color_name": "Reddish Brown",
-       "desc": "Plate  2 x 10",
-       "qty": 1
-      },
-      {
-       "id": "3460.dat",
-       "color": 308,
-       "color_name": "Dark Brown",
-       "desc": "Plate  1 x  8",
-       "qty": 2
+       "id": "35480.dat",
+       "color": 2,
+       "color_name": "Green",
+       "desc": "Plate  1 x  2 with Round Ends and 2 Open Studs",
+       "qty": 3
       },
       {
        "id": "30503.dat",
@@ -1740,41 +1698,32 @@
        "color_name": "Reddish Brown",
        "desc": "Plate  4 x  4 without Corner",
        "qty": 2
-      },
-      {
-       "id": "3023.dat",
-       "color": 308,
-       "color_name": "Dark Brown",
-       "desc": "Plate  1 x  2",
-       "qty": 1
       }
      ],
      "sub": [],
      "way": [
       1,
-      -1,
-      -1,
-      -1,
-      -1,
-      -1
+      1,
+      1,
+      1,
+      1
      ]
     },
     {
-     "n": 40,
-     "start": 318,
+     "n": 38,
+     "start": 329,
      "count": 10,
      "key": "crown",
-     "say": "Build a ring of bricks and plates with side studs. Close it with four round corner plates.",
+     "say": "Build a ring of bricks and plates with side studs. Close it with a round plate.",
      "need": [
-      "brim",
-      "brim (2)"
+      "brim"
      ],
      "parts": [
       {
-       "id": "3004.dat",
+       "id": "3700.dat",
        "color": 70,
        "color_name": "Reddish Brown",
-       "desc": "Brick  1 x  2",
+       "desc": "Technic Brick  1 x  2 with Hole",
        "qty": 2
       },
       {
@@ -1814,9 +1763,9 @@
      ]
     },
     {
-     "n": 41,
-     "start": 328,
-     "count": 12,
+     "n": 39,
+     "start": 339,
+     "count": 8,
      "key": "crown (2)",
      "say": "More for the crown. Part 2 of 2.",
      "need": [
@@ -1831,11 +1780,11 @@
        "qty": 2
       },
       {
-       "id": "30357.dat",
-       "color": 70,
-       "color_name": "Reddish Brown",
-       "desc": "Plate  3 x  3 with  2 x  2 Corner Round",
-       "qty": 4
+       "id": "11213.dat",
+       "color": 28,
+       "color_name": "Dark Tan",
+       "desc": "Plate  6 x  6 Round with Hole and Snapstud",
+       "qty": 1
       },
       {
        "id": "15573.dat",
@@ -1849,6 +1798,52 @@
        "color": 308,
        "color_name": "Dark Brown",
        "desc": "Plate  2 x  2 Round with Axlehole",
+       "qty": 1
+      }
+     ],
+     "sub": [],
+     "way": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "n": 40,
+     "start": 347,
+     "count": 10,
+     "key": "flowers",
+     "say": "Put magenta flowers around the hat. Put five pink frogs on the hat. Turn their faces to the middle.",
+     "need": [
+      "brim",
+      "brim (2)",
+      "crown"
+     ],
+     "parts": [
+      {
+       "id": "33320.dat",
+       "color": 29,
+       "color_name": "Bright Pink",
+       "desc": "Animal Frog",
+       "qty": 4
+      },
+      {
+       "id": "32607.dat",
+       "color": 2,
+       "color_name": "Green",
+       "desc": "Plate  1 x  1 Round with  3 Leaves",
+       "qty": 4
+      },
+      {
+       "id": "35480.dat",
+       "color": 2,
+       "color_name": "Green",
+       "desc": "Plate  1 x  2 with Round Ends and 2 Open Studs",
        "qty": 2
       }
      ],
@@ -1856,6 +1851,44 @@
      "way": [
       1,
       1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "n": 41,
+     "start": 357,
+     "count": 10,
+     "key": "flowers (2)",
+     "say": "More for the flowers. Part 2 of 3.",
+     "need": [
+      "crown",
+      "flowers"
+     ],
+     "parts": [
+      {
+       "id": "35480.dat",
+       "color": 2,
+       "color_name": "Green",
+       "desc": "Plate  1 x  2 with Round Ends and 2 Open Studs",
+       "qty": 2
+      },
+      {
+       "id": "32606.dat",
+       "color": 5,
+       "color_name": "Dark Pink",
+       "desc": "Plant Flower with  7 Alternate Petals with Bar and Pin Hole",
+       "qty": 8
+      }
+     ],
+     "sub": [],
+     "way": [
       1,
       1,
       1,
@@ -1870,40 +1903,33 @@
     },
     {
      "n": 42,
-     "start": 340,
-     "count": 10,
-     "key": "flowers",
-     "say": "Put green leaves around the hat. Put magenta flowers on them.",
+     "start": 367,
+     "count": 9,
+     "key": "flowers (3)",
+     "say": "More for the flowers. Part 3 of 3.",
      "need": [
-      "brim (2)",
-      "crown"
+      "brim (3)",
+      "crown",
+      "crown (2)"
      ],
      "parts": [
       {
-       "id": "32607.dat",
-       "color": 2,
-       "color_name": "Green",
-       "desc": "Plate  1 x  1 Round with  3 Leaves",
-       "qty": 4
+       "id": "33320.dat",
+       "color": 29,
+       "color_name": "Bright Pink",
+       "desc": "Animal Frog",
+       "qty": 1
       },
       {
-       "id": "35480.dat",
-       "color": 2,
-       "color_name": "Green",
-       "desc": "Plate  1 x  2 with Round Ends and 2 Open Studs",
-       "qty": 4
-      },
-      {
-       "id": "32606.dat",
-       "color": 5,
-       "color_name": "Dark Pink",
-       "desc": "Plant Flower with  7 Alternate Petals with Bar and Pin Hole",
-       "qty": 2
+       "id": "98138.dat",
+       "color": 330,
+       "color_name": "Olive Green",
+       "desc": "Tile  1 x  1 Round with Groove",
+       "qty": 8
       }
      ],
      "sub": [],
      "way": [
-      1,
       1,
       1,
       1,
@@ -1917,24 +1943,61 @@
     },
     {
      "n": 43,
-     "start": 350,
-     "count": 6,
-     "key": "flowers (2)",
-     "say": "More for the flowers. Part 2 of 2.",
+     "start": 376,
+     "count": 26,
+     "key": "sides of the hat",
+     "say": "Put green leaves and flowers on the brim. Put round tiles on the left and right of the hat.",
      "need": [
-      "flowers"
+      "brim",
+      "brim (3)",
+      "crown",
+      "crown (2)"
      ],
      "parts": [
+      {
+       "id": "32607.dat",
+       "color": 2,
+       "color_name": "Green",
+       "desc": "Plate  1 x  1 Round with  3 Leaves",
+       "qty": 11
+      },
       {
        "id": "32606.dat",
        "color": 5,
        "color_name": "Dark Pink",
        "desc": "Plant Flower with  7 Alternate Petals with Bar and Pin Hole",
-       "qty": 6
+       "qty": 7
+      },
+      {
+       "id": "98138.dat",
+       "color": 330,
+       "color_name": "Olive Green",
+       "desc": "Tile  1 x  1 Round with Groove",
+       "qty": 8
       }
      ],
      "sub": [],
      "way": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
       1,
       1,
       1,
@@ -1945,26 +2008,44 @@
     },
     {
      "n": 44,
-     "start": 356,
-     "count": 5,
-     "key": "frogs on the hat",
-     "say": "Put five pink frogs on the hat. Turn their faces to the middle.",
+     "start": 402,
+     "count": 24,
+     "key": "top of the hat",
+     "say": "Cover the top of the hat with round tiles.",
      "need": [
-      "brim",
-      "brim (2)",
-      "brim (3)"
+      "crown",
+      "crown (2)"
      ],
      "parts": [
       {
-       "id": "33320.dat",
-       "color": 29,
-       "color_name": "Bright Pink",
-       "desc": "Animal Frog",
-       "qty": 5
+       "id": "98138.dat",
+       "color": 28,
+       "color_name": "Dark Tan",
+       "desc": "Tile  1 x  1 Round with Groove",
+       "qty": 24
       }
      ],
      "sub": [],
      "way": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
       1,
       1,
       1,
@@ -1974,53 +2055,24 @@
     },
     {
      "n": 45,
-     "start": 361,
-     "count": 24,
-     "key": "straw",
-     "say": "Cover the hat with rings of round tiles. Put leaves and flowers between them.",
+     "start": 426,
+     "count": 4,
+     "key": "top of the hat (2)",
+     "say": "More for the top of the hat. Part 2 of 2.",
      "need": [
-      "brim",
-      "brim (2)",
-      "brim (3)"
+      "crown (2)"
      ],
      "parts": [
       {
        "id": "98138.dat",
-       "color": 330,
-       "color_name": "Olive Green",
+       "color": 28,
+       "color_name": "Dark Tan",
        "desc": "Tile  1 x  1 Round with Groove",
-       "qty": 14
-      },
-      {
-       "id": "98138.dat",
-       "color": 84,
-       "color_name": "Medium Nougat",
-       "desc": "Tile  1 x  1 Round with Groove",
-       "qty": 10
+       "qty": 4
       }
      ],
      "sub": [],
      "way": [
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
       1,
       1,
       1,
@@ -2029,14 +2081,13 @@
     },
     {
      "n": 46,
-     "start": 385,
+     "start": 430,
      "count": 24,
-     "key": "straw (2)",
-     "say": "More for the straw. Part 2 of 7.",
+     "key": "edge of the hat",
+     "say": "Put round tiles along the edge of the hat.",
      "need": [
       "brim",
-      "brim (2)",
-      "brim (3)"
+      "brim (2)"
      ],
      "parts": [
       {
@@ -2044,21 +2095,14 @@
        "color": 330,
        "color_name": "Olive Green",
        "desc": "Tile  1 x  1 Round with Groove",
-       "qty": 10
-      },
-      {
-       "id": "32607.dat",
-       "color": 2,
-       "color_name": "Green",
-       "desc": "Plate  1 x  1 Round with  3 Leaves",
-       "qty": 7
+       "qty": 18
       },
       {
        "id": "98138.dat",
        "color": 84,
        "color_name": "Medium Nougat",
        "desc": "Tile  1 x  1 Round with Groove",
-       "qty": 7
+       "qty": 6
       }
      ],
      "sub": [],
@@ -2091,15 +2135,13 @@
     },
     {
      "n": 47,
-     "start": 409,
-     "count": 24,
-     "key": "straw (3)",
-     "say": "More for the straw. Part 3 of 7.",
+     "start": 454,
+     "count": 6,
+     "key": "edge of the hat (2)",
+     "say": "More for the edge of the hat. Part 2 of 2.",
      "need": [
       "brim",
-      "brim (2)",
-      "brim (3)",
-      "crown"
+      "brim (3)"
      ],
      "parts": [
       {
@@ -2107,36 +2149,18 @@
        "color": 330,
        "color_name": "Olive Green",
        "desc": "Tile  1 x  1 Round with Groove",
-       "qty": 18
+       "qty": 1
       },
       {
        "id": "98138.dat",
-       "color": 28,
-       "color_name": "Dark Tan",
+       "color": 84,
+       "color_name": "Medium Nougat",
        "desc": "Tile  1 x  1 Round with Groove",
-       "qty": 6
+       "qty": 5
       }
      ],
      "sub": [],
      "way": [
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
       1,
       1,
       1,
@@ -2147,15 +2171,13 @@
     },
     {
      "n": 48,
-     "start": 433,
-     "count": 14,
-     "key": "straw (4)",
-     "say": "More for the straw. Part 4 of 7.",
+     "start": 460,
+     "count": 24,
+     "key": "straw",
+     "say": "Put more round tiles inside the first ring.",
      "need": [
       "brim",
-      "brim (2)",
-      "brim (3)",
-      "straw (2)"
+      "brim (2)"
      ],
      "parts": [
       {
@@ -2163,25 +2185,28 @@
        "color": 330,
        "color_name": "Olive Green",
        "desc": "Tile  1 x  1 Round with Groove",
-       "qty": 6
+       "qty": 15
       },
       {
        "id": "98138.dat",
        "color": 84,
        "color_name": "Medium Nougat",
        "desc": "Tile  1 x  1 Round with Groove",
-       "qty": 5
-      },
-      {
-       "id": "32606.dat",
-       "color": 5,
-       "color_name": "Dark Pink",
-       "desc": "Plant Flower with  7 Alternate Petals with Bar and Pin Hole",
-       "qty": 3
+       "qty": 9
       }
      ],
      "sub": [],
      "way": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
       1,
       1,
       1,
@@ -2200,51 +2225,25 @@
     },
     {
      "n": 49,
-     "start": 447,
-     "count": 10,
-     "key": "straw (5)",
-     "say": "More for the straw. Part 5 of 7.",
+     "start": 484,
+     "count": 6,
+     "key": "straw (2)",
+     "say": "More for the straw. Part 2 of 2.",
      "need": [
-      "brim",
       "brim (2)",
-      "crown"
+      "brim (3)"
      ],
      "parts": [
-      {
-       "id": "32607.dat",
-       "color": 2,
-       "color_name": "Green",
-       "desc": "Plate  1 x  1 Round with  3 Leaves",
-       "qty": 5
-      },
       {
        "id": "98138.dat",
        "color": 84,
        "color_name": "Medium Nougat",
        "desc": "Tile  1 x  1 Round with Groove",
-       "qty": 2
-      },
-      {
-       "id": "98138.dat",
-       "color": 330,
-       "color_name": "Olive Green",
-       "desc": "Tile  1 x  1 Round with Groove",
-       "qty": 2
-      },
-      {
-       "id": "98138.dat",
-       "color": 28,
-       "color_name": "Dark Tan",
-       "desc": "Tile  1 x  1 Round with Groove",
-       "qty": 1
+       "qty": 6
       }
      ],
      "sub": [],
      "way": [
-      1,
-      1,
-      1,
-      1,
       1,
       1,
       1,
@@ -2255,29 +2254,28 @@
     },
     {
      "n": 50,
-     "start": 457,
+     "start": 490,
      "count": 24,
-     "key": "straw (6)",
-     "say": "More for the straw. Part 6 of 7.",
+     "key": "more straw",
+     "say": "Put on the last round tiles. Put long brown tiles in the free places.",
      "need": [
-      "crown",
-      "crown (2)",
-      "straw (5)"
+      "brim",
+      "crown"
      ],
      "parts": [
+      {
+       "id": "98138.dat",
+       "color": 84,
+       "color_name": "Medium Nougat",
+       "desc": "Tile  1 x  1 Round with Groove",
+       "qty": 6
+      },
       {
        "id": "98138.dat",
        "color": 28,
        "color_name": "Dark Tan",
        "desc": "Tile  1 x  1 Round with Groove",
-       "qty": 21
-      },
-      {
-       "id": "32606.dat",
-       "color": 5,
-       "color_name": "Dark Pink",
-       "desc": "Plant Flower with  7 Alternate Petals with Bar and Pin Hole",
-       "qty": 3
+       "qty": 18
       }
      ],
      "sub": [],
@@ -2310,40 +2308,32 @@
     },
     {
      "n": 51,
-     "start": 481,
-     "count": 22,
-     "key": "straw (7)",
-     "say": "More for the straw. Part 7 of 7.",
+     "start": 514,
+     "count": 6,
+     "key": "more straw (2)",
+     "say": "More for the straw. Part 2 of 2.",
      "need": [
-      "crown (2)"
+      "brim",
+      "crown"
      ],
      "parts": [
+      {
+       "id": "98138.dat",
+       "color": 84,
+       "color_name": "Medium Nougat",
+       "desc": "Tile  1 x  1 Round with Groove",
+       "qty": 2
+      },
       {
        "id": "98138.dat",
        "color": 28,
        "color_name": "Dark Tan",
        "desc": "Tile  1 x  1 Round with Groove",
-       "qty": 22
+       "qty": 4
       }
      ],
      "sub": [],
      "way": [
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
       1,
       1,
       1,
@@ -2354,10 +2344,46 @@
     },
     {
      "n": 52,
-     "start": 503,
-     "count": 12,
+     "start": 520,
+     "count": 5,
+     "key": "frogs",
+     "say": "Put three pink frogs on one shoulder. Turn their faces up.",
+     "need": [
+      "foot",
+      "chest",
+      "coat (2)"
+     ],
+     "parts": [
+      {
+       "id": "15573.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Plate  1 x  2 with Groove with 1 Centre Stud, without Understud",
+       "qty": 2
+      },
+      {
+       "id": "33320.dat",
+       "color": 29,
+       "color_name": "Bright Pink",
+       "desc": "Animal Frog",
+       "qty": 3
+      }
+     ],
+     "sub": [],
+     "way": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "n": 53,
+     "start": 525,
+     "count": 6,
      "key": "smoke",
-     "say": "Put white leaves on the pipe. Make the smoke wider at the top.",
+     "say": "Put a white leaf on the pipe. Hang the other leaves on it. This is the smoke.",
      "need": [
       "pipe (2)"
      ],
@@ -2367,7 +2393,7 @@
        "color": 15,
        "color_name": "White",
        "desc": "Plant Leaves  4 x  3",
-       "qty": 12
+       "qty": 6
       }
      ],
      "sub": [],
@@ -2377,21 +2403,15 @@
       1,
       1,
       1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
       1
      ]
     }
    ],
-   "parts": 515,
+   "parts": 531,
    "floating": 0
   }
  ],
  "bags": [],
- "parts_total": 515,
- "kinds": 53
+ "parts_total": 531,
+ "kinds": 60
 }

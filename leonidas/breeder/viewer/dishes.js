@@ -129,19 +129,22 @@ export const DISHES = [
   "noun": "head",
   "done": "Uncle Chip tells a story. The frogs listen.",
   "now": {
-   "sides of the coat": "A small boat.",
-   "neck": "A castle on a hill.",
-   "frogs": "Frogs around a castle.",
-   "skull": "An open box.",
+   "coat": "A low hill.",
+   "neck": "A hill with a post.",
+   "face": "A blank sign on a post.",
+   "sides of the head": "A box on a post.",
    "glasses": "An owl looks at you.",
    "nose": "A bird with a long beak.",
    "pipe": "A puppet with a pipe.",
-   "crown": "An old face in a brown hat."
+   "back hair": "Long hair. No hat.",
+   "brim": "A head under a table.",
+   "crown": "An old face in a brown hat.",
+   "sides of the hat": "A garden on a hat."
   },
   "could": [
-   "Stop after the nose. It is a bird on a nest.",
-   "Stop after the frogs. It is a castle with a frog garden.",
-   "Take the hat off. Put flowers in the head."
+   "Stop after the nose. It is a bird on a post.",
+   "Take the hat off. Put flowers in the head.",
+   "Take the pipe away. Put a flower there."
   ],
   "book": "box-chiphead"
  },
@@ -253,6 +256,29 @@ export const DISHES = [
    "Turn the head down. The octopus sleeps."
   ],
   "book": "box-octopus"
+ },
+ {
+  "id": "play-mermaid",
+  "noun": "mermaid",
+  "done": "The mermaid looks in the mirror.",
+  "now": {
+   "rock top": "A rock in the sea.",
+   "tail front": "A ramp on a rock.",
+   "fork of the tail": "A whale dives.",
+   "shoulders": "A tail with shoulders.",
+   "mirror": "She holds a mirror. She has no head.",
+   "face": "She sees you.",
+   "hair back, third lock": "Half of her hair.",
+   "hair front, third lock": "Her hair is made of frogs.",
+   "back scales 2": "A fish tail with scales.",
+   "fin scales": "A pale fin."
+  },
+  "could": [
+   "Stop after the fin. It is a whale that dives.",
+   "Take the hair off. Put a hat on. It is a sailor with a fish tail.",
+   "Turn the head. She looks at you."
+  ],
+  "book": "box-mermaid"
  },
  {
   "id": "play-cow",
