@@ -103,6 +103,27 @@ export const DISHES = [
   "book": "box-scorpion"
  },
  {
+  "id": "play-cow",
+  "noun": "cow",
+  "done": "The cow brings you a flower.",
+  "now": {
+   "four legs": "Four posts in the grass.",
+   "flowers": "A small garden.",
+   "belly": "A table in a meadow.",
+   "neck": "A table with a tongue.",
+   "side hair": "A pink sheep with no head.",
+   "tail": "A cow with no head.",
+   "horns": "A bull with no face.",
+   "eyes and nose": "A calf looks at you."
+  },
+  "could": [
+   "Take the horns off. It is a sheep.",
+   "Take the head off. It is a pink sofa.",
+   "Turn the frogs. Now the cow has curls."
+  ],
+  "book": "box-cow"
+ },
+ {
   "id": "play-strongman",
   "noun": "strongman",
   "done": "The strongman lifts two flowers.",
