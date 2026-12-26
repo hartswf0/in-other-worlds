@@ -4,11 +4,15 @@
 
 ## At eye level
 
+Hold a minifigure still for a moment. When the camera moves in, release to let them act. Tap the figure to try again. Tap the background once to return to the set and again to see the table. For a quick pickup, start moving right away.
+
+Try the same person on both banks. Watch their eyes, then listen for the first footfall.
+
 Swipe across the empty background to move between neighboring worlds. Drag up or down and keep turning to see behind a model. Pinch or wheel to get closer. Tap the background to see all fourteen, then tap a set to enter it. A tap on an active brick also plays it.
 
 Carry a part to the screen edge and pause without lifting your finger. The table pulls back. Take it to its new home and let go. Try River's bridge in Rain, or take it to the empty banks along with a visitor, the red door and the cloud. Brush the front row of keys in [the instrument](https://hartswf0.github.io/in-other-worlds/experiments/studs.html#7). Try taking individual parts of it away.
 
-A fresh table opens at River. Numbered links from #1 to #14 open individual scenes. [Previous overhead edition](studs-cast.html) shares the same saved construction.
+A fresh table opens at River. Numbered links from #1 to #14 open individual scenes. [Previous eye-level edition](studs-light.html) and [overhead edition](studs-cast.html) remain available. The new table imports older layouts and saves separately. A layout with a displaced treetop support keeps the earlier 2,259-component construction to protect the parts you moved.
 
 ## People
 
@@ -32,11 +36,13 @@ Hold the smooth navy tile at the front left of Estuary for about a second and re
 * [Floodgate.mpd](Floodgate.mpd) is the same inventory after the red door, memory, storm, timber span and a visitor have moved. Inspect the holes in the donors.
 * [Estuary.mpd](Estuary.mpd) is a standalone build exported during touch testing. It adds River's tree and a flower. The door is hinged open.
 
-[Fourteen-Parts.csv](Fourteen-Parts.csv) counts the whole table, with 2,259 component instances in 344 part and color combinations. The fourteen people use ten DAT references apiece, including each arm, hand and leg. A purchased torso or leg assembly may include several of these. This is an open inventory. The two white striped torsos have no separate element sample in the CSV. The LDraw files 973p1d and 973p1e specify white and identify sets 4558 and 6689. Use a current LDraw library. The three builds share parts.
+[Fourteen-Parts.csv](Fourteen-Parts.csv) counts the whole table, with 2,332 component instances in 353 part and color combinations. The fourteen people use ten DAT references apiece, including each arm, hand and leg. A purchased torso or leg assembly may include several of these. This is an open inventory. The two white striped torsos have no separate element sample in the CSV. The LDraw files 973p1d and 973p1e specify white and identify sets 4558 and 6689. Use a current LDraw library. The three builds share parts.
 
 ## Under the table
 
 The game expands Fourteen.mpd, reads real part references, and picks against the transformed triangles. Its HTML includes the model, JavaScript, LDraw.org geometry buffers, attribution and licenses. The numbered part instances survive moves. The saved MPD uses physical colors and rest poses, with the Estuary door angle and occupied bank preserved. Activity lights and temporary lifts are animation. LDraw readers display the construction. The HTML runs the rules.
+
+Ten trees gained 73 parts in all. Three pine crowns now use 3022 plates in place of tiles so the cones and their collars can attach. Pull the highest leaves and buds first.
 
 The two crossing plates locate on four studs. The weather, door and visitor use separate bearings. The black 3795 strip uses two diagonal studs. Loose pieces use measured stud footprints and top contacts. Some modules need their own clearance, so an occupied site may return smaller parts to their donors. The foundation, concealed supports, hinge halves and other captive parts stay together in the browser.
 
@@ -44,6 +50,6 @@ A new action passes through the installed modules. Changing a part changes which
 
 ## Checks
 
-Both full MPDs and the browser's whole-table export expand to the same inventory. The standalone touch export contains 184 components. The rest poses use the 73200b-f1 offsets, 76382p00 arm and hand placements and the 3818 shoulder axis. Printed heads and shirts use their DAT surface colors. A print has no separate inventory entry. Inspect a visitor submodel in the MPD to see the joint centers.
+Both full MPDs and the browser's whole-table export expand to the same inventory. The standalone touch export contains 192 components. The rest poses use the 73200b-f1 offsets, 76382p00 arm and hand placements and the 3818 shoulder axis. The resting heads and shirts use their DAT surface colors. During play six expressions wrap temporary ink onto the cylinder of 3626cp01. The MPD keeps its original print. WebGL reflects the model into the water. The software renderer estimates reflections from visible surfaces. A print has no separate inventory entry. Inspect a visitor submodel in the MPD to see the joint centers.
 
-The browser was exercised with touch emulation and mouse input. Checks covered picking, moving and returning pieces, crossing, refusal, letter delivery, strip playback, undo, reloading, and MPD export. The figure geometry was sampled against scenery during the red button action, letter exchange, and two-way timber crossings in River and Estuary. The test excludes internal figure connections and the nominal four-LDU foot engagement with support studs. Sampling can miss brief contacts. Other poses, combinations of borrowed scenery and arbitrary loose builds can still clip. The animated walk and gestures are puppetry. Neither physical assembly nor real-device speakers were tested.
+The browser was exercised with touch emulation and mouse input. Checks covered picking, moving and returning pieces, crossing, refusal, letter delivery, strip playback, undo, reloading, and MPD export. The figure geometry was sampled against scenery during the door run, red button action, letter exchange, dive and two-way timber crossings in River and Estuary. The test excludes internal figure connections and the nominal four-LDU foot engagement with support studs. Sampling can miss brief contacts. Other poses, combinations of borrowed scenery and arbitrary loose builds can still clip. The animated walk and gestures are puppetry. Neither physical assembly nor real-device speakers were tested.
