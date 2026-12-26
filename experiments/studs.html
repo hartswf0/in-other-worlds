@@ -2789,7 +2789,7 @@ function crossingEdge(h,dt){
  }else edgePan(h,dt)
 }
 function roomTap(p){
- const i=p.i??nearest(p.x,p.y);
+ const i=p.i??(scale<=overview*1.06?nearest(p.x,p.y):-1);
  if(closeId>=0){wide();return}
  if(i>=0)enterSet(i);else if(scale>overview*1.06)wide();else enterSet(lastNear)
 }
