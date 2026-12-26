@@ -47,12 +47,12 @@ export const DISHES = [
   "noun": "skunk",
   "done": "The skunk smells a flower.",
   "now": {
-   "front leg": "Three legs.",
+   "back leg right": "Two legs. Nobody is on them.",
    "belly": "A box on legs.",
-   "stripe": "A black body with a white stripe.",
-   "tail tip": "A tall post.",
-   "lifted paw": "It takes a step.",
-   "face": "It looks to one side.",
+   "neck": "A black cat with no head.",
+   "tail tip": "A tall black hook.",
+   "skull": "It looks to one side.",
+   "face": "A badger.",
    "white hair": "A skunk."
   },
   "could": [
@@ -64,14 +64,18 @@ export const DISHES = [
  {
   "id": "play-dancer",
   "noun": "dancer",
-  "done": "The flower dancer.",
+  "done": "The flower dancer turns on one foot.",
   "now": {
    "lid": "A box.",
    "golden ring": "A cake.",
-   "crank": "A coffee mill.",
-   "standing leg": "A lamp.",
-   "bodice": "A chess piece.",
-   "white lace": "A snow tree."
+   "guests": "A cake with eight guests.",
+   "thigh": "A lamp.",
+   "chest": "A chess piece.",
+   "skull": "A robot on one leg.",
+   "back leg": "She kicks.",
+   "more lace": "A snow tree.",
+   "skirt of frogs": "A skirt made of frogs.",
+   "flowers": "Her hair is a garden."
   },
   "could": [
    "Take the dancer off. It is a cake.",
@@ -83,18 +87,41 @@ export const DISHES = [
  {
   "id": "play-scorpion",
   "noun": "scorpion",
-  "done": "The scorpion.",
+  "done": "The scorpion does not see the frog in its claw.",
   "now": {
-   "feet": "A table with eight legs.",
-   "right claw": "A crab.",
+   "leg left 4": "A table with eight legs.",
+   "arm right": "A robot that wants a hug.",
+   "claw right": "A crab.",
+   "armour": "A crab with a coat.",
    "tail": "A teapot, or a crane.",
    "sting": "Do not touch."
   },
   "could": [
    "Take the tail off. It is a crab.",
-   "Turn the arms in. It hugs the frog."
+   "Turn the head. It looks at the frog."
   ],
   "book": "box-scorpion"
+ },
+ {
+  "id": "play-strongman",
+  "noun": "strongman",
+  "done": "The strongman lifts two flowers.",
+  "now": {
+   "leg right": "A bridge.",
+   "back": "A table with boots.",
+   "forearm right": "Hands up.",
+   "jaw": "A robot.",
+   "nose": "He has a frog for a nose.",
+   "bar": "He dries the washing.",
+   "right weight": "A strong robot.",
+   "moustache": "An old man."
+  },
+  "could": [
+   "Take the bar away. He surrenders.",
+   "Put a long plate on his hands. He is a table.",
+   "Stop after the legs. It is a bridge for frogs."
+  ],
+  "book": "box-strongman"
  },
  {
   "id": "play-teapot",
