@@ -169,22 +169,23 @@ export const DISHES = [
  {
   "id": "play-gramophone",
   "noun": "gramophone",
-  "done": "The gramophone dances.",
+  "done": "The gramophone plays flowers.",
   "now": {
    "back leg": "Two posts on a mat.",
-   "gold band": "A box on legs.",
-   "record": "A record player.",
-   "kicking foot": "A record player kicks.",
-   "crank": "An animal with a small tail.",
-   "neck": "A swan with no head.",
-   "throat": "A desk lamp.",
-   "horn rim": "A gramophone.",
-   "flowers": "The horn is a flower."
+   "gold band": "A box on two posts.",
+   "back legs": "A box on four legs.",
+   "record": "A table with a black record.",
+   "crank": "A record player with a crank.",
+   "neck": "A record player with a pipe.",
+   "small rings": "A small lamp.",
+   "round rim": "A gramophone.",
+   "frogs": "The horn is full of flowers.",
+   "rug frogs": "Petals fall on the rug."
   },
   "could": [
-   "Stop after the neck. Add a head. It is a swan.",
-   "Take the box off. The horn is a sunflower.",
-   "Turn the horn. The gramophone listens."
+   "Take the crank off. Turn the horn down. It is a desk lamp.",
+   "Leave the box out. The horn is a sunflower.",
+   "Turn the horn. The gramophone plays to you."
   ],
   "book": "box-gramophone"
  },
