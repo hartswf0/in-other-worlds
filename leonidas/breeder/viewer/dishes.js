@@ -342,17 +342,23 @@ export const DISHES = [
  {
   "id": "play-ostrich",
   "noun": "ostrich",
-  "done": "The ostrich walks. Three frogs ride.",
+  "done": "The ostrich runs. Three frogs hold on.",
   "now": {
-   "feet": "Shoes.",
-   "hip": "A stool.",
-   "back": "A table.",
-   "neck": "A long neck.",
-   "right wing": "It wants to fly."
+   "back foot": "Two shoes. Nobody is in them.",
+   "back leg": "Two legs walk away.",
+   "belly": "A boat with legs.",
+   "high ribs": "A box with arms.",
+   "round back": "A beetle on two legs.",
+   "neck": "A long neck. It has no head.",
+   "eyes": "It sees you.",
+   "lashes": "It is very proud.",
+   "right feathers": "It waves.",
+   "left feathers": "It wants to fly. It cannot fly."
   },
   "could": [
    "Take the wings off. It is a dinosaur.",
-   "Turn the neck. It looks back."
+   "Stop after the hump. It is a beetle on two legs.",
+   "Turn the neck. It looks back at the frogs."
   ],
   "book": "box-ostrich"
  },
@@ -376,34 +382,42 @@ export const DISHES = [
  {
   "id": "play-flamingo",
   "noun": "flamingo",
-  "done": "The flamingo stands on one leg.",
+  "done": "The flamingo stands on one leg. The frog looks up.",
   "now": {
-   "leg": "A signpost.",
-   "belly": "A bird house.",
-   "neck": "A crane.",
-   "bent leg": "One leg is enough.",
-   "feathers": "One hundred feathers. Each one is a frog."
+   "bent leg": "The number four.",
+   "belly": "A table on one leg.",
+   "tail root": "A boat on a post.",
+   "back": "A hill on a leg.",
+   "neck": "A turtle with a long neck.",
+   "beak": "A bird with a black hook.",
+   "face": "It sees you.",
+   "feathers": "One row of frogs.",
+   "feathers 4": "One hundred feathers. Each one is a frog."
   },
   "could": [
-   "Put both legs down. It is an ostrich.",
-   "Take the neck off. It is a bird house."
+   "Stop after the belly. It is a table for a frog.",
+   "Take the head off. Put a lamp there.",
+   "Take the frogs off. It is a brown stork."
   ],
   "book": "box-flamingo"
  },
  {
   "id": "play-umbrella",
   "noun": "umbrella",
-  "done": "The frogs come in out of the rain.",
+  "done": "The frogs come in out of the rain. One frog stays outside.",
   "now": {
-   "hook": "A hook.",
-   "stick": "A signpost.",
-   "edge": "A picture frame.",
-   "wall": "A table.",
-   "pillow": "A pagoda."
+   "hook": "A big hook.",
+   "shaft": "A walking stick.",
+   "arms": "A street lamp.",
+   "first black panel": "A flag on a stick.",
+   "third black panel": "A windmill.",
+   "third light panel": "An umbrella. It has no top.",
+   "puddle": "One frog likes the rain."
   },
   "could": [
-   "Turn it over. It is a boat.",
-   "Take the stick off. It is a pagoda."
+   "Stop after the hook. It is a walking stick for a giant.",
+   "Stop after the third black panel. It is a windmill.",
+   "Put all the frogs in the puddle. The umbrella is for sale."
   ],
   "book": "box-umbrella"
  }
