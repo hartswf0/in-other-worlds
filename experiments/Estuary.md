@@ -2,6 +2,16 @@
 
 [Play the fourteen worlds](https://hartswf0.github.io/in-other-worlds/experiments/studs.html) · [Whole table](https://hartswf0.github.io/in-other-worlds/experiments/studs.html#all) · [Previous thirteen](https://hartswf0.github.io/in-other-worlds/experiments/studs-table.html)
 
+## Relay
+
+Start with the sealed letter. Drag it into the keeper's hand and watch the door. A dotted line shows a drag or a throw. A ring without a line means tap. The hand steps aside when you touch the model.
+
+After the first handoff a light moves across the six columns of the memory strip. If you miss the window the figures react and let you try again at your own pace. A short flick can reach the destination. A wide miss sends the piece tumbling back. The clock is temporary and leaves the recorded beats intact.
+
+Try sweeping the keyboard in the opposite direction. The order you pass through its three banks sets the next three switches. Take their strip to Estuary. The red door, bridge, weather and visitor come from the same physical inventory. Each transfer changes the donor too.
+
+Tap the background to step out of the sequence. [Free play](https://hartswf0.github.io/in-other-worlds/experiments/studs.html#free) keeps the hand off throughout. [The previous edition](studs-closeup.html) keeps its original camera and lighting. Both editions share the local construction.
+
 ## At eye level
 
 Hold a minifigure still for a moment. When the camera moves in, release to let them act. Tap the figure to try again. Tap the background once to return to the set and again to see the table. For a quick pickup, start moving right away.
@@ -12,7 +22,7 @@ Swipe across the empty background to move between neighboring worlds. Drag up or
 
 Carry a part to the screen edge and pause without lifting your finger. The table pulls back. Take it to its new home and let go. Try River's bridge in Rain, or take it to the empty banks along with a visitor, the red door and the cloud. Brush the front row of keys in [the instrument](https://hartswf0.github.io/in-other-worlds/experiments/studs.html#7). Try taking individual parts of it away.
 
-A fresh table opens at River. Numbered links from #1 to #14 open individual scenes. [Previous eye-level edition](studs-light.html) and [overhead edition](studs-cast.html) remain available. The new table imports older layouts and saves separately. A layout with a displaced treetop support keeps the earlier 2,259-component construction to protect the parts you moved.
+A fresh table opens at the keeper's desk. A table with a resident or timber span already installed in Estuary reopens there. Numbered links from #1 to #14 open individual scenes. [Previous eye-level edition](studs-light.html) and [overhead edition](studs-cast.html) remain available. The table imports older layouts from the earlier editions. A layout with a displaced treetop support keeps the earlier 2,259-component construction to protect the parts you moved.
 
 ## People
 
@@ -20,7 +30,7 @@ A fresh table opens at River. Numbered links from #1 to #14 open individual scen
 
 Tap a figure to act. Carry a visitor to another figure, the red plunger, a door or a memory strip. Try bringing a visitor to the keeper before and after offering a letter. Tap the keeper alone. Walk across the dry bridge, then try the same move in Rain. The figure travels with its last action. The strip travels with its sequence. The twelve visitors can travel between their home sites and Estuary. The two residents stay with their own scenes. Versions is a bank of switches.
 
-The first touch starts local Web Audio. Filtered impacts, resonances, scrapes and water noise follow the same actions as the moving pieces. Step sounds track the eased stride. There are no external samples, music or audio permissions.
+The first touch starts local Web Audio. Filtered impacts, resonances, scrapes and water noise follow the same actions as the moving pieces. Step sounds track the eased stride. Short synthesized vowel sounds accompany catches and misses. There are no external samples, music or audio permissions.
 
 ## Building by hand
 
