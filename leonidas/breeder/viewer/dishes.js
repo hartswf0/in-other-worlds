@@ -365,17 +365,22 @@ export const DISHES = [
  {
   "id": "play-cat",
   "noun": "cat",
-  "done": "The cat looks at the frog. The frog sits on her tail.",
+  "done": "The cat looks at the frog. The frog sits on its tail.",
   "now": {
-   "tail": "A pipe.",
-   "hips": "A steam iron.",
-   "front legs": "A chair.",
-   "ears": "Two ears. They were claws first.",
-   "face": "It sees you."
+   "legs": "A chair with paws.",
+   "two joined layers": "A small table.",
+   "neck": "A sofa with no cat.",
+   "tail": "A pipe. A frog lives on it.",
+   "head": "A box on a neck.",
+   "eyes": "It sees you.",
+   "muzzle": "It smells a flower.",
+   "left ear": "It hears with one ear.",
+   "right ear": "It hears everything."
   },
   "could": [
-   "Turn the head. It looks at you.",
-   "Turn the tail. The frog hides."
+   "Stop after the grass. It is a sofa for a frog.",
+   "Put the ears on the side. It is a dog.",
+   "Take the ears off. It is an owl."
   ],
   "book": "box-cat"
  },
