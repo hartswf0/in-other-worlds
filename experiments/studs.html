@@ -1813,9 +1813,13 @@ function resize(){
  backPlate=null;following=null;
  dpr=Math.min(Math.max(1,devicePixelRatio),2.25,2450/Math.max(innerWidth,innerHeight));
  stage.width=Math.round(innerWidth*dpr);stage.height=Math.round(innerHeight*dpr);
- overview=Math.min(innerWidth/72,innerHeight/92);
+ // The back-right corner of the table projects farther out than the
+ // center row. Fit the rotated sites including their bases and shadows.
+ const framed=inside&&closeId<0&&scale<=overview*1.001;
+ const margin=(k,pad)=>2*(Math.max(...slots.map(t=>Math.abs(t.center[k])))+pad);
+ overview=Math.min(innerWidth/margin(0,10.7),innerHeight/margin(1,11.5));
  baseScale=Math.min(innerWidth/43.8,innerHeight/69);
- if(!inside)scale=baseScale;else scale=clip(scale,overview,maxScale());
+ if(!inside)scale=baseScale;else if(framed){scale=overview;focus=[0,0]}else scale=clip(scale,overview,maxScale());
  if(closeId>=0){slots[closeId].dirty=slots[closeId].retake=true;scale=fitScale();focus=slots[closeId].center.slice()}
  redraw=true
 }
@@ -1938,6 +1942,7 @@ function nearest(x,y){
  return index
 }
 function bound(){
+ if(closeId<0&&scale<=overview*1.001){focus=[0,0];redraw=true;return}
  if(closeId>=0){
   const c=slots[closeId].center,z=Math.max(0,scale/fitScale()-1);
   focus=focus.map((a,k)=>c[k]+clip(a-c[k],-1-5*z,1+5*z));redraw=true;return
