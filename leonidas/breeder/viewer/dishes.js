@@ -391,16 +391,17 @@ export const DISHES = [
   "now": {
    "bent leg": "The number four.",
    "belly": "A table on one leg.",
-   "tail root": "A boat on a post.",
-   "back": "A hill on a leg.",
-   "neck": "A turtle with a long neck.",
+   "back": "A boat on a post.",
+   "breast": "A bird with no neck.",
+   "neck": "A question with no word.",
    "beak": "A bird with a black hook.",
    "face": "It sees you.",
-   "feathers": "One row of frogs.",
-   "feathers 4": "Ninety-eight feathers. Each one is a frog."
+   "breast feathers": "It has a pink shirt.",
+   "last feathers": "Ninety-eight feathers. Each one is a frog.",
+   "end of the shore": "It has cold feet."
   },
   "could": [
-   "Stop after the hip. It is a table for a frog.",
+   "Stop after the belly. It is a table for a frog.",
    "Take the head off. Put a lamp there.",
    "Take the frogs off. It is a brown stork."
   ],
