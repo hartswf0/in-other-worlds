@@ -404,20 +404,22 @@ export const DISHES = [
  {
   "id": "play-umbrella",
   "noun": "umbrella",
-  "done": "The frogs come in out of the rain. One frog stays outside.",
+  "done": "Ninety-six frogs make a roof. Three frogs stay dry under it. One frog likes the rain.",
   "now": {
    "hook": "A big hook.",
-   "shaft": "A walking stick.",
-   "arms": "A street lamp.",
-   "first black panel": "A flag on a stick.",
-   "third black panel": "A windmill.",
-   "third light panel": "An umbrella. It has no top.",
+   "stick": "A walking stick for a giant.",
+   "cross on the stick": "A sign with no words.",
+   "four corners": "A table on one leg.",
+   "third row": "A table with a small hill.",
+   "top and tip": "A dark umbrella. Where are the frogs?",
+   "roof frogs, first side": "Twenty-four frogs climb on the roof.",
+   "roof frogs, fourth side": "An umbrella made of frogs.",
    "puddle": "One frog likes the rain."
   },
   "could": [
-   "Stop after the hook. It is a walking stick for a giant.",
-   "Stop after the third black panel. It is a windmill.",
-   "Put all the frogs in the puddle. The umbrella is for sale."
+   "Stop after the hook. It is a hook for a giant's coat.",
+   "Stop after the corners. It is a table for a frog family.",
+   "Take the hook off. It is a tree with pink flowers."
   ],
   "book": "box-umbrella"
  }
