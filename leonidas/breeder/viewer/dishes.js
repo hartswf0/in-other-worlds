@@ -342,23 +342,23 @@ export const DISHES = [
  {
   "id": "play-ostrich",
   "noun": "ostrich",
-  "done": "The ostrich runs. Three frogs hold on.",
+  "done": "The ostrich takes a big step. The frog looks up.",
   "now": {
-   "back foot": "Two shoes. Nobody is in them.",
-   "back leg": "Two legs walk away.",
-   "belly": "A boat with legs.",
-   "high ribs": "A box with arms.",
-   "round back": "A beetle on two legs.",
+   "feet": "Two shoes. Nobody is in them.",
+   "thin front leg": "A post with a shoe.",
+   "back thigh": "Two legs walk away.",
+   "belly": "A long table that walks.",
+   "back": "A beetle on two legs.",
    "neck": "A long neck. It has no head.",
    "eyes": "It sees you.",
-   "lashes": "It is very proud.",
-   "right feathers": "It waves.",
-   "left feathers": "It wants to fly. It cannot fly."
+   "right wing": "It has one wing.",
+   "collar": "It is dressed for a party.",
+   "frog and plants": "The frog has the best seat."
   },
   "could": [
+   "Stop after the ribs. It is a table that walks.",
    "Take the wings off. It is a dinosaur.",
-   "Stop after the hump. It is a beetle on two legs.",
-   "Turn the neck. It looks back at the frogs."
+   "Put pink frogs on the body. It is a flamingo."
   ],
   "book": "box-ostrich"
  },
