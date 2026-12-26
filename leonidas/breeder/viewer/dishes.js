@@ -148,20 +148,21 @@ export const DISHES = [
  {
   "id": "play-snail",
   "noun": "snail",
-  "done": "The snail looks back at the frog.",
+  "done": "The snail looks back. Three frogs ride on its tail.",
   "now": {
-   "tail": "A tray with a tail.",
-   "neck start": "A boat.",
-   "first ring": "A boat with a bench.",
+   "tail": "A raft with a tail.",
+   "frogs": "A raft with three frogs.",
+   "first ring": "A boat with a table.",
+   "last ring": "A barrel on a boat.",
+   "front line": "A wall with a ring.",
    "front spiral": "Half a shell.",
-   "back tiles": "A shell with two faces.",
-   "neck": "A snail with no head.",
-   "face": "A snail smiles. It has no eyes.",
-   "leaf": "A snail with a green hat."
+   "back spiral": "A shell with two faces.",
+   "neck": "A shell with a bent pipe.",
+   "face": "A snail smiles. It has no eyes."
   },
   "could": [
+   "Stop after the riders. It is a ferry with three passengers.",
    "Stop after the neck. Add a beak. It is a swan.",
-   "Take the head off. It is a small house on a boat.",
    "Turn the head. The snail looks at you."
   ],
   "book": "box-snail"
