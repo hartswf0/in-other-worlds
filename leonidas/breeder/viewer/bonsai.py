@@ -26,8 +26,10 @@ from onebox import BOX, check, tips  # noqa: E402
 
 # key: noun, what the page says when it is finished, what it looks like after a stage, what else it could be, new names for stages, what the critics said
 D = {
-    "loco": dict(noun="engine", done="A steam engine. It is afraid of a frog.", now={"bed": "A raft.", "rims": "A cart.", "ribs 2": "A cannon.", "eye": "Somebody looks at you.", "funnel": "An engine.", "frog": "Now you see why."},
-                 could=["Take the funnel off. It is a submarine.", "Turn the frog around. Now the frog is afraid.", "Put flowers on the tender."], names={"ribs 2": "more ribs"}, said=["steam locomotive", 4, 6]),
+    "loco": dict(noun="engine", done="A steam engine. It is afraid of a snake.", now={"rails": "A short railway.", "rims": "A cannon on two wheels.", "ribs 2": "A cart that tips back.", "eye": "Somebody looks at you.", "crown": "An engine.", "frogs": "A cart full of frogs.", "snake head": "Now you see why."},
+                 could=["Look at the snake alone. It is a tap.", "Look at the wagon alone. It is a market cart.", "Turn the head of the snake. It looks at the frogs."], names={"ribs 2": "more ribs", "stand": "posts", "cab low": "cab"}, said=["steam locomotive", 4, 6]),
+    "skunk": dict(noun="skunk", done="The skunk smells a flower.", now={"front leg": "Three legs.", "belly": "A box on legs.", "stripe": "A black body with a white stripe.", "tail tip": "A tall post.", "lifted paw": "It takes a step.", "face": "It looks to one side.", "white hair": "A skunk."},
+                  could=["Take the tail off. It is a badger.", "Take the flower off. Put it in a vase."], names={"root": "tail root", "fur": "black fur", "stem": "flower stem", "bed": "flower bed"}, said=["skunk", 4, 5]),
     "dancer": dict(noun="dancer", done="The flower dancer.", now={"lid": "A box.", "golden ring": "A cake.", "crank": "A coffee mill.", "standing leg": "A lamp.", "bodice": "A chess piece.", "white lace": "A snow tree."},
                    could=["Take the dancer off. It is a cake.", "Give her a leaf for a hat.", "Turn her on the axle."], names={"skirt frame 2": "small plates", "white lace 2": "more lace", "hair 2": "more hair"}, said=["ballerina", 4, 5]),
     "scorpion": dict(noun="scorpion", done="The scorpion.", now={"feet": "A table with eight legs.", "claw 1": "A crab.", "tail": "A teapot, or a crane.", "sting": "Do not touch."},

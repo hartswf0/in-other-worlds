@@ -87,7 +87,7 @@ window.bookReady=false;window.bookError=null;
 const hl=new Map();
 function tint(o,on){o.traverse(m=>{if(!m.isMesh||!m.material)return;
   if(on){if(m.userData.b0)return;m.userData.b0=m.material;const ms=Array.isArray(m.material)?m.material:[m.material];
-    const h=ms.map(x=>{if(!hl.has(x)){const c=x.clone();if(c.emissive){c.emissive.set(0xffb000);c.emissiveIntensity=.45}hl.set(x,c)}return hl.get(x)});m.material=Array.isArray(m.material)?h:h[0]}
+    const h=ms.map(x=>{if(!hl.has(x)){const c=x.clone();if(c.emissive){c.color.setHex(0xffc21a);c.emissive.set(0xffb000);c.emissiveIntensity=.3}hl.set(x,c)}return hl.get(x)});m.material=Array.isArray(m.material)?h:h[0]}
   else if(m.userData.b0){m.material=m.userData.b0;delete m.userData.b0}})}
 const aMat=new THREE.MeshBasicMaterial({color:0xe3000b,depthTest:false,transparent:true});
 function arrow(S,from,to,size){const d=to.clone().sub(from),len=d.length();if(len<1e-6)return null;const g=new THREE.Group();

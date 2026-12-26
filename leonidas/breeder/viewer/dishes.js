@@ -3,21 +3,41 @@ export const DISHES = [
  {
   "id": "play-loco",
   "noun": "engine",
-  "done": "A steam engine. It is afraid of a frog.",
+  "done": "A steam engine. It is afraid of a snake.",
   "now": {
-   "bed": "A raft.",
-   "rims": "A cart.",
-   "more ribs": "A cannon.",
+   "rails": "A short railway.",
+   "rims": "A cannon on two wheels.",
+   "more ribs": "A cart that tips back.",
    "eye": "Somebody looks at you.",
-   "funnel": "An engine.",
-   "frog": "Now you see why."
+   "crown": "An engine.",
+   "frogs": "A cart full of frogs.",
+   "snake head": "Now you see why."
   },
   "could": [
-   "Take the funnel off. It is a submarine.",
-   "Turn the frog around. Now the frog is afraid.",
-   "Put flowers on the tender."
+   "Look at the snake alone. It is a tap.",
+   "Look at the wagon alone. It is a market cart.",
+   "Turn the head of the snake. It looks at the frogs."
   ],
   "book": "box-loco"
+ },
+ {
+  "id": "play-skunk",
+  "noun": "skunk",
+  "done": "The skunk smells a flower.",
+  "now": {
+   "front leg": "Three legs.",
+   "belly": "A box on legs.",
+   "stripe": "A black body with a white stripe.",
+   "tail tip": "A tall post.",
+   "lifted paw": "It takes a step.",
+   "face": "It looks to one side.",
+   "white hair": "A skunk."
+  },
+  "could": [
+   "Take the tail off. It is a badger.",
+   "Take the flower off. Put it in a vase."
+  ],
+  "book": "box-skunk"
  },
  {
   "id": "play-dancer",
