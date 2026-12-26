@@ -23,6 +23,28 @@ export const DISHES = [
   "book": "box-hut"
  },
  {
+  "id": "play-chiptree",
+  "noun": "tree",
+  "done": "Uncle Chip walks out of the pot.",
+  "now": {
+   "pot floor": "A small table.",
+   "pot rim": "A black pot.",
+   "back leg": "A stump that leans.",
+   "head": "A tall tower.",
+   "roots": "A stump takes a step.",
+   "right arm": "A stump waves.",
+   "nose and brows": "A monkey looks at you.",
+   "low blossom, right": "Now it has a flower hat.",
+   "top blossom": "A cherry tree in bloom."
+  },
+  "could": [
+   "Stop after the nose. Add a round belly. It is a monkey.",
+   "Take the arms off. Add two wings. It is an owl on a stump.",
+   "Take the beard off. It is a young tree."
+  ],
+  "book": "box-chiptree"
+ },
+ {
   "id": "play-loco",
   "noun": "engine",
   "done": "A steam engine. It is afraid of a snake.",
