@@ -2,6 +2,14 @@
 
 [Play the fourteen worlds](https://hartswf0.github.io/in-other-worlds/experiments/studs.html) · [Whole table](https://hartswf0.github.io/in-other-worlds/experiments/studs.html#all) · [Previous thirteen](https://hartswf0.github.io/in-other-worlds/experiments/studs-table.html)
 
+## At eye level
+
+Swipe across the empty background to move between neighboring worlds. Drag up or down and keep turning to see behind a model. Pinch or wheel to get closer. Tap the background to see all fourteen, then tap a set to enter it. A tap on an active brick also plays it.
+
+Carry a part to the screen edge and pause without lifting your finger. The table pulls back. Take it to its new home and let go. Try River's bridge in Rain, or take it to the empty banks along with a visitor, the red door and the cloud. Brush the front row of keys in [the instrument](https://hartswf0.github.io/in-other-worlds/experiments/studs.html#7). Try taking individual parts of it away.
+
+A fresh table opens at River. Numbered links from #1 to #14 open individual scenes. [Previous overhead edition](studs-cast.html) shares the same saved construction.
+
 ## People
 
 [Meet the keeper](https://hartswf0.github.io/in-other-worlds/experiments/studs.html#12) · [Cross River](https://hartswf0.github.io/in-other-worlds/experiments/studs.html#11) · [Try the doors](https://hartswf0.github.io/in-other-worlds/experiments/studs.html#1) · [Previous table](studs-blocks.html)
