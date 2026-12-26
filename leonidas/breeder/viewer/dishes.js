@@ -214,20 +214,23 @@ export const DISHES = [
  {
   "id": "play-rooster",
   "noun": "rooster",
-  "done": "The rooster shouts. One frog falls over.",
+  "done": "The rooster shouts. Two frogs run away.",
   "now": {
-   "legs": "Two legs.",
-   "belly": "A tray on legs.",
-   "neck": "A box with a tower.",
-   "neck feathers": "A bird with no head.",
-   "head": "A bird with no face.",
-   "left face": "A chick shouts.",
-   "right tail": "A rooster with half a tail."
+   "legs": "Two thin legs.",
+   "claws": "Two feet with big claws.",
+   "back": "A box on legs.",
+   "breast feathers": "A box with a round shield.",
+   "wings": "A bird with no head.",
+   "neck": "A bird with a short neck.",
+   "face": "A bird shouts.",
+   "comb": "A hen with no tail.",
+   "big tail feather": "A hen with a big handle.",
+   "right gold lines": "A rooster with half a tail."
   },
   "could": [
    "Open the tail. It is a turkey.",
-   "Take the tail off. It is a chick.",
-   "Turn the head. The rooster shouts at you."
+   "Take the tail and the comb off. It is a chick.",
+   "Take the comb off. Make the tail flat. It is a roadrunner."
   ],
   "book": "box-rooster"
  },
