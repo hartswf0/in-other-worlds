@@ -2,6 +2,43 @@
 
 [Play the fourteen worlds](https://hartswf0.github.io/in-other-worlds/experiments/studs.html) · [Whole table](https://hartswf0.github.io/in-other-worlds/experiments/studs.html#all) · [Previous thirteen](https://hartswf0.github.io/in-other-worlds/experiments/studs-table.html)
 
+## The Return Crossing
+
+[Play the short crossing](https://hartswf0.github.io/in-other-worlds/experiments/studs.html#crossing) · [Start at the keeper](https://hartswf0.github.io/in-other-worlds/experiments/studs.html#12) · [Previous Relay](studs-relay.html)
+
+Sweep the instrument from left to right. On a fresh table, bring the striped visitor from River to the right end of the switch board. Press the switches in the order the keys suggested. Carry the bridge, door, cloud and visitor to the empty banks. Bring the strip last.
+
+Watch the feet and the little lamp above the door. When the visitor stops, sweep the strip from right to left. You can also tap to read it forwards, hold one round tile to edit it, or pull across the rows to pick up the whole strip. A swipe changes the direction of reading and leaves the recorded columns intact.
+
+The short route opens on the keys and keeps a separate local save. Both routes share the same rules. On a later visit, pieces already at the crossing stay there. If the strip has already moved from the switches to Estuary, the switches write through to it. Open the full table to keep building. Export your work before clearing site data.
+
+### Why the two readings differ
+
+Each column has two possible signals. A blue stud starts rain and powers the latch across the timber span. A yellow stud asks the visitor to cross. At a red door, the request samples the latch at the start of the beat. Power arriving on that same beat takes time to move the hinge. The reader closes the door before each run and keeps the visitor on the current bank.
+
+| Read from | First column | Second column | Third column | Result |
+| --- | --- | --- | --- | --- |
+| Left | Blue opens | Yellow crosses | Both cross | Back on the same bank |
+| Right | Both arrive too early to cross, then open | Yellow crosses | Blue powers | On the other bank |
+
+This example uses the three switch codes 1, 2, 3 and the red door. Other gates and the low ford have different rules. The lit rail studs show the direction of an accepted request. Ordinary manual play can also operate the latch directly.
+
+### Reopen the construction
+
+* [Switchkeeper.mpd](Switchkeeper.mpd) has the visitor on the right-hand 3020 plate at Versions.
+* [Return-Crossing.mpd](Return-Crossing.mpd) is the isolated 164-component crossing after the first reading.
+* [Return-Table.mpd](Return-Table.mpd) shows the whole table after the reverse reading. It uses the [same inventory](Fourteen-Parts.csv) as the other full builds.
+
+These three exports are alternate poses. The exported strip includes a memory comment. Its physical tiles keep their original colors. The reader and its lights run inside [studs.html](studs.html), a self-contained page with the JavaScript, MPD, part geometry and credits. Serve the repository with a static HTTP server and open the page in a current browser. No build step or API key is required.
+
+### Checks for this edition
+
+The full relay and the shorter route were exercised with emulated touch. A forward run and a reverse sweep were compared with the same three columns. Checks also covered replay with occupied banks, an interrupted drag, a landscape mouse handoff and reloading after the crossing. The tests step the animation clock for reproducibility. They do not measure handset frame rate.
+
+The first independent playthrough made the return look like an accidental reset. The new crossing waits for the visitor to settle between requests. A second review flagged the hand beside the third switch. Moving the camera cleared the right edge of the switch on the 412-pixel test viewport.
+
+Both full exports were expanded and compared to the 2,332-reference inventory. A clearance check sampled the switch visitor in 36 poses against the surrounding model, excluding normal foot engagement with the plate. The poses, colors and sound are simulated. The check does not establish physical clutch strength or clearances in arbitrary remixes.
+
 ## Relay
 
 Start with the sealed letter. Drag it into the keeper's hand and watch the door. A dotted line shows a drag or a throw. A ring without a line means tap. The hand steps aside when you touch the model.
@@ -10,7 +47,7 @@ After the first handoff a light moves across the six columns of the memory strip
 
 Try sweeping the keyboard in the opposite direction. The order you pass through its three banks sets the next three switches. Take their strip to Estuary. The red door, bridge, weather and visitor come from the same physical inventory. Each transfer changes the donor too.
 
-Tap the background to step out of the sequence. [Free play](https://hartswf0.github.io/in-other-worlds/experiments/studs.html#free) keeps the hand off throughout. [The previous edition](studs-closeup.html) keeps its original camera and lighting. Both editions share the local construction.
+Tap the background to step out of the sequence. [Free play](https://hartswf0.github.io/in-other-worlds/experiments/studs.html#free) keeps the hand off throughout. [The close-up edition](studs-closeup.html) keeps its original camera and lighting. Both editions share the local construction.
 
 ## At eye level
 
@@ -28,7 +65,7 @@ A fresh table opens at the keeper's desk. A table with a resident or timber span
 
 [Meet the keeper](https://hartswf0.github.io/in-other-worlds/experiments/studs.html#12) · [Cross River](https://hartswf0.github.io/in-other-worlds/experiments/studs.html#11) · [Try the doors](https://hartswf0.github.io/in-other-worlds/experiments/studs.html#1) · [Previous table](studs-blocks.html)
 
-Tap a figure to act. Carry a visitor to another figure, the red plunger, a door or a memory strip. Try bringing a visitor to the keeper before and after offering a letter. Tap the keeper alone. Walk across the dry bridge, then try the same move in Rain. The figure travels with its last action. The strip travels with its sequence. The twelve visitors can travel between their home sites and Estuary. The two residents stay with their own scenes. Versions is a bank of switches.
+Tap a figure to act. Carry a visitor to another figure, the red plunger, a door or a memory strip. Try bringing a visitor to the keeper before and after offering a letter. Tap the keeper alone. Walk across the dry bridge, then try the same move in Rain. The figure travels with its last action. The strip travels with its sequence. Twelve visitors can move among fourteen sites, including the switch board at Versions. The keeper and the observer stay with their own scenes.
 
 The first touch starts local Web Audio. Filtered impacts, resonances, scrapes and water noise follow the same actions as the moving pieces. Step sounds track the eased stride. Short synthesized vowel sounds accompany catches and misses. There are no external samples, music or audio permissions.
 
