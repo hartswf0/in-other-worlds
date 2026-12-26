@@ -156,7 +156,7 @@ def apart(A, B, slack):      # how deep two boxes go into each other, 0 if they 
         for j in range(3):
             i1, i2, j1, j2 = (i + 1) % 3, (i + 2) % 3, (j + 1) % 3, (j + 2) % 3
             n = np.sqrt(max(0, 1 - C[i, j] ** 2))
-            if n < 1e-3:
+            if n < .03:                  # nearly parallel edges: rounded numbers would make a false gap here
                 continue
             r = ha[i1] * aC[i2, j] + ha[i2] * aC[i1, j] + hb[j1] * aC[i, j2] + hb[j2] * aC[i, j1]
             best = min(best, (r - abs(d[i2] * C[i1, j] - d[i1] * C[i2, j])) / n)
