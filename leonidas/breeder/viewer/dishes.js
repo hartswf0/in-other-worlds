@@ -125,6 +125,131 @@ export const DISHES = [
   "book": "box-scorpion"
  },
  {
+  "id": "play-chiphead",
+  "noun": "head",
+  "done": "Uncle Chip tells a story. The frogs listen.",
+  "now": {
+   "sides of the coat": "A small boat.",
+   "neck": "A castle on a hill.",
+   "frogs": "Frogs around a castle.",
+   "skull": "An open box.",
+   "glasses": "An owl looks at you.",
+   "nose": "A bird with a long beak.",
+   "pipe": "A puppet with a pipe.",
+   "crown": "An old face in a brown hat."
+  },
+  "could": [
+   "Stop after the nose. It is a bird on a nest.",
+   "Stop after the frogs. It is a castle with a frog garden.",
+   "Take the hat off. Put flowers in the head."
+  ],
+  "book": "box-chiphead"
+ },
+ {
+  "id": "play-snail",
+  "noun": "snail",
+  "done": "The snail looks back at the frog.",
+  "now": {
+   "tail": "A tray with a tail.",
+   "neck start": "A boat.",
+   "first ring": "A boat with a bench.",
+   "front spiral": "Half a shell.",
+   "back tiles": "A shell with two faces.",
+   "neck": "A snail with no head.",
+   "face": "A snail smiles. It has no eyes.",
+   "leaf": "A snail with a green hat."
+  },
+  "could": [
+   "Stop after the neck. Add a beak. It is a swan.",
+   "Take the head off. It is a small house on a boat.",
+   "Turn the head. The snail looks at you."
+  ],
+  "book": "box-snail"
+ },
+ {
+  "id": "play-gramophone",
+  "noun": "gramophone",
+  "done": "The gramophone dances.",
+  "now": {
+   "back leg": "Two posts on a mat.",
+   "gold band": "A box on legs.",
+   "record": "A record player.",
+   "kicking foot": "A record player kicks.",
+   "crank": "An animal with a small tail.",
+   "neck": "A swan with no head.",
+   "throat": "A desk lamp.",
+   "horn rim": "A gramophone.",
+   "flowers": "The horn is a flower."
+  },
+  "could": [
+   "Stop after the neck. Add a head. It is a swan.",
+   "Take the box off. The horn is a sunflower.",
+   "Turn the horn. The gramophone listens."
+  ],
+  "book": "box-gramophone"
+ },
+ {
+  "id": "play-peacock",
+  "noun": "peacock",
+  "done": "The peacock lifts one foot. The frog looks up.",
+  "now": {
+   "standing leg": "One leg.",
+   "belly": "A tray on one leg.",
+   "smooth back": "A boat on one leg.",
+   "high feathers": "A chair with a high back.",
+   "side feathers": "A big fan.",
+   "lifted leg": "A fan takes a step.",
+   "neck": "A bird with no head.",
+   "head": "A peacock with no crest."
+  },
+  "could": [
+   "Take the neck off. It is a tree in bloom.",
+   "Close the fan. It is an ostrich.",
+   "Turn the head. The peacock looks at the frog."
+  ],
+  "book": "box-peacock"
+ },
+ {
+  "id": "play-rooster",
+  "noun": "rooster",
+  "done": "The rooster shouts. One frog falls over.",
+  "now": {
+   "legs": "Two legs.",
+   "belly": "A tray on legs.",
+   "neck": "A box with a tower.",
+   "neck feathers": "A bird with no head.",
+   "head": "A bird with no face.",
+   "left face": "A chick shouts.",
+   "right tail": "A rooster with half a tail."
+  },
+  "could": [
+   "Open the tail. It is a turkey.",
+   "Take the tail off. It is a chick.",
+   "Turn the head. The rooster shouts at you."
+  ],
+  "book": "box-rooster"
+ },
+ {
+  "id": "play-octopus",
+  "noun": "octopus",
+  "done": "The octopus gives you a flower.",
+  "now": {
+   "rock top": "A black rock.",
+   "right tip": "A snake on a rock.",
+   "hanging arm": "A starfish on a rock.",
+   "flower": "A flower in a vase.",
+   "head box top": "A box with arms.",
+   "eyes": "It looks at the flower.",
+   "skin": "A shy octopus."
+  },
+  "could": [
+   "Take the head off. It is a starfish.",
+   "Stop after the flower. It is a vase.",
+   "Turn the head down. The octopus sleeps."
+  ],
+  "book": "box-octopus"
+ },
+ {
   "id": "play-cow",
   "noun": "cow",
   "done": "The cow brings you a flower.",
