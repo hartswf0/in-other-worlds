@@ -196,21 +196,21 @@ export const DISHES = [
  {
   "id": "play-peacock",
   "noun": "peacock",
-  "done": "The peacock lifts one foot. The frog looks up.",
+  "done": "The peacock opens its tail. The frog looks up.",
   "now": {
-   "standing leg": "One leg.",
-   "belly": "A tray on one leg.",
-   "smooth back": "A boat on one leg.",
+   "left leg": "One leg.",
+   "belly": "A tray on two legs.",
+   "smooth back": "A boat on two legs.",
    "high feathers": "A chair with a high back.",
-   "side feathers": "A big fan.",
-   "lifted leg": "A fan takes a step.",
+   "left feathers": "A big fan.",
    "neck": "A bird with no head.",
-   "head": "A peacock with no crest."
+   "head": "A peacock with no crest.",
+   "right leg": "Two legs."
   },
   "could": [
    "Take the neck off. It is a tree in bloom.",
    "Close the fan. It is an ostrich.",
-   "Turn the head. The peacock looks at the frog."
+   "Take the crest off. It is a crow in a flower coat."
   ],
   "book": "box-peacock"
  },
@@ -268,15 +268,15 @@ export const DISHES = [
    "shoulders": "A tail with shoulders.",
    "mirror": "She holds a mirror. She has no head.",
    "face": "She sees you.",
-   "hair back, third lock": "Half of her hair.",
-   "hair front, third lock": "Her hair is made of frogs.",
+   "hair back, third lock": "Her hair is made of frogs.",
    "back scales 2": "A fish tail with scales.",
-   "fin scales": "A pale fin."
+   "fin scales": "A pale fin.",
+   "tail end": "A pipe comes out of a rock."
   },
   "could": [
    "Stop after the fin. It is a whale that dives.",
    "Take the hair off. Put a hat on. It is a sailor with a fish tail.",
-   "Turn the head. She looks at you."
+   "Take the mirror away. Put a flower there."
   ],
   "book": "box-mermaid"
  },

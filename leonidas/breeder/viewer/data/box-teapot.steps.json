@@ -419,14 +419,14 @@
        "color": 0,
        "color_name": "Black",
        "desc": "Slope Brick Curved  2 x  2 x  0.667",
-       "qty": 9
+       "qty": 7
       },
       {
-       "id": "99563.dat",
+       "id": "3023.dat",
        "color": 70,
        "color_name": "Reddish Brown",
-       "desc": "=Tile  1 x  2 Chamfered with 2 Top Indentations",
-       "qty": 1
+       "desc": "Plate  1 x  2",
+       "qty": 3
       }
      ],
      "sub": [],
@@ -446,19 +446,27 @@
     {
      "n": 11,
      "start": 79,
-     "count": 4,
+     "count": 10,
      "key": "shoulder (2)",
-     "say": "More for the shoulder. Part 2 of 2.",
+     "say": "More for the shoulder. Part 2 of 3.",
      "need": [
-      "deck"
+      "deck",
+      "shoulder"
      ],
      "parts": [
+      {
+       "id": "3023.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Plate  1 x  2",
+       "qty": 6
+      },
       {
        "id": "99563.dat",
        "color": 70,
        "color_name": "Reddish Brown",
        "desc": "=Tile  1 x  2 Chamfered with 2 Top Indentations",
-       "qty": 1
+       "qty": 2
       },
       {
        "id": "63864.dat",
@@ -466,17 +474,16 @@
        "color_name": "Reddish Brown",
        "desc": "Tile  1 x  3",
        "qty": 2
-      },
-      {
-       "id": "30503.dat",
-       "color": 70,
-       "color_name": "Reddish Brown",
-       "desc": "Plate  4 x  4 without Corner",
-       "qty": 1
       }
      ],
      "sub": [],
      "way": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
       1,
       1,
       1,
@@ -485,12 +492,45 @@
     },
     {
      "n": 12,
-     "start": 83,
+     "start": 89,
+     "count": 3,
+     "key": "shoulder (3)",
+     "say": "More for the shoulder. Part 3 of 3.",
+     "need": [
+      "deck",
+      "shoulder (2)"
+     ],
+     "parts": [
+      {
+       "id": "30503.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Plate  4 x  4 without Corner",
+       "qty": 1
+      },
+      {
+       "id": "15068.dat",
+       "color": 0,
+       "color_name": "Black",
+       "desc": "Slope Brick Curved  2 x  2 x  0.667",
+       "qty": 2
+      }
+     ],
+     "sub": [],
+     "way": [
+      1,
+      -1,
+      -1
+     ]
+    },
+    {
+     "n": 13,
+     "start": 92,
      "count": 10,
      "key": "bath",
      "say": "Frogs look out of the pot.",
      "need": [
-      "shoulder (2)"
+      "shoulder (3)"
      ],
      "parts": [
       {
@@ -523,8 +563,8 @@
      ]
     },
     {
-     "n": 13,
-     "start": 93,
+     "n": 14,
+     "start": 102,
      "count": 5,
      "key": "bath (2)",
      "say": "More for the bath. Part 2 of 2.",
@@ -557,9 +597,9 @@
      ]
     },
     {
-     "n": 14,
-     "start": 98,
-     "count": 12,
+     "n": 15,
+     "start": 107,
+     "count": 10,
      "key": "lid",
      "say": "The lid goes on the post. The frogs lift it.",
      "need": [
@@ -581,11 +621,57 @@
        "qty": 4
       },
       {
+       "id": "35480.dat",
+       "color": 2,
+       "color_name": "Green",
+       "desc": "Plate  1 x  2 with Round Ends and 2 Open Studs",
+       "qty": 2
+      }
+     ],
+     "sub": [],
+     "way": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "n": 16,
+     "start": 117,
+     "count": 6,
+     "key": "lid (2)",
+     "say": "More for the lid. Part 2 of 2.",
+     "need": [
+      "lid"
+     ],
+     "parts": [
+      {
+       "id": "35480.dat",
+       "color": 2,
+       "color_name": "Green",
+       "desc": "Plate  1 x  2 with Round Ends and 2 Open Studs",
+       "qty": 1
+      },
+      {
        "id": "4032a.dat",
        "color": 308,
        "color_name": "Dark Brown",
        "desc": "Plate  2 x  2 Round with Axlehole",
        "qty": 3
+      },
+      {
+       "id": "3023.dat",
+       "color": 70,
+       "color_name": "Reddish Brown",
+       "desc": "Plate  1 x  2",
+       "qty": 1
       },
       {
        "id": "4032a.dat",
@@ -602,18 +688,12 @@
       1,
       1,
       1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
       1
      ]
     },
     {
-     "n": 15,
-     "start": 110,
+     "n": 17,
+     "start": 123,
      "count": 12,
      "key": "spout",
      "say": "Three round elbows go out, up and out again.",
@@ -667,8 +747,8 @@
      ]
     },
     {
-     "n": 16,
-     "start": 122,
+     "n": 18,
+     "start": 135,
      "count": 4,
      "key": "skin",
      "say": "Black tiles stand on the wall.",
@@ -693,8 +773,8 @@
      ]
     },
     {
-     "n": 17,
-     "start": 126,
+     "n": 19,
+     "start": 139,
      "count": 10,
      "key": "steam",
      "say": "White leaves are the steam.",
@@ -740,8 +820,8 @@
      ]
     },
     {
-     "n": 18,
-     "start": 136,
+     "n": 20,
+     "start": 149,
      "count": 8,
      "key": "steam (2)",
      "say": "More for the steam. Part 2 of 2.",
@@ -770,11 +850,11 @@
      ]
     }
    ],
-   "parts": 144,
+   "parts": 157,
    "floating": 0
   }
  ],
  "bags": [],
- "parts_total": 144,
- "kinds": 30
+ "parts_total": 157,
+ "kinds": 31
 }
